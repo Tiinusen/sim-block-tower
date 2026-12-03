@@ -27,4 +27,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: EeOjQsRqnbA2e2MOgYDKyNhdmPcVnZYFaLQNGG3QDq8
+  - Value: 7XqTDeyR4Y4k2I0vVQ2OudU9EXZJK7_KMdPev2EFtKk
