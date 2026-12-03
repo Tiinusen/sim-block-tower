@@ -1,0 +1,63 @@
+# Continuity Context
+
+- Envelope Schema: [tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)
+- Parent
+  - Parent Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
+  - Created At: 2026-12-03 13:48:11
+  - Trace: [001-engineering.trace.md](001-engineering.trace.md)
+  - Origin:
+    - [relative](001-engineering.trace.md)
+- Current
+  - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
+  - Created At: 2026-12-03 14:26:28
+  - Authors: Forge (ChatGPT)
+  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Summary: Dependency-ordered product acceptance boundaries
+  - Status: ready/local
+
+---
+
+# Dependency-ordered product acceptance boundaries
+
+This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
+
+## Decision
+
+- State: inherited rule; migration candidate
+- Subject: Dependency-ordered product acceptance boundaries
+
+- Preserve governing Project and M1→M2→M3→M4 order; no active Task/epic until migration review. Current M1.1 accepted within native scope. M1.2 active in legacy plan: native shared STANDARD21, original blocked op, scoped body/walk/playercarrier/scaffold accepted; post-ZK cadence and shared floor takeover local only, normal loaded recovery and actual reconnect, representative profile compatibility/multiple players/intermediate exchange open. No routine rerun of closed scopes.
+- M1.3 physical cash/key: real registered single treasury, authenticated physical currency/trade/material debit, cashier FIFO, source/death/drop/withdraw/full/blocked/duplicate/lost-key/recovery, actual keys and separate applicant station, normal restart no duplicated spendable truth. KeyAction and native custody candidate local only; fixture planks/proof not product. M2 owns unload rebind, M4 abrupt disk faults.
+- M1.4 legitimate paid construction: actual physical shovel/Core/place/dialog/move/restore/consume and activation at natural ground/F0 (feet F0+1); payment/material/time mandate, crew/gateway/scaffold, full shaft access request→drain→park/open→grant→work→clearance→READY; real representative reception/office incl door/service/support/AIR/routing, actual commission no planRegister/certifyDiagnostic shortcut. M1.5 compose actual legitimate start-to-operation/first rent/physical cashier chain with two independent towers and local recoverable obstruction. M1.2/3 may use bounded starting fixture but never simulate its target result; M1.5 removes setup bypasses from the play chain.
+- M2.1 actual G-U0 dependency-closed functional representative profile across >=2 chunks: same valid inputs/ticks, original income and commission IDs, actual natural vanilla ingress falsifier, foreign edits preserved, no false receipts, real rejoin/exposure or explicit waiting and recover. M2.2 actual A/B/C rendered/not rendered/absent plus separate data-only observation for person/trip/lift/crew (16-floor case, multiple jobs, stable identity, stale callbacks, partial/full unloaded shaft both directions, carrier/scaffold/multiworker, independent tower). M2.3 treasury G-U5 actual manager/cashier/currency/rebind/old BE/menu/hopper and full raw G-U0–6 comparison. No new gameplay in M2. If a M1 port fails reopen only relevant M1 exit. No permanent certificate-ineligible/wait masquerading as parity. No force-load or false receipt.
+- M3.1 all remaining build/land/room/transport profiles, jobs, schedules and services; new offscreen profiles require own acceptance. M3.2 remaining economy/security/progression/multiplayer/competitive, legal server edits. M3.3 full UX/legitimate chains, all 26 design chains, 14 fault cases, 14 main end-user scenarios plus supplemental blocks and 8 detail questions mapped to actual clauses. Full variant catalogue belongs here, common physical mechanics M1.2. M4.1 actual scaling, retention, disk/crash/late ACK; M4.2 full individual clause audit and technical signoff; M4.3 legitimate normal actor then free Chaos Monkey and product acceptance.
+- K-plan superseded but old IDs retain meanings: K1 traceability M1–3/M4.2; K2 runtime/readback M1.1/M1.4 and certificate M2.1; K3 parity M2.1; K4 physical people/lift/crew M1.2/M1.4 then M2.2/M3.1; K5 cash/start/reception M1.3–5 then M2.3/M3; K6 breadth M3; K7 scale/restart M4.1; K8 final actor M4.3. G-U/D1/TD requirement/evidence IDs distinct from M planning IDs. Exact legacy references remain for audit.
+
+## Basis
+
+UTVECKLINGSPLAN §§1–7 and approved [grounding review](../../sources/adoption/grounding-review.md), particularly M1.2/M3 distinction. A1.12 §16 legacy order superseded as planning, not architecture. Original source remains authoritative during review.
+
+## Consequences
+
+Current technical planning principle and migration candidate, not a work backlog or permission to create work. Once review accepted, instantiate only relevant open epics and tasks with Project ancestry and consolidate closed results.
+
+## Review Conditions
+
+The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+
+## References
+
+- [UTVECKLINGSPLAN.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/UTVECKLINGSPLAN.md`, lines 3–77.
+- [TEKNISK-DESIGN.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 414–428.
+
+---
+
+# Continuity Integrity
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: [001-engineering.trace.md](001-engineering.trace.md)
+  - Value: oOHcW0JYvijZcNwgR2dRCg1BW9n9wjtej62tpxvrjOI
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: self
+  - Value: XuJ4DB2PBOomiUaZ6jGwUOy-AMRgHFvq6W4ZBifHi-4

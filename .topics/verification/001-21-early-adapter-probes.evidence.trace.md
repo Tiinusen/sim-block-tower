@@ -1,0 +1,72 @@
+# Continuity Context
+
+- Envelope Schema: [tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)
+- Parent
+  - Parent Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
+  - Created At: 2026-12-03 13:47:16
+  - Trace: [001-verification.trace.md](001-verification.trace.md)
+  - Origin:
+    - [relative](001-verification.trace.md)
+- Current
+  - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
+  - Created At: 2026-12-03 15:03:09
+  - Authors: Forge (ChatGPT)
+  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Summary: Early treasury and world adapter feasibility
+  - Status: ready/local
+
+---
+
+# Early treasury and world adapter feasibility
+
+## Supported Claim Or Question
+
+- Supported Claim Or Question: Which early experiments qualified a narrow adapter mechanism, and which disproved a tempting approach?
+- Evidence Role: Historical runtime evidence with an explicit negative and normal-restart boundary.
+
+## Provenance
+
+- Known Source: D1 §§21.27–21.29 reports, original A0–A3 evidence exports retained or indexed in baseline.
+- Preservation Basis: Exact baseline retained; scoped extraction from the identified source ranges.
+- Provenance Limits: Reported historical results or baseline code observations, not a new native execution. Numerical checks do not constitute product acceptance.
+
+## Evidence Material
+
+- baseline-material
+  - Material: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip).
+  - Material Kind: Source-bound technical evidence and limitations.
+  - Description: Scope and observations follow.
+    - A0 six unique runs: four completed, two incomplete (prepare/fixture_missing), not 15 independent trials. Observed outsider PICKUP and member QUICK_MOVE 3→2 and +1, one simulated alert for outsider only. Vanilla chest menu-only authority falsified: actual hopper drained 3 after 11360 ms without player movement. A0 PARTIAL, not PASS; do not make menu event the sole boundary.
+    - A1 three unique runs: actual private BE not implementing Container and no downward item capability; outsider and member same 3→2/+1 with correct simulated alert; 3 remained in chest and 0 hopper after 12934 ms. A1 scoped, deliberately nonpersistent, not true Security integration. A2 eight unique runs/seven scenarios, both actual hopper directions blocked (~15/18 s), six ports false, SWAP denied twice; clean reload treasury2, control3, player1. Not abrupt crash or full vanilla UX. Later [exclusive backend](../economy/001-4-treasury-rebind.decision.trace.md) owns the selected current method; do not port private SimpleContainer as duplicate saved backend.
+    - Initial A3 eight finished: B1–B5 physical writes, D1 cleanup (6 drop units +4 inventory→0/0), C3 same Villager UUID after normal restart scoped PASS. C2 initial moveTo rejected, 743 ticks/13.724 blocks remaining, C1 command rejected with no log. Subsequent v3 WALK_TARGET/path diagnostic after spawn is distinct candidate, not rewritten PASS. Later export nine unique runs: C1/C2 both actually reached 0.08/0.10 from target around tick60, old late endpoint oracle missed arrival; path nodes11, 20-tick max step not teleport evidence. v5 first verified arrival two ticks within1.25, deadline800 active server ticks, no teleport or competing AI loop. v6 mark anchored by loaded heightmap, supporting floor +two air; environment disturbance by foreign mob is MAZE_ENVIRONMENT with bounded retry (max2), not path regression. No deleting natural mobs or global spawn disable for this probe.
+    - Toolchain history: Player.displayClientMessage not target API at TreasuryProbe:223; use verified ServerPlayer/sendSystemMessage candidate, actual JDK25/NeoForge 26.3 compile required. Do not equate Java21 stubs with native build. Preserve source, per-run evidence, versioned fixture, explicit test-only cleanup and first-arrival oracle. See [test discipline](001-1-test-discipline.decision.trace.md).
+
+## Preservation And Fidelity
+
+- Preservation State: Original source, evidence and reference indexes retained in frozen baseline.
+- Fidelity Notes: Keep implementation, test scope, normative rules and open gaps separate. Original historical status is not rewritten.
+- Known Losses: Detailed trace, exact fixture setup and full code remain in the original material; no new native experiment here.
+
+## Interpretation Limits
+
+- Does Not Prove: Actual production economy, hard-kill recovery, complete movement, full client UX or current overall acceptance.
+- Must Not Be Treated As: New acceptance, a requirement change, a duplicate owner, or authorization to implement before migration approval.
+- Not Yet Used As: A substitute for independent clause-level migration review.
+
+## References
+
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1912–1923.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1936–1942.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1958–1984.
+
+---
+
+# Continuity Integrity
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: [001-verification.trace.md](001-verification.trace.md)
+  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: self
+  - Value: x23O-G0XEPEWKClCNKOvzWnLSOBZX8Blb0tlCklpgPk

@@ -3,35 +3,35 @@
 - Envelope Schema: [tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)
 - Parent
   - Parent Schema: [tiinex.project.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/coordination/project/tiinex.project.v1.schema.md)
-  - Created At: 2026-12-03 13:03:25
+  - Created At: 2026-12-03 13:38:29
   - Trace: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
   - Origin:
     - [relative](../001-sim-block-tower.project.trace.md)
 - Current
   - Current Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
-  - Created At: 2026-12-03 13:17:10
-  - Authors: ChatGPT
-  - Why: Etablera roller som en avgränsad gren till det befintliga projektet.
-  - Summary: SimBlockTowers bestående samarbets- och rollmodell
+  - Created At: 2026-12-03 13:38:31
+  - Authors: Forge (ChatGPT)
+  - Why: Maintain one English role branch directly under the Project.
+  - Summary: Roles
   - Status: ready/local
 
 ---
 
-# Roller och samarbete
+# Roles
 
 ## Current Read
 
-SimBlockTower har två kompletterande, återanvändbara projektkapaciteter: en mänsklig produktroll och en operativ teknisk utvecklingsroll. Produktrollen ska kunna vara övervägande passiv utan att tappa insyn eller mandat över spelets riktning. Utvecklingsrollen driver arbetet självständigt inom projektets beslutade gränser och ansvarar för att upptäcka när framdrift, kvalitet eller kontinuitet brister.
+SimBlockTower has two complementary reusable project capacities: a human product role and an operational technical role. [Sigma](001-1-sigma.role.trace.md) can remain largely passive without losing insight or product authority. [Forge](001-2-forge.role.trace.md) drives work independently within agreed boundaries and detects inadequate progress, quality or continuity.
 
 ## Design Direction
 
-Rollerna äger sina avgränsade ansvarsområden; ingen behöver agera kontinuerlig arbetsledare åt den andra. Ett faktiskt produktbeslut, en teknisk slutsats, en observation eller en överföring av arbete ska bevaras i rätt artefakt, inte gömmas i rollbeskrivningen. Rollidentitet är skild från innehavare, tilldelning, Task-ägarskap och Handoff. Rollen är inte i sig ett godkännande av ett resultat eller behörighet att skriva till externa system.
+Each Role owns its bounded responsibility; neither requires continual management by the other. Product decisions, technical conclusions, observations and transfers belong in the artifact type that owns their meaning. Role identity is separate from holder, assignment, Task ownership and Handoff. Role carriage is not acceptance or external write permission.
 
-Den gemensamma målsättningen och aktiva arbetets omfattning styrs av det överordnade SimBlockTower Project och dess Tasks. Vid ett verkligt ansvarsskifte används kvalificerad Handoff; vid fortsatt arbete utan ansvarsskifte används en checkpoint. Mänskliga beslutsgater ska vara tydliga och sällsynta, men får inte ersättas med antaganden.
+The governing [Project](../001-sim-block-tower.project.trace.md) and its qualified current work determine goals and scope. Use a qualified Handoff for actual transfers and a checkpoint when work continues without responsibility transfer. Human gates should be explicit and infrequent, never replaced with assumptions.
 
 ## Maintenance Boundary
 
-Denna Topic håller samman projektets rollmodell och arbetsrelation. Konkreta rollmandat hör till respektive Role; aktuell utvecklingsstatus, produktregler, implementation och evidens hör till sina egna artefakter. Nya roller införs bara om en verklig bestående kapacitet behöver särskiljas. Katalogen är en kontinuitetsgren, inte en organisationshierarki eller automatisk tilldelning.
+This Topic owns the collaboration model, not the mandates themselves, product rules, implementation, evidence or status. Add Roles only for a durable distinct capacity. The directory is a continuity branch, not an organizational hierarchy or automatic assignment.
 
 ---
 
@@ -39,8 +39,8 @@ Denna Topic håller samman projektets rollmodell och arbetsrelation. Konkreta ro
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: _acHoTgbi09qrTAD2bjId95FQxGNLahKUOyGG_7I_Oc
+  - Value: BoH5NaZSPXlg5S971etqNr9-MosnDnG9_8cIQ1TaMuM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 0q3qkhZDY0I_YPC5Qf2L-OtFH4tYOLYZHguXASDCkyA
+  - Value: MebmDdJcwR8b3sk8nX867vqfnyBt-CjeQG4FR-NeSwQ

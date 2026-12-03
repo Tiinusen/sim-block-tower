@@ -1,0 +1,60 @@
+# Continuity Context
+
+- Envelope Schema: [tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)
+- Parent
+  - Parent Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
+  - Created At: 2026-12-03 14:11:04
+  - Trace: [001-services.trace.md](001-services.trace.md)
+  - Origin:
+    - [relative](001-services.trace.md)
+- Current
+  - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
+  - Created At: 2026-12-03 14:13:02
+  - Authors: Forge (ChatGPT)
+  - Why: Correct contextual reference to its actual owning artifact; no rule change.
+  - Summary: Budgeted maintenance and damage ownership
+  - Status: ready/local
+
+---
+
+# Budgeted maintenance and damage ownership
+
+This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
+
+## Decision
+
+- State: inherited rule; migration candidate
+- Subject: Budgeted maintenance and damage ownership
+
+- Trade physical gold coins with reception Maintenance villager into separate durable maintenance balance. Ordinary repair and corridor clearing require sufficient funds, safe actual access and visible work when loaded. Among feasible work, corridor passage/valid openings are highest priority, not free. Waiting cause visible. Only registered reception and its entrance arches may be repaired at zero balance by creating negative maintenance debt; subsequent coin deposits offset debt first. One cost per actual action, save/reload persists; price and credit cap open.
+- Approved reference geometry and ownership, never current arbitrary block arrangement, determine damage. Protect corridor clearance and legitimate openings; shell, load-bearing registered parts, lifts, stairs and special facilities remain maintenance responsibilities even in adjacent edit sessions. Ordinary active rooms repaired against last approved version. Authorized edits of disabled/available ordinary room's editable cells temporarily excluded; other player's damage still damage. Free custom-room interior ignored, registered walls/openings retained. Unregistered free building left alone unless obstructing registered clearance or another explicit protection.
+- Only actual verified block changes update durable per-cell damage refs; use common registry and budgeted orders rather than scan every floor every tick. Later approved construction/edit takes precedence over stale repair, no foreign inventory demolition or fighting live lift. Legitimate temporary leased scaffold is not debris; decorative flight is not physical obstruction. Real body/work clearance still required. Demolition only via ordered process; actual block break does not unregister a room or lease. Respect server protection.
+- Consequences follow actual impaired function, traffic stress, service and evaluation. Explain defects in inspection/reception. Facade or reception damage may have local condition effect, not arbitrary tower-wide punishment. Logical plan may wait unloaded, no fictitious physical repair receipt. PoC MaintenancePlanner, MaintenanceCrew, MaintenanceDeskService, ReceptionTrades are experience/recipe references, not authority to port competing owners.
+
+## Basis
+
+D1 §16. [Resource ownership](../architecture/001-3-physical-resources.decision.trace.md), [construction](../construction/001-construction.trace.md) and [room editing](../rooms/001-2-disable-edit.decision.trace.md).
+
+## Consequences
+
+Maintenance and Hotel housekeeping are separate jobs; use actual damage receipts and shared work protocol, no second world writer.
+
+## Review Conditions
+
+The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+
+## References
+
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 648–664.
+
+---
+
+# Continuity Integrity
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: [001-services.trace.md](001-services.trace.md)
+  - Value: vpPn-UtOkDM6GOaZtZv3Usq-TkvVIt7HCEJKhShpCYg
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: self
+  - Value: pT8izt5AbVZ8X-3cmMBcgAkjUs-YeghQ1RxnLWoCizE

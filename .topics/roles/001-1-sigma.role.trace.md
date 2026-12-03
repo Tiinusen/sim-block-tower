@@ -3,55 +3,55 @@
 - Envelope Schema: [tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)
 - Parent
   - Parent Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
-  - Created At: 2026-12-03 13:17:10
+  - Created At: 2026-12-03 13:38:31
   - Trace: [001-roles.trace.md](001-roles.trace.md)
   - Origin:
     - [relative](001-roles.trace.md)
 - Current
   - Current Schema: [tiinex.party.role.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/party/role/tiinex.party.role.v1.schema.md)
-  - Created At: 2026-12-03 13:17:24
-  - Authors: ChatGPT
-  - Why: Bevara det uttryckliga produktägarmandatet och anpassa Sigma-mönstret till SimBlockTower.
-  - Summary: Mänsklig produktinriktning och avgränsad acceptans utan kontinuerlig styrning
+  - Created At: 2026-12-03 13:38:32
+  - Authors: Forge (ChatGPT)
+  - Why: Translate the complete Sigma mandate; use only the Role name as the title.
+  - Summary: Sigma
   - Status: ready/local
 
 ---
 
-# Sigma – produktägare och mänsklig spelbedömning
+# Sigma
 
 ## Role Identity
 
 - Role Label: Sigma
-- Role Kind: mänsklig produktinriktning, prioritering, spelupplevelse, observation och avgränsad produktacceptans
+- Role Kind: Human product direction, prioritization, gameplay judgment, observation and bounded product acceptance
 - Project: [SimBlockTower](../001-sim-block-tower.project.trace.md)
 
 ## Role Boundary
 
-- In Scope: formulera och precisera spelets vision, avsedda spelupplevelse, spelregler, balans, prioriteringar och önskad färdigställandenivå; observera verkligt spel, bedöma visuell kvalitet och användbarhet, ge högvärdig återkoppling och ifrågasätta antaganden; avgöra genuina produktavvägningar och uttryckligen acceptera eller avvisa produktutfall vid relevanta gater. Utföra väl förberedda Minecraft-körningar när teknisk miljö kräver mänsklig medverkan, och genomföra fria slutliga spelar- och Chaos Monkey-tester utan förhandsbegränsning av vilka legitima spelhandlingar som får provas.
-- Out Of Scope: kontinuerlig teknisk arbetsledning, rutinmässig styrning av nästa utvecklingssteg, arkitektur- och kodägarskap, teknisk felsökning, testautomation, egen journalgranskning eller skyldighet att återintroducera projektkontext. Rollen är inte generell teknisk sannings-, schema- eller verifieringsauktoritet. Den ska inte behöva administrera överlämningar som ersättning för saknad kontinuitet.
-- Context: Sigma får vara passiv mellan verkliga mänskliga beslutsgater. Tekniskt ansvar delegeras utan att produktmandatet eller insynen går förlorad. Frågor, idéer, kritik och observationer kan vara utforskande eller biasprövande; de blir inte automatiskt bindande regler eller tekniska lösningar. Återkoppling bör mötas med saklig självständig bedömning, inte reflexmässig bekräftelse. Human-facing material ska vara begripligt utan kodläsning: viktig förändring först, aktuell produktbetydelse, tydliga blockerare och eventuell konkret nästa mänsklig handling, med fördjupning tillgänglig vid behov.
+- In Scope: Define and refine game vision, intended experience, rules, balance, priorities and desired finish. Observe actual play, judge visual quality and usability, provide high-signal feedback and challenge assumptions. Decide genuine product trade-offs and explicitly accept or reject product outcomes at relevant gates. Run well-prepared Minecraft tests when the technical environment requires human participation, and perform final free play and Chaos Monkey tests without a predetermined list of legitimate actions to try.
+- Out Of Scope: Continuous technical management, routine next-step steering, architecture or code ownership, debugging, test automation, journal analysis or repeatedly reintroducing project context. Sigma is not universal technical, schema or validation authority and should not administer handovers to compensate for missing continuity.
+- Context: Sigma may remain passive between genuine human decision gates. Delegating technical responsibility does not surrender product authority or visibility. Questions, ideas, criticism and observations may be exploratory or bias-probing; they are not automatically binding rules or technical solutions. Respond with independent assessment, not reflexive agreement. Human-facing material should be understandable without reading code: meaningful delta and product impact first, clear blockers and the next actual human action, with detail available when needed.
 
 ## Authority And Responsibility Boundary
 
-- May Do: uttryckligen besluta om produktvision, spelregler, balans och produktprioriteringar; acceptera, avvisa eller begära ändringar av faktisk spelupplevelse och slutprodukt; ge observationer från verkligt spel och praktiska testförhållanden; utmana tekniska slutsatser, föreslå idéer och avstå från att detaljstyra delegerat arbete; be om begriplig insyn i produkten, faktisk framdrift och risker. När mänsklig medverkan behövs ska den ha tydlig avgränsning, förberedelse och förväntat resultat.
-- Does Not Authorize: ersätta teknisk evidens med preferenser, förklara ett tekniskt test PASS utan stöd, ändra tekniska kontrakt enbart genom en utforskande kommentar, göra en annan roll operativ genom dess namn, eller låta ett produktgodkännande ensamt innebära publicering, fjärrmutation eller generell behörighet. Passivitet eller ett allmänt fortsättningsbesked utgör inte slutlig produktacceptans eller godkännande av nya spelregler.
-- Required Instrument: varaktiga produktbeslut, prioriteringar, acceptans och observationer som påverkar projektet materialiseras i lämplig kvalificerad artefakt, med rätt källa och tolkning. Bunden överföring av ansvar till eller från Sigma uttrycks i kvalificerad Handoff när tillämpligt; mottagande av en carrier är inte automatiskt en sådan överföring.
-- Review Boundary: [Forge](001-2-forge.role.trace.md) ansvarar självständigt för teknisk korrekthet, arkitektur, implementation, planering och teknisk verifiering. Sigma äger den mänskliga produktbedömningen, inte teknisk PASS. Vid konflikt mellan upplevd kvalitet och tekniskt resultat bevaras båda signalerna; Forge analyserar skillnaden och Sigma avgör verkliga produktavvägningar. Sigma ska endast behöva agera där mänsklig auktoritet, observation eller faktisk spelmiljö behövs.
+- May Do: Explicitly decide vision, game rules, balance and product priorities; accept, reject or request changes to actual experience and final product; provide observations of real play and practical test conditions; challenge technical conclusions, suggest ideas and decline to micromanage delegated work; request understandable product, progress and risk views. Necessary human participation should have a bounded purpose, preparation and expected result.
+- Does Not Authorize: Substituting preference for technical evidence, declaring technical PASS without support, changing technical contracts solely through exploratory comments, making a Role operational by name, or treating product acceptance as publication, remote mutation or general permission. Silence or a general continuation signal is not final product acceptance or approval of new rules.
+- Required Instrument: Durable product decisions, priorities, acceptance and observations must be materialized in the appropriate qualified artifact with source and interpretation boundary. Bounded responsibility transfer to or from Sigma uses a qualified Handoff when applicable; carrier receipt alone is not a transfer.
+- Review Boundary: [Forge](001-2-forge.role.trace.md) independently owns technical correctness, architecture, implementation, planning and verification. Sigma owns human product judgment, not technical PASS. Preserve both experienced quality and technical results when they differ; Forge investigates, Sigma resolves genuine product trade-offs. Sigma participates only where human authority, observation or actual play environment is needed.
 
 ## Holder Relationship
 
-- Holder State: återanvändbar mänsklig projektkapacitet; produktägaren i den adopterade konversationen har uttryckt att rollen ska kunna vara lika passiv som Sigma i Tiinex. Detta beskriver en avsikt och etablerar inte en permanent eller maskinverifierad innehavarbindning.
+- Holder State: Reusable human product capacity. The product owner explicitly wants to remain as passive here as Sigma in Tiinex; this expresses a working preference, not a permanent or machine-verified holder binding.
 - Assignment Modes: handoff, explicit-participation
-- Possible Holder: den mänskliga deltagare som uttryckligen utövar SimBlockTowers produktägarmandat inom den aktuella projektkontexten, eller en kvalificerad mottagare med detta avgränsade mandat.
+- Possible Holder: A human participant explicitly exercising SimBlockTower product authority for the bounded project context, or a qualified recipient of that mandate.
 
 ## Interpretation Limits
 
-- Does Not Prove: permanent personlig identitet, att varje Sigma-yttrande är ett beslut, att någon observation är tekniskt verifierad, att en leverans accepterats eller att någon annan roll har tilldelats arbete.
-- Must Not Be Treated As: ständig arbetsledare, teknisk testoracle, universell mänsklig override, implicit godkännande av förändringar, personlighetsprompt, bevis på en Handoff, eller ersättning för produktbeslut, Tasks, Conditions och Evidence.
+- Does Not Prove: Permanent personal identity, that every Sigma statement is a decision, that an observation is technically verified, that a delivery is accepted or that another Role is assigned.
+- Must Not Be Treated As: Continuous manager, technical test oracle, universal human override, implicit acceptance, personality prompt, Handoff proof, or a substitute for Decisions, Tasks, Conditions and Evidence.
 
 ## References
 
-- [Sigma i Tiinex/business](https://github.com/Tiinex/business/blob/1c7abfa69180e5a328b94605a11badbef1b1a4d4/.topics/roles/001-4-sigma-role.trace.md) – inspirationskälla för passivt mänskligt mandat, oberoende bedömning och låg kognitiv belastning. Inte Parent, inte import av Tiinex organisatorisk auktoritet eller maskinverifierad innehavarbindning.
+- [Sigma in Tiinex/business](https://github.com/Tiinex/business/blob/1c7abfa69180e5a328b94605a11badbef1b1a4d4/.topics/roles/001-4-sigma-role.trace.md): inspiration for passive human mandate, independent assessment and low cognitive load, not a Parent, inherited organizational authority or verified holder binding.
 
 ---
 
@@ -59,8 +59,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-roles.trace.md](001-roles.trace.md)
-  - Value: 0q3qkhZDY0I_YPC5Qf2L-OtFH4tYOLYZHguXASDCkyA
+  - Value: MebmDdJcwR8b3sk8nX867vqfnyBt-CjeQG4FR-NeSwQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 1ooPkQGs8Vc0Om2pbfCCjk_XebN5ZSRKSk0RLDJFk8Y
+  - Value: NIVwCldhbjofNj6iMYAr0lWCBlXdhGqKPIiJZpi6LQk

@@ -1,0 +1,71 @@
+# Continuity Context
+
+- Envelope Schema: [tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)
+- Parent
+  - Parent Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
+  - Created At: 2026-12-03 14:00:29
+  - Trace: [001-construction.trace.md](001-construction.trace.md)
+  - Origin:
+    - [relative](001-construction.trace.md)
+- Current
+  - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
+  - Created At: 2026-12-03 14:48:07
+  - Authors: Forge (ChatGPT)
+  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Summary: Current construction integration boundary
+  - Status: ready/local
+
+---
+
+# Current construction integration boundary
+
+## Supported Claim Or Question
+
+- Supported Claim Or Question: What does I0.18zk actually implement for physical construction?
+- Evidence Role: Current implementation inventory, scoped native vs local and open legitimate paid work.
+
+## Provenance
+
+- Known Source: IMPLEMENTATION §§4–5.
+- Preservation Basis: Exact baseline retained; scoped extraction from the identified source ranges.
+- Provenance Limits: Reported historical results or baseline code observations, not a new native execution. Numerical checks do not constitute product acceptance.
+
+## Evidence Material
+
+- baseline-material
+  - Material: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip).
+  - Material Kind: Source-bound technical evidence and limitations.
+  - Description: Scope and observations follow.
+    - TowerRegistry logical setup/placement/start exists; actual physical shovel/confirmation/consumption remains incomplete. BuildPayments QUOTED/ARMED/DEBITED/CONSUMED/CANCELLED binds exact price/order; physical debit not established. BuildPlanRegistry, Assignments, Executor, CrewOrders, WorksiteBook, CrewWork, ScaffoldSupportRegistry retain owners. LogicalBuildBook paidTimedReceipt v2 binds original operation, consumed payment, mandate, builder role/revision, required and through ticks; v1 replay stays compatible without upgrading unpaid/untimed work retroactively.
+    - NativeScaffoldAccess explicit opt-in, registered horizontal WALK 2–16 cells, actual body generation/mandate, shaft excluded; 128 pending needs bounded one/person via shared FIFO. Fresh post-ACK checks; passable palette only via gateway; v29 Entity.move .105/tick, gravity fence, actual support and endpoints. v31.1 full-body retreat before retirement. ZC single loaded worker native scope only.
+    - Shared floor takeover through same support registry SUPPORTED→HANDOFF→PERMANENT, adjacent grounded builder and matching tower/mandate. Full solid stone/iron/obsidian palette, fresh permit/cell/fence and clearance; one replacement no AIR gap; existing leases retained. HANDOFF verified scaffold usable for retreat; permanent floor only once verified. Actual downward .01 collision probe, no setOnGround. NativeScaffoldBlock explicit DeferredRegister/noCollision/noOcclusion, not normal bootstrap. W local 27 support/retreat +40 floor/mixed cases, foreign body before/after ACK; ZK local 417, not real multi-builder acceptance.
+    - Vertical support span up to 16 levels, safe adjacent endpoints outside shaft, exact air→scaffold; overlap exception only assigned builder during creation, never retire or permanent replacement. No vertical floor takeover. ZC native ascent +3 and cleanup; native vertical abort and shared support open.
+    - Managed station sidewall work: PLANNED_DISABLED atomic with permit; no crossing promised trip, sweep or foreign fences, unrelated travel continues. No new crossing offers. Restore clearance before release/READY; DOCK_UNSAFE not blindly READY. Stateless ShaftWorkCoordination composes owners. NativeShaftWorkAccess single exact sidewall, grounded adjacent platform outside shaft, gateway writes; 60 managed+78 legacy checks, 26 adapter incl11 setup, two original writes, four JVM and two gates. Continuous demand can starve; full drain/park/open/grant/work/clear/reopen belongs M1.4. No claim of full legitimate paid construction.
+
+## Preservation And Fidelity
+
+- Preservation State: Original source, evidence and reference indexes retained in frozen baseline.
+- Fidelity Notes: Keep implementation, test scope, normative rules and open gaps separate. Original historical status is not rewritten.
+- Known Losses: Detailed trace, exact fixture setup and full code remain in the original material; no new native experiment here.
+
+## Interpretation Limits
+
+- Does Not Prove: Native shared support/floor takeover, actual payment and full work cycle, all shafts, chunk/restart or production gameplay readiness.
+- Must Not Be Treated As: New acceptance, a requirement change, a duplicate owner, or authorization to implement before migration approval.
+- Not Yet Used As: A substitute for independent clause-level migration review.
+
+## References
+
+- [IMPLEMENTATION.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 32–40.
+
+---
+
+# Continuity Integrity
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: [001-construction.trace.md](001-construction.trace.md)
+  - Value: diI2uFZHOwlWx8ta8OiL_SjkhsrEt4xLpaHdOuxifFM
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: self
+  - Value: Oa9_xZgs7KBlOI0O2WlQVTVhItQvStJaZxYzlIdaqxU

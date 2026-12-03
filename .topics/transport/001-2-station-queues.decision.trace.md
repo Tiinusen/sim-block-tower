@@ -1,0 +1,66 @@
+# Continuity Context
+
+- Envelope Schema: [tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)
+- Parent
+  - Parent Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
+  - Created At: 2026-12-03 14:00:10
+  - Trace: [001-transport.trace.md](001-transport.trace.md)
+  - Origin:
+    - [relative](001-transport.trace.md)
+- Current
+  - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
+  - Created At: 2026-12-03 16:04:23
+  - Authors: Forge (ChatGPT)
+  - Why: Correct bounded semantic migration against exact D1 transport clauses; independent review remains pending.
+  - Summary: Station geometry and physical queue order
+  - Status: ready/local
+
+---
+
+# Station geometry and physical queue order
+
+This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
+
+## Decision
+
+- State: inherited rule; migration candidate
+- Subject: Station geometry and physical queue order
+
+- A station is part of a coherent visible floor: two standard door columns, one yellow button directly beside them, physical walls, facade, floors, rooms and support. Nominal free corridor width is three blocks, with an uninterrupted through-line never claimed by queues. Make a larger entrance/landing niche if exit needs space; no noClip or stealth reduction of intended shaft/room space. PoC 17-block depth and 12-block three-lane shaft are comparison dimensions, not final template values.
+- Side queue is a single visible line or simple connected serpentine, rank0 nearest a safe entrance, later ranks behind it. At a turn it must not become a cluster. Stable server-owned order, one safe waiting place per visible body, real forward walking as places free. No leapfrogging just because someone is closer. Separate service queues may not block each other or stairs. Overflow remains ordered logically; no clumped spawns.
+- Validate left/right queues, serpentine turns, simultaneous arriving cars, real players and through traffic in actual 3D geometry; three blocks alone do not prove absence of congestion. Queue ranks must remain visibly distinct even when scoped NPC soft push applies. Exit traffic leaves toward the opposite side from boarding; whole bodies must clear door sweep before the next boarding phase. Full standard presentation must allow at least 21 distinct exit positions. This layout requirement is not a universal capacity parameter or proof that an arbitrary station works.
+- Logical direction-compatible selection must appear as an orderly physical queue transition, preserve priority of incompatible waiters and avoid crossing solid geometry or unsafely passing other bodies. Apply the scoped own-NPC soft-push decision in [passenger custody](001-3-passenger-custody.decision.trace.md), not a blanket collision exception.
+- V73 coordinates X1–2/Z12 door, X0/Z13 button, Z13 through lane, Z15 queue/Z14 return, negative-X exit wing describe an unrun historical fixture, not general station dimensions.
+
+## Basis
+
+D1 §§10, 13; explicit layout rejection v72 and subsequent V73 NOT_RUN. StationLayout geometry is not itself render or native capacity evidence.
+
+## Consequences
+
+Every queue change has identity, order, reservation and physical movement consequences. Reserve a place and queue order per trip; cancellation releases that trip’s reservation without permitting duplicate boarding or overbooking. This does not release actual body custody or a safety reservation before physical clearance. The generic business queue stress and admission rules belong to [people](../people/001-people.trace.md).
+
+## Review Conditions
+
+The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+
+## References
+
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 358–363.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 413–415.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 449–451.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 531–535.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 413–415.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 451–452.
+
+---
+
+# Continuity Integrity
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: [001-transport.trace.md](001-transport.trace.md)
+  - Value: iIEYQ3Qgv4pu-CEVvDGq6Yc21LvppQ4AGl3mVDxdXVU
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: self
+  - Value: p95jhZ6e9euNhBc102aoHD-vp9-JJtCCz55Flipgyxc

@@ -1,0 +1,64 @@
+# Continuity Context
+
+- Envelope Schema: [tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)
+- Parent
+  - Parent Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
+  - Created At: 2026-12-03 14:00:10
+  - Trace: [001-transport.trace.md](001-transport.trace.md)
+  - Origin:
+    - [relative](001-transport.trace.md)
+- Current
+  - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
+  - Created At: 2026-12-03 20:08:12
+  - Authors: Forge (ChatGPT)
+  - Why: Restore exact inherited source details during semantic review; independent acceptance pending.
+  - Summary: Safe transport maintenance and builder access
+  - Status: ready/local
+
+---
+
+# Safe transport maintenance and builder access
+
+This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
+
+## Decision
+
+- State: inherited rule; migration candidate
+- Subject: Safe transport maintenance and builder access
+
+- Registered moving bearing car blocks can be protected while system-owned. Real station buttons, doors, fixed shaft walls remain destructible. Missing button stops its call, missing door stops station, damaged shaft blocks dependent traffic. Never send occupied cars into unsafe volume or leave riders unsupported. No general auto-respawn; maintenance has budget, actual repairer and revision/lease proof. Real player/world edits are primary damage source; random wear not implicitly included.
+- Disable is distinct from room/lease termination. Prevent new calls, drain riders onto safe landings, park and only then allow a requested limited construction lease, safe door opening and work. Builder access requires actual clearance and valid work space; no timer teleport or flight bypass. On completion/interruption/death, exit and verify openings/occupancy before service reopens; avoid permanent lease or unsafe restart. An authorized temporary construction opening is not damage or identity retirement. Preserve shaft and car identity. Pending older floor/roof orders cannot occupy registered transit openings.
+- Evacuees, escorts and pursuing guards use the same commissioned connections and policy priorities. In a chase a guard and suspect may share queue/car; no arrest/shooting during boarding or ride, resume after safe exit. If full, wait and possibly lose contact. Evacuation service elevator access includes everyone with staff priority; escort eligibility must prevent trapping guards/prisoners. Detailed incident rules belong to security.
+- Ordinary block mining protection is not proof against explosions, piston, foreign writes or unload. Test these separately before broad safety acceptance.
+
+- Affected waiting trips replan against actual available service or remain explicitly paused. Manual opening for construction requires explicit service disable, safe drained/parked state and acknowledged work-access locks; no manual override of rider custody.
+
+## Basis
+
+D1 §§8,10–10.1 and §6.3. A1.12 defines general resource and operation discipline. The full legitimate shaft-work sequence belongs to later M1.4, not a competing M1.2 engine.
+
+## Consequences
+
+Safety fences and lease ownership must survive missing body or timeout until actual release can be proven; related [architecture](../architecture/001-3-physical-resources.decision.trace.md).
+
+## Review Conditions
+
+The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+
+## References
+
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 391–391.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 423–431.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 453–456.
+
+---
+
+# Continuity Integrity
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: [001-transport.trace.md](001-transport.trace.md)
+  - Value: iIEYQ3Qgv4pu-CEVvDGq6Yc21LvppQ4AGl3mVDxdXVU
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: self
+  - Value: y9zcIQgoDs2F44AMJ7o9on7h5uSAttHlf4of7uUGnts

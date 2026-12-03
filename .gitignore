@@ -1,0 +1,31 @@
+# The only intended generated-output root; remove with scripts/clean.py.
+/dist/
+# Fail-safe exclusions for legacy or IDE/tool-generated output until routing is verified.
+**/build/
+**/out/
+**/target/
+**/.gradle/
+**/.cache/
+**/.idea/
+**/.DS_Store
+**/Thumbs.db
+**/__pycache__/
+*.py[cod]
+*.class
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+*.log
+*.tmp
+**/run/
+**/runs/
+**/runClient/
+**/runServer/
+**/crash-reports/
+**/hs_err_pid*.log
+# Local Tiinex/tool session state; semantic .topics remains tracked.
+/.tiinex/
+.env
+.env.*
+!.env.example
+# Do not blanket-ignore ZIPs or evidence/; preserved raw evidence is deliberate source material.
+*.zip

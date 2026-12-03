@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Clean generated output (dist)",
+      "type": "process",
+      "command": "python3",
+      "args": ["${workspaceFolder}/scripts/clean.py"],
+      "windows": { "command": "py", "args": ["-3", "${workspaceFolder}/scripts/clean.py"] },
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

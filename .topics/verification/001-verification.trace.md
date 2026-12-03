@@ -1,0 +1,44 @@
+# Continuity Context
+
+- Envelope Schema: [tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)
+- Parent
+  - Parent Schema: [tiinex.project.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/coordination/project/tiinex.project.v1.schema.md)
+  - Created At: 2026-12-03 13:38:29
+  - Trace: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
+  - Origin:
+    - [relative](../001-sim-block-tower.project.trace.md)
+- Current
+  - Current Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
+  - Created At: 2026-12-03 13:47:16
+  - Authors: Forge (ChatGPT)
+  - Why: Consolidate durable verification or repository semantics without beginning product implementation.
+  - Summary: Verification
+  - Status: ready/local
+
+---
+
+# Verification
+
+## Current Read
+
+Verification answers specific questions about the product and protects the meaning of earlier evidence. A single main production source tree serves multiple bounded test packages. Native integration runs, local API models, JVM suites and human play acceptance are different levels. A prior PASS is reusable within the exact verified behavior and assumptions; it is not evidence for a wider scope. A failed result, including a bad oracle, may be the most important regression recipe.
+
+## Design Direction
+
+Locate the applicable requirement, architecture, existing owner, historical source and positive/negative evidence before implementing or ordering a run. Keep Evidence linked to the domain and exact source and raw material; store new raw exports with source provenance and re-usable findings rather than create a separate production fork or changelog. Reconcile results against the actual proof, not terminal wording. [Test discipline](001-1-test-discipline.decision.trace.md) defines the standing method. The [migration acceptance gate](001-2-migration-acceptance.condition.trace.md) is not a Task; it prevents premature implementation.
+
+## Maintenance Boundary
+
+This Topic owns shared verification discipline. Domain-specific behavior and accepted scope are not redefined here. The exact frozen [baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) carries raw archives, source snapshots, audit code and historical indexes, including positive and negative outcomes. A package integrity check alone is not a runtime test. Domain Evidence may be relocated to its natural subject when that branch has been migrated, with qualified references preserved.
+
+---
+
+# Continuity Integrity
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
+  - Value: BoH5NaZSPXlg5S971etqNr9-MosnDnG9_8cIQ1TaMuM
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: self
+  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc

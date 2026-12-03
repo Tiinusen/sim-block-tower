@@ -1,0 +1,82 @@
+archive_member,start_line,end_line,source_characters,first_line_excerpt,audit_disposition
+DOKUMENTATION/BEVIS-OCH-BESLUT.md,65,66,69,"## 5. M1.2 – faktisk NPC, scaffold och hiss: vad proven redan avgjort","blank, heading or separator; no independent operative clause"
+DOKUMENTATION/BEVIS-OCH-BESLUT.md,95,97,55,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/BEVIS-OCH-BESLUT.md,115,115,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,34,34,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,136,136,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,191,192,54,## Del II – Bygg ett torn som faktiskt går att använda,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,236,236,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,264,264,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,290,290,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,306,306,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,320,320,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,352,354,39,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,372,372,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,383,384,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,386,386,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,388,388,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,411,412,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,416,416,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,422,422,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,432,432,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,436,438,64,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,442,444,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,448,448,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,457,457,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,459,462,43,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,494,494,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,518,518,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,719,720,49,"## 17. Säkerhet, panik, incidenter och evakuering","blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,866,866,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,868,868,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,880,880,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,888,888,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,915,915,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,937,938,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,944,944,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,977,978,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,998,998,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,1042,1043,59,"## Del IV – Multiplayer, tekniska garantier och godkännande","blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,1993,1993,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,2005,2005,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,2009,2009,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,2024,2024,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,2026,2026,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,2030,2030,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,2032,2032,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,2042,2042,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,2044,2044,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,2046,2046,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,2050,2050,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/HUVUDKRAV.md,2054,2054,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/IMPLEMENTATION.md,41,41,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/IMPLEMENTATION.md,47,47,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/IMPLEMENTATION.md,57,57,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/IMPLEMENTATION.md,73,73,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/IMPLEMENTATION.md,77,77,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/IMPLEMENTATION.md,79,79,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/IMPLEMENTATION.md,81,83,44,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/SPARBARHET/K1-14-OMSTARTSFALL.csv,1,15,11228,D1Failure;Kalla;Partition;SafeResumeCondition;NeverAcceptAsProof;OpenRuntimeGate;work_package;current_source_paths;current_JVM_evidence;remaining_and_exit;acceptance;plan_scope_not,preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+DOKUMENTATION/SPARBARHET/K1-26-SPELKEDJOR.csv,1,27,18343,OriginalFlowId;Kalla;DomainOwner;ReceiptOrStateBoundary;FailureIsolation;OpenContractQuestion;BeforeFreezeImportance;work_package;current_source_paths;current_JVM_evidence;remainin,preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+DOKUMENTATION/SPARBARHET/K1-A1.12-KAPITEL.csv,1,17,14571,heading;source_span;work_package;current_source_paths;current_JVM_evidence;remaining_and_exit;status;plan_scope_note,preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+DOKUMENTATION/SPARBARHET/K1-D1-22-ACCEPTANS.csv,1,15,13389,original_id;source_line;original_text;work_package;current_source_paths;current_JVM_evidence;related_flow_gap;status;plan_scope_note,preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+DOKUMENTATION/SPARBARHET/K1-D1-22-TILLAGGSFALL.csv,1,21,27030,source_line;original_text;work_package;current_source_paths;current_JVM_evidence;related_flow_gap;status;plan_scope_note,preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+DOKUMENTATION/SPARBARHET/K1-D1-23-DETALJFRAGOR.csv,1,9,8629,original_id;source_line;original_text;work_package;current_source_paths;current_JVM_evidence;related_flow_gap;status;plan_scope_note,preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+DOKUMENTATION/SPARBARHET/K1-D1-KRAVRUBRIKER.csv,1,113,78560,source_line;level;source_heading;proposed_single_owner;architecture_sections;implementation_gate;audit_status;D1_current_span;K1_status;work_package;current_source_paths;current_JV,preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+DOKUMENTATION/SPARBARHET/api-tidsankare.csv,1,244,45257,"archive,source,line,text",preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+DOKUMENTATION/SPARBARHET/historik-medlemsindex.csv,1,8257,4268571,"original_archive_sha256,original_archive_name,member_path,member_sha256,bytes,vault_path,nested_entry,member_in_nested_bundle,storage_now,legacy_vault_path,legacy_nested_entry,lega",preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+DOKUMENTATION/SPARBARHET/historik-originalindex.csv,1,102,33352,"part,original_name,sha256,bytes,storage,vault_path,nested_entry,file_members,raw_zip_refs,legacy_storage,legacy_vault_path,legacy_nested_entry",preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+DOKUMENTATION/SPARBARHET/historik-uppladdningshashar.csv,1,4,283,"original_upload,sha256,bytes",preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+DOKUMENTATION/SPARBARHET/historik-versionsindex.csv,1,84,39170,"part,archive,sha256,main_java_files,instruction_path,instruction_intro",preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+DOKUMENTATION/TEKNISK-DESIGN.md,93,93,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/TEKNISK-DESIGN.md,261,264,3,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/TEKNISK-DESIGN.md,327,327,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/TEKNISK-DESIGN.md,369,369,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/TEKNISK-DESIGN.md,377,377,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/TEKNISK-DESIGN.md,395,397,78,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/TEKNISK-DESIGN.md,413,413,0,,"blank, heading or separator; no independent operative clause"
+DOKUMENTATION/UTVECKLINGSPLAN.md,1,2,46,# Aktuell utvecklingsplan och kvalitetsgrindar,"blank, heading or separator; no independent operative clause"
+REFERENSER/EXTERNT-BEVARADE-ARKIV.csv,1,44,9321,"original_baseline,original_path,sha256,bytes,reason",preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/SPARBARHET/A1.2-A3-HISTORISKA-RESULTATRADER.csv,1,387,124180,"archive,sha256,run_id,suite,test,status,verdict,scope,event_file",preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/SPARBARHET/A1.2-SOURCE-REVISION-SHA256.csv,1,13,2087,"version,origin_archive,class_name,bytes,sha256",preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index
+REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/SPARBARHET/A1.2-YTTRE-ARKIV-91-FILER.csv,1,92,13240,"name,bytes,sha256,kind,zip_entries,direct_evidence_archives,java_files,contains_chunk_parity_reference",preserved exact matrix or provenance index; see source-section-inventory and legacy-matrix-review-index

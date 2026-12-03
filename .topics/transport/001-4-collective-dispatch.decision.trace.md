@@ -1,0 +1,64 @@
+# Continuity Context
+
+- Envelope Schema: [tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)
+- Parent
+  - Parent Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
+  - Created At: 2026-12-03 14:00:10
+  - Trace: [001-transport.trace.md](001-transport.trace.md)
+  - Origin:
+    - [relative](001-transport.trace.md)
+- Current
+  - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
+  - Created At: 2026-12-03 14:00:16
+  - Authors: Forge (ChatGPT)
+  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Summary: Directional collective dispatch and intermediate exchange
+  - Status: ready/local
+
+---
+
+# Directional collective dispatch and intermediate exchange
+
+This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
+
+## Decision
+
+- State: inherited rule; migration candidate
+- Subject: Directional collective dispatch and intermediate exchange
+
+- Fleet alone owns ticket/seat, stop plan, capacity, routing direction and service lifecycle; physical adapter reports idempotent ACK/BLOCKED for a unique action, never reorders or issues alternate routes. Building, Security and Movement request services without competing for the rider.
+- Along current direction, stop at a commissioned intermediate floor to discharge only riders whose destination matches; others retain their places, identity and destination. Admit compatible waiting NPCs and players if capacity permits. A door session must support one off + one on, and concurrent doors if body sweeps and exit priority allow. A full car skips new boarding; it does not reverse simply because full. Normally maintain direction with remaining riders or compatible commitments ahead.
+- Direction-incompatible waiters must not automatically block compatible service behind them; age/FIFO within direction, bypass geometry and preservation of old priority are a candidate policy, not a fixed algorithm. Reversal, fairness, bounded wait, SCAN/LOOK, Local/Express-to-Top/Bottom and timing remain policy questions. Test frozen random traffic at 15–30 floors and genuine co-passengers; logical PASS is insufficient for physical acceptance.
+- Dispatch, logical queue order and exclusive docking must not form a wait cycle: a later group cannot lock a dock while an earlier body blocks its entrance. Unreasonably long lack of genuine progress yields diagnosable safe wait/failure and a recovery path, not unbounded silent deadlock.
+
+## Basis
+
+D1 §10–10.1. Older A3 LiftKernel/FleetDispatcher names express logical ownership rather than a mandate for a new parallel engine.
+
+## Consequences
+
+M1.2 needs representative intermediate exchange and common physical profile compatibility. Full optimized dispatch and configuration breadth are not inferred from this requirement or one test run.
+
+## Review Conditions
+
+The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+
+## References
+
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 367–369.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 407–409.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 439–439.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 445–445.
+- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 451–452.
+
+---
+
+# Continuity Integrity
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: [001-transport.trace.md](001-transport.trace.md)
+  - Value: iIEYQ3Qgv4pu-CEVvDGq6Yc21LvppQ4AGl3mVDxdXVU
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: self
+  - Value: nJk2SGjYO9-oM10iAxD7TzPEe_81G0nQ2NUNehRljeQ

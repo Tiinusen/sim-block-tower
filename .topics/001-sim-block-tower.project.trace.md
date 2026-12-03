@@ -3,10 +3,10 @@
 - Envelope Schema: [tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)
 - Current
   - Current Schema: [tiinex.project.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/coordination/project/tiinex.project.v1.schema.md)
-  - Created At: 2026-12-03 13:03:25
-  - Authors: ChatGPT
-  - Why: Adoptera befintligt projekt från synlig konversation och bevarad I0.18zk-baslinje utan att ändra normkrav.
-  - Summary: SimBlockTower – första avgränsade kontinuitetsingång
+  - Created At: 2026-12-03 13:38:29
+  - Authors: Forge (ChatGPT)
+  - Why: Translate the current project representation, repair moved source references, and preserve the operator-approved migration boundary without changing game rules.
+  - Summary: SimBlockTower
   - Status: ready/local
 
 ---
@@ -15,33 +15,33 @@
 
 ## Project Identity
 
-- Description: SimBlockTower är ett Minecraft-modprojekt för en sammanhängande tornsimulering inspirerad av SimTower. Spelaren leder tornet och befinner sig själv fysiskt i simuleringen.
-- Boundary: Denna Project-artefakt etablerar en läsbar Tiinex-ingång till det redan pågående projektet. Den ersätter inte D1, A1.12 eller tidigare beslut och gör inte en ny produktvision normativ. Tower Havoc är en strukturell förebild, inte en källa till SimBlockTowers spelregler.
+- Description: A Minecraft mod implementing a coherent tower-management simulation inspired primarily by SimTower. The player manages a tower and participates physically in the same three-dimensional simulated world.
+- Boundary: One existing game project, not a new proof of concept or architecture phase. The product vision and established rules are inherited from D1 and later explicit owner decisions. Tower Havoc supplies structural inspiration only, not game rules.
 
 ## Project Purpose And Scope
 
-- Description: Färdigställ en spelbar, sammanhängande och vidareutvecklingsbar produkt där byggande, människor, resor, verksamheter, tillträde, tid, ekonomi och progression påverkar varandra. Verkliga kroppar och fysisk Minecraft-interaktion ska samverka med beständiga logiska tillstånd.
-- Boundary: Bevara gällande normativa krav och fungerande arkitektur; återanvänd tidigare tekniska lärdomar innan ny implementation. Ingen ny generell PoC eller arkitekturfas. Tiinex ska ge produktägaren återvunnen överblick utan konkurrerande dokumentationsauktoritet. Den fullständiga semantiska migreringen av befintliga dokument är ännu inte utförd.
+- Description: Deliver a playable, cohesive and maintainable product in which building, people, travel, businesses, access, time, economy and progression interact. Real bodies and Minecraft interactions coexist with durable logical state. The goal is legitimate gameplay and observable cause and effect, not merely isolated technical passes.
+- Boundary: Preserve all normative rules, technical contracts and applicable historical learning while extracting their current meaning into linked, English Tiinex artifacts. Until complete semantic coverage has been independently reviewed and accepted, the frozen D1 and A1.12 remain the governing legacy sources; candidate artifacts do not supersede them. No actual product implementation may begin before that review. The eventual active semantic model must not require parallel maintenance of the legacy documents.
 
 ## Parties And Resources
 
-- Relevant Parties: Produktägaren ansvarar för spelvision, regler, balans, upplevd kvalitet och mänsklig acceptans samt faktiska Minecraft-körningar när det behövs. Assistenten har i den synliga konversationen fått tekniskt utvecklingsansvar för arkitektur, implementation, verifiering, planering, dokumentation och kontinuitet. Detta är inte en formell Tiinex Role-tilldelning eller en routad Handoff.
-- Relevant Resources: [I0.18zk – KOMPLETT](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip), SHA-256 `1a86a8110c301cd0b417ad82bc853a13892036b51b4d2406a5580b5da1accb1f`, 61 325 606 byte, 669 poster, CRC kontrollerad vid adoption. Arkivet innehåller styrande D1 (`DOKUMENTATION/HUVUDKRAV.md`), A1.12 (`DOKUMENTATION/TEKNISK-DESIGN.md`), aktuell implementation, plan, bevis/kunskapsbank, kod, historiska referenser och råevidens. [Föregående assistents godkända grounding-review](../../sources/adoption/grounding-review.md) är ett bevarat överlämningsunderlag, inte självständig native-evidens. [Tower Havoc](https://github.com/Tiinusen/boardgame-tower-havoc) som orienterande strukturell referens; dess aktuella mutable repository-länk utgör inte en normativ eller kvalificerad Parent.
+- Relevant Parties: [Sigma](roles/001-1-sigma.role.trace.md) supplies product vision, priorities, balance, real play observations and human acceptance; [Forge](roles/001-2-forge.role.trace.md) owns technical architecture, development, verification, integration, planning and continuity within the approved boundary. Role identity is separate from holder assignment.
+- Relevant Resources: [I0.18zk complete baseline](../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip), SHA-256 `1a86a8110c301cd0b417ad82bc853a13892036b51b4d2406a5580b5da1accb1f`, 61,325,606 bytes, 669 members. Includes D1 (`DOKUMENTATION/HUVUDKRAV.md`), A1.12 (`DOKUMENTATION/TEKNISK-DESIGN.md`), implementation, development plan, knowledge bank, traceability, active source, raw evidence and historical references. [Prior assistant's grounding review](../sources/adoption/grounding-review.md) records accepted technical takeover, not independent native evidence. [Tower Havoc](https://github.com/Tiinusen/boardgame-tower-havoc) is an orientation reference, not normative or a Parent.
 
 ## Coordination State
 
-- Description: I0.18zk är senast levererade kompletta produktionsbaslinje. Övertagandets audit har granskats och godkänts av föregående assistent i bifogat underlag; ingen ny generell grounding beställdes. Inga efterföljande kodändringar eller väntande manuella tester har rapporterats. M1.1 är accepterad; M1.2 aktiv. Den senaste prestandaoptimeringen och delade scaffoldstöd/golvövertagande har lokal PASS, inte native-acceptans. ZJ:s blandade STANDARD-kapacitet (20 NPC + en spelare) och återupptagning av blockerad operation har avgränsad native PASS enligt bevarad evidens.
-- Boundary: Föregående audit rapporterade riktade lokala kontroller och oberoende ZJ-granskning; denna adoption har endast nykontrollerat baslinjens ZIP-byte/CRC och Tiinex-orienteringen. Inget nytt native-test eller fullständigt testresultat påstås. Källa, evidens, acceptans och plan måste fortsatt skiljas åt. Den lokala Tiinex-kopian är inte publicerad; det inkommande paketet var pointerless.
+- Description: I0.18zk is the last delivered complete baseline. The technical takeover was approved by the previous assistant. M1.1 is accepted within its verified scope; M1.2 remains open. ZJ's mixed STANDARD capacity (20 NPCs plus one player) and resumption of the same blocked operation have scoped native PASS. ZK's transport cadence and shared scaffold/floor takeover have local PASS only. No pending manual test or later production code change is reported. Current authorized work is semantic migration and repository preparation; implementation is gated on review.
+- Boundary: The original adoption verified the ZIP and targeted historical controls; no new native run or full regression is claimed by this migration. Source, requirement, design, implementation, evidence and acceptance are distinct. Do not infer publication, formal Handoff, full M1.2 acceptance or currentness solely from carriage. No Task or work subtree is to be authored until semantic migration is complete and approved. Preserve exact baseline and earlier evidence pending verified reduction.
 
 ## Milestones And Outcomes
 
-- Description: M1 spelbar grundkedja: M1.1 runtime/fysisk grund accepterad; M1.2 kropp, rörelse, transport och byggaråtkomst aktiv; M1.3 fysisk ekonomi och nycklar; M1.4 legitim byggkedja; M1.5 sammanhängande verksamhet. Därefter M2 generell chunkkontinuitet, M3 spelbredd, M4 robusthet och slutacceptans.
-- Boundary: M1.2 ska stänga gemensam fysisk transportmekanik inklusive flera spelare/NPC, representativt mellanvåningsutbyte, normal lokal recovery, representativ profilkompatibilitet, scaffold och kadens. Full byggkedja tillhör M1.4, generell chunkparitet M2, full variantkatalog M3, extrema robusthetsfall M4. Detta är teknisk planeringsavgränsning godkänd i grounding-review, inte ändrade produktkrav. Nästa arbetsområde är samlad transport/recovery, inte ytterligare generell grounding.
+- Description: Retain the accepted planning order as project context, not active Tasks: M1 playable foundation chain (M1.1 runtime/physical base accepted; M1.2 body, movement, transport and builder access open; M1.3 physical economy and keys; M1.4 legitimate construction; M1.5 coherent business operation), M2 general chunk continuity, M3 breadth of gameplay, M4 robustness and final acceptance.
+- Boundary: M1.2 covers common physical transport mechanics, multiple players and NPCs, representative intermediate-floor exchange, ordinary local recovery, representative profile compatibility, scaffold and cadence. Full construction belongs to M1.4, general chunk parity to M2, full variant catalogue to M3, extreme robustness to M4. This is the approved technical planning distinction, not a relaxation of rules. After migration approval, organize current epics/milestones and their bounded Tasks under `work/` with direct or transitive Project ancestry. Consolidate finished work through qualified reduction; do not make a directory for every Task.
 
 ## Interpretation Limits
 
-- Does Not Prove: komplett produkt, godkänd M1.2, aktuell native-prestanda, allmän chunkkontinuitet, full historisk reproduktion eller att alla normativa krav migrerats.
-- Must Not Be Treated As: ersättning för D1/A1.12, formell Role- eller Handoff-auktoritet, användarens slutacceptans av en ny spelregel, tillstånd till remote mutation eller bevis för att alla åtta historiska delarkiv ingår. De gamla delarkiven är externa vid denna checkpoint; den exakta aktuella kompletta baslinjen med dess lokala referenser bevaras i detta Workspace. Externa historiska original måste hämtas vid konkret behov.
+- Does Not Prove: Full migration coverage, completed product, M1.2 acceptance, native ZK performance, general chunk continuity, full historical reproduction, or human acceptance of newly proposed changes.
+- Must Not Be Treated As: Replacement of D1/A1.12 before verified migration, permanent holder assignment, permission to implement before the review gate, remote mutation or publication authorization, or proof that all eight historical part archives are embedded. External originals must be recovered by exact reference when needed.
 
 ---
 
@@ -49,4 +49,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: _acHoTgbi09qrTAD2bjId95FQxGNLahKUOyGG_7I_Oc
+  - Value: BoH5NaZSPXlg5S971etqNr9-MosnDnG9_8cIQ1TaMuM
