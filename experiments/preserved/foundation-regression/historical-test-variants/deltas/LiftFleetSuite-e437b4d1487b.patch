@@ -1,0 +1,35 @@
+--- a/LiftFleetSuite.java
++++ b/LiftFleetSuite.java
+@@ -340,31 +340,8 @@
+         try(var r=new SimulationRoot(new FileJournal(checkpoint))){ok(r.lifts.activeTickets()==0,"mixed terminal replay drains tickets");}
+         pass("mixed player/NPC FIFO, shared capacity, explicit physical proof, no synthetic NPC, checkpoint and stale cancellation");
+     }
+-    private static void demandDwell()throws Exception{
+-        try(var h=new Harness(new FoundationSuite.Disk())){
+-            h.setupTower(1,4);h.setupService(1,10,20,Profile.STANDARD,1,0,1,2,3);
+-            var one=h.rider(201,10,0,2,OFF);var two=h.rider(202,10,0,3,OFF);var reverse=h.rider(203,10,2,0,OFF);
+-            var ports=new com.simblocktower.foundation.lift.LiftStepper.Ports((p,t)->Optional.of(id(10)),ACCESS,OFF);
+-            var denied=new com.simblocktower.foundation.lift.LiftStepper.Ports((p,t)->Optional.of(id(10)),ACCESS,DENY);
+-            h.dispatch(20,OFF);h.open(20,OFF);long due=h.car(20).due();long seq=h.r.sequence();
+-            ok(h.run(()->h.r.liftStepper.planCar(id(20),denied)).outcome()==Outcome.WAITING&&h.car(20).phase()==Phase.BOARD&&h.r.sequence()==seq,"compatible unready head retains window, no event");
+-            var offers=h.offer(20,OFF);ok(offers.size()==1&&offers.getFirst().person().equals(one.person()),"same FIFO head offered");
+-            ok(h.run(()->h.r.liftStepper.planCar(id(20),denied)).outcome()==Outcome.BLOCKED&&h.car(20).phase()==Phase.BOARD,"unresolved offer cannot early-close");
+-            h.board(20,offers,OFF);ok(h.r.calendar.state().orElseThrow().cursor()<due,"still before configured deadline");
+-            h.progressed(h.run(()->h.r.liftStepper.planCar(id(20),ports)));
+-            ok(h.car(20).phase()==Phase.CLOSING&&h.r.lifts.ticket(two.person()).orElseThrow().state()==TicketState.WAITING,"full car closes before deadline, retains waiting FIFO");
+-            ok(h.run(()->h.r.liftStepper.planCar(id(20),denied)).outcome()==Outcome.BLOCKED&&h.car(20).phase()==Phase.CLOSING,"early-close still requires actual sweep proof");
+-            h.progressed(h.run(()->h.r.liftStepper.planCar(id(20),ports)));h.dispatch(20,OFF);h.arrive(20,OFF);h.open(20,OFF);
+-            ok(h.car(20).station().equals(node(10,2))&&h.r.lifts.ticket(one.person()).isEmpty(),"original arrival");
+-            ok(h.r.lifts.ticket(reverse.person()).orElseThrow().state()==TicketState.WAITING,"opposite direction remains waiting");
+-            long reverseDue=h.car(20).due();
+-            h.progressed(h.run(()->h.r.liftStepper.planCar(id(20),ports)));
+-            ok(h.car(20).phase()==Phase.CLOSING&&h.r.calendar.state().orElseThrow().cursor()<reverseDue,"opposite-only demand closes settled window");
+-        }
+-        pass("demand-settled boarding: unready head, unresolved offer, full capacity, opposite direction, physical close proof");
+-    }
+     public static void main(String[] args)throws Exception{
+-        Path dir=Files.createTempDirectory("sbt-lift-");try{if(args.length==1&&args[0].equals("demand-dwell")){demandDwell();}else{directional(dir);physicalAndCancel();expressAndIsolation();faultAndRepair(dir);exitFailure(false);exitFailure(true);windowAndMigration(dir);delayedAck(dir);readyPrefix();trafficSeeds();mixedPlayerCustody(dir);demandDwell();}}
++        Path dir=Files.createTempDirectory("sbt-lift-");try{directional(dir);physicalAndCancel();expressAndIsolation();faultAndRepair(dir);exitFailure(false);exitFailure(true);windowAndMigration(dir);delayedAck(dir);readyPrefix();trafficSeeds();mixedPlayerCustody(dir);}
+         finally{try(var paths=Files.walk(dir)){for(Path p:paths.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}
+         System.out.printf("LIFT_FLEET_JVM_PASS %d checks / %d groups%n",checks,groups);
+     }

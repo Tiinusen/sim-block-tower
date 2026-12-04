@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:notice",
+  "title": "SimBlockTower · Shell",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "This shell section is complete. Move the tool to another face."
+  },
+  "action": {
+    "label": "Close"
+  }
+}

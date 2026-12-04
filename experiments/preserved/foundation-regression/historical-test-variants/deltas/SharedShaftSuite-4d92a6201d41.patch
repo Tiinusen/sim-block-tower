@@ -1,0 +1,180 @@
+--- a/SharedShaftSuite.java
++++ b/SharedShaftSuite.java
+@@ -186,40 +186,6 @@
+         }
+         pass("exact shaft-work mandate, collision with active sweep, independent travel, world mutation guard, checkpoint rejoin and clearance");
+     }
+-    private static void managedStationWork(Path dir)throws Exception{
+-        Path file=dir.resolve("managed"),cp=dir.resolve("managed-cp");var cell=new CellKey("world",41,79,1);var region=new Box("world",40,79,0,44,84,4);var op=new OperationId(id(8100));WorkPermit permit;
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(file))){
+-            setup(h,1,8,2,0,7);arm(h,1,0);arm(h,1,1);
+-            request(h,1,1,0,6);dispatch(h,1,0);open(h,1,0);board(h,1,0,offer(h,1,0));close(h,1,0);
+-            long seq=h.r.sequence();
+-            ok(h.run(()->h.r.lifts.planBeginStationWork(0,service(1),node(1,3),op,cell,region,p->true)).isEmpty(),"cannot close station across already promised ride before departure");
+-            ok(h.r.sequence()==seq&&h.r.lifts.health(service(1),node(1,3)).condition()==LiftHealth.Condition.READY,"failed access does not disable station or write journal");
+-            dispatch(h,1,0);arrive(h,1,0);open(h,1,0);close(h,1,0);
+-            ok(h.r.lifts.ticket(person(1)).isEmpty(),"promised rider drains normally");
+-            ok(h.run(()->h.r.lifts.planBeginStationWork(0,service(1),node(1,3),op,cell,region,p->false)).isEmpty(),"missing entry evidence");
+-            long before=h.r.sequence();permit=h.run(()->h.r.lifts.planBeginStationWork(0,service(1),node(1,3),op,cell,region,p->true)).orElseThrow();
+-            ok(h.r.sequence()==before+1&&permit.stationManaged()&&h.r.lifts.health(service(1),node(1,3)).condition()==LiftHealth.Condition.PLANNED_DISABLED,"one durable frame for disable and exact permit");
+-            ok(h.r.lifts.allowsWrite(op,tower(1),cell)&&!h.r.lifts.allowsWrite(new OperationId(id(8101)),tower(1),cell),"only original operation allowed");
+-            ok(!h.run(()->h.r.lifts.planReleaseWork(permit,p->true)),"cannot bypass managed completion");
+-            h.reject(()->h.r.lifts.planHealth(service(1),node(1,3),1,LiftHealth.Condition.READY,"early",(a,b,c)->true));
+-            ok(!h.run(()->h.r.lifts.planFinishStationWork(permit,p->false,p->true)),"no release without clearance");
+-            ok(!h.run(()->h.r.lifts.planFinishStationWork(permit,p->true,p->false)),"no reopen without restored physical proof");
+-            request(h,2,1,7,5);arm(h,1,1);dispatch(h,1,1);open(h,1,1);board(h,1,1,offer(h,1,1));close(h,1,1);dispatch(h,1,1);arrive(h,1,1);open(h,1,1);close(h,1,1);
+-            ok(h.r.people.require(person(2)).anchor().equals(node(1,5)),"disjoint trip completes while exact permit held");
+-            request(h,3,1,0,4);arm(h,1,0);arm(h,1,1);
+-            ok(h.run(()->h.r.lifts.planDispatch(action(h,1,1),ACCESS,OFF)).outcome()!=Outcome.PROGRESSED&&h.r.lifts.ticket(person(3)).orElseThrow().state()==TicketState.WAITING,"new crossing ticket waits before boarding");
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(file))){ok(r.lifts.workPermit(op).orElseThrow().equals(permit)&&!r.lifts.allowsWrite(op,tower(1),cell),"managed scope persists; physical grant unarmed");r.exportCheckpoint(cp);}
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(cp))){
+-            ok(h.r.lifts.managedWorkAt(cell).orElseThrow().equals(permit),"checkpoint keeps managed origin");
+-            ok(h.run(()->h.r.lifts.planReconcileWork(permit,p->true)),"fresh work rearm");
+-            long before=h.r.sequence();ok(h.run(()->h.r.lifts.planFinishStationWork(permit,p->true,p->true)),"verified clearance and restoration release");
+-            ok(h.r.sequence()==before+1&&h.r.lifts.health(service(1),node(1,3)).condition()==LiftHealth.Condition.READY&&h.r.lifts.managedWorkAt(cell).isEmpty(),"atomic reopen and release");
+-            arm(h,1,1);dispatch(h,1,1);arrive(h,1,1);open(h,1,1);board(h,1,1,offer(h,1,1));close(h,1,1);dispatch(h,1,1);arrive(h,1,1);open(h,1,1);close(h,1,1);
+-            ok(h.r.people.require(person(3)).anchor().equals(node(1,4)),"same waiting ticket completes after work release");
+-        }
+-        pass("managed station closure: preserve promises, no durable wait, atomic grant/release, disjoint traffic and original rider resumes");
+-    }
+     private static void buildGuard(Path dir)throws Exception{
+         try(var h=new BusinessEconomySuite.H(new FileJournal(dir.resolve("build-guard")))){
+             setup(h,1,5,2,0);setup(h,2,5,2,0);
+@@ -339,135 +305,5 @@
+         }
+         pass("dynamic shared-shaft demand in eight waves with local arrival denial and observation invalidation");
+     }
+-    private static void physicalGeometry(Path dir)throws Exception{
+-        var palette=new CabinGeometry.Palette("iron","iron","glass");
+-        for(var axis:Axis.values())for(var profile:Profile.values()){
+-            int width=switch(profile){case SERVICE->3;case STANDARD->4;case EXPRESS->5;};
+-            var s=new Service(id(501),tower(1),profile,4,1,6,List.of(new Station(node(1,0),64),new Station(node(1,1),74)));
+-            var l=new Layout("world",40,0,axis,width,5,VerticalReference.STANDING_FEET);
+-            var shape=CabinGeometry.shape(s,l,new CabinGeometry.Pose(64,8),true,palette);
+-            ok(shape.cells().size()==20*(width-2)&&shape.volume().minY()==63&&shape.volume().maxY()==68,"deck/roof from feet, moving width");
+-            ok(shape.cells().values().stream().filter("iron"::equals).count()==8L*(width-2)&&shape.cells().values().stream().filter("glass"::equals).count()==3L*(width-2),"deck roof and open dock end");
+-            ok(shape.cells().keySet().stream().allMatch(l.dock(64)::contains),"dock covers real deck and roof");
+-            for(boolean up:List.of(true,false)){
+-                int from=up?64:74,to=up?74:64;
+-                var c=new Car(car(1,0),s.id(),node(1,up?0:1),node(1,up?1:0),up?Direction.UP:Direction.DOWN,Phase.MOVING,1,0);
+-                var pose=new CabinGeometry.Pose(from,8);int steps=0;
+-                var simulated=new HashMap<CellKey,String>(CabinGeometry.shape(s,l,pose,true,palette).cells());
+-                while(true){var next=CabinGeometry.step(s,l,c,pose,palette);if(next.isEmpty())break;var step=next.orElseThrow();
+-                    ok(step.expected().keySet().equals(step.target().keySet())&&step.expected().entrySet().stream().allMatch(e->simulated.getOrDefault(e.getKey(),"air").equals(e.getValue())),"exact union with old-only air and overlap");
+-                    ok(step.expected().keySet().stream().allMatch(l.volume(s)::contains),"full sweep within shaft");
+-                    var n=step.after().pose();ok(Math.abs(n.feetY()-pose.feetY())+Math.abs(n.offset()-pose.offset())==1,"one block per step");
+-                    if(n.feetY()!=pose.feetY())ok(n.offset()==(up?0:4),"vertical travel only own lane");
+-                    simulated.putAll(step.target());pose=n;ok(++steps<=26,"bounded canonical route");
+-                }
+-                ok(pose.equals(new CabinGeometry.Pose(to,8))&&steps==(up?26:18),"complete up/down route to dock");
+-                ok(CabinGeometry.next(s,c,new CabinGeometry.Pose(69,8)).isEmpty(),"no invented mid-shaft dock");
+-            }
+-        }
+-        var file=dir.resolve("physical-layout");var cp=dir.resolve("physical-layout-cp");
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(file))){
+-            setupTower(h,1,3);var s=createService(h,1,3,2);
+-            var l=new Layout("world",40,0,Axis.Z_POS,4,5,VerticalReference.STANDING_FEET);
+-            h.reject(()->h.r.lifts.planRegister(s,car(1,0),node(1,0),new Layout("world",40,0,Axis.Z_POS,3,5,VerticalReference.STANDING_FEET),COMMISSION));
+-            h.run(()->h.r.lifts.planRegister(s,car(1,0),node(1,0),l,COMMISSION));
+-            ok(!h.r.lifts.allowsOrdinaryWrite(new CellKey("world",41,63,8)),"physical deck reserved");
+-            ok(h.r.lifts.allowsOrdinaryWrite(new CellKey("world",41,62,8)),"space below deck not reserved");
+-            arm(h,1,0);request(h,1,1,0,2);dispatch(h,1,0);open(h,1,0);board(h,1,0,offer(h,1,0));close(h,1,0);dispatch(h,1,0);
+-            var pose=new CabinGeometry.Pose(64,8);while(true){var st=CabinGeometry.step(s,l,state(h,1,0),pose,palette);if(st.isEmpty())break;var a=st.orElseThrow();
+-                ok(a.expected().keySet().stream().allMatch(c->h.r.lifts.envelope(car(1,0)).stream().anyMatch(b->b.contains(c))),"actual Fleet envelope includes entire derived next step");pose=a.after().pose();}
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(file))){ok(r.lifts.layout(service(1)).orElseThrow().verticalReference()==VerticalReference.STANDING_FEET,"journal retains explicit feet convention");r.exportCheckpoint(cp);}
+-        try(var r=new SimulationRoot(new FileJournal(cp))){ok(r.lifts.layout(service(1)).orElseThrow().verticalReference()==VerticalReference.STANDING_FEET&&r.lifts.car(car(1,0)).orElseThrow().phase()==Phase.MOVING,"checkpoint retains physical layout and travel");}
+-        pass("standing deck, all profile/axis geometry, canonical up/down step union, real reservation and journal/checkpoint (local model)");
+-    }
+-    /** New group integration, NOT actual native effects. The world model deliberately supplies
+-     * the compare/write result so the real gateway's durable phases and reservations can be audited. */
+-    private static final class GroupModel implements CellGroup.Port{
+-        final FoundationSuite.World world;boolean blocked,refuse,partial;int calls;
+-        GroupModel(FoundationSuite.World world){this.world=world;}
+-        public WorldCellsPort.Observation observe(CellKey key){return world.observe(key);}
+-        public boolean ready(CellGroup group,Map<CellKey,WorldCellsPort.Observation> observed){return !blocked&&observed.size()==group.cells().size();}
+-        public WorldCellsPort.WriteResult compareWrite(CellGroup group,Map<CellKey,WorldCellsPort.Observation> observed){
+-            calls++;if(refuse)return WorldCellsPort.WriteResult.REFUSED_NO_WRITE;
+-            for(var d:group.cells())if(d.changes()){world.blocks.put(d.key(),d.after());world.writes++;if(partial)return WorldCellsPort.WriteResult.UNKNOWN;}
+-            return WorldCellsPort.WriteResult.APPLIED;
+-        }
+-    }
+-    private static final CabinGeometry.Palette GROUP_PALETTE=new CabinGeometry.Palette("iron","stone","glass");
+-    private static void movingGroupFixture(BusinessEconomySuite.H h)throws Exception{
+-        setupTower(h,1,3);var s=createService(h,1,3,2);var l=new Layout("world",40,0,Axis.Z_POS,4,5,VerticalReference.STANDING_FEET);
+-        h.run(()->h.r.lifts.planRegister(s,car(1,0),node(1,0),l,COMMISSION));arm(h,1,0);request(h,1,1,0,2);dispatch(h,1,0);open(h,1,0);board(h,1,0,offer(h,1,0));close(h,1,0);dispatch(h,1,0);
+-        var initial=CabinGeometry.shape(s,l,new CabinGeometry.Pose(64,8),true,GROUP_PALETTE);h.world.blocks.putAll(initial.cells());
+-        var pose=new CabinGeometry.Pose(64,8);var cells=new LinkedHashSet<CellKey>();
+-        while(true){var st=CabinGeometry.step(s,l,state(h,1,0),pose,GROUP_PALETTE);if(st.isEmpty())break;var a=st.orElseThrow();cells.addAll(a.expected().keySet());pose=a.after().pose();}
+-        for(var c:cells)h.run(()->h.r.world.planClaim(c,tower(1),h.world.observe(c).fingerprint(),h.world));
+-    }
+-    private static CellGroup groupAt(BusinessEconomySuite.H h,int y,int z){return h.r.carrierGroup(action(h,1,0),new CabinGeometry.Pose(y,z),GROUP_PALETTE).orElseThrow();}
+-    private static void groupedMotion(Path dir)throws Exception{
+-        var file=dir.resolve("group-motion");var cp=dir.resolve("group-motion-cp");CellGroup first,second,third;
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(file))){
+-            movingGroupFixture(h);var model=new GroupModel(h.world);first=groupAt(h,64,8);
+-            ok(h.r.carrierGroup(action(h,1,0),new CabinGeometry.Pose(64,7),GROUP_PALETTE).isEmpty(),"no jump past unverified preceding step");
+-            var subset=new CellGroup(first.id(),first.tower(),first.subject(),first.revision(),first.session(),first.epoch(),first.command(),first.cells().stream().filter(CellGroup.Delta::changes).toList());
+-            ok(h.run(()->h.r.world.planGroupAdvance(subset,model)).reason().equals("GROUP_AUTHORITY_OR_CELL_BUSY"),"subset cannot authorize partial cabin");
+-            long seq=h.r.sequence();model.blocked=true;for(int i=0;i<20;i++)ok(h.run(()->h.r.world.planGroupAdvance(first,model)).reason().equals("GROUP_PREFLIGHT_WAIT"),"blocked group no durable retry");
+-            ok(h.r.sequence()==seq&&model.calls==0&&h.r.world.group(first.id()).isEmpty(),"no attempt or effect on known wait");
+-            model.blocked=false;ok(h.run(()->h.r.world.planGroupAdvance(first,model)).reason().equals("GROUP_ATTEMPT_DURABLE")&&model.calls==0,"durable attempt before group effect");
+-            ok(first.keys().stream().allMatch(c->h.r.world.activeOperation(c).filter(first.id()::equals).isPresent()),"all affected cells reserved even unchanged");
+-            var changed=first.cells().stream().filter(CellGroup.Delta::changes).findFirst().orElseThrow();
+-            ok(h.run(()->h.r.world.planAudit(changed.key(),h.world)).reason().equals("GROUP_COORDINATOR_REQUIRED"),"ordinary audit cannot split group");
+-            h.world.generation++;ok(h.run(()->h.r.world.planGroupAdvance(first,model)).reason().equals("GROUP_LATE_WAIT_NO_WRITE")&&model.calls==0,"changed generation after attempt ACK no write");
+-            ok(h.run(()->h.r.world.planGroupAdvance(first,model)).reason().equals("GROUP_ATTEMPT_DURABLE"),"same original retry");
+-            model.refuse=true;ok(h.run(()->h.r.world.planGroupAdvance(first,model)).reason().equals("GROUP_REFUSED_NO_WRITE")&&h.world.writes==0,"late adapter denial no effect");
+-            ok(h.run(()->h.r.world.planReleaseUnwrittenGroup(first.id())).code()==Code.ACCEPTED&&first.keys().stream().noneMatch(c->h.r.world.activeOperation(c).isPresent()),"proven unwritten group can release without touching Fleet occupancy");
+-            ok(h.r.lifts.envelope(car(1,0)).size()==3,"release does not surrender Fleet sweep");
+-            model.refuse=false;h.run(()->h.r.world.planGroupAdvance(first,model));
+-            ok(h.run(()->h.r.world.planGroupAdvance(first,model)).code()==Code.COMPLETED,"group commits whole actual readback");
+-            ok(first.cells().stream().allMatch(d->h.r.world.cellState(d.key()).filter(c->c.expected().equals(d.after())&&c.revision()==d.revision()+(d.changes()?1:0)).isPresent()),"exact existing cell revisions updated once");
+-            int writes=h.world.writes;ok(h.run(()->h.r.world.planGroupAdvance(first,model)).reason().equals("GROUP_HISTORICAL_RECEIPT")&&h.world.writes==writes,"historical receipt no replay");
+-            ok(first.keys().stream().noneMatch(c->h.r.world.activeOperation(c).isPresent()),"whole group released after readback ACK");
+-            second=groupAt(h,64,7);h.run(()->h.r.world.planGroupAdvance(second,model));ok(h.run(()->h.r.world.planGroupAdvance(second,model)).code()==Code.COMPLETED,"next exact step allowed");
+-            third=groupAt(h,64,6);h.run(()->h.r.world.planGroupAdvance(third,model));model.partial=true;
+-            ok(h.run(()->h.r.world.planGroupAdvance(third,model)).code()==Code.QUARANTINED,"partial effect quarantines whole group");
+-            ok(third.keys().stream().allMatch(c->h.r.world.cellState(c).orElseThrow().quarantined()&&h.r.world.activeOperation(c).filter(third.id()::equals).isPresent()),"no individual reuse after partial effect");
+-            ok(h.r.carrierGroup(action(h,1,0),new CabinGeometry.Pose(64,5),GROUP_PALETTE).isEmpty(),"no progress after ambiguous effect");
+-            var unrelated=new CellKey("world",500,64,500);var op=new OperationId(id(8900));h.run(()->h.r.world.planClaim(unrelated,tower(2),"air",h.world));h.run(()->h.r.world.planStage(new MutationIntent(op,tower(2),unrelated,0,"air","stone")));h.run(()->h.r.world.planAdvance(op,h.world));ok(h.run(()->h.r.world.planAdvance(op,h.world)).code()==Code.COMPLETED,"unrelated cell remains live");
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(file))){ok(r.world.group(first.id()).orElseThrow().phase()==WorldMutationGateway.Phase.VERIFIED&&r.world.group(third.id()).orElseThrow().phase()==WorldMutationGateway.Phase.QUARANTINED,"replay retains group outcomes");r.exportCheckpoint(cp);}
+-        try(var r=new SimulationRoot(new FileJournal(cp))){ok(r.world.group(second.id()).orElseThrow().phase()==WorldMutationGateway.Phase.VERIFIED&&third.keys().stream().allMatch(c->r.world.activeOperation(c).filter(third.id()::equals).isPresent()),"checkpoint retains receipts and ambiguous scope");}
+-        pass("grouped physical cell gateway: exact Fleet mandate, stable no-write waits, late ACK, original receipts, partial quarantine and checkpoint");
+-    }
+-    private static void orphanGroup(Path dir)throws Exception{
+-        var file=dir.resolve("group-orphan");CellGroup g;
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(file))){movingGroupFixture(h);g=groupAt(h,64,8);var m=new GroupModel(h.world);h.run(()->h.r.world.planGroupAdvance(g,m));ok(m.calls==0,"attempt is durable but unwritten in fixture");}
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(file))){var m=new GroupModel(h.world);ok(h.run(()->h.r.world.planGroupAdvance(g,m)).reason().equals("GROUP_ORPHAN_ATTEMPT")&&m.calls==0,"never replay orphan group on reboot");}
+-        pass("orphaned grouped attempt not replayed (local journal)");
+-    }
+-    /** Deliberately never-ending physical progress from a test MotionPort. Only
+-     * the scheduler is under test here, not a physical effect or a fake receipt. */
+-    private static void physicalRounds(Path dir)throws Exception{
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(dir.resolve("physical-rounds")))){
+-            setup(h,1,8,2,0,7);arm(h,1,0);arm(h,1,1);
+-            request(h,1,1,0,2);request(h,2,1,7,5);
+-            for(int i=0;i<2;i++){dispatch(h,1,i);open(h,1,i);board(h,1,i,offer(h,1,i));close(h,1,i);}
+-            dispatch(h,1,0);dispatch(h,1,1);
+-            var calls=new LinkedHashMap<Long,Map<UUID,Integer>>();var actions=new ArrayList<UUID>();boolean[] waiting={false};
+-            LiftStepper.MotionPort motion=a->{calls.computeIfAbsent(h.now(),k->new HashMap<>()).merge(a.car(),1,Integer::sum);actions.add(a.car());return Optional.of(com.simblocktower.foundation.journal.Transition.done(new Result(waiting[0]?Outcome.WAITING:Outcome.PHYSICAL_PROGRESS,"SCHEDULER_TEST_SIGNAL")));};
+-            var d=h.r.driver(new SimulationDriver.Ports(s->false,(a,b,c)->RevenueProof.UNKNOWN,(a,b)->false,(a,b)->true),Set.of(Mode.LIFT),4096,null,0,null,null,new LiftStepper.Ports((p,t)->Optional.of(service(1)),ACCESS,OFF,motion));
+-            long target=h.now()+1000,deadline=System.nanoTime()+java.util.concurrent.TimeUnit.SECONDS.toNanos(10);
+-            while(actions.size()<40){var r=d.pump(target,1);if(r.state()!=SimulationDriver.State.WORKING||System.nanoTime()>deadline)throw new AssertionError("physical progress scheduler "+r);Thread.yield();}
+-            ok(calls.size()>=5,"calendar advances despite never-ending physical progress");
+-            ok(calls.values().stream().flatMap(m->m.values().stream()).allMatch(n->n<=4),"at most four physical-only rounds at one cursor");
+-            ok(java.util.stream.IntStream.range(1,actions.size()).allMatch(n->!actions.get(n).equals(actions.get(n-1))),"round robin across disjoint active cars");
+-            ok(state(h,1,0).phase()==Phase.MOVING&&state(h,1,1).phase()==Phase.MOVING&&h.r.lifts.activeTickets()==2,"no inferred arrival or custody release from scheduling signal");
+-            waiting[0]=true;calls.clear();actions.clear();long now=h.now();deadline=System.nanoTime()+java.util.concurrent.TimeUnit.SECONDS.toNanos(10);
+-            while(h.lane.metrics().inFlight()||h.now()<now+5){var r=d.pump(target,1);if(r.state()!=SimulationDriver.State.WORKING||System.nanoTime()>deadline)throw new AssertionError("physical wait scheduler "+r);Thread.yield();}
+-            while(!h.lane.idle()){h.lane.pump();if(System.nanoTime()>deadline)throw new AssertionError("lane drain deadline");Thread.yield();}
+-            ok(calls.values().stream().flatMap(m->m.values().stream()).allMatch(n->n<=1),"real waiting does not repeat rounds at the same cursor");
+-            ok(h.r.lifts.activeTickets()==2&&state(h,1,0).phase()==Phase.MOVING&&state(h,1,1).phase()==Phase.MOVING,"waiting retains both manifests and envelopes");
+-        }
+-        pass("bounded physical-only rounds: continuous progress does not starve calendar, both cars rotate, actual waiting never spins");
+-    }
+-    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-shared-shaft-");try{if(args.length==1&&args[0].equals("managed-work")){managedStationWork(dir);}else if(args.length==1&&args[0].equals("legacy-work")){workPermit(dir);}else if(args.length==1&&args[0].equals("physical-rounds")){physicalRounds(dir);}else{disjointMotion(dir);competingSweep(dir);parking(dir);workPermit(dir);buildGuard(dir);legacy(dir);parkingLostAck(false);parkingLostAck(true);stress(dir,1,2,60);stress(dir,2,3,80);stress(dir,3,3,100);dynamicTraffic(dir);physicalGeometry(dir);groupedMotion(dir);orphanGroup(dir);managedStationWork(dir);physicalRounds(dir);}}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("SHARED_SHAFT_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
++    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-shared-shaft-");try{disjointMotion(dir);competingSweep(dir);parking(dir);workPermit(dir);buildGuard(dir);legacy(dir);parkingLostAck(false);parkingLostAck(true);stress(dir,1,2,60);stress(dir,2,3,80);stress(dir,3,3,100);dynamicTraffic(dir);}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("SHARED_SHAFT_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
+ }

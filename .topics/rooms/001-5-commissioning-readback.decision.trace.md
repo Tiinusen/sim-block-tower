@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:29:39
   - Authors: Forge (ChatGPT)
-  - Why: Preserve historical binding, first-sample and one-shot storage handoff failure boundaries without promoting local candidates to native acceptance.
+  - Why: Extract the reusable coherent-group and repeat-readback boundaries from older RoomVolumeReadback declarations; keep current proof ownership.
   - Summary: Room commissioning and materialization
   - Status: ready/local
 
@@ -37,6 +37,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Historical I0.17m–I0.17u candidate safeguards: reviewed binding is metadata, not a physical fact or interval authority. Recipe resolution reconstructs canonical section/nodes/edges from existing owners and must reproduce the reviewed digest (old limits 96 KiB per recipe, 256 bindings and 4096 aggregate cell references; not a production scale guarantee). A durable reviewed binding blocks legacy fallback even before a first fact. Reattach at committed idle, with fresh empty session coverage; stale logical dependency/digest or route ABA refuses only the affected scope. An initial observation at the already sealed tick waits for a new tick (`AWAIT_FRESH_TICK`), not a permanent gap; actual rewind or established same-tick edit is refused. Coverage requires an actually applied sample from the current binding before or at the original due (`firstAppliedRaw`), not an old durable fact plus a new interval assertion.
 - Stored observation handoff is one-shot: retain the existing chunk lease and lifecycle stamps after asynchronous decode reaches COMPLETE; a new request must not overwrite an untaken sample. At owner-thread `takeSample`, recheck actual absence and exact lifecycle identities; load/unload ABA, untyped event or presence change discards the entire sample and releases the lease. Successful handoff consumes it once. No synchronous IO wait, forced load, positive backfill, generic save-generation authority or interval proof follows. Historical K3r6 sent source preceded this handoff change; do not attribute later local candidate improvements to its native evidence.
 - Historical I0.17z boundary candidate: use full block observations and scoped BE checks plus conservative empty actual body AABB; detached acquisition rejects malformed, misplaced or duplicate BE records, BE-capable states and embedded chunk-entity records. This is not a read of separate entity-region storage or complete custody proof. Require typed unload/load identity without intervening ABA, exact original receipts and baseline adjusted only by observed original writes. Partial presence/BLOCK_DATA_ONLY or a live body waits; full mismatch/extra lifecycle keeps a sticky method failure. Exposure stays closed through logical closure and internal release readback, then obtains fresh ordinary input; reboot does not synthesize a live barrier or write permit. These local candidate details remain subject to the actual profile and G-U0 gates above.
+
+- Preserve coherent alternatives for grouped states: a legitimate door/state-group variant must fit the entire observed group, not merely allow each leaf independently. Full physical proof requires current dependency/route observations and rechecking the same ownership and relevant sample after route inspection; BLOCK_DATA_ONLY cannot certify ENTITY_TICKING. Historical RoomVolumeReadback source comparisons identify the older per-sample/certificate helpers, not an additional certification owner; the current profile, materialization and source-gap rules above govern. A preflight certificate cannot survive an intervening change just because its original digest is still known.
 
 ## Basis
 
@@ -64,4 +66,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: TkSb4dvTNcJK3QWJil_1Kvt-6Y86Uz422eX_OX3SSf8
+  - Value: aXJEc8ognLcHyf6HliuBGy-xP4PZozKWR-1FrZSAYM8

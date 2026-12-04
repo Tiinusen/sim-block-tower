@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 15:03:09
   - Authors: Forge (ChatGPT)
-  - Why: Revise the local migration candidate for source consolidation, experiment preservation and Sigma archive-retirement policy.
+  - Why: Retain source-only API fixes and fixture-scope comments from historical checksum manifests.
   - Summary: Early treasury and world adapter feasibility
   - Status: ready/local
 
@@ -41,6 +41,11 @@
     - Initial A3 eight finished: B1–B5 physical writes, D1 cleanup (6 drop units +4 inventory→0/0), C3 same Villager UUID after normal restart scoped PASS. C2 initial moveTo rejected, 743 ticks/13.724 blocks remaining, C1 command rejected with no log. Subsequent v3 WALK_TARGET/path diagnostic after spawn is distinct candidate, not rewritten PASS. Later export nine unique runs: C1/C2 both actually reached 0.08/0.10 from target around tick60, old late endpoint oracle missed arrival; path nodes11, 20-tick max step not teleport evidence. v5 first verified arrival two ticks within1.25, deadline800 active server ticks, no teleport or competing AI loop. v6 mark anchored by loaded heightmap, supporting floor +two air; environment disturbance by foreign mob is MAZE_ENVIRONMENT with bounded retry (max2), not path regression. No deleting natural mobs or global spawn disable for this probe.
     - Toolchain history: Player.displayClientMessage not target API at TreasuryProbe:223; use verified ServerPlayer/sendSystemMessage candidate, actual JDK25/NeoForge 26.3 compile required. Do not equate Java21 stubs with native build. Preserve source, per-run evidence, versioned fixture, explicit test-only cleanup and first-arrival oracle. See [test discipline](001-1-test-discipline.decision.trace.md).
 
+- historical-source-only-api-boundary
+  - Material: A3 v4 manifest header SHA-256 `9e3904e0a00d` (prefix; exact full identity in the source review inventory), A3 v5 `424ec2d7e5fb`, v6 `ca7a622cbace`.
+  - Material Kind: Original delivery header context, not a new successful compilation.
+  - Description: v4 disambiguated `net.minecraft.world.level.pathfinder.Path` and `java.nio.file.Path`; do not treat an import repair as proof of movement. v5 explicitly source-only targeting Minecraft 26.3 / NeoForge 26.3.0.103. v6 source-unverified, only C0–C2 navigation fixture modifications. These headers are source and test-scope boundaries, not new runtime outcomes.
+
 ## Preservation And Fidelity
 
 - Preservation State: Selected exact historical sources are preserved: [A0 menu-only negative](../../experiments/treasury-menu-negative/source-manifest.json), [A1 private container](../../experiments/treasury-private-container/source-manifest.json), [A2 persistent container](../../experiments/treasury-persistent-container/source-manifest.json) and [A3 world/NPC contracts](../../experiments/world-npc-contracts/source-manifest.json). Early A3 v5/v6 source, v15 producer selection and v22 delta are also retained with [exact source locators](../../experiments/world-npc-contracts/retained-test-source-manifest.json). These are selected recipes, not full source trees or demonstrated native builds. JSONL/text evidence reduction is separate; originals remain temporary review inputs.
@@ -69,4 +74,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: ry3Q9kakQ4rrAUlAGr2taoSt1nk6SsM5U3pkrfewSYI
+  - Value: wOhXht-d-3K9QkEbv6kWaEuWG3cKQIt5rLgQHyitYos

@@ -1,0 +1,112 @@
+--- a/RoomVolumeSuite.java
++++ b/RoomVolumeSuite.java
+@@ -36,10 +36,8 @@
+         h.run(()->h.r.builds.planRegister(S));h.run(()->h.r.commissioning.planDeclare(RoomCommissioning.Intent.office(L.office())));
+         h.world.blocks.putAll(proof(h,h.world).expected());
+     }
+-    static void finish(BusinessEconomySuite.H h,Section section)throws Exception{finishExcept(h,section,Set.of());}
+-    private static void finishExcept(BusinessEconomySuite.H h,Section section,Set<CellKey> pending)throws Exception{
++    static void finish(BusinessEconomySuite.H h,Section section)throws Exception{
+         for(var spec:section.specs()){
+-            if(pending.contains(spec.cell()))continue;
+             var token=h.r.buildAssignments.assign(id(8),section.tower(),section.id(),spec.cell(),1000).orElseThrow();
+             for(int i=0;i<8;i++){var r=h.run(()->h.r.buildExecutor.planStep(token,h.world,(w,o)->CellWorkDriver.Access.ALLOW));if(r.status()==CellWorkDriver.Status.VERIFIED)break;if(i==7)throw new AssertionError("fixture build confirmation "+r);}
+         }
+@@ -149,24 +147,6 @@
+             h.run(()->h.r.cash.planDue(L.office().room(),series.generation(),p,(o,k,d)->RevenueProof.QUALIFIED));
+             ok(h.r.cash.source(new SourceKey(L.office().room(),1)).orElseThrow().earned()==1000,"normal rent owner uses functional current evidence");
+             ok(h.world.writes==0&&h.world.blocks.get(L.doorLower()).equals(lower)&&!h.r.builds.physicallyCurrent(S.id(),h.world),"no rewrite or counterfeit exact receipt");
+-            try(var inbox=h.r.roomInputs.orderedInbox(4)){
+-                try(var source=inbox.register(p)){
+-                    h.world.unloaded.add(L.doorUpper());
+-                    ok(source.captureChanged(110)==RoomInputInbox.Offer.INCOMPLETE,"one compatible door half cannot establish function");
+-                    h.world.unloaded.clear();h.world.unloaded.add(EXTERNAL);h.world.blocks.put(L.doorUpper(),L.profile().section().specs().stream().filter(c->c.cell().equals(L.doorUpper())).findFirst().orElseThrow().target());
+-                    ok(source.captureChanged(120)==RoomInputInbox.Offer.QUEUED,"observed pair contradicts every coherent variant despite absent external cell");
+-                    inbox.seal(120);h.run(()->h.r.calendar.planAdvance(120,10000,false));h.run(()->inbox.planBatch(32));
+-                    ok(h.r.roomInputs.lastFact(S.id()).orElseThrow().condition()==RoomInputBook.Condition.BLOCKED,"partial group mismatch fact");
+-                    h.world.blocks.put(L.doorUpper(),upper);ok(source.captureChanged(130)==RoomInputInbox.Offer.INCOMPLETE,"compatible pair with absent exterior cannot restore fact");
+-                    h.world.unloaded.clear();ok(source.captureChanged(140)==RoomInputInbox.Offer.QUEUED,"complete coherent pair can restore");
+-                    inbox.seal(140);h.run(()->h.r.calendar.planAdvance(140,10000,false));h.run(()->inbox.planBatch(32));
+-                    ok(h.r.roomInputs.lastFact(S.id()).orElseThrow().condition()==RoomInputBook.Condition.FUNCTIONAL,"full actual restoration");
+-                }
+-                var unstable=new RoomVolumeReadback(profile,h.r.builds,h.r.routes,h.r.world,wrapped(h.world,true));
+-                try(var source=inbox.register(unstable)){
+-                    h.world.blocks.put(EXTERNAL,"sand");ok(source.captureChanged(150)==RoomInputInbox.Offer.INCOMPLETE,"changed generation rejects even negative sample");
+-                }
+-            }
+             var v=profile.functionalStates().getFirst();boolean rejected=false;
+             try{new RoomVolumeReadback.Profile("overlap",S,profile.external(),profile.nodes(),profile.edges(),profile.walks(),List.of(v,v));}catch(IllegalArgumentException ex){rejected=true;}ok(rejected,"overlapping state groups rejected");
+         }
+@@ -176,71 +156,8 @@
+         var p=proof(h,h.world);h.run(()->h.r.calendar.planAdvance(tick,10000,false));
+         var s=h.r.calendar.next().orElseThrow();h.run(()->h.r.cash.planDue(L.office().room(),s.generation(),p,(o,k,d)->d==tick&&p.current(S)?RevenueProof.QUALIFIED:RevenueProof.UNKNOWN));
+     }
+-    private static final CellKey ROOF_A=new CellKey("world",47,67,1),ROOF_B=new CellKey("world",51,67,1);
+-    private static final Set<CellKey> ROOF=Set.of(ROOF_A,ROOF_B);
+-    private static final class ProjectionProof implements LogicalBuildBook.Proof,WorksiteBook.SitePort {
+-        final BusinessEconomySuite.H h;final RoomVolumeReadback p;boolean restore;
+-        ProjectionProof(BusinessEconomySuite.H h){this.h=h;p=proof(h,h.world);}
+-        public Optional<UUID> candidate(Person person,Task task){return Optional.of(L.office().anchor());}
+-        public boolean clear(Person person,WorksiteBook.Mandate mandate){return person.body().state()==BodyState.NONE;}
+-        public boolean work(Person person,WorksiteBook.Mandate mandate,Task task,WorldMutationGateway.Cell baseline){return ROOF.contains(task.spec().cell())&&baseline.expected().equals("air")&&person.body().state()==BodyState.NONE;}
+-        public boolean rejoin(LogicalBuildBook.Receipt r,Task t,WorldCellsPort.Observation o){return p.projectionCurrent(h.r.logicalBuilds,r,t,h.world,o);}
+-        public boolean restored(LogicalBuildBook.Receipt r,Task t,WorldCellsPort.Observation o){return restore&&o.fingerprint().equals("air")&&rejoin(r,t,o);}
+-    }
+-    private static void buildPendingRoom(BusinessEconomySuite.H h)throws Exception{
+-        setup(h);var proof=new ProjectionProof(h);for(var cell:ROOF)h.world.blocks.put(cell,"air");finishExcept(h,S,ROOF);
+-        var builder=id(201);h.run(()->h.r.people.planCreate(builder,"Projection fixture builder",Depth.PERSISTENT,L.office().anchor()));
+-        h.run(()->h.r.people.planEmployment(builder,h.r.people.require(builder).revision(),new Job(Employment.TOWER,T,"BUILDER")));
+-        for(var cell:List.of(ROOF_A,ROOF_B)){
+-            h.run(()->h.r.world.planClaim(cell,T,"air",h.world));
+-            var m=h.run(()->h.r.worksites.planAssign(builder,T,S.id(),cell,L.office().anchor(),WALK,128,proof));
+-            h.world.unloaded.addAll(proof.p.expected().keySet());
+-            ok(h.run(()->h.r.logicalBuilds.planWork(m,h.world,proof)).status()==CellWorkDriver.Status.PROGRESS,"actual logical completion, fixture worker");
+-            ok(h.run(()->h.r.worksites.planRelease(m,proof)),"release original logical mandate");h.world.unloaded.clear();
+-        }
+-        h.world.unloaded.addAll(proof.p.expected().keySet());
+-        ok(h.r.builds.summary(S.id()).verified()==78&&h.r.logicalBuilds.activeCount()==2&&h.r.logicalBuilds.workFinished(S.id()),"all logical work done, only real physical receipts count");
+-        ok(!h.run(()->h.r.commissioning.planStep(S.id(),h.world,proof.p)).progressed()&&h.r.offices.office(L.office().room()).isEmpty()&&h.world.writes==0,"no unproved offscreen commission");
+-    }
+-    private static void drive(SimulationDriver d,long target){long limit=System.nanoTime()+10_000_000_000L;for(;;){var result=d.pump(target,10000);if(result.state()==SimulationDriver.State.CAUGHT_UP)return;if(result.state()!=SimulationDriver.State.WORKING||System.nanoTime()>limit)throw new AssertionError("projection driver "+result);Thread.yield();}}
+-    private static void rounds(BusinessEconomySuite.H h,SimulationDriver d,int count){for(int i=0;i<count;i++)drive(d,h.now()+1);}
+-    private static void fullProjection(Path dir)throws Exception{
+-        Path f=dir.resolve("projection-room"),cp=dir.resolve("projection-room-cp");Map<CellKey,String> blocks;long serialA,serialB;
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(f))){buildPendingRoom(h);blocks=Map.copyOf(h.world.blocks);serialA=h.r.logicalBuilds.receipt(S.id(),ROOF_A).orElseThrow().serial();serialB=h.r.logicalBuilds.receipt(S.id(),ROOF_B).orElseThrow().serial();}
+-        try(var r=new SimulationRoot(new FileJournal(f))){r.exportCheckpoint(cp);}
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(cp))){
+-            h.world.blocks.putAll(blocks);var p=new ProjectionProof(h);var a=h.r.logicalBuilds.receipt(S.id(),ROOF_A).orElseThrow();var task=h.r.builds.task(S.id(),ROOF_A).orElseThrow();
+-            ok(a.serial()==serialA&&h.r.logicalBuilds.receipt(S.id(),ROOF_B).orElseThrow().serial()==serialB,"both original pending receipts survive checkpoint");
+-            ok(p.rejoin(a,task,h.world.observe(ROOF_A))&&!p.p.current(S),"projection evidence is not room qualification; other pending baseline read as air");
+-            var stale=new WorldCellsPort.Observation(WorldCellsPort.Availability.ENTITY_TICKING,"air",99);
+-            ok(!p.rejoin(a,task,stale),"stale selected sample denied");
+-            ok(!p.p.projectionCurrent(h.r.logicalBuilds,a,task,wrapped(h.world,false),h.world.observe(ROOF_A)),"projection proof bound to actual world port");
+-            h.world.blocks.put(ROOF_B,"stone");ok(!p.rejoin(a,task,h.world.observe(ROOF_A)),"unperformed other target not accepted as prior receipt");h.world.blocks.put(ROOF_B,"air");
+-            h.r.roomInputs.installReviewedOfficeCommissioning(s->s.equals(S.id())?Optional.of(p.p):Optional.empty());
+-            var d=h.r.driver(new SimulationDriver.Ports(s->false,(o,k,due)->RevenueProof.UNKNOWN,(x,y)->false,(x,y)->false,h.world,1),WALK,128,null,0,new SimulationDriver.CrewPorts(h.world,(w,o)->CellWorkDriver.Access.DENY,(x,y)->false,(x,y)->false,1,1,100,p,null,0,p,2));
+-            h.world.unloaded.add(ROOF_B);rounds(h,d,8);ok(h.world.writes==0&&h.r.logicalBuilds.activeCount()==2,"partial return cannot write either room cell");h.world.unloaded.clear();
+-            h.world.blocks.put(EXTERNAL,"sand");rounds(h,d,8);ok(h.world.writes==0&&h.r.offices.office(L.office().room()).isEmpty(),"external ingress mismatch prevents projection and commission");h.world.blocks.put(EXTERNAL,"air");
+-            var fence=new OperationId(id(202));h.run(()->h.r.resources.planMarkPhysicalFence(EXTERNAL,fence));rounds(h,d,8);ok(h.world.writes==0,"external safety fence blocks full reviewed projection");h.run(()->h.r.resources.planReleaseVerifiedFence(EXTERNAL,fence));
+-            h.world.blocks.put(ROOF_A,"obsidian");rounds(h,d,8);ok(h.world.writes==0&&h.r.logicalBuilds.receipt(S.id(),ROOF_A).orElseThrow().conflict()&&h.world.blocks.get(ROOF_A).equals("obsidian"),"foreign selected target reaches real owner conflict without writes");
+-            // A second conflict may already exist from the earlier per-cell proof path.
+-            h.world.blocks.put(ROOF_B,"obsidian");
+-            h.run(()->h.r.logicalBuilds.planProject(serialB,h.world,new LogicalBuildBook.Proof(){
+-                public boolean work(Person builder,WorksiteBook.Mandate mandate,Task t,WorldMutationGateway.Cell baseline){return false;}
+-                public boolean rejoin(LogicalBuildBook.Receipt r,Task t,WorldCellsPort.Observation o){return true;}
+-            }));
+-            ok(h.r.logicalBuilds.receipt(S.id(),ROOF_B).orElseThrow().conflict()&&h.world.writes==0,"two durable conflicts without writes");
+-            h.world.blocks.put(ROOF_A,"air");p.restore=true;rounds(h,d,8);
+-            ok(h.r.logicalBuilds.receipt(S.id(),ROOF_A).orElseThrow().conflict()&&h.world.writes==0,"other foreign conflict still blocks recovery");
+-            h.world.blocks.put(ROOF_B,"air");p.restore=false;rounds(h,d,8);ok(h.world.writes==0,"restored fingerprints alone not restoration proof");p.restore=true;rounds(h,d,40);
+-            ok(h.world.writes==2&&h.r.builds.summary(S.id()).allSpecifiedCellsVerified()&&h.r.logicalBuilds.activeCount()==0,"normal projection sweep completes both exact writes and receipts");
+-            ok(h.r.commissioning.view(S.id()).orElseThrow().phase()==RoomCommissioning.Phase.COMMISSIONED&&h.r.offices.office(L.office().room()).isPresent()&&h.r.roomInputs.profileState(S.id()).orElseThrow().active(),"ordinary commission and durable reviewed profile after full materialization");
+-            h.world.blocks.put(ROOF_A,"foreign-later");rounds(h,d,10);ok(h.world.writes==2&&h.world.blocks.get(ROOF_A).equals("foreign-later")&&!p.p.current(S),"later edit never overwritten by terminal projection");
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(cp))){ok(r.logicalBuilds.activeCount()==0&&r.commissioning.view(S.id()).orElseThrow().phase()==RoomCommissioning.Phase.COMMISSIONED&&r.roomInputs.profileState(S.id()).orElseThrow().active(),"checkpoint plus suffix preserves actual room registration and no live receipts");}
+-        pass("reviewed two-chunk room projection: two real logical receipts, partial/external/foreign guards, automatic materialization and profile-bound commission");
+-    }
+     public static void main(String[] args)throws Exception{
+-        var dir=Files.createTempDirectory("sbt-room-volume");try{checkVolume(dir);revenueBoundary(dir);functionalDoor();fullProjection(dir);}finally{try(var files=Files.walk(dir)){for(var f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}}
++        var dir=Files.createTempDirectory("sbt-room-volume");try{checkVolume(dir);revenueBoundary(dir);functionalDoor();}finally{try(var files=Files.walk(dir)){for(var f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}}
+         System.out.printf("ROOM_VOLUME_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());
+     }
+ }

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 13:48:09
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Qualify exact fixture reconstruction and retain a mixed local-model outcome without masking the first failed capacity run.
   - Summary: ZK local cadence and shared floor takeover
   - Status: ready/local
 
@@ -28,7 +28,7 @@
 
 - Known Source: `I0.18zk` historical baseline (provenance only), `exact verification archive` (historical source locator), SHA-256 `ba001fffb491e74ceeda3126ac83e6a515e03bbebf7e0a44e1af706beffa535d`, `LAS-MIG.md`, `RESULTAT/clean.log`, `RESULTAT/shared-floor-clean.log`, `RESULTAT/shared-floor-model-gap.log`, `RESULTAT/full-jvm.log`, `NEGATIVE/SimulationDriver.java`, `REPRODUCERA.py` and fixture patches.
 - Preservation Basis: Exact archive retained; values extracted from preserved reproduction report. CRC/hash rechecked in this migration.
-- Provenance Limits: No fresh reproduction, JDK25/NeoForge run, PowerShell qualification or visual speed acceptance in this migration.
+- Provenance Limits: Fresh positive local model replays described below; no JDK25/NeoForge run, PowerShell qualification, negative-control timing comparison or visual speed acceptance.
 
 ## Evidence Material
 
@@ -47,15 +47,21 @@
 - core-regression
   - Material: Previous clean JDK21 reproduction PASS, 52/52 JVM suites and 2/2 gates, targeted 80/39 earlier composition steps plus terminals, both 182-step capacity compositions; adapter checks 47/40/412.
   - Material Kind: Local regression log and recipe.
-  - Description: Reproduce using `REPRODUCERA.py` and exact frozen core; preserve negative controls and avoid re-running accepted work solely for new grounding.
+  - Description: The historical `REPRODUCERA.py` defined the ordered overlays; the retained archive-independent model runner below uses exact supplied frozen main sources; preserve negative controls and avoid re-running accepted work solely for new grounding.
   - Material Provenance: `RESULTAT/full-jvm.log`, `RESULTAT/clean.log`, source-hashed fixture layers.
   - Material Limits: No actual ZK JDK25/NeoForge or PowerShell verification and not all adapter probes rerun in that prior batch.
 
+- archive-independent-fixture-reproduction
+  - Material: [Exact API source pool and overlay profiles](../../experiments/preserved/adapter-model-fixtures/source-pool.json), [baseline Java input identities](../../experiments/preserved/adapter-model-fixtures/zk-java-inputs.json), [local model runner](../../experiments/preserved/adapter-model-fixtures/run_zk_models.py), [observations from this migration](../../experiments/capacity-and-shared-support/evidence/migration-zk-local-replay/observations.json).
+  - Material Kind: Source-fidelity verification and new local API-model executions against exact historical I0.18zk main bytes supplied separately in disposable scratch; no migrated or changed main code.
+  - Description: 248 exact API-double sources, 160106 source bytes, 1765 archived member bindings across 45 sets. Three ordered I0.18zi/zj/zk profiles reconstruct 124 effective stubs each and 21/21/22 audit sources with verified hashes. `make test EXPERIMENT=adapter-fixtures` verifies/materializes the selected ZK profile without ZIPs. The separate runner requires 116 exact original main Java members (not included here); all 139 non-main baseline Java members match retained files and two journal auditors are exact. Both core and adapter compiled with JDK21 and these exact inputs. Shared floor repeated 417 checks/10 writes, journal replay sequence160, five supports, ten effects, three original bodies, no pending supports/mandates, both original uses at permanent takeover. Capacity attempt 1 failed after step181 at `departure without full mixed occupancy`: last observed carrier step included 20 riders, not 21. Keep [failed journal](../../experiments/capacity-and-shared-support/evidence/migration-zk-local-replay/failed-capacity.journal) and [failed trace](../../experiments/capacity-and-shared-support/evidence/migration-zk-local-replay/failed-capacity.tsv) intact. Two subsequent invocations against the same compiled source/fixture inputs each completed step182; journal audits returned 21 arrivals, 21 unique landings, 21 original bodies, overflow1, 26 groups, same resumed operation identity and no other pending operations; 263/263 client frames/ACKs each. The failed run is not erased by the passes. Model instability is demonstrated, cause unresolved; do not infer native frequency or identify a production bug versus an oracle/scheduling effect without further evidence. Future source consolidation and verification must address this bounded failure before asserting reliable full occupancy; no development task or fix is authorized during migration.
+  - Material Limits: No native execution, no original old-driver negative rerun, no new speed estimate, no reliable all-runs capacity claim. Stub semantics differ by historical version; preserve ordered overrides rather than flatten to a universal permissive fake.
+
 ## Preservation And Fidelity
 
-- Preservation State: Exact verification archive retained, current bounded results extracted.
+- Preservation State: Selected exact fixture sources, source identities, reduced original observations and current model-replay observations are retained. Historical archive remains temporary review input.
 - Fidelity Notes: Distinguish same 742 model writes from ZJ native changed-cell count; preserve model gap and old-code control. Reuse the exact local reproduction and native evidence scope rather than claim a new proof.
-- Known Losses: No new reproduction or independent native measurement in this migration. Detailed events and logs are retained in the archived material rather than restated.
+- Known Losses: No independent native measurement. Routine successful replay events reduced; exact failed model journal and trace retained because cause remains unresolved.
 
 ## Interpretation Limits
 
@@ -73,4 +79,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: qzHxZ-cSeqzU2UAsFM5KW4K7dVFSt7g4e9vi3kVOQbU
+  - Value: cqH0XU8VjwriQG49D9Ojq59EuFcAkidqMF-nu3WGFuk

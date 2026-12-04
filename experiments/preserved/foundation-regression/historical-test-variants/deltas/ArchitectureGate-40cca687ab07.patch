@@ -1,0 +1,11 @@
+--- a/ArchitectureGate.java
++++ b/ArchitectureGate.java
+@@ -19,7 +19,7 @@
+             Map.entry("world", Set.of("core", "journal", "application", "resources")),
+             Map.entry("tower", Set.of("core", "journal", "economy", "calendar")), Map.entry("calendar", Set.of("core", "journal")),
+             Map.entry("economy", Set.of("core", "journal")),
+-            Map.entry("construction", Set.of("core", "journal", "world", "tower", "resources", "person", "navigation", "economy")),
++            Map.entry("construction", Set.of("core", "journal", "world", "tower", "resources", "person", "navigation")),
+             Map.entry("navigation", Set.of("core", "journal", "tower")),
+             Map.entry("person", Set.of("core", "journal", "navigation", "tower", "calendar")),
+             Map.entry("lift", Set.of("core", "journal", "navigation", "person", "calendar")),

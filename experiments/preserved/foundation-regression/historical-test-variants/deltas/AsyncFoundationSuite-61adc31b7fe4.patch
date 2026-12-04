@@ -1,0 +1,52 @@
+--- a/AsyncFoundationSuite.java
++++ b/AsyncFoundationSuite.java
+@@ -53,27 +53,6 @@
+         }finally{if(d.release!=null)d.unblock();drain(r,lane);}
+         pass("stalled disk + bounded FIFO + unload between attempt and physical write + rejoin + receipt barrier + independent tower");
+     }
+-    private static void readinessRace()throws Exception{
+-        var d=new ControlledDisk();var w=new World();var i=intent(904,1,cell(904),0,"air","stone");var r=new SimulationRoot(d);var lane=r.enableRuntime(8);
+-        var port=new WorldCellsPort(){
+-            public Observation observe(com.simblocktower.foundation.core.Ids.CellKey c){return w.observe(c);}
+-            public WriteReadiness preflight(MutationIntent intent,Observation o){return w.refuse?WriteReadiness.WAIT_BODY:WriteReadiness.READY;}
+-            public WriteResult compareWrite(MutationIntent intent,Observation o){return w.compareWrite(intent,o);}
+-        };
+-        try{
+-            run(lane,()->r.world.planClaim(i.cell(),i.tower(),"air",port));run(lane,()->r.world.planStage(i));
+-            long prior=r.sequence();d.hold();var attempt=lane.submit(()->r.world.planAdvance(i.id(),port)).orElseThrow();lane.pump();d.waitEntered();
+-            w.refuse=true; // obstruction appeared AFTER the advisory read, during the actual append
+-            ok(w.writes==0&&r.sequence()==prior,"no write before acknowledgement");d.unblock();await(lane,attempt);
+-            ok(attempt.value().reason().equals("ATTEMPT_DURABLE")&&r.sequence()==prior+1,"actual attempt acknowledged");
+-            ok(run(lane,()->r.world.planAdvance(i.id(),port)).reason().equals("REFUSED_NO_WRITE")&&r.sequence()==prior+2&&w.writes==0,"late obstacle denied after ACK");
+-            long prepared=r.sequence();for(int n=0;n<128;n++)ok(run(lane,()->r.world.planAdvance(i.id(),port)).reason().equals("WAIT_BODY"),"fresh advisory wait");
+-            ok(r.sequence()==prepared&&r.world.operation(i.id()).orElseThrow().phase()==WorldMutationGateway.Phase.PREPARED,"no durable retry churn after late refusal");
+-            w.refuse=false;ok(run(lane,()->r.world.planAdvance(i.id(),port)).reason().equals("ATTEMPT_DURABLE"),"same original attempts after clearance");
+-            ok(run(lane,()->r.world.planAdvance(i.id(),port)).code()==Code.COMPLETED&&w.writes==1&&r.outbox.pending(10).size()==1,"exactly one original world receipt");
+-        }finally{if(d.release!=null)d.unblock();drain(r,lane);}
+-        pass("actual async ACK race: late body refusal, 128 write-free waits, same original resumes");
+-    }
+     private static void faults()throws Exception{
+         for(boolean ambiguous:List.of(false,true))for(int phase=0;phase<2;phase++){
+             var d=new ControlledDisk();var w=new World();var i=intent(910+phase,1,cell(910),0,"air","stone");var r=new SimulationRoot(d);var lane=r.enableRuntime(4);
+@@ -106,20 +85,5 @@
+         var d2=new ControlledDisk();var r2=new SimulationRoot(d2);var lane2=r2.enableRuntime(4);var t=lane2.submit(()->r2.world.planClaim(i.cell(),i.tower(),"air",w)).orElseThrow();lane2.cancelQueuedForShutdown();ok(t.state()==AsyncCommandLane.State.REJECTED&&lane2.idle(),"queued world command cancelled without execution");r2.close();
+         pass("IO deadline fail-closed + late ACK ignored + shutdown cancels unstarted commands");
+     }
+-    private static void startSubmittedOrder()throws Exception{
+-        var d=new ControlledDisk();var w=new World();var i=intent(950,1,cell(950),0,"air","stone");var r=new SimulationRoot(d);var lane=r.enableRuntime(8);
+-        try{
+-            run(lane,()->r.world.planClaim(i.cell(),i.tower(),"air",w));run(lane,()->r.world.planStage(i));
+-            long seq=r.sequence();d.hold();var attempt=lane.submit(()->r.world.planAdvance(i.id(),w)).orElseThrow();
+-            var effect=lane.submit(()->r.world.planAdvance(i.id(),w)).orElseThrow();
+-            ok(!lane.startSubmitted(effect),"later command cannot bypass FIFO head");
+-            ok(lane.startSubmitted(attempt),"explicit head starts without another tick");d.waitEntered();
+-            for(int n=0;n<16;n++){ok(!lane.startSubmitted(effect)&&w.writes==0&&r.sequence()==seq,"no effect before durable attempt ACK");}
+-            d.unblock();await(lane,effect);ok(effect.value().code()==Code.COMPLETED&&w.writes==1,"one original effect after ACK");
+-            ok(!lane.startSubmitted(effect),"completed ticket cannot start again");
+-            var cancelled=lane.submit(()->r.world.planAdvance(i.id(),w)).orElseThrow();lane.cancelQueuedForShutdown();ok(!lane.startSubmitted(cancelled)&&w.writes==1,"stopped lane cannot start cancelled work");
+-        }finally{if(d.release!=null)d.unblock();drain(r,lane);}
+-        pass("explicit FIFO head start, no ACK polling or bypass, no effect before durable attempt, shutdown guard");
+-    }
+-    public static void main(String[] args)throws Exception{stallAndRejoin();readinessRace();faults();realFile();timeoutAndShutdown();startSubmittedOrder();System.out.println("I0.2b ASYNC PASS_JVM "+groups+" groups / "+checks+" checks; Minecraft NOT_RUN");}
++    public static void main(String[] args)throws Exception{stallAndRejoin();faults();realFile();timeoutAndShutdown();System.out.println("I0.2b ASYNC PASS_JVM "+groups+" groups / "+checks+" checks; Minecraft NOT_RUN");}
+ }

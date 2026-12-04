@@ -1,0 +1,45 @@
+--- a/BusinessEconomySuite.java
++++ b/BusinessEconomySuite.java
+@@ -23,7 +23,6 @@
+ /** Real production reducers, route/agenda/build/treasury interfaces. Proof ports are explicitly fixtures, not Minecraft evidence. */
+ public final class BusinessEconomySuite {
+     private static int checks,groups;
+-    static int fixtureChecks(){return checks;}
+     private static UUID id(long n){return new UUID(905,n);}
+     private static TowerId tower(int t){return new TowerId(id(t));}
+     private static Actor member(int t){return new Actor(id(100+t),false);}
+@@ -38,11 +37,10 @@
+     private static final Set<Mode> WALK=Set.of(Mode.WALK);
+     private static void ok(boolean b,String message){checks++;if(!b)throw new AssertionError(message);}
+     private static void pass(String s){groups++;System.out.println("PASS_JVM_BUSINESS "+s);}
+-    static final class H implements AutoCloseable{
++    private static final class H implements AutoCloseable{
+         final SimulationRoot r;final AsyncCommandLane lane;final FoundationSuite.World world=new FoundationSuite.World();
+         PeriodProof periodProof=(o,p,d)->RevenueProof.QUALIFIED;
+-        H(JournalStore store)throws Exception{this(new SimulationRoot(store));}
+-        H(SimulationRoot root){r=root;lane=r.enableRuntime(32);}
++        H(JournalStore store)throws Exception{r=new SimulationRoot(store);lane=r.enableRuntime(32);}
+         <T>T run(Supplier<Transition<T>> plan)throws Exception{var t=lane.submit(plan).orElseThrow();waitFor(t);ok(t.state()==AsyncCommandLane.State.SUCCEEDED,"command "+t.state()+": "+t.reason());return t.value();}
+         void reject(Supplier<Transition<?>> plan)throws Exception{var t=lane.submit(plan::get).orElseThrow();waitFor(t);ok(t.state()==AsyncCommandLane.State.REJECTED,"must reject: "+t.state()+" "+t.reason());}
+         void waitFor(AsyncCommandLane.Ticket<?> t)throws Exception{long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(10);while(t.state()==AsyncCommandLane.State.QUEUED||t.state()==AsyncCommandLane.State.PERSISTING){lane.pump();if(System.nanoTime()>end)throw new AssertionError("lane deadline");Thread.yield();}}
+@@ -63,17 +61,14 @@
+         Source source(int t,int n){return r.cash.source(key(t,n)).orElseThrow();}
+         Lot lot(long serial){return r.cash.lot(serial).orElseThrow();}
+         long balance(int t){return r.treasury.account(tower(t)).orElseThrow().contents().value();}
+-        void setup(int t,int slots,int limit)throws Exception{setup(t,slots,limit,false);}
+-        void setup(int t,int slots,int limit,boolean distinctApplicant)throws Exception{
++        void setup(int t,int slots,int limit)throws Exception{
+             run(()->r.towers.planIssue(HOST,id(t),member(t).player()));
+             run(()->r.towers.planPlace(member(t),id(t),0,"Tower "+t,new Placement(new CellKey("world",t*32,64,0),Facing.NORTH,new Template(12,5,5,10),new HeightLimits(-64,320))));
+             run(()->r.towers.planStart(HOST,0));
+             for(int n=0;n<9;n++){final int i=n;run(()->r.routes.planNode(new Node(node(t,i),tower(t),new CellKey("world",t*32+i,64,0),NodeKind.INTERIOR)));}
+             for(int from=0;from<9;from++)for(int to=0;to<9;to++)if(from!=to){final int a=from,b=to;run(()->r.routes.planEdge(new Edge(id(100000+t*10000+a*100+b),node(t,a),node(t,b),Mode.WALK,1,1,true)));}
+-            var rec=section(t,0,Kind.RECEPTION);var layout=new ReceptionBook.Layout(tower(t),rec.id(),List.of(node(t,0),node(t,1),node(t,2),node(t,3)),node(t,4),node(t,5),distinctApplicant?node(t,8):null);
+-            run(()->r.builds.planRegister(rec));reject(()->r.reception.planRegister(layout,QUAL));finish(rec);reject(()->r.reception.planRegister(layout,s->false));
+-            if(distinctApplicant){run(()->r.commissioning.planDeclare(RoomCommissioning.Intent.reception(layout)));ok(run(()->r.commissioning.planStep(rec.id(),world,QUAL)).progressed(),"seven-node reception commissioned through common coordinator");}
+-            else run(()->r.reception.planRegister(layout,QUAL));
++            var rec=section(t,0,Kind.RECEPTION);var layout=new ReceptionBook.Layout(tower(t),rec.id(),List.of(node(t,0),node(t,1),node(t,2),node(t,3)),node(t,4),node(t,5));
++            run(()->r.builds.planRegister(rec));reject(()->r.reception.planRegister(layout,QUAL));finish(rec);reject(()->r.reception.planRegister(layout,s->false));run(()->r.reception.planRegister(layout,QUAL));
+             for(var role:ReceptionBook.Role.values()){
+                 UUID person=id(40000+t*100+role.ordinal());var p=run(()->r.people.planCreate(person,role.name(),Depth.PERSISTENT,layout.station(role)));
+                 run(()->r.people.planEmployment(person,p.revision(),new Job(Employment.TOWER,tower(t),role.name())));run(()->r.reception.planAssign(tower(t),role,person,0));

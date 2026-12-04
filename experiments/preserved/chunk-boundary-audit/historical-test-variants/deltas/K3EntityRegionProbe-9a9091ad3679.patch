@@ -1,0 +1,11 @@
+--- a/K3EntityRegionProbe.java
++++ b/K3EntityRegionProbe.java
+@@ -29,7 +29,7 @@
+         room.readback.expected().keySet().stream().sorted(Comparator.comparingInt(CellKey::x).thenComparingInt(CellKey::z)).forEach(c->chunks.putIfAbsent(new ChunkPos(c.x()>>4,c.z()>>4),c));
+         require(chunks.size()==2,"expected two room chunks");}
+     private static void require(boolean ok,String message){if(!ok)throw new IllegalStateException(message);}
+-    private ArmorStand stand(double x,double y,double z){var e=new ArmorStand(level,x,y,z);e.setNoGravity(true);require(level.addFreshEntity(e),"fixture body spawn refused");return e;}
++    private ArmorStand stand(double x,double y,double z){var e=new ArmorStand(level,x,y,z);e.setNoGravity(true);e.setInvulnerable(true);require(level.addFreshEntity(e),"fixture body spawn refused");return e;}
+     void enqueueLoaded(K3RoomProbe run,RoomMaterializationBarrier barrier){
+         run.action("real body inside room refuses pre-unload barrier",()->{
+             var c=room.layout.corridor();var body=stand(c.x()+.5,c.y(),c.z()+.5);

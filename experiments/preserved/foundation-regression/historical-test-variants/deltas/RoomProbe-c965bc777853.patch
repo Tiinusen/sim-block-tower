@@ -1,0 +1,123 @@
+--- a/RoomProbe.java
++++ b/RoomProbe.java
+@@ -40,8 +40,7 @@
+  * Fixture construction/edit/teleport commands are isolated here and never used by the product. */
+ @Mod("sbtroomprobe")
+ public final class RoomProbe {
+-    private static final String DIM="minecraft:overworld";
+-    private static final Path SESSION=Path.of("k2-session.token"), CLAIM=Path.of("k2-session.claimed"), READY=Path.of("k2-auto-exit.ready");
++    private static final String WORLD="SBT-K2-OFFICE", DIM="minecraft:overworld";
+     private static final int X=1039,Z=1033,REMOTE=3080;
+     private static UUID id(long n){return new UUID(0x5342544b32L,n);}
+     private static final TowerId T=new TowerId(id(1));
+@@ -49,69 +48,33 @@
+     private final List<Step> steps=new ArrayList<>();
+     private volatile ServerFoundationRuntime rt;private ServerLevel level;private ServerPlayer player;private Evidence log;
+     private SimulationDriver driver;private OfficeProbeLayout layout;private RoomVolumeReadback readback;private BlockState lower,upper;private CellKey origin;
+-    private boolean done,configured;private int warmup,index,age,absentTicks,joinWait;private long absentStartCursor;
+-    private MinecraftServer server;private String session,startupError;
++    private boolean done,configured;private int warmup,index,age,absentTicks;private long absentStartCursor;
+     public RoomProbe(IEventBus bus,ModContainer ignored){NeoForge.EVENT_BUS.register(this);}
+     @SubscribeEvent public void start(ServerStartedEvent event){
+-        var s=event.getServer();if(!s.isSingleplayer())return;server=s;player=null;rt=null;log=null;session=null;startupError=null;
+-        done=configured=false;warmup=index=age=absentTicks=joinWait=0;steps.clear();driver=null;
+-        try{
+-            session=UUID.fromString(Files.readString(SESSION).trim()).toString();
+-            // Launch protocol permits one world per empty, package-owned saves directory. No name dependence.
+-            Files.writeString(CLAIM,session,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);
+-            var path=s.getWorldPath(LevelResource.ROOT).toRealPath();var saves=Path.of("saves").toRealPath();
+-            log=new Evidence(path,session);
+-            if(!saves.equals(path.getParent())||Files.exists(path.resolve("simblocktower")))throw new IllegalStateException("Use a NEW disposable world in this isolated test client");
+-            if(!s.overworld().getChunkSource().getGenerator().getClass().getSimpleName().toLowerCase(Locale.ROOT).contains("flat"))throw new IllegalStateException("Create a Creative Superflat world (any name)");
+-            level=s.overworld();rt=new ServerFoundationRuntime(s,i->false,real->real);log.write("START","fixture-only; no product world writes; G-U0 NOT_RUN");
+-        }catch(Exception ex){startupError=ex.toString();System.err.println("SBT K2 startup: "+ex);}
++        var s=event.getServer();if(!s.isSingleplayer())return;var path=s.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
++        if(!WORLD.equals(path.getFileName().toString())||Files.exists(path.resolve("simblocktower"))||!s.overworld().getChunkSource().getGenerator().getClass().getSimpleName().toLowerCase(Locale.ROOT).contains("flat")){System.out.println("SBT K2: REFUSED; requires fresh named disposable superflat world "+WORLD);return;}
++        try{log=new Evidence(path);level=s.overworld();rt=new ServerFoundationRuntime(s,i->false,real->real);steps.clear();done=configured=false;warmup=index=age=absentTicks=0;player=null;driver=null;log.write("START","fixture-only; no product world writes; G-U0 NOT_RUN");}
++        catch(Exception ex){if(log!=null)log.write("START_FAILED",ex.toString());System.err.println("SBT K2 startup: "+ex);done=true;}
+     }
+-    @SubscribeEvent public void stop(ServerStoppingEvent e){
+-        if(server!=e.getServer())return;var r=rt;
+-        try{if(r!=null){r.stop();log.write("STOP","journal drained");}}
+-        catch(Exception ex){if(log!=null)log.write("STOP_FAILED",ex.toString());System.err.println("SBT K2 stop: "+ex);}
+-        finally{rt=null;server=null;}
+-    }
++    @SubscribeEvent public void stop(ServerStoppingEvent e){var r=rt;if(r==null||!r.belongsTo(e.getServer()))return;try{r.stop();log.write("STOP","journal drained");}catch(Exception ex){log.write("STOP_FAILED",ex.toString());}finally{rt=null;}}
+     @SubscribeEvent public void load(ChunkEvent.Load e){signal(e);}
+     @SubscribeEvent public void unload(ChunkEvent.Unload e){signal(e);}
+     private void signal(ChunkEvent e){var r=rt;if(r!=null&&e.getLevel() instanceof ServerLevel l){var p=e.getChunk().getPos();r.port.signal(l,p.x(),p.z());}}
+-    @SubscribeEvent public void tick(ServerTickEvent.Post e){if(server!=e.getServer()||done)return;
++    @SubscribeEvent public void tick(ServerTickEvent.Post e){var r=rt;if(r==null||done||!r.belongsTo(e.getServer()))return;
+         try{
+-            var ps=e.getServer().getPlayerList().getPlayers();if(ps.isEmpty()){if(++joinWait>2400)finish("INCOMPLETE_TIMEOUT","no player joined");return;}
+-            if(player==null)player=ps.getFirst();
+-            if(startupError!=null){finish("FAIL_START",startupError);return;}
+-            check(ps.size()==1&&player==ps.getFirst(),"fixture requires one unchanged player");
+-            check(player.isCreative()&&player.level()==level,"Create a new Creative Superflat world (any name)");
+-            var r=rt;check(r!=null,"runtime missing");r.post();if(driver!=null){var result=r.lastDriverResult().orElseThrow();check(result.state()!=SimulationDriver.State.HALTED&&result.state()!=SimulationDriver.State.UNANCHORED,"driver "+result);}
+-            if(!configured){
+-                if(warmup==0)say("Testet startar om 10 sekunder. Inget manuellt agerande kravs.");
+-                if(++warmup==200){say("Flyttar till testomradet och vantar pa chunks.");move(X-5,(int)Math.floor(player.getY()));}
+-                if(warmup<240||!homePresent()){if(warmup>2600)finish("INCOMPLETE_TIMEOUT","initial chunks unavailable");return;}
+-                configure();configured=true;say("Kontrollerar kontorsprofilen och registrerar byggceller.");
+-            }
+-            check(index<steps.size(),"test ended without terminal result");var step=steps.get(index);if(age++==0){log.write("STEP",step.label());announce(step.label());}
++            r.post();if(driver!=null){var result=r.lastDriverResult().orElseThrow();check(result.state()!=SimulationDriver.State.HALTED&&result.state()!=SimulationDriver.State.UNANCHORED,"driver "+result);}var ps=e.getServer().getPlayerList().getPlayers();if(ps.size()!=1)return;var p=ps.getFirst();if(!p.isCreative()||p.level()!=level)return;
++            if(player==null)player=p;check(player==p,"fixture player changed");
++            if(!configured){if(++warmup==100)move(X-5,(int)Math.floor(player.getY()));if(warmup<140||!homePresent())return;configure();configured=true;}
++            if(index>=steps.size()){done=true;return;}var step=steps.get(index);if(age++==0)log.write("STEP",step.label());
+             if(step.run().getAsBoolean()){index++;age=0;}else if(age>2400)finish("INCOMPLETE_TIMEOUT",step.label());
+         }catch(Exception ex){finish("FAIL",ex.toString());}
+-    }
+-    private void announce(String label){
+-        if(label.startsWith("verify actual prebuilt target")||label.startsWith("route node")||label.startsWith("route edge"))return;
+-        say("["+(index+1)+"/"+steps.size()+"] "+label);
+     }
+     private boolean homePresent(){return level.getChunkSource().getChunkNow(X>>4,Z>>4)!=null&&level.getChunkSource().getChunkNow((X+4)>>4,Z>>4)!=null;}
+     private static BlockPos pos(CellKey c){return new BlockPos(c.x(),c.y(),c.z());}
+     private void move(int x,int y){player.teleportTo(x+.5,y+1,Z-3+.5);}
+     private void check(boolean b,String why){if(!b)throw new IllegalStateException(why);}
+     private void say(String s){if(player!=null)player.sendSystemMessage(Component.literal("SBT K2: "+s));}
+-    private void finish(String status,String detail){
+-        if(done)return;done=true;
+-        try{
+-            if(log!=null)log.write("COMPLETE",status+"; "+detail+"; G-U0=NOT_RUN; physical rent/lease/worker/other ingress=NOT_RUN");
+-            say(status+": "+detail+". Minecraft stangs och exporteras automatiskt.");
+-            System.out.println("SBT K2 COMPLETE: "+status+"; "+detail);
+-            if(session!=null){var tmp=Path.of("k2-auto-exit.tmp");Files.writeString(tmp,session+"\n"+status+"\n",StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);try{Files.move(tmp,READY,StandardCopyOption.ATOMIC_MOVE);}catch(AtomicMoveNotSupportedException ex){Files.move(tmp,READY);}}
+-            else say("Starttoken saknas. Stang Minecraft normalt sa att felloggen exporteras.");
+-        }catch(Exception ex){System.err.println("SBT K2 terminal evidence error: "+ex);say("Exportmarkering misslyckades. Stang Minecraft normalt; launchern exporterar felloggen.");}
+-    }
++    private void finish(String status,String detail){if(done)return;done=true;log.write("COMPLETE",status+"; "+detail+"; G-U0=NOT_RUN; physical rent/lease/worker/other ingress=NOT_RUN");say(status+". Stang Minecraft och skicka K2-evidence.zip.");}
+     private void step(String label,BooleanSupplier s){steps.add(new Step(label,s));}
+     private void action(String label,Runnable a){step(label,()->{a.run();return true;});}
+     private <V> void command(String label,Supplier<Transition<V>> plan,Consumer<V> verify){step(label,new BooleanSupplier(){AsyncCommandLane.Ticket<V> ticket;public boolean getAsBoolean(){if(ticket==null){ticket=rt.lane.submit(plan).orElseThrow();return false;}return switch(ticket.state()){case QUEUED,PERSISTING->false;case SUCCEEDED->{verify.accept(ticket.value());yield true;}default->throw new IllegalStateException(label+": "+ticket.state()+" "+ticket.reason());};}});}
+@@ -150,7 +113,7 @@
+         command("issue fixture Core",()->root.towers.planIssue(host,T.value(),member.player()),v->check(v,"issue"));
+         var p=new Placement(new CellKey(DIM,X-1,origin.y(),Z-1),Facing.NORTH,new Template(20,10,5,10),new HeightLimits(level.getMinY(),320));
+         command("place fixture Core",()->root.towers.planPlace(member,T.value(),0,"K2 Office",p),v->check(v,"place"));
+-        command("start with actual ordinary day-time observation",()->root.towers.planStart(host,ServerFoundationRuntime.ordinaryDayTime(level)),v->check(v,"start"));
++        command("start with actual ordinary day-time observation",()->root.towers.planStart(host,level.getDayTime()),v->check(v,"start"));
+         for(var n:layout.profile().nodes())command("route node "+n.id(),()->root.routes.planNode(n),v->check(v,"node"));
+         for(var edge:layout.profile().edges())command("route edge "+edge.id(),()->root.routes.planEdge(edge),v->check(v,"edge"));
+         command("declare actual build plan",()->root.builds.planRegister(s),v->check(v.pending()==80,"plan count"));
+@@ -172,7 +135,7 @@
+         command("actual commission refused with blocked access",()->root.commissioning.planStep(s.id(),rt.port,readback),v->check(!v.progressed()&&root.offices.office(layout.office().room()).isEmpty(),"incorrect commission"));
+         action("fixture-only removal of witnessed sand, then leave before enabling driver",()->{check(level.getBlockState(pos(c)).is(Blocks.SAND),"witnessed sand gone");set(c,Blocks.AIR.defaultBlockState());move(REMOTE,origin.y());});
+         step("80 consecutive Posts with both actual room chunks absent",()->{boolean absent=rt.port.actuallyAbsent(layout.doorLower())&&rt.port.actuallyAbsent(layout.desk());absentTicks=absent?absentTicks+1:0;return absentTicks>=80;});
+-        action("install real driver, no synthetic lease, arrival or revenue proof",()->{absentStartCursor=root.calendar.state().orElseThrow().cursor();driver=root.driver(new SimulationDriver.Ports(readback,(o,p,d)->CashTypes.RevenueProof.UNKNOWN,(p,n)->false,(p,t)->false,rt.port,1),Set.of(Mode.WALK),128);rt.enableDriverPosts(()->ServerFoundationRuntime.ordinaryDayTime(level),128);absentTicks=0;});
++        action("install real driver, no synthetic lease, arrival or revenue proof",()->{absentStartCursor=root.calendar.state().orElseThrow().cursor();driver=root.driver(new SimulationDriver.Ports(readback,(o,p,d)->CashTypes.RevenueProof.UNKNOWN,(p,n)->false,(p,t)->false,rt.port,1),Set.of(Mode.WALK),128);rt.enableDriverPosts(level::getDayTime,128);absentTicks=0;});
+         step("driver runs while both room chunks absent, office remains waiting",()->{
+             check(rt.port.actuallyAbsent(layout.doorLower())&&rt.port.actuallyAbsent(layout.desk()),"absence lost");check(root.offices.office(layout.office().room()).isEmpty()&&rt.port.writes()==0,"unobserved registration/write");
+             return ++absentTicks>=100&&driver.commissionMetrics().attempts()>0&&root.calendar.state().orElseThrow().cursor()>absentStartCursor;});
+@@ -184,8 +147,8 @@
+         action("final scoped result",()->{check(rt.port.writes()==0&&matches(c,"obsidian"),"foreign edit replayed or overwritten");finish("PASS_K2_SCOPED","actual room geometry/readback, external ingress, real absence, driver registration after rejoin; NOT G-U0 parity");});
+     }
+     private static final class Evidence{
+-        private final Path file;private final String run;
+-        Evidence(Path save,String run)throws java.io.IOException{this.run=run;var dir=Path.of("sbt-k2-evidence");Files.createDirectories(dir);file=dir.resolve("events-"+run+".tsv");write("SAVE",save.toString());}
++        private final Path file;private final String run=UUID.randomUUID().toString();
++        Evidence(Path save)throws java.io.IOException{var dir=Path.of("sbt-k2-evidence");Files.createDirectories(dir);file=dir.resolve("events-"+run+".tsv");write("SAVE",save.toString());}
+         void write(String kind,String detail){try{Files.writeString(file,java.time.Instant.now()+"\t"+run+"\t"+kind+"\t"+detail.replace('\n',' ').replace('\r',' ').replace('\t',' ')+"\n",StandardOpenOption.CREATE,StandardOpenOption.APPEND);}catch(java.io.IOException ex){throw new IllegalStateException("evidence write failed",ex);}}
+     }
+ }

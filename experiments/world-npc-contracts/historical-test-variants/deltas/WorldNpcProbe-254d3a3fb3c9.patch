@@ -1,0 +1,310 @@
+--- a/WorldNpcProbe.java
++++ b/WorldNpcProbe.java
+@@ -32,6 +32,7 @@
+ import java.io.IOException;
+ import java.nio.charset.StandardCharsets;
+ import java.nio.file.Files;
++import java.nio.file.Path;
+ import java.nio.file.StandardOpenOption;
+ import java.time.Instant;
+ import java.util.ArrayList;
+@@ -50,7 +51,6 @@
+     private static final String ID_PREFIX = "sbta3-id-";
+     private static final String UUID_PREFIX = "sbta3-uuid-";
+     private Run run;
+-    private NavSuite navSuite;
+ 
+     public WorldNpcProbe(IEventBus bus, ModContainer ignored) {
+         NeoForge.EVENT_BUS.register(this);
+@@ -71,7 +71,6 @@
+                 .then(Commands.literal("maze_basic").executes(c -> maze(c.getSource().getPlayerOrException(), 1)))
+                 .then(Commands.literal("maze").executes(c -> maze(c.getSource().getPlayerOrException(), 1)))
+                 .then(Commands.literal("maze_detour").executes(c -> maze(c.getSource().getPlayerOrException(), 2)))
+-                .then(Commands.literal("nav_suite").executes(c -> navSuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("npc_arm").executes(c -> npcArm(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("npc_check").executes(c -> npcCheck(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("drops").executes(c -> drops(c.getSource().getPlayerOrException())))
+@@ -79,9 +78,6 @@
+     }
+ 
+     private int prepare(ServerPlayer p) {
+-        if (navSuite != null && !navSuite.startingStage) {
+-            say(p, "A3: Navigationsserien kor. Vanta tills den ar klar; ingen manuell prepare behovs."); return 0;
+-        }
+         ServerLevel level = p.level();
+         if (run != null && !run.completed) {
+             say(p, "A3: Kör /a3 report innan nästa prepare (eller starta om en disposable testvärld vid fel).");
+@@ -172,9 +168,7 @@
+     }
+     private int cellExternal(ServerPlayer p) {
+         if (!valid(p)) return 0; run.kind = "cell_external";
+-        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.DIRT,1));
+-        log(run,"fixture_item_equipped","item","minecraft:dirt","count","1");
+-        say(p, "A3: Ett Dirt-block har utrustats i handen. Placera det pa guldblocket och kor /a3 cell_check.");
++        say(p, "A3: Placera ett VANLIGT DIRT-block ovanpå guldblocket. Kör sedan /a3 cell_check och /a3 report.");
+         return 1;
+     }
+     private int cellCheck(ServerPlayer p) {
+@@ -183,70 +177,7 @@
+         if (run.externalSeen && !run.ownedBlocks.contains(run.cell)) run.ownedBlocks.add(run.cell); // test-owned cell, reset next prepare
+         run.firstAccepted = gateway(run, 0, "SHELL", Blocks.STONE.defaultBlockState());
+         log(run, "external_check", "dirt_seen", Boolean.toString(run.externalSeen));
+-        if (run.externalSeen) {
+-            say(p,"A3 cell_check: dirt observerat. Slutrapport skapas automatiskt.");
+-            return report(p);
+-        }
+-        say(p,"A3 cell_check: Dirt hittades inte. Kontrollera blocket och prova cell_check igen.");
+-        return 1;
+-    }
+-
+-    /** Three independent navigation tests. Past PASS scenarios are intentionally NOT repeated. */
+-    private int navSuite(ServerPlayer p) {
+-        if (navSuite != null) {
+-            say(p,"A3: Navigationsserien kor redan. Vanta pa automatisk rapport."); return 0;
+-        }
+-        if (run != null && !run.completed) {
+-            say(p,"A3: Ett tidigare scenario ar aktivt. Avsluta det innan nav_suite."); return 0;
+-        }
+-        navSuite = new NavSuite(p);
+-        say(p,"A3 nav_suite: C0 + C1 + C2 kor automatiskt. Ror inte NPC eller banorna. Ingen /report behovs.");
+-        if (!startSuiteStage()) { navSuite = null; return 0; }
+-        return 1;
+-    }
+-
+-    private boolean startSuiteStage() {
+-        NavSuite suite = navSuite;
+-        if (suite == null) return false;
+-        if (suite.player.level() != suite.level) {
+-            say(suite.player,"A3: Testspelaren bytte dimension; navigationsserien avbruten.");
+-            return false;
+-        }
+-        suite.startingStage = true;
+-        int prepared = prepare(suite.player);
+-        suite.startingStage = false;
+-        if (prepared == 0) return false;
+-        if (maze(suite.player, suite.stage) == 0) {
+-            Run r = run;
+-            if (r != null && !r.completed) {
+-                log(r,"result","status","INCONCLUSIVE","test","maze_setup","reason","fixture_not_ready");
+-                r.completed = true;
+-            }
+-            say(suite.player,"A3: Banans fixture kunde inte skapas. Serien avbruten; flytta till en orord testyta.");
+-            return false;
+-        }
+-        suite.nextStageTick = -1;
+-        return true;
+-    }
+-
+-    private void advanceSuite() {
+-        NavSuite suite = navSuite;
+-        Run r = run;
+-        if (suite == null || r == null || !r.completed) return;
+-        if (suite.nextStageTick < 0) {
+-            if (suite.stage == 2) {
+-                log(r,"suite_complete","tests","maze_open,maze_basic,maze_detour",
+-                        "outcomes",String.join(",",suite.outcomes));
+-                say(suite.player,"A3 NAV_SUITE KLAR: "+String.join(" / ",suite.outcomes)+". Exportera EN ZIP.");
+-                navSuite = null;
+-                return;
+-            }
+-            suite.stage++;
+-            suite.nextStageTick = r.level.getGameTime() + 40; // 2 seconds to inspect last fixture
+-            return;
+-        }
+-        if (r.level.getGameTime() < suite.nextStageTick) return;
+-        if (!startSuiteStage()) navSuite = null;
++        say(p, "A3 cell_check klar. Kör /a3 report."); return 1;
+     }
+ 
+     private int maze(ServerPlayer p, int variant) {
+@@ -289,8 +220,6 @@
+         r.npc = v.getUUID();
+         r.goal = goal;
+         r.lastX = v.getX(); r.lastY = v.getY(); r.lastZ = v.getZ();
+-        r.sampleX=v.getX(); r.sampleY=v.getY(); r.sampleZ=v.getZ();
+-        r.ownerRef = p;
+         r.startedTicks = r.level.getGameTime();
+         // v2 issued moveTo immediately, before Villager brain took over. That returned false in real logs.
+         // Do not force movement in the spawn command. The next server tick submits the goal to
+@@ -298,73 +227,48 @@
+         log(r, "npc_spawn", "npc_uuid", v.getUUID().toString(), "pos", pos(v),
+                 "goal", goal.toShortString(), "navigation_mode", "delayed_brain_walk_target",
+                 "wall_blocks", Integer.toString(walls.size()));
+-        say(p, "A3 " + r.kind + ": NPC:n mats varje tick. Automatisk rapport vid ankomst eller senast efter 40s.");
++        say(p, "A3 " + r.kind + ": Vänta cirka 40 SEKUNDER och kör sedan /a3 report. Väggarna lämnas synliga.");
+         return 1;
+     }
+ 
+     @SubscribeEvent
+     public void onTick(ServerTickEvent.Post event) {
+         Run r = run;
+-        if (r != null && !r.completed && r.kind != null && r.kind.startsWith("maze") && r.npc != null) {
+-            r.ticks++;
++        if (r == null || r.completed || r.kind == null || !r.kind.startsWith("maze") || r.npc == null) return;
++        r.ticks++;
++        // Wait for entity insertion and one full entity tick. A one-off target is issued by
++        // the same vanilla Brain system used by ordinary villagers, not an external move loop.
++        if (r.ticks == 2) {
+             Entity e = r.level.getEntity(r.npc);
+-            if (r.ticks == 2) {
+-                if (e instanceof Villager v) {
+-                    Path candidate = v.getNavigation().createPath(r.goal,1);
+-                    r.pathReachable = candidate != null && candidate.canReach();
+-                    r.pathNodes = candidate == null ? 0 : candidate.getNodeCount();
+-                    v.getBrain().setMemory(MemoryModuleType.WALK_TARGET,new WalkTarget(r.goal,0.8F,1));
+-                    r.navRequested = true;
+-                    log(r,"nav_probe","goal",r.goal.toShortString(),
+-                            "path_found",Boolean.toString(candidate != null),
+-                            "path_reachable",Boolean.toString(r.pathReachable),
+-                            "path_nodes",Integer.toString(r.pathNodes),
+-                            "brain_walk_target_present",Boolean.toString(v.getBrain().getMemory(MemoryModuleType.WALK_TARGET).isPresent()),
+-                            "request_tick",Long.toString(r.ticks));
+-                } else log(r,"nav_probe","error","npc_missing_at_goal_request");
++            if (e instanceof Villager v) {
++                Path candidate = v.getNavigation().createPath(r.goal, 1);
++                r.pathReachable = candidate != null && candidate.canReach();
++                r.pathNodes = candidate == null ? 0 : candidate.getNodeCount();
++                v.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(r.goal, 0.8F, 1));
++                r.navRequested = true;
++                log(r, "nav_probe", "goal", r.goal.toShortString(), "path_found", Boolean.toString(candidate != null),
++                        "path_reachable", Boolean.toString(r.pathReachable), "path_nodes", Integer.toString(r.pathNodes),
++                        "brain_walk_target_present", Boolean.toString(v.getBrain().getMemory(MemoryModuleType.WALK_TARGET).isPresent()),
++                        "request_tick", Long.toString(r.ticks));
++            } else {
++                log(r,"nav_probe","error","npc_missing_at_goal_request");
+             }
+-            if (r.ticks >= 3 && e instanceof Villager v) {
+-                // Measure 1 tick at a time. The old 1-second displacement was NOT a teleport measurement.
+-                double tickStep=Math.sqrt(Math.pow(v.getX()-r.lastX,2)+Math.pow(v.getY()-r.lastY,2)+Math.pow(v.getZ()-r.lastZ,2));
+-                r.maxTickStep=Math.max(r.maxTickStep,tickStep);
+-                r.lastX=v.getX(); r.lastY=v.getY(); r.lastZ=v.getZ();
+-                double distance=Math.hypot(v.getX()-(r.goal.getX()+0.5),v.getZ()-(r.goal.getZ()+0.5));
+-                r.minDistance=Math.min(r.minDistance,distance);
+-                boolean hasTarget=v.getBrain().getMemory(MemoryModuleType.WALK_TARGET).isPresent();
+-                if (!hasTarget && !r.goalReached) r.targetAbsentTicks++;
+-                if (distance <= 1.25) r.nearGoalTicks++; else r.nearGoalTicks=0;
+-                if (r.nearGoalTicks >= 2 && !r.goalReached) {
+-                    r.goalReached=true;
+-                    r.firstArrivalTick=r.ticks;
+-                    r.firstArrivalDistance=distance;
+-                    log(r,"goal_arrival","tick",Long.toString(r.ticks),"pos",pos(v),
+-                            "distance",format(distance),"max_tick_step",format(r.maxTickStep),
+-                            "path_reachable",Boolean.toString(r.pathReachable));
+-                }
+-                if (r.ticks % 20 == 0 && r.ticks <= 800) {
+-                    double sampleStep=Math.sqrt(Math.pow(v.getX()-r.sampleX,2)+Math.pow(v.getY()-r.sampleY,2)+Math.pow(v.getZ()-r.sampleZ,2));
+-                    r.maxSampleStep=Math.max(r.maxSampleStep,sampleStep);
+-                    r.sampleX=v.getX(); r.sampleY=v.getY(); r.sampleZ=v.getZ();
+-                    r.samples++;
+-                    log(r,"npc_sample","tick",Long.toString(r.ticks),"pos",pos(v),
+-                            "goal_distance",format(distance),"sample_delta_20_ticks",format(sampleStep),
+-                            "nav_done",Boolean.toString(v.getNavigation().isDone()),
+-                            "brain_walk_target_present",Boolean.toString(hasTarget));
+-                }
+-            }
+-            // Automatic report when FIRST arrival is proved; otherwise finite timeout.
+-            if (r.goalReached || r.ticks >= 800) {
+-                if (r.ownerRef != null && r.ownerRef.level() == r.level) {
+-                    log(r,"auto_report","trigger",r.goalReached?"first_arrival":"timeout_40s",
+-                            "ticks",Long.toString(r.ticks));
+-                    report(r.ownerRef);
+-                } else {
+-                    log(r,"result","status","INCONCLUSIVE","reason","test_player_unavailable");
+-                    r.completed=true;
+-                }
+-            }
+-        }
+-        advanceSuite();
++        }
++        if (r.ticks % 20 != 0 || r.ticks > 1200) return; // 1 sample/s, max 60 seconds
++        Entity e = r.level.getEntity(r.npc);
++        if (!(e instanceof Villager v)) {
++            log(r, "npc_sample", "tick", Long.toString(r.ticks), "state", "entity_unavailable");
++            return;
++        }
++        double step = Math.sqrt(Math.pow(v.getX()-r.lastX, 2)+Math.pow(v.getY()-r.lastY,2)+Math.pow(v.getZ()-r.lastZ,2));
++        r.maxStep = Math.max(r.maxStep, step);
++        r.lastX=v.getX(); r.lastY=v.getY(); r.lastZ=v.getZ(); r.samples++;
++        double distance = Math.hypot(v.getX()-(r.goal.getX()+0.5),v.getZ()-(r.goal.getZ()+0.5));
++        r.lastDistance = distance;
++        log(r, "npc_sample", "tick", Long.toString(r.ticks), "pos", pos(v),
++                "goal_distance", format(distance), "sample_delta", format(step),
++                "nav_done", Boolean.toString(v.getNavigation().isDone()),
++                "brain_walk_target_present", Boolean.toString(v.getBrain().getMemory(MemoryModuleType.WALK_TARGET).isPresent()));
+     }
+ 
+     private int npcArm(ServerPlayer p) {
+@@ -462,25 +366,13 @@
+             case "maze_open", "maze_basic", "maze_detour" -> {
+                 Entity e=r.npc==null?null:r.level.getEntity(r.npc);
+                 double dist=e==null?999.0:Math.hypot(e.getX()-(r.goal.getX()+0.5),e.getZ()-(r.goal.getZ()+0.5));
+-                status=e==null||!r.navRequested ? "INCONCLUSIVE"
+-                        : r.goalReached && r.pathReachable && r.maxTickStep<=1.5 ? "MAZE_PASS"
+-                        : r.goalReached && r.maxTickStep>1.5 ? "MAZE_MOVEMENT_ANOMALY"
++                status=r.ticks<300||e==null||!r.navRequested ? "INCONCLUSIVE"
+                         : !r.pathReachable ? "MAZE_NO_PATH"
+-                        : r.ticks<800 ? "INCONCLUSIVE" : "MAZE_TIMEOUT";
++                        : dist<=2.25 && r.maxStep<=4.0 ? "MAZE_PASS" : "MAZE_FAIL";
+                 log(r,"maze_metrics","ticks",Long.toString(r.ticks),"samples",Integer.toString(r.samples),
+                         "path_reachable",Boolean.toString(r.pathReachable),"path_nodes",Integer.toString(r.pathNodes),
+-                        "nav_requested",Boolean.toString(r.navRequested),"goal_reached",Boolean.toString(r.goalReached),
+-                        "first_arrival_tick",Long.toString(r.firstArrivalTick),
+-                        "first_arrival_distance",format(r.firstArrivalDistance),"min_distance",format(r.minDistance),
+-                        "final_distance",format(dist),"max_tick_step",format(r.maxTickStep),
+-                        "max_sample_step",format(r.maxSampleStep),
+-                        "brain_target_absent_ticks",Long.toString(r.targetAbsentTicks),
+-                        "npc_uuid",r.npc==null?"missing":r.npc.toString());
+-                // Freeze for VISUAL INSPECTION only AFTER evidence has determined route outcome.
+-                if (e instanceof Villager v) {
+-                    v.setNoAi(true);
+-                    log(r,"npc_frozen_after_verdict","pos",pos(v),"test",r.kind);
+-                }
++                        "nav_requested",Boolean.toString(r.navRequested),"final_distance",format(dist),
++                        "max_step",format(r.maxStep),"npc_uuid",r.npc==null?"missing":r.npc.toString());
+             }
+             case "drops" -> status = "DROPS_OBSERVED";
+             default -> status = "INCONCLUSIVE";
+@@ -499,8 +391,6 @@
+                 "world_drops_post",Integer.toString(c.postWorldEntities),
+                 "player_inventory_post",Integer.toString(c.postInventoryUnits));
+         r.completed=true;
+-        if (navSuite != null && r.kind.startsWith("maze") && navSuite.stage < navSuite.outcomes.length)
+-            navSuite.outcomes[navSuite.stage] = status;
+         say(p,"A3 "+r.kind+": "+status+". Inventory/drops: "+c.preInventoryUnits+"/"+c.preWorldUnits+
+                 " -> "+c.postInventoryUnits+"/"+c.postWorldUnits+". Labyrinten/blocken lämnas kvar.");
+         return 1;
+@@ -553,19 +443,10 @@
+                 .append(fields[i+1].replace("\\","\\\\").replace("\"","\\\"")).append('"');
+         json.append("}\n");
+         try{
+-            java.nio.file.Path dir=java.nio.file.Path.of("sbt-a3-evidence");Files.createDirectories(dir);
++            Path dir=Path.of("sbt-a3-evidence");Files.createDirectories(dir);
+             Files.writeString(dir.resolve("events-"+r.id+".jsonl"),json.toString(),StandardCharsets.UTF_8,
+                     StandardOpenOption.CREATE,StandardOpenOption.APPEND);
+         }catch(IOException ex){r.evidenceFailed=true;LOGGER.error("A3 EVIDENCE WRITE FAILED; tests cannot be PASS without file",ex);}
+-    }
+-    private static final class NavSuite {
+-        final ServerPlayer player;
+-        final ServerLevel level;
+-        final String[] outcomes={"NOT_RUN","NOT_RUN","NOT_RUN"};
+-        int stage=0;
+-        long nextStageTick=-1;
+-        boolean startingStage;
+-        NavSuite(ServerPlayer player) { this.player=player; this.level=player.level(); }
+     }
+     private static final class Run{
+         final String id,dimension;
+@@ -580,12 +461,7 @@
+         int refusals,samples,pathNodes;
+         UUID npc;
+         BlockPos goal;
+-        ServerPlayer ownerRef; // ephemeral player reference for automatic report; never persisted
+-        double lastX,lastY,lastZ,sampleX,sampleY,sampleZ;
+-        double maxTickStep,maxSampleStep,firstArrivalDistance=999.0,minDistance=999.0;
+-        long firstArrivalTick=-1,targetAbsentTicks;
+-        int nearGoalTicks;
+-        boolean goalReached;
++        double lastX,lastY,lastZ,lastDistance,maxStep;
+         Run(String id,UUID player,ServerLevel level,BlockPos origin,BlockPos marker,BlockPos cell){
+             this.id=id;this.player=player;this.level=level;this.origin=origin;
+             this.marker=marker;this.cell=cell;this.dimension=level.dimension().toString();

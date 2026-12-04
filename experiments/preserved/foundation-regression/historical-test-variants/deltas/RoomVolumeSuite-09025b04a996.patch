@@ -1,0 +1,180 @@
+--- a/RoomVolumeSuite.java
++++ b/RoomVolumeSuite.java
+@@ -55,11 +55,7 @@
+             ok(S.specs().stream().map(s->s.cell().x()>>4).distinct().count()==2&&S.specs().size()==80&&p.expected().size()==252,"explicit two-chunk profile and ingress observation volume");
+             var missing=new HashMap<>(L.profile().external());missing.remove(new CellKey(EXTERNAL.dimension(),EXTERNAL.x(),EXTERNAL.y()-1,EXTERNAL.z()));
+             boolean refused=false;try{new RoomVolumeReadback.Profile("missing-support",S,missing,L.profile().nodes(),L.profile().edges(),L.profile().walks());}catch(IllegalArgumentException ex){refused=true;}ok(refused,"omitted route support fails profile construction");
+-            ok(p.check(S).status()==Status.BUILD_PENDING,"prebuilt blocks alone not a build receipt");
+-            ok(p.beginProjectedInspection(h.r.logicalBuilds).isEmpty()&&h.r.world.inputWatchMetrics().scopes()==0,"no logical review for unperformed work, no leaked witness");finish(h,S);
+-            try(var review=p.beginProjectedInspection(h.r.logicalBuilds).orElseThrow()){
+-                var result=review.inspect(p.profileIdentity(),p.expected());ok(result.status()==Status.MATCH&&result.logicalReceipts().isEmpty(),"already materialized room shares projected inspection without extra receipts");
+-            }
++            ok(p.check(S).status()==Status.BUILD_PENDING,"prebuilt blocks alone not a build receipt");finish(h,S);
+             ok(p.current(S)&&h.world.writes==0,"ordinary gateway/build confirmations for actual fixture targets without writes");
+             h.world.blocks.put(EXTERNAL,"sand");ok(h.r.builds.physicallyCurrent(S.id(),h.world),"external path damage not covered by the old section-only readback");
+             ok(p.check(S).status()==Status.FINGERPRINT_CHANGED&&!h.run(()->h.r.commissioning.planStep(S.id(),h.world,p)).progressed(),"declared external ingress prevents commission");
+@@ -76,11 +72,8 @@
+             ok(proof(h,wrapped(h.world,false)).check(S).status()==Status.BLOCK_DATA_ONLY,"data present not entity ticking");
+             ok(proof(h,wrapped(h.world,true)).check(S).status()==Status.OBSERVATION_CHANGED,"generation change between full reads rejected");
+             h.world.blocks.put(L.doorLower(),"fixture_door_lower_open");ok(!p.current(S),"exact closed-state profile does not certify dynamic open door");h.world.blocks.put(L.doorLower(),"fixture_door_lower_closed");
+-            var edge=L.profile().edges().getFirst();try(var review=p.beginProjectedInspection(h.r.logicalBuilds).orElseThrow()){
+-                h.run(()->h.r.routes.planChange(edge.id(),1,3,false));ok(p.check(S).status()==Status.ROUTE_CHANGED,"declared route revision changed");
+-                h.run(()->h.r.routes.planChange(edge.id(),2,3,true));ok(!p.current(S),"re-enabled route does not revive stale profile");
+-                ok(review.inspect(p.profileIdentity(),p.expected()).status()==Status.OBSERVATION_CHANGED&&p.beginProjectedInspection(h.r.logicalBuilds).isEmpty(),"route ABA invalidates prior projected review even without cell change");
+-            }
++            var edge=L.profile().edges().getFirst();h.run(()->h.r.routes.planChange(edge.id(),1,3,false));ok(p.check(S).status()==Status.ROUTE_CHANGED,"declared route revision changed");
++            h.run(()->h.r.routes.planChange(edge.id(),2,3,true));ok(!p.current(S),"re-enabled route does not revive stale profile");
+             var nextProfile=new RoomVolumeReadback.Profile("fixture-reviewed-route-v2",S,L.profile().external(),L.profile().nodes(),List.of(h.r.routes.edge(edge.id()).orElseThrow(),L.profile().edges().getLast()),L.profile().walks());
+             var next=new RoomVolumeReadback(nextProfile,h.r.builds,h.r.routes,h.r.world,h.world);ok(next.current(S),"explicitly reviewed revision restores current readback");
+             ok(h.run(()->h.r.commissioning.planStep(S.id(),h.world,next)).progressed()&&h.r.offices.office(L.office().room()).isPresent(),"same RoomCommissioning and OfficeBook reducer creates real domain room");
+@@ -94,16 +87,14 @@
+         }
+         pass("explicit two-chunk room and external path, read-only qualification, missing/partial/stale observation, real route revision, ordinary office commissioning and checkpoint");
+     }
+-    static void receptionAndLease(BusinessEconomySuite.H h,RoomVolumeReadback p)throws Exception{receptionAndLease(h,p,false);}
+-    private static void receptionAndLease(BusinessEconomySuite.H h,RoomVolumeReadback p,boolean projected)throws Exception{
++    static void receptionAndLease(BusinessEconomySuite.H h,RoomVolumeReadback p)throws Exception{
+         var nodes=new ArrayList<UUID>();nodes.add(L.profile().nodes().getFirst().id());
+         for(int i=0;i<5;i++){var n=new Node(id(20+i),T,new CellKey("world",55+i,65,6),NodeKind.INTERIOR);h.run(()->h.r.routes.planNode(n));nodes.add(n.id());}
+         var rec=new Section(id(30),T,Kind.RECEPTION,Policy.STRICT,List.of(new Spec(new CellKey("world",55,64,6),"stone",List.of())));
+         h.run(()->h.r.builds.planRegister(rec));h.world.blocks.put(rec.specs().getFirst().cell(),"stone");finish(h,rec);
+         // Explicit fixture-only reception/key/body proofs. No physical lease or G-U5 claim.
+         var layout=new ReceptionBook.Layout(T,rec.id(),nodes.subList(0,4),nodes.get(4),nodes.get(5));
+-        ReceptionBook.Qualification physical=s->s.equals(rec)?h.r.builds.physicallyCurrent(rec.id(),h.world):p.current(s);
+-        ReceptionBook.Qualification q=projected?h.r.roomInputs.logicalQualification(physical):physical;
++        ReceptionBook.Qualification q=s->s.equals(rec)?h.r.builds.physicallyCurrent(rec.id(),h.world):p.current(s);
+         h.run(()->h.r.reception.planRegister(layout,q));
+         var rental=layout.station(ReceptionBook.Role.RENTAL);var staff=h.run(()->h.r.people.planCreate(id(31),"Rental fixture",Depth.PERSISTENT,rental));
+         h.run(()->h.r.people.planEmployment(staff.id(),staff.revision(),new Job(Employment.TOWER,T,ReceptionBook.Role.RENTAL.name())));h.run(()->h.r.reception.planAssign(T,ReceptionBook.Role.RENTAL,staff.id(),0));
+@@ -220,43 +211,6 @@
+     }
+     private static void drive(SimulationDriver d,long target){long limit=System.nanoTime()+10_000_000_000L;for(;;){var result=d.pump(target,10000);if(result.state()==SimulationDriver.State.CAUGHT_UP)return;if(result.state()!=SimulationDriver.State.WORKING||System.nanoTime()>limit)throw new AssertionError("projection driver "+result);Thread.yield();}}
+     private static void rounds(BusinessEconomySuite.H h,SimulationDriver d,int count){for(int i=0;i<count;i++)drive(d,h.now()+1);}
+-    private static Map<CellKey,String> savedBaseline(RoomVolumeReadback p){
+-        var baseline=new HashMap<>(p.expected());for(var c:ROOF)baseline.put(c,"air");return baseline;
+-    }
+-    private static void inspectPending(BusinessEconomySuite.H h,RoomVolumeReadback p,long serialA,long serialB)throws Exception{
+-        var baseline=savedBaseline(p);long sequence=h.r.sequence();
+-        try(var review=p.beginProjectedInspection(h.r.logicalBuilds).orElseThrow()){
+-            var match=review.inspect(p.profileIdentity(),baseline);
+-            ok(match.status()==Status.MATCH&&match.logicalReceipts().equals(Map.of(ROOF_A,serialA,ROOF_B,serialB)),"projection identifies original two logical receipts on complete baseline");
+-            ok(p.inspectFingerprints(baseline).status()==Status.FINGERPRINT_CHANGED&&!p.current(S),"projected function not physical match or qualification");
+-            ok(review.inspect("wrong-profile",baseline).status()==Status.WRONG_PROFILE,"wrong sample profile refused");
+-            baseline.put(ROOF_A,"stone");ok(review.inspect(p.profileIdentity(),baseline).status()==Status.FINGERPRINT_CHANGED,"desired target not accepted as physical baseline");
+-            baseline.put(ROOF_A,"obsidian");ok(review.inspect(p.profileIdentity(),baseline).logicalReceipts().isEmpty(),"no partial receipt grant for foreign edit");
+-            baseline.put(ROOF_A,"air");baseline.remove(ROOF_B);ok(review.inspect(p.profileIdentity(),baseline).status()==Status.UNAVAILABLE,"incomplete pending baseline refused");baseline.put(ROOF_B,"air");
+-            baseline.put(EXTERNAL,"sand");ok(review.inspect(p.profileIdentity(),baseline).status()==Status.FINGERPRINT_CHANGED,"external actual blocker retained");baseline.put(EXTERNAL,p.expected().get(EXTERNAL));
+-            baseline.put(new CellKey("world",0,0,0),"air");ok(review.inspect(p.profileIdentity(),baseline).status()==Status.WRONG_PROFILE,"extra cell cannot enlarge reviewed scope");baseline.remove(new CellKey("world",0,0,0));
+-            ok(h.r.sequence()==sequence&&h.world.writes==0&&h.r.builds.summary(S.id()).verified()==78&&h.r.offices.office(L.office().room()).isEmpty(),"inspection does not commit, register, physically verify or write");
+-            var unrelated=new CellKey("world",900,64,900);var foreignFence=new OperationId(id(203));h.run(()->h.r.resources.planMarkPhysicalFence(unrelated,foreignFence));h.run(()->h.r.resources.planReleaseVerifiedFence(unrelated,foreignFence));
+-            ok(review.inspect(p.profileIdentity(),baseline).status()==Status.MATCH,"unrelated cell activity does not revoke scope");
+-            var fence=new OperationId(id(204));h.run(()->h.r.resources.planMarkPhysicalFence(EXTERNAL,fence));
+-            ok(p.beginProjectedInspection(h.r.logicalBuilds).isEmpty()&&h.r.world.inputWatchMetrics().scopes()==1,"unsafe capture denied without leaking witness");
+-            h.run(()->h.r.resources.planReleaseVerifiedFence(EXTERNAL,fence));
+-            ok(review.inspect(p.profileIdentity(),baseline).status()==Status.OBSERVATION_CHANGED,"cell/fence ABA invalidates asynchronous review");
+-        }
+-        ok(h.r.world.inputWatchMetrics().scopes()==0,"release review resources");
+-        var fresh=p.beginProjectedInspection(h.r.logicalBuilds).orElseThrow();ok(fresh.inspect(p.profileIdentity(),baseline).status()==Status.MATCH,"fresh scope can inspect after explicit fence release");fresh.close();
+-        ok(fresh.inspect(p.profileIdentity(),baseline).status()==Status.OBSERVATION_CHANGED&&h.r.world.inputWatchMetrics().scopes()==0,"closed review cannot be reused");
+-        var dynamic=new RoomVolumeReadback(L.functionalDoor("fixture_door_lower_open","fixture_door_upper_open"),h.r.builds,h.r.routes,h.r.world,h.world);
+-        try(var review=dynamic.beginProjectedInspection(h.r.logicalBuilds).orElseThrow()){
+-            baseline.put(L.doorLower(),"fixture_door_lower_open");
+-            ok(review.inspect(dynamic.profileIdentity(),baseline).status()==Status.FINGERPRINT_CHANGED,"incoherent door group cannot pass projected review");
+-            baseline.put(L.doorUpper(),"fixture_door_upper_open");
+-            ok(review.inspect(dynamic.profileIdentity(),baseline).status()==Status.MATCH,"coherent already verified door shares projected structural rules");
+-        }
+-        var group=new RoomVolumeReadback.StateGroup(List.of(Map.of(ROOF_A,"stone",ROOF_B,"stone"),Map.of(ROOF_A,"iron",ROOF_B,"iron")));
+-        var grouped=new RoomVolumeReadback(new RoomVolumeReadback.Profile("grouped-pending-test",S,L.profile().external(),L.profile().nodes(),L.profile().edges(),L.profile().walks(),List.of(group)),h.r.builds,h.r.routes,h.r.world,h.world);
+-        ok(grouped.beginProjectedInspection(h.r.logicalBuilds).isEmpty()&&h.r.world.inputWatchMetrics().scopes()==0,"even real pending receipts cannot substitute dynamic grouped cells");
+-    }
+     private static void fullProjection(Path dir)throws Exception{
+         Path f=dir.resolve("projection-room"),cp=dir.resolve("projection-room-cp");Map<CellKey,String> blocks;long serialA,serialB;
+         try(var h=new BusinessEconomySuite.H(new FileJournal(f))){buildPendingRoom(h);blocks=Map.copyOf(h.world.blocks);serialA=h.r.logicalBuilds.receipt(S.id(),ROOF_A).orElseThrow().serial();serialB=h.r.logicalBuilds.receipt(S.id(),ROOF_B).orElseThrow().serial();}
+@@ -264,7 +218,6 @@
+         try(var h=new BusinessEconomySuite.H(new FileJournal(cp))){
+             h.world.blocks.putAll(blocks);var p=new ProjectionProof(h);var a=h.r.logicalBuilds.receipt(S.id(),ROOF_A).orElseThrow();var task=h.r.builds.task(S.id(),ROOF_A).orElseThrow();
+             ok(a.serial()==serialA&&h.r.logicalBuilds.receipt(S.id(),ROOF_B).orElseThrow().serial()==serialB,"both original pending receipts survive checkpoint");
+-            inspectPending(h,p.p,serialA,serialB);
+             ok(p.rejoin(a,task,h.world.observe(ROOF_A))&&!p.p.current(S),"projection evidence is not room qualification; other pending baseline read as air");
+             var stale=new WorldCellsPort.Observation(WorldCellsPort.Availability.ENTITY_TICKING,"air",99);
+             ok(!p.rejoin(a,task,stale),"stale selected sample denied");
+@@ -275,11 +228,7 @@
+             h.world.unloaded.add(ROOF_B);rounds(h,d,8);ok(h.world.writes==0&&h.r.logicalBuilds.activeCount()==2,"partial return cannot write either room cell");h.world.unloaded.clear();
+             h.world.blocks.put(EXTERNAL,"sand");rounds(h,d,8);ok(h.world.writes==0&&h.r.offices.office(L.office().room()).isEmpty(),"external ingress mismatch prevents projection and commission");h.world.blocks.put(EXTERNAL,"air");
+             var fence=new OperationId(id(202));h.run(()->h.r.resources.planMarkPhysicalFence(EXTERNAL,fence));rounds(h,d,8);ok(h.world.writes==0,"external safety fence blocks full reviewed projection");h.run(()->h.r.resources.planReleaseVerifiedFence(EXTERNAL,fence));
+-            try(var priorProjection=p.p.beginProjectedInspection(h.r.logicalBuilds).orElseThrow()){
+-                ok(priorProjection.inspect(p.p.profileIdentity(),savedBaseline(p.p)).status()==Status.MATCH,"fresh pre-conflict review");
+-                h.world.blocks.put(ROOF_A,"obsidian");rounds(h,d,8);ok(h.world.writes==0&&h.r.logicalBuilds.receipt(S.id(),ROOF_A).orElseThrow().conflict()&&h.world.blocks.get(ROOF_A).equals("obsidian"),"foreign selected target reaches real owner conflict without writes");
+-                ok(p.p.beginProjectedInspection(h.r.logicalBuilds).isEmpty()&&priorProjection.inspect(p.p.profileIdentity(),savedBaseline(p.p)).status()==Status.OBSERVATION_CHANGED,"conflict invalidates unmaterialized review");
+-            }
++            h.world.blocks.put(ROOF_A,"obsidian");rounds(h,d,8);ok(h.world.writes==0&&h.r.logicalBuilds.receipt(S.id(),ROOF_A).orElseThrow().conflict()&&h.world.blocks.get(ROOF_A).equals("obsidian"),"foreign selected target reaches real owner conflict without writes");
+             // A second conflict may already exist from the earlier per-cell proof path.
+             h.world.blocks.put(ROOF_B,"obsidian");
+             h.run(()->h.r.logicalBuilds.planProject(serialB,h.world,new LogicalBuildBook.Proof(){
+@@ -292,65 +241,13 @@
+             h.world.blocks.put(ROOF_B,"air");p.restore=false;rounds(h,d,8);ok(h.world.writes==0,"restored fingerprints alone not restoration proof");p.restore=true;rounds(h,d,40);
+             ok(h.world.writes==2&&h.r.builds.summary(S.id()).allSpecifiedCellsVerified()&&h.r.logicalBuilds.activeCount()==0,"normal projection sweep completes both exact writes and receipts");
+             ok(h.r.commissioning.view(S.id()).orElseThrow().phase()==RoomCommissioning.Phase.COMMISSIONED&&h.r.offices.office(L.office().room()).isPresent()&&h.r.roomInputs.profileState(S.id()).orElseThrow().active(),"ordinary commission and durable reviewed profile after full materialization");
+-            try(var review=p.p.beginProjectedInspection(h.r.logicalBuilds).orElseThrow()){
+-                var match=review.inspect(p.p.profileIdentity(),p.p.expected());ok(match.status()==Status.MATCH&&match.logicalReceipts().isEmpty(),"materialized room does not repeat closed logical receipts");
+-                ok(review.inspect(p.p.profileIdentity(),savedBaseline(p.p)).status()==Status.FINGERPRINT_CHANGED,"prior baseline cannot be reused after materialization");
+-            }
+-            ok(h.r.world.inputWatchMetrics().scopes()==0,"all projected reviews released");
+             h.world.blocks.put(ROOF_A,"foreign-later");rounds(h,d,10);ok(h.world.writes==2&&h.world.blocks.get(ROOF_A).equals("foreign-later")&&!p.p.current(S),"later edit never overwritten by terminal projection");
+         }
+         try(var r=new SimulationRoot(new FileJournal(cp))){ok(r.logicalBuilds.activeCount()==0&&r.commissioning.view(S.id()).orElseThrow().phase()==RoomCommissioning.Phase.COMMISSIONED&&r.roomInputs.profileState(S.id()).orElseThrow().active(),"checkpoint plus suffix preserves actual room registration and no live receipts");}
+         pass("reviewed two-chunk room projection: two real logical receipts, partial/external/foreign guards, automatic materialization and profile-bound commission");
+     }
+-    /** Trusted fixture closure is deliberately synthetic. This test proves the domain contract,
+-     * not the Minecraft ingress/exposure contract that will be required for activation. */
+-    private static void operationalProjection(Path dir)throws Exception{
+-        Path f=dir.resolve("operational-room"),cp=dir.resolve("operational-room-cp"),loaded=dir.resolve("operational-loaded"),absent=dir.resolve("operational-absent");Map<CellKey,String> blocks;
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(f))){buildPendingRoom(h);blocks=Map.copyOf(h.world.blocks);}
+-        try(var root=new SimulationRoot(new FileJournal(f))){root.exportCheckpoint(cp);}
+-        Files.copy(cp,loaded);Files.copy(cp,absent);var key=new SourceKey(L.office().room(),1);
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(loaded))){
+-            h.world.blocks.putAll(blocks);var p=new ProjectionProof(h);h.r.roomInputs.installReviewedOfficeCommissioning(s->s.equals(S.id())?Optional.of(p.p):Optional.empty());
+-            var d=h.r.driver(new SimulationDriver.Ports(s->false,(o,k,due)->RevenueProof.QUALIFIED,(x,y)->false,(x,y)->false,h.world,1),WALK,128,null,0,new SimulationDriver.CrewPorts(h.world,(w,o)->CellWorkDriver.Access.DENY,(x,y)->false,(x,y)->false,1,1,100,p,null,0,p,2));
+-            drive(d,0);rounds(h,d,8);ok(h.world.writes==2&&h.r.offices.office(key.room()).isPresent(),"loaded reference materializes and registers");
+-            receptionAndLease(h,p.p);h.run(()->h.r.calendar.planAdvance(100,10000,false));var series=h.r.calendar.next().orElseThrow();h.run(()->h.r.cash.planDue(key.room(),series.generation(),p.p,(o,k,due)->RevenueProof.QUALIFIED));
+-            ok(h.r.cash.source(key).orElseThrow().earned()==1000&&h.r.cash.nextPeriod(key)==1,"loaded reference same first due identity and amount");
+-        }
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(absent))){
+-            h.world.blocks.putAll(blocks);var p=new ProjectionProof(h);h.world.unloaded.addAll(p.p.expected().keySet());
+-            var approval=new java.util.concurrent.atomic.AtomicBoolean(false);var cert=new java.util.concurrent.atomic.AtomicReference<RoomVolumeReadback.ProjectedCertificate>();
+-            h.r.roomInputs.installDiagnosticProjectedOfficeCommissioning(s->s.equals(S.id())?Optional.of(p.p):Optional.empty(),s->s.equals(S.id())?Optional.ofNullable(cert.get()):Optional.empty());
+-            try(var review=p.p.beginProjectedInspection(h.r.logicalBuilds).orElseThrow()){
+-                ok(review.certifyDiagnostic(p.p.profileIdentity(),savedBaseline(p.p),approval::get).isEmpty(),"no certificate without explicit dependency closure");
+-                ok(!h.run(()->h.r.commissioning.planStep(S.id(),h.world,p.p)).progressed(),"no commission from structural sample alone");approval.set(true);
+-                var c=review.certifyDiagnostic(p.p.profileIdentity(),savedBaseline(p.p),approval::get).orElseThrow();cert.set(c);
+-                h.reject(()->{var planned=h.r.commissioning.planStep(S.id(),h.world,p.p);var events=planned.events().stream().map(e->e.kind().equals("commission.operational.v1")?Event.of(e.kind(),S.id(),p.p.profileIdentity(),"1,999"):e).toList();return Transition.of(planned.value(),events);});
+-                ok(h.run(()->h.r.commissioning.planStep(S.id(),h.world,p.p)).reason().equals("ROOM_LOGICALLY_COMMISSIONED"),"ordinary domain commission with fresh candidate certificate");
+-                ok(h.r.commissioning.operationalReceipt(S.id()).orElseThrow().originals().equals(Set.copyOf(c.receipts().values()))&&h.r.roomInputs.profileState(S.id()).orElseThrow().active(),"atomic operational receipt and reviewed profile");
+-                ok(h.world.writes==0&&h.r.builds.summary(S.id()).verified()==78&&h.r.logicalBuilds.activeCount()==2&&!p.p.current(S)&&h.r.roomInputs.lastFact(S.id()).isEmpty(),"no counterfeit physical receipt or actual room fact");
+-                ok(!h.r.offices.qualified(L.office(),s->true),"plain physical qualification cannot bypass pending cells");
+-                receptionAndLease(h,p.p,true);
+-                var d=h.r.driver(new SimulationDriver.Ports(h.r.roomInputs.logicalQualification(p.p),(o,k,due)->RevenueProof.QUALIFIED,(x,y)->false,(x,y)->false),WALK,128);
+-                drive(d,100);ok(h.r.cash.source(key).orElseThrow().earned()==1000&&h.world.writes==0,"ordinary original due while still unmaterialized");
+-                approval.set(false);drive(d,200);ok(h.r.cash.pending(new PendingKey(key,1)).isPresent()&&!c.current(),"closure loss fences only future occurrence");approval.set(true);ok(!c.current(),"revoked certificate cannot revive");
+-                drive(d,300);ok(h.r.cash.pending(new PendingKey(key,2)).isPresent()&&h.r.cash.source(key).orElseThrow().earned()==1000,"no retroactive or stale authority");
+-            }
+-        }
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(absent))){
+-            h.world.blocks.putAll(blocks);var p=new ProjectionProof(h);h.world.unloaded.addAll(p.p.expected().keySet());
+-            ok(h.r.commissioning.operationalReceipt(S.id()).isPresent()&&!h.r.roomInputs.logicalQualification(s->true).current(S),"historical operational receipt does not restore authority at boot");
+-            var d=h.r.driver(new SimulationDriver.Ports(p.p,(o,k,due)->RevenueProof.QUALIFIED,(x,y)->false,(x,y)->false,h.world,1),WALK,128,null,0,new SimulationDriver.CrewPorts(h.world,(w,o)->CellWorkDriver.Access.DENY,(x,y)->false,(x,y)->false,1,1,100,p,null,0,p,2));
+-            d.installOfficeInputProfiles(room->h.r.roomInputs.resolveBoundProfile(S.id(),h.world));
+-            drive(d,400);ok(h.r.cash.pending(new PendingKey(key,3)).isPresent(),"no boot authority from receipt alone");h.world.unloaded.clear();rounds(h,d,16);
+-            ok(h.world.writes==2&&h.r.logicalBuilds.activeCount()==0&&h.r.builds.summary(S.id()).allSpecifiedCellsVerified()&&h.r.commissioning.operationalReceipt(S.id()).isPresent(),"ordinary physical projection after logical commission; no duplicate domain registration");
+-            drive(d,500);ok(h.r.cash.source(key).orElseThrow().earned()==2000&&h.r.cash.nextPeriod(key)==5&&h.r.roomInputs.lastFact(S.id()).isPresent(),"normal current observation and future rent after materialization");
+-            for(int i=1;i<=3;i++)ok(h.r.cash.pending(new PendingKey(key,i)).isPresent(),"original unresolved occurrence preserved "+i);
+-        }
+-        Path cp2=dir.resolve("operational-final-cp");try(var r=new SimulationRoot(new FileJournal(absent))){r.exportCheckpoint(cp2);}try(var r=new SimulationRoot(new FileJournal(cp2))){ok(r.commissioning.operationalReceipt(S.id()).isPresent()&&r.cash.source(key).orElseThrow().earned()==2000&&r.logicalBuilds.activeCount()==0,"operational receipt checkpoint survives without duplicate work/rent");}
+-        pass("candidate projected domain commission with explicit synthetic closure: original rent, sticky invalidation, no boot authority, actual projection and checkpoint; NOT physical acceptance");
+-    }
+     public static void main(String[] args)throws Exception{
+-        var dir=Files.createTempDirectory("sbt-room-volume");try{checkVolume(dir);revenueBoundary(dir);functionalDoor();fullProjection(dir);operationalProjection(dir);}finally{try(var files=Files.walk(dir)){for(var f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}}
++        var dir=Files.createTempDirectory("sbt-room-volume");try{checkVolume(dir);revenueBoundary(dir);functionalDoor();fullProjection(dir);}finally{try(var files=Files.walk(dir)){for(var f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}}
+         System.out.printf("ROOM_VOLUME_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());
+     }
+ }

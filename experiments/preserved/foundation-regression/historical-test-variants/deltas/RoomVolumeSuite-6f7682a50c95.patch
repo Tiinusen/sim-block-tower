@@ -1,0 +1,40 @@
+--- a/RoomVolumeSuite.java
++++ b/RoomVolumeSuite.java
+@@ -122,36 +122,12 @@
+         try(var r=new SimulationRoot(new FileJournal(b))){ok(r.cash.pending(pending).isPresent()&&r.cash.source(key).orElseThrow().earned()==0,"unresolved due survives replay");}
+         pass("negative oracle: real rent occurrence safe pending versus current proof, no automatic retroactive credit; NOT G-U0 PASS");
+     }
+-    private static void functionalDoor()throws Exception{
+-        try(var h=new BusinessEconomySuite.H(new FoundationSuite.Disk())){
+-            setup(h);finish(h,S);var lower="fixture_door_lower_open";var upper="fixture_door_upper_open";
+-            var profile=L.functionalDoor(lower,upper);var p=new RoomVolumeReadback(profile,h.r.builds,h.r.routes,h.r.world,h.world);
+-            ok(p.current(S),"canonical closed pair accepted");
+-            h.world.blocks.put(L.doorLower(),lower);ok(!p.current(S),"mismatched halves not accepted as a normal door");
+-            h.world.blocks.put(L.doorUpper(),upper);
+-            ok(p.current(S)&&!h.r.builds.physicallyCurrent(S.id(),h.world),"coherent open door functional only, exact build remains exact");
+-            h.world.blocks.put(L.doorUpper(),"fixture_door_wrong_facing");ok(!p.current(S),"unreviewed state fails");h.world.blocks.put(L.doorUpper(),upper);
+-            h.world.blocks.put(EXTERNAL,"sand");ok(!p.current(S),"open door does not excuse ingress");h.world.blocks.put(EXTERNAL,"air");
+-            h.world.unloaded.add(EXTERNAL);ok(!p.current(S),"functional variants never authorize absence");h.world.unloaded.clear();
+-            ok(!h.run(()->h.r.commissioning.planStep(S.id(),h.world,s->true)).progressed(),"ordinary trusted lambda cannot bypass exact physical commissioning");
+-            var wrongWorld=new RoomVolumeReadback(profile,h.r.builds,h.r.routes,h.r.world,wrapped(h.world,false));
+-            ok(!h.run(()->h.r.commissioning.planStep(S.id(),h.world,wrongWorld)).progressed(),"bound proof cannot be substituted for another world port");
+-            ok(h.run(()->h.r.commissioning.planStep(S.id(),h.world,p)).progressed(),"ordinary commission with explicitly reviewed coherent door variant");
+-            receptionAndLease(h,p);h.run(()->h.r.calendar.planAdvance(100,10000,false));var series=h.r.calendar.next().orElseThrow();
+-            h.run(()->h.r.cash.planDue(L.office().room(),series.generation(),p,(o,k,d)->RevenueProof.QUALIFIED));
+-            ok(h.r.cash.source(new SourceKey(L.office().room(),1)).orElseThrow().earned()==1000,"normal rent owner uses functional current evidence");
+-            ok(h.world.writes==0&&h.world.blocks.get(L.doorLower()).equals(lower)&&!h.r.builds.physicallyCurrent(S.id(),h.world),"no rewrite or counterfeit exact receipt");
+-            var v=profile.functionalStates().getFirst();boolean rejected=false;
+-            try{new RoomVolumeReadback.Profile("overlap",S,profile.external(),profile.nodes(),profile.edges(),profile.walks(),List.of(v,v));}catch(IllegalArgumentException ex){rejected=true;}ok(rejected,"overlapping state groups rejected");
+-        }
+-        pass("coherent functional door states, real commission and rent, strict build state unchanged, no absence proof");
+-    }
+     private static void due(BusinessEconomySuite.H h,long tick)throws Exception{
+         var p=proof(h,h.world);h.run(()->h.r.calendar.planAdvance(tick,10000,false));
+         var s=h.r.calendar.next().orElseThrow();h.run(()->h.r.cash.planDue(L.office().room(),s.generation(),p,(o,k,d)->d==tick&&p.current(S)?RevenueProof.QUALIFIED:RevenueProof.UNKNOWN));
+     }
+     public static void main(String[] args)throws Exception{
+-        var dir=Files.createTempDirectory("sbt-room-volume");try{checkVolume(dir);revenueBoundary(dir);functionalDoor();}finally{try(var files=Files.walk(dir)){for(var f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}}
++        var dir=Files.createTempDirectory("sbt-room-volume");try{checkVolume(dir);revenueBoundary(dir);}finally{try(var files=Files.walk(dir)){for(var f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}}
+         System.out.printf("ROOM_VOLUME_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());
+     }
+ }

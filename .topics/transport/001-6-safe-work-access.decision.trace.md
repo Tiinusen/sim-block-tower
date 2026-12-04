@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 20:08:12
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Preserve bounded historical damage/repair evidence and clarify revision-bound safe reopening; no new gameplay rule.
   - Summary: Safe transport maintenance and builder access
   - Status: ready/local
 
@@ -29,7 +29,7 @@ This records the inherited operative design, not a new game-design decision or a
 - Registered moving bearing car blocks can be protected while system-owned. Real station buttons, doors, fixed shaft walls remain destructible. Missing button stops its call, missing door stops station, damaged shaft blocks dependent traffic. Never send occupied cars into unsafe volume or leave riders unsupported. No general auto-respawn; maintenance has budget, actual repairer and revision/lease proof. Real player/world edits are primary damage source; random wear not implicitly included.
 - Disable is distinct from room/lease termination. Prevent new calls, drain riders onto safe landings, park and only then allow a requested limited construction lease, safe door opening and work. Builder access requires actual clearance and valid work space; no timer teleport or flight bypass. On completion/interruption/death, exit and verify openings/occupancy before service reopens; avoid permanent lease or unsafe restart. An authorized temporary construction opening is not damage or identity retirement. Preserve shaft and car identity. Pending older floor/roof orders cannot occupy registered transit openings.
 - Evacuees, escorts and pursuing guards use the same commissioned connections and policy priorities. In a chase a guard and suspect may share queue/car; no arrest/shooting during boarding or ride, resume after safe exit. If full, wait and possibly lose contact. Evacuation service elevator access includes everyone with staff priority; escort eligibility must prevent trapping guards/prisoners. Detailed incident rules belong to security.
-- Ordinary block mining protection is not proof against explosions, piston, foreign writes or unload. Test these separately before broad safety acceptance.
+- Ordinary block mining protection is not proof against explosions, piston, foreign writes or unload. Test these separately before broad safety acceptance. The historical v58.1 damage probes Q139–Q143 used synthetic edits/ownership predicates, not a real player attack or maintenance worker: missing F3 button denies its call only, missing F3 door denies the station while intact stops remain available, missing fixed wall denies the affected segment even if cleanup records the changed block, wrong repair owner is refused. Reopening requires readback of the complete commissioned profile and actual release of the work lease. No automatic recreation from a stale fault report: if a foreign block now occupies the target, reconcile rather than overwrite. An expected-denial PASS establishes the refusal, not successful repair, normal operation under damage or an end-to-end Construction Disable sequence. See the [historical oracle distinction](../verification/001-18-intermediate-exchange-recipes.evidence.trace.md).
 
 - Affected waiting trips replan against actual available service or remain explicitly paused. Manual opening for construction requires explicit service disable, safe drained/parked state and acknowledged work-access locks; no manual override of rider custody.
 
@@ -61,4 +61,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: APsZs0-CLaOuRNvgc3qoVOIoAa7XVYyEoWHC9oo8mnk
+  - Value: i3TU0GHk3DnfuKPw61Bjy1GDwVP0TG15kkGoNFDqQnM

@@ -1,0 +1,30 @@
+--- a/RejoinMutationTrace.java
++++ b/RejoinMutationTrace.java
+@@ -31,26 +31,12 @@
+     public List<Row> rows(){if(!owner())throw new IllegalStateException("trace owner");return List.copyOf(rows);}
+     public Verdict finish(String current){
+         if(!owner()||finished)return Verdict.INCOMPLETE;record(Kind.READBACK,"",current);finished=true;
+-        if(!complete()||!singleAbsenceLifecycle())return Verdict.INCOMPLETE;
++        if(!complete()||absence<0||rows.stream().noneMatch(r->r.kind()==Kind.UNLOAD&&r.ordinal()<absence)||rows.stream().noneMatch(r->r.kind()==Kind.LOAD&&r.ordinal()>absence))return Verdict.INCOMPLETE;
+         if(rows.stream().anyMatch(r->changed(r)&&r.ordinal()<absence))return Verdict.PRE_ABSENCE_WRITE;
+         if(baseline.equals(current))return rows.stream().anyMatch(r->r.kind()==Kind.BEGIN)?Verdict.UNCHANGED_AFTER_ATTEMPT:Verdict.UNCHANGED_NO_WRITE_OBSERVED;
+         // A matching final observed write is an ordering witness, not proof of no other input.
+         var last=rows.stream().filter(r->r.kind()==Kind.END&&r.ordinal()>absence).reduce((a,b)->b);
+         return last.filter(r->changed(r)&&r.after().equals(current)).isPresent()?Verdict.WRITE_BEFORE_READBACK:Verdict.UNEXPLAINED_REJOIN_STATE;
+     }
+-    /** Real K3r2: actual absence and unload notification can be reported in either order
+-     * on one Post. Accept only that bounded ambiguity, not a missing or repeated lifecycle
+-     * or any world write between the reversed markers. Preserve raw ordinals. */
+-    private boolean singleAbsenceLifecycle(){
+-        if(absence<0)return false;
+-        var unloaded=rows.stream().filter(r->r.kind()==Kind.UNLOAD).toList();
+-        var loaded=rows.stream().filter(r->r.kind()==Kind.LOAD).toList();
+-        if(unloaded.size()!=1||loaded.size()!=1)return false;
+-        var u=unloaded.getFirst();var l=loaded.getFirst();
+-        if(l.ordinal()<=Math.max(absence,u.ordinal()))return false;
+-        if(u.ordinal()<absence)return true;
+-        var a=rows.stream().filter(r->r.kind()==Kind.ACTUAL_ABSENCE).findFirst().orElseThrow();
+-        return u.post()==a.post()&&u.ordinal()==a.ordinal()+1;
+-    }
+     private static boolean changed(Row r){return r.kind()==Kind.END&&!Objects.equals(r.before(),r.after());}
+ }

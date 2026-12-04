@@ -1,0 +1,30 @@
+--- a/K3FinalRoomBatch.java
++++ b/K3FinalRoomBatch.java
+@@ -66,12 +66,10 @@
+         }
+         run.action("verify two original logical receipts",()->{require(a.absent()&&rt.root.builds.summary(section).verified()==78&&rt.root.logicalBuilds.activeCount()==2&&rt.root.offices.office(a.room()).isEmpty()&&rt.port.writes()==0,"logical completion must not imply physical or operational completion");log.accept("FINAL_LOGICAL","two original receipts; 78/80 verified; absent=true; no commission; writes=0");});
+     }
+-    SimulationDriver.CrewPorts crewPorts(){return new SimulationDriver.CrewPorts(rt.port,(w,o)->CellWorkDriver.Access.DENY,(p,t)->false,(p,t)->false,1,1,100,site,null,0,proof,2);}
+-    void enableProjection(){projectionEnabled=true;}
+     private void begin(){
+         raw=rt.root.calendar.state().orElseThrow().cursor();
+         var ports=new SimulationDriver.Ports(s->false,(o,k,due)->RevenueProof.QUALIFIED,(p,n)->false,(p,t)->a.fixtureManager(p.id())||b.fixtureManager(p.id()),rt.port,2);
+-        var crew=crewPorts();
++        var crew=new SimulationDriver.CrewPorts(rt.port,(w,o)->CellWorkDriver.Access.DENY,(p,t)->false,(p,t)->false,1,1,100,site,null,0,proof,2);
+         driver=rt.root.driver(ports,Set.of(Mode.WALK),128,null,0,crew);
+         producer=rt.installRoomInputProducer(driver,64,RuntimeRoomContinuity.factory(level,rt.port));rt.enableLiveRoomProfileAttachment();rt.enableDriverPosts(()->raw,10000);
+         log.accept("FINAL_RUNTIME","ordinary projection/commission/driver and automatic reviewed-profile factory; fixture clock and synthetic non-room proofs");
+@@ -82,13 +80,6 @@
+         run.action("advance original due "+number,()->{raw=number*INTERVAL;hold=true;});
+         run.step("period "+number+" committed",()->caughtUp()&&rt.root.cash.nextPeriod(b.key())==number&&(!aCommissioned||rt.root.cash.nextPeriod(a.key())==number));
+         run.action("verify original due "+number,()->{require(a.absent()&&absentPosts>=80&&earned(a)==expectedA&&earned(b)==expectedB,"economic outcome");if(aCommissioned)require(rt.root.cash.pending(new PendingKey(a.key(),number-1)).isEmpty(),"unexpected unresolved original due");require(rt.root.cash.pending(new PendingKey(b.key(),number-1)).isEmpty(),"B unresolved due");settledA=expectedA;settledB=expectedB;log.accept("FINAL_PERIOD","period="+number+"; A="+expectedA+"; B="+expectedB+"; absentPosts="+absentPosts+"; writes="+rt.port.writes());ceiling=(number+1)*INTERVAL-1;hold=false;});
+-    }
+-    /** Shared diagnostic setup only: the original logical receipts, without a lease,
+-     * projection write or room commission. The caller chooses the safe move away. */
+-    void enqueueUnmaterialized(K3RoomProbe run,boolean first,Runnable beforeLeave,Runnable leave){enqueueUnmaterialized(run,first,beforeLeave,leave,r->{});}
+-    void enqueueUnmaterialized(K3RoomProbe run,boolean first,Runnable beforeLeave,Runnable leave,java.util.function.Consumer<K3RoomProbe> loadedSetup){
+-        run.action("go to unfinished construction site",()->go(a));a.enqueueBuild(run,first,Set.copyOf(roofs));enqueueMandates(run);
+-        loadedSetup.accept(run);run.action("capture unfinished physical baseline",beforeLeave);run.action("leave unfinished site",leave);enqueueLogical(run);
+     }
+     void enqueue(K3RoomProbe run){
+         // Both normal office commissions must bind their reviewed profile in the same frame.

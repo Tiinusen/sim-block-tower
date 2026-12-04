@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:notice",
+  "title": "SimBlockTower · Elevator",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Destinations are now shown as individual buttons directly by the corridor call button. This legacy dialog is no longer used."
+  },
+  "action": {
+    "label": "Close"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower \u00b7 Escalator",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Construction only. Once built, move between floors on foot."
+  },
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Build escalator up \u00b7 240 Coins",
+      "width": 150,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower transit build_up"
+      }
+    },
+    {
+      "label": "Build escalator down \u00b7 240 Coins",
+      "width": 150,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower transit build_down"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  }
+}

@@ -1,0 +1,33 @@
+--- a/K3MaterializationChallenges.java
++++ b/K3MaterializationChallenges.java
+@@ -29,7 +29,7 @@
+ final class K3MaterializationChallenges {
+     private final K3OfficeFixture room;private final ServerPlayer player;private final BiConsumer<String,String> log;
+     private final Map<UUID,ItemEntity> fixtureDrops=new HashMap<>();
+-    private UUID controlledDrop;private long refusalsBeforeBody,waitsBeforeBody;
++    private UUID controlledDrop;private long refusalsBeforeBody;
+     private final Set<Long> guardedChunks=new HashSet<>(),sent=new HashSet<>();
+     private final BlockPos wall,door,blastWitness,fluidSource,fluidTarget,sandSource,sandTarget,piston,stone,power,pistonTarget;
+     K3MaterializationChallenges(K3OfficeFixture room,ServerPlayer player,BiConsumer<String,String> log){
+@@ -62,17 +62,14 @@
+     void createControlledBody(){
+         // Explicit fixture input: a non-moving single item at the corridor edge, away from roof writes.
+         var c=at(5,1,1);var e=new ItemEntity(room.level,c.getX()+.5,c.getY()+.25,c.getZ()+.5,new ItemStack(Items.OAK_PLANKS),0,0,0);
+-        e.setNoGravity(true);e.setNeverPickUp();require(room.level.addFreshEntity(e),"fixture item spawn refused");controlledDrop=e.getUUID();fixtureDrops.put(controlledDrop,e);refusalsBeforeBody=room.rt.port.refusals();waitsBeforeBody=room.rt.port.preflightWaits(com.simblocktower.foundation.world.WorldCellsPort.WriteReadiness.WAIT_BODY);
++        e.setNoGravity(true);e.setNeverPickUp();require(room.level.addFreshEntity(e),"fixture item spawn refused");controlledDrop=e.getUUID();fixtureDrops.put(controlledDrop,e);refusalsBeforeBody=room.rt.port.refusals();
+     }
+     boolean proveBodyWait(Scope scope){
+-        long waits=room.rt.port.preflightWaits(com.simblocktower.foundation.world.WorldCellsPort.WriteReadiness.WAIT_BODY)-waitsBeforeBody;if(waits<16)return false;
+-        require(room.rt.port.refusals()==refusalsBeforeBody,"stable body wait entered actual setter");
+-        var pending=room.rt.root.builds.pending(room.layout.profile().section().id());
+-        require(pending.size()==2&&pending.stream().allMatch(t->room.rt.root.world.operation(t.work().operation()).filter(e->e.phase()==com.simblocktower.foundation.world.WorldMutationGateway.Phase.PREPARED).isPresent()),"stable body wait must retain original prepared operations");
++        if(room.rt.port.refusals()==refusalsBeforeBody)return false;
+         require(room.rt.port.writes()==0&&scope.current(),"body obstruction caused write or breach");
+-        if(room.rt.port.lastReadiness()!=com.simblocktower.foundation.world.WorldCellsPort.WriteReadiness.WAIT_BODY||!scope.lastRejoin().equals("WAIT_BODY"))throw new IllegalStateException("unexpected readiness: "+room.rt.port.lastReadiness()+"; rejoin="+scope.lastRejoin());
++        if(!room.rt.port.lastRefusal().equals("MATERIALIZATION_BARRIER")||!scope.lastRejoin().equals("WAIT_BODY"))throw new IllegalStateException("unexpected write refusal: "+room.rt.port.lastRefusal()+"; rejoin="+scope.lastRejoin());
+         var ids=scope.lastBlockingBodies();require(ids.contains(controlledDrop)&&ids.size()<=fixtureDrops.size()&&fixtureDrops.keySet().containsAll(ids),"unowned body in protected scope: "+ids);
+-        log.accept("AUTH_BODY_WAIT","actual WAIT_BODY; preflight waits="+waits+"; actual refusals=0; original writes=0; fixture blocker="+controlledDrop+"; blockers="+ids);
++        log.accept("AUTH_BODY_WAIT","actual WAIT_BODY; original writes=0; fixture blocker="+controlledDrop+"; blockers="+ids);
+         // Diagnostic intervention only, never production cleanup. Preserve exact item identity and contents.
+         for(var entry:fixtureDrops.entrySet()){
+             var actual=room.level.getEntity(entry.getKey());if(actual==null){require(!entry.getKey().equals(controlledDrop),"controlled item vanished");continue;}

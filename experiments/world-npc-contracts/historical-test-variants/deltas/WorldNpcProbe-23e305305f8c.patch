@@ -1,0 +1,11 @@
+--- a/WorldNpcProbe.java
++++ b/WorldNpcProbe.java
+@@ -434,7 +434,7 @@
+     private int latestAutomaticSuite(ServerPlayer p) {
+         return threeLaneShaftSuite(p);
+     }
+-    /** G2 TL0-TL9 + PX10-PX20: shared UP/DOWN/DOCK shaft, three PoC profiles. */
++    /** G2 TL0-TL9: PoC-matching actual shared UP/DOWN/DOCK shaft. */
+     private int threeLaneShaftSuite(ServerPlayer p) {
+         if(threeLaneSuite != null || liftFleetPilotSuite != null || physicalLiftSuite != null ||
+            milestoneG2BatchSuite != null || floorTakeoverSuite != null ||

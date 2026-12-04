@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["GGG", "GGG", "GGG"],
+  "key": {"G": "minecraft:gold_block"},
+  "result": {"id": "simblocktower:tower_coin_1000", "count": 1}
+}

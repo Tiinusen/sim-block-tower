@@ -1,0 +1,97 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower · Shell Construction",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Build or recycle sections within your purchased land."
+  },
+  "inputs": [
+    {
+      "type": "minecraft:number_range",
+      "key": "columns",
+      "label": "Land columns",
+      "start": 1,
+      "end": 8,
+      "step": 1,
+      "initial": 7
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Buy Floor",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shell here part floor"
+      }
+    },
+    {
+      "label": "Buy Ceiling",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shell here part ceiling"
+      }
+    },
+    {
+      "label": "Buy Backwall",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shell here part backwall"
+      }
+    },
+    {
+      "label": "Buy Left Wall",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shell here part left"
+      }
+    },
+    {
+      "label": "Buy Right Wall",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shell here part right"
+      }
+    },
+    {
+      "label": "Buy Glass Wall",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shell here part glass"
+      }
+    },
+    {
+      "label": "Build All",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shell here all"
+      }
+    },
+    {
+      "label": "Clear Old Wall",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shell here clearwall"
+      }
+    },
+    {
+      "label": "Buy Land",
+      "width": 145,
+      "action": {
+        "type": "dynamic/run_command",
+        "template": "simblocktower shell here land $(columns)"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  }
+}

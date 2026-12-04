@@ -1,0 +1,121 @@
+--- a/ConstructionSuite.java
++++ b/ConstructionSuite.java
+@@ -342,117 +342,8 @@
+         ok(loaded.equals(delayed),"same converged block state and number of actual fixture writes after rejoin; NOT same-time Minecraft parity");
+         pass("five towers, 160 cells per run, loaded vs delayed simulated world, 120 writes and 680 work frames each, identical converged state");
+     }
+-    private static final ScaffoldSupportRegistry.FloorProof FLOOR_PROOF=(support,floor,observation)->true;
+-    private static Step floorStep(SimulationRoot r,AsyncCommandLane lane,BuildAssignments.Token t,FoundationSuite.World w,ScaffoldSupportRegistry.FloorProof proof)throws Exception{
+-        return run(lane,()->r.buildExecutor.planStep(t,w,ALLOW,proof));
+-    }
+-    private static ScaffoldSupportRegistry.Use createSupport(SimulationRoot r,AsyncCommandLane lane,FoundationSuite.World w,ScaffoldSupportRegistry.Spec s,long builder)throws Exception{
+-        var u=run(lane,()->r.scaffolds.planRequest(s,id(builder),NEED));
+-        for(int i=0;i<8&&r.scaffolds.view(s.id()).orElseThrow().state()!=ScaffoldSupportRegistry.State.SUPPORTED;i++)run(lane,()->r.scaffolds.planCreateStep(s.id(),w,ALLOW));
+-        ok(r.scaffolds.view(s.id()).orElseThrow().state()==ScaffoldSupportRegistry.State.SUPPORTED&&r.resources.fenced(s.cell()),"support created with fence");return u;
+-    }
+-    private static void occupiedFloorHandoff(Path dir)throws Exception{
+-        var w=new FoundationSuite.World();var cell=c(1,64,0);var other=c(41,90,0);Path file=dir.resolve("occupied-handoff"),cp=dir.resolve("occupied-handoff-cp");
+-        var s=new ScaffoldSupportRegistry.Spec(id(500),tower(100),cell,"air","scaffold");var floor=section(501,100,Kind.SHELL,Policy.STRICT,spec(cell,"stone"));var remote=section(502,101,Kind.ROOM,Policy.STRICT,spec(other,"glass"));
+-        ScaffoldSupportRegistry.Use a,b;OperationId op;
+-        try(var r=new SimulationRoot(new FileJournal(file))){
+-            setup(r,100,1,0,64,TEMPLATE);setup(r,101,2,40,90,TEMPLATE);r.towers.start(HOST);var lane=r.enableRuntime(8);run(lane,()->r.builds.planRegister(floor));run(lane,()->r.builds.planRegister(remote));
+-            a=createSupport(r,lane,w,s,510);b=run(lane,()->r.scaffolds.planJoin(s.id(),r.scaffolds.view(s.id()).orElseThrow().revision(),id(511),NEED));var token=assign(r,512,floor,cell);
+-            int before=w.writes;ok(step(r,lane,token,w,ALLOW).status()==Status.BLOCKED,"ordinary builder proof insufficient");
+-            ok(floorStep(r,lane,token,w,FLOOR_PROOF).reason().equals("FLOOR_HANDOFF_STARTED"),"occupied support may enter dedicated handoff");
+-            ok(r.resources.fenced(cell)&&r.scaffolds.view(s.id()).orElseThrow().users().size()==2&&w.writes==before,"no air gap or dropped users");
+-            reject(lane,()->r.resources.planReleaseVerifiedFence(cell,r.resources.fenceAuthority(cell).orElseThrow()));
+-            reject(lane,()->r.scaffolds.planJoin(s.id(),r.scaffolds.view(s.id()).orElseThrow().revision(),id(513),NEED));
+-            reject(lane,()->r.builds.planCancelPending(floor.id(),floor.tower(),List.of(cell)));
+-            ok(!run(lane,()->r.scaffolds.planBeginRetirement(s.id(),w,CLEAR)),"ordinary retirement forbidden during handoff");
+-            var state=r.world.cellState(cell).orElseThrow();var foreign=new MutationIntent(new OperationId(id(515)),floor.tower(),cell,state.revision(),"scaffold","air");
+-            ok(run(lane,()->r.world.planStage(foreign)).code()!=WorldMutationGateway.Code.ACCEPTED,"unrelated raw write cannot stage across scaffold fence");
+-            floorStep(r,lane,token,w,FLOOR_PROOF);op=r.world.activeOperation(cell).orElseThrow();
+-            ok(run(lane,()->r.world.planAdvance(op,w)).reason().equals("DOMAIN_COORDINATOR_REQUIRED"),"raw advance cannot borrow floor authority");
+-            floorStep(r,lane,token,w,FLOOR_PROOF);w.unloaded.add(cell);w.generation++;
+-            ok(floorStep(r,lane,token,w,FLOOR_PROOF).status()==Status.WAIT_UNLOADED&&r.resources.fenced(cell)&&w.writes==before,"unloaded support never replaced or released");
+-            finish(r,lane,assign(r,516,remote,other),w,ALLOW);ok(w.writes==before+1,"other tower unaffected");
+-            w.unloaded.remove(cell);w.generation++;ok(floorStep(r,lane,token,w,FLOOR_PROOF).reason().equals("STALE_OR_UNLOADED_NO_WRITE"),"old attempt cannot write on new observation generation");
+-            floorStep(r,lane,token,w,FLOOR_PROOF);var calls=new int[]{0};
+-            floorStep(r,lane,token,w,(v,t,o)->++calls[0]==1);
+-            ok(w.writes==before+1&&w.blocks.get(cell).equals("scaffold")&&r.resources.fenced(cell),"fresh compareWrite proof can refuse even after initial proof");
+-            floorStep(r,lane,token,w,FLOOR_PROOF);floorStep(r,lane,token,w,FLOOR_PROOF);
+-            ok(w.writes==before+2&&w.blocks.get(cell).equals("stone")&&r.world.operation(op).orElseThrow().phase()==WorldMutationGateway.Phase.VERIFIED,"direct one-write scaffold to floor, no intermediate air");
+-            ok(r.builds.summary(floor.id()).pending()==1&&r.resources.fenced(cell),"durable world receipt not yet domain completion");lane.stopAccepting();
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(file))){ok(r.scaffolds.view(s.id()).orElseThrow().handoffEpoch()==1&&r.scaffolds.view(s.id()).orElseThrow().users().size()==2,"handoff and uses reopen");r.exportCheckpoint(cp);}
+-        try(var r=new SimulationRoot(new FileJournal(cp))){
+-            var lane=r.enableRuntime(8);var token=assign(r,517,floor,cell);int before=w.writes;
+-            ok(floorStep(r,lane,token,w,(v,t,o)->false).status()==Status.BLOCKED,"no old proof after checkpoint");
+-            ok(floorStep(r,lane,token,w,FLOOR_PROOF).status()==Status.VERIFIED&&r.builds.summary(floor.id()).allSpecifiedCellsVerified(),"fresh readback commits floor and permanent support together");
+-            ok(w.writes==before&&r.scaffolds.view(s.id()).orElseThrow().state()==ScaffoldSupportRegistry.State.PERMANENT&&r.resources.fenced(cell),"no rewrite; fence retained with active uses");
+-            ok(!run(lane,()->r.scaffolds.planClosePermanent(s.id(),w,CLEAR)),"cannot close with users");
+-            ok(run(lane,()->r.scaffolds.planRelease(a,w,CLEAR)),"first use released");w.unloaded.add(cell);
+-            ok(!run(lane,()->r.scaffolds.planRelease(b,w,CLEAR)),"unloaded second user retained");w.unloaded.clear();
+-            ok(run(lane,()->r.scaffolds.planRelease(b,w,CLEAR))&&!run(lane,()->r.scaffolds.planClosePermanent(s.id(),w,OCCUPIED)),"last lease does not prove all-clear");
+-            ok(run(lane,()->r.scaffolds.planClosePermanent(s.id(),w,CLEAR)),"close verified permanent obligation");
+-            ok(w.writes==before&&w.blocks.get(cell).equals("stone")&&!r.resources.fenced(cell)&&!r.scaffolds.hasActive(cell),"closure never mines the floor");
+-            ok(run(lane,()->r.scaffolds.planRetireStep(s.id(),w,ALLOW,CLEAR)).status()==Status.BLOCKED,"old retirement cannot remove permanent floor");
+-            reject(lane,()->r.scaffolds.planRequest(new ScaffoldSupportRegistry.Spec(id(518),floor.tower(),cell,"air","scaffold"),id(519),NEED));lane.stopAccepting();
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(cp))){ok(r.scaffolds.view(s.id()).orElseThrow().state()==ScaffoldSupportRegistry.State.CLOSED&&r.builds.summary(floor.id()).allSpecifiedCellsVerified(),"final closure persists");}
+-        pass("occupied floor handoff, two independent uses, raw bypass, local unload/other tower, fresh compareWrite, checkpoint and no destructive cleanup");
+-    }
+-    private static void orphanFloorHandoff(boolean writeHappened,boolean durable)throws Exception{
+-        var disk=new FoundationSuite.Disk();var w=new FoundationSuite.World();var cell=c(1,64,0);var s=new ScaffoldSupportRegistry.Spec(id(530),tower(100),cell,"air","scaffold");var floor=section(531,100,Kind.SHELL,Policy.STRICT,spec(cell,"stone"));
+-        OperationId old;ScaffoldSupportRegistry.Use use;
+-        try(var r=new SimulationRoot(disk)){
+-            setup(r,100,1,0,64,TEMPLATE);r.towers.start(HOST);var lane=r.enableRuntime(8);run(lane,()->r.builds.planRegister(floor));use=createSupport(r,lane,w,s,532);var t=assign(r,533,floor,cell);
+-            floorStep(r,lane,t,w,FLOOR_PROOF);floorStep(r,lane,t,w,FLOOR_PROOF);old=r.world.activeOperation(cell).orElseThrow();floorStep(r,lane,t,w,FLOOR_PROOF);
+-            if(writeHappened){disk.failOn=disk.calls+1;disk.ambiguous=durable;var ticket=lane.submit(()->r.buildExecutor.planStep(t,w,ALLOW,FLOOR_PROOF)).orElseThrow();drain(lane);ok(ticket.state()==AsyncCommandLane.State.UNKNOWN&&w.blocks.get(cell).equals("stone"),"physical replacement with lost ACK");}
+-            lane.stopAccepting();
+-        }
+-        disk.failOn=-1;
+-        try(var r=new SimulationRoot(disk)){
+-            var lane=r.enableRuntime(8);var t=assign(r,534,floor,cell);int before=w.writes;
+-            ok(r.resources.fenced(cell)&&r.scaffolds.view(s.id()).orElseThrow().users().containsKey(use.builder()),"occupancy survives lost attempt/ACK");
+-            var result=floorStep(r,lane,t,w,FLOOR_PROOF);
+-            if(durable){ok(result.status()==Status.VERIFIED,"durable verified write completes after current readback");}
+-            else{
+-                ok(result.status()==Status.BLOCKED&&r.world.cellState(cell).orElseThrow().quarantined(),"old attempt quarantined, no repeated write");
+-                ok(!run(lane,()->r.buildExecutor.planRecoverFloor(t,1,w,(v,f,o)->false)),"unverified provenance does not reconcile");
+-                w.unloaded.add(cell);ok(!run(lane,()->r.buildExecutor.planRecoverFloor(t,1,w,(v,f,o)->true)),"unavailable cannot reconcile");w.unloaded.clear();
+-                var actual=w.blocks.get(cell);w.blocks.put(cell,"foreign-inventory");ok(!run(lane,()->r.buildExecutor.planRecoverFloor(t,1,w,(v,f,o)->true)),"foreign block never adopted as support/floor");w.blocks.put(cell,actual);
+-                ok(run(lane,()->r.buildExecutor.planRecoverFloor(t,1,w,(v,f,o)->true)),"explicit verified reconciliation");
+-                ok(r.world.operation(old).orElseThrow().phase()==WorldMutationGateway.Phase.QUARANTINED&&w.writes==before,"no fabricated old write receipt");
+-                if(!writeHappened){
+-                    var next=assign(r,535,floor,cell);floorStep(r,lane,next,w,FLOOR_PROOF);ok(r.scaffolds.view(s.id()).orElseThrow().handoffEpoch()==2,"fresh epoch for support retry");
+-                    ok(!run(lane,()->r.buildExecutor.planRecoverFloor(next,1,w,(v,f,o)->true)),"stale recovery generation denied");floorStep(r,lane,next,w,FLOOR_PROOF);
+-                    ok(!r.world.activeOperation(cell).orElseThrow().equals(old),"never reuse terminal operation ID");
+-                    for(int i=0;i<6&&r.builds.summary(floor.id()).pending()>0;i++)floorStep(r,lane,next,w,FLOOR_PROOF);
+-                    ok(w.writes==before+1,"retry writes once");
+-                }
+-            }
+-            ok(r.builds.summary(floor.id()).allSpecifiedCellsVerified()&&r.resources.fenced(cell),"verified floor with retained physical obligation");
+-            run(lane,()->r.scaffolds.planRelease(use,w,CLEAR));w.blocks.put(cell,"foreign-player-edit");int writes=w.writes;
+-            ok(!run(lane,()->r.scaffolds.planClosePermanent(s.id(),w,CLEAR)),"damaged floor not mistaken for intact");
+-            ok(!run(lane,()->r.scaffolds.planCloseDamagedPermanent(s.id(),w,OCCUPIED)),"damage cannot clear actual occupancy");
+-            ok(run(lane,()->r.scaffolds.planCloseDamagedPermanent(s.id(),w,CLEAR)),"damaged permanent floor hands off to damage owner after clearance");
+-            ok(w.writes==writes&&w.blocks.get(cell).equals("foreign-player-edit")&&!r.resources.fenced(cell)&&r.builds.claimAt(cell).orElseThrow().spec().target().equals("stone"),"foreign edit untouched, design preserved");lane.stopAccepting();
+-        }
+-        pass("handoff attempt recovery, write="+writeHappened+", durable="+durable+", no old receipt replay and damaged floor clearance");
+-    }
+-    private static void scaffoldMigration(Path dir)throws Exception{
+-        Path copy=dir.resolve("legacy-i08b-scaffold");Files.copy(Path.of("VERIFIERING/compatibility/i08b-scaffold-checkpoint.bin"),copy);
+-        var support=new UUID(922,2);var section=new UUID(922,1);var cell=new CellKey("world",33,65,1);var tower=new TowerId(new UUID(905,1));var w=new FoundationSuite.World();w.blocks.put(cell,"scaffold");
+-        try(var r=new SimulationRoot(new FileJournal(copy))){
+-            var v=r.scaffolds.view(support).orElseThrow();ok(v.state()==ScaffoldSupportRegistry.State.SUPPORTED&&v.handoffEpoch()==0&&v.users().size()==1&&r.resources.fenced(cell),"old ten-field scaffold checkpoint with active use restored");
+-            ok(r.scaffolds.activeCount()==1&&r.scaffolds.nextActive(null).orElseThrow().equals(support),"new active index derived from old schema");
+-            var lane=r.enableRuntime(8);var token=r.buildAssignments.assign(id(540),tower,section,cell,100).orElseThrow();
+-            for(int i=0;i<8&&r.builds.summary(section).pending()>0;i++)floorStep(r,lane,token,w,FLOOR_PROOF);
+-            ok(r.scaffolds.view(support).orElseThrow().handoffEpoch()==1&&r.builds.summary(section).allSpecifiedCellsVerified()&&w.writes==1,"legacy support can take new handoff path");
+-            run(lane,()->r.scaffolds.planRelease(v.users().values().iterator().next(),w,CLEAR));ok(run(lane,()->r.scaffolds.planClosePermanent(support,w,CLEAR)),"new suffix closes legacy support without deleting floor");lane.stopAccepting();
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(copy))){ok(r.scaffolds.view(support).orElseThrow().state()==ScaffoldSupportRegistry.State.CLOSED&&r.scaffolds.activeCount()==0&&r.builds.summary(section).allSpecifiedCellsVerified(),"new suffix restored over original I0.8b checkpoint");}
+-        pass("actual unmodified I0.8b checkpoint with occupied support, epoch migration and new suffix");
+-    }
+     public static void main(String[] args)throws Exception{
+-        Path dir=Files.createTempDirectory("sbt-construction-");try{overlapsAndManual(dir);dependenciesAndUnloading(dir);floorAndPreparation(dir);scaffold(dir);orphanSupport(dir);failedTakeover(false);failedTakeover(true);historicalCompatibility(dir);stress(dir);occupiedFloorHandoff(dir);orphanFloorHandoff(false,false);orphanFloorHandoff(true,false);orphanFloorHandoff(true,true);scaffoldMigration(dir);}
++        Path dir=Files.createTempDirectory("sbt-construction-");try{overlapsAndManual(dir);dependenciesAndUnloading(dir);floorAndPreparation(dir);scaffold(dir);orphanSupport(dir);failedTakeover(false);failedTakeover(true);historicalCompatibility(dir);stress(dir);}
+         finally{try(var paths=Files.walk(dir)){for(var p:paths.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}
+         System.out.printf("CONSTRUCTION_JVM_PASS %d checks / %d groups%n",checks,groups);
+     }

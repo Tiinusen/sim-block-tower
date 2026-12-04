@@ -1,0 +1,22 @@
+--- a/VanillaIngressCases.java
++++ b/VanillaIngressCases.java
+@@ -49,17 +49,13 @@
+     private boolean readable(BlockPos p){return level.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4)!=null&&level.isPositionEntityTicking(p);}
+     private BlockState read(BlockPos p){if(!readable(p))throw new IllegalStateException("fixture chunk unavailable "+p);return level.getBlockState(p);}
+     private void write(Edit e){if(!readable(e.pos())||!level.isInWorldBounds(e.pos()))throw new IllegalStateException("fixture write would exceed current world");if(!read(e.pos()).equals(e.state())&&!level.setBlock(e.pos(),e.state(),3))throw new IllegalStateException("fixture write refused");}
+-    /** Fixture readiness only. Check neighboring chunk data before any normal vanilla edits. */
+-    public boolean available(Case c){owner();var cells=new HashSet<BlockPos>();cells.add(c.target());c.setup().forEach(e->cells.add(e.pos()));c.trigger().forEach(e->cells.add(e.pos()));
+-        for(var p:cells){if(!readable(p)||!level.isInWorldBounds(p))return false;for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)if(level.getChunkSource().getChunkNow((p.getX()>>4)+dx,(p.getZ()>>4)+dz)==null)return false;}return true;
+-    }
+     /** Setup only; caller waits normal Posts, then calls begin. A failed setup must be reported independently. */
+-    public void setup(Case c){owner();if(active!=null)throw new IllegalStateException("active fixture");if(!available(c))throw new IllegalStateException("fixture surroundings unavailable");
++    public void setup(Case c){owner();if(active!=null)throw new IllegalStateException("active fixture");
+         var all=new ArrayList<>(c.setup());all.addAll(c.trigger());for(var e:all)if(!read(e.pos()).is(Blocks.AIR))throw new IllegalStateException("fixture not fresh "+e.pos());
+         if(!read(c.target()).is(Blocks.AIR))throw new IllegalStateException("target not fresh");for(var e:c.setup())write(e);
+     }
+     /** Only safe actual live section, before separate trigger; no room qualification or cert is created. */
+-    public void begin(Case c){owner();if(active!=null)throw new IllegalStateException("active fixture");if(!available(c))throw new IllegalStateException("fixture surroundings unavailable before trigger");
++    public void begin(Case c){owner();if(active!=null)throw new IllegalStateException("active fixture");
+         var p=c.target();if(!read(p).equals(c.initial()))throw new IllegalStateException("initial target changed");
+         var chunk=level.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4);if(chunk==null)throw new IllegalStateException("missing target chunk");
+         var states=chunk.getSection(chunk.getSectionIndex(p.getY())).getStates();if(!((Object)states instanceof PaletteObservationAccess access))throw new IllegalStateException("palette mixin not applied");

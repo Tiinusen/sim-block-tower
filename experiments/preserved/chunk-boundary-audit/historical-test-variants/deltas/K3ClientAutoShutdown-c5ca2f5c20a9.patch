@@ -1,0 +1,11 @@
+--- a/K3ClientAutoShutdown.java
++++ b/K3ClientAutoShutdown.java
+@@ -28,7 +28,7 @@
+                 var lines=Files.readAllLines(READY,StandardCharsets.UTF_8);
+                 if(lines.size()!=2||!session.equals(lines.getFirst()))return;
+                 String status=lines.get(1);
+-                if(!status.equals("PASS_K3_BOUNDARY_ENTITY_STORAGE_SCOPED")&&!status.startsWith("FAIL")&&!status.startsWith("INCOMPLETE"))return;
++                if(!status.equals("PASS_K3_MATERIALIZATION_CHANNELS_SCOPED")&&!status.startsWith("FAIL")&&!status.startsWith("INCOMPLETE"))return;
+                 delay=100;
+             }catch(IOException|IllegalArgumentException ex){return;}
+         }

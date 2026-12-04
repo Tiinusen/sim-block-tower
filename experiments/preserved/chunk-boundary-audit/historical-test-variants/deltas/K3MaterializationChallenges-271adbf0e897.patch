@@ -1,0 +1,58 @@
+--- a/K3MaterializationChallenges.java
++++ b/K3MaterializationChallenges.java
+@@ -10,9 +10,6 @@
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.world.InteractionHand;
+ import net.minecraft.world.item.ItemStack;
+-import net.minecraft.world.item.Items;
+-import net.minecraft.world.entity.item.ItemEntity;
+-import net.minecraft.world.phys.AABB;
+ import net.minecraft.world.level.Level;
+ import net.minecraft.world.level.block.Blocks;
+ import net.minecraft.world.level.block.piston.PistonBaseBlock;
+@@ -28,8 +25,6 @@
+  * selected input paths, not a proof of universal vanilla closure or physical NPC service. */
+ final class K3MaterializationChallenges {
+     private final K3OfficeFixture room;private final ServerPlayer player;private final BiConsumer<String,String> log;
+-    private final Map<UUID,ItemEntity> fixtureDrops=new HashMap<>();
+-    private UUID controlledDrop;private long refusalsBeforeBody,waitsBeforeBody;
+     private final Set<Long> guardedChunks=new HashSet<>(),sent=new HashSet<>();
+     private final BlockPos wall,door,blastWitness,fluidSource,fluidTarget,sandSource,sandTarget,piston,stone,power,pistonTarget;
+     K3MaterializationChallenges(K3OfficeFixture room,ServerPlayer player,BiConsumer<String,String> log){
+@@ -51,35 +46,9 @@
+         require(room.level.hasChunkAt(p),"fixture source chunk unavailable "+p);
+         if(!room.level.getBlockState(p).equals(state))require(room.level.setBlock(p,state,3),"fixture source write refused "+p);
+     }
+-    private List<ItemEntity> nearbyPlanks(){var c=blastWitness;return room.level.getEntitiesOfClass(ItemEntity.class,new AABB(c.getX()-5,c.getY()-5,c.getZ()-5,c.getX()+6,c.getY()+6,c.getZ()+6),e->e.getItem().getItem()==Items.OAK_PLANKS&&e.getItem().getCount()==1);}
+     private void startExplosion(){
+-        setOutside(blastWitness,Blocks.OAK_PLANKS.defaultBlockState());var center=at(-1,1,1);var before=new HashSet<UUID>();nearbyPlanks().forEach(e->before.add(e.getUUID()));
++        setOutside(blastWitness,Blocks.OAK_PLANKS.defaultBlockState());var center=at(-1,1,1);
+         room.level.explode(null,center.getX()+.5,center.getY()+.5,center.getZ()+.5,3.0F,false,Level.ExplosionInteraction.TNT);
+-        // Only a new single plank from this synchronous disposable fixture action may be moved later.
+-        for(var e:nearbyPlanks())if(!before.contains(e.getUUID()))fixtureDrops.put(e.getUUID(),e);
+-        require(fixtureDrops.size()<=1,"unexpected blast drop multiplicity");
+-    }
+-    void createControlledBody(){
+-        // Explicit fixture input: a non-moving single item at the corridor edge, away from roof writes.
+-        var c=at(5,1,1);var e=new ItemEntity(room.level,c.getX()+.5,c.getY()+.25,c.getZ()+.5,new ItemStack(Items.OAK_PLANKS),0,0,0);
+-        e.setNoGravity(true);e.setNeverPickUp();require(room.level.addFreshEntity(e),"fixture item spawn refused");controlledDrop=e.getUUID();fixtureDrops.put(controlledDrop,e);refusalsBeforeBody=room.rt.port.refusals();waitsBeforeBody=room.rt.port.preflightWaits(com.simblocktower.foundation.world.WorldCellsPort.WriteReadiness.WAIT_BODY);
+-    }
+-    boolean proveBodyWait(Scope scope){
+-        long waits=room.rt.port.preflightWaits(com.simblocktower.foundation.world.WorldCellsPort.WriteReadiness.WAIT_BODY)-waitsBeforeBody;if(waits<16)return false;
+-        require(room.rt.port.refusals()==refusalsBeforeBody,"stable body wait entered actual setter");
+-        var pending=room.rt.root.builds.pending(room.layout.profile().section().id());
+-        require(pending.size()==2&&pending.stream().allMatch(t->room.rt.root.world.operation(t.work().operation()).filter(e->e.phase()==com.simblocktower.foundation.world.WorldMutationGateway.Phase.PREPARED).isPresent()),"stable body wait must retain original prepared operations");
+-        require(room.rt.port.writes()==0&&scope.current(),"body obstruction caused write or breach");
+-        if(room.rt.port.lastReadiness()!=com.simblocktower.foundation.world.WorldCellsPort.WriteReadiness.WAIT_BODY||!scope.lastRejoin().equals("WAIT_BODY"))throw new IllegalStateException("unexpected readiness: "+room.rt.port.lastReadiness()+"; rejoin="+scope.lastRejoin());
+-        var ids=scope.lastBlockingBodies();require(ids.contains(controlledDrop)&&ids.size()<=fixtureDrops.size()&&fixtureDrops.keySet().containsAll(ids),"unowned body in protected scope: "+ids);
+-        log.accept("AUTH_BODY_WAIT","actual WAIT_BODY; preflight waits="+waits+"; actual refusals=0; original writes=0; fixture blocker="+controlledDrop+"; blockers="+ids);
+-        // Diagnostic intervention only, never production cleanup. Preserve exact item identity and contents.
+-        for(var entry:fixtureDrops.entrySet()){
+-            var actual=room.level.getEntity(entry.getKey());if(actual==null){require(!entry.getKey().equals(controlledDrop),"controlled item vanished");continue;}
+-            require(actual==entry.getValue()&&actual instanceof ItemEntity item&&item.getItem().getItem()==Items.OAK_PLANKS&&item.getItem().getCount()==1,"fixture item identity or contents changed");
+-            var safe=entry.getKey().equals(controlledDrop)?at(8,1,-3):at(-5,1,3);require(room.level.hasChunkAt(safe),"fixture relocation chunk absent");actual.setPos(safe.getX()+.5,safe.getY()+.5,safe.getZ()+.5);actual.setDeltaMovement(0,0,0);
+-        }
+-        log.accept("AUTH_BODY_CLEARED","only identified fixture items relocated; no body exclusion; no writes");return true;
+     }
+     private void startPhysics(){
+         for(var d:List.of(Direction.DOWN,Direction.WEST,Direction.EAST,Direction.NORTH))setOutside(fluidSource.relative(d),Blocks.STONE_BRICKS.defaultBlockState());

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower · Clear Debris",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Remove unwanted blocks. Correct construction stays in place."
+  },
+  "columns": 1,
+  "actions": [
+    {
+      "label": "Clear Debris",
+      "width": 225,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower room clear"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  }
+}

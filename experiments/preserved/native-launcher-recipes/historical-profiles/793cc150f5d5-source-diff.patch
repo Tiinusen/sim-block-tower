@@ -1,0 +1,59 @@
+--- ZH/src/main/java/com/simblocktower/foundation/person/PersonRegistry.java
++++ ZI/src/main/java/com/simblocktower/foundation/person/PersonRegistry.java
+@@ -160,7 +160,19 @@
+         return bodyUpdate(p,new Body(Math.addExact(generation,1),null,BodyState.NONE)).after(()->confirmedThisSession.remove(id));
+     }
+     public boolean authorizes(UUID id,UUID entity,long generation){
+-        journal.requireHealthy();var p=people.get(id);return p!=null&&p.body().state()==BodyState.ACTIVE&&p.body().generation()==generation&&Objects.equals(p.body().entity(),entity)&&p.body().equals(confirmedThisSession.get(id));
++        journal.requireHealthy();return confirmedInstalledBinding(id,entity,generation);
++    }
++    /** Passive pair-push observation only. The disk thread never installs reducers;
++     * on the server owner thread the last installed binding and its observation
++     * remain stable while append/ACK is pending. Lifecycle invalidation still takes
++     * effect immediately. This is NOT a permit for motion, arrival, spawn, custody
++     * or any world write; those callers must use authorizes/normal journal guards.
++     * Never expose an uninstalled or fenced binding. */
++    public boolean observesInstalledBodyForPairPush(UUID id,UUID entity,long generation){
++        return journal.healthy()&&confirmedInstalledBinding(id,entity,generation);
++    }
++    private boolean confirmedInstalledBinding(UUID id,UUID entity,long generation){
++        var p=people.get(id);return p!=null&&p.body().state()==BodyState.ACTIVE&&p.body().generation()==generation&&Objects.equals(p.body().entity(),entity)&&p.body().equals(confirmedThisSession.get(id));
+     }
+     /** Adapter lifecycle invalidation only removes local physical permission, never changes logical identity. */
+     public void invalidateBodyObservation(UUID id){
+--- ZH/src/main/java/com/simblocktower/neoforge/NativeStationPresence.java
++++ ZI/src/main/java/com/simblocktower/neoforge/NativeStationPresence.java
+@@ -103,14 +103,26 @@
+     public static boolean softPair(Entity a,Entity b){
+         if(a==b||!(a instanceof Villager x)||!(b instanceof Villager y)||!(x.level() instanceof ServerLevel level)||y.level()!=level)return false;
+         var owner=PAIR_AUTHORITIES.get(level);
+-        return owner!=null&&Thread.currentThread()==owner.owner&&owner.softOwnedPair(x,y);
+-    }
+-    boolean softOwnedPair(Entity a,Entity b){
++        return owner!=null&&Thread.currentThread()==owner.owner&&owner.softOwnedPair(x,y,true);
++    }
++    /** For explicit motion/occupancy checks retain the normal strict journal gate.
++     * Only the external vanilla push callback uses the installed observation. */
++    boolean softOwnedPair(Entity a,Entity b){return softOwnedPair(a,b,false);}
++    private boolean softOwnedPair(Entity a,Entity b,boolean passiveVanillaPush){
+         if(a==b||!(a instanceof Villager x)||!(b instanceof Villager y)||closed||uncertain||movement==null||!root.healthy())return false;
+-        owner();return confirmedPairBody(x)&&confirmedPairBody(y);
+-    }
+-    private boolean confirmedPairBody(Villager v){
+-        var p=personForBody(v);return p!=null&&root.people.authorizes(p.id(),v.getUUID(),p.body().generation());
++        owner();return confirmedPairBody(x,passiveVanillaPush)&&confirmedPairBody(y,passiveVanillaPush);
++    }
++    private boolean confirmedPairBody(Villager v,boolean passiveVanillaPush){
++        // Vanilla pushEntities runs between Posts, including while a disk append
++        // is pending. Do not query person()/authorizes() or flicker back to hard
++        // own-pair push during ACK. Observe only the installed confirmed binding,
++        // together with fresh actual entity identity and canonical save marker.
++        if(v.level()!=level||level.getEntity(v.getUUID())!=v||!v.isAlive()||v.isRemoved()||v.getVehicle()!=null||!v.getPassengers().isEmpty())return false;
++        var marker=v.getPersistentData().getString(BINDING_KEY).orElse("");var parts=marker.split(":",-1);
++        if(parts.length!=3||!parts[0].equals(save.toString()))return false;
++        try{var person=UUID.fromString(parts[1]);long generation=Long.parseLong(parts[2]);
++            return generation>0&&marker.equals(bindingMarker(save,person,generation))&&(passiveVanillaPush?root.people.observesInstalledBodyForPairPush(person,v.getUUID(),generation):root.people.authorizes(person,v.getUUID(),generation));
++        }catch(IllegalArgumentException ex){return false;}
+     }
+     Villager boundBody(Person p){owner();return movementAvailable()?body(p,p.body().entity(),p.body().generation()):null;}
+     private Villager body(Person p,UUID entity,long generation){

@@ -1,0 +1,38 @@
+--- a/K3OperationalAuthorityBatch.java
++++ b/K3OperationalAuthorityBatch.java
+@@ -19,7 +19,6 @@
+     }
+     private static void require(boolean value,String why){if(!value)throw new IllegalStateException(why);}
+     private void go(K3OfficeFixture f){move.to(f.origin.x()-5,f.origin.y(),f.origin.z()-3);}
+-    String refusalDiagnostic(){return "preflight waits="+rt.port.preflightWaits()+"; readiness="+rt.port.lastReadiness()+"; refusals="+rt.port.refusals()+"; last="+rt.port.lastRefusal()+"; rejoin="+(scope==null?"NO_SCOPE":scope.lastRejoin())+"; blockers="+(scope==null?List.of():scope.lastBlockingBodies());}
+     boolean permits(MutationIntent i){return construction.permits(i);}
+     void beforePost(){if(scope!=null&&scope.violation().isPresent())throw new IllegalStateException("materialization method failure: "+scope.violation().orElseThrow());if(!hold&&producer!=null){require(raw<ceiling,"fixture clock reached next due");raw++;}absentA=a.absent()?Math.addExact(absentA,1):0;absentB=b.absent()?Math.addExact(absentB,1):0;}
+     private UUID section(K3OfficeFixture f){return f.layout.profile().section().id();}
+@@ -69,23 +68,12 @@
+         run.action("assert first rent with unmaterialized room",()->require(rt.root.builds.summary(section(b)).verified()==78&&rt.root.logicalBuilds.activeCount()==2&&rt.root.roomInputs.lastFact(section(b)).isEmpty()&&b.absent(),"false physical completion"));
+         run.action("visit B before enabling writes",()->{if(challenges!=null)challenges.resetSendWitness();move.to(b.origin.x()-24,b.origin.y(),b.origin.z()-3);});run.step("actual B loaded",b::ready);if(entityProbe!=null)run.step("same persistent entity reappears after rejoin",entityProbe::rejoined);
+         if(challenges!=null)challenges.beforeProjection(run,()->scope);
+-        run.action("invalidate old certificate before projection",()->{require(!cert.current(),"old detached certificate retained");review.close();review=null;if(challenges!=null)challenges.createControlledBody();construction.enableProjection();});
+-        if(challenges!=null)run.step("prove stable body preflight then relocate only fixture items",()->challenges.proveBodyWait(scope));
++        run.action("invalidate old certificate before projection",()->{require(!cert.current(),"old detached certificate retained");review.close();review=null;construction.enableProjection();});
+         run.step("two real writes and original physical receipts",()->rt.root.builds.summary(section(b)).verified()==80&&rt.root.logicalBuilds.activeCount()==0);
+         run.action("completed receipts alone cannot expose B",()->{require(!b.readback.current(b.readback.profile().section())&&rt.root.roomInputs.lastFact(section(b)).isEmpty(),"premature physical room authority");if(entityProbe!=null)log.accept("AUTH_EXPOSURE_FENCE","complete physical receipts; no current room qualification or actual input");});
+-        run.step("guarded physical release",()->{
+-            if(scope.observedWrites()!=2||!scope.release())return false;
+-            log.accept("AUTH_BARRIER_RELEASE","two admitted native writes; full committed readback; scope released");return true;
+-        });
+-        // Vanilla is allowed to resume immediately. The first NEW committed input may already
+-        // be BLOCKED; waiting specifically for FUNCTIONAL would deadlock with a real blocker.
+-        run.step("fresh ordinary input after release",()->{
+-            require(scope.state()==RoomMaterializationBarrier.State.RELEASED,"input before release");
+-            for(var condition:RoomInputBook.Condition.values())if(fact(b,condition)){
+-                log.accept("AUTH_FIRST_ACTUAL_INPUT","condition="+condition+"; after committed physical release");return true;
+-            }return false;
+-        });
+-        run.action("verify materialization",()->{require(rt.port.writes()==2&&rt.root.commissioning.operationalReceipt(section(b)).isPresent()&&barrier.activeCells()==0,"materialization count and released guard");log.accept("AUTH_MATERIALIZED","80/80; writes=2; original commission retained; actual fact");});
++        run.step("guarded physical release",()->scope.observedWrites()==2&&scope.release());
++        run.step("fresh ordinary input after release",()->fact(b,RoomInputBook.Condition.FUNCTIONAL));
++        run.action("verify materialization",()->{require(rt.port.writes()==2&&rt.root.commissioning.operationalReceipt(section(b)).isPresent()&&barrier.activeCells()==0,"materialization count and released guard");log.accept("AUTH_BARRIER_RELEASE","two admitted native writes; full committed readback; scope released");log.accept("AUTH_MATERIALIZED","80/80; writes=2; original commission retained; actual fact");});
+         if(challenges!=null){
+             challenges.afterRelease(run,()->scope);
+             due(run,2,2000,1000,2,()->absentA>=80&&fact(a,RoomInputBook.Condition.FUNCTIONAL)&&fact(b,RoomInputBook.Condition.BLOCKED));

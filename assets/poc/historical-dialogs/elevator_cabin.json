@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower \u00b7 Cabin",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "You are seated in a real moving cabin. Select a built, operational elevator floor."
+  },
+  "inputs": [
+    {
+      "type": "minecraft:number_range",
+      "key": "floor",
+      "label": "Destination",
+      "start": 0,
+      "end": 15,
+      "step": 1,
+      "initial": 1
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": "Travel to floor",
+      "width": 220,
+      "action": {
+        "type": "dynamic/run_command",
+        "template": "simblocktower lift ride $(floor)"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  }
+}

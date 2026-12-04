@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower \u00b7 Elevator Construction",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Snaps to an existing adjacent shaft. Build just this floor (0), add one below (-1), or one above (+1). Both floors are prechecked before payment."
+  },
+  "inputs": [
+    {
+      "type": "minecraft:number_range",
+      "key": "offset",
+      "label": "Linked floors",
+      "start": -1,
+      "end": 1,
+      "step": 1,
+      "initial": 0
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Build selected floors",
+      "width": 190,
+      "action": {
+        "type": "dynamic/run_command",
+        "template": "simblocktower room liftbatch $(offset)"
+      }
+    },
+    {
+      "label": "Clear Debris",
+      "width": 165,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower room clear"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  }
+}

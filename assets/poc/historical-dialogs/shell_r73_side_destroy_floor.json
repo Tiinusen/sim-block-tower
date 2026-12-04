@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower · Shell",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Only relevant construction options are shown."
+  },
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Destroy Wall",
+      "width": 150,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shell here context destroy"
+      }
+    },
+    {
+      "label": "Buy Floor",
+      "width": 150,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shell here context floor"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  }
+}

@@ -1,0 +1,104 @@
+--- a/LiftFleetSuite.java
++++ b/LiftFleetSuite.java
+@@ -271,100 +271,13 @@
+         }
+     }
+     private static long p95(List<Long> values){var sorted=values.stream().sorted().toList();return sorted.get((int)Math.ceil(sorted.size()*0.95)-1);}
+-    private static void readyPrefix()throws Exception{
+-        try(var h=new Harness(new FoundationSuite.Disk())){
+-            h.setupTower(1,2);h.setupService(1,10,20,Profile.STANDARD,2,0,1);
+-            var first=h.rider(201,10,0,1,OFF);var later=h.rider(202,10,0,1,OFF);
+-            h.dispatch(20,OFF);h.open(20,OFF);
+-            EvidencePort readyLaterOnly=(check,a,svc,c,affected,custody)->check==Check.OFFER&&affected.stream().anyMatch(t->t.person().equals(first.person()))?Proof.DENIED:Proof.OFFSCREEN;
+-            ok(h.offer(20,readyLaterOnly).isEmpty(),"cannot skip blocked FIFO head");
+-            EvidencePort readyHeadOnly=(check,a,svc,c,affected,custody)->check==Check.OFFER&&affected.stream().anyMatch(t->t.person().equals(later.person()))?Proof.DENIED:Proof.OFFSCREEN;
+-            var prefix=h.offer(20,readyHeadOnly);ok(prefix.size()==1&&prefix.getFirst().person().equals(first.person()),"ready head served despite later unready caller");
+-            h.board(20,prefix,OFF);var rest=h.offer(20,OFF);ok(rest.size()==1&&rest.getFirst().person().equals(later.person()),"later caller retains FIFO age");
+-        }pass("ready FIFO prefix without skipping blocked head");
+-    }
+     private static void trafficSeeds()throws Exception{
+         int total=0,stops=0,maxPeak=0;for(int seed=0;seed<6;seed++){int n=80+seed*17,floors=15+seed*3;var result=traffic(seed,OFF,n,floors);total+=n;stops+=result.stops();maxPeak=Math.max(maxPeak,result.peak());System.out.println("TRAFFIC seed="+seed+" persons="+n+" floors="+floors+" finish="+result.finish()+" stops="+result.stops()+" peak="+result.peak()+" p95_wait_fixture="+p95(result.boardTimes())+" worst_wait_fixture="+Collections.max(result.boardTimes()));}
+         var a=traffic(71,OFF,84,16);var b=traffic(71,PHYSICAL,84,16);ok(a.equals(b),"nominal matching proof trace yields same arrival times and stops");
+         pass(total+" finite-demand passengers in 6 seeded scenarios; stops="+stops+" peak="+maxPeak+"; 84 physical-fixture/offscreen parity passengers each");
+     }
+-    /** New shared custody contract; PHYSICAL is an explicit test fixture, not Minecraft evidence. */
+-    private static void mixedPlayerCustody(Path dir)throws Exception{
+-        var player=id(9001);var other=id(9002);var from=node(10,0);var to=node(10,2);
+-        var access=new AccessPolicy(){public boolean allowed(Person p,Service s){return true;}public boolean allowedPlayer(UUID p,Service s){return true;}};
+-        Path journal=dir.resolve("mixed-player"),checkpoint=dir.resolve("mixed-player-cp");long serial;
+-        try(var h=new Harness(new FileJournal(journal))){
+-            h.setupTower(1,4);h.setupService(1,10,20,Profile.STANDARD,2,0,1,2,3);
+-            var npc=h.rider(201,10,0,2,PHYSICAL);
+-            h.reject(()->h.r.lifts.planPlayerQueue(player,id(10),from,to,ACCESS,PHYSICAL));
+-            h.reject(()->h.r.lifts.planPlayerQueue(player,id(10),from,to,access,OFF));
+-            h.reject(()->h.r.lifts.planPlayerQueue(npc.person(),id(10),from,to,access,PHYSICAL));
+-            h.reject(()->h.r.lifts.planPlayerQueue(com.simblocktower.foundation.person.PersonRegistry.managedId(1),id(10),from,to,access,PHYSICAL));
+-            var t=h.run(()->h.r.lifts.planPlayerQueue(player,id(10),from,to,access,PHYSICAL));serial=t.trip();
+-            ok(t.player()&&t.trip()==t.order()&&h.r.people.person(player).isEmpty()&&h.r.trips.trip(player).isEmpty(),"player uses original FIFO serial, no NPC");
+-            ok(h.run(()->h.r.lifts.planPlayerQueue(player,id(10),from,to,access,PHYSICAL)).equals(t),"duplicate request is idempotent");
+-            h.reject(()->h.r.lifts.planPlayerQueue(player,id(10),from,node(10,3),access,PHYSICAL));
+-            h.reject(()->h.r.people.planCreate(player,"collision",Depth.VISITOR,from));
+-            var waiting=h.run(()->h.r.lifts.planPlayerQueue(other,id(10),from,to,access,PHYSICAL));
+-            ok(h.r.lifts.queueHead(id(10),from,Direction.UP,10).equals(List.of(npc,t,waiting)),"one FIFO for NPC and players");
+-            ok(h.run(()->h.r.lifts.planCancelPlayerWaiting(other,waiting.trip(),OFF)).outcome()==Outcome.BLOCKED,"offscreen cancellation denied");
+-            h.progressed(h.run(()->h.r.lifts.planDispatch(h.action(20),access,PHYSICAL)));h.open(20,PHYSICAL);
+-            var offered=h.run(()->h.r.lifts.planOffer(h.action(20),access,PHYSICAL));
+-            ok(offered.size()==2&&offered.get(0).person().equals(npc.person())&&offered.get(1).person().equals(player),"one capacity and oldest FIFO prefix");
+-            ok(h.r.lifts.ticket(other).orElseThrow().state()==TicketState.WAITING,"third passenger remains queued");
+-            ok(h.run(()->h.r.lifts.planBoard(h.action(20),List.of(player),access,OFF)).outcome()==Outcome.BLOCKED,"player cannot board offscreen");
+-            ok(h.run(()->h.r.lifts.planCancelPlayerWaiting(player,serial,PHYSICAL)).outcome()==Outcome.BLOCKED,"offered player cannot cancel custody");
+-            h.progressed(h.run(()->h.r.lifts.planBoard(h.action(20),List.of(npc.person(),player),access,PHYSICAL)));
+-            h.closeDoor(20,PHYSICAL);h.progressed(h.run(()->h.r.lifts.planDispatch(h.action(20),access,PHYSICAL)));
+-            ok(h.r.lifts.manifest(id(20)).size()==2&&h.car(20).target().equals(to),"shared moving manifest");
+-            h.clock(h.car(20).due());ok(h.run(()->h.r.lifts.planArrive(h.action(20),OFF)).outcome()==Outcome.BLOCKED,"moving player prevents offscreen arrival");
+-            h.progressed(h.run(()->h.r.lifts.planCancelPlayerWaiting(other,waiting.trip(),PHYSICAL)));
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(journal))){r.exportCheckpoint(checkpoint);}
+-        try(var h=new Harness(new FileJournal(checkpoint))){
+-            ok(h.r.lifts.ticket(player).orElseThrow().player()&&h.r.lifts.ticket(player).orElseThrow().trip()==serial,"player ticket survives checkpoint");
+-            ok(h.r.people.person(player).isEmpty()&&h.r.trips.trip(player).isEmpty(),"no synthetic person after restore");
+-            ok(h.run(()->h.r.lifts.planReconcile(h.action(20),OFF)).outcome()==Outcome.BLOCKED,"rejoin cannot virtualize player");
+-            var restoredBody=h.r.people.require(id(201)).body();
+-            h.run(()->h.r.people.planConfirmBody(id(201),restoredBody.generation(),restoredBody.entity(),new BodyFixture()));
+-            h.progressed(h.run(()->h.r.lifts.planReconcile(h.action(20),PHYSICAL)));
+-            h.arrive(20,PHYSICAL);h.progressed(h.run(()->h.r.lifts.planOpened(h.action(20),PHYSICAL)));
+-            ok(h.run(()->h.r.lifts.planExit(h.action(20),DENY)).outcome()==Outcome.BLOCKED,"no exit without proof");
+-            h.progressed(h.run(()->h.r.lifts.planExit(h.action(20),PHYSICAL)));h.closeDoor(20,PHYSICAL);
+-            ok(h.r.lifts.activeTickets()==0&&h.r.trips.trip(id(201)).isEmpty()&&h.r.people.require(id(201)).anchor().equals(to),"shared exit, NPC trip completed, no player trip");
+-            var next=h.run(()->h.r.lifts.planPlayerQueue(player,id(10),to,from,access,PHYSICAL));
+-            ok(next.trip()>serial&&h.run(()->h.r.lifts.planCancelPlayerWaiting(player,serial,PHYSICAL)).outcome()==Outcome.STALE,"old player serial cannot release new request");
+-            ok(h.run(()->h.r.lifts.planDispatch(h.action(20),access,OFF)).outcome()==Outcome.BLOCKED,"selected live player call cannot dispatch offscreen");
+-            h.progressed(h.run(()->h.r.lifts.planCancelPlayerWaiting(player,next.trip(),PHYSICAL)));
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(checkpoint))){ok(r.lifts.activeTickets()==0,"mixed terminal replay drains tickets");}
+-        pass("mixed player/NPC FIFO, shared capacity, explicit physical proof, no synthetic NPC, checkpoint and stale cancellation");
+-    }
+-    private static void demandDwell()throws Exception{
+-        try(var h=new Harness(new FoundationSuite.Disk())){
+-            h.setupTower(1,4);h.setupService(1,10,20,Profile.STANDARD,1,0,1,2,3);
+-            var one=h.rider(201,10,0,2,OFF);var two=h.rider(202,10,0,3,OFF);var reverse=h.rider(203,10,2,0,OFF);
+-            var ports=new com.simblocktower.foundation.lift.LiftStepper.Ports((p,t)->Optional.of(id(10)),ACCESS,OFF);
+-            var denied=new com.simblocktower.foundation.lift.LiftStepper.Ports((p,t)->Optional.of(id(10)),ACCESS,DENY);
+-            h.dispatch(20,OFF);h.open(20,OFF);long due=h.car(20).due();long seq=h.r.sequence();
+-            ok(h.run(()->h.r.liftStepper.planCar(id(20),denied)).outcome()==Outcome.WAITING&&h.car(20).phase()==Phase.BOARD&&h.r.sequence()==seq,"compatible unready head retains window, no event");
+-            var offers=h.offer(20,OFF);ok(offers.size()==1&&offers.getFirst().person().equals(one.person()),"same FIFO head offered");
+-            ok(h.run(()->h.r.liftStepper.planCar(id(20),denied)).outcome()==Outcome.BLOCKED&&h.car(20).phase()==Phase.BOARD,"unresolved offer cannot early-close");
+-            h.board(20,offers,OFF);ok(h.r.calendar.state().orElseThrow().cursor()<due,"still before configured deadline");
+-            h.progressed(h.run(()->h.r.liftStepper.planCar(id(20),ports)));
+-            ok(h.car(20).phase()==Phase.CLOSING&&h.r.lifts.ticket(two.person()).orElseThrow().state()==TicketState.WAITING,"full car closes before deadline, retains waiting FIFO");
+-            ok(h.run(()->h.r.liftStepper.planCar(id(20),denied)).outcome()==Outcome.BLOCKED&&h.car(20).phase()==Phase.CLOSING,"early-close still requires actual sweep proof");
+-            h.progressed(h.run(()->h.r.liftStepper.planCar(id(20),ports)));h.dispatch(20,OFF);h.arrive(20,OFF);h.open(20,OFF);
+-            ok(h.car(20).station().equals(node(10,2))&&h.r.lifts.ticket(one.person()).isEmpty(),"original arrival");
+-            ok(h.r.lifts.ticket(reverse.person()).orElseThrow().state()==TicketState.WAITING,"opposite direction remains waiting");
+-            long reverseDue=h.car(20).due();
+-            h.progressed(h.run(()->h.r.liftStepper.planCar(id(20),ports)));
+-            ok(h.car(20).phase()==Phase.CLOSING&&h.r.calendar.state().orElseThrow().cursor()<reverseDue,"opposite-only demand closes settled window");
+-        }
+-        pass("demand-settled boarding: unready head, unresolved offer, full capacity, opposite direction, physical close proof");
+-    }
+     public static void main(String[] args)throws Exception{
+-        Path dir=Files.createTempDirectory("sbt-lift-");try{if(args.length==1&&args[0].equals("demand-dwell")){demandDwell();}else{directional(dir);physicalAndCancel();expressAndIsolation();faultAndRepair(dir);exitFailure(false);exitFailure(true);windowAndMigration(dir);delayedAck(dir);readyPrefix();trafficSeeds();mixedPlayerCustody(dir);demandDwell();}}
++        Path dir=Files.createTempDirectory("sbt-lift-");try{directional(dir);physicalAndCancel();expressAndIsolation();faultAndRepair(dir);exitFailure(false);exitFailure(true);windowAndMigration(dir);delayedAck(dir);trafficSeeds();}
+         finally{try(var paths=Files.walk(dir)){for(Path p:paths.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}
+         System.out.printf("LIFT_FLEET_JVM_PASS %d checks / %d groups%n",checks,groups);
+     }

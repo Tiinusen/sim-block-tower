@@ -1,0 +1,49 @@
+--- a/LogicalBuildSuite.java
++++ b/LogicalBuildSuite.java
+@@ -43,14 +43,10 @@
+         public Optional<UUID> candidate(Person p,Task task){return Optional.of(node(task.tower().equals(tower(1))?1:2,6));}
+         public boolean clear(Person p,WorksiteBook.Mandate m){return true;}
+     }
+-    private static void setup(BusinessEconomySuite.H h,int t)throws Exception{setup(h,t,false);}
+-    private static void setup(BusinessEconomySuite.H h,int t,boolean paid)throws Exception{
++    private static void setup(BusinessEconomySuite.H h,int t)throws Exception{
+         h.setup(t,4,64);h.run(()->h.r.people.planCreate(builder(t),"Worker",Depth.VISITOR,node(t,4)));var s=section(t);
+         var order=new CrewOrders.Order(s.id(),s.tower(),actor(t).player(),h.r.towers.membership(actor(t).player()).orElseThrow().generation(),id(98200+t),1000,1,node(t,4));
+-        if(paid){var q=new BuildPayments.Quote(order,s,cell(t,7),new com.simblocktower.foundation.economy.TreasuryRecord.Coins(1,0),"paid-work-test");
+-            h.run(()->h.r.buildPayments.planQuote(actor(t),q,x->true));h.run(()->h.r.buildPayments.planArm(actor(t),order.payment(),x->true));
+-            h.run(()->h.r.buildPayments.planObserve(order.payment(),x->BuildPayments.Outcome.EXCLUSIVE_DEBIT));h.run(()->h.r.buildPayments.planConsume(order.payment()));
+-        }else h.run(()->h.r.crewOrders.planPurchase(actor(t),order,s,(o,plan)->true));
++        h.run(()->h.r.crewOrders.planPurchase(actor(t),order,s,(o,plan)->true));
+         for(var spec:s.specs())h.run(()->h.r.world.planClaim(spec.cell(),s.tower(),"air",h.world));
+     }
+     private static SimulationDriver driver(BusinessEconomySuite.H h,Proof proof){var p=new Ports(h);return h.r.driver(new SimulationDriver.Ports(s->true,(a,b,c)->RevenueProof.UNKNOWN,(a,b)->true,(a,b)->true,h.world,1),WALK,256,null,0,new SimulationDriver.CrewPorts(h.world,(w,o)->CellWorkDriver.Access.ALLOW,(a,b)->true,(a,b)->true,1,1,100,p,p,1,proof,1));}
+@@ -148,28 +144,5 @@
+         }
+         pass("timed offscreen work, direct bypass denied, dependency and exact materialization");
+     }
+-    /** Ledger provenance only: the debit and authorized work observations remain fixture ports.
+-     * Prove that a paid timed receipt survives release/replay, and never manufacture it from legacy work. */
+-    private static void paidProvenance(Path dir)throws Exception{
+-        Path f=dir.resolve("paid-timed"),cp=dir.resolve("paid-timed-cp");var proof=new Proof();Map<CellKey,String> blocks;Map<CellKey,LogicalBuildBook.Receipt> originals=new HashMap<>();
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(f))){setup(h,1,true);setup(h,2,false);int initialWrites=h.world.writes;
+-            var s=section(1);var c=cell(1,1);var payment=id(98201);
+-            ok(h.r.buildPayments.consumedPayment(s.id(),s.tower()).orElseThrow().equals(payment)&&h.r.buildPayments.consumedPayment(section(2).id(),tower(2)).isEmpty(),"exact consumed order, not legacy purchase");
+-            h.reject(()->Transition.of(true,Event.of("logical.build.v2",1,s.id(),c.dimension(),c.x(),c.y(),c.z(),s.tower().value(),builder(1),1,1,0,"air",false,payment,4,4)));
+-            h.reject(()->Transition.of(true,Event.of("logical.build.v2",1,s.id(),c.dimension(),c.x(),c.y(),c.z(),s.tower().value(),builder(1),1,1,0,"air",false,payment,4,4,99)));
+-            var p=new Ports(h){public long workTicks(Person a,Task task){return 4;}public long worked(Person a,WorksiteBook.Mandate m,Task task,long after,long through){return through-after;}};
+-            h.world.unloaded.addAll(List.of(cell(1,1),cell(1,2),cell(2,1),cell(2,2)));
+-            var d=h.r.driver(new SimulationDriver.Ports(sx->false,(a,b,cx)->RevenueProof.UNKNOWN,(a,b)->true,(a,b)->true,h.world,2),WALK,256,null,0,new SimulationDriver.CrewPorts(h.world,(w,o)->CellWorkDriver.Access.ALLOW,(a,b)->true,(a,b)->true,2,2,100,p,p,2,proof,2));
+-            rounds(h,d,120);ok(h.r.logicalBuilds.activeCount()==4,"both paid and legacy complete ordinary logical work");
+-            ok(h.r.worksites.activeCount()==0,"worksite credit reclaimed");
+-            for(var spec:s.specs()){var t=h.r.builds.task(s.id(),spec.cell()).orElseThrow();var r=h.r.logicalBuilds.paidTimedReceipt(t).orElseThrow();ok(r.paidWork().payment().equals(payment)&&r.paidWork().required()==4&&r.paidWork().through()>=4,"paid evidence retained after mandate release");originals.put(spec.cell(),r);}
+-            for(var spec:section(2).specs()){var t=h.r.builds.task(section(2).id(),spec.cell()).orElseThrow();ok(h.r.logicalBuilds.unmaterializedReceipt(t).isPresent()&&h.r.logicalBuilds.paidTimedReceipt(t).isEmpty(),"timed work without consumed payment not upgraded");}
+-            blocks=Map.copyOf(h.world.blocks);ok(h.world.writes==initialWrites,"no new physical effect");
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(f))){for(var e:originals.entrySet())ok(r.logicalBuilds.paidTimedReceipt(r.builds.task(section(1).id(),e.getKey()).orElseThrow()).orElseThrow().equals(e.getValue()),"full journal proof replay");r.exportCheckpoint(cp);}
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(cp))){h.world.blocks.putAll(blocks);for(var e:originals.entrySet())ok(h.r.logicalBuilds.paidTimedReceipt(h.r.builds.task(section(1).id(),e.getKey()).orElseThrow()).orElseThrow().equals(e.getValue()),"checkpoint proof replay");rounds(h,driver(h,proof),80);ok(h.r.logicalBuilds.activeCount()==0&&h.world.writes==4,"same four original effects close once");}
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(dir.resolve("paid-untimed")))){setup(h,1,true);h.world.unloaded.addAll(List.of(cell(1,1),cell(1,2)));rounds(h,driver(h,proof),80);for(var spec:section(1).specs()){var t=h.r.builds.task(section(1).id(),spec.cell()).orElseThrow();ok(h.r.logicalBuilds.unmaterializedReceipt(t).isPresent()&&h.r.logicalBuilds.paidTimedReceipt(t).isEmpty(),"paid untimed work is not upgraded");}}
+-        pass("paid and timed provenance after mandate release, forged receipt refusal, replay/checkpoint and original projection; fixture custody only");
+-    }
+-    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-logical-build-");try{logicalAndPhysical(dir);materializeOnce(dir);timedOffscreen(dir);paidProvenance(dir);for(int mode=0;mode<3;mode++)recoverProjection(dir,mode);}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("LOGICAL_BUILD_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
++    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-logical-build-");try{logicalAndPhysical(dir);materializeOnce(dir);timedOffscreen(dir);for(int mode=0;mode<3;mode++)recoverProjection(dir,mode);}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("LOGICAL_BUILD_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
+ }

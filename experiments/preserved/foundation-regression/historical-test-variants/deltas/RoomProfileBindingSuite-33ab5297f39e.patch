@@ -1,0 +1,24 @@
+--- a/RoomProfileBindingSuite.java
++++ b/RoomProfileBindingSuite.java
+@@ -16,15 +16,15 @@
+     private static int checks,groups;
+     private static void ok(boolean b,String why){checks++;if(!b)throw new AssertionError(why);}
+     private static void pass(String why){groups++;System.out.println("PASS_JVM_ROOM_PROFILE_BINDING "+why);}
+-    static RoomVolumeReadback proof(BusinessEconomySuite.H h){var p=RoomVolumeSuite.L.functionalDoor("fixture_door_lower_open","fixture_door_upper_open");return new RoomVolumeReadback(p,h.r.builds,h.r.routes,h.r.world,h.world);}
+-    static RoomVolumeReadback setup(BusinessEconomySuite.H h)throws Exception{
++    private static RoomVolumeReadback proof(BusinessEconomySuite.H h){var p=RoomVolumeSuite.L.functionalDoor("fixture_door_lower_open","fixture_door_upper_open");return new RoomVolumeReadback(p,h.r.builds,h.r.routes,h.r.world,h.world);}
++    private static RoomVolumeReadback setup(BusinessEconomySuite.H h)throws Exception{
+         RoomVolumeSuite.setup(h);RoomVolumeSuite.finish(h,RoomVolumeSuite.S);var p=proof(h);
+         h.run(()->h.r.commissioning.planStep(SECTION,h.world,p));RoomVolumeSuite.receptionAndLease(h,p);return p;
+     }
+-    static RoomVolumeReadback different(BusinessEconomySuite.H h,RoomVolumeReadback p){var v=p.profile();return new RoomVolumeReadback(new RoomVolumeReadback.Profile("different-review",v.section(),v.external(),v.nodes(),v.edges(),v.walks(),v.functionalStates()),h.r.builds,h.r.routes,h.r.world,h.world);}
+-    static SimulationDriver driver(BusinessEconomySuite.H h){return h.r.driver(new SimulationDriver.Ports(s->true,(o,k,d)->RevenueProof.QUALIFIED,(a,b)->false,(a,b)->false),Set.of(Mode.WALK),128);}
+-    static void pump(SimulationDriver d,long target){long limit=System.nanoTime()+15_000_000_000L;for(;;){var r=d.pump(target,10000);if(r.state()==SimulationDriver.State.CAUGHT_UP)return;if(r.state()!=SimulationDriver.State.WORKING||System.nanoTime()>limit)throw new AssertionError(r);Thread.yield();}}
+-    static long earned(BusinessEconomySuite.H h){return h.r.cash.source(KEY).orElseThrow().earned();}
++    private static RoomVolumeReadback different(BusinessEconomySuite.H h,RoomVolumeReadback p){var v=p.profile();return new RoomVolumeReadback(new RoomVolumeReadback.Profile("different-review",v.section(),v.external(),v.nodes(),v.edges(),v.walks(),v.functionalStates()),h.r.builds,h.r.routes,h.r.world,h.world);}
++    private static SimulationDriver driver(BusinessEconomySuite.H h){return h.r.driver(new SimulationDriver.Ports(s->true,(o,k,d)->RevenueProof.QUALIFIED,(a,b)->false,(a,b)->false),Set.of(Mode.WALK),128);}
++    private static void pump(SimulationDriver d,long target){long limit=System.nanoTime()+15_000_000_000L;for(;;){var r=d.pump(target,10000);if(r.state()==SimulationDriver.State.CAUGHT_UP)return;if(r.state()!=SimulationDriver.State.WORKING||System.nanoTime()>limit)throw new AssertionError(r);Thread.yield();}}
++    private static long earned(BusinessEconomySuite.H h){return h.r.cash.source(KEY).orElseThrow().earned();}
+     private static void restart(Path dir)throws Exception{
+         var f=dir.resolve("binding.journal");var cp=dir.resolve("binding.checkpoint");String identity;Map<CellKey,String> world;
+         try(var h=new BusinessEconomySuite.H(new FileJournal(f))){

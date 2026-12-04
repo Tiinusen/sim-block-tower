@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower \u00b7 Stairs",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Construction only. Once built, move between floors on foot."
+  },
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Build stairs up \u00b7 120 Coins",
+      "width": 150,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower transit build_up"
+      }
+    },
+    {
+      "label": "Build stairs down \u00b7 120 Coins",
+      "width": 150,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower transit build_down"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  }
+}

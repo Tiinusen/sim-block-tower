@@ -13,6 +13,7 @@ test:
 verify-migration:
 	$(PYTHON) -B scripts/check_local_lineage.py
 	$(PYTHON) -B scripts/check_preserved_source.py
+	$(PYTHON) -B experiments/preserved/adapter-model-fixtures/check_fixture_pool.py
 
 clean:
 	$(PYTHON) scripts/clean.py

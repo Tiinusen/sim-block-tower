@@ -1,0 +1,21 @@
+--- a/GuEvidence.java
++++ b/GuEvidence.java
+@@ -26,14 +26,13 @@
+         results.put(id,status);event("result","scenario",id,"status",status,"detail",detail);
+     }
+     boolean has(String id){return results.containsKey(id);}
+-    void finish(Set<String> optional){
++    void finish(){
+         long pass=results.values().stream().filter("PASS"::equals).count();
+         long fail=results.values().stream().filter("FAIL"::equals).count();
+         long modelPass=results.values().stream().filter("MODEL_PASS"::equals).count();
+         long notRun=results.values().stream().filter("NOT_RUN"::equals).count();
+-        long missingRequired=results.entrySet().stream().filter(x->!optional.contains(x.getKey())&&"NOT_RUN".equals(x.getValue())).count();
+-        event("suite_complete","missing_required",Long.toString(missingRequired),"pass",Long.toString(pass),"fail",Long.toString(fail),"not_run",Long.toString(notRun),"model_pass",Long.toString(modelPass),
+-          "distinct_scenarios",Integer.toString(results.size()),"overall_status",fail>0?"FAIL":missingRequired>0?"INCOMPLETE_REQUIRED_OBSERVATIONS":"PASS_WITH_OPEN_GATES",
+-          "scope","EXTENDED_NORMAL_UNLOAD_METHOD_PROBE_ONLY;NOT_FULL_D1_PARITY;NOT_HARD_CRASH;DISPOSABLE_FIXTURE_RETAINED");
++        event("suite_complete","pass",Long.toString(pass),"fail",Long.toString(fail),"not_run",Long.toString(notRun),"model_pass",Long.toString(modelPass),
++          "distinct_scenarios",Integer.toString(results.size()),"overall_status",fail>0?"FAIL":"PASS_WITH_OPEN_GATES",
++          "scope","NORMAL_UNLOAD_METHOD_PROBE_ONLY;NOT_FULL_D1_PARITY;NOT_HARD_CRASH;DISPOSABLE_FIXTURE_RETAINED");
+     }
+ }

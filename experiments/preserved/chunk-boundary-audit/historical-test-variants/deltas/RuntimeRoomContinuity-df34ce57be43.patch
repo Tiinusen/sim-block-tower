@@ -1,0 +1,15 @@
+--- a/RuntimeRoomContinuity.java
++++ b/RuntimeRoomContinuity.java
+@@ -17,11 +17,7 @@
+     private long throughRaw,lastPost=-1,intervalStart;
+     private CoveragePresence lastPresence;
+     private Coverage window;
+-    public RuntimeRoomContinuity(ServerLevel level,NeoForgeCellPort port,RoomVolumeReadback room){this(level,port,room,false);}
+-    private RuntimeRoomContinuity(ServerLevel level,NeoForgeCellPort port,RoomVolumeReadback room,boolean sharedEvents){this.room=java.util.Objects.requireNonNull(room);observer=new RegionPaletteObserver(level,port,room,false,sharedEvents);}
+-    /** Candidate factory: use the actual port's typed lifecycle events, with no per-room
+-     * callback registration or saved observation. Explicit opt-in; production grant remains open. */
+-    public static RoomInputProducer.CoverageFactory factory(ServerLevel level,NeoForgeCellPort port){return room->new RuntimeRoomContinuity(level,port,room,true);}
++    public RuntimeRoomContinuity(ServerLevel level,NeoForgeCellPort port,RoomVolumeReadback room){this.room=java.util.Objects.requireNonNull(room);observer=new RegionPaletteObserver(level,port,room,false);}
+     @Override public boolean boundTo(RoomVolumeReadback profile){return room==profile;}
+     public void signal(ServerLevel level,int x,int z,boolean load){observer.signal(level,x,z,load);}
+     @Override public void sample(long post,long raw){

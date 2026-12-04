@@ -1,0 +1,85 @@
+--- a/K3RoomProbe.java
++++ b/K3RoomProbe.java
+@@ -24,10 +24,8 @@
+ import java.util.*;
+ import java.util.function.*;
+ 
+-/** K3 actual-input diagnostic candidate. Reuses proven K2r4 lifecycle, session/export and async lane.
+- * Intentionally NO production V authority. Previous K3r2 ingress diagnostics remain evidence.
+- * Paired room scenario uses a scoped hypothetical authority in a disposable test journal.
+- * Never a G-U0 pass, physical worker acceptance or product mod. */
++/** K3 runtime-input candidate. Actual room producer and ordinary driver, only in a new disposable
++ * world. The candidate is not generally activated, and no G-U0 acceptance is claimed. */
+ @Mod("sbtk3probe")
+ public final class K3RoomProbe {
+     private static final Path SESSION=Path.of("k3-session.token"),CLAIM=Path.of("k3-session.claimed"),READY=Path.of("k3-auto-exit.ready");
+@@ -35,21 +33,22 @@
+     private record Step(String label,BooleanSupplier run){}
+     private final List<Step> steps=new ArrayList<>();
+     private volatile ServerFoundationRuntime rt;private ServerLevel level;private ServerPlayer player;private MinecraftServer server;
+-    private Evidence log;private ObservedRentInputs inputs;private String session,startupError;
+-    private volatile K3ActualInputBatch actual;private K3MaterializationBatch materialization;
++    private Evidence log;private String session,startupError;
++    private volatile K3RuntimeInputBatch runtimeBatch;
+     private int warmup,joinWait,index,age;private long post,deferredReads;
+     private boolean done,configured;
+     public K3RoomProbe(IEventBus bus,ModContainer ignored){NeoForge.EVENT_BUS.register(this);}
+     @SubscribeEvent public void start(ServerStartedEvent e){
+         var s=e.getServer();if(!s.isSingleplayer())return;server=s;player=null;rt=null;log=null;session=null;startupError=null;steps.clear();
+-        warmup=joinWait=index=age=0;deferredReads=0;post=0;done=configured=false;actual=null;materialization=null;inputs=null;
++        warmup=joinWait=index=age=0;deferredReads=0;post=0;done=configured=false;runtimeBatch=null;
+         try{
+             session=UUID.fromString(Files.readString(SESSION).trim()).toString();Files.writeString(CLAIM,session,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);
+             var path=s.getWorldPath(LevelResource.ROOT).toRealPath();var saves=Path.of("saves").toRealPath();log=new Evidence(path,session);
+             if(!saves.equals(path.getParent())||Files.exists(path.resolve("simblocktower")))throw new IllegalStateException("Use a NEW disposable world in this isolated test client");
+             if(!s.overworld().getChunkSource().getGenerator().getClass().getSimpleName().toLowerCase(Locale.ROOT).contains("flat"))throw new IllegalStateException("Create a Creative Superflat world (any name)");
+-            level=s.overworld();rt=new ServerFoundationRuntime(s,i->materialization!=null&&materialization.permits(i),real->{inputs=new ObservedRentInputs(real);return inputs;});
+-            log.write("START","fixture-only writes; actual-input paired test with HYPOTHETICAL_AUTHORITY; G-U0=NOT_PASSED; no production authority");
++            level=s.overworld();rt=new ServerFoundationRuntime(s,i->false,real->real);
++            disableNaturalSpawning(s);
++            log.write("START","fixture-only writes; ordinary runtime candidate coverage; G-U0=NOT_PASSED; no general production activation");
+         }catch(Exception ex){startupError=ex.toString();ex.printStackTrace(System.err);}
+     }
+     @SubscribeEvent public void stop(ServerStoppingEvent e){if(server!=e.getServer())return;
+@@ -59,14 +58,14 @@
+     }
+     @SubscribeEvent public void load(ChunkEvent.Load e){signal(e,true);}
+     @SubscribeEvent public void unload(ChunkEvent.Unload e){signal(e,false);}
+-    private void signal(ChunkEvent e,boolean load){var r=rt;if(r!=null&&e.getLevel() instanceof ServerLevel l){var p=e.getChunk().getPos();r.port.signal(l,p.x(),p.z());
+-        var test=actual;if(test!=null)test.signal(l,p.x(),p.z(),load);}}
++    private void signal(ChunkEvent e,boolean load){var r=rt;if(r!=null&&e.getLevel() instanceof ServerLevel l){var p=e.getChunk().getPos();r.port.signal(l,p.x(),p.z(),load);
++        var test=runtimeBatch;if(test!=null)test.signal(l,p.x(),p.z(),load);}}
+     @SubscribeEvent public void tick(ServerTickEvent.Post e){if(server!=e.getServer()||done)return;
+         try{
+             var ps=server.getPlayerList().getPlayers();if(ps.isEmpty()){if(++joinWait>2400)finish("INCOMPLETE_TIMEOUT","no player joined");return;}
+             if(player==null)player=ps.getFirst();if(startupError!=null){finish("FAIL_START",startupError);return;}
+             require(ps.size()==1&&player==ps.getFirst()&&player.isCreative()&&player.level()==level,"one unchanged Creative overworld player required");
+-            require(rt!=null,"runtime missing");post=rt.posts();rt.postObserved(()->{var test=actual;if(test!=null)test.observe(post);});require(rt.port.writes()<=2,"unexpected product write count");
++            require(rt!=null,"runtime missing");post=rt.posts();var batch=runtimeBatch;if(batch!=null)batch.beforePost();rt.post();require(rt.port.writes()==0,"unexpected product write count");
+             if(!configured){if(warmup==0)say("Testet startar om 10 sekunder. Inget manuellt agerande kravs.");
+                 if(++warmup==200){say("Flyttar till testomradet.");move(X-5,(int)Math.floor(player.getY()),Z+32);}
+                 if(warmup<240||!rawPresent(X,Z)){if(warmup>2600)finish("INCOMPLETE_TIMEOUT","initial chunks unavailable");return;}
+@@ -83,15 +82,17 @@
+     private void move(int x,int y,int z){player.teleportTo(x+.5,y+1,z+.5);}
+     private void configure(){
+         int y=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,X,Z)+3;
+-        var a=new K3OfficeFixture(rt,level,X,y,Z,100);var b=new K3OfficeFixture(rt,level,REMOTE,y,Z,200);
++        var a=new K3OfficeFixture(rt,level,X,y,Z,100,K3RuntimeInputBatch.INTERVAL);var b=new K3OfficeFixture(rt,level,REMOTE,y,Z,200,K3RuntimeInputBatch.INTERVAL);
+         action("move to first office site",()->move(X-5,y,Z-3));a.enqueue(this,true);
+         action("move to independent second tower",()->move(REMOTE-5,y,Z-3));b.enqueue(this,false);
+-        actual=new K3ActualInputBatch(rt,level,inputs,a,b,log::write,this::move);actual.enqueue(this);
+-        action("close rent observation window before projection",()->{actual.close();actual=null;});
+-        materialization=new K3MaterializationBatch(rt,level,a,b,this::move,log::write);materialization.enqueue(this);
+-        action("final scoped actual-input diagnostic",()->finish("PASS_K3_ACTUAL_INPUT_SCOPED","four periods and scoped static projection; HYPOTHETICAL_AUTHORITY; deferredReads="+deferredReads));
++        runtimeBatch=new K3RuntimeInputBatch(rt,level,a,b,this::move,log::write);runtimeBatch.enqueue(this);
++        action("final scoped runtime input diagnostic",()->finish("PASS_K3_RUNTIME_INPUT_SCOPED","six original rent periods, actual scoped coverage; deferredReads="+deferredReads));
+     }
+-    private void closeScopes(String why){var test=actual;actual=null;if(test!=null)test.close();}
++    private void disableNaturalSpawning(MinecraftServer s){
++        var rules=s.getGameRules();var spawn=net.minecraft.world.level.gamerules.GameRules.SPAWN_MOBS;
++        rules.set(spawn,false,s);require(!rules.get(spawn),"could not disable natural mob spawning");log.write("TEST_RULE","spawn_mobs=false in new disposable world only; no entity removals");
++    }
++    private void closeScopes(String why){var test=runtimeBatch;runtimeBatch=null;if(test!=null)test.close();}
+     private void finish(String status,String detail){if(done)return;done=true;
+         try{closeScopes(detail);if(log!=null)log.write("COMPLETE",status+"; "+detail+"; G-U0=NOT_PASSED; physical NPC/key/work and full certified room materialization=NOT_RUN");
+             say(status+": Minecraft stangs och exporteras automatiskt.");System.out.println("SBT K3 COMPLETE: "+status+"; "+detail);

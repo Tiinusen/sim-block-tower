@@ -1,0 +1,16 @@
+--- a/RejoinTraceCheck.java
++++ b/RejoinTraceCheck.java
+@@ -23,13 +23,6 @@
+         var j=new RejoinMutationTrace("air",8);j.post(0);j.signal(false);j.absent();j.post(1);j.signal(true);for(int k=0;k<8;k++)write(j,"air","air");ok(j.finish("air")==Verdict.INCOMPLETE&&j.rows().size()==8,"bounded overflow cannot be mistaken for clean");
+         var noUnload=new RejoinMutationTrace("air",32);noUnload.post(0);noUnload.absent();noUnload.post(1);noUnload.signal(true);ok(noUnload.finish("air")==Verdict.INCOMPLETE,"missing unload marker");
+         var live=trace();write(live,"air","sand");write(live,"sand","sand");ok(live.observedChangeTo("sand"),"real change followed by no-op still witnessed");write(live,"sand","stone");ok(!live.observedChangeTo("sand"),"old matching mutation cannot witness different latest state");
+-        var same=new RejoinMutationTrace("air",32);same.post(415);same.absent();same.signal(false);for(long post=416;post<=1669;post++){same.post(post);if(post==1056)same.signal(true);}
+-        write(same,"air","sand");same.post(1670);ok(same.finish("sand")==Verdict.WRITE_BEFORE_READBACK,"actual r2 same-Post order reproduced without rewriting raw evidence");
+-        ok(same.rows().get(0).kind()==Kind.ACTUAL_ABSENCE&&same.rows().get(1).kind()==Kind.UNLOAD,"raw reverse order kept");
+-        var late=new RejoinMutationTrace("air",32);late.post(0);late.absent();late.post(1);late.signal(false);late.signal(true);ok(late.finish("air")==Verdict.INCOMPLETE,"later Post notification not equivalent");
+-        var ambiguous=new RejoinMutationTrace("air",32);ambiguous.post(0);ambiguous.absent();write(ambiguous,"air","sand");ambiguous.signal(false);ambiguous.signal(true);ok(ambiguous.finish("sand")==Verdict.INCOMPLETE,"ambiguous write between reversed markers");
+-        var duplicate=trace();duplicate.signal(true);duplicate.signal(false);duplicate.signal(true);ok(duplicate.finish("air")==Verdict.INCOMPLETE,"second lifecycle outside single-absence scope");
+-        var reversed=new RejoinMutationTrace("air",32);reversed.post(0);reversed.absent();reversed.signal(true);reversed.signal(false);ok(reversed.finish("air")==Verdict.INCOMPLETE,"load before unload invalid");
+         System.out.println("K3_REJOIN_TRACE_MODEL_PASS checks="+checks+"; order diagnostic only; physical coverage NOT_RUN");
+     }
+ }

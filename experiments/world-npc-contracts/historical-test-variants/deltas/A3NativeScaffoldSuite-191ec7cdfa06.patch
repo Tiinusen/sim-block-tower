@@ -1,0 +1,19 @@
+--- a/A3NativeScaffoldSuite.java
++++ b/A3NativeScaffoldSuite.java
+@@ -439,13 +439,13 @@
+                 if(!level.getBlockState(p).is(A3NativeScaffoldBlocks.TEST_SCAFFOLD.get())){
+                     finish("OWNER_CELL_CHANGED_BEFORE_INJECTION");return;
+                 }
+-                if(!level.setBlockAndUpdate(p,Blocks.STONE_BRICKS.defaultBlockState())){
++                if(!level.setBlockAndUpdate(p,Blocks.RED_WOOL.defaultBlockState())){
+                     finish("EXTERNAL_EDIT_INJECTION_FAILED");return;
+                 }
+                 boolean teardownSucceeded=removeAll("foreign_world_edit_must_not_be_overwritten");
+-                externalPreserved=!teardownSucceeded&&level.getBlockState(p).is(Blocks.STONE_BRICKS);
++                externalPreserved=!teardownSucceeded&&level.getBlockState(p).is(Blocks.RED_WOOL);
+                 if(!externalPreserved){finish("FOREIGN_BLOCK_REMOVED_OR_NOT_DETECTED");return;}
+-                // The stone-brick edit was deliberately made by THIS test, so its
++                // The red-wool edit was deliberately made by THIS test, so its
+                 // disposal is safe only after verifying the foreign-ownership rule.
+                 foreignEditRolledBack=level.setBlockAndUpdate(p,Blocks.AIR.defaultBlockState());
+                 log("foreign_edit_ownership_proved","preserved",Boolean.toString(externalPreserved),

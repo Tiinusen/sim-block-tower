@@ -1,0 +1,39 @@
+--- a/RoomVolumeSuite.java
++++ b/RoomVolumeSuite.java
+@@ -21,14 +21,14 @@
+     private static UUID id(long n){return new UUID(917,n);}
+     private static final TowerId T=new TowerId(id(1));
+     private static final Actor HOST=new Actor(id(2),true),MEMBER=new Actor(id(3),false);
+-    private static final OfficeProbeLayout L=OfficeProbeLayout.create(T,id(4),id(5),new CellKey("world",47,64,1),"fixture_door_lower_closed","fixture_door_upper_closed");
+-    private static final Section S=L.profile().section();
++    static final OfficeProbeLayout L=OfficeProbeLayout.create(T,id(4),id(5),new CellKey("world",47,64,1),"fixture_door_lower_closed","fixture_door_upper_closed");
++    static final Section S=L.profile().section();
+     private static final CellKey EXTERNAL=L.corridor();
+     private static final Set<Mode> WALK=Set.of(Mode.WALK);
+     private static void ok(boolean b,String why){checks++;if(!b)throw new AssertionError(why);}
+     private static void pass(String why){groups++;System.out.println("PASS_JVM_ROOM_VOLUME "+why);}
+-    private static RoomVolumeReadback proof(BusinessEconomySuite.H h,WorldCellsPort world){return new RoomVolumeReadback(L.profile(),h.r.builds,h.r.routes,h.r.world,world);}
+-    private static void setup(BusinessEconomySuite.H h)throws Exception{
++    static RoomVolumeReadback proof(BusinessEconomySuite.H h,WorldCellsPort world){return new RoomVolumeReadback(L.profile(),h.r.builds,h.r.routes,h.r.world,world);}
++    static void setup(BusinessEconomySuite.H h)throws Exception{
+         h.run(()->h.r.towers.planIssue(HOST,T.value(),MEMBER.player()));
+         h.run(()->h.r.towers.planPlace(MEMBER,T.value(),0,"Office probe",new Placement(new CellKey("world",46,64,0),Facing.NORTH,new Template(20,10,5,10),new HeightLimits(-64,320))));
+         h.run(()->h.r.towers.planStart(HOST,0));
+@@ -36,7 +36,7 @@
+         h.run(()->h.r.builds.planRegister(S));h.run(()->h.r.commissioning.planDeclare(RoomCommissioning.Intent.office(L.office())));
+         h.world.blocks.putAll(proof(h,h.world).expected());
+     }
+-    private static void finish(BusinessEconomySuite.H h,Section section)throws Exception{
++    static void finish(BusinessEconomySuite.H h,Section section)throws Exception{
+         for(var spec:section.specs()){
+             var token=h.r.buildAssignments.assign(id(8),section.tower(),section.id(),spec.cell(),1000).orElseThrow();
+             for(int i=0;i<8;i++){var r=h.run(()->h.r.buildExecutor.planStep(token,h.world,(w,o)->CellWorkDriver.Access.ALLOW));if(r.status()==CellWorkDriver.Status.VERIFIED)break;if(i==7)throw new AssertionError("fixture build confirmation "+r);}
+@@ -80,7 +80,7 @@
+         }
+         pass("explicit two-chunk room and external path, read-only qualification, missing/partial/stale observation, real route revision, ordinary office commissioning and checkpoint");
+     }
+-    private static void receptionAndLease(BusinessEconomySuite.H h,RoomVolumeReadback p)throws Exception{
++    static void receptionAndLease(BusinessEconomySuite.H h,RoomVolumeReadback p)throws Exception{
+         var nodes=new ArrayList<UUID>();nodes.add(L.profile().nodes().getFirst().id());
+         for(int i=0;i<5;i++){var n=new Node(id(20+i),T,new CellKey("world",55+i,65,6),NodeKind.INTERIOR);h.run(()->h.r.routes.planNode(n));nodes.add(n.id());}
+         var rec=new Section(id(30),T,Kind.RECEPTION,Policy.STRICT,List.of(new Spec(new CellKey("world",55,64,6),"stone",List.of())));

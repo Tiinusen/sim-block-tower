@@ -1,0 +1,11 @@
+--- a/A3ClientAutoShutdown.java
++++ b/A3ClientAutoShutdown.java
+@@ -26,7 +26,7 @@
+             if(!Files.isRegularFile(READY))return;
+             try {
+                 String value=Files.readString(READY,StandardCharsets.UTF_8);
+-                if(!value.startsWith("A3_G2_SHARED_3LANE_SHAFT_V41\n"))return;
++                if(!value.startsWith("A3_G2_SHARED_3LANE_SHAFT_V39\n"))return;
+                 delay=20; // one second after confirmed suite_complete
+             }catch(IOException e){return;}
+         }

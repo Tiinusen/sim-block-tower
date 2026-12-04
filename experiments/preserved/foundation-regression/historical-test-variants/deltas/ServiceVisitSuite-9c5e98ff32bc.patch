@@ -1,0 +1,94 @@
+--- a/ServiceVisitSuite.java
++++ b/ServiceVisitSuite.java
+@@ -31,14 +31,12 @@
+         var p=h.run(()->h.r.people.planCreate(id,role,Depth.PERSISTENT,anchor));
+         h.run(()->h.r.people.planEmployment(id,p.revision(),new Job(Employment.TOWER,tower,role)));
+     }
+-    static void setup(BusinessEconomySuite.H h,int t,int staffed,long fee)throws Exception{setup(h,t,staffed,fee,0,0);}
+-    private static void setup(BusinessEconomySuite.H h,int t,int staffed,long fee,long open,long close)throws Exception{setup(h,t,staffed,fee,open,close,ServiceBook.Kind.FAST_FOOD);}
+-    static void setup(BusinessEconomySuite.H h,int t,int staffed,long fee,long open,long close,ServiceBook.Kind kind)throws Exception{
++    private static void setup(BusinessEconomySuite.H h,int t,int staffed,long fee)throws Exception{
+         h.setup(t,4,64);
+         var section=h.section(t,3,BuildPlanRegistry.Kind.ROOM);
+         h.run(()->h.r.builds.planRegister(section));h.finish(section);
+         var layout=new ServiceBook.Layout(room(t),tower(t),section.id(),node(t,6),node(t,5),node(t,4),List.of(node(t,7),node(t,8)));
+-        var profile=new ServiceBook.Profile(kind,open,close,2,4,10,30,fee,"fixture");
++        var profile=new ServiceBook.Profile(ServiceBook.Kind.FAST_FOOD,0,0,2,4,10,30,fee,"fixture");
+         h.reject(()->h.r.services.planRegister(layout,profile,s->false));
+         var r=h.run(()->h.r.services.planRegister(layout,profile,Q));
+         h.reject(()->h.r.offices.planRegister(new OfficeBook.Layout(new UUID(908,t),tower(t),section.id(),node(t,6)),Q));
+@@ -175,73 +173,5 @@
+         }
+         pass("stable activity generation fences repeated abandoned intent");
+     }
+-    private static void pump(SimulationDriver d,long target){long limit=System.nanoTime()+java.util.concurrent.TimeUnit.SECONDS.toNanos(20);for(;;){var r=d.pump(target,24000);if(r.state()==SimulationDriver.State.CAUGHT_UP)return;if(r.state()!=SimulationDriver.State.WORKING||System.nanoTime()>limit)throw new AssertionError("service driver "+r);Thread.yield();}}
+-    private static SimulationDriver auto(BusinessEconomySuite.H h,Set<Long> denyComplete,Set<Long> denyAbandon,boolean collect){
+-        var ports=new SimulationDriver.Ports(Q,(a,b,c)->CashTypes.RevenueProof.QUALIFIED,(a,b)->false,(a,b)->true,null,0,null,0,null,new ServiceVisits.Ports(P,(v,r,s,n)->!denyComplete.contains(v.serial()),v->!denyAbandon.contains(v.serial())),1);
+-        return collect?h.r.driver(ports,WALK,128,new OfficeCollector.Ports(Q,P,w->true),1):h.r.driver(ports,WALK,128);
+-    }
+-    private static void begin(BusinessEconomySuite.H h,int tower,long serial)throws Exception{
+-        h.run(()->h.r.people.planCreateManaged(serial,"Customer "+serial,Depth.VISITOR,node(tower,0)));h.run(()->h.r.visits.planBegin(serial,room(tower),managedId(serial),1,Q));
+-    }
+-    private static void autonomous(Path dir)throws Exception{
+-        Path file=dir.resolve("auto-service"),cp=dir.resolve("auto-service-cp");var denied=new HashSet<>(Set.of(1L));var unresolved=new HashSet<>(Set.of(1L));
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(file))){
+-            setup(h,1,1,1000,0,20);setup(h,2,1,1000);begin(h,1,1);begin(h,2,2);begin(h,2,3);
+-            var p=h.r.people.require(managedId(1));h.reject(()->h.r.trips.planStart(p.id(),p.revision(),node(1,8),WALK,128));
+-            var d=auto(h,denied,unresolved,true);pump(d,100);
+-            ok(h.r.visits.interrupted(1)&&visit(h,1).phase()==Phase.SERVING,"unresolved sale fenced at closing boundary");
+-            ok(h.r.visits.retired(2)&&h.r.visits.retired(3)&&h.r.visits.stats(room(2)).served()==2,"other tower autonomous FIFO and exits under budget one");
+-            ok(h.r.visits.stats(room(1)).earned()==0&&h.r.cash.source(new SourceKey(room(1),1)).isEmpty(),"denied service never earns");
+-            for(int i=0;i<30;i++){h.tick(10);pump(d,h.now()+1);}
+-            var src=h.r.cash.source(new SourceKey(room(2),1)).orElseThrow();ok(src.earned()==2000&&src.deposited()==2000&&src.outstanding()==0&&h.balance(2)==2000,"same shared cashier and custody chain, exactly 2000");
+-            ok(h.r.people.require(manager(2)).anchor().equals(node(2,6)),"manager returns to service anchor");
+-            ok(d.serviceMetrics().progressed()>0&&d.collectionMetrics().progressed()>0,"observability records actual progress");
+-        }
+-        try(var root=new SimulationRoot(new FileJournal(file))){ok(root.visits.interrupted(1),"interruption journal persisted");root.exportCheckpoint(cp);}
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(cp))){
+-            ok(h.r.visits.interrupted(1)&&h.r.services.activeCount()==2,"checkpoint rebuilds interrupted state and active index");denied.clear();var d=auto(h,denied,unresolved,false);pump(d,24005);
+-            ok(h.r.visits.interrupted(1)&&h.r.visits.stats(room(1)).served()==0,"reopening cannot resurrect unresolved sale");
+-            var v=visit(h,1);h.reject(()->h.r.visits.planComplete(1,v.revision(),Q,P,DONE));unresolved.clear();pump(d,24020);
+-            ok(h.r.visits.retired(1)&&h.r.visits.stats(room(1)).abandoned()==1&&h.r.visits.stats(room(1)).earned()==0,"verified no-purchase allows exit without credit");
+-            ok(h.r.people.require(managedId(1)).anchor().equals(node(1,4)),"same customer exits through route");
+-        }
+-        pass("autonomous visits, indexed deadlines and closing boundary, interrupted custody, two towers, cashier settlement, checkpoint and reopen");
+-    }
+-    private static void interruptionAck(boolean durable)throws Exception{
+-        var disk=new FoundationSuite.Disk();var ports=new ServiceVisits.Ports(P,DONE,v->false);
+-        try(var h=new BusinessEconomySuite.H(disk)){
+-            setup(h,1,1,1000,0,20);var v=start(h,reserve(h,customer(h,1,1,1),0));h.advance(20);
+-            disk.ambiguous=durable;disk.failOn=disk.calls+1;var ticket=h.lane.submit(()->h.r.visits.planStep(v.serial(),Q,ports,WALK,128)).orElseThrow();h.waitFor(ticket);ok(ticket.state()==AsyncCommandLane.State.UNKNOWN,"interruption unknown on lost ACK");
+-        }
+-        disk.failOn=-1;try(var h=new BusinessEconomySuite.H(disk)){
+-            ok(h.r.visits.interrupted(1)==durable,"durable interruption outcome");h.run(()->h.r.visits.planStep(1,Q,ports,WALK,128));ok(h.r.visits.interrupted(1)&&h.r.visits.stats(room(1)).earned()==0,"idempotent interruption retry");
+-        }
+-        pass("interruption lost ACK durable="+durable);
+-    }
+-    private static void migration(Path dir)throws Exception{
+-        Path copy=dir.resolve("old-i11b-service");Files.copy(Path.of("VERIFIERING/compatibility/i11b-active-service-checkpoint.bin"),copy);
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(copy))){
+-            var v=visit(h,1);ok(v.phase()==Phase.SERVING&&!h.r.visits.interrupted(1)&&h.r.visits.nextFutureDue().orElseThrow()==v.due(),"actual I0.11b checkpoint restores old active visit and deadline index");
+-            ok(h.r.people.applicants(node(1,4),Employment.UNEMPLOYED,null,5).equals(List.of(managedId(2))),"old local applicant indexed from snapshot");
+-            var denied=h.run(()->h.r.visits.planStep(1,x->false,new ServiceVisits.Ports(P,DONE,x->true),WALK,128));
+-            ok(!denied.progressed()&&!h.r.visits.interrupted(1),"absence of qualification proof alone is not closure");
+-            var d=auto(h,Set.of(),Set.of(),false);pump(d,30);
+-            ok(h.r.visits.retired(1)&&h.r.visits.stats(room(1)).served()==1&&h.r.cash.source(new SourceKey(room(1),1)).orElseThrow().local()==1000,"old active visit progresses exactly once in new driver");
+-            var p=h.r.people.require(managedId(1));h.run(()->h.r.population.planRetireVisitor(p.id(),p.revision(),x->true));
+-            ok(h.r.people.retired(p.id())&&!h.r.people.applicants(node(1,4),Employment.UNEMPLOYED,null,5).contains(p.id()),"retirement clears derived recruitment index");
+-        }
+-        pass("actual I0.11b checkpoint: live service, applicant index, absent qualification and retirement");
+-    }
+-    private static void staleWorker()throws Exception{
+-        try(var h=new BusinessEconomySuite.H(new FoundationSuite.Disk())){
+-            setup(h,1,1,1000);var v=start(h,reserve(h,customer(h,1,1,1),0));var p=h.r.people.require(worker(1,0));
+-            h.run(()->h.r.people.planEmployment(p.id(),p.revision(),new Job(Employment.UNEMPLOYED,null,"")));h.run(()->h.r.services.planReleaseStaff(room(1),0,p.id(),p.jobGeneration()));
+-            var step=h.run(()->h.r.visits.planStep(v.serial(),Q,new ServiceVisits.Ports(P,DONE,x->false),WALK,128));ok(step.progressed()&&h.r.visits.interrupted(1),"worker job loss fences unresolved service even before due");
+-            var replacement=new UUID(908,901);createStaff(h,replacement,node(1,7),tower(1),"SERVICE_WORKER");h.run(()->h.r.services.planAssign(room(1),0,replacement,0));
+-            var d=auto(h,Set.of(),Set.of(),false);pump(d,100);
+-            ok(h.r.visits.retired(1)&&h.r.visits.stats(room(1)).abandoned()==1&&h.r.cash.source(new SourceKey(room(1),1)).isEmpty(),"replacement cannot finish old worker purchase");
+-        }
+-        pass("worker generation loss and replacement, unresolved sale requires explicit no-purchase");
+-    }
+-    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-service-");try{flow(dir);closure();lostAck(false);lostAck(true);churn(dir);activityGeneration();autonomous(dir);interruptionAck(false);interruptionAck(true);migration(dir);staleWorker();}finally{try(var files=Files.walk(dir)){for(var f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}}System.out.printf("SERVICE_VISIT_JVM_PASS %d checks / %d groups%n",checks+BusinessEconomySuite.fixtureChecks(),groups);}
++    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-service-");try{flow(dir);closure();lostAck(false);lostAck(true);churn(dir);activityGeneration();}finally{try(var files=Files.walk(dir)){for(var f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}}System.out.printf("SERVICE_VISIT_JVM_PASS %d checks / %d groups%n",checks+BusinessEconomySuite.fixtureChecks(),groups);}
+ }

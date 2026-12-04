@@ -1,0 +1,19 @@
+--- a/ContinuityModelCheck.java
++++ b/ContinuityModelCheck.java
+@@ -43,15 +43,7 @@
+         var wrong=new Fixture();var live=wrong.live(0);ok(!wrong.c.capture(live,false,live),"no baseline from denied readback");
+         var off=new Fixture();off.capture();var worker=new Thread(()->{off.a.begin();off.a.end();});worker.start();try{worker.join();}catch(InterruptedException ex){throw new AssertionError(ex);}ok(off.c.sample(off.absent(1))==Status.MUTATION_OR_TAINT&&!off.a.mark().quiescent(),"off-owner mutation explicitly tainted");
+     }
+-    private static void untypedSignals(){
+-        var f=new Fixture();f.capture();var absent=f.absent(1);var events=new HashMap<>(absent.lifecycle());events.put(A,new Lifecycle(0,1,1));
+-        ok(f.c.sample(new Observation(absent.session(),absent.post(),absent.presence(),events,absent.palettes()))==Status.LIFECYCLE_GAP,"unclassified event never proves absent continuity");
+-        var live=f.live(2);var next=new Observation(live.session(),live.post(),live.presence(),Map.of(A,new Lifecycle(1,1,1),B,new Lifecycle(1,1)),live.palettes());
+-        ok(f.c.capture(next,true,next),"fresh complete baseline can recover after earlier unclassified event");
+-        var second=f.absent(3);var after=new Observation(second.session(),second.post(),second.presence(),Map.of(A,new Lifecycle(1,2,1),B,new Lifecycle(1,2)),second.palettes());
+-        ok(f.c.sample(after)==Status.CLEAN_ABSENT_CANDIDATE,"later typed unload after fresh baseline");
+-    }
+     private static void isolation(){var a=new Fixture();var b=new Fixture();a.capture();b.capture();a.a.begin();a.a.end();ok(a.c.sample(a.absent(1))==Status.MUTATION_OR_TAINT&&b.c.sample(b.absent(1))==Status.CLEAN_ABSENT_CANDIDATE,"independent region witnesses");}
+     private static void exactCell(){var e=new MutationEpoch(Thread.currentThread());var w=new CellMutationWatch(1,2,3,e);var before=e.mark();w.begin(1,2,4);w.end(1,2,4);ok(before.equals(e.mark()),"unrelated cell not counted");w.begin(1,2,3);ok(!e.mark().quiescent(),"target begin visible");w.end(1,2,3);ok(e.mark().quiescent()&&!before.equals(e.mark()),"target mutation counted");}
+-    public static void main(String[] args){normalAndRejoin();negative();untypedSignals();isolation();exactCell();System.out.println("K3_CONTINUITY_MODEL_PASS checks="+checks+"; diagnostic only, no mutation coverage, certificate or parity proof");}
++    public static void main(String[] args){normalAndRejoin();negative();isolation();exactCell();System.out.println("K3_CONTINUITY_MODEL_PASS checks="+checks+"; diagnostic only, no mutation coverage, certificate or parity proof");}
+ }

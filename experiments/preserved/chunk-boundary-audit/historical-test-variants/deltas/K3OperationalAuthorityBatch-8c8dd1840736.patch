@@ -1,0 +1,20 @@
+--- a/K3OperationalAuthorityBatch.java
++++ b/K3OperationalAuthorityBatch.java
+@@ -19,7 +19,6 @@
+     }
+     private static void require(boolean value,String why){if(!value)throw new IllegalStateException(why);}
+     private void go(K3OfficeFixture f){move.to(f.origin.x()-5,f.origin.y(),f.origin.z()-3);}
+-    String refusalDiagnostic(){return "preflight waits="+rt.port.preflightWaits()+"; readiness="+rt.port.lastReadiness()+"; refusals="+rt.port.refusals()+"; last="+rt.port.lastRefusal()+"; rejoin="+(scope==null?"NO_SCOPE":scope.lastRejoin())+"; blockers="+(scope==null?List.of():scope.lastBlockingBodies());}
+     boolean permits(MutationIntent i){return construction.permits(i);}
+     void beforePost(){if(scope!=null&&scope.violation().isPresent())throw new IllegalStateException("materialization method failure: "+scope.violation().orElseThrow());if(!hold&&producer!=null){require(raw<ceiling,"fixture clock reached next due");raw++;}absentA=a.absent()?Math.addExact(absentA,1):0;absentB=b.absent()?Math.addExact(absentB,1):0;}
+     private UUID section(K3OfficeFixture f){return f.layout.profile().section().id();}
+@@ -69,8 +68,7 @@
+         run.action("assert first rent with unmaterialized room",()->require(rt.root.builds.summary(section(b)).verified()==78&&rt.root.logicalBuilds.activeCount()==2&&rt.root.roomInputs.lastFact(section(b)).isEmpty()&&b.absent(),"false physical completion"));
+         run.action("visit B before enabling writes",()->{if(challenges!=null)challenges.resetSendWitness();move.to(b.origin.x()-24,b.origin.y(),b.origin.z()-3);});run.step("actual B loaded",b::ready);if(entityProbe!=null)run.step("same persistent entity reappears after rejoin",entityProbe::rejoined);
+         if(challenges!=null)challenges.beforeProjection(run,()->scope);
+-        run.action("invalidate old certificate before projection",()->{require(!cert.current(),"old detached certificate retained");review.close();review=null;if(challenges!=null)challenges.createControlledBody();construction.enableProjection();});
+-        if(challenges!=null)run.step("prove stable body preflight then relocate only fixture items",()->challenges.proveBodyWait(scope));
++        run.action("invalidate old certificate before projection",()->{require(!cert.current(),"old detached certificate retained");review.close();review=null;construction.enableProjection();});
+         run.step("two real writes and original physical receipts",()->rt.root.builds.summary(section(b)).verified()==80&&rt.root.logicalBuilds.activeCount()==0);
+         run.action("completed receipts alone cannot expose B",()->{require(!b.readback.current(b.readback.profile().section())&&rt.root.roomInputs.lastFact(section(b)).isEmpty(),"premature physical room authority");if(entityProbe!=null)log.accept("AUTH_EXPOSURE_FENCE","complete physical receipts; no current room qualification or actual input");});
+         run.step("guarded physical release",()->{

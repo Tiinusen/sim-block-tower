@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:07:40
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Preserve the historical collector custody lesson without reintroducing office-specific transport or old remainder semantics.
   - Summary: Manager CashLot transport and serialized cashier service
   - Status: ready/local
 
@@ -31,6 +31,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Pre-final-receipt genuine death on journey, in queue or during service creates one pending actual cash drop at death location for carried outstanding value; key is separate. Postreceipt death cannot drop same lot. Unload, relocation, manager change, Disable, login/logout not death. Unsafe world/item observation retains durable DropPending; unknown commit fenced. Simultaneous service/death serialized by same lot revision, exactly one winner. Interrupted nondeath service returns to defined waiting phase.
 - Validate actual stack transfer and consume transport claim at one unique durable receipt; no assumption of atomic cross-storage commit. Inject failures before/after pickup, start, death midservice, credit before consume, consume before durable commit, unload/restart. Unknown → PendingReconciliation. NeoForge LivingDropsEvent bug fixed 26.3.0.21-beta; 26.3.0.103 does not prove own inventory/CashLot drops. Need real killed NPC and exact item evidence.
 - Computer distinguishes earned/uncollected, carried, queued, processing, deposited/spendable, lost/reconcile and explains route/staff blockers. Optional short nonpickable coin flight/sound after unique verified transfer, not effect owner, can be absent offscreen. Free physical money on ground may be picked up and spent, no hidden owner; voluntary later return is new actual deposit, never automatic income.
+
+- Historical OfficeCollector source variants distinguished the pickup from the later delivery/service state and checked original manager/job-generation custody before advancement. Reuse this separation through the shared collector, not a second office-specific trip owner. A manager with uncollected or non-spendable local value is not proof of carried coins; wait/reconcile on missing or stale authority, and never round a sub-denomination amount into a new physical payment. Final transfer and remainder semantics remain owned by [currency transfer](001-3-currency-transfer.decision.trace.md).
 
 ## Basis
 
@@ -63,4 +65,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 3-V0qq83pS3QdUKjyTPWcUUbr3QRz4N5GihVW6JEHTQ
+  - Value: jvkWcndewWCn9fsK6ku6UPiIWo30aHvLQ4IhZYo4_78

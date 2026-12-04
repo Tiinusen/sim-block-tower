@@ -1,0 +1,55 @@
+--- a/RegionContinuity.java
++++ b/RegionContinuity.java
+@@ -28,10 +28,9 @@
+     private final Set<Section> sections;
+     private final Set<ChunkObservationGate.Key> chunks;
+     private Observation baseline;
+-    private Map<ChunkObservationGate.Key,Lifecycle> lastLifecycle=Map.of();
+     private final Set<ChunkObservationGate.Key> seenAbsent=new HashSet<>();
+     private Status status=Status.NO_BASELINE;
+-    private long observedThrough=-1,captureGeneration;
++    private long observedThrough=-1;
+     public RegionContinuity(UUID session,Set<Section> sections){
+         this.session=Objects.requireNonNull(session);this.sections=Set.copyOf(sections);
+         if(sections.isEmpty()||sections.size()>512)throw new IllegalArgumentException("region section budget");
+@@ -40,35 +39,33 @@
+     }
+     public Status status(){return status;}
+     public long observedThrough(){return observedThrough;}
+-    public long captureGeneration(){return captureGeneration;}
+-    public boolean covers(Set<Section> required){return sections.equals(required);}
+-    public void invalidate(){captureGeneration=Math.addExact(captureGeneration,1);baseline=null;lastLifecycle=Map.of();seenAbsent.clear();status=Status.NO_BASELINE;observedThrough=-1;}
++    public void invalidate(){baseline=null;seenAbsent.clear();status=Status.NO_BASELINE;observedThrough=-1;}
+     /** Requires two equal complete live observations surrounding a genuinely successful readback.
+      * The same server Post, no substituted profile or stale prior session. No cached current readback. */
+     public boolean capture(Observation before,boolean fullReadback,Observation after){
+         invalidate();
+         if(!fullReadback||!validShape(before)||!before.equals(after)||before.presence().values().stream().anyMatch(p->p!=Presence.ENTITY_TICKING))return false;
+         if(!balanced(before))return false;
+-        baseline=after;lastLifecycle=after.lifecycle();observedThrough=after.post();status=Status.LIVE_BASELINE;return true;
++        baseline=after;observedThrough=after.post();status=Status.LIVE_BASELINE;return true;
+     }
+     public Status sample(Observation now){
+         if(baseline==null)return status;
+         if(!validShape(now)||now.post()!=observedThrough+1)return lose(Status.LIFECYCLE_GAP);
+-        if(now.presence().containsValue(Presence.UNKNOWN))return lose(Status.UNOBSERVED);
+         for(var s:sections){var old=baseline.palettes().get(s);var current=now.palettes().get(s);
+             if(old.identity()!=current.identity())return lose(Status.REJOIN_REQUIRES_READBACK);
+             if(!old.mark().equals(current.mark())||!current.mark().quiescent())return lose(Status.MUTATION_OR_TAINT);
+         }
+         var next=checkLifecycle(now);if(next!=null)return lose(next);
+         // An early unload event can precede actual absence. During that gap, observe but grant nothing.
+-        lastLifecycle=now.lifecycle();observedThrough=now.post();status=allAbsent(now)?Status.CLEAN_ABSENT_CANDIDATE:
++        observedThrough=now.post();status=allAbsent(now)?Status.CLEAN_ABSENT_CANDIDATE:
++            now.presence().containsValue(Presence.UNKNOWN)?Status.UNOBSERVED:
+             stillFullyLive(now)?Status.LIVE_BASELINE:Status.PARTIAL_PENDING;
+         return status;
+     }
+     private Status checkLifecycle(Observation now){
+         for(var c:chunks){var old=baseline.lifecycle().get(c);var cur=now.lifecycle().get(c);var presence=now.presence().get(c);
+             if(cur.loads()!=old.loads())return Status.REJOIN_REQUIRES_READBACK;
+-            long delta=cur.unloads()-old.unloads();if(cur.unloads()<lastLifecycle.get(c).unloads()||delta<0||delta>1)return Status.LIFECYCLE_GAP;
++            long delta=cur.unloads()-old.unloads();if(delta<0||delta>1)return Status.LIFECYCLE_GAP;
+             if(presence==Presence.ABSENT&&delta!=1)return Status.LIFECYCLE_GAP;
+             if(seenAbsent.contains(c)&&presence!=Presence.ABSENT)return Status.REJOIN_REQUIRES_READBACK;
+             if(presence==Presence.ABSENT)seenAbsent.add(c);

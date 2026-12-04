@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:notice",
+  "title": "SimBlockTower · Shell",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "First close the left and right end walls."
+  },
+  "action": {
+    "label": "Close"
+  }
+}

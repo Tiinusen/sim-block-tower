@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:notice",
+  "title": "SimBlockTower · Shell",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Place the Shell Block near a facade or beside the intended end wall."
+  },
+  "action": {
+    "label": "Close"
+  }
+}

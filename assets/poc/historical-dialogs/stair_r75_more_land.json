@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:notice",
+  "title": "SimBlockTower \u00b7 Stairs",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "A straight flight needs 6 purchased X columns. Use Shell Block to buy enough land first."
+  },
+  "action": {
+    "label": "Close"
+  }
+}

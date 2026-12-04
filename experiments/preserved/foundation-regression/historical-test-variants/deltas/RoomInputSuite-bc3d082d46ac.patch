@@ -1,0 +1,115 @@
+--- a/RoomInputSuite.java
++++ b/RoomInputSuite.java
+@@ -166,36 +166,6 @@
+         }
+         pass("partial read, logical ABA, invalid scope cleanup/rebind, unchunking after capture, no inferred future negative or positive authority");
+     }
+-    private static void changedPartialInput()throws Exception{
+-        try(var h=new BusinessEconomySuite.H(new FoundationSuite.Disk())){
+-            var p=setup(h);var d=inputDriver(h,p);var cell=RoomVolumeSuite.L.corridor();
+-            var absent=p.expected().keySet().stream().filter(c->(c.x()>>4)!=(cell.x()>>4)).toList();ok(!absent.isEmpty(),"distinct chunk in profile");
+-            try(var inbox=d.enableOrderedRoomInputs(4);var source=inbox.register(p)){
+-                h.world.unloaded.addAll(absent);ok(source.captureChanged(50)==RoomInputInbox.Offer.INCOMPLETE,"partial healthy subset never establishes functionality");
+-                h.world.blocks.put(cell,"obsidian");ok(source.captureChanged(100)==RoomInputInbox.Offer.QUEUED,"stable loaded blocker while other chunk absent");
+-                ok(source.captureChanged(100)==RoomInputInbox.Offer.UNCHANGED,"same-state repeat does not duplicate sample");
+-                ok(p.completeCheck(p.profile().section()).status()==Status.UNAVAILABLE,"old strict complete read unchanged");
+-                ok(!source.refresh(),"queued input cannot cross binding");pump(h,d,100);
+-                ok(fact(h).condition()==Condition.BLOCKED&&fact(h).acceptedAt()==100&&h.r.cash.pending(new PendingKey(KEY,0)).isEmpty(),"exact current partial negative settles ordinary occurrence");
+-                ok(h.r.cash.source(KEY).orElseThrow().earned()==0,"partial blocker no revenue");
+-                h.world.blocks.put(cell,"air");ok(source.captureChanged(150)==RoomInputInbox.Offer.INCOMPLETE,"partial restoration not function");
+-                h.world.unloaded.addAll(p.expected().keySet());pump(h,d,200);
+-                ok(fact(h).condition()==Condition.BLOCKED&&h.r.cash.pending(new PendingKey(KEY,1)).isPresent(),"known damage retained, no inferred future negative authority");
+-                h.world.unloaded.clear();ok(source.captureChanged(250)==RoomInputInbox.Offer.QUEUED,"full rejoin captures real restoration");pump(h,d,300);
+-                ok(fact(h).condition()==Condition.FUNCTIONAL&&fact(h).acceptedAt()==250&&h.r.cash.source(KEY).orElseThrow().earned()==1000,"rejoin then exact ordinary current due");
+-                ok(source.captureChanged(300)==RoomInputInbox.Offer.UNCHANGED,"unchanged frozen observation no duplicate");
+-                h.world.blocks.put(cell,"obsidian");ok(source.captureChanged(300)==RoomInputInbox.Offer.LATE_OR_REWOUND&&source.inputGap(),"new same-time observation explicitly refused and scope gap retained");
+-                var op=new com.simblocktower.foundation.core.Ids.OperationId(UUID.randomUUID());h.run(()->h.r.resources.planMarkPhysicalFence(cell,op));
+-                ok(!source.refresh()&&inbox.tracks(SECTION),"unsafe refresh preserves old registration, no legacy fallback");
+-                h.run(()->h.r.resources.planReleaseVerifiedFence(cell,op));ok(source.refresh()&&inbox.tracks(SECTION)&&!source.inputGap(),"explicit renewed logical witness after ABA");
+-                ok(h.r.world.inputWatchMetrics().scopes()==1,"refresh replaces rather than leaks witness");
+-                ok(source.captureChanged(400)==RoomInputInbox.Offer.QUEUED,"new binding fresh capture");pump(h,d,400);
+-                ok(fact(h).condition()==Condition.BLOCKED&&fact(h).acceptedAt()==400&&h.r.cash.source(KEY).orElseThrow().earned()==1000,"new actual blockage no duplicate revenue");
+-            }
+-            ok(h.r.world.inputWatchMetrics().scopes()==0,"producer scope cleanup");
+-        }
+-        pass("change-only ingress, stable partial blocker, incomplete restoration, exact due, rejoin and renewed binding");
+-    }
+     private static RoomVolumeReadback secondRoom(BusinessEconomySuite.H h)throws Exception{
+         var tower=new com.simblocktower.foundation.core.Ids.TowerId(new UUID(918,1));var host=new com.simblocktower.foundation.tower.TowerRegistry.Actor(new UUID(918,2),true);var member=new com.simblocktower.foundation.tower.TowerRegistry.Actor(new UUID(918,3),false);
+         var origin=new com.simblocktower.foundation.core.Ids.CellKey("world",319,64,1);var layout=OfficeProbeLayout.create(tower,new UUID(918,4),new UUID(918,5),origin,"fixture_lower","fixture_upper");
+@@ -212,10 +182,10 @@
+             try(var inbox=h.r.roomInputs.orderedInbox(4);var aSource=inbox.register(p);var bSource=inbox.register(b)){
+                 h.world.blocks.put(cell,"obsidian");ok(aSource.capture(75)==RoomInputInbox.Offer.QUEUED&&bSource.capture(75)==RoomInputInbox.Offer.QUEUED,"independent actual inputs at same time");
+                 ok(h.run(()->h.r.calendar.planAcceleratedAdvance(1000,1000,false))==75,"shared calendar clamps sleep advance even before input seal");
+-                ok(inbox.awaitingSeal(75)&&!inbox.ready(75),"unsealed input cannot be planned");h.reject(()->h.r.roomInputs.planObserve(p,75));inbox.seal(75);
++                ok(inbox.awaitingSeal(75)&&!inbox.ready(75),"unsealed input cannot be planned");inbox.seal(75);
+                 var batch=h.run(()->inbox.planBatch(32));ok(batch.applied()==2&&batch.discarded()==0&&batch.receipts().size()==2,"batch two independent sections");
+                 ok(disk.frames.getLast().events().size()==2&&disk.frames.getLast().events().stream().allMatch(e->e.kind().equals("room.input.v1")),"one frame for same-tick independent inputs");
+-                ok(fact(h).condition()==Condition.BLOCKED&&h.r.roomInputs.lastFact(b.profile().section().id()).orElseThrow().condition()==Condition.FUNCTIONAL,"different conditions preserved independently");h.reject(()->h.r.roomInputs.planObserve(p,150));
++                ok(fact(h).condition()==Condition.BLOCKED&&h.r.roomInputs.lastFact(b.profile().section().id()).orElseThrow().condition()==Condition.FUNCTIONAL,"different conditions preserved independently");
+                 ok(aSource.capture(100)==RoomInputInbox.Offer.QUEUED,"known blocked input at due");advance(h,100);var next=h.r.calendar.next().orElseThrow();
+                 h.reject(()->h.r.cash.planDue(ROOM,next.generation(),s->true,QUAL));ok(h.r.cash.nextPeriod(KEY)==0,"direct agenda caller cannot bypass unsettled input");
+                 inbox.seal(250);h.run(()->inbox.planBatch(32));h.world.blocks.put(cell,"air");
+@@ -264,61 +234,5 @@
+         disk.failOn=-1;try(var h=new BusinessEconomySuite.H(disk)){ok(h.r.roomInputs.lastFact(SECTION).isPresent()==durable&&h.r.cash.source(KEY).isPresent()==durable,"input and cash all-or-none after lost ACK");if(durable)ok(h.r.cash.source(KEY).orElseThrow().earned()==1000,"no duplicate credit");}
+         pass("lost ACK durable="+durable);
+     }
+-    private static void coverageAuthority()throws Exception{
+-        var disk=new FoundationSuite.Disk();
+-        try(var h=new BusinessEconomySuite.H(disk)){
+-            var p=setup(h);var coverage=new java.util.concurrent.atomic.AtomicReference<RoomInputInbox.Coverage>();var d=inputDriver(h,p);
+-            try(var inbox=d.enableOrderedRoomInputs(8);var source=inbox.register(p,raw->Optional.ofNullable(coverage.get()))){
+-                ok(source.captureChanged(50)==RoomInputInbox.Offer.QUEUED,"actual functional baseline captured");pump(h,d,50);
+-                h.world.unloaded.addAll(p.expected().keySet());coverage.set(new RoomInputInbox.Coverage(50,150,Condition.FUNCTIONAL));
+-                pump(h,d,150);ok(h.r.cash.source(KEY).orElseThrow().earned()==1000&&h.r.cash.pending(new PendingKey(KEY,0)).isEmpty(),"covered historical due with same actual input and ordinary economics");
+-                coverage.set(new RoomInputInbox.Coverage(201,250,Condition.FUNCTIONAL));pump(h,d,250);
+-                ok(h.r.cash.pending(new PendingKey(KEY,1)).isPresent(),"later capture cannot authorize earlier due");
+-                coverage.set(new RoomInputInbox.Coverage(50,299,Condition.FUNCTIONAL));pump(h,d,300);
+-                ok(h.r.cash.pending(new PendingKey(KEY,2)).isPresent(),"stale through tick cannot authorize current due");
+-                coverage.set(new RoomInputInbox.Coverage(50,400,Condition.BLOCKED));pump(h,d,400);
+-                ok(h.r.cash.pending(new PendingKey(KEY,3)).isPresent(),"opposite to committed fact cannot authorize");
+-                h.world.unloaded.clear();h.world.blocks.put(RoomVolumeSuite.L.corridor(),"obsidian");ok(source.captureChanged(450)==RoomInputInbox.Offer.QUEUED,"actual negative transition");pump(h,d,450);
+-                h.world.unloaded.addAll(p.expected().keySet());coverage.set(new RoomInputInbox.Coverage(450,500,Condition.BLOCKED));pump(h,d,500);
+-                ok(h.r.cash.pending(new PendingKey(KEY,4)).isEmpty()&&h.r.cash.source(KEY).orElseThrow().earned()==1000,"covered actual negative, no invented pending or income");
+-                var op=new com.simblocktower.foundation.core.Ids.OperationId(UUID.randomUUID());var cell=RoomVolumeSuite.L.corridor();
+-                h.run(()->h.r.resources.planMarkPhysicalFence(cell,op));h.run(()->h.r.resources.planReleaseVerifiedFence(cell,op));
+-                coverage.set(new RoomInputInbox.Coverage(450,600,Condition.BLOCKED));pump(h,d,600);
+-                ok(h.r.cash.pending(new PendingKey(KEY,5)).isPresent(),"logical ABA permanently invalidates old coverage");
+-                ok(source.refresh(),"local logical rebind");coverage.set(null);pump(h,d,700);ok(h.r.cash.pending(new PendingKey(KEY,6)).isPresent(),"rebind with no actual coverage does not grant old fact");
+-            }
+-        }
+-        try(var h=new BusinessEconomySuite.H(disk)){
+-            var p=RoomVolumeSuite.proof(h,h.world);var d=inputDriver(h,p);h.world.unloaded.addAll(p.expected().keySet());
+-            try(var inbox=d.enableOrderedRoomInputs(4);var source=inbox.register(p)){
+-                pump(h,d,800);ok(h.r.cash.pending(new PendingKey(KEY,7)).isPresent()&&h.r.cash.source(KEY).orElseThrow().earned()==1000,"restart no session coverage");
+-            }
+-        }
+-        pass("explicit continuous actual input authority, exact due bounds, condition, ABA and restart denial; fixture coverage only");
+-    }
+-    private static void releaseAndRebind()throws Exception{
+-        try(var h=new BusinessEconomySuite.H(new FoundationSuite.Disk())){
+-            var p=setup(h);var d=h.r.driver(new SimulationDriver.Ports(s->true,QUAL,(x,n)->false,(x,t)->false),Set.of(Mode.WALK),128);
+-            try(var inbox=d.enableOrderedRoomInputs(4)){
+-                var before=inbox.register(p);before.close();before.close();
+-                ok(inbox.metrics().scopes()==0&&inbox.retiredBeforeFactCount()==1&&inbox.tracks(SECTION),"before-first-fact release retains fail-closed marker, not profile");
+-                ok(h.r.world.inputWatchMetrics().scopes()==0,"logical watch freed before first fact");
+-                pump(h,d,100);ok(h.r.roomInputs.lastFact(SECTION).isEmpty()&&h.r.cash.pending(new PendingKey(KEY,0)).isPresent(),"no permissive legacy fallback after pre-fact retirement");
+-                var again=inbox.register(p);ok(inbox.retiredBeforeFactCount()==0&&inbox.metrics().scopes()==1,"explicit registration replaces marker");
+-                ok(again.captureChanged(150)==RoomInputInbox.Offer.QUEUED&&again.pendingSamples()==1,"per-scope queued count");
+-                boolean refused=false;try{again.close();}catch(IllegalStateException expected){refused=true;}
+-                ok(refused&&inbox.tracks(SECTION)&&again.pendingSamples()==1&&inbox.metrics().queued()==1,"runtime close cannot discard captured input");
+-                ok(!again.refresh(),"local pending count blocks refresh");pump(h,d,150);
+-                ok(again.pendingSamples()==0&&h.r.roomInputs.lastFact(SECTION).isPresent(),"count consumed only after install");again.close();
+-                ok(!inbox.tracks(SECTION)&&inbox.retiredBeforeFactCount()==0&&h.r.world.inputWatchMetrics().references()==0,"durable fact covers release without session marker");
+-                pump(h,d,200);ok(h.r.cash.pending(new PendingKey(KEY,1)).isPresent()&&h.r.cash.source(KEY).orElseThrow().earned()==0,"durable fact is not legacy or offscreen authority");
+-                for(int n=0;n<100;n++){var local=inbox.register(p);local.close();}
+-                ok(inbox.metrics().scopes()==0&&inbox.retiredBeforeFactCount()==0&&h.r.world.inputWatchMetrics().scopes()==0,"repeated binding leaves no live references");
+-                var shutdown=inbox.register(p);ok(shutdown.captureChanged(250)==RoomInputInbox.Offer.QUEUED,"pending sample at explicit shutdown");
+-            }
+-            ok(h.r.world.inputWatchMetrics().scopes()==0&&h.r.roomInputs.lastFact(SECTION).orElseThrow().observedVanillaTick()==150,"shutdown discards only uncommitted samples, keeps durable fact");
+-        }
+-        pass("per-scope retirement, pending input refusal, fail-closed pre-fact marker, re-registration and shutdown cleanup");
+-    }
+-    public static void main(String[] args)throws Exception{var dir=Files.createTempDirectory("sbt-room-input");try{actualInputs(dir);driver();logicalWatch();orderedCatchup();orderedInvalidation();changedPartialInput();coverageAuthority();sharedCalendarBoundary();missingResolver();releaseAndRebind();orderedAck(false);orderedAck(true);predecessor();ack(false);ack(true);}finally{try(var files=Files.walk(dir)){for(var f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}}System.out.printf("ROOM_INPUT_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
++    public static void main(String[] args)throws Exception{var dir=Files.createTempDirectory("sbt-room-input");try{actualInputs(dir);driver();logicalWatch();orderedCatchup();orderedInvalidation();sharedCalendarBoundary();missingResolver();orderedAck(false);orderedAck(true);predecessor();ack(false);ack(true);}finally{try(var files=Files.walk(dir)){for(var f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}}System.out.printf("ROOM_INPUT_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
+ }

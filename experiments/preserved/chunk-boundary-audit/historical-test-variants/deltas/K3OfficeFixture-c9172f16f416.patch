@@ -1,0 +1,37 @@
+--- a/K3OfficeFixture.java
++++ b/K3OfficeFixture.java
+@@ -31,7 +31,6 @@
+     static final long FIRST_DUE=1000, RENT=1000;
+     final ServerFoundationRuntime rt;final ServerLevel level;final CellKey origin;final TowerId tower;
+     final OfficeProbeLayout layout;final RoomVolumeReadback readback;final BlockState lower,upper;
+-    private final List<CellKey> chunkAnchors;
+     final Section receptionSection;final ReceptionBook.Layout reception;final List<Node> extraNodes;
+     private final long base;private final Actor host,member;private final UUID staff,manager;
+     private static UUID id(long n){return new UUID(0x5342544b33L,n);}
+@@ -42,9 +41,6 @@
+         var profile=layout.functionalDoor("foreign:"+lower.setValue(DoorBlock.OPEN,true),"foreign:"+upper.setValue(DoorBlock.OPEN,true));
+         readback=new RoomVolumeReadback(profile,rt.root.builds,rt.root.routes,rt.root.world,rt.port);
+         readback.expected().keySet().forEach(rt.port::watch);
+-        var anchors=new HashMap<com.simblocktower.foundation.world.ChunkObservationGate.Key,CellKey>();
+-        for(var c:readback.expected().keySet())anchors.putIfAbsent(new com.simblocktower.foundation.world.ChunkObservationGate.Key(c.dimension(),c.x()>>4,c.z()>>4),c);
+-        chunkAnchors=List.copyOf(anchors.values());
+         // Rental station shares the corridor; other station anchors and the reception proof cell are outside the profile.
+         var nodes=new ArrayList<Node>();var ids=new ArrayList<UUID>();ids.add(profile.nodes().getFirst().id());
+         for(int i=0;i<5;i++){var n=new Node(id(base+20+i),tower,new CellKey(DIM,x+7+i,y+1,z+5),NodeKind.INTERIOR);nodes.add(n);ids.add(n.id());}
+@@ -58,7 +54,7 @@
+     private boolean matches(CellKey c,String f){var o=rt.port.observe(c);return o.availability()==WorldCellsPort.Availability.ENTITY_TICKING&&f.equals(o.fingerprint());}
+     private static BlockPos pos(CellKey c){return new BlockPos(c.x(),c.y(),c.z());}
+     boolean ready(){return readback.expected().keySet().stream().allMatch(c->rt.port.observe(c).availability()==WorldCellsPort.Availability.ENTITY_TICKING)&&rt.port.observe(receptionSection.specs().getFirst().cell()).availability()==WorldCellsPort.Availability.ENTITY_TICKING;}
+-    boolean absent(){return chunkAnchors.stream().allMatch(rt.port::actuallyAbsent);}
++    boolean absent(){return readback.expected().keySet().stream().allMatch(rt.port::actuallyAbsent);}
+     private void set(CellKey c,BlockState b,int flags){var p=pos(c);require(level.getChunkSource().getChunkNow(c.x()>>4,c.z()>>4)!=null&&level.isPositionEntityTicking(p),"fixture write outside ticking chunk");
+         if(!level.getBlockState(p).equals(b))require(level.setBlock(p,b,flags),"fixture write refused: "+c);}
+     void create(){
+@@ -70,7 +66,6 @@
+     boolean exact(){return readback.expected().entrySet().stream().allMatch(e->matches(e.getKey(),e.getValue()))&&matches(receptionSection.specs().getFirst().cell(),"stone");}
+     void door(boolean open){set(layout.doorLower(),lower.setValue(DoorBlock.OPEN,open),2);set(layout.doorUpper(),upper.setValue(DoorBlock.OPEN,open),3);}
+     void foreignEdit(){set(layout.corridor(),Blocks.OBSIDIAN.defaultBlockState(),3);}
+-    void restoreFixtureCorridor(){require(foreignPreserved(),"refuse to restore anything but explicit fixture obsidian");set(layout.corridor(),Blocks.AIR.defaultBlockState(),3);}
+     boolean foreignPreserved(){return matches(layout.corridor(),"obsidian");}
+     private boolean qualification(Section s){return s.equals(receptionSection)?rt.root.builds.physicallyCurrent(s.id(),rt.port):readback.current(s);}
+     private static void require(boolean b,String why){if(!b)throw new IllegalStateException(why);}

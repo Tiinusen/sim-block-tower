@@ -1,0 +1,17 @@
+--- a/RegionPaletteObserver.java
++++ b/RegionPaletteObserver.java
+@@ -66,12 +66,6 @@
+         }
+         return new RegionContinuity.Observation(session,post,presence,lifecycle,palettes);
+     }
+-    /** Raw presence is diagnostic, not permission. The normal port deliberately withholds a
+-     * generation ticket during lifecycle changes; that refusal is not proof of actual absence.
+-     * Baseline capture still requires the ordinary fully qualified current readback. */
+-    private RegionContinuity.Presence presence(CellKey c){
+-        var chunk=level.getChunkSource().getChunkNow(c.x()>>4,c.z()>>4);
+-        if(chunk==null)return port.actuallyAbsent(c)?RegionContinuity.Presence.ABSENT:RegionContinuity.Presence.UNKNOWN;
+-        return level.isPositionEntityTicking(new net.minecraft.core.BlockPos(c.x(),c.y(),c.z()))?RegionContinuity.Presence.ENTITY_TICKING:RegionContinuity.Presence.BLOCK_DATA;
+-    }
++    private RegionContinuity.Presence presence(CellKey c){if(port.actuallyAbsent(c))return RegionContinuity.Presence.ABSENT;
++        return switch(port.observe(c).availability()){case ENTITY_TICKING->RegionContinuity.Presence.ENTITY_TICKING;case BLOCK_DATA->RegionContinuity.Presence.BLOCK_DATA;case UNAVAILABLE->RegionContinuity.Presence.UNKNOWN;};}
+ }

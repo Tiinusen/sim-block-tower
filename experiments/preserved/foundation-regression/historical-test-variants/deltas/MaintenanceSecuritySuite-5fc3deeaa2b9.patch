@@ -1,0 +1,33 @@
+--- a/MaintenanceSecuritySuite.java
++++ b/MaintenanceSecuritySuite.java
+@@ -104,29 +104,10 @@
+         }
+         pass("repair receipt failure after physical write, durable="+durable);
+     }
+-    private static void resolution()throws Exception{
+-        var disk=new FoundationSuite.Disk();var suspect=id(999);var key=new SecurityIncidents.Key(tower(1),suspect);
+-        var location=new CellKey("world",32,65,1);EffectOutbox.Effect first,second,third;
+-        try(var h=new BusinessEconomySuite.H(disk)){
+-            setupCash(h);var a=withdrawal(h,831,suspect,1,location);var b=withdrawal(h,832,suspect,2,location);var c=withdrawal(h,833,suspect,3,location);
+-            first=TreasuryAccess.alarm(h.r.treasuryAccess.transfer(a.id()).orElseThrow());second=TreasuryAccess.alarm(h.r.treasuryAccess.transfer(b.id()).orElseThrow());third=TreasuryAccess.alarm(h.r.treasuryAccess.transfer(c.id()).orElseThrow());
+-            h.run(()->h.r.security.planReceive(first));var old=h.r.security.active(key).orElseThrow();
+-            h.run(()->h.r.security.planReceive(second));var current=h.r.security.active(key).orElseThrow();
+-            ok(!h.run(()->h.r.security.planResolve(old,x->true)),"stale revision cannot close current case");
+-            ok(!h.run(()->h.r.security.planResolve(current,x->false)),"unverified resolution denied");
+-            ok(h.run(()->h.r.security.planResolve(current,x->true))&&h.r.security.active(key).isEmpty(),"verified closure");
+-            ok(!h.run(()->h.r.security.planReceive(first)),"accepted old alarm cannot reopen case");
+-        }
+-        try(var h=new BusinessEconomySuite.H(disk)){
+-            ok(h.r.security.active(key).isEmpty(),"closure durable");ok(!h.run(()->h.r.security.planReceive(second)),"old receipt stays accepted");
+-            ok(h.run(()->h.r.security.planReceive(third))&&h.r.security.active(key).orElseThrow().amount()==1000,"unhandled later theft remains actionable");
+-        }
+-        pass("targeted case closure, stale revision, durable dedupe and late unseen theft");
+-    }
+     private static void migration(Path dir)throws Exception{
+         var path=dir.resolve("i06b-old");Files.copy(Path.of("VERIFIERING/compatibility/i06b-checkpoint.bin"),path);
+         try(var r=new SimulationRoot(new FileJournal(path))){ok(r.towers.activeTowers().size()==1&&r.treasury.account(tower(1)).orElseThrow().slots()==4,"actual I0.6b state preserved");ok(r.repairs.activeCount()==0&&r.security.activeCount()==0&&r.maintenanceBudget.account(tower(1)).balance()==0,"new modules initially empty");}
+         pass("actual unmodified I0.6b checkpoint migration");
+     }
+-    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-maintenance-security-");try{repairs(dir);security(dir);securityFault(false);securityFault(true);repairFault(false);repairFault(true);migration(dir);resolution();}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("MAINTENANCE_SECURITY_JVM_PASS %d checks / %d groups (includes %d shared fixture assertions)%n",checks+BusinessEconomySuite.fixtureChecks(),groups,BusinessEconomySuite.fixtureChecks());}
++    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-maintenance-security-");try{repairs(dir);security(dir);securityFault(false);securityFault(true);repairFault(false);repairFault(true);migration(dir);}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("MAINTENANCE_SECURITY_JVM_PASS %d checks / %d groups (includes %d shared fixture assertions)%n",checks+BusinessEconomySuite.fixtureChecks(),groups,BusinessEconomySuite.fixtureChecks());}
+ }

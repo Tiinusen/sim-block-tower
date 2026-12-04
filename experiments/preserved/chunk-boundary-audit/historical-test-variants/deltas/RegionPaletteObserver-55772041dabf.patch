@@ -1,0 +1,72 @@
+--- a/RegionPaletteObserver.java
++++ b/RegionPaletteObserver.java
+@@ -4,7 +4,6 @@
+ import com.simblocktower.foundation.core.Ids.CellKey;
+ import com.simblocktower.foundation.world.*;
+ import com.simblocktower.neoforge.NeoForgeCellPort;
+-import com.simblocktower.neoforge.StoredRoomReader;
+ import net.minecraft.server.level.ServerLevel;
+ import java.util.*;
+ import java.util.concurrent.atomic.AtomicLong;
+@@ -25,7 +24,6 @@
+     private final Map<RegionContinuity.Section,CellKey> sections;
+     private final Map<ChunkObservationGate.Key,Events> events;
+     private final RegionContinuity continuity;
+-    private final boolean sharedEvents;
+     private final ScheduledInputReadback queues;
+     private ScheduledInputReadback.Sample lastQueues;
+     private boolean actualInputMode,physicalOnlyMode;
+@@ -33,20 +31,19 @@
+     private Map<RegionContinuity.Section,MutationEpoch> watched=Map.of();
+     public RegionPaletteObserver(ServerLevel level,NeoForgeCellPort port,RoomVolumeReadback room){this(level,port,room,true);}
+     /** Runtime composition owns a scoped port lease; legacy standalone diagnostic pins are explicit. */
+-    RegionPaletteObserver(ServerLevel level,NeoForgeCellPort port,RoomVolumeReadback room,boolean pin){this(level,port,room,pin,false);}
+-    RegionPaletteObserver(ServerLevel level,NeoForgeCellPort port,RoomVolumeReadback room,boolean pin,boolean sharedEvents){
+-        this.sharedEvents=sharedEvents;this.level=Objects.requireNonNull(level);this.port=Objects.requireNonNull(port);this.room=Objects.requireNonNull(room);
++    RegionPaletteObserver(ServerLevel level,NeoForgeCellPort port,RoomVolumeReadback room,boolean pin){
++        this.level=Objects.requireNonNull(level);this.port=Objects.requireNonNull(port);this.room=Objects.requireNonNull(room);
+         if(!port.boundTo(level)||!room.boundToWorld(port))throw new IllegalArgumentException("foreign level/room port");
+         var a=new HashMap<ChunkObservationGate.Key,CellKey>();var s=new HashMap<RegionContinuity.Section,CellKey>();
+         for(var c:room.expected().keySet()){
+             if(!DIM.equals(c.dimension()))throw new IllegalArgumentException("overworld probe only");
+             var chunk=new ChunkObservationGate.Key(DIM,c.x()>>4,c.z()>>4);a.putIfAbsent(chunk,c);s.putIfAbsent(new RegionContinuity.Section(chunk,c.y()>>4),c);if(pin)port.watch(c);
+         }
+-        anchors=Map.copyOf(a);sections=Map.copyOf(s);var ev=new HashMap<ChunkObservationGate.Key,Events>();if(!sharedEvents)a.keySet().forEach(k->ev.put(k,new Events()));events=Map.copyOf(ev);
++        anchors=Map.copyOf(a);sections=Map.copyOf(s);var ev=new HashMap<ChunkObservationGate.Key,Events>();a.keySet().forEach(k->ev.put(k,new Events()));events=Map.copyOf(ev);
+         continuity=new RegionContinuity(session,sections.keySet());queues=new ScheduledInputReadback(level);
+     }
+     private void owner(){if(Thread.currentThread()!=owner)throw new IllegalStateException("server owner only");}
+-    public void signal(ServerLevel from,int x,int z,boolean load){if(sharedEvents||from!=level)return;var event=events.get(new ChunkObservationGate.Key(DIM,x,z));if(event!=null)(load?event.loads:event.unloads).incrementAndGet();}
++    public void signal(ServerLevel from,int x,int z,boolean load){if(from!=level)return;var event=events.get(new ChunkObservationGate.Key(DIM,x,z));if(event!=null)(load?event.loads:event.unloads).incrementAndGet();}
+     /** Caller must have a committed journal observation; readback itself uses the actual room owner. */
+     public boolean capture(long post){return capture(post,false,false);}
+     /** Alternative-A diagnostic only: a queued tick is not a completed external mutation. */
+@@ -64,15 +61,7 @@
+         var condition=switch(status){case MATCH->RegionContinuity.BaselineCondition.FUNCTIONAL;case FINGERPRINT_CHANGED->actual?RegionContinuity.BaselineCondition.BLOCKED:null;default->null;};
+         boolean accepted=continuity.capture(before,emptyAfter||actual?condition:null,after);if(accepted)lastObserved=after;return accepted;
+     }
+-    /** Reuse the same interval owner for a freshly acquired complete absent baseline. */
+-    public boolean captureStoredActual(long post,StoredRoomReader.Sample sample){
+-        owner();reset();actualInputMode=true;physicalOnlyMode=true;
+-        if(!sharedEvents||!room.profileIdentity().equals(sample.profileIdentity())||!sample.current(port))return false;
+-        var before=observe(post);var condition=switch(sample.structuralInspection().status()){case MATCH->RegionContinuity.BaselineCondition.FUNCTIONAL;case FINGERPRINT_CHANGED->RegionContinuity.BaselineCondition.BLOCKED;default->null;};
+-        var after=observe(post);boolean accepted=sample.current(port)&&continuity.captureStored(before,condition,after);if(accepted)lastObserved=after;return accepted;
+-    }
+-    public boolean storedBaseline(){owner();return continuity.storedBaseline();}
+-    public RegionContinuity.Status sample(long post){owner();if(watched.isEmpty()&&!continuity.storedBaseline())return continuity.status();
++    public RegionContinuity.Status sample(long post){owner();if(watched.isEmpty())return continuity.status();
+         var observation=observe(post);if(!physicalOnlyMode&&!visibleQueuesEmpty(observation)&&!actualInputMode){continuity.invalidate();watched=Map.of();return continuity.status();}
+         lastObserved=observation;return continuity.sample(observation);
+     }
+@@ -102,10 +91,7 @@
+     }
+     private RegionContinuity.Observation observe(long post){
+         var presence=new HashMap<ChunkObservationGate.Key,RegionContinuity.Presence>();var lifecycle=new HashMap<ChunkObservationGate.Key,RegionContinuity.Lifecycle>();
+-        anchors.forEach((k,c)->{presence.put(k,presence(c));
+-            if(!sharedEvents)lifecycle.put(k,events.get(k).mark());
+-            else port.lifecycle(c).ifPresent(e->lifecycle.put(k,new RegionContinuity.Lifecycle(e.loads(),e.unloads(),e.untyped())));
+-        });
++        anchors.forEach((k,c)->{presence.put(k,presence(c));lifecycle.put(k,events.get(k).mark());});
+         var palettes=new HashMap<RegionContinuity.Section,RegionContinuity.Palette>();
+         for(var item:sections.entrySet()){
+             var key=item.getKey();var state=presence.get(key.chunk());

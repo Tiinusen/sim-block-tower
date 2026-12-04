@@ -1,0 +1,33 @@
+--- a/K3OfficeFixture.java
++++ b/K3OfficeFixture.java
+@@ -109,9 +109,6 @@
+         run.command(prefix+"ordinary office commission",()->r.commissioning.planStep(section.id(),rt.port,readback),v->require(v.progressed()&&office().phase()==OfficeBook.Phase.AVAILABLE,"room not commissioned"));
+     }
+     void enqueueLease(K3RoomProbe run,boolean first,boolean driverActive){
+-        enqueueReception(run,first);enqueueOfficeLease(run,first,driverActive,this::qualification);
+-    }
+-    void enqueueReception(K3RoomProbe run,boolean first){
+         var r=rt.root;String prefix=first?"A ":"B ";
+         run.command(prefix+"register fixture reception",()->r.reception.planRegister(reception,this::qualification),v->require(v,"reception registration"));
+         UUID rental=reception.station(ReceptionBook.Role.RENTAL);
+@@ -119,17 +116,14 @@
+         run.command(prefix+"fixture rental employment",()->r.people.planEmployment(staff,r.people.require(staff).revision(),new Job(Employment.TOWER,tower,ReceptionBook.Role.RENTAL.name())),v->require(v.job().tower().equals(tower),"employment"));
+         run.command(prefix+"fixture rental post",()->r.reception.planAssign(tower,ReceptionBook.Role.RENTAL,staff,0),v->require(v.person().equals(staff),"post"));
+         run.command(prefix+"fixture manager identity",()->r.people.planCreate(manager,"K3 manager fixture",Depth.VISITOR,rental),v->require(v.id().equals(manager),"manager"));
+-    }
+-    void enqueueOfficeLease(K3RoomProbe run,boolean first,boolean driverActive,ReceptionBook.Qualification qualification){
+-        var r=rt.root;String prefix=first?"A ":"B ";
+-        run.command(prefix+"fixture logical key checkout",()->r.offices.planCheckout(room(),office().revision(),member,qualification,(p,n)->true,(a,b,c,d)->true),v->require(v.phase()==OfficeBook.Phase.LOANED,"checkout"));
+-        run.command(prefix+"fixture logical key acceptance",()->r.offices.planAccept(room(),office().revision(),office().keyGeneration(),member,manager,new OfficeBook.Terms(RENT,interval,interval,"k3-fixture-only"),qualification,(a,b,c)->true,(a,b,c,d)->true),v->require(v.phase()==OfficeBook.Phase.MOVING_IN,"lease"));
++        run.command(prefix+"fixture logical key checkout",()->r.offices.planCheckout(room(),office().revision(),member,this::qualification,(p,n)->true,(a,b,c,d)->true),v->require(v.phase()==OfficeBook.Phase.LOANED,"checkout"));
++        run.command(prefix+"fixture logical key acceptance",()->r.offices.planAccept(room(),office().revision(),office().keyGeneration(),member,manager,new OfficeBook.Terms(RENT,interval,interval,"k3-fixture-only"),this::qualification,(a,b,c)->true,(a,b,c,d)->true),v->require(v.phase()==OfficeBook.Phase.MOVING_IN,"lease"));
+         run.command(prefix+"fixture route to office",()->r.offices.planMoveIn(room(),office().revision(),Set.of(Mode.WALK),128),v->require(v.person().equals(manager),"move"));
+         // Rental is the declared corridor, so this profile has exactly one route leg.
+         if(driverActive)run.step(prefix+"ordinary driver fixture arrival",()->r.trips.trip(manager).isEmpty()&&r.people.require(manager).anchor().equals(layout.office().anchor()));
+         else{run.command(prefix+"advance to logical arrival",()->r.calendar.planAdvance(r.trips.trip(manager).orElseThrow().due(),10000,false),v->require(v<interval,"arrival before rent"));
+         run.command(prefix+"fixture logical arrival",()->{var t=r.trips.trip(manager).orElseThrow();return r.trips.planOffscreen(manager,t.serial(),t.index(),(a,b)->true);},v->require(v.status()==TripCoordinator.Status.ARRIVED&&r.trips.trip(manager).isEmpty(),"logical arrival"));}
+-        run.command(prefix+"activate fixture lease",()->r.offices.planActivate(room(),office().revision(),qualification,(p,n)->true),v->require(v.phase()==OfficeBook.Phase.ACTIVE&&r.calendar.series(OfficeBook.rentSeries(room())).orElseThrow().due().orElseThrow()==(driverActive?2*interval:interval),"active lease"));
++        run.command(prefix+"activate fixture lease",()->r.offices.planActivate(room(),office().revision(),this::qualification,(p,n)->true),v->require(v.phase()==OfficeBook.Phase.ACTIVE&&r.calendar.series(OfficeBook.rentSeries(room())).orElseThrow().due().orElseThrow()==(driverActive?2*interval:interval),"active lease"));
+     }
+     private BooleanSupplier verifyCell(Section s,Spec spec){return new BooleanSupplier(){BuildAssignments.Token token;AsyncCommandLane.Ticket<CellWorkDriver.Step> ticket;
+         public boolean getAsBoolean(){var root=rt.root;if(token==null)token=root.buildAssignments.assign(id(base+8),tower,s.id(),spec.cell(),10000).orElseThrow();

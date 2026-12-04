@@ -1,0 +1,65 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower · Elevator",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "A single shaft · up to 8 cabins. Choose your destination after its floor shell is built."
+  },
+  "inputs": [
+    {
+      "type": "minecraft:number_range",
+      "key": "floor",
+      "label": "Destination floor",
+      "start": 0,
+      "end": 15,
+      "step": 1,
+      "initial": 1
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Ride to floor",
+      "width": 145,
+      "action": {
+        "type": "dynamic/run_command",
+        "template": "simblocktower lift ride $(floor)"
+      }
+    },
+    {
+      "label": "Ride up 1",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower lift up"
+      }
+    },
+    {
+      "label": "Ride down 1",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower lift down"
+      }
+    },
+    {
+      "label": "Buy cabin · 500 Coins",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower lift addcar"
+      }
+    },
+    {
+      "label": "Cabin positions",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower lift status"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  }
+}

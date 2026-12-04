@@ -1,0 +1,99 @@
+--- a/WorksiteSuite.java
++++ b/WorksiteSuite.java
+@@ -29,7 +29,7 @@
+     private static final LiftFleet.EvidencePort OFF=(check,a,s,c,affected,custody)->Proof.OFFSCREEN;
+     private static void ok(boolean b,String why){checks++;if(!b)throw new AssertionError(why);}
+     private static void pass(String why){groups++;System.out.println("PASS_JVM_WORKSITE "+why);}
+-    private static class Locations implements WorksiteBook.SitePort{
++    private static final class Locations implements WorksiteBook.SitePort{
+         boolean clear=true,abandon=false;
+         public Optional<UUID> candidate(Person p,Task task){return Optional.of(site(task.tower().equals(tower(1))?1:2));}
+         public boolean clear(Person p,WorksiteBook.Mandate m){return clear;}
+@@ -167,86 +167,5 @@
+         try(var r=new SimulationRoot(new FileJournal(copy))){ok(r.worksites.activeCount()==1&&r.trips.trip(b).isEmpty(),"legacy checkpoint plus new suffix");}
+         pass("actual I0.9a checkpoint with active builder trip and additive worksite module");
+     }
+-    private static final class TimedLocations extends Locations{
+-        long duration=5,grant=0;
+-        public long workTicks(Person p,Task task){return duration;}
+-        public long worked(Person p,WorksiteBook.Mandate m,Task task,long after,long through){return m.tower().equals(tower(2))?through-after:grant;}
+-    }
+-    private static CrewDispatch.Selection step(BusinessEconomySuite.H h,WorksiteBook.Mandate m,Locations loc)throws Exception{
+-        return h.run(()->h.r.crewDispatch.planRoutedStep(m.builder(),m.tower(),1,100,h.world,(w,o)->CellWorkDriver.Access.ALLOW,(p,t)->true,(p,t)->true,loc,MODES,256));
+-    }
+-    private static void timedWork(Path dir)throws Exception{
+-        Path file=dir.resolve("timed"),cp=dir.resolve("timed-cp");var loc=new TimedLocations();WorksiteBook.Mandate m;Map<CellKey,String> world;
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(file))){
+-            setup(h,1,Mode.STAIRS,1);setup(h,2,Mode.STAIRS,1);m=assign(h,1,1,loc);assign(h,2,1,loc);
+-            ok(h.r.worksites.progress(m).orElseThrow().through()==-1,"duration fixed with travelling mandate");
+-            var d=driver(h,loc,new boolean[]{false});pump(d,50);ok(h.r.worksites.progress(m).orElseThrow().through()==-1,"travel and logical anchor without body not work");
+-            bind(h,m.builder());bind(h,builder(2,1));int writes=h.world.writes;step(h,m,loc);long start=h.now();
+-            ok(h.r.worksites.progress(m).orElseThrow().through()==start,"start only after arrival/body proof");
+-            ok(h.r.worksites.nextFutureWorkDue(start).orElseThrow()==start+5,"earliest finish indexed");
+-            loc.grant=99;step(h,m,loc);ok(h.r.worksites.progress(m).orElseThrow().earned()==0,"same tick no credit");
+-            h.advance(start+2);step(h,m,loc);ok(h.r.worksites.progress(m).orElseThrow().earned()==0,"excess proof rejected");
+-            loc.grant=2;step(h,m,loc);ok(h.r.worksites.progress(m).orElseThrow().earned()==2,"bounded disjoint interval credit");
+-            step(h,m,loc);ok(h.r.worksites.progress(m).orElseThrow().earned()==2,"duplicate pump no credit");
+-            ok(h.r.crewWork.assign(m.builder(),m.tower(),m.section(),m.cell(),100).isEmpty(),"direct lease cannot bypass credit");
+-            ok(h.world.writes==writes,"no physical writes before earned duration");
+-            h.run(()->h.r.world.planClaim(m.cell(),m.tower(),"air",h.world));
+-            var task=h.r.builds.task(m.section(),m.cell()).orElseThrow();
+-            var mutation=new com.simblocktower.foundation.world.MutationIntent(task.work().operation(),m.tower(),m.cell(),0,"air","stone");
+-            ok(h.run(()->h.r.world.planStage(mutation)).code()!=com.simblocktower.foundation.world.WorldMutationGateway.Code.ACCEPTED,"raw task stage cannot bypass credit");
+-            loc.grant=0;pump(d,h.now()+100);for(int i=0;i<20;i++)pump(d,h.now()+1);
+-            ok(h.r.builds.summary(section(2)).verified()==1&&h.r.builds.summary(section(1)).pending()==1,"independent tower progresses while work proof missing");
+-            ok(h.r.worksites.progress(m).orElseThrow().earned()==2,"large time jump without evidence not work");world=new HashMap<>(h.world.blocks);
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(file))){ok(r.worksites.progress(m).orElseThrow().earned()==2,"journal restores exact work credit");r.exportCheckpoint(cp);}
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(cp))){
+-            h.world.blocks.putAll(world);bind(h,m.builder());loc.duration=0;loc.grant=0;
+-            step(h,m,loc);ok(h.r.worksites.progress(m).orElseThrow().required()==5&&h.r.crewWork.assign(m.builder(),m.tower(),m.section(),m.cell(),100).isEmpty(),"legacy port cannot erase durable requirement");
+-            loc.grant=3;step(h,m,loc);ok(h.r.worksites.progress(m).orElseThrow().complete(),"remaining evidence closes work gate");
+-            for(int i=0;i<12;i++)step(h,m,loc);ok(h.world.writes==1&&h.r.builds.summary(section(1)).verified()==1,"single physical write after duration");
+-            ok(h.r.worksites.progress(m).isEmpty()&&h.r.worksites.mandate(m.builder()).isEmpty(),"release prunes active work credit");
+-        }
+-        pass("timed work starts after arrival, bounded proof and same-tick replay, no elapsed-only progress, independent tower, journal/checkpoint and exact write");
+-    }
+-    private static void timedFault(boolean durable)throws Exception{
+-        var disk=new FoundationSuite.Disk();var loc=new TimedLocations();WorksiteBook.Mandate m;
+-        try(var h=new BusinessEconomySuite.H(disk)){setup(h,1,Mode.STAIRS,1);m=assign(h,1,1,loc);var d=driver(h,loc,new boolean[]{false});pump(d,50);bind(h,m.builder());step(h,m,loc);h.advance(h.now()+2);loc.grant=2;disk.ambiguous=durable;disk.failOn=disk.calls+1;
+-            var ticket=h.lane.submit(()->h.r.crewDispatch.planRoutedStep(m.builder(),m.tower(),1,100,h.world,(w,o)->CellWorkDriver.Access.ALLOW,(p,t)->true,(p,t)->true,loc,MODES,256)).orElseThrow();h.waitFor(ticket);ok(ticket.state()==AsyncCommandLane.State.UNKNOWN,"work credit ACK unknown");}
+-        disk.failOn=-1;try(var h=new BusinessEconomySuite.H(disk)){ok(h.r.worksites.progress(m).orElseThrow().earned()==(durable?2:0),"credit follows durable outcome");bind(h,m.builder());step(h,m,loc);ok(h.r.worksites.progress(m).orElseThrow().earned()==2,"retry cannot double credit");}
+-        pass("timed work lost ACK durable="+durable);
+-    }
+-    private static void timedMigration(Path dir)throws Exception{
+-        Path copy=dir.resolve("i13a-worksite");Files.copy(Path.of("VERIFIERING/compatibility/i13a-untimed-worksite-checkpoint.bin"),copy);
+-        var loc=new TimedLocations();var b=builder(1,1);
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(copy))){
+-            var m=h.r.worksites.mandate(b).orElseThrow();ok(h.r.worksites.progress(m).isEmpty()&&h.r.trips.trip(b).isPresent(),"predecessor worksite and trip preserved without invented work credit");ok(h.r.schedules.schedule(b).orElseThrow().effectiveFrom()==-1,"v1 schedule migrated with unknown historical revision start");
+-            var d=driver(h,loc,new boolean[]{false});pump(d,50);bind(h,b);step(h,m,loc);var started=h.r.worksites.progress(m).orElseThrow();
+-            ok(started.earned()==0&&started.through()==h.now()&&started.required()==5,"old active mandate enrolled only after fresh arrival proof");
+-            h.advance(h.now()+2);loc.grant=2;step(h,m,loc);ok(h.r.worksites.progress(m).orElseThrow().earned()==2,"new work suffix appended to actual predecessor checkpoint");
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(copy))){var m=r.worksites.mandate(b).orElseThrow();ok(r.worksites.progress(m).orElseThrow().earned()==2,"predecessor plus new credit suffix reopens");}
+-        pass("actual I0.13a untimed worksite checkpoint, no invented credit, timed enrollment and replay");
+-    }
+-    private static void timedSchedule(Path dir)throws Exception{
+-        Path file=dir.resolve("timed-schedule"),cp=dir.resolve("timed-schedule-cp");var loc=new TimedLocations();var b=builder(1,1);
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(file))){
+-            setup(h,1,Mode.STAIRS,1);var m=assign(h,1,1,loc);var d=driver(h,loc,new boolean[]{false});pump(d,50);bind(h,b);step(h,m,loc);
+-            var kind=com.simblocktower.foundation.person.ScheduleBook.Kind.WORK;
+-            var windows=List.of(new com.simblocktower.foundation.person.ScheduleBook.Window(55,58,kind,site(1)),new com.simblocktower.foundation.person.ScheduleBook.Window(60,63,kind,site(1)));
+-            var schedule=h.run(()->h.r.schedules.planReplace(b,0,100,2,windows));ok(schedule.effectiveFrom()==50,"schedule effective tick persisted");
+-            pump(d,54);loc.grant=4;ok(step(h,m,loc).step().reason().equals("WORK_TIME_OUTSIDE_SCHEDULE"),"off-shift elapsed work denied");
+-            loc.grant=0;pump(d,58);ok(h.r.schedules.workCapacity(b,50,58)==3,"half-open window counts only 55,56,57");
+-            loc.grant=4;ok(step(h,m,loc).step().reason().equals("WORK_TIME_OUTSIDE_SCHEDULE"),"proof larger than work window rejected");
+-            loc.grant=3;step(h,m,loc);ok(h.r.worksites.progress(m).orElseThrow().earned()==3,"valid scheduled portion credited");
+-            loc.grant=0;pump(d,59);var changed=h.run(()->h.r.schedules.planReplace(b,schedule.revision(),100,2,List.of(new com.simblocktower.foundation.person.ScheduleBook.Window(0,100,kind,site(1)))));
+-            ok(changed.effectiveFrom()==59&&h.r.schedules.workCapacity(b,50,59)==0,"new schedule cannot retroactively authorize interval");
+-            pump(d,62);ok(h.r.schedules.workCapacity(b,58,62)==3,"new revision only contributes after effective tick");
+-            loc.grant=4;ok(step(h,m,loc).step().reason().equals("WORK_TIME_OUTSIDE_SCHEDULE"),"prior revision time not reclassified");
+-            loc.grant=2;step(h,m,loc);ok(h.r.worksites.progress(m).orElseThrow().complete(),"valid new revision work completes credit");
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(file))){ok(r.schedules.schedule(b).orElseThrow().effectiveFrom()==59,"schedule revision time replays");r.exportCheckpoint(cp);}
+-        try(var r=new SimulationRoot(new FileJournal(cp))){ok(r.schedules.workCapacity(b,50,62)==3&&r.worksites.progress(r.worksites.mandate(b).orElseThrow()).orElseThrow().complete(),"checkpoint keeps exact revision bound and work credit");}
+-        pass("normal scheduled work capacity, shift boundary, nonretroactive revision and checkpoint");
+-    }
+-    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-worksite-");try{routeAndRecovery(dir);lift(dir);autoLift(dir);fault(false);fault(true);migration(dir);timedWork(dir);timedFault(false);timedFault(true);timedMigration(dir);timedSchedule(dir);}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("WORKSITE_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
++    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-worksite-");try{routeAndRecovery(dir);lift(dir);autoLift(dir);fault(false);fault(true);migration(dir);}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("WORKSITE_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
+ }

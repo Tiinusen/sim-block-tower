@@ -1,0 +1,17 @@
+--- a/RoomVolumeSuite.java
++++ b/RoomVolumeSuite.java
+@@ -319,11 +319,11 @@
+         try(var h=new BusinessEconomySuite.H(new FileJournal(absent))){
+             h.world.blocks.putAll(blocks);var p=new ProjectionProof(h);h.world.unloaded.addAll(p.p.expected().keySet());
+             var approval=new java.util.concurrent.atomic.AtomicBoolean(false);var cert=new java.util.concurrent.atomic.AtomicReference<RoomVolumeReadback.ProjectedCertificate>();
+-            h.r.roomInputs.installDiagnosticProjectedOfficeCommissioning(s->s.equals(S.id())?Optional.of(p.p):Optional.empty(),s->s.equals(S.id())?Optional.ofNullable(cert.get()):Optional.empty());
++            h.r.roomInputs.installProjectedOfficeCommissioning(s->s.equals(S.id())?Optional.of(p.p):Optional.empty(),s->s.equals(S.id())?Optional.ofNullable(cert.get()):Optional.empty());
+             try(var review=p.p.beginProjectedInspection(h.r.logicalBuilds).orElseThrow()){
+-                ok(review.certifyDiagnostic(p.p.profileIdentity(),savedBaseline(p.p),approval::get).isEmpty(),"no certificate without explicit dependency closure");
++                ok(review.certify(p.p.profileIdentity(),savedBaseline(p.p),approval::get).isEmpty(),"no certificate without explicit dependency closure");
+                 ok(!h.run(()->h.r.commissioning.planStep(S.id(),h.world,p.p)).progressed(),"no commission from structural sample alone");approval.set(true);
+-                var c=review.certifyDiagnostic(p.p.profileIdentity(),savedBaseline(p.p),approval::get).orElseThrow();cert.set(c);
++                var c=review.certify(p.p.profileIdentity(),savedBaseline(p.p),approval::get).orElseThrow();cert.set(c);
+                 h.reject(()->{var planned=h.r.commissioning.planStep(S.id(),h.world,p.p);var events=planned.events().stream().map(e->e.kind().equals("commission.operational.v1")?Event.of(e.kind(),S.id(),p.p.profileIdentity(),"1,999"):e).toList();return Transition.of(planned.value(),events);});
+                 ok(h.run(()->h.r.commissioning.planStep(S.id(),h.world,p.p)).reason().equals("ROOM_LOGICALLY_COMMISSIONED"),"ordinary domain commission with fresh candidate certificate");
+                 ok(h.r.commissioning.operationalReceipt(S.id()).orElseThrow().originals().equals(Set.copyOf(c.receipts().values()))&&h.r.roomInputs.profileState(S.id()).orElseThrow().active(),"atomic operational receipt and reviewed profile");

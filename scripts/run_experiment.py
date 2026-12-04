@@ -100,8 +100,12 @@ def preserved_resources(src, output):
     run([sys.executable, '-B', EXPERIMENTS/'preserved/poc-recipes/checks/verify-preserved-resources.py'], output.parent)
 
 
+def adapter_fixtures(src, output):
+    run([sys.executable, '-B', EXPERIMENTS/'preserved/adapter-model-fixtures/check_fixture_pool.py', '--profile', 'I0.18zk', '--output', output.parent/'fixture-source'], output.parent)
+
+
 RUNNERS = {'guided-lift': guided_lift, 'chunk-treasury-method': chunk_treasury, 'cross-domain-b2': cross_domain,
-           'design-counterexamples': design_counterexamples, 'preserved-witnesses': preserved_witnesses, 'transport-history': transport_history, 'poc-policies': poc_policies, 'preserved-resources': preserved_resources, 'poc-physical-policies': poc_physical_policies, 'dispatch-model': dispatch_model}
+           'design-counterexamples': design_counterexamples, 'preserved-witnesses': preserved_witnesses, 'transport-history': transport_history, 'poc-policies': poc_policies, 'preserved-resources': preserved_resources, 'poc-physical-policies': poc_physical_policies, 'dispatch-model': dispatch_model, 'adapter-fixtures': adapter_fixtures}
 
 
 def main():

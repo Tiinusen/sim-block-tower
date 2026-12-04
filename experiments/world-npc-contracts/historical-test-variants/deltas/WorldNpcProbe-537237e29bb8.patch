@@ -1,0 +1,189 @@
+--- a/WorldNpcProbe.java
++++ b/WorldNpcProbe.java
+@@ -67,6 +67,10 @@
+     private A3WorksiteSuite worksiteSuite;
+     private A3CrowdSuite crowdSuite;
+     private A3TrafficDifferentialSuite trafficDifferentialSuite;
++    private A3RouteAuthoritySuite routeAuthoritySuite;
++    private A3RouteReadinessSuite routeReadinessSuite;
++    private A3RouteIntegrationSuite routeIntegrationSuite;
++    private A3DoorDifferentialSuite doorDifferentialSuite;
+ 
+     public WorldNpcProbe(IEventBus bus, ModContainer ignored) {
+         NeoForge.EVENT_BUS.register(this);
+@@ -96,6 +100,10 @@
+                 .then(Commands.literal("worksite_suite").executes(c -> worksiteSuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("traffic_suite").executes(c -> trafficSuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("traffic_diff_suite").executes(c -> trafficDiffSuite(c.getSource().getPlayerOrException())))
++                .then(Commands.literal("route_authority_suite").executes(c -> routeAuthoritySuite(c.getSource().getPlayerOrException())))
++                .then(Commands.literal("route_readiness_suite").executes(c -> routeReadinessSuite(c.getSource().getPlayerOrException())))
++                .then(Commands.literal("route_integration_suite").executes(c -> routeIntegrationSuite(c.getSource().getPlayerOrException())))
++                .then(Commands.literal("door_differential_suite").executes(c -> doorDifferentialSuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("npc_arm").executes(c -> npcArm(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("npc_check").executes(c -> npcCheck(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("drops").executes(c -> drops(c.getSource().getPlayerOrException())))
+@@ -108,7 +116,7 @@
+ 
+     // All automatic suites pass a suite-fixed ground anchor. Manual /prepare remains unchanged.
+     private int prepareAt(ServerPlayer p, BlockPos suiteGroundAnchor) {
+-        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null) { say(p,"A3: Testsvit aktiv. Avsluta den innan prepare."); return 0; }
++        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (routeAuthoritySuite != null || (routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null))) { say(p,"A3: Testsvit aktiv. Avsluta den innan prepare."); return 0; }
+         if (navSuite != null && !navSuite.startingStage) {
+             say(p, "A3: Navigationsserien kor. Vanta tills den ar klar; ingen manuell prepare behovs."); return 0;
+         }
+@@ -224,7 +232,7 @@
+ 
+     /** Old flat-ground suite is retained for explicit regression debugging ONLY. */
+     private int navSuite(ServerPlayer p) {
+-        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null) {
++        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (routeAuthoritySuite != null || (routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null))) {
+             say(p,"A3: Navigationsserien kor redan. Vanta pa automatisk rapport."); return 0;
+         }
+         if (run != null && !run.completed) {
+@@ -238,7 +246,7 @@
+ 
+     /** NEW: three height-only experiments; do not rerun the already PASSed C0-C2. */
+     private int navHeightSuite(ServerPlayer p) {
+-        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (run != null && !run.completed)) {
++        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (routeAuthoritySuite != null || (routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null)) || (run != null && !run.completed)) {
+             say(p,"A3: Ett annat scenario ar aktivt. Avsluta det forst.");
+             return 0;
+         }
+@@ -250,7 +258,7 @@
+ 
+     /** A3 v8: ONLY new PoC risks, preserving earlier scoped PASS scenarios. */
+     private int navBarrierSuite(ServerPlayer p) {
+-        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (run != null && !run.completed)) {
++        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (routeAuthoritySuite != null || (routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null)) || (run != null && !run.completed)) {
+             say(p, "A3: Annat scenario aktivt. Avsluta det forst."); return 0;
+         }
+         navSuite = new NavSuite(p,"barrier");
+@@ -261,7 +269,7 @@
+ 
+     /** v9: two NEW access-boundary probes; v8 D0-W0 need not be rerun. */
+     private int navGateRecoverySuite(ServerPlayer p) {
+-        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (run != null && !run.completed)) {
++        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (routeAuthoritySuite != null || (routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null)) || (run != null && !run.completed)) {
+             say(p, "A3: Ett annat scenario ar aktivt. Avsluta det forst."); return 0;
+         }
+         navSuite = new NavSuite(p, "gate_recovery");
+@@ -272,7 +280,7 @@
+ 
+     /** v10: NEW mid-trip obstacle experiments. Historic PASS tests remain out of the suite. */
+     private int navDynamicSuite(ServerPlayer p) {
+-        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (run != null && !run.completed)) {
++        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (routeAuthoritySuite != null || (routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null)) || (run != null && !run.completed)) {
+             say(p, "A3: Ett annat scenario ar aktivt. Avsluta det forst."); return 0;
+         }
+         navSuite = new NavSuite(p, "dynamic");
+@@ -283,7 +291,7 @@
+ 
+     /** v11: NEW 3D floor/stair/roof probes; no historic A3 tests are rerun. */
+     private int navFloorSuite(ServerPlayer p) {
+-        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (run != null && !run.completed)) {
++        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (routeAuthoritySuite != null || (routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null)) || (run != null && !run.completed)) {
+             say(p, "A3: Ett annat scenario ar aktivt. Avsluta det forst."); return 0;
+         }
+         navSuite = new NavSuite(p, "floor");
+@@ -294,7 +302,7 @@
+ 
+     /** D1 M1: independent, scoped four-test worksite/door probe. */
+     private int worksiteSuite(ServerPlayer p) {
+-        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || navSuite != null || (run != null && !run.completed)) {
++        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (routeAuthoritySuite != null || (routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null)) || navSuite != null || (run != null && !run.completed)) {
+             say(p, "A3: En annan serie ar aktiv. Avsluta den forst.");
+             return 0;
+         }
+@@ -304,7 +312,7 @@
+ 
+     /** D1 M2: multi-NPC traffic contention with one fixed origin and automatic reports. */
+     private int trafficSuite(ServerPlayer p) {
+-        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || navSuite != null || (run != null && !run.completed)) {
++        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (routeAuthoritySuite != null || (routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null)) || navSuite != null || (run != null && !run.completed)) {
+             say(p, "A3: En annan serie ar aktiv. Avsluta den forst.");
+             return 0;
+         }
+@@ -314,12 +322,59 @@
+ 
+     /** D1 M2 follow-up: baseline geometry vs multi-entity congestion, not a production controller. */
+     private int trafficDiffSuite(ServerPlayer p) {
+-        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || navSuite != null || (run != null && !run.completed)) {
++        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (routeAuthoritySuite != null || (routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null)) || navSuite != null || (run != null && !run.completed)) {
+             say(p, "A3: Annan testsvit aktiv. Avsluta den forst.");
+             return 0;
+         }
+         trafficDifferentialSuite = A3TrafficDifferentialSuite.start(p);
+         return trafficDifferentialSuite == null ? 0 : 1;
++    }
++
++    /** D1 M3b: bounded readiness and owner-vs-Brain authority diagnostics. */
++    private int routeReadinessSuite(ServerPlayer p) {
++        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null
++                || routeAuthoritySuite != null || (routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null) || navSuite != null
++                || (run != null && !run.completed)) {
++            say(p, "A3: En annan testserie ar aktiv. Avsluta den forst.");
++            return 0;
++        }
++        routeReadinessSuite = A3RouteReadinessSuite.start(p);
++        return routeReadinessSuite == null ? 0 : 1;
++    }
++
++    /** D1 M3c: route loss injection and first real door/traffic integration probes. */
++    private int routeIntegrationSuite(ServerPlayer p) {
++        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null
++                || routeAuthoritySuite != null || routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null
++                || navSuite != null || (run != null && !run.completed)) {
++            say(p, "A3: Annan testsvit aktiv. Avsluta den forst.");
++            return 0;
++        }
++        routeIntegrationSuite = A3RouteIntegrationSuite.start(p);
++        return routeIntegrationSuite == null ? 0 : 1;
++    }
++
++    /** D1 M24-M26: compare three physical door passage/replan contracts. */
++    private int doorDifferentialSuite(ServerPlayer p) {
++        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null
++                || routeAuthoritySuite != null || routeReadinessSuite != null || routeIntegrationSuite != null
++                || doorDifferentialSuite != null || navSuite != null || (run != null && !run.completed)) {
++            say(p, "A3: Annan testsvit aktiv. Avsluta den forst.");
++            return 0;
++        }
++        doorDifferentialSuite = A3DoorDifferentialSuite.start(p);
++        return doorDifferentialSuite == null ? 0 : 1;
++    }
++
++    /** Historical M12-M16 route-authority comparison retained for optional diagnostics. */
++    private int routeAuthoritySuite(ServerPlayer p) {
++        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null
++                || (routeAuthoritySuite != null || (routeReadinessSuite != null || routeIntegrationSuite != null || doorDifferentialSuite != null)) || navSuite != null || (run != null && !run.completed)) {
++            say(p, "A3: En annan testserie ar aktiv. Avsluta den forst.");
++            return 0;
++        }
++        routeAuthoritySuite = A3RouteAuthoritySuite.start(p);
++        return routeAuthoritySuite == null ? 0 : 1;
+     }
+ 
+     private boolean startSuiteStage() {
+@@ -833,6 +888,22 @@
+         if (trafficDifferentialSuite != null) {
+             trafficDifferentialSuite.tick();
+             if (trafficDifferentialSuite.finished()) trafficDifferentialSuite = null;
++        }
++        if (routeAuthoritySuite != null) {
++            routeAuthoritySuite.tick();
++            if (routeAuthoritySuite.finished()) routeAuthoritySuite = null;
++        }
++        if (routeReadinessSuite != null) {
++            routeReadinessSuite.tick();
++            if (routeReadinessSuite.finished()) routeReadinessSuite = null;
++        }
++        if (routeIntegrationSuite != null) {
++            routeIntegrationSuite.tick();
++            if (routeIntegrationSuite.finished()) routeIntegrationSuite = null;
++        }
++        if (doorDifferentialSuite != null) {
++            doorDifferentialSuite.tick();
++            if (doorDifferentialSuite.finished()) doorDifferentialSuite = null;
+         }
+         Run r = run;
+         if (r != null && !r.completed && r.kind != null && r.kind.startsWith("maze") && r.npc != null) {

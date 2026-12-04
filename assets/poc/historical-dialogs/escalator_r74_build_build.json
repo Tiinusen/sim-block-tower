@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower · Escalator",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Build a real staircase, then walk between floors normally."
+  },
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Build escalator up · 240 Coins",
+      "width": 165,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower transit build_up"
+      }
+    },
+    {
+      "label": "Build escalator down · 240 Coins",
+      "width": 165,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower transit build_down"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  }
+}

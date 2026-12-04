@@ -1,0 +1,10 @@
+--- a/LevelChunkMutationMixin.java
++++ b/LevelChunkMutationMixin.java
+@@ -1,6 +1,4 @@
+-package com.simblocktower.k3.mixin;
+-
+-import com.simblocktower.k3.LevelChunkTraceBridge;
++package com.simblocktower.k3;
+ 
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.world.level.block.state.BlockState;

@@ -1,0 +1,63 @@
+--- a/TransportProbe.java
++++ b/TransportProbe.java
+@@ -194,7 +194,7 @@
+         var workOut=new Section(id(51),TOWER,Kind.ROOM,Policy.STRICT,List.of(new Spec(workTarget(workB),"stone",List.of())));var workBack=new Section(id(52),TOWER,Kind.ROOM,Policy.STRICT,List.of(new Spec(workTarget(workA),"stone",List.of())));var workUp=new Section(id(53),TOWER,Kind.ROOM,Policy.STRICT,List.of(new Spec(workTarget(workC),"stone",List.of())));
+         rt.port.watchAll(expected.keySet());
+         step("fresh arena loaded",()->expected.keySet().stream().allMatch(k->rt.port.observe(k).availability()==WorldCellsPort.Availability.ENTITY_TICKING));
+-        action("paint initial fixture only",()->{paintSurfaceFixture(y);player.teleportTo(X+17.5,y,Z+22.5);log("PLAYER_STAGING","player="+player.getUUID()+"; outside NPC/lift traffic; "+bodySample(player));});
++        action("paint initial fixture only",()->{paintSurfaceFixture(y);player.teleportTo(b.anchor().x()+.5,b.anchor().y(),b.anchor().z()+.5);log("PLAYER_INITIAL","player="+player.getUUID()+"; station="+b.id()+"; setup only");});
+         step("exact fixture readback",()->expected.entrySet().stream().allMatch(e->e.getValue().equals(rt.port.observe(e.getKey()).fingerprint())));
+         var host=new Actor(id(1),true);var member=new Actor(id(2),false);command("fixture issue",()->root.towers.planIssue(host,TOWER.value(),member.player()),TransportProbe::yes);command("fixture place",()->root.towers.planPlace(member,TOWER.value(),0,"M1.2 transport fixture",new Placement(cell(X,y-1,Z),Facing.NORTH,new Template(24,24,5,10),new HeightLimits(level.getMinY(),320)),ServerFoundationRuntime.ordinaryDayTime(level)),TransportProbe::yes);
+         command("start ordinary clock",()->root.towers.planStart(host,ServerFoundationRuntime.ordinaryDayTime(level)),TransportProbe::yes);command("register fixture upper floor",()->root.floors.planRegister(TOWER,1),TransportProbe::yes);
+@@ -214,12 +214,7 @@
+         command("return LIFT from actual egress",()->root.trips.planStart(PERSON,root.people.require(PERSON).revision(),a.id(),Set.of(Mode.LIFT),64),v->require(v.current().mode()==Mode.LIFT,"return leg"));
+         step("actual vacate upper dock on downward ride",()->{observeLifecycle();return ride(a,Direction.DOWN);});
+         action("verify original upper parking",()->{require(parkObserved&&root.lifts.car(SECOND).orElseThrow().phase()==Phase.DORMANT,"second car did not park");require(root.lifts.envelope(SECOND).isEmpty(),"parked car has dock lease");});
+-        action("initialize separate player scenario at vacated station",()->initializePlayerScenario(b));
+-        step("actual player ready at original station",()->{
+-            if(!player.onGround()||player.isNoGravity()||player.getAbilities().flying||!at(player,b.anchor()))return false;
+-            require(root.lifts.ticket(player.getUUID()).isEmpty(),"player ticket appeared before scenario start");
+-            log("PLAYER_READY",bodySample(player)+"; flying=false; ticket=none");return true;
+-        });
++        step("actual player ready at original station",()->player.onGround()&&!player.isNoGravity()&&at(player,b.anchor()));
+         command("request real player from vacated upper dock",()->root.lifts.planPlayerQueue(player.getUUID(),SERVICE,b.id(),a.id(),BOTH,lift),t->require(t.player()&&t.from().equals(b.id()),"real player ticket"));
+         step("actual revive same second car and player descent",()->{observeLifecycle();return playerRide();});
+         command("create logical builder at supported work platform",()->root.people.planCreate(BUILDER,"Native scaffold worker",Depth.PERSISTENT,workA.id()),v->require(v.id().equals(BUILDER),"builder identity"));
+@@ -240,19 +235,6 @@
+         releaseWorksite("release vertical worksite");
+         action("terminal evidence",()->{require(parkObserved&&restoreObserved&&playerRiding&&retreatProgress,"missing required physical scenario");require(root.scaffolds.activeCount()==0&&root.lifts.ticket(player.getUUID()).isEmpty(),"residual custody or scaffold");log("RESULT","npc="+entity+"; player="+player.getUUID()+"; builder="+builderBody+"; writes="+rt.port.writes());finish("PASS_M12_LOADED_INTEGRATION_SCOPED","native park/revive, guided player descent, horizontal/FS4/vertical; full capacity, floor takeover, full shaft work and general recovery not accepted");});
+     }
+-    /** A new independent test scenario, NOT recovery or transport. One initial placement
+-     * after the NPC round trip has completed. No pose writes once a player ticket exists. */
+-    private void initializePlayerScenario(Node destination){
+-        var root=rt.root;var c=destination.anchor();
+-        require(root.trips.trip(PERSON).isEmpty()&&root.lifts.ticket(PERSON).isEmpty()&&root.lifts.ticket(player.getUUID()).isEmpty(),"active transport at player scenario boundary");
+-        require(root.lifts.car(CAR).filter(v->v.phase()==Phase.IDLE&&v.station().equals(a.id())).isPresent()&&root.lifts.car(SECOND).filter(v->v.phase()==Phase.DORMANT&&v.station().equals(destination.id())).isPresent(),"upper station not vacated");
+-        require(rt.port.observe(dy(c,-1)).fingerprint().equals("stone")&&rt.port.observe(c).fingerprint().equals("air")&&rt.port.observe(dy(c,1)).fingerprint().equals("air"),"player start platform not physically clear");
+-        require(level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class,new net.minecraft.world.phys.AABB(c.x(),c.y(),c.z(),c.x()+1,c.y()+2,c.z()+1),v->v!=player).isEmpty(),"player start platform occupied");
+-        require(!player.getAbilities().flying&&!player.isNoGravity(),"player scenario requires ordinary grounded Creative mode, not flight");
+-        log("PLAYER_PREPARE",bodySample(player)+"; NPC trip complete; no player ticket");
+-        player.teleportTo(c.x()+.5,c.y(),c.z()+.5);player.setDeltaMovement(0,0,0);
+-        log("PLAYER_INITIAL","player="+player.getUUID()+"; station="+destination.id()+"; setup only before ticket; "+bodySample(player));
+-    }
+     private void verifySupport(Section section,CellKey support,UUID builder){var root=rt.root;
+         step("verify existing support "+support,new BooleanSupplier(){BuildAssignments.Token token;AsyncCommandLane.Ticket<CellWorkDriver.Step> ticket;public boolean getAsBoolean(){if(token==null)token=root.buildAssignments.assign(builder,TOWER,section.id(),support,10000).orElseThrow();if(ticket==null){ticket=rt.lane.submit(()->root.buildExecutor.planStep(token,rt.port,(w,o)->w.cell().equals(support)&&w.target().equals(o.fingerprint())?CellWorkDriver.Access.ALLOW:CellWorkDriver.Access.DENY)).orElseThrow();return false;}if(ticket.state()==AsyncCommandLane.State.QUEUED||ticket.state()==AsyncCommandLane.State.PERSISTING)return false;require(ticket.state()==AsyncCommandLane.State.SUCCEEDED,"support verify "+ticket.state());var result=ticket.value();ticket=null;require(result.status()==CellWorkDriver.Status.PROGRESS||result.status()==CellWorkDriver.Status.VERIFIED,"support "+result);return result.status()==CellWorkDriver.Status.VERIFIED;}});
+     }
+@@ -269,7 +251,7 @@
+     private boolean playerRide(){var root=rt.root;var c=root.lifts.car(SECOND).orElseThrow();var ticket=root.lifts.ticket(player.getUUID()).orElse(null);
+         if(ticket!=null&&ticket.state()==TicketState.RIDING){require(ticket.car().equals(SECOND),"player did not board restored car");if(!playerRiding){playerRiding=true;log("PLAYER_BOARD",bodySample(player)+"; ticket="+ticket);}}
+         if(c.phase()==Phase.MOVING&&c.direction()==Direction.DOWN&&playerRiding){if(playerMove==null)playerMove=c;else require(playerMove.equals(c),"player moving revision changed");}
+-        if(age%40==0){var box=player.getBoundingBox();boolean free=level.noCollision(player,box);boolean belowCollision=!level.noCollision(player,new net.minecraft.world.phys.AABB(box.minX,box.minY-.01,box.minZ,box.maxX,box.maxY-.01,box.maxZ));log("PLAYER_SAMPLE",bodySample(player)+"; clear="+free+"; downwardCollision="+belowCollision+"; ticket="+ticket+"; car="+c);}
++        if(age%40==0)log("PLAYER_SAMPLE",bodySample(player)+"; ticket="+ticket+"; car="+c);
+         if(ticket!=null||!playerRiding||c.phase()!=Phase.IDLE||player.isNoGravity())return false;
+         require(restoreObserved&&playerMove!=null&&player.onGround()&&station(a).egress().stream().anyMatch(k->at(player,k)),"player not physically at destination");
+         int count=0;var pose=new Pose(service.station(playerMove.station()).height(),8);while(true){var n=CabinGeometry.next(service,playerMove,pose);if(n.isEmpty())break;var op=CabinGeometry.stepId(SECOND,playerMove.revision(),pose);require(root.world.group(op).filter(g->g.phase()==WorldMutationGateway.Phase.VERIFIED).isPresent(),"missing player original");log("PLAYER_STEP","op="+op.value()+"; from="+pose+"; to="+n.get());count++;pose=n.get();}
+@@ -312,7 +294,7 @@
+         return extra+":"+p.body()+":"+p.anchor()+":"+root.trips.trip(PERSON).map(x->x.index()).orElse(-1)+":"+(ticket==null?"NONE":ticket.state())+":"+car.phase()+":"+car.revision()+":"+rt.port.writes()+":"+pose;
+     }
+     private String supportStates(){var cells=new ArrayList<>(bridgeSupports);cells.addAll(columnSupports);return cells.stream().map(c->c+"="+rt.port.observe(c)+"/"+rt.root.scaffolds.activeAt(c)).toList().toString();}
+-    private String diagnostic(){try{if(rt==null||rt.lane.metrics().inFlight())return rt==null?"runtime unavailable":"append pending; post="+rt.posts()+"; lane="+rt.lane.metrics()+"; driver="+rt.lastDriverResult();return "post="+rt.posts()+"; driver="+rt.lastDriverResult()+"; person="+rt.root.people.person(PERSON)+"; trip="+rt.root.trips.trip(PERSON)+"; ticket="+rt.root.lifts.ticket(PERSON)+"; car="+rt.root.lifts.car(CAR)+"; writes="+rt.port.writes()+"; lastRefusal="+rt.port.lastRefusal()+"; motion="+lastMotion+"; second="+rt.root.lifts.car(SECOND)+"; player="+bodySample(player)+"; playerFlying="+player.getAbilities().flying+"; playerTicket="+rt.root.lifts.ticket(player.getUUID())+"; builder="+rt.root.people.person(BUILDER)+"; builderTrip="+rt.root.trips.trip(BUILDER)+"; supports="+rt.root.scaffolds.activeCount()+"; supportStates="+supportStates()+"; policyAllowed="+permittedChecks+"; policyDenied="+deniedChecks+"; lastPolicyDenial="+lastDenied+"; "+actualBody(rt.root.people.person(PERSON).orElse(null));}catch(Exception e){return e.toString();}}
++    private String diagnostic(){try{if(rt==null||rt.lane.metrics().inFlight())return rt==null?"runtime unavailable":"append pending; post="+rt.posts()+"; lane="+rt.lane.metrics()+"; driver="+rt.lastDriverResult();return "post="+rt.posts()+"; driver="+rt.lastDriverResult()+"; person="+rt.root.people.person(PERSON)+"; trip="+rt.root.trips.trip(PERSON)+"; ticket="+rt.root.lifts.ticket(PERSON)+"; car="+rt.root.lifts.car(CAR)+"; writes="+rt.port.writes()+"; lastRefusal="+rt.port.lastRefusal()+"; motion="+lastMotion+"; second="+rt.root.lifts.car(SECOND)+"; player="+bodySample(player)+"; playerTicket="+rt.root.lifts.ticket(player.getUUID())+"; builder="+rt.root.people.person(BUILDER)+"; builderTrip="+rt.root.trips.trip(BUILDER)+"; supports="+rt.root.scaffolds.activeCount()+"; supportStates="+supportStates()+"; policyAllowed="+permittedChecks+"; policyDenied="+deniedChecks+"; lastPolicyDenial="+lastDenied+"; "+actualBody(rt.root.people.person(PERSON).orElse(null));}catch(Exception e){return e.toString();}}
+     private void step(String label,BooleanSupplier run){steps.add(new Step(label,run));}
+     private void action(String label,Runnable run){step(label,()->{run.run();return true;});}
+     private <V> void command(String label,Supplier<Transition<V>> plan,Consumer<V> check){step(label,new BooleanSupplier(){AsyncCommandLane.Ticket<V> ticket;public boolean getAsBoolean(){if(ticket==null){ticket=rt.lane.submit(plan).orElseThrow();return false;}return switch(ticket.state()){case QUEUED,PERSISTING->false;case SUCCEEDED->{check.accept(ticket.value());yield true;}default->throw new IllegalStateException(label+": "+ticket.state()+" "+ticket.reason());};}});}

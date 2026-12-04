@@ -1,0 +1,12 @@
+--- a/PaletteMutationMixin.java
++++ b/PaletteMutationMixin.java
+@@ -1,8 +1,4 @@
+-package com.simblocktower.k3.mixin;
+-
+-import com.simblocktower.k3.PaletteObservationAccess;
+-import com.simblocktower.k3.MutationEpoch;
+-import com.simblocktower.k3.CellMutationWatch;
++package com.simblocktower.k3;
+ 
+ import net.minecraft.world.level.chunk.PalettedContainer;
+ import org.spongepowered.asm.mixin.Mixin;

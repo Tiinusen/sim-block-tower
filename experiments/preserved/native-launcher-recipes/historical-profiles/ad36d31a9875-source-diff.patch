@@ -1,0 +1,119 @@
+--- ZI/src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java
++++ ZJ/src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java
+@@ -13,6 +13,8 @@
+ import com.simblocktower.foundation.world.WorldMutationGateway;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.world.entity.Entity;
++import net.minecraft.world.entity.MoverType;
++import net.minecraft.world.phys.Vec3;
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.world.entity.npc.villager.Villager;
+ import net.minecraft.world.level.ChunkPos;
+@@ -219,8 +221,15 @@
+         if(t.kind()!=Kind.BOARD&&t.kind()!=Kind.EXIT&&t.kind()!=Kind.RETURN)return null;
+         var b=v.getBoundingBox();var foot=new CellKey(layout.dimension(),(int)Math.floor((b.minX+b.maxX)/2),(int)Math.floor(b.minY),(int)Math.floor((b.minZ+b.maxZ)/2));
+         var doors=StationDoor.shape(service,layout,t.station(),true).leaves();var interior=CabinGeometry.dockFeet(service,layout,t.station(),false);
+-        if(t.kind()==Kind.BOARD)return interior.contains(foot)||doors.containsKey(foot)?null:CabinGeometry.doorApproach(layout,t.feet(),false);
+-        if(!interior.contains(foot)&&!doors.containsKey(foot))return null;
++        // An entire body can still straddle the doorway when its center is
++        // already in the exterior cell. Do not assign a lateral return/exit
++        // path until that same-column threshold passage is complete.
++        boolean straddling=sharedSeats&&!t.player()&&doors.keySet().stream().filter(k->k.y()==foot.y()).anyMatch(k->NativeCabinReadback.overlap(b,new AABB(k.x(),k.y(),k.z(),k.x()+1,k.y()+2,k.z()+1)));
++        if(t.kind()==Kind.BOARD)return interior.contains(foot)||doors.containsKey(foot)||straddling?null:CabinGeometry.doorApproach(layout,t.feet(),false);
++        if(!interior.contains(foot)&&!doors.containsKey(foot)&&!straddling)return null;
++        // A shared NPC must leave along its own assigned column, including
++        // when an off-center body overlaps the threshold from the exterior.
++        if(sharedSeats&&!t.player())return interior.stream().filter(k->across(k)==1).findFirst().map(k->CabinGeometry.doorApproach(layout,k,true)).orElseThrow();
+         return CabinGeometry.doorApproach(layout,foot,true);
+     }
+     boolean pathCell(Target t,CellKey cell){
+@@ -236,6 +245,46 @@
+         int y=t.feet().y();
+         for(int x=(int)Math.floor(sweep.minX);x<=Math.floor(Math.nextDown(sweep.maxX));x++)for(int z=(int)Math.floor(sweep.minZ);z<=Math.floor(Math.nextDown(sweep.maxZ));z++)if(!pathCell(t,new CellKey(layout.dimension(),x,y,z)))return false;
+         return runtime.level().getEntitiesOfClass(Entity.class,sweep,e->e!=v&&!presence.softOwnedPair(v,e)).isEmpty();
++    }
++    /** The historical v75.3.2 physical doorway primitive: align across the
++     * opening first, then take one short collision-limited step along its depth.
++     * Vanilla path nodes target block centers and may cut a jamb on the next
++     * tick (ZI native, repeatedly at the same door plane). Shared STANDARD's
++     * two open iron leaves leave very little margin at a block center. Bias
++     * the NPC lane inward by 1/8 block, not into the player's separate column.
++     * Used only by the existing granted Entity Pre owner, after actual approach
++     * or during outward clearance. No pose setter, new route or ticket owner. */
++    boolean guidedNpcDoor(Target t,Villager v,CellKey destination){
++        owner();if(!sharedSeats||t.player()||!readable()||!v.isNoAi()||bodyForTarget(t,v)==null||!v.onGround()||Math.abs(v.getBoundingBox().minY-destination.y())>.001||across(destination)!=1)return false;
++        if(t.kind()==Kind.BOARD){if(!destination.equals(t.feet()))return false;}
++        else if(t.kind()==Kind.EXIT||t.kind()==Kind.RETURN){if(!destination.equals(CabinGeometry.doorApproach(layout,destination,true)))return false;}
++        else return false;
++        var b=v.getBoundingBox();boolean zAxis=layout.axis()==Axis.Z_POS||layout.axis()==Axis.Z_NEG;
++        double x=(b.minX+b.maxX)/2,z=(b.minZ+b.maxZ)/2;
++        double dx=destination.x()+(zAxis?.625:.5)-x,dz=destination.z()+(zAxis?.5:.625)-z;
++        // Unlike a vanilla path's waypoint tolerance, alignment is measured
++        // to within 1/64 block before any perpendicular step is attempted.
++        if(zAxis){if(Math.abs(dx)>.015625)dz=0;else dx=0;}
++        else{if(Math.abs(dz)>.015625)dx=0;else dz=0;}
++        dx=Math.copySign(Math.min(.18,Math.abs(dx)),dx);dz=Math.copySign(Math.min(.18,Math.abs(dz)),dz);
++        if(Math.abs(dx)+Math.abs(dz)<.00001)return false;
++        var swept=new AABB(Math.min(b.minX,b.minX+dx),b.minY,Math.min(b.minZ,b.minZ+dz),Math.max(b.maxX,b.maxX+dx),b.maxY,Math.max(b.maxZ,b.maxZ+dz));
++        if(!npcMotionClear(t,v,swept))return false;
++        v.setDeltaMovement(0,0,0);v.move(MoverType.SELF,new Vec3(dx,0,dz));v.setDeltaMovement(0,0,0);
++        // Horizontal Entity.move may clear onGround. Resolve actual contact,
++        // exactly as the existing cabin/scaffold/initial-body owners do.
++        if(!v.onGround())v.move(MoverType.SELF,new Vec3(0,-.01,0));
++        var after=v.getBoundingBox();double mx=(after.minX+after.maxX)/2-x,mz=(after.minZ+after.maxZ)/2-z;
++        if(v.onGround()&&Math.abs(after.minY-b.minY)<.001&&Math.abs(mx-dx)<.02&&Math.abs(mz-dz)<.02){
++            // v75.3.2 facing recipe, no forced repositioning of other bodies.
++            float yaw=(float)(Math.atan2(-dx,dz)*180/Math.PI);v.setYRot(yaw);v.setYHeadRot(yaw);v.setYBodyRot(yaw);v.resetFallDistance();return true;
++        }
++        return false;
++    }
++    private Ticket bodyForTarget(Target t,Villager v){
++        var p=presence.personForBody(v);if(p==null||body(p.id())!=v)return null;
++        var ticket=runtime.root.lifts.ticket(p.id()).orElse(null);
++        return ticket!=null&&target(p,ticket).filter(t::equals).isPresent()?ticket:null;
+     }
+     /** Guided players share the same target layout and tickets as NPCs. v75 planar
+      * walk is limited to verified registered cells, not a second route/path planner.
+--- ZI/src/main/java/com/simblocktower/neoforge/NativeMovementController.java
++++ ZJ/src/main/java/com/simblocktower/neoforge/NativeMovementController.java
+@@ -132,6 +132,17 @@
+         if(goal.lift()!=null){var b=v.getBoundingBox();var access=liftAccess.get(goal.lift().service());if(access==null||!access.pathCell(goal.lift(),new CellKey(DIM,(int)Math.floor((b.minX+b.maxX)/2),(int)Math.floor(b.minY),(int)Math.floor((b.minZ+b.maxZ)/2)))){waitFor(v,g,now,"WAIT_LIFT_ACCESS_SCOPE");return;}}
+         if(at(v,destination)){stop(v);g.path=null;g.aligning=false;if(g.waypoint!=null){status(v,g,"APPROACH_CONFIRMED");g.waypoint=null;g.retryAt=now;g.sample(v,now);}else status(v,g,"AT_TARGET");return;}
+         if(!loaded(v)||!loaded(destination)){if(g.path!=null||g.aligning||!g.status.equals("WAIT_LOADED"))waitFor(v,g,now,"WAIT_LOADED");return;}
++        // A shared-capacity doorway is a measured, axis-aligned local passage,
++        // not an ordinary diagonal vanilla path. Use the same single grant and
++        // keep vanilla stopped throughout this segment. Outside the doorway,
++        // normal registered station/queue pathfinding remains the only owner.
++        if(goal.lift()!=null){var access=liftAccess.get(goal.lift().service());var kind=goal.lift().kind();
++            if(access.sharedCapacity()&&(kind==NativeLiftAccess.Kind.BOARD&&g.waypoint==null||(kind==NativeLiftAccess.Kind.EXIT||kind==NativeLiftAccess.Kind.RETURN)&&g.waypoint!=null)){
++                stop(v);g.path=null;g.aligning=false;
++                boolean moved=access.guidedNpcDoor(goal.lift(),v,destination);
++                if(moved)g.progress(v,now);status(v,g,moved?"GUIDED_DOOR":"WAIT_GUIDED_DOOR");return;
++            }
++        }
+         // Vanilla's final waypoint tolerance may leave a body partly outside the arrival cell
+         // (v52). Only align within the already reached tile, with actual swept clearance.
+         if(now>=g.retryAt&&withinTargetTile(v,destination)&&clearAlignment(v,destination)&&liftSweep(goal,v,destination.x(),destination.z())){
+--- ZI/src/main/java/com/simblocktower/transportprobe/TransportProbe.java
++++ ZJ/src/main/java/com/simblocktower/transportprobe/TransportProbe.java
+@@ -41,7 +41,7 @@
+ import java.util.function.*;
+ 
+ /** Disposable setup only. Production Post owns all body, route, ticket, door and carrier effects.
+- * No fixture NPC, NPC pose, arrival/custody ACK or clock advance. One exact external FS4 obstruction/clear stimulus is logged separately. */
++ * No fixture NPC, NPC pose, arrival/custody ACK or arbitrary clock jump. Capacity setup catches up through the ordinary observed-clock transition before dispatch. Exact external obstruction/clear stimuli are logged separately. */
+ @Mod("sbtk3probe")
+ public final class TransportProbe {
+     private static final String DIM="minecraft:overworld";
+@@ -360,6 +360,11 @@
+             }
+             step("actual all 22 queue positions",()->{boolean ready=queued(player.getUUID(),player,0);for(int i=0;i<npcIds.size();i++){var v=npc(npcIds.get(i));ready=(v!=null&&queued(npcIds.get(i),v,i+1))&&ready;}return ready;});
+             action("introduce external future carrier obstruction",this::blockFutureStep);
++            // The staged queue is prepared with ordinary dispatch disabled. Do not
++            // start the first boarding window at the stale initial calendar cursor.
++            // Catch up through the existing observed-world-clock transition before
++            // enabling the driver; never inject arbitrary time or extend a deadline.
++            command("align staged calendar to observed world clock",()->root.calendar.planAdvance(ServerFoundationRuntime.ordinaryDayTime(level),10000,false),cursor->{var state=root.calendar.state().orElseThrow();long observed=state.anchor().elapsedTicks(ServerFoundationRuntime.ordinaryDayTime(level));require(cursor==state.cursor()&&observed>=cursor&&observed-cursor<=40,"calendar not aligned before dispatch: "+cursor+" vs "+observed);log("CAPACITY_CLOCK_ALIGNED","cursor="+cursor+"; observed="+observed);});
+             action("start ordinary dispatch with full demand",()->{require(orders.size()==22&&root.lifts.queueHead(SERVICE,a.id(),Direction.UP,24).size()==22&&root.lifts.manifest(CAR).isEmpty(),"expected 22 original queued requests");log("CAPACITY_QUEUE","orders="+orders+"; originalBodies="+bodies);root.driver(new SimulationDriver.Ports(s->false,(o,p,t)->CashTypes.RevenueProof.UNKNOWN,motion,(p,t)->false,null,0,null,0,motion),Set.of(Mode.LIFT),64,null,0,null,null,ports);rt.enableDriverPosts(()->ServerFoundationRuntime.ordinaryDayTime(level),1000);});
+             step("actual full mixed ride and distinct arrivals",this::observeRide);
+             action("terminal capacity evidence",()->{verifyTerminal();finish("PASS_M12_SHARED_CAPACITY_SCOPED","full STANDARD one player and 20 NPCs, overflow retains original request; no full multi-player or general recovery acceptance");});

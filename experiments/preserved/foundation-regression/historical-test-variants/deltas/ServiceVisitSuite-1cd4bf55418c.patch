@@ -1,0 +1,20 @@
+--- a/ServiceVisitSuite.java
++++ b/ServiceVisitSuite.java
+@@ -31,14 +31,13 @@
+         var p=h.run(()->h.r.people.planCreate(id,role,Depth.PERSISTENT,anchor));
+         h.run(()->h.r.people.planEmployment(id,p.revision(),new Job(Employment.TOWER,tower,role)));
+     }
+-    static void setup(BusinessEconomySuite.H h,int t,int staffed,long fee)throws Exception{setup(h,t,staffed,fee,0,0);}
+-    private static void setup(BusinessEconomySuite.H h,int t,int staffed,long fee,long open,long close)throws Exception{setup(h,t,staffed,fee,open,close,ServiceBook.Kind.FAST_FOOD);}
+-    static void setup(BusinessEconomySuite.H h,int t,int staffed,long fee,long open,long close,ServiceBook.Kind kind)throws Exception{
++    private static void setup(BusinessEconomySuite.H h,int t,int staffed,long fee)throws Exception{setup(h,t,staffed,fee,0,0);}
++    private static void setup(BusinessEconomySuite.H h,int t,int staffed,long fee,long open,long close)throws Exception{
+         h.setup(t,4,64);
+         var section=h.section(t,3,BuildPlanRegistry.Kind.ROOM);
+         h.run(()->h.r.builds.planRegister(section));h.finish(section);
+         var layout=new ServiceBook.Layout(room(t),tower(t),section.id(),node(t,6),node(t,5),node(t,4),List.of(node(t,7),node(t,8)));
+-        var profile=new ServiceBook.Profile(kind,open,close,2,4,10,30,fee,"fixture");
++        var profile=new ServiceBook.Profile(ServiceBook.Kind.FAST_FOOD,open,close,2,4,10,30,fee,"fixture");
+         h.reject(()->h.r.services.planRegister(layout,profile,s->false));
+         var r=h.run(()->h.r.services.planRegister(layout,profile,Q));
+         h.reject(()->h.r.offices.planRegister(new OfficeBook.Layout(new UUID(908,t),tower(t),section.id(),node(t,6)),Q));

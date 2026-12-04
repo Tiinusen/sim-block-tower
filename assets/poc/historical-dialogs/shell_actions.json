@@ -1,0 +1,65 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower • Floor Shell",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Floor/roof/walls remain damaged until you build them manually or pay for repairs. They are never reconstructed automatically at midnight."
+  },
+  "inputs": [
+    {
+      "type": "minecraft:number_range",
+      "key": "floor",
+      "label": "Floor number",
+      "start": 0,
+      "end": 99,
+      "step": 1,
+      "initial": 0
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Inspect shell",
+      "width": 135,
+      "action": {
+        "type": "dynamic/run_command",
+        "template": "simblocktower shell status $(floor)"
+      }
+    },
+    {
+      "label": "Build next section",
+      "width": 135,
+      "action": {
+        "type": "dynamic/run_command",
+        "template": "simblocktower shell build $(floor)"
+      }
+    },
+    {
+      "label": "Adopt manual shell",
+      "width": 135,
+      "action": {
+        "type": "dynamic/run_command",
+        "template": "simblocktower shell certify $(floor)"
+      }
+    },
+    {
+      "label": "Pay to repair shell",
+      "width": 135,
+      "action": {
+        "type": "dynamic/run_command",
+        "template": "simblocktower shell repair $(floor)"
+      }
+    },
+    {
+      "label": "Buy more X land",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower landmenu"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  }
+}

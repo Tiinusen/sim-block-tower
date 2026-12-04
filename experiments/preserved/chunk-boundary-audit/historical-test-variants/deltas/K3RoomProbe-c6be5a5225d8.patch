@@ -1,0 +1,66 @@
+--- a/K3RoomProbe.java
++++ b/K3RoomProbe.java
+@@ -36,21 +36,21 @@
+     private volatile ServerFoundationRuntime rt;private ServerLevel level;private ServerPlayer player;private MinecraftServer server;
+     private Evidence log;private String session,startupError;
+     private K3OperationalAuthorityBatch authorityBatch;private K3MaterializationChallenges challenges;
+-    private int warmup,joinWait,index,age;private long post,deferredReads,stepStarted;
++    private int warmup,joinWait,index,age;private long post,deferredReads;
+     private boolean done,configured;
+     public K3RoomProbe(IEventBus bus,ModContainer ignored){NeoForge.EVENT_BUS.register(this);NeoForge.EVENT_BUS.register(new NativeMaterializationHooks());}
+     @SubscribeEvent public void start(ServerStartedEvent e){
+         var s=e.getServer();if(!s.isSingleplayer())return;server=s;player=null;rt=null;log=null;session=null;startupError=null;steps.clear();
+-        warmup=joinWait=index=age=0;stepStarted=0;deferredReads=0;post=0;done=configured=false;authorityBatch=null;challenges=null;
++        warmup=joinWait=index=age=0;deferredReads=0;post=0;done=configured=false;authorityBatch=null;challenges=null;
+         try{
+             session=UUID.fromString(Files.readString(SESSION).trim()).toString();Files.writeString(CLAIM,session,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);
+             var path=s.getWorldPath(LevelResource.ROOT).toRealPath();var saves=Path.of("saves").toRealPath();log=new Evidence(path,session);
+             if(!saves.equals(path.getParent()))throw new IllegalStateException("Use the disposable world in this isolated test client");
+-            if(Files.exists(RESUME)||Files.exists(path.resolve("simblocktower")))throw new IllegalStateException("Use a NEW disposable world for single-session K3r10");
++            if(Files.exists(RESUME)||Files.exists(path.resolve("simblocktower")))throw new IllegalStateException("Use a NEW disposable world for single-session K3r9");
+             if(!s.overworld().getChunkSource().getGenerator().getClass().getSimpleName().toLowerCase(Locale.ROOT).contains("flat"))throw new IllegalStateException("Create a Creative Superflat world (any name)");
+             level=s.overworld();rt=ServerFoundationRuntime.openBound(s,i->authorityBatch!=null&&authorityBatch.permits(i),real->real);
+             disableNaturalSpawning(s);
+-            log.write("START","scoped pre-unload and entity storage diagnostic; residual synthetic closure; two permitted roof writes; G-U0=NOT_PASSED");
++            log.write("START","scoped authority integration; candidate barrier, residual synthetic closure; two permitted roof writes; G-U0=NOT_PASSED");
+         }catch(Exception ex){startupError=ex.toString();ex.printStackTrace(System.err);}
+     }
+     @SubscribeEvent public void stop(ServerStoppingEvent e){if(server!=e.getServer())return;
+@@ -73,17 +73,11 @@
+                 if(warmup<240||!rawPresent(X,Z)){if(warmup>2600)finish("INCOMPLETE_TIMEOUT","initial chunks unavailable");return;}
+                 configure();configured=true;
+             }
++            // K2r4 committed-read boundary: no projection reads during an outstanding append.
++            if(rt.lane.metrics().inFlight()){deferredReads++;if(++age>4800)finish("INCOMPLETE_TIMEOUT","awaiting committed read at step "+index);return;}
+             require(index<steps.size(),"test ended without terminal result");var s=steps.get(index);
+-            // Announce the actual current step even when its first Post is an in-flight append.
+-            if(age==0){stepStarted=System.nanoTime();log.write("STEP",s.label());if(!s.label().contains("verify cell")&&!s.label().contains("route node"))say("["+(index+1)+"/"+steps.size()+"] "+s.label());}
+-            age++;boolean critical=s.label().equals("guarded physical release")||s.label().equals("fresh ordinary input after release")||s.label().equals("prove stable body preflight then relocate only fixture items")||s.label().equals("two real writes and original physical receipts");
+-            boolean pending=rt.lane.metrics().inFlight();
+-            if(age>(critical?600:1800)||System.nanoTime()-stepStarted>(critical?30_000_000_000L:90_000_000_000L)){
+-                finish("INCOMPLETE_TIMEOUT","step="+(index+1)+"; "+s.label()+"; activePosts="+age+"; inFlight="+pending+"; "+(authorityBatch==null?"no authority batch":authorityBatch.refusalDiagnostic()));return;
+-            }
+-            // K2r4 committed-read boundary: no projection reads during an outstanding append.
+-            if(pending){deferredReads++;return;}
+-            if(s.run().getAsBoolean()){if(!done)log.write("STEP_DONE",s.label());index++;age=0;}
++            if(age++==0){log.write("STEP",s.label());if(!s.label().contains("verify cell")&&!s.label().contains("route node"))say("["+(index+1)+"/"+steps.size()+"] "+s.label());}
++            if(s.run().getAsBoolean()){index++;age=0;}else if(age>4800)finish("INCOMPLETE_TIMEOUT",s.label());
+         }catch(Exception ex){ex.printStackTrace(System.err);finish("FAIL","step="+(index+1)+"; "+ex);}
+     }
+     private boolean rawPresent(int x,int z){return level.getChunkSource().getChunkNow(x>>4,z>>4)!=null&&level.getChunkSource().getChunkNow((x+4)>>4,z>>4)!=null;}
+@@ -93,12 +87,12 @@
+         var a=new K3OfficeFixture(rt,level,X,y,Z,100,K3FinalRoomBatch.INTERVAL);
+         var b=new K3OfficeFixture(rt,level,REMOTE,y,Z,200,K3FinalRoomBatch.INTERVAL);
+         authorityBatch=new K3OperationalAuthorityBatch(rt,level,a,b,this::move,log::write);
+-        challenges=new K3MaterializationChallenges(b,player,log::write);authorityBatch.enqueueReference(this,challenges,new K3EntityRegionProbe(b,log::write));
+-        action("finish scoped native barrier sequence",()->finish("PASS_K3_BOUNDARY_ENTITY_STORAGE_SCOPED","pre-unload/rejoin boundary, native separate entity storage, selected ingress; residual synthetic closure; no full G-U0 acceptance"));
++        challenges=new K3MaterializationChallenges(b,player,log::write);authorityBatch.enqueueReference(this,challenges);
++        action("finish scoped native barrier sequence",()->finish("PASS_K3_MATERIALIZATION_CHANNELS_SCOPED","ordinary original dues; selected native source and chunk-send challenges; residual synthetic closure; no full G-U0 acceptance"));
+     }
+     private void disableNaturalSpawning(MinecraftServer s){
+         var rules=s.getGameRules();var spawn=net.minecraft.world.level.gamerules.GameRules.SPAWN_MOBS;
+-        rules.set(spawn,false,s);require(!rules.get(spawn),"could not disable natural mob spawning");log.write("TEST_RULE","spawn_mobs=false in new disposable world only; no unrelated entity removals");
++        rules.set(spawn,false,s);require(!rules.get(spawn),"could not disable natural mob spawning");log.write("TEST_RULE","spawn_mobs=false in new disposable world only; no entity removals");
+     }
+     private void finish(String status,String detail){if(done)return;done=true;
+         try{if(log!=null)log.write("COMPLETE",status+"; "+detail+"; G-U0=NOT_PASSED; general physical NPC/key/work/BE/ingress and pre-exposure closure=NOT_RUN");

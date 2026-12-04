@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 18:52:13
   - Authors: Forge (ChatGPT)
-  - Why: Recover historical quality and retention acceptance constraints without claiming later runtime proof.
+  - Why: Keep platform-specific durability limits from historical launch/readme reports.
   - Summary: I0.18zk technical baseline and evidence boundary
   - Status: ready/local
 
@@ -52,6 +52,16 @@
   - Material Kind: Inherited engineering acceptance recipe, not a new successful measurement.
   - Description: Before long headless operation verify checkpoint+suffix produces the canonical digest and preserves active claims, quarantine, pending outbox, recipient dedupe and rejection of historical commands, including failure during checkpoint, reopen, stale IDs and backdated occurrences. Measure actual reduction in replay work and bounded live state, heap/journal size/latency against a declared workload; never delete unresolved obligations to manufacture a green scale test. Runtime rotation, terminal quote/specification and old build-attempt retirement need domain-specific closure and retained obligation proof, not a general TTL. Historical churn examples (256 visitor retirements with an old trip retained, peak two active records) concern a bounded JVM slice; closure must connect to actual dependent owners. Native unload and hard crash are separate scopes. The local heuristic maximum of 16 decisions is not coverage, readability or duplication proof.
 
+- historical-quality-mechanisms
+  - Material: TEKNISK-KVALITET.md SHA-256 `0527b7f91bedb4d9d1aa55992cbd029dae25960a823e854d98816e8e6b714fdc`, lines 55, 79, 146, 154, 207–208, 211, 231–244; I0.8a quality SHA-256 `067dbadd47991e0f6948bd401d7d0d3ebe0d363ac8dbc0338c4f1c882e91ff76`, lines 3, 7, 9; historical planning SHA-256 `05cf06f3173a6d755ed8d3ce8d1d028bee4e29431206024fe0e1b6f98fddfad0`, line 180.
+  - Material Kind: Version-scoped technical observations and boundaries, not current debt statuses.
+  - Description: FileJournal streams verified frames directly to the reducer without format change, still O(history) startup and in-memory domain state. The old test-store default readAll is not streaming proof. Failed batch persistence returned UNKNOWN; both jobs reopened, expired ACK rejected. I0.2c's 1000-job trial used 800 runnable jobs in four towers and 200 delayed in a fifth; 70 work transactions versus 3000 individual admission/claim/ACK transactions, excluding two bootframes, 245472 bytes. This measured transaction count, not throughput or fsync latency. Separate-file checkpoint 2030610 to 3255 bytes in one trial; managed directory/exclusive owner, verified checkpoint and atomic CURRENT were tested with three JVM aborts, not live rotation, Windows/world marker, hard power loss or archive retention. Retained managed admittedThrough with 6400 retired jobs and peak 65; never drop blocked older obligations. Rent slice maintained one current series per room, one source per lease and lot serial/watermark, closure only when complete (2000 periods/64 deposits); visitor slice retired 64 completed visits while an older one waited, leaving one active visit/activity. Later compact CONSUMED quote header/digest refers to canonical build section rather than duplicate specifications; waste aggregates per tower, active parking reservation retires only on verified release, latest metro period quota per source. Cancelled quotes, ID/tombstones, old attempts and full business history still require domain-specific closure. These are historical retention recipes, not general TTL authorization. I0.4a recorded 680 work frames for 160 cells, 120 changed, five frames per changed cell; no-write terrain batch max32 only already-correct cells. Never batch away attempt/readback or safety fences. I0.8a synthetic 1000-person run recorded 6000 wakeups and 6000 trips; separate 30-day/five-tower run is not native load, heap or TPS acceptance. The I0.2c→d heuristic 27→16 came with prepare/execute/write+verify separation and checkpoint parser/suffix separation, not a coverage or duplication measurement.
+
+- platform-specific-managed-journal-qualification
+  - Material: Historical I0.8a `README.md`, SHA-256 `fc920ed48bedc6a5b677c25a28a94fe51738f8d450c188715730e0dad7f8502c`, line 7.
+  - Material Kind: Historical reported platform boundary; not a new execution.
+  - Description: I0.8a reported 23 assertion suites, 152670 checks in 118 groups on Linux/JDK21, including child-JVM process-abort and managed-directory tests. Windows managed-directory rotation and 30-day managed integration were explicitly NOT_RUN until directory force and atomic rename were verified on Windows. The tests used temporary directories, not actual Minecraft saves. Copy old checkpoint fixtures before reopen; compile historical exporters against their specified predecessor sources. Do not equate script availability or Linux atomic rename behavior with actual Windows durability qualification.
+
 ## Preservation And Fidelity
 
 - Preservation State: Inherited source observations and exact selected test sources are preserved: [56 I0.18zk foundation regression files](../../experiments/preserved/foundation-regression/retained-test-source-manifest.json) and [three native FND probe files](../../experiments/preserved/foundation-native-probe/retained-test-source-manifest.json). They depend on production contracts not yet migrated; no full foundation or native build claim. Original archives are temporary migration review inputs, not repository dependencies.
@@ -79,4 +89,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 2o9Ru2twHGoM-U5OGGBiFeVSu9EjtEuraXckoLrWQ4Q
+  - Value: UkLCZMc9pbJV6qqJNp6i9RjGG0VaO586ZQrPSpSqYdU

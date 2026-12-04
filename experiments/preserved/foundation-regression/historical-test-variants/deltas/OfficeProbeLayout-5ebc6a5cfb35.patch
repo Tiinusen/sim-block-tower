@@ -1,0 +1,14 @@
+--- a/OfficeProbeLayout.java
++++ b/OfficeProbeLayout.java
+@@ -28,11 +28,6 @@
+         var p=new RoomVolumeReadback.Profile("office-k2-fixture-v1",s,external,List.of(a,b),edges,Map.of(edges.getFirst().id(),walk,edges.getLast().id(),walk.reversed()));
+         return new OfficeProbeLayout(p,new OfficeBook.Layout(room,tower,section,b.id()),at(origin,0,1,1),at(origin,0,2,1),at(origin,1,4,1),corridor,at(origin,3,1,2));
+     }
+-    public RoomVolumeReadback.Profile functionalDoor(String lowerOpen,String upperOpen){
+-        var closed=new HashMap<CellKey,String>();for(var spec:profile.section().specs())if(spec.cell().equals(doorLower)||spec.cell().equals(doorUpper))closed.put(spec.cell(),spec.target());
+-        var group=new RoomVolumeReadback.StateGroup(List.of(closed,Map.of(doorLower,lowerOpen,doorUpper,upperOpen)));
+-        return new RoomVolumeReadback.Profile("office-k3-functional-door-fixture-v1",profile.section(),profile.external(),profile.nodes(),profile.edges(),profile.walks(),List.of(group));
+-    }
+     private static String target(int x,int y,int z,String lower,String upper){
+         if(y==0||y==3)return "stone";
+         if(x==0&&z==1)return y==1?lower:upper;

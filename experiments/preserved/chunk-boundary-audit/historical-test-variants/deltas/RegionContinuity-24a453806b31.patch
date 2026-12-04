@@ -1,0 +1,48 @@
+--- a/RegionContinuity.java
++++ b/RegionContinuity.java
+@@ -30,7 +30,7 @@
+     private final Set<Section> sections;
+     private final Set<ChunkObservationGate.Key> chunks;
+     private Observation baseline;
+-    private BaselineCondition condition;private boolean stored;
++    private BaselineCondition condition;
+     private Map<ChunkObservationGate.Key,Lifecycle> lastLifecycle=Map.of();
+     private final Set<ChunkObservationGate.Key> seenAbsent=new HashSet<>();
+     private Status status=Status.NO_BASELINE;
+@@ -42,12 +42,11 @@
+         if(chunks.size()>64)throw new IllegalArgumentException("region chunk budget");
+     }
+     public Status status(){return status;}
+-    public boolean storedBaseline(){return baseline!=null&&stored;}
+     public Optional<BaselineCondition> baselineCondition(){return baseline==null?Optional.empty():Optional.of(condition);}
+     public long observedThrough(){return observedThrough;}
+     public long captureGeneration(){return captureGeneration;}
+     public boolean covers(Set<Section> required){return sections.equals(required);}
+-    public void invalidate(){captureGeneration=Math.addExact(captureGeneration,1);baseline=null;condition=null;stored=false;lastLifecycle=Map.of();seenAbsent.clear();status=Status.NO_BASELINE;observedThrough=-1;}
++    public void invalidate(){captureGeneration=Math.addExact(captureGeneration,1);baseline=null;condition=null;lastLifecycle=Map.of();seenAbsent.clear();status=Status.NO_BASELINE;observedThrough=-1;}
+     /** Requires two equal complete live observations surrounding a genuinely successful readback.
+      * The same server Post, no substituted profile or stale prior session. No cached current readback. */
+     public boolean capture(Observation before,boolean fullReadback,Observation after){
+@@ -60,22 +59,8 @@
+         if(!balanced(before))return false;
+         baseline=after;condition=observed;lastLifecycle=after.lifecycle();observedThrough=after.post();status=Status.LIVE_BASELINE;return true;
+     }
+-    /** A fresh native absent observation (not a restored palette identity). The acquisition
+-     * owner has separately validated save provenance and the retained scope lease. Same
+-     * Post/interval model; no continuation through any load, partial presence or untyped event. */
+-    public boolean captureStored(Observation before,BaselineCondition observed,Observation after){
+-        invalidate();if(observed==null||!storedShape(before)||!before.equals(after))return false;
+-        baseline=after;condition=observed;lastLifecycle=after.lifecycle();observedThrough=after.post();stored=true;status=Status.CLEAN_ABSENT_CANDIDATE;return true;
+-    }
+-    private boolean storedShape(Observation o){return session.equals(o.session())&&o.presence().keySet().equals(chunks)&&o.lifecycle().keySet().equals(chunks)&&o.palettes().isEmpty()&&allAbsent(o);}
+-    private Status sampleStored(Observation now){
+-        if(now.post()!=observedThrough+1)return lose(Status.LIFECYCLE_GAP);
+-        if(!storedShape(now)||!baseline.lifecycle().equals(now.lifecycle()))return lose(Status.REJOIN_REQUIRES_READBACK);
+-        observedThrough=now.post();lastLifecycle=now.lifecycle();return status;
+-    }
+     public Status sample(Observation now){
+         if(baseline==null)return status;
+-        if(stored)return sampleStored(now);
+         if(!validShape(now)||now.post()!=observedThrough+1)return lose(Status.LIFECYCLE_GAP);
+         if(now.presence().containsValue(Presence.UNKNOWN))return lose(Status.UNOBSERVED);
+         for(var s:sections){var old=baseline.palettes().get(s);var current=now.palettes().get(s);

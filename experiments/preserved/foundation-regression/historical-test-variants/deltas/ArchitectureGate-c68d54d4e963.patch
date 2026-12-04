@@ -1,0 +1,33 @@
+--- a/ArchitectureGate.java
++++ b/ArchitectureGate.java
+@@ -10,23 +10,13 @@
+ /** Compiled dependency gate, not a regex scan of imports. Update explicit layer rules on new domains. */
+ public final class ArchitectureGate {
+     private static final String PREFIX = "com.simblocktower.foundation";
+-    private static final Map<String, Set<String>> ALLOWED = Map.ofEntries(
+-            Map.entry("root", Set.of("core", "journal", "application", "scheduler", "resources", "world", "tower", "calendar", "economy", "construction", "navigation", "person", "lift", "business", "maintenance", "security", "progression")),
+-            Map.entry("core", Set.of()), Map.entry("journal", Set.of()),
+-            Map.entry("application", Set.of("core", "journal")),
+-            Map.entry("scheduler", Set.of("core", "journal")),
+-            Map.entry("resources", Set.of("core", "journal")),
+-            Map.entry("world", Set.of("core", "journal", "application", "resources")),
+-            Map.entry("tower", Set.of("core", "journal", "economy", "calendar")), Map.entry("calendar", Set.of("core", "journal")),
+-            Map.entry("economy", Set.of("core", "journal")),
+-            Map.entry("construction", Set.of("core", "journal", "world", "tower", "resources", "person", "navigation", "economy")),
+-            Map.entry("navigation", Set.of("core", "journal", "tower")),
+-            Map.entry("person", Set.of("core", "journal", "navigation", "tower", "calendar")),
+-            Map.entry("lift", Set.of("core", "journal", "navigation", "person", "calendar")),
+-            Map.entry("business", Set.of("core", "journal", "navigation", "person", "calendar", "tower", "economy", "construction", "application", "world")),
+-            Map.entry("maintenance", Set.of("core", "journal", "business", "construction", "world", "resources", "economy", "person")),
+-            Map.entry("security", Set.of("core", "journal", "business", "application", "economy", "tower", "person", "navigation", "calendar")),
+-            Map.entry("progression",Set.of("core","journal","tower")));
++    private static final Map<String, Set<String>> ALLOWED = Map.of(
++            "root", Set.of("core", "journal", "application", "scheduler", "resources", "world"),
++            "core", Set.of(), "journal", Set.of(),
++            "application", Set.of("core", "journal"),
++            "scheduler", Set.of("core", "journal"),
++            "resources", Set.of("core", "journal"),
++            "world", Set.of("core", "journal", "application", "resources"));
+     private static String top(String name) { return name.split("\\$", 2)[0]; }
+     private static String layer(String name) {
+         String suffix = name.substring(PREFIX.length() + 1);

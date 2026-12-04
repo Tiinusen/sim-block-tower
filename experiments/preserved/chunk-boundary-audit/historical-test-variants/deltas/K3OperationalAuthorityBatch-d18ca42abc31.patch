@@ -1,0 +1,69 @@
+--- a/K3OperationalAuthorityBatch.java
++++ b/K3OperationalAuthorityBatch.java
+@@ -19,7 +19,6 @@
+     }
+     private static void require(boolean value,String why){if(!value)throw new IllegalStateException(why);}
+     private void go(K3OfficeFixture f){move.to(f.origin.x()-5,f.origin.y(),f.origin.z()-3);}
+-    String refusalDiagnostic(){return "preflight waits="+rt.port.preflightWaits()+"; readiness="+rt.port.lastReadiness()+"; refusals="+rt.port.refusals()+"; last="+rt.port.lastRefusal()+"; rejoin="+(scope==null?"NO_SCOPE":scope.lastRejoin())+"; blockers="+(scope==null?List.of():scope.lastBlockingBodies());}
+     boolean permits(MutationIntent i){return construction.permits(i);}
+     void beforePost(){if(scope!=null&&scope.violation().isPresent())throw new IllegalStateException("materialization method failure: "+scope.violation().orElseThrow());if(!hold&&producer!=null){require(raw<ceiling,"fixture clock reached next due");raw++;}absentA=a.absent()?Math.addExact(absentA,1):0;absentB=b.absent()?Math.addExact(absentB,1):0;}
+     private UUID section(K3OfficeFixture f){return f.layout.profile().section().id();}
+@@ -36,8 +35,7 @@
+     private void certify(){
+         var sample=reader.takeSample().orElseThrow();
+         // Fixture assumes omitted service/body/BE/ingress closure; actual lifecycle and logical guards still apply.
+-        require(scope.acceptDetached(sample),"detached sample does not match last loaded boundary");
+-        cert=review.certifyDiagnostic(sample.profileIdentity(),sample.fingerprints(),scope::detachedCurrent).orElseThrow();
++        cert=review.certify(sample.profileIdentity(),sample.fingerprints(),()->scope.current()&&b.absent()&&sample.current(rt.port)).orElseThrow();
+         require(cert.current()&&cert.receipts().size()==2&&rt.root.builds.summary(section(b)).verified()==78,"projected certificate");
+         log.accept("AUTH_CERT","two original receipts; 78/80 physical; actual stored sample; guarded candidate; residual synthetic closure");
+     }
+@@ -53,39 +51,24 @@
+         });
+     }
+     void enqueueReference(K3RoomProbe run){enqueueReference(run,null);}
+-    void enqueueReference(K3RoomProbe run,K3MaterializationChallenges challenges){enqueueReference(run,challenges,null);}
+-    void enqueueReference(K3RoomProbe run,K3MaterializationChallenges challenges,K3EntityRegionProbe entityProbe){
+-        rt.root.roomInputs.installDiagnosticProjectedOfficeCommissioning(s->s.equals(section(a))?Optional.of(a.readback):s.equals(section(b))?Optional.of(b.readback):Optional.empty(),s->s.equals(section(b))?Optional.ofNullable(cert):Optional.empty());
++    void enqueueReference(K3RoomProbe run,K3MaterializationChallenges challenges){
++        rt.root.roomInputs.installProjectedOfficeCommissioning(s->s.equals(section(a))?Optional.of(a.readback):s.equals(section(b))?Optional.of(b.readback):Optional.empty(),s->s.equals(section(b))?Optional.ofNullable(cert):Optional.empty());
+         run.action("visit physical reference A",()->go(a));a.enqueue(run,true);
+-        construction.enqueueUnmaterialized(run,false,()->{scope=barrier.arm(b.readback);if(entityProbe!=null)log.accept("AUTH_PRE_UNLOAD","loaded boundary armed before departure");},()->go(a),r->{b.enqueueReception(r,false);if(entityProbe!=null)entityProbe.enqueueLoaded(r,barrier);});
++        construction.enqueueUnmaterialized(run,false,()->{},()->go(a),r->b.enqueueReception(r,false));
+         run.step("80 actual absent Posts before certificate",()->absentB>=80&&a.ready());
+-        if(entityProbe!=null)run.step("native entity-region storage while block and entity chunks absent",entityProbe::poll);
+-        run.action("begin original logical witness and native read",()->{review=b.readback.beginProjectedInspection(rt.root.logicalBuilds).orElseThrow();require(reader.begin(b.readback),"native request refused");});
++        run.action("begin original logical witness and native read",()->{scope=barrier.arm(b.readback);review=b.readback.beginProjectedInspection(rt.root.logicalBuilds).orElseThrow();require(reader.begin(b.readback),"native request refused");});
+         run.step("native projection sample",()->{var s=reader.poll();if(s==StoredRoomReader.Status.READING)return false;require(s==StoredRoomReader.Status.COMPLETE,"native sample "+s+" "+reader.detail());certify();return true;});
+         run.command("ordinary logical office commission B",()->rt.root.commissioning.planStep(section(b),rt.port,b.readback),v->{require(v.progressed()&&rt.root.commissioning.operationalReceipt(section(b)).isPresent()&&rt.root.builds.summary(section(b)).verified()==78&&rt.port.writes()==0,"logical commission");log.accept("AUTH_COMMISSION","operational receipt; physical 78/80; writes=0");});
+         b.enqueueOfficeLease(run,false,false,rt.root.roomInputs.logicalQualification(s->s.equals(b.receptionSection)));
+         run.action("install ordinary driver and deferred attachment",()->begin(false));
+         due(run,1,1000,1000,0,()->absentB>=80&&fact(a,RoomInputBook.Condition.FUNCTIONAL)&&cert.current());
+         run.action("assert first rent with unmaterialized room",()->require(rt.root.builds.summary(section(b)).verified()==78&&rt.root.logicalBuilds.activeCount()==2&&rt.root.roomInputs.lastFact(section(b)).isEmpty()&&b.absent(),"false physical completion"));
+-        run.action("visit B before enabling writes",()->{if(challenges!=null)challenges.resetSendWitness();move.to(b.origin.x()-24,b.origin.y(),b.origin.z()-3);});run.step("actual B loaded",b::ready);if(entityProbe!=null)run.step("same persistent entity reappears after rejoin",entityProbe::rejoined);
++        run.action("visit B before enabling writes",()->{if(challenges!=null)challenges.resetSendWitness();move.to(b.origin.x()-24,b.origin.y(),b.origin.z()-3);});run.step("actual B loaded",b::ready);
+         if(challenges!=null)challenges.beforeProjection(run,()->scope);
+-        run.action("invalidate old certificate before projection",()->{require(!cert.current(),"old detached certificate retained");review.close();review=null;if(challenges!=null)challenges.createControlledBody();construction.enableProjection();});
+-        if(challenges!=null)run.step("prove stable body preflight then relocate only fixture items",()->challenges.proveBodyWait(scope));
+-        run.step("two real writes and original physical receipts",()->rt.root.builds.summary(section(b)).verified()==80&&rt.root.logicalBuilds.activeCount()==0);
+-        run.action("completed receipts alone cannot expose B",()->{require(!b.readback.current(b.readback.profile().section())&&rt.root.roomInputs.lastFact(section(b)).isEmpty(),"premature physical room authority");if(entityProbe!=null)log.accept("AUTH_EXPOSURE_FENCE","complete physical receipts; no current room qualification or actual input");});
+-        run.step("guarded physical release",()->{
+-            if(scope.observedWrites()!=2||!scope.release())return false;
+-            log.accept("AUTH_BARRIER_RELEASE","two admitted native writes; full committed readback; scope released");return true;
+-        });
+-        // Vanilla is allowed to resume immediately. The first NEW committed input may already
+-        // be BLOCKED; waiting specifically for FUNCTIONAL would deadlock with a real blocker.
+-        run.step("fresh ordinary input after release",()->{
+-            require(scope.state()==RoomMaterializationBarrier.State.RELEASED,"input before release");
+-            for(var condition:RoomInputBook.Condition.values())if(fact(b,condition)){
+-                log.accept("AUTH_FIRST_ACTUAL_INPUT","condition="+condition+"; after committed physical release");return true;
+-            }return false;
+-        });
+-        run.action("verify materialization",()->{require(rt.port.writes()==2&&rt.root.commissioning.operationalReceipt(section(b)).isPresent()&&barrier.activeCells()==0,"materialization count and released guard");log.accept("AUTH_MATERIALIZED","80/80; writes=2; original commission retained; actual fact");});
++        run.action("invalidate old certificate before projection",()->{require(!cert.current(),"old detached certificate retained");review.close();review=null;construction.enableProjection();});
++        run.step("two real writes and automatic physical attachment",()->rt.root.builds.summary(section(b)).verified()==80&&rt.root.logicalBuilds.activeCount()==0&&fact(b,RoomInputBook.Condition.FUNCTIONAL));
++        run.step("guarded physical release",()->scope.observedWrites()==2&&scope.release());
++        run.action("verify materialization",()->{require(rt.port.writes()==2&&rt.root.commissioning.operationalReceipt(section(b)).isPresent()&&barrier.activeCells()==0,"materialization count and released guard");log.accept("AUTH_BARRIER_RELEASE","two admitted native writes; full committed readback; scope released");log.accept("AUTH_MATERIALIZED","80/80; writes=2; original commission retained; actual fact");});
+         if(challenges!=null){
+             challenges.afterRelease(run,()->scope);
+             due(run,2,2000,1000,2,()->absentA>=80&&fact(a,RoomInputBook.Condition.FUNCTIONAL)&&fact(b,RoomInputBook.Condition.BLOCKED));

@@ -1,0 +1,11 @@
+--- a/HotelSuite.java
++++ b/HotelSuite.java
+@@ -26,7 +26,7 @@
+     private static void pass(String s){groups++;System.out.println("PASS_JVM_HOTEL "+s);}
+     private static Room room(BusinessEconomySuite.H h,UUID room){return h.r.hotels.room(room).orElseThrow();}
+     private static UUID guest(long n){return com.simblocktower.foundation.person.PersonRegistry.managedId(n);}
+-    static void setup(BusinessEconomySuite.H h)throws Exception{
++    private static void setup(BusinessEconomySuite.H h)throws Exception{
+         h.setup(1,4,64);var op=h.section(1,3,BuildPlanRegistry.Kind.ROOM);h.run(()->h.r.builds.planRegister(op));h.finish(op);
+         var manager=h.run(()->h.r.people.planCreate(MANAGER,"Hotel manager",Depth.PERSISTENT,node(6)));
+         h.run(()->h.r.people.planEmployment(MANAGER,manager.revision(),new Job(Employment.TOWER,T,"SERVICE_MANAGER")));

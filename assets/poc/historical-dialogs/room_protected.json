@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:notice",
+  "title": "SimBlockTower · Protected Site",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "A protected block prevents construction. Move it manually."
+  },
+  "action": {
+    "label": "Close"
+  }
+}

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 15:00:22
   - Authors: Forge (ChatGPT)
-  - Why: Revise the local migration candidate for source consolidation, experiment preservation and Sigma archive-retirement policy.
+  - Why: Retain bounded historical asset and helper mechanisms without reviving old runtime authority.
   - Summary: Reference assets and porting boundaries
   - Status: ready/local
 
@@ -31,6 +31,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Historical recipe families R1–R10, dock handoff and ground anchoring are lookup leads: person/binding, native scaffold, guarded write, express door, full-body board/exit, three-wide queue and single button, logical/physical split, scoped positive/negative/cleanup, physical carrier deck and client ACK. Reuse in current domain, not historical fixture geometry or shared lab owner. A0 B1/B2 normal save, hopper, actual world edit and rejoin are limited evidence. See [transport recipes](../verification/001-18-intermediate-exchange-recipes.evidence.trace.md), [construction evidence](../construction/001-9-historical-scaffold.evidence.trace.md) and [A0 B2](../verification/001-20-a0-b2-cross-domain.evidence.trace.md).
 
 - Historical R7.79 resource dependency closure: [51 visual metadata JSON records](../../assets/devkit/visual-metadata-manifest.json) (43 additional files, eight already retained) include blockstates and item/block models; preserve these with the textures rather than leaving images without geometry. Original historical resource checker passed against exact original PoC registry/resources in scratch. `make test EXPERIMENT=preserved-resources` independently validates 76 distinct retained resource/rights files by SHA-256, JSON, OGG magic, the four reception props (bell, phone, monitor, printer; 1–20 elements within 0–16 cell coordinates, referenced custom textures and two languages), and the two retained currency denominations. Four exact historical loot fixtures and the asset checker/generator are in [historical resource source selection](../../experiments/preserved/poc-recipes/checks/historical/source-manifest.json). This retained check does not compile or inspect the current registry; old visual metadata is reference material, not proof of actual registration or approval of every DevKit block.
+
+- Preserve the [84 historical declarative dialogue definitions](../../assets/poc/historical-dialogs/source-manifest.json) as UI presentation references only. Their old command actions, wording, layout and choices are not current game rules or registered product assets. The [34 additional historical helpers](../../experiments/preserved/poc-recipes/selected-historical-helpers/source-manifest.json) provide bounded reusable mechanisms: survey eligibility requires actual owned work, not blank terrain; projection requires the actual marker and relevant viewer; a thin snow layer is a distinct guarded cleanup case, not permission to clear fluid, block entities, full snow or powder snow. Historic lift failure debounce required two consecutive fully observed detach outcomes and reset when unloaded or healthy; historic stall monitoring used a .55-block stable anchor and 60 ticks. These constants illustrate observed-state handling, not approved present thresholds or automatic rescue authority. Apply the current physical and ownership contracts. Exact source fidelity is verified by `make verify-migration`; no native registration or build is claimed.
 
 ## Basis
 
@@ -59,4 +61,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: QwOQ8b20De7BvNSYjurnfZBYT1qwb9MyZ0aKnUSxfho
+  - Value: GTUhi4t3cTIv1JjOtE4J3g1TpiJ5v_Al-Y5D67qMFvI

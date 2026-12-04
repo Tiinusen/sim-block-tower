@@ -1,0 +1,86 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower • Treasury and Management",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Purchase materials with treasury coins. Physical coins in your inventory are needed to buy more land."
+  },
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Status / cash",
+      "width": 135,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower status"
+      }
+    },
+    {
+      "label": "Daily report",
+      "width": 135,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower report"
+      }
+    },
+    {
+      "label": "Buy glass ×16",
+      "width": 135,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shop glass 16"
+      }
+    },
+    {
+      "label": "Buy floor ×16",
+      "width": 135,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shop floor 16"
+      }
+    },
+    {
+      "label": "Buy wall ×16",
+      "width": 135,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shop wall 16"
+      }
+    },
+    {
+      "label": "Buy ceiling ×16",
+      "width": 135,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shop ceiling 16"
+      }
+    },
+    {
+      "label": "Floor shell options",
+      "width": 135,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shellmenu"
+      }
+    },
+    {
+      "label": "Tenants and revenue",
+      "width": 135,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower tenancy inspect"
+      }
+    },
+    {
+      "label": "Buy more X land",
+      "width": 145,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower landmenu"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  }
+}

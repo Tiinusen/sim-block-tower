@@ -1,0 +1,10 @@
+--- a/A3WorksiteSuite.java
++++ b/A3WorksiteSuite.java
+@@ -239,7 +239,6 @@
+             if(--restTicks==0) {
+                 stage++;
+                 if(stage>=NAMES.length) {
+-                    eraseOwned(); // final fixture too; never leave the last course in the test world
+                     log("suite_complete","stages",String.join(",",NAMES),
+                             "outcomes",String.join(",",results),"all_runtime_verified","false");
+                     tell("A3 M1_SUITE KLAR: "+String.join(" / ",results)+". Exportera EN ZIP.");

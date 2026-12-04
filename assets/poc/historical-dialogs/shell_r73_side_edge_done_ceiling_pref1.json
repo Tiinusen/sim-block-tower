@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower · Shell",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Only relevant construction options are shown."
+  },
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Buy Land",
+      "width": 150,
+      "action": {
+        "type": "dynamic/run_command",
+        "template": "simblocktower shell here land $(columns)"
+      }
+    },
+    {
+      "label": "Buy Ceiling",
+      "width": 150,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower shell here context ceiling"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  },
+  "inputs": [
+    {
+      "type": "minecraft:number_range",
+      "key": "columns",
+      "label": "X columns",
+      "start": 1,
+      "end": 8,
+      "step": 1,
+      "initial": 1
+    }
+  ]
+}

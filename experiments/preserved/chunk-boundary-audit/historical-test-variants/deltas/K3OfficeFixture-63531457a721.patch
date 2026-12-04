@@ -1,0 +1,87 @@
+--- a/K3OfficeFixture.java
++++ b/K3OfficeFixture.java
+@@ -57,7 +57,6 @@
+         receptionSection=new Section(id(base+30),tower,Kind.RECEPTION,Policy.STRICT,List.of(new Spec(recCell,"stone",List.of())));
+         reception=new ReceptionBook.Layout(tower,receptionSection.id(),ids.subList(0,4),ids.get(4),ids.get(5));
+     }
+-    boolean fixtureManager(UUID person){return manager.equals(person);}
+     UUID room(){return layout.office().room();}
+     CashTypes.SourceKey key(){return new CashTypes.SourceKey(room(),1);}
+     OfficeBook.Office office(){return rt.root.offices.office(room()).orElseThrow();}
+@@ -67,15 +66,13 @@
+     boolean absent(){return chunkAnchors.stream().allMatch(rt.port::actuallyAbsent);}
+     private void set(CellKey c,BlockState b,int flags){var p=pos(c);require(level.getChunkSource().getChunkNow(c.x()>>4,c.z()>>4)!=null&&level.isPositionEntityTicking(p),"fixture write outside ticking chunk");
+         if(!level.getBlockState(p).equals(b))require(level.setBlock(p,b,flags),"fixture write refused: "+c);}
+-    void create(){create(Set.of());}
+-    void create(Set<CellKey> missing){
++    void create(){
+         for(var c:readback.expected().keySet())require(matches(c,"air"),"fixture not empty "+c);
+         var rec=receptionSection.specs().getFirst().cell();require(matches(rec,"air"),"reception fixture not empty");
+-        for(var e:readback.expected().entrySet())if(e.getValue().equals("stone")&&!missing.contains(e.getKey()))set(e.getKey(),Blocks.STONE_BRICKS.defaultBlockState(),3);
++        for(var e:readback.expected().entrySet())if(e.getValue().equals("stone"))set(e.getKey(),Blocks.STONE_BRICKS.defaultBlockState(),3);
+         set(layout.desk(),Blocks.IRON_BLOCK.defaultBlockState(),3);set(layout.doorLower(),lower,2);set(layout.doorUpper(),upper,3);set(rec,Blocks.STONE_BRICKS.defaultBlockState(),3);
+     }
+-    boolean exact(){return exact(Set.of());}
+-    boolean exact(Set<CellKey> missing){return readback.expected().entrySet().stream().allMatch(e->matches(e.getKey(),missing.contains(e.getKey())?"air":e.getValue()))&&matches(receptionSection.specs().getFirst().cell(),"stone");}
++    boolean exact(){return readback.expected().entrySet().stream().allMatch(e->matches(e.getKey(),e.getValue()))&&matches(receptionSection.specs().getFirst().cell(),"stone");}
+     void door(boolean open){set(layout.doorLower(),lower.setValue(DoorBlock.OPEN,open),2);set(layout.doorUpper(),upper.setValue(DoorBlock.OPEN,open),3);}
+     void foreignEdit(){set(layout.corridor(),Blocks.OBSIDIAN.defaultBlockState(),3);}
+     void restoreFixtureCorridor(){require(foreignPreserved(),"refuse to restore anything but explicit fixture obsidian");set(layout.corridor(),Blocks.AIR.defaultBlockState(),3);}
+@@ -83,11 +80,8 @@
+     private boolean qualification(Section s){return s.equals(receptionSection)?rt.root.builds.physicallyCurrent(s.id(),rt.port):readback.current(s);}
+     private static void require(boolean b,String why){if(!b)throw new IllegalStateException(why);}
+     void enqueue(K3RoomProbe run,boolean first){
+-        enqueueBuild(run,first,Set.of());enqueueCommission(run,first);enqueueLease(run,first,false);
+-    }
+-    void enqueueBuild(K3RoomProbe run,boolean first,Set<CellKey> missing){
+         var r=rt.root;var section=layout.profile().section();String prefix=first?"A ":"B ";
+-        run.step(prefix+"world observation ready",this::ready);run.action(prefix+"fresh fixture construction",()->create(missing));run.step(prefix+"exact fixture readback",()->exact(missing));
++        run.step(prefix+"world observation ready",this::ready);run.action(prefix+"fresh fixture construction",this::create);run.step(prefix+"exact fixture readback",this::exact);
+         run.command(prefix+"issue Core",()->r.towers.planIssue(host,tower.value(),member.player()),v->require(v,"issue"));
+         var placement=new Placement(new CellKey(DIM,origin.x()-1,origin.y(),origin.z()-1),Facing.NORTH,new Template(20,10,5,10),new HeightLimits(level.getMinY(),320));
+         run.command(prefix+"place Core",()->r.towers.planPlace(member,tower.value(),0,"K3 office "+prefix.trim(),placement),v->require(v,"place"));
+@@ -98,38 +92,25 @@
+         for(var e:layout.profile().edges())run.command(prefix+"route edge "+e.id(),()->r.routes.planEdge(e),v->require(v,"edge"));
+         for(var s:List.of(section,receptionSection)){
+             run.command(prefix+"declare build plan "+s.id(),()->r.builds.planRegister(s),v->require(v.pending()==s.specs().size(),"plan count"));
+-            for(var spec:s.specs())if(!missing.contains(spec.cell()))run.step(prefix+"verify cell "+spec.cell(),verifyCell(s,spec));
++            for(var spec:s.specs())run.step(prefix+"verify cell "+spec.cell(),verifyCell(s,spec));
+         }
+         run.command(prefix+"declare office commission",()->r.commissioning.planDeclare(RoomCommissioning.Intent.office(layout.office())),v->require(v.phase()==RoomCommissioning.Phase.WAITING,"intent"));
+-    }
+-    void enqueueCommission(K3RoomProbe run,boolean first){
+-        var r=rt.root;var section=layout.profile().section();String prefix=first?"A ":"B ";
+         run.action(prefix+"loaded closed door qualified",()->require(readback.current(section),"closed room unqualified"));
+         run.action(prefix+"loaded open door qualified",()->{door(true);require(readback.current(section),"normal open door unqualified");door(false);});
+         run.command(prefix+"ordinary office commission",()->r.commissioning.planStep(section.id(),rt.port,readback),v->require(v.progressed()&&office().phase()==OfficeBook.Phase.AVAILABLE,"room not commissioned"));
+-    }
+-    void enqueueLease(K3RoomProbe run,boolean first,boolean driverActive){
+-        enqueueReception(run,first);enqueueOfficeLease(run,first,driverActive,this::qualification);
+-    }
+-    void enqueueReception(K3RoomProbe run,boolean first){
+-        var r=rt.root;String prefix=first?"A ":"B ";
+         run.command(prefix+"register fixture reception",()->r.reception.planRegister(reception,this::qualification),v->require(v,"reception registration"));
+         UUID rental=reception.station(ReceptionBook.Role.RENTAL);
+         run.command(prefix+"fixture rental identity",()->r.people.planCreate(staff,"K3 rental fixture",Depth.PERSISTENT,rental),v->require(v.id().equals(staff),"staff"));
+         run.command(prefix+"fixture rental employment",()->r.people.planEmployment(staff,r.people.require(staff).revision(),new Job(Employment.TOWER,tower,ReceptionBook.Role.RENTAL.name())),v->require(v.job().tower().equals(tower),"employment"));
+         run.command(prefix+"fixture rental post",()->r.reception.planAssign(tower,ReceptionBook.Role.RENTAL,staff,0),v->require(v.person().equals(staff),"post"));
+         run.command(prefix+"fixture manager identity",()->r.people.planCreate(manager,"K3 manager fixture",Depth.VISITOR,rental),v->require(v.id().equals(manager),"manager"));
+-    }
+-    void enqueueOfficeLease(K3RoomProbe run,boolean first,boolean driverActive,ReceptionBook.Qualification qualification){
+-        var r=rt.root;String prefix=first?"A ":"B ";
+-        run.command(prefix+"fixture logical key checkout",()->r.offices.planCheckout(room(),office().revision(),member,qualification,(p,n)->true,(a,b,c,d)->true),v->require(v.phase()==OfficeBook.Phase.LOANED,"checkout"));
+-        run.command(prefix+"fixture logical key acceptance",()->r.offices.planAccept(room(),office().revision(),office().keyGeneration(),member,manager,new OfficeBook.Terms(RENT,interval,interval,"k3-fixture-only"),qualification,(a,b,c)->true,(a,b,c,d)->true),v->require(v.phase()==OfficeBook.Phase.MOVING_IN,"lease"));
++        run.command(prefix+"fixture logical key checkout",()->r.offices.planCheckout(room(),office().revision(),member,this::qualification,(p,n)->true,(a,b,c,d)->true),v->require(v.phase()==OfficeBook.Phase.LOANED,"checkout"));
++        run.command(prefix+"fixture logical key acceptance",()->r.offices.planAccept(room(),office().revision(),office().keyGeneration(),member,manager,new OfficeBook.Terms(RENT,interval,interval,"k3-fixture-only"),this::qualification,(a,b,c)->true,(a,b,c,d)->true),v->require(v.phase()==OfficeBook.Phase.MOVING_IN,"lease"));
+         run.command(prefix+"fixture route to office",()->r.offices.planMoveIn(room(),office().revision(),Set.of(Mode.WALK),128),v->require(v.person().equals(manager),"move"));
+         // Rental is the declared corridor, so this profile has exactly one route leg.
+-        if(driverActive)run.step(prefix+"ordinary driver fixture arrival",()->r.trips.trip(manager).isEmpty()&&r.people.require(manager).anchor().equals(layout.office().anchor()));
+-        else{run.command(prefix+"advance to logical arrival",()->r.calendar.planAdvance(r.trips.trip(manager).orElseThrow().due(),10000,false),v->require(v<interval,"arrival before rent"));
+-        run.command(prefix+"fixture logical arrival",()->{var t=r.trips.trip(manager).orElseThrow();return r.trips.planOffscreen(manager,t.serial(),t.index(),(a,b)->true);},v->require(v.status()==TripCoordinator.Status.ARRIVED&&r.trips.trip(manager).isEmpty(),"logical arrival"));}
+-        run.command(prefix+"activate fixture lease",()->r.offices.planActivate(room(),office().revision(),qualification,(p,n)->true),v->require(v.phase()==OfficeBook.Phase.ACTIVE&&r.calendar.series(OfficeBook.rentSeries(room())).orElseThrow().due().orElseThrow()==(driverActive?2*interval:interval),"active lease"));
++        run.command(prefix+"advance to logical arrival",()->r.calendar.planAdvance(r.trips.trip(manager).orElseThrow().due(),10000,false),v->require(v<interval,"arrival before rent"));
++        run.command(prefix+"fixture logical arrival",()->{var t=r.trips.trip(manager).orElseThrow();return r.trips.planOffscreen(manager,t.serial(),t.index(),(a,b)->true);},v->require(v.status()==TripCoordinator.Status.ARRIVED&&r.trips.trip(manager).isEmpty(),"logical arrival"));
++        run.command(prefix+"activate fixture lease",()->r.offices.planActivate(room(),office().revision(),this::qualification,(p,n)->true),v->require(v.phase()==OfficeBook.Phase.ACTIVE&&r.calendar.series(OfficeBook.rentSeries(room())).orElseThrow().due().orElseThrow()==interval,"active lease"));
+     }
+     private BooleanSupplier verifyCell(Section s,Spec spec){return new BooleanSupplier(){BuildAssignments.Token token;AsyncCommandLane.Ticket<CellWorkDriver.Step> ticket;
+         public boolean getAsBoolean(){var root=rt.root;if(token==null)token=root.buildAssignments.assign(id(base+8),tower,s.id(),spec.cell(),10000).orElseThrow();

@@ -1,0 +1,36 @@
+--- a/RegionPaletteObserver.java
++++ b/RegionPaletteObserver.java
+@@ -26,7 +26,6 @@
+     private final RegionContinuity continuity;
+     private final ScheduledInputReadback queues;
+     private ScheduledInputReadback.Sample lastQueues;
+-    private boolean actualInputMode;
+     private Map<RegionContinuity.Section,MutationEpoch> watched=Map.of();
+     public RegionPaletteObserver(ServerLevel level,NeoForgeCellPort port,RoomVolumeReadback room){
+         this.level=Objects.requireNonNull(level);this.port=Objects.requireNonNull(port);this.room=Objects.requireNonNull(room);
+@@ -41,19 +40,15 @@
+     private void owner(){if(Thread.currentThread()!=owner)throw new IllegalStateException("server owner only");}
+     public void signal(ServerLevel from,int x,int z,boolean load){if(from!=level)return;var event=events.get(new ChunkObservationGate.Key(DIM,x,z));if(event!=null)(load?event.loads:event.unloads).incrementAndGet();}
+     /** Caller must have a committed journal observation; readback itself uses the actual room owner. */
+-    public boolean capture(long post){return capture(post,false);}
+-    /** Alternative-A diagnostic only: a queued tick is not a completed external mutation. */
+-    public boolean captureActual(long post){return capture(post,true);}
+-    private boolean capture(long post,boolean actual){owner();actualInputMode=actual;continuity.invalidate();watched=Map.of();lastQueues=null;
++    public boolean capture(long post){owner();continuity.invalidate();watched=Map.of();lastQueues=null;
+         var clocks=attach();if(clocks.size()!=sections.size())return false;watched=clocks;
+-        var before=observe(post);if(!visibleQueuesEmpty(before)&&!actual){watched=Map.of();return false;}
+-        var status=actual?room.completeCheck(room.profile().section()).status():room.check(room.profile().section()).status();
+-        var after=observe(post);boolean emptyAfter=visibleQueuesEmpty(after);
+-        var condition=switch(status){case MATCH->RegionContinuity.BaselineCondition.FUNCTIONAL;case FINGERPRINT_CHANGED->actual?RegionContinuity.BaselineCondition.BLOCKED:null;default->null;};
+-        return continuity.capture(before,emptyAfter||actual?condition:null,after);
++        var before=observe(post);if(!visibleQueuesEmpty(before)){watched=Map.of();return false;}
++        boolean current=room.current(room.profile().section());var after=observe(post);
++        boolean emptyAfter=visibleQueuesEmpty(after);
++        return continuity.capture(before,current&&emptyAfter,after);
+     }
+     public RegionContinuity.Status sample(long post){owner();if(watched.isEmpty())return continuity.status();
+-        var observation=observe(post);if(!visibleQueuesEmpty(observation)&&!actualInputMode){continuity.invalidate();watched=Map.of();return continuity.status();}
++        var observation=observe(post);if(!visibleQueuesEmpty(observation)){continuity.invalidate();watched=Map.of();return continuity.status();}
+         return continuity.sample(observation);
+     }
+     /** A zero count is a refusal filter only. Do not query absent chunks or infer zero from them. */

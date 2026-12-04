@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:confirmation",
+  "title": "Join SimBlockTower team?",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "You may belong to only one tower team in this world. Joining gives access to team building tools."
+  },
+  "yes": {
+    "label": "Join this tower",
+    "action": {
+      "type": "run_command",
+      "command": "simblocktower team join"
+    }
+  },
+  "no": {
+    "label": "Cancel"
+  }
+}

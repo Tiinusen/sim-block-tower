@@ -1,0 +1,50 @@
+--- a/FoundationSuite.java
++++ b/FoundationSuite.java
+@@ -53,40 +53,6 @@
+         }
+         try(var r=new SimulationRoot(d)){check(r.world.stage(intent(7,1,c,1,"stone","dirt")).code()==Code.QUARANTINED,"quarantine persisted");check(r.world.status(a.id()).code()==Code.COMPLETED,"historical receipt persisted");check(r.outbox.pending(10).size()==2,"verified receipts persisted together");}
+         pass("RED-GW-01 + unload + global cell identity + local isolation");
+-    }
+-    static void advisoryWait()throws Exception{
+-        var d=new Disk();var w=new World();var a=intent(901,1,cell(901),0,"air","stone");var b=intent(902,2,cell(902),0,"air","stone");
+-        var blocked=new java.util.concurrent.atomic.AtomicBoolean(true);var actualAllowed=new java.util.concurrent.atomic.AtomicBoolean(true);
+-        var calls=new java.util.concurrent.atomic.AtomicInteger();
+-        var nativePort=new WorldCellsPort(){
+-            public Observation observe(CellKey c){return w.observe(c);}
+-            public WriteReadiness preflight(MutationIntent i,Observation o){calls.incrementAndGet();return i.equals(a)&&blocked.get()?WriteReadiness.WAIT_BODY:WriteReadiness.READY;}
+-            public WriteResult compareWrite(MutationIntent i,Observation o){return i.equals(a)&&blocked.get()?WriteResult.REFUSED_NO_WRITE:w.compareWrite(i,o);}
+-        };
+-        var port=WorldCellsPort.guarded(nativePort,(i,o)->!i.equals(a)||actualAllowed.get());
+-        try(var r=new SimulationRoot(d)){
+-            r.world.claim(a.cell(),a.tower(),"air",port);r.world.claim(b.cell(),b.tower(),"air",port);r.world.stage(a);r.world.stage(b);
+-            int before=d.frames.size();
+-            for(int n=0;n<1000;n++){var step=r.world.advance(a.id(),port);check(step.code()==Code.PENDING&&step.reason().equals("WAIT_BODY"),"stable wait without attempt");}
+-            check(calls.get()==1000&&d.frames.size()==before&&w.writes==0&&r.world.operation(a.id()).orElseThrow().phase()==WorldMutationGateway.Phase.PREPARED,"no durable attempt, lease or write during wait");
+-            check(r.world.advance(b.id(),port).code()==Code.COMPLETED&&w.writes==1,"independent tower progresses during stable wait");
+-        }
+-        try(var r=new SimulationRoot(d)){
+-            int before=d.frames.size();check(r.world.advance(a.id(),port).reason().equals("WAIT_BODY")&&d.frames.size()==before,"restart retains original prepared intent, not cached readiness");
+-            blocked.set(false);actualAllowed.set(false);
+-            check(r.world.advance(a.id(),port).reason().equals("REFUSED_NO_WRITE")&&d.frames.size()==before+2&&w.writes==1,"ready cannot bypass final domain guard after durable attempt");
+-            actualAllowed.set(true);check(r.world.advance(a.id(),port).code()==Code.COMPLETED&&w.writes==2,"same original resumes after clearance");
+-            check(r.world.advance(a.id(),port).code()==Code.COMPLETED&&w.writes==2&&r.outbox.pending(10).size()==2,"no duplicate effect or outbox");
+-        }
+-        // Actual obstacle can appear between advisory readiness and the final setter.
+-        var disk=new Disk();var c=intent(903,1,cell(903),0,"air","stone");try(var r=new SimulationRoot(disk)){
+-            var race=new WorldCellsPort(){public Observation observe(CellKey k){return w.observe(k);}
+-                public WriteReadiness preflight(MutationIntent i,Observation o){w.refuse=true;return WriteReadiness.READY;}
+-                public WriteResult compareWrite(MutationIntent i,Observation o){return w.compareWrite(i,o);}};
+-            r.world.claim(c.cell(),c.tower(),"air",race);r.world.stage(c);check(r.world.advance(c.id(),race).reason().equals("REFUSED_NO_WRITE")&&w.writes==2,"late body refusal after readiness uses durable no-write recovery");
+-            check(r.world.operation(c.id()).orElseThrow().phase()==WorldMutationGateway.Phase.PREPARED,"race returns to same prepared original");
+-        }finally{w.refuse=false;}
+-        pass("write-free readiness: 1000 waits, independent progress, restart, late refusal and same original resume");
+     }
+     static void faultWindows()throws Exception{
+         for(boolean ambiguous:List.of(false,true))for(int cut=0;cut<4;cut++){
+@@ -186,5 +152,5 @@
+         gate.invalidate(key);var later=gate.take(1).getFirst();check(later.generation()>next.generation()&&!gate.publish(next,ChunkObservationGate.State.BLOCK_DATA),"generation remains globally monotone after churn");
+         gate.release(key);pass("retire and reacquire chunk observations without ABA or retained history");
+     }
+-    public static void main(String[] args)throws Exception{gateway();advisoryWait();faultWindows();worldUncertainty();scheduler();outbox();chunkAndResources();chunkWatchRetirement();recoveryAndPeriod();disk();System.out.println("I0.2a PASS_JVM "+scenarios+" groups / "+checks+" checks; Minecraft NOT_RUN");}
++    public static void main(String[] args)throws Exception{gateway();faultWindows();worldUncertainty();scheduler();outbox();chunkAndResources();chunkWatchRetirement();recoveryAndPeriod();disk();System.out.println("I0.2a PASS_JVM "+scenarios+" groups / "+checks+" checks; Minecraft NOT_RUN");}
+ }

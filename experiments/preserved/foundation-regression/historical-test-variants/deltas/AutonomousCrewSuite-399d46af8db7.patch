@@ -1,0 +1,64 @@
+--- a/AutonomousCrewSuite.java
++++ b/AutonomousCrewSuite.java
+@@ -145,60 +145,8 @@
+             System.out.printf("MIXED_WORK seed=%d crewAttempts=%d officeAttempts=%d verified=%d deposited=%d%n",seed,d.crewMetrics().attempts(),d.collectionMetrics().attempts(),d.crewMetrics().verified(),h.balance(1)+h.balance(2));
+         }pass("two-tower combined Office and crew driver with reproducible observation perturbations");
+     }
+-    private static void scaffoldDriver(Path dir)throws Exception{
+-        Path file=dir.resolve("scaffold-driver"),cp=dir.resolve("scaffold-driver-cp");var floorCell=cell(1,1);var temporaryCell=cell(2,5);
+-        var floorSupport=new ScaffoldSupportRegistry.Spec(id(81001),tower(1),floorCell,"air","scaffold");
+-        var temporarySupport=new ScaffoldSupportRegistry.Spec(id(81002),tower(2),temporaryCell,"air","scaffold");
+-        var clear=new HashSet<UUID>();var currentNeed=new HashSet<UUID>();currentNeed.add(floorSupport.id());currentNeed.add(temporarySupport.id());
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(file))){
+-            setup(h);int base=h.world.writes;
+-            h.run(()->h.r.scaffolds.planRequest(floorSupport,builder(1,1),(s,b)->true));
+-            h.run(()->h.r.scaffolds.planJoin(floorSupport.id(),h.r.scaffolds.view(floorSupport.id()).orElseThrow().revision(),builder(1,2),(s,b)->true));
+-            h.run(()->h.r.scaffolds.planRequest(temporarySupport,builder(2,1),(s,b)->true));
+-            h.world.unloaded.add(floorCell);
+-            var d=scaffoldDriver(h,clear,currentNeed);
+-            for(int i=0;i<80;i++)scaffoldSweep(h,d);
+-            ok(h.r.scaffolds.view(floorSupport.id()).orElseThrow().state()==ScaffoldSupportRegistry.State.REQUESTED,"unloaded scaffold stays pending");
+-            ok(h.r.scaffolds.view(temporarySupport.id()).orElseThrow().state()==ScaffoldSupportRegistry.State.SUPPORTED&&h.r.builds.summary(section(2)).allSpecifiedCellsVerified(),"independent temporary support and second tower finish");
+-            clear.add(temporarySupport.id());currentNeed.remove(temporarySupport.id());
+-            for(int i=0;i<40;i++)scaffoldSweep(h,d);
+-            ok(h.r.scaffolds.view(temporarySupport.id()).orElseThrow().state()==ScaffoldSupportRegistry.State.CLOSED&&h.world.blocks.get(temporaryCell).equals("air"),"automatic gradual support cleanup with proof");
+-            h.world.unloaded.remove(floorCell);currentNeed.remove(floorSupport.id());
+-            for(int i=0;i<20;i++)scaffoldSweep(h,d);
+-            ok(h.r.scaffolds.view(floorSupport.id()).orElseThrow().state()==ScaffoldSupportRegistry.State.REQUESTED,"historic request not enough without live JIT need");
+-            currentNeed.add(floorSupport.id());for(int i=0;i<100;i++)scaffoldSweep(h,d);
+-            var floor=h.r.scaffolds.view(floorSupport.id()).orElseThrow();
+-            ok(floor.state()==ScaffoldSupportRegistry.State.PERMANENT&&floor.users().size()==2&&h.r.resources.fenced(floorCell),"automatic crew handoff uses dedicated proof and retains both users");
+-            ok(h.r.builds.summary(section(1)).allSpecifiedCellsVerified()&&h.world.writes-base==9,"six floor/room cells, two scaffold creations, one retirement; no extra writes");
+-            ok(h.r.scaffolds.activeCount()==1&&h.r.scaffolds.nextActive(temporarySupport.id()).orElseThrow().equals(floorSupport.id()),"only active support in selection index");
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(file))){ok(r.scaffolds.activeCount()==1,"active support index replays");r.exportCheckpoint(cp);}
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(cp))){
+-            h.world.blocks.put(floorCell,"stone");clear.add(floorSupport.id());currentNeed.remove(floorSupport.id());
+-            var d=scaffoldDriver(h,clear,currentNeed);h.world.unloaded.add(floorCell);for(int i=0;i<8;i++)scaffoldSweep(h,d);
+-            ok(h.r.scaffolds.view(floorSupport.id()).orElseThrow().users().size()==2,"unloaded clearance cannot release old obligations");h.world.unloaded.clear();
+-            for(int i=0;i<8;i++)scaffoldSweep(h,d);
+-            ok(h.r.scaffolds.activeCount()==0&&h.r.scaffolds.nextActive(null).isEmpty()&&h.world.writes==0&&h.world.blocks.get(floorCell).equals("stone"),"automatic cleanup only closes floor obligation, never writes after checkpoint");
+-            ok(d.scaffoldMetrics().progressed()==3&&d.scaffoldMetrics().blocked()>0,"bounded metrics include two releases and closure");
+-        }
+-        pass("budget-one autonomous scaffold creation, real JIT need, crew floor handoff, local unload, temporary retirement, index and checkpoint cleanup");
+-    }
+-    private static SimulationDriver scaffoldDriver(BusinessEconomySuite.H h,Set<UUID> clear,Set<UUID> need){
+-        var site=new CrewWork.WorksitePort(){
+-            public boolean safeWorksite(Person p,BuildAssignments.Token t){return true;}
+-            public boolean safeFloorReplacement(Person p,BuildAssignments.Token t,ScaffoldSupportRegistry.View v,Task task,com.simblocktower.foundation.world.WorldCellsPort.Observation o){return task.spec().target().equals("stone");}
+-        };
+-        return h.r.driver(new SimulationDriver.Ports(s->false,(o,p,d)->RevenueProof.UNKNOWN,(a,n)->false,(p,t)->false),Set.of(Mode.WALK),64,null,0,
+-            new SimulationDriver.CrewPorts(h.world,(w,o)->CellWorkDriver.Access.ALLOW,site,(p,t)->true,1,1,100),
+-            new SimulationDriver.ScaffoldPorts(new ScaffoldLifecycle.Ports(h.world,(w,o)->CellWorkDriver.Access.ALLOW,(s,b)->need.contains(s.id()),(s,b)->clear.contains(s.id()),(s,t)->true),1));
+-    }
+-    private static void scaffoldSweep(BusinessEconomySuite.H h,SimulationDriver d){
+-        long target=h.now(),before=d.scaffoldMetrics().attempts(),deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(10);
+-        for(;;){var r=d.pump(target,100);if(r.state()==SimulationDriver.State.CAUGHT_UP)break;if(r.state()!=SimulationDriver.State.WORKING||System.nanoTime()>deadline)throw new AssertionError("scaffold driver "+r);Thread.yield();}
+-        ok(d.scaffoldMetrics().attempts()-before<=1,"one support per sweep");
+-    }
+     public static void main(String[] args)throws Exception{
+-        Path dir=Files.createTempDirectory("sbt-auto-crew-");try{autonomy(dir);foreignEdit(dir);mixedWork(dir);scaffoldDriver(dir);}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}
++        Path dir=Files.createTempDirectory("sbt-auto-crew-");try{autonomy(dir);foreignEdit(dir);mixedWork(dir);}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}
+         System.out.printf("AUTONOMOUS_CREW_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());
+     }
+ }

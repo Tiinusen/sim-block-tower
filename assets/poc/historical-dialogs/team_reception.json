@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "Reception",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Welcome! What would you like to do?"
+  },
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Ring Bell",
+      "width": 120,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower-reception ring"
+      }
+    },
+    {
+      "label": "Join Tower",
+      "width": 120,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower team join"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Cancel"
+  }
+}

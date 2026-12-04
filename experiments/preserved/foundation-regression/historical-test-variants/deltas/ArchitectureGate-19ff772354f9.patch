@@ -1,0 +1,16 @@
+--- a/ArchitectureGate.java
++++ b/ArchitectureGate.java
+@@ -19,11 +19,11 @@
+             Map.entry("world", Set.of("core", "journal", "application", "resources")),
+             Map.entry("tower", Set.of("core", "journal", "economy", "calendar")), Map.entry("calendar", Set.of("core", "journal")),
+             Map.entry("economy", Set.of("core", "journal")),
+-            Map.entry("construction", Set.of("core", "journal", "world", "tower", "resources", "person", "navigation", "economy")),
++            Map.entry("construction", Set.of("core", "journal", "world", "tower", "resources", "person", "navigation")),
+             Map.entry("navigation", Set.of("core", "journal", "tower")),
+             Map.entry("person", Set.of("core", "journal", "navigation", "tower", "calendar")),
+             Map.entry("lift", Set.of("core", "journal", "navigation", "person", "calendar")),
+-            Map.entry("business", Set.of("core", "journal", "navigation", "person", "calendar", "tower", "economy", "construction", "application", "world")),
++            Map.entry("business", Set.of("core", "journal", "navigation", "person", "calendar", "tower", "economy", "construction", "application")),
+             Map.entry("maintenance", Set.of("core", "journal", "business", "construction", "world", "resources", "economy", "person")),
+             Map.entry("security", Set.of("core", "journal", "business", "application", "economy", "tower", "person", "navigation", "calendar")),
+             Map.entry("progression",Set.of("core","journal","tower")));

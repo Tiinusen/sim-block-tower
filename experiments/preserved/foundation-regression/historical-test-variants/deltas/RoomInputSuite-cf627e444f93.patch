@@ -1,0 +1,33 @@
+--- a/RoomInputSuite.java
++++ b/RoomInputSuite.java
+@@ -296,29 +296,5 @@
+         }
+         pass("explicit continuous actual input authority, exact due bounds, condition, ABA and restart denial; fixture coverage only");
+     }
+-    private static void releaseAndRebind()throws Exception{
+-        try(var h=new BusinessEconomySuite.H(new FoundationSuite.Disk())){
+-            var p=setup(h);var d=h.r.driver(new SimulationDriver.Ports(s->true,QUAL,(x,n)->false,(x,t)->false),Set.of(Mode.WALK),128);
+-            try(var inbox=d.enableOrderedRoomInputs(4)){
+-                var before=inbox.register(p);before.close();before.close();
+-                ok(inbox.metrics().scopes()==0&&inbox.retiredBeforeFactCount()==1&&inbox.tracks(SECTION),"before-first-fact release retains fail-closed marker, not profile");
+-                ok(h.r.world.inputWatchMetrics().scopes()==0,"logical watch freed before first fact");
+-                pump(h,d,100);ok(h.r.roomInputs.lastFact(SECTION).isEmpty()&&h.r.cash.pending(new PendingKey(KEY,0)).isPresent(),"no permissive legacy fallback after pre-fact retirement");
+-                var again=inbox.register(p);ok(inbox.retiredBeforeFactCount()==0&&inbox.metrics().scopes()==1,"explicit registration replaces marker");
+-                ok(again.captureChanged(150)==RoomInputInbox.Offer.QUEUED&&again.pendingSamples()==1,"per-scope queued count");
+-                boolean refused=false;try{again.close();}catch(IllegalStateException expected){refused=true;}
+-                ok(refused&&inbox.tracks(SECTION)&&again.pendingSamples()==1&&inbox.metrics().queued()==1,"runtime close cannot discard captured input");
+-                ok(!again.refresh(),"local pending count blocks refresh");pump(h,d,150);
+-                ok(again.pendingSamples()==0&&h.r.roomInputs.lastFact(SECTION).isPresent(),"count consumed only after install");again.close();
+-                ok(!inbox.tracks(SECTION)&&inbox.retiredBeforeFactCount()==0&&h.r.world.inputWatchMetrics().references()==0,"durable fact covers release without session marker");
+-                pump(h,d,200);ok(h.r.cash.pending(new PendingKey(KEY,1)).isPresent()&&h.r.cash.source(KEY).orElseThrow().earned()==0,"durable fact is not legacy or offscreen authority");
+-                for(int n=0;n<100;n++){var local=inbox.register(p);local.close();}
+-                ok(inbox.metrics().scopes()==0&&inbox.retiredBeforeFactCount()==0&&h.r.world.inputWatchMetrics().scopes()==0,"repeated binding leaves no live references");
+-                var shutdown=inbox.register(p);ok(shutdown.captureChanged(250)==RoomInputInbox.Offer.QUEUED,"pending sample at explicit shutdown");
+-            }
+-            ok(h.r.world.inputWatchMetrics().scopes()==0&&h.r.roomInputs.lastFact(SECTION).orElseThrow().observedVanillaTick()==150,"shutdown discards only uncommitted samples, keeps durable fact");
+-        }
+-        pass("per-scope retirement, pending input refusal, fail-closed pre-fact marker, re-registration and shutdown cleanup");
+-    }
+-    public static void main(String[] args)throws Exception{var dir=Files.createTempDirectory("sbt-room-input");try{actualInputs(dir);driver();logicalWatch();orderedCatchup();orderedInvalidation();changedPartialInput();coverageAuthority();sharedCalendarBoundary();missingResolver();releaseAndRebind();orderedAck(false);orderedAck(true);predecessor();ack(false);ack(true);}finally{try(var files=Files.walk(dir)){for(var f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}}System.out.printf("ROOM_INPUT_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
++    public static void main(String[] args)throws Exception{var dir=Files.createTempDirectory("sbt-room-input");try{actualInputs(dir);driver();logicalWatch();orderedCatchup();orderedInvalidation();changedPartialInput();coverageAuthority();sharedCalendarBoundary();missingResolver();orderedAck(false);orderedAck(true);predecessor();ack(false);ack(true);}finally{try(var files=Files.walk(dir)){for(var f:files.sorted(Comparator.reverseOrder()).toList())Files.delete(f);}}System.out.printf("ROOM_INPUT_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
+ }

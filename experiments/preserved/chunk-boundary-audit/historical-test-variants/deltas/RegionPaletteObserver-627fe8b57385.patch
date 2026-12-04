@@ -1,0 +1,27 @@
+--- a/RegionPaletteObserver.java
++++ b/RegionPaletteObserver.java
+@@ -4,7 +4,6 @@
+ import com.simblocktower.foundation.core.Ids.CellKey;
+ import com.simblocktower.foundation.world.*;
+ import com.simblocktower.neoforge.NeoForgeCellPort;
+-import com.simblocktower.neoforge.StoredRoomReader;
+ import net.minecraft.server.level.ServerLevel;
+ import java.util.*;
+ import java.util.concurrent.atomic.AtomicLong;
+@@ -64,15 +63,7 @@
+         var condition=switch(status){case MATCH->RegionContinuity.BaselineCondition.FUNCTIONAL;case FINGERPRINT_CHANGED->actual?RegionContinuity.BaselineCondition.BLOCKED:null;default->null;};
+         boolean accepted=continuity.capture(before,emptyAfter||actual?condition:null,after);if(accepted)lastObserved=after;return accepted;
+     }
+-    /** Reuse the same interval owner for a freshly acquired complete absent baseline. */
+-    public boolean captureStoredActual(long post,StoredRoomReader.Sample sample){
+-        owner();reset();actualInputMode=true;physicalOnlyMode=true;
+-        if(!sharedEvents||!room.profileIdentity().equals(sample.profileIdentity())||!sample.current(port))return false;
+-        var before=observe(post);var condition=switch(sample.structuralInspection().status()){case MATCH->RegionContinuity.BaselineCondition.FUNCTIONAL;case FINGERPRINT_CHANGED->RegionContinuity.BaselineCondition.BLOCKED;default->null;};
+-        var after=observe(post);boolean accepted=sample.current(port)&&continuity.captureStored(before,condition,after);if(accepted)lastObserved=after;return accepted;
+-    }
+-    public boolean storedBaseline(){owner();return continuity.storedBaseline();}
+-    public RegionContinuity.Status sample(long post){owner();if(watched.isEmpty()&&!continuity.storedBaseline())return continuity.status();
++    public RegionContinuity.Status sample(long post){owner();if(watched.isEmpty())return continuity.status();
+         var observation=observe(post);if(!physicalOnlyMode&&!visibleQueuesEmpty(observation)&&!actualInputMode){continuity.invalidate();watched=Map.of();return continuity.status();}
+         lastObserved=observation;return continuity.sample(observation);
+     }

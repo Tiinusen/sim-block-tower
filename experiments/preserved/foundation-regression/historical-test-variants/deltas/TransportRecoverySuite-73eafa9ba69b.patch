@@ -1,0 +1,41 @@
+--- a/TransportRecoverySuite.java
++++ b/TransportRecoverySuite.java
+@@ -119,37 +119,5 @@
+             ok(!h.r.worksites.busy(b)&&h.r.trips.trip(b).isEmpty()&&h.r.people.require(b).anchor().equals(node(1,1))&&h.r.people.isBuilder(b,tower(1)),"safe abandoned assignment releases reservation, not identity or employment");ok(d.tripRecoveryMetrics().cancellations()==1,"one cancellation recorded");
+         }pass("superseded worksite cancelled only with site and anchor clearance");
+     }
+-    private static void delegatedWakes()throws Exception{
+-        try(var h=new BusinessEconomySuite.H(new FoundationSuite.Disk())){
+-            setup(h,1,Mode.LIFT,2);setup(h,2,Mode.WALK,1);
+-            var stable=new ArrayList<TripCoordinator.Trip>();
+-            for(int i=1;i<=40;i++){create(h,1,i,false);var t=start(h,1,i,1);queue(h,t,1);stable.add(t);}
+-            create(h,1,41,false);var changed=start(h,1,41,2);queue(h,changed,1);disable(h,1,2);
+-            create(h,2,1,false);var walk=start(h,2,1,1);
+-            // Deny carrier motion while retaining valid admission and allowing
+-            // safe withdrawal of the now-invalid waiting route.
+-            var d=driver(h,(p,n)->true,null,(check,a,service,car,affected,custody)->check==Check.CANCEL?Proof.OFFSCREEN:Proof.DENIED);
+-            pump(d,20);
+-            ok(d.delegatedLiftWakes()>=40,"bounded skip covers more than one batch");
+-            ok(d.metrics().tripAttempts()<d.delegatedLiftWakes(),"no separate command per admitted unchanged rider");
+-            ok(h.r.trips.trip(walk.person()).isEmpty()&&h.r.people.require(walk.person()).anchor().equals(walk.destination()),"unrelated walking trip still completes");
+-            ok(h.r.lifts.ticket(changed.person()).isEmpty()&&h.r.trips.trip(changed.person()).filter(changed::equals).isPresent(),"changed route still uses ordinary recovery and withdraws");
+-            for(var t:stable)ok(h.r.lifts.ticket(t.person()).filter(x->x.trip()==t.serial()&&x.leg()==t.index()&&x.state()==TicketState.WAITING).isPresent()&&h.r.trips.trip(t.person()).filter(t::equals).isPresent(),"skip never releases original waiting custody");
+-            long before=d.delegatedLiftWakes();disable(h,1,1);pump(d,21);
+-            ok(d.delegatedLiftWakes()==before,"changed routes are not delegated");
+-            for(var t:stable)ok(h.r.lifts.ticket(t.person()).isEmpty()&&h.r.trips.trip(t.person()).filter(t::equals).isPresent(),"later invalidation is serviced, no stale skip cache");
+-        }
+-        // An unchanged lift leg can still be abandoned by its worksite owner.
+-        try(var h=new BusinessEconomySuite.H(new FoundationSuite.Disk())){
+-            setup(h,1,Mode.LIFT,1);create(h,1,1,true);var b=person(1,1);var cell=new CellKey("world",33,69,1);var section=new Section(id(1800000),tower(1),Kind.ROOM,Policy.STRICT,List.of(new Spec(cell,"stone",List.of())));h.run(()->h.r.builds.planRegister(section));
+-            var loc=new WorksiteBook.SitePort(){public Optional<UUID> candidate(Person p,Task task){return Optional.of(site(1,1));}public boolean clear(Person p,WorksiteBook.Mandate m){return true;}};
+-            h.run(()->h.r.worksites.planAssign(b,tower(1),section.id(),cell,site(1,1),MODES,256,loc));var t=h.r.trips.trip(b).orElseThrow();queue(h,t,1);h.run(()->h.r.builds.planCancelPending(section.id(),tower(1),List.of(cell)));
+-            var crew=new SimulationDriver.CrewPorts(h.world,(w,o)->CellWorkDriver.Access.ALLOW,(p,task)->true,(p,task)->true,1,1,100,loc);var d=driver(h,(p,n)->true,crew,(check,a,service,car,affected,custody)->check==Check.CANCEL?Proof.OFFSCREEN:Proof.DENIED);
+-            pump(d,20);pump(d,21);
+-            ok(d.delegatedLiftWakes()==0&&d.tripRecoveryMetrics().cancellations()==1,"worksite-owned trip uses abandonment check even when route unchanged");
+-            ok(h.r.trips.trip(b).isEmpty()&&h.r.lifts.ticket(b).isEmpty()&&!h.r.worksites.busy(b),"original worksite cancellation and clearance complete");
+-        }
+-        pass("delegated current lift wakes: bounded scans, 40 original tickets, unrelated walk, later changed routes and unchanged worksite abandonment");
+-    }
+-    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-transport-recovery-");try{walking();withdrawal(dir);custody(false);custody(true);for(boolean durable:List.of(false,true))for(boolean replacement:List.of(false,true))fault(durable,replacement);abandon();delegatedWakes();}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("TRANSPORT_RECOVERY_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
++    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-transport-recovery-");try{walking();withdrawal(dir);custody(false);custody(true);for(boolean durable:List.of(false,true))for(boolean replacement:List.of(false,true))fault(durable,replacement);abandon();}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("TRANSPORT_RECOVERY_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
+ }

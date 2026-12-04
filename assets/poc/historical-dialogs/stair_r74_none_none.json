@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:notice",
+  "title": "SimBlockTower · Stairs",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Finished stairs are traversed on foot. Build an adjacent floor shell to extend the route."
+  },
+  "action": {
+    "label": "Close"
+  }
+}

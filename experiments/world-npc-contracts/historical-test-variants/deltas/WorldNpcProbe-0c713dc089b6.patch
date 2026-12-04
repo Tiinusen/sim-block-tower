@@ -1,0 +1,149 @@
+--- a/WorldNpcProbe.java
++++ b/WorldNpcProbe.java
+@@ -81,14 +81,6 @@
+     private A3NativeScaffoldSuite nativeScaffoldSuite;
+     private A3SharedScaffoldSuite sharedScaffoldSuite;
+     private A3JustInTimeScaffoldSuite justInTimeScaffoldSuite;
+-    private A3FloorTakeoverSuite floorTakeoverSuite;
+-    private A3MilestoneG2BatchSuite milestoneG2BatchSuite;
+-    private A3PhysicalLiftSuite physicalLiftSuite;
+-    private A3LiftFleetPilotSuite liftFleetPilotSuite;
+-    private A3ThreeLaneShaftSuite threeLaneSuite;
+-    private int autoWorldTicks;
+-    private boolean autoSuiteAttempted;
+-
+ 
+     public WorldNpcProbe(IEventBus bus, ModContainer ignored) {
+         A3NativeScaffoldBlocks.register(bus);
+@@ -127,8 +119,6 @@
+                 .then(Commands.literal("persistent_queue_suite").executes(c -> persistentQueueSuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("travel_authority_suite").executes(c -> travelAuthoritySuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("test").executes(c -> latestAutomaticSuite(c.getSource().getPlayerOrException())))
+-                .then(Commands.literal("bank_two_car_suite").executes(c -> liftFleetPilotSuite(c.getSource().getPlayerOrException())))
+-                .then(Commands.literal("three_lane_shaft_suite").executes(c -> threeLaneShaftSuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("queue_handoff_suite").executes(c -> queueHandoffSuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("shaft_prerequisite_suite").executes(c -> shaftPrerequisiteSuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("shaft_landing_suite").executes(c -> shaftLandingSuite(c.getSource().getPlayerOrException())))
+@@ -136,7 +126,6 @@
+                 .then(Commands.literal("native_scaffold_batch").executes(c -> nativeScaffoldBatch(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("shared_scaffold_suite").executes(c -> sharedScaffoldSuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("lazy_scaffold_suite").executes(c -> justInTimeScaffoldSuite(c.getSource().getPlayerOrException())))
+-                .then(Commands.literal("floor_takeover_suite").executes(c -> floorTakeoverSuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("npc_arm").executes(c -> npcArm(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("npc_check").executes(c -> npcCheck(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("drops").executes(c -> drops(c.getSource().getPlayerOrException())))
+@@ -432,60 +421,7 @@
+     /** Stable player-facing command. For each A3 release, only this delegation changes. */
+     /** One stable user command, versioned implementation behind it. */
+     private int latestAutomaticSuite(ServerPlayer p) {
+-        return threeLaneShaftSuite(p);
+-    }
+-    /** G2 TL0-TL9 + PX10-PX20: shared UP/DOWN/DOCK shaft, three PoC profiles. */
+-    private int threeLaneShaftSuite(ServerPlayer p) {
+-        if(threeLaneSuite != null || liftFleetPilotSuite != null || physicalLiftSuite != null ||
+-           milestoneG2BatchSuite != null || floorTakeoverSuite != null ||
+-           justInTimeScaffoldSuite != null || sharedScaffoldSuite != null ||
+-           nativeScaffoldSuite != null || navSuite != null || (run != null && !run.completed)) {
+-            say(p,"A3: Annan testsvit aktiv.");return 0;
+-        }
+-        threeLaneSuite=A3ThreeLaneShaftSuite.start(p);
+-        return threeLaneSuite==null?0:1;
+-    }
+-    /** G2 BF0-BF7, two physical cabins and three actual station floors. */
+-    private int liftFleetPilotSuite(ServerPlayer p) {
+-        if(liftFleetPilotSuite != null || physicalLiftSuite != null || milestoneG2BatchSuite != null ||
+-           floorTakeoverSuite != null || justInTimeScaffoldSuite != null || sharedScaffoldSuite != null ||
+-           nativeScaffoldSuite != null || navSuite != null || (run != null && !run.completed)) {
+-            say(p,"A3: Annan testsvit aktiv. Avsluta den forst.");return 0;
+-        }
+-        liftFleetPilotSuite=A3LiftFleetPilotSuite.start(p);
+-        return liftFleetPilotSuite==null?0:1;
+-    }
+-    private int physicalLiftSuite(ServerPlayer p) {
+-        if(physicalLiftSuite != null || milestoneG2BatchSuite != null || floorTakeoverSuite != null ||
+-            justInTimeScaffoldSuite != null || sharedScaffoldSuite != null ||
+-            nativeScaffoldSuite != null || navSuite != null || (run != null && !run.completed)) {
+-            say(p,"A3: Annan testsvit aktiv. Avsluta den forst.");return 0;
+-        }
+-        physicalLiftSuite=A3PhysicalLiftSuite.start(p);
+-        return physicalLiftSuite==null?0:1;
+-    }
+-    private int milestoneG2BatchSuite(ServerPlayer p) {
+-        if(physicalLiftSuite != null || milestoneG2BatchSuite != null || floorTakeoverSuite != null ||
+-            justInTimeScaffoldSuite != null || sharedScaffoldSuite != null ||
+-            nativeScaffoldSuite != null || navSuite != null ||
+-            (run != null && !run.completed)) {
+-            say(p,"A3: En annan testserie ar aktiv.");return 0;
+-        }
+-        milestoneG2BatchSuite=A3MilestoneG2BatchSuite.start(p);
+-        return milestoneG2BatchSuite==null?0:1;
+-    }
+-    private int floorTakeoverSuite(ServerPlayer p) {
+-        if(floorTakeoverSuite!=null || justInTimeScaffoldSuite!=null || sharedScaffoldSuite!=null ||
+-           nativeScaffoldSuite!=null || scaffoldRouteSuite!=null || shaftPrerequisiteSuite!=null ||
+-           shaftLandingSuite!=null || queueHandoffSuite!=null || navSuite!=null ||
+-           (run!=null&&!run.completed) || worksiteSuite!=null || crowdSuite!=null ||
+-           trafficDifferentialSuite!=null || routeAuthoritySuite!=null || routeReadinessSuite!=null ||
+-           routeIntegrationSuite!=null || doorDifferentialSuite!=null || arrivalPrecisionSuite!=null ||
+-           persistentQueueSuite!=null || travelAuthoritySuite!=null) {
+-            say(p,"A3: En annan testserie ar aktiv.");return 0;
+-        }
+-        floorTakeoverSuite=A3FloorTakeoverSuite.start(p);
+-        return floorTakeoverSuite==null?0:1;
++        return justInTimeScaffoldSuite(p);
+     }
+ 
+     private int justInTimeScaffoldSuite(ServerPlayer p) {
+@@ -1102,25 +1038,6 @@
+ 
+     @SubscribeEvent
+     public void onTick(ServerTickEvent.Post event) {
+-        // World entry is the beginning of the countdown. One automatic run per
+-        // integrated-server session, never in multiplayer/dedicated or nonflat worlds.
+-        if(!autoSuiteAttempted){
+-            var server=event.getServer();
+-            if(server.isSingleplayer() && server.getPlayerList().getPlayers().size()==1){
+-                ServerPlayer player=server.getPlayerList().getPlayers().get(0);
+-                String generator=player.level().getChunkSource().getGenerator().getClass().getSimpleName();
+-                if(player.isCreative() && generator.toLowerCase(java.util.Locale.ROOT).contains("flat")){
+-                    autoWorldTicks++;
+-                    if(autoWorldTicks==100){
+-                        autoSuiteAttempted=true;
+-                        player.sendSystemMessage(Component.literal(
+-                            "A3: Testsviten startar automatiskt om 5 sekunder (10 sek efter varldsstart)."));
+-                        // First fixture visible at tick 100; first test delayed to tick 200.
+-                        threeLaneShaftSuite(player);
+-                    }
+-                }else autoWorldTicks=0;
+-            }else autoWorldTicks=0;
+-        }
+         if (worksiteSuite != null) {
+             worksiteSuite.tick();
+             if (worksiteSuite.finished()) worksiteSuite = null;
+@@ -1184,26 +1101,6 @@
+         if (justInTimeScaffoldSuite != null) {
+             justInTimeScaffoldSuite.tick();
+             if (justInTimeScaffoldSuite.finished())justInTimeScaffoldSuite=null;
+-        }
+-        if (floorTakeoverSuite != null) {
+-            floorTakeoverSuite.tick();
+-            if (floorTakeoverSuite.finished()) floorTakeoverSuite = null;
+-        }
+-        if (milestoneG2BatchSuite != null) {
+-            milestoneG2BatchSuite.tick();
+-            if (milestoneG2BatchSuite.finished()) milestoneG2BatchSuite = null;
+-        }
+-        if (physicalLiftSuite != null) {
+-            physicalLiftSuite.tick();
+-            if (physicalLiftSuite.finished()) physicalLiftSuite = null;
+-        }
+-        if (threeLaneSuite != null) {
+-            threeLaneSuite.tick();
+-            if (threeLaneSuite.finished()) threeLaneSuite = null;
+-        }
+-        if (liftFleetPilotSuite != null) {
+-            liftFleetPilotSuite.tick();
+-            if (liftFleetPilotSuite.finished()) liftFleetPilotSuite = null;
+         }
+         if (scaffoldRouteSuite != null) {
+             scaffoldRouteSuite.tick();

@@ -1,0 +1,11 @@
+--- a/TransportProbe.java
++++ b/TransportProbe.java
+@@ -269,7 +269,7 @@
+     private boolean playerRide(){var root=rt.root;var c=root.lifts.car(SECOND).orElseThrow();var ticket=root.lifts.ticket(player.getUUID()).orElse(null);
+         if(ticket!=null&&ticket.state()==TicketState.RIDING){require(ticket.car().equals(SECOND),"player did not board restored car");if(!playerRiding){playerRiding=true;log("PLAYER_BOARD",bodySample(player)+"; ticket="+ticket);}}
+         if(c.phase()==Phase.MOVING&&c.direction()==Direction.DOWN&&playerRiding){if(playerMove==null)playerMove=c;else require(playerMove.equals(c),"player moving revision changed");}
+-        if(age%40==0){var box=player.getBoundingBox();boolean free=level.noCollision(player,box);boolean belowCollision=!level.noCollision(player,new net.minecraft.world.phys.AABB(box.minX,box.minY-.01,box.minZ,box.maxX,box.maxY-.01,box.maxZ));log("PLAYER_SAMPLE",bodySample(player)+"; clear="+free+"; downwardCollision="+belowCollision+"; ticket="+ticket+"; car="+c);}
++        if(age%40==0)log("PLAYER_SAMPLE",bodySample(player)+"; ticket="+ticket+"; car="+c);
+         if(ticket!=null||!playerRiding||c.phase()!=Phase.IDLE||player.isNoGravity())return false;
+         require(restoreObserved&&playerMove!=null&&player.onGround()&&station(a).egress().stream().anyMatch(k->at(player,k)),"player not physically at destination");
+         int count=0;var pose=new Pose(service.station(playerMove.station()).height(),8);while(true){var n=CabinGeometry.next(service,playerMove,pose);if(n.isEmpty())break;var op=CabinGeometry.stepId(SECOND,playerMove.revision(),pose);require(root.world.group(op).filter(g->g.phase()==WorldMutationGateway.Phase.VERIFIED).isPresent(),"missing player original");log("PLAYER_STEP","op="+op.value()+"; from="+pose+"; to="+n.get());count++;pose=n.get();}

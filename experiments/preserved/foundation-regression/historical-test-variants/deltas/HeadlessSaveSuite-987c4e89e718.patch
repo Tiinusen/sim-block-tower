@@ -1,0 +1,40 @@
+--- a/HeadlessSaveSuite.java
++++ b/HeadlessSaveSuite.java
+@@ -80,36 +80,13 @@
+         try(var save=new HeadlessSave(dir,SAVE)){ok(save.activePath().equals(old),"corrupt candidate never published");}
+         retained(dir);pass("corrupt candidate rejected before pointer replacement");
+     }
+-    private static SimulationRoot nativeRoot(Path path,UUID save,Optional<SaveIdentity.WorldBoundary> boundary,boolean fresh)throws IOException{
+-        return new SimulationRoot(new FileJournal(path),java.util.random.RandomGenerator.getDefault(),null,new SaveIdentity.WorldStartup(save,boundary,fresh));
+-    }
+-    private static void nativeBoundary(Path base)throws Exception{
+-        var path=base.resolve("native.journal");SaveIdentity.WorldBoundary boundary;
+-        try(var r=nativeRoot(path,SAVE,Optional.empty(),true)){
+-            ok(r.saveIdentity.matchedStartupBoundary().isEmpty(),"fresh save no authority");var lane=r.enableRuntime(16);
+-            ok(lane.sealWorldAfterDrain(r.saveIdentity,"a".repeat(64)).isEmpty(),"cannot seal during gameplay");lane.cancelQueuedForShutdown();
+-            var ticket=lane.sealWorldAfterDrain(r.saveIdentity,"a".repeat(64)).orElseThrow();ok(lane.submit(()->Transition.of(true)).isEmpty(),"no gameplay after stop");
+-            long until=System.nanoTime()+TimeUnit.SECONDS.toNanos(10);while(!lane.idle()){lane.pump();if(System.nanoTime()>until)throw new AssertionError("seal deadline");Thread.sleep(1);}
+-            boundary=ticket.value();ok(lane.sealWorldAfterDrain(r.saveIdentity,"b".repeat(64)).isEmpty(),"one final seal");
+-        }
+-        try(var store=new FileJournal(path)){var tx=store.readAll().getLast();ok(tx.sequence()==boundary.sequence()&&tx.events().size()==1&&tx.events().getFirst().kind().equals("save.world.seal.v1"),"seal exact final sequence");}
+-        var copy=base.resolve("native-copy.journal");Files.copy(path,copy);
+-        try(var r=nativeRoot(copy,SAVE,Optional.of(boundary),false)){ok(r.saveIdentity.matchedStartupBoundary().orElseThrow().equals(boundary),"exact native marker matches");}
+-        try(var r=nativeRoot(copy,SAVE,Optional.of(boundary),false)){ok(r.saveIdentity.matchedStartupBoundary().isEmpty(),"consumed marker never reused");}
+-        reject(()->{try(var ignored=nativeRoot(path,new UUID(710,999),Optional.empty(),false)){ }},"wrong native identity");
+-        reject(()->{try(var ignored=nativeRoot(path,SAVE,Optional.empty(),true)){ }},"missing marker cannot claim old journal");
+-        reject(()->{try(var ignored=nativeRoot(base.resolve("empty-native.journal"),SAVE,Optional.of(boundary),false)){ }},"native marker cannot claim empty journal");
+-        var legacy=base.resolve("legacy.journal");try(var ignored=new SimulationRoot(new FileJournal(legacy))){}
+-        reject(()->{try(var ignored=nativeRoot(legacy,SAVE,Optional.empty(),true)){ }},"legacy journal needs explicit migration");
+-        pass("native save identity, exact final ACK seal, one-use boundary and wrong/missing identity refusal");
+-    }
+     public static void main(String[] args)throws Exception{
+         if(args.length>0&&args[0].equals("child")){child(Path.of(args[1]),HeadlessSave.Stage.valueOf(args[2]));return;}
+         Path dir=Files.createTempDirectory("sbt-cutover-");
+         try{
+             for(var stage:HeadlessSave.Stage.values())actualProcessAbort(dir.resolve(stage.name()),stage);
+             pass("three actual child JVM terminations before/after pointer publish; retained state, no resurrection, retry");
+-            rejectedSelection(dir);corruptedCandidate(dir.resolve("corrupt"));nativeBoundary(dir);
++            rejectedSelection(dir);corruptedCandidate(dir.resolve("corrupt"));
+         }finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}
+         System.out.printf("HEADLESS_SAVE_JVM_PASS %d checks / %d groups%n",checks,groups);
+     }

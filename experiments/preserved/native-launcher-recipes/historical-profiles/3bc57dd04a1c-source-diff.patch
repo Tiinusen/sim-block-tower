@@ -1,0 +1,43 @@
+--- ZG/src/main/java/com/simblocktower/transportprobe/TransportInputStress.java
++++ ZH/src/main/java/com/simblocktower/transportprobe/TransportInputStress.java
+@@ -19,13 +19,18 @@
+ public final class TransportInputStress {
+     private static final Path OUTPUT=Path.of("sbt-k3-evidence","player-input.tsv");
+     private static final Set<String> seen=new HashSet<>();
+-    private static boolean active;private static int ticks;
++    private static boolean active,clientStarted;private static int ticks;
+     private TransportInputStress(){}
+     private static KeyMapping[] keys(Minecraft mc){var o=mc.options;return new KeyMapping[]{o.keyUp,o.keyDown,o.keyLeft,o.keyRight,o.keyJump,o.keyShift,o.keySprint};}
+     private static void clear(Minecraft mc){for(var key:keys(mc))key.setDown(false);}
+     @SubscribeEvent public static void pre(ClientTickEvent.Pre e){
+-        if(!Boolean.getBoolean("sbt.test.transport"))return;
+-        PlayerCarrierClient.install();var mc=Minecraft.getInstance();var p=mc.player;
++        var scenario=TransportScenario.current();
++        if(!scenario.playerCarrier())return;
++        // Install before any carrier frame in *both* carrier scenarios. Stress
++        // is separate and already accepted in the historical transport suite.
++        if(!clientStarted){PlayerCarrierClient.install();clientStarted=true;System.out.println("SBT_TEST_CLIENT_READY mode="+scenario);}
++        if(!scenario.keyboardStress())return;
++        var mc=Minecraft.getInstance();var p=mc.player;
+         if(p==null||!p.isNoGravity()||!Files.isRegularFile(Path.of("k3-session.claimed"))){if(active){clear(mc);active=false;}return;}
+         if(!active){ticks=0;seen.clear();active=true;}
+         clear(mc);var k=keys(mc);int pattern=(ticks++/3)%7;k[pattern].setDown(true);if(pattern==6)k[0].setDown(true);
+--- ZG/src/main/java/com/simblocktower/transportprobe/TransportProbe.java
++++ ZH/src/main/java/com/simblocktower/transportprobe/TransportProbe.java
+@@ -52,12 +52,10 @@
+     private static final UUID SERVICE=id(4),CAR=id(5),PERSON=id(12),SECOND=id(6),BUILDER=id(41);
+     private static final LiftFleet.AccessPolicy BOTH=new LiftFleet.AccessPolicy(){public boolean allowed(Person p,Service s){return true;}public boolean allowedPlayer(UUID p,Service s){return true;}};
+     private record Step(String label,BooleanSupplier run){}
+-    // This candidate exercises only the previously unrun scaffold scenarios.
+-    // The full composition remains an explicitly selected local regression.
+-    private final boolean transportScenario=Boolean.getBoolean("sbt.test.transport");
+-    // Legacy scoped model regressions explicitly supply sbt.test.transport.
+-    // The Windows candidate defaults to the new capacity scenario only.
+-    private final boolean capacityScenario=System.getProperty("sbt.test.transport")==null||Boolean.getBoolean("sbt.test.capacity");
++    // Server and physical client must select exactly the same scenario.
++    private final TransportScenario scenario=TransportScenario.current();
++    private final boolean transportScenario=scenario==TransportScenario.TRANSPORT;
++    private final boolean capacityScenario=scenario==TransportScenario.CAPACITY;
+     private CapacityScenario capacity;
+     private record ExitObservation(long ticket,long revision,CellKey cell,String body){}
+     private ExitObservation playerExit;

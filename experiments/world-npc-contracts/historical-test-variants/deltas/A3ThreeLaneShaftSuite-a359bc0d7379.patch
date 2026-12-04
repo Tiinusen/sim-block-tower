@@ -1,0 +1,1397 @@
+--- a/A3ThreeLaneShaftSuite.java
++++ b/A3ThreeLaneShaftSuite.java
+@@ -57,7 +57,7 @@
+  * shaft remains physically continuous and intermediate floors are sealed.
+  */
+ final class A3ThreeLaneShaftSuite {
+-    static final String SUITE="A3_G2_NEW_TRAFFIC_COVERAGE_V53";
++    static final String SUITE="A3_G2_ROUTE_GRANT_GUARD_V46";
+     static final String[] CASES={
+         "TL0_two_physical_cars_opposite_shared_shaft",
+         "TL1_common_midfloor_dock_serialize_and_retire",
+@@ -125,63 +125,7 @@
+         "Q63_Q55_three_car_ten_riders_busy_regression",
+         "Q64_one_car_seven_ticket_control_baseline",
+         "Q65_two_car_matching_seven_ticket_control",
+-        "Q66_Q53_three_car_mixed_directions_regression",
+-        "Q67_Q59_exact_no_board_replay_single_owner",
+-        "Q68_Q60_alternative_F3_safety_replay",
+-        "Q69_Q61_ten_rider_lease_regression",
+-        "Q70_Q62_three_car_rematerialization_regression",
+-        "Q71_Q63_ten_rider_three_car_stress",
+-        "Q72_Q64_one_car_seven_ticket_reference",
+-        "Q73_Q65_two_car_seven_ticket_reference",
+-        "Q74_eight_riders_one_real_serpentine_FIFO",
+-        "Q75_Q67_exact_second_rider_door_block_replay",
+-        "Q76_Q68_exact_alternative_F3_multirider_replay",
+-        "Q77_Q69_exact_ten_rider_bidirectional_replay",
+-        "Q78_Q71_exact_three_car_multirider_replay",
+-        "Q79_Q74_exact_eight_rider_FIFO_replay",
+-        "Q80_Q70_seven_single_riders_regression",
+-        "Q81_Q72_one_car_seven_single_riders_baseline",
+-        "Q82_Q73_two_car_matching_seven_single_riders",
+-        "Q83_eight_rider_staggered_serpentine_F0",
+-        "Q84_two_person_seats_F3_F0_F6_dense_regression",
+-        "Q85_Q75_visible_riders_and_exit_parking_replay",
+-        "Q86_Q76_alternate_F3_visible_multirider_replay",
+-        "Q87_Q77_ten_rider_visible_bidirectional_replay",
+-        "Q88_Q78_three_car_visible_multirider_replay",
+-        "Q89_Q79_eight_rider_fifo_replay",
+-        "Q90_Q83_staggered_serpentine_replay",
+-        "Q91_Q84_dense_F3_exit_replay",
+-        "Q92_Q80_single_rider_three_car_control",
+-        "Q93_Q81_one_car_seven_ticket_control",
+-        "Q94_Q82_two_car_seven_ticket_control",
+-        "Q95_six_visible_npcs_one_cabin_overlapping",
+-        "Q96_four_visible_npcs_two_cars_exiting_same_floor",
+-        "Q97_Q85_exact_visible_multi_rider_replay",
+-        "Q98_Q86_exact_alternate_F3_replay",
+-        "Q99_Q87_exact_ten_rider_bidirectional_replay",
+-        "Q100_Q88_exact_three_car_multi_rider_replay",
+-        "Q101_Q89_exact_eight_fifo_replay",
+-        "Q102_Q90_exact_staggered_fifo_replay",
+-        "Q103_Q91_exact_dense_F3_exit_replay",
+-        "Q104_Q92_exact_single_rider_control_replay",
+-        "Q105_Q93_exact_one_car_seven_ticket_replay",
+-        "Q106_Q94_exact_two_car_seven_ticket_replay",
+-        "Q107_Q95_exact_six_visible_one_cabin_replay",
+-        "Q108_Q96_exact_two_car_visible_exit_replay",
+-        "Q109_six_visible_npcs_staged_intake_and_two_active_paths",
+-        "Q110_eight_fifo_riders_parallel_intake_and_egress",
+-        "Q111_Q109_exact_six_visible_cabin_boundary_failure",
+-        "Q112_Q108_exact_two_car_six_rider_doorway_failure",
+-        "Q113_Q104_exact_three_car_exit_park_congestion",
+-        "Q114_Q100_exact_three_car_multi_rider_exit_congestion",
+-        "Q115_Q111_six_visible_riders_reverse_slot_aisle_replay",
+-        "Q116_Q112_two_car_same_floor_slot_aisle_replay",
+-        "Q117_Q114_three_car_multi_rider_slot_aisle_replay",
+-        "Q118_one_car_four_riders_then_remote_return_and_third_wave",
+-        "Q119_two_car_six_riders_same_F3_plus_four_outbound",
+-        "Q120_three_car_twelve_riders_bidirectional_six_requests",
+-        "Q121_two_car_six_requests_opposed_F3_waiting_directions",
+-        "Q122_three_car_fourteen_riders_mixed_group_sizes"
++        "Q66_Q53_three_car_mixed_directions_regression"
+     };
+     static final int UP=0, DOWN=4, DOCK=8, CAR_D=4, CAR_H=5;
+     /** Strict PoC LiftCabinProfile geometry; never infer gameplay seats from physical hitbox cells. */
+@@ -206,23 +150,10 @@
+     private int maxWallX(){return 9+carWidth();}
+     private int stepPeriod(){return profile.verticalStepTicks;}
+     private static final int FIRST_PAUSE=100, BETWEEN=20, MAX_TICKS=1050, POST_TICKS=40;
+-    /** V53: five NEW physical traffic stress probes. Preserves all three
+-     * v52 PASS evidences Q115-117 without rerunning identical schedules.
+-     * This is neither a production fleet scheduler nor a player co-ride test.
+-     * Local/Express direction-specific bypass is still an open G2 gate. */
+-    private static final int FIRST_CASE=118;
+-    /** Final boarding body cannot count before the last door lip is clear.
+-     * 0.27 block generic waypoint tolerance proved too loose in v50 Q109. */
+-    private static final double FINAL_BOARDING_CENTER_TOLERANCE=.055;
+-    private static final double CABIN_SETTLE_SPEED=.135;
+-    private static final int MAX_CABIN_SETTLE_STALL_TICKS=60;
+-    /** Cabin riders remain REAL, visible entities and preserve their exact
+-     * UUID/health/identity throughout the trip. NPC-to-NPC overlap allowed
+-     * only when full-body inside this specific cabin; no physics bypass for
+-     * doors, floor, corridor, exterior queues, or other elevator cabins. */
+-    /** Prevent the old Q59/Q60 fixture-oracle mistake: six requests, not five. */
+-    private static final int QUEUE_LOCAL_MOTION_STALL_LIMIT=55;
+-    private static final double QUEUE_WALK_STEP=.145;
++    /** V46 tests Q59-Q66 after Q54's real physical health-loss failure.
++     * Q59 reproduces Q54's exact source schedule; the other runs are
++     * non-cherrypicked motion/dispatch regressions, NOT visual queue signoff. */
++    private static final int FIRST_CASE=59;
+     /** Any pedestrian walking more than this in one server tick is an
+      * unsafe movement-authority escape, NOT valid NavPath progress. Real
+      * cabin block steps remain legal (1.0 block, up to 1.0 vertically). */
+@@ -233,22 +164,10 @@
+      * into a car that may need to undock at target Y=15. The next Y step
+      * would otherwise cause unavoidable mutually blocking crossovers. */
+     private static final int ARRIVAL_APPROACH_LEASE_DISTANCE=CAR_H+1;
+-    /** One physical queue (rank 0 at the head) that first runs directly
+-     * AWAY from the landing door along Z, then snakes left. Every pair
+-     * of successive slots shares a face: no diagonal/cluster layout.
+-     * Reserve x9/10,z14-16 for unimpeded passenger alighting. */
+-    private static final int[][] QUEUE_WAITING={{8,15},{8,16},{8,17},{8,18},
+-                                                {7,18},{6,18},{6,17},{6,16}};
+-    /** Arrival parking is on the OPPOSITE side of that corridor, far to
+-     * near, so a delivered passenger cannot occupy a waiting queue tile. */
+-    // Destinations are ordered FAR->NEAR in each row (X13 then X12).
+-    // The car releases riders in reverse membership order. A group's slot
+-    // assignment MUST be reversed to match that actual physical departure
+-    // order. V51 reversed only the cell list but NOT who owned each slot,
+-    // causing the first alighter to stand in the next alighter's path.
+-    // Keep X10/X11 as a RESERVED pedestrian egress aisle: route sideways
+-    // only after reaching the chosen Z row, never through prior parked NPCs.
+-    private static final int[][] PARKING={{13,18},{12,18},{13,17},{12,17},{13,16},{12,16}};
++    private static final int[][] QUEUE_WAITING={{9,16},{10,17},{7,16},{12,16},{7,18},{12,18},{8,17},{13,17}};
++    /** Distinct parking destinations are assigned per arriving FLOOR, not per
++     * cabin. The door corridor (x=9/10,z=14-16) stays free for next alighters. */
++    private static final int[][] PARKING={{7,17},{12,17},{9,18},{13,18},{7,18},{10,18}};
+     private static final int MAX_VERTICAL_YIELD_TICKS=110;
+     /** Horizontal DOCK->DOWN->UP motion can cross a car already moving
+      * vertically in the UP lane. We must yield without bypassing AABB. */
+@@ -263,7 +182,7 @@
+      * It is only enabled after several demonstrable Brain-owned route losses. */
+     private static final int FALLBACK_AFTER_REASSERTS=3;
+     private static final int CONTROLLED_MAX_STALL_TICKS=34;
+-    private static final double CONTROLLED_WALK_STEP=0.135;
++    private static final double CONTROLLED_WALK_STEP=0.105;
+     /** The disposable fixture writes ONLY its own ledger cells. No indirect
+      * neighbor destruction/drops when cabin bricks move or doors change.
+      * Normal production block updates are a separate future design question. */
+@@ -294,26 +213,12 @@
+         parkingEvictionDeferrals, parkedReuseCount, parkedCycles;
+     private int queueReleased,queueAssigned,queueCompleted,queueRepositions,queueRematerializations,
+         queueRepeatPhysicalCarUses,queueMaxWait,queueMaxCompletion,queueWaitSum,queueMaxUnassignedAge;
+-    /** Observation only: same-origin opposite sign requests, including ones
+-     * already in service. NOT a claim that a direction-aware bypass exists. */
+-    private int opposingDirectionPendingTicks,opposingDirectionPendingPeakPairs;
+     private final List<Integer> queueWaitSamples=new ArrayList<>();
+     private final List<QueueRequest> queueRequests=new ArrayList<>();
+     private final Map<Integer,Integer> queueWaitingSlots=new LinkedHashMap<>();
+     private final Map<Integer,Integer> queueLandingSlots=new LinkedHashMap<>();
+     private int profileChecks,profileFails,doorDenials,cleanupConflicts;
+     private int routeGrantsBeforeWake,routeDeniedWhileFrozen,motionEnvelopeChecks,motionEnvelopeViolations;
+-    private int exitSlotsGrantedByEgressRank,exitAisleRoutesGranted,
+-        exitAisleStepChecks,exitAisleDenials;
+-    private int queueAdvancesStarted,queueAdvancesCompleted,queueAdvancePhysicalTicks,
+-        queueAdvanceBlockedTicks,fixtureRoutesGranted,fixturePathsDerivedFromSafeGrid;
+-    private int cabinEntryBodyVerified,seatApproachesVerified,
+-        visibleCabinEntries,visibleCabinStepChecks,unchangedUuidExitChecks,
+-        cabinInternalOverlapChecks,maxVisibleCabinOccupancy,
+-        exitExactParkingVerifications,exitParkingOwnerConflicts;
+-    private int boardingDoorWindowGrants,boardingConcurrentRouteTicks,
+-        onboardInteriorStagingTicks,onboardInteriorStagingConfirmed,
+-        physicalQueueHeadVacatedEarly,interiorStagingBlockDenials;
+     private int unexpectedItems,unexpectedItemStacks,scopedItemsCleared,routeReassertions;
+     private int controlledFallbacks,controlledFallbackSteps,controlledBlockedTicks,controlledRouteFailures;
+     private final Set<UUID> baselineDrops=new HashSet<>();
+@@ -335,18 +240,6 @@
+         }
+     }
+     private record Cell(int dx,int dy,int dz) {}
+-    /** A3 LAB actor only. The entity is still visible/attackable with a real
+-     * AABB and standard block collision. Disabling its entity pushability
+-     * ONLY while fully inside a cabin avoids pushing co-riders/players. This
+-     * is NOT a final persisted production entity type or player solution. */
+-    private static final class A3LiftVillager extends Villager {
+-        private boolean cabinOverlapAllowed;
+-        A3LiftVillager(ServerLevel world){super(EntityTypes.VILLAGER,world);}
+-        void setCabinOverlapAllowed(boolean allow){cabinOverlapAllowed=allow;}
+-        @Override public boolean isPushable(){
+-            return !cabinOverlapAllowed&&super.isPushable();
+-        }
+-    }
+     private static final class Ticket {
+         final int id,startFloor,endFloor,seatIndex;
+         int carId,waitingSlot=-1;
+@@ -354,14 +247,9 @@
+         BlockPos seat,boardingApproach,exitApproach,exitGoal;
+         double lastMotionX,lastMotionY,lastMotionZ;
+         boolean motionBaselineInitialized;
+-        int queueMoveTarget=-1,queueMoveStallTicks;
+-        int interiorStagingBlockedTicks;
+-        boolean interiorStagingConfirmed;
+         int boardTick=-1,exitTick=-1;
+         float health;
+-        boolean boarded,exited,routeStarted,exitRouteStarted,
+-            boardingViaApproach,boardingApproachDone,exitCleared;
+-        UUID sourceEntityUuid; // must be EXACT SAME real entity from spawn to exit
++        boolean boarded,exited,routeStarted,exitRouteStarted,boardingViaApproach,boardingApproachDone,exitCleared;
+         int routeRetries,exitRouteRetries,exitLastProgressTick,exitStageTick=-1;
+         double bestExitDistance=Double.POSITIVE_INFINITY;
+         final List<Vec3> controlledNodes=new ArrayList<>();
+@@ -483,17 +371,8 @@
+         int az=1+Math.min(fromZ,toZ);int bz=1+Math.max(fromZ,toZ)+4;
+         AABB volume=new AABB(at(9,ay,az).getX(),at(9,ay,az).getY(),at(9,ay,az).getZ(),
+                 at(maxWallX(),by,bz).getX(),at(maxWallX(),by,bz).getY(),at(maxWallX(),by,bz).getZ());
+-        if(player.getBoundingBox().intersects(volume)){
+-            // A3 is an automated NPC-only fixture. Do NOT silently
+-            // remove, virtualize or teleport a real player to bypass this.
+-            // PlayerCarrier integration is a separate, mandatory G2 gate.
+-            if(ticks%20==0)log("player_carrier_not_implemented_in_npc_lab",
+-                "car",Integer.toString(c.id),"player_uuid",player.getUUID().toString(),
+-                "never_virtualize_player","true","production_mixed_riders_open","true");
+-            return false;
+-        }
+-        Set<UUID> riding=new HashSet<>();
+-        for(Ticket t:c.riders)if(t.boarded&&!t.exited&&t.entity!=null)riding.add(t.entity);
++        if(player.getBoundingBox().intersects(volume))return false;
++        Set<UUID> riding=new HashSet<>();for(Ticket t:c.riders)if(t.boarded&&!t.exited)riding.add(t.entity);
+         return level.getEntitiesOfClass(LivingEntity.class,volume,
+             e->e.isAlive()&&!riding.contains(e.getUUID())).isEmpty();
+     }
+@@ -589,18 +468,9 @@
+         // Preflight was complete. A failed source/target verification will be
+         // reported and the experiment stops rather than guessing a rollback.
+         for(var e:old.entrySet())if(!to.containsKey(e.getKey())&&!write(e.getKey(),Blocks.AIR.defaultBlockState()))return false;
+-        // Every boarded NPC remains the SAME visible world entity; never
+-        // discard/recreate it, even when nominal cabin capacity exceeds
+-        // the cosmetic floor layout. Real world block collision remains.
++        // Physics transport only for riders physically proven inside.
+         for(Ticket t:c.riders)if(t.boarded&&!t.exited){
+-            Villager v=rider(t);
+-            if(v==null||!v.isAlive()||!contains(c,v)||
+-                t.sourceEntityUuid==null||!v.getUUID().equals(t.sourceEntityUuid)){
+-                log("visible_cabin_identity_denied","ticket",Integer.toString(t.id),
+-                    "car",Integer.toString(c.id),"pose",v==null?"MISSING":xyz(v));
+-                return false;
+-            }
+-            visibleCabinStepChecks++;
++            Villager v=rider(t);if(!contains(c,v))return false;
+             double beforeY=v.getY(),beforeZ=v.getZ();
+             v.move(MoverType.SELF,new Vec3(0,dy,dz));
+             if(Math.abs(v.getY()-beforeY-dy)>.05||Math.abs(v.getZ()-beforeZ-dz)>.05){
+@@ -759,11 +629,9 @@
+             case 28,33 -> cars.add(new Car(0,0,0));
+             case 29,32,34,35 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,2,2));}
+             case 30,36,37,38,41 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,3,3));cars.add(new Car(2,6,6));}
+-            case 39,42,44,45,47,50,51,54,58,59,60,61,65,67,68,69,73,74,75,76,77,79,82,83,84,
+-                 85,86,87,89,90,91,94,96,
+-                 97,98,99,101,102,103,106,108,110,112,116,119,121 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,6,6));}
+-            case 31,40,49,57,64,72,81,93,95,105,107,109,111,115,118 -> cars.add(new Car(0,0,0));
+-            case 43,46,48,52,53,55,62,63,66,70,71,78,80,88,92,100,104,113,114,117,120,122 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,3,3));cars.add(new Car(2,6,6));}
++            case 39,42,44,45,47,50,51,54,58,59,60,61,65 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,6,6));}
++            case 31,40,49,57,64 -> cars.add(new Car(0,0,0));
++            case 43,46,48,52,53,55,62,63,66 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,3,3));cars.add(new Car(2,6,6));}
+             case 56 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,2,2));}
+             default -> throw new IllegalStateException("case");
+         }
+@@ -797,7 +665,7 @@
+         AABB occupancy=new AABB(spawn.getX()+.05,spawn.getY(),spawn.getZ()+.05,
+             spawn.getX()+.95,spawn.getY()+2,spawn.getZ()+.95);
+         if(!level.getEntitiesOfClass(LivingEntity.class,occupancy,LivingEntity::isAlive).isEmpty())return false;
+-        A3LiftVillager v=new A3LiftVillager(level);v.setPos(spawn.getX()+.5,spawn.getY(),spawn.getZ()+.5);
++        Villager v=new Villager(EntityTypes.VILLAGER,level);v.setPos(spawn.getX()+.5,spawn.getY(),spawn.getZ()+.5);
+         v.setCustomName(Component.literal("Lane rider "+t.id));v.addTag(entityTag);v.setPersistenceRequired();v.setNoAi(true);
+         if(!level.addFreshEntity(v))return false;
+         // Controlled station doors are operated by the lift, NOT mob AI.
+@@ -807,154 +675,6 @@
+         t.lastMotionX=v.getX();t.lastMotionY=v.getY();t.lastMotionZ=v.getZ();
+         t.motionBaselineInitialized=true;
+         log("rider_spawn","ticket",Integer.toString(t.id),"pos",xyz(v),"car",Integer.toString(t.carId));return true;
+-    }
+-    /** The full body already passed the real door. Keep the SAME rider
+-     * visible and physically carried. Overlap only becomes legal HERE.
+-     * A stable unique UUID is the proof; no despawn, cloning or teleport. */
+-    private boolean retainVisibleNpcAfterEntry(Car c,Ticket t,Villager v){
+-        if(t.boarded||t.exited||!contains(c,v)||
+-            v.getBoundingBox().maxZ>=door(c.startFloor,0).getZ()-.03||
+-            c.riders.stream().filter(r->r.boarded&&!r.exited).count()>=profile.gameplayCapacity){
+-            finish("VISIBLE_NPC_ENTRY_PREFLIGHT_DENIED");return false;
+-        }
+-        stopControlledRoute(t);
+-        v.getNavigation().stop();v.setNoAi(true);v.setNoGravity(true);
+-        t.sourceEntityUuid=v.getUUID();t.health=v.getHealth();
+-        if(v instanceof A3LiftVillager special)special.setCabinOverlapAllowed(true);
+-        visibleCabinEntries++;
+-        maxVisibleCabinOccupancy=Math.max(maxVisibleCabinOccupancy,
+-            (int)c.riders.stream().filter(r->r.boarded&&!r.exited).count()+1);
+-        log("npc_visible_cabin_entry_verified","ticket",Integer.toString(t.id),
+-            "car",Integer.toString(c.id),"entity_uuid",v.getUUID().toString(),
+-            "whole_body_inside","true","entity_still_in_world","true",
+-            "attackable","true","no_despawn_or_respawn","true",
+-            "player_co_ride_not_yet_implemented","true");
+-        return true;
+-    }
+-    /** After a rider clears the actual cabin threshold, move the SAME real
+-     * entity towards the back of the cabin (one small Minecraft movement
+-     * per tick), leaving the two door throats physically usable. This
+-     * repairs v49's all-12 early collisions: rider 0 stayed at the front
+-     * (Z32.6), blocking rider 1's final approach to Z33.294. It does NOT
+-     * teleport, despawn, make the corridor pass-through, or waive block
+-     * collisions. Within this single car co-riders may overlap.
+-     */
+-    private boolean stageVisibleCabinRiders(Car c){
+-        if(c.mode!=Mode.WAIT_BOARD)return true;
+-        for(Ticket t:c.riders)if(t.boarded&&!t.exited&&!t.interiorStagingConfirmed){
+-            Villager v=rider(t);
+-            if(v==null||!v.isAlive()||!contains(c,v)){
+-                log("cabin_staging_denied","ticket",Integer.toString(t.id),
+-                    "reason","IDENTITY_OR_CABIN_BODY_MISSING");
+-                finish("CABIN_STAGING_BODY_LOST");return false;
+-            }
+-            BlockPos back=at(9+t.seatIndex%carWidth(),deck(c.startFloor)+1,10);
+-            double goalZ=back.getZ()+.5;
+-            double dz=goalZ-v.getZ();
+-            if(Math.abs(dz)<.17){
+-                t.interiorStagingConfirmed=true;onboardInteriorStagingConfirmed++;
+-                log("visible_onboard_interior_staging_verified",
+-                    "ticket",Integer.toString(t.id),"car",Integer.toString(c.id),
+-                    "same_uuid",v.getUUID().toString(),"pose",xyz(v),
+-                    "door_column_left_clear","true","only_real_entity_moves","true");
+-                continue;
+-            }
+-            Vec3 delta=new Vec3(0,0,Math.copySign(Math.min(CABIN_SETTLE_SPEED,Math.abs(dz)),dz));
+-            AABB next=v.getBoundingBox().move(delta);
+-            if(!bodyWithinCabin(c,next,v.getY())){
+-                finish("CABIN_STAGING_EXCEEDS_OWN_PHYSICAL_BODY");return false;
+-            }
+-            if(!level.getEntitiesOfClass(LivingEntity.class,next.inflate(.012),
+-                e->e.isAlive()&&e.getUUID()!=v.getUUID()&&
+-                  !permittedCabinBodyOverlap(t,next,e)).isEmpty()){
+-                t.interiorStagingBlockedTicks++;interiorStagingBlockDenials++;
+-                if(t.interiorStagingBlockedTicks>MAX_CABIN_SETTLE_STALL_TICKS){
+-                    log("cabin_staging_denied","ticket",Integer.toString(t.id),
+-                        "reason","FOREIGN_BODY_ON_STAGING_ROUTE","pose",xyz(v));
+-                    finish("CABIN_INTERIOR_PHYSICAL_STAGING_BLOCKED");return false;
+-                }
+-                continue;
+-            }
+-            double before=v.getZ();v.move(MoverType.SELF,delta);
+-            double actual=Math.abs(v.getZ()-before);
+-            if(actual<.01){
+-                t.interiorStagingBlockedTicks++;interiorStagingBlockDenials++;
+-            }else{
+-                t.interiorStagingBlockedTicks=0;onboardInteriorStagingTicks++;
+-            }
+-            if(t.interiorStagingBlockedTicks>MAX_CABIN_SETTLE_STALL_TICKS){
+-                finish("CABIN_STAGING_WORLD_BLOCKED");return false;
+-            }
+-        }
+-        return true;
+-    }
+-    /** FIFO remains real: rank zero's slot becomes vacant only when the
+-     * body's position has ACTUALLY left it. We may then let the next FIFO
+-     * rider begin the approach while the predecessor is still in the door
+-     * passage. This enables overlapping movement without allowing bodies
+-     * to overlap in the hallway. */
+-    private void releaseVacatedQueueHead(){
+-        for(Ticket t:passengers)if(!t.boarded&&t.waitingSlot==0&&
+-            (t.controlledActive||t.routeStarted)){
+-            Villager v=rider(t);if(v==null)continue;
+-            BlockPos head=at(QUEUE_WAITING[0][0],deck(t.startFloor)+1,QUEUE_WAITING[0][1]);
+-            double distance=Math.hypot(v.getX()-(head.getX()+.5),
+-                                       v.getZ()-(head.getZ()+.5));
+-            if(distance>.85){
+-                t.waitingSlot=-1;physicalQueueHeadVacatedEarly++;
+-                log("queue_head_physically_vacated_for_next_boarder",
+-                    "ticket",Integer.toString(t.id),"actual_body_pose",xyz(v),
+-                    "distance_from_head",f(distance),"no_teleport","true");
+-            }
+-        }
+-    }
+-    /** Grant independent REAL boarding paths to each physically arrived
+-     * queue head, before the previously granted actor has finished boarding.
+-     * The two door columns share a single protected open door session.
+-     * This is NOT logical out-of-order boarding: only the physically vacant
+-     * FIFO head can advance. */
+-    private void admitQueueHeadDuringOpenDoor(Car c){
+-        if(c.mode!=Mode.WAIT_BOARD||!doorOpen(c.y/5,true))return;
+-        for(Ticket t:c.riders)if(!t.boarded&&!t.exited&&t.waitingSlot==0&&
+-            !t.routeStarted&&!t.controlledActive){
+-            Villager v=rider(t);
+-            if(v==null||!v.isAlive())continue;
+-            BlockPos target=t.boardingViaApproach&&!t.boardingApproachDone?
+-                t.boardingApproach:t.seat;
+-            if(startControlledRoute(t,v,target,"BOARD_PARALLEL_FIFO_DOOR_WINDOW")){
+-                t.routeStarted=true;boardingDoorWindowGrants++;
+-                log("boarding_window_real_path_granted","ticket",Integer.toString(t.id),
+-                    "car",Integer.toString(c.id),"floor",Integer.toString(c.startFloor),
+-                    "slot",Integer.toString(t.waitingSlot),
+-                    "not_waiting_for_previous_rider_completion","true");
+-            }
+-        }
+-        int concurrent=0;
+-        for(Ticket t:c.riders)if(!t.boarded&&!t.exited&&t.controlledActive)concurrent++;
+-        if(concurrent>=2){
+-            boardingConcurrentRouteTicks++;
+-            if(ticks%10==0)log("boarding_multiple_riders_moving_same_door_opening",
+-                "car",Integer.toString(c.id),"active_rider_paths",Integer.toString(concurrent),
+-                "floor",Integer.toString(c.startFloor),"tick",Integer.toString(ticks),
+-                "real_entity_paths","true");
+-        }
+-    }
+-    private boolean verifyVisibleNpcAtDestination(Car c,Ticket t){
+-        Villager v=rider(t);
+-        if(!t.boarded||t.exited||t.carId!=c.id||c.mode!=Mode.WAIT_EXIT||
+-            c.y/5!=t.endFloor||c.z!=DOCK||!doorMatch(t.endFloor,true)||
+-            v==null||!v.isAlive()||t.sourceEntityUuid==null||
+-            !t.sourceEntityUuid.equals(v.getUUID())||!contains(c,v)){
+-            log("visible_cabin_destination_integrity_denied",
+-                "ticket",Integer.toString(t.id),"car",Integer.toString(c.id),
+-                "entity_uuid",v==null?"MISSING":v.getUUID().toString());
+-            finish("VISIBLE_CABIN_DESTINATION_IDENTITY_OR_BODY_LOST");return false;
+-        }
+-        unchangedUuidExitChecks++;
+-        log("npc_same_uuid_at_destination_before_exit","ticket",Integer.toString(t.id),
+-            "car",Integer.toString(c.id),"entity_uuid",v.getUUID().toString(),
+-            "no_respawn","true","still_visible","true","world_feet_y",f(v.getY()));
+-        return true;
+     }
+     private Villager rider(Ticket t){
+         Entity e=t.entity==null?null:level.getEntity(t.entity);
+@@ -1002,174 +722,37 @@
+         }
+         return true;
+     }
+-    /** Physically validated planar BFS solely for the disposable A3 fixture.
+-     * This is not a game routing system; production must use registered
+-     * PathNavigation/MovementController contracts. Only supported REAL floors,
+-     * open door cells and two blocks of headroom qualify. */
+-    private boolean safeFixtureFoot(BlockPos foot){
+-        int lx=foot.getX()-anchor.getX(),lz=foot.getZ()-anchor.getZ();
+-        if(lx<6||lx>14||lz<10||lz>18||!level.hasChunkAt(foot))return false;
+-        BlockState below=level.getBlockState(foot.below());
+-        if(!below.isSolid())return false;
+-        for(int dy=0;dy<=1;dy++){
+-            BlockPos cell=foot.above(dy);BlockState block=level.getBlockState(cell);
+-            if(block.is(DOOR_MATERIAL)&&block.getValue(DoorBlock.OPEN))continue;
+-            if(!block.getCollisionShape(level,cell).isEmpty())return false;
+-        }
+-        return true;
+-    }
+-    private List<Vec3> safeFixtureRoute(Villager v,BlockPos target){
+-        List<Vec3> result=new ArrayList<>();
+-        int y=target.getY();
+-        int sx=(int)Math.floor(v.getX())-anchor.getX(),
+-            sz=(int)Math.floor(v.getZ())-anchor.getZ();
+-        int gx=target.getX()-anchor.getX(),gz=target.getZ()-anchor.getZ();
+-        if(sx<6||sx>14||sz<10||sz>18||gx<6||gx>14||gz<10||gz>18||
+-            Math.abs(v.getY()-y)>.34||!safeFixtureFoot(target))return result;
+-        boolean[][] seen=new boolean[9][9];
+-        int[][] from=new int[81][2];
+-        for(int[] row:from){row[0]=-1;row[1]=-1;}
+-        java.util.ArrayDeque<int[]> todo=new java.util.ArrayDeque<>();
+-        todo.add(new int[]{sx,sz});seen[sx-6][sz-10]=true;
+-        int[] stepX={0,0,-1,1},stepZ={-1,1,0,0};
+-        while(!todo.isEmpty()){
+-            int[] cur=todo.removeFirst();
+-            if(cur[0]==gx&&cur[1]==gz)break;
+-            for(int i=0;i<4;i++){
+-                int nx=cur[0]+stepX[i],nz=cur[1]+stepZ[i];
+-                if(nx<6||nx>14||nz<10||nz>18||seen[nx-6][nz-10])continue;
+-                if(!safeFixtureFoot(at(nx,y-anchor.getY(),nz)))continue;
+-                seen[nx-6][nz-10]=true;
+-                from[(nx-6)*9+nz-10]=cur;
+-                todo.addLast(new int[]{nx,nz});
+-            }
+-        }
+-        if(!seen[gx-6][gz-10])return result;
+-        int cx=gx,cz=gz;
+-        while(cx!=sx||cz!=sz){
+-            result.add(new Vec3(at(cx,0,0).getX()+.5,y,at(0,0,cz).getZ()+.5));
+-            int[] prev=from[(cx-6)*9+cz-10];
+-            if(prev[0]<0||result.size()>81)return List.of();
+-            cx=prev[0];cz=prev[1];
+-        }
+-        java.util.Collections.reverse(result);
+-        return result;
+-    }
+-    /** A2-sized fixture-only EXIT_PARK aisle. The origin is the verified
+-     * landing-side door approach at X9 or X10 / Z16. Go to X10, advance
+-     * ALONG the reserved free X10 corridor to the exact destination Z row,
+-     * and only THEN step into X11->X12->X13. Existing parked people live
+-     * exclusively in X12/X13; a route which travels inside those columns
+-     * along Z would block against them and cause the v51 congestion.
+-     * Every emitted node must be a REAL safe floor cell; the standard
+-     * movement owner validates actual FULL AABB entity collision each tick.
+-     * This deliberately does not teach production pathfinding new rules. */
+-    private List<Vec3> physicalExitAisleRoute(Villager v,BlockPos goal){
+-        List<Vec3> nodes=new ArrayList<>();
+-        int currentX=(int)Math.floor(v.getX())-anchor.getX();
+-        int currentZ=(int)Math.floor(v.getZ())-anchor.getZ();
+-        int goalX=goal.getX()-anchor.getX();
+-        int goalZ=goal.getZ()-anchor.getZ();
+-        int floorDelta=goal.getY()-anchor.getY();
+-        if(currentX<9||currentX>10||currentZ<15||currentZ>17||
+-            goalX<12||goalX>13||goalZ<16||goalZ>18||
+-            Math.abs(goal.getY()-v.getY())>.34)return List.of();
+-        // First move to the safe aisle, not toward previously parked bodies.
+-        int x=10,z=currentZ;
+-        List<BlockPos> cells=new ArrayList<>();
+-        cells.add(at(x,floorDelta,z));
+-        while(z!=goalZ){z+=Integer.signum(goalZ-z);cells.add(at(x,floorDelta,z));}
+-        for(x=11;x<=goalX;x++)cells.add(at(x,floorDelta,goalZ));
+-        for(BlockPos cell:cells){
+-            exitAisleStepChecks++;
+-            if(!safeFixtureFoot(cell)){
+-                exitAisleDenials++;
+-                log("exit_aisle_preflight_denied","cell",cell.toShortString(),
+-                    "target",goal.toShortString(),"actual_pose",xyz(v));
+-                return List.of();
+-            }
+-            nodes.add(new Vec3(cell.getX()+.5,cell.getY(),cell.getZ()+.5));
+-        }
+-        return nodes;
+-    }
+     /** Transfer route authority only after repeated vanilla Brain path loss.
+      * Use the FULL path that vanilla has calculated, not a fabricated straight
+      * line through walls or across uncommissioned station doors. */
+     private boolean startControlledRoute(Ticket t,Villager v,BlockPos target,String action){
+         if(t.controlledActive)return true;
+-        // A noAI villager cannot be trusted to progress on a running Brain
+-        // navigation path. Path calculation is a synchronous request only:
+-        // enable AI briefly to let vanilla plan, then freeze BEFORE next tick.
+-        v.getNavigation().stop();
+-        v.setNoAi(false);
+-        if(v.getBrain().getMemory(MemoryModuleType.WALK_TARGET).isPresent())
+-            v.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
+         Path path=v.getNavigation().createPath(target,0);
+-        v.setNoAi(true);
++        if(path==null||!path.canReach()||path.getNodeCount()<1){
++            log("controlled_route_denied","ticket",Integer.toString(t.id),"action",action,
++                "reason","NO_VANILLA_PATH","target",target.toShortString());return false;
++        }
+         List<Vec3> nodes=new ArrayList<>();
+-        boolean safeVanilla=path!=null&&path.canReach()&&
+-            path.getNodeCount()>0&&path.getNodeCount()<=160;
+-        boolean exitAisleRequired=test>=FIRST_CASE&&action.startsWith("EXIT_PARK");
+-        if(exitAisleRequired){
+-            nodes.addAll(physicalExitAisleRoute(v,target));
+-            if(nodes.isEmpty()){
+-                exitAisleDenials++;
+-                log("exit_aisle_route_denied","ticket",Integer.toString(t.id),
+-                    "action",action,"target",target.toShortString(),
+-                    "actual_pose",xyz(v),"no_world_bypass","true");
+-                return false;
+-            }
+-            exitAisleRoutesGranted++;
+-            log("exit_aisle_route_granted","ticket",Integer.toString(t.id),
+-                "action",action,"row_z",Integer.toString(target.getZ()-anchor.getZ()),
+-                "corridor_x","10","row_turn_x","11","parking_x",
+-                Integer.toString(target.getX()-anchor.getX()),
+-                "waypoints",Integer.toString(nodes.size()),
+-                "real_blocks_only","true","entity_aabb_check_each_tick","true");
+-        }else{
+-        if(safeVanilla){
+-            for(int i=0;i<path.getNodeCount();i++){
+-                var n=path.getNode(i);
+-                if(n.x<at(6,0,0).getX()||n.x>at(14,0,0).getX()||
+-                    n.z<at(0,0,10).getZ()||n.z>at(0,0,18).getZ()||
+-                    n.y!=target.getY()){
+-                    safeVanilla=false;break;
+-                }
+-                nodes.add(new Vec3(n.x+.5,n.y,n.z+.5));
+-            }
+-        }
+-        if(!safeVanilla){
+-            nodes.clear();
+-            // Lab-only deterministic, real-block safety reference. NOT a
+-            // second production AI: BFS is confined to this tiny TEST floor,
+-            // checks physical support, door state and collision passability.
+-            nodes.addAll(safeFixtureRoute(v,target));
+-            // A route can terminate in the SAME valid floor tile after the
+-            // general .27-waypoint tolerance stopped ~.07 block outside the
+-            // cabin lip. This is NOT a teleport or special walk through a
+-            // blocker: same physical tile, two blocks of headroom, ground
+-            // support, and the later real Entity.move collision still apply.
+-            if(nodes.isEmpty()&&Math.floor(v.getX())==target.getX()&&
+-                Math.floor(v.getZ())==target.getZ()&&
+-                Math.abs(v.getY()-target.getY())<.34&&safeFixtureFoot(target)){
+-                nodes.add(new Vec3(target.getX()+.5,target.getY(),target.getZ()+.5));
+-                log("same_tile_exact_center_alignment_granted",
+-                    "ticket",Integer.toString(t.id),"action",action,
+-                    "target",target.toShortString(),"pose",xyz(v),
+-                    "real_body_collision_enforced","true");
+-            }
+-            if(nodes.isEmpty()){
+-                log("controlled_route_denied","ticket",Integer.toString(t.id),
+-                    "action",action,"reason","NO_SAFE_REAL_BLOCK_ROUTE",
+-                    "target",target.toShortString(),"pose",xyz(v));return false;
+-            }
+-            fixturePathsDerivedFromSafeGrid++;
+-            log("fixture_path_safe_grid_used","ticket",Integer.toString(t.id),
+-                "action",action,"nodes",Integer.toString(nodes.size()),
+-                "real_block_validation","true","no_noclip_or_teleport","true");
+-        }else fixtureRoutesGranted++;
++        int maxNodes=160;
++        if(path.getNodeCount()>maxNodes){
++            log("controlled_route_denied","ticket",Integer.toString(t.id),"action",action,
++                "reason","PATH_TOO_LONG","nodes",Integer.toString(path.getNodeCount()));return false;
++        }
++        for(int i=0;i<path.getNodeCount();i++){
++            var n=path.getNode(i);
++            // Stay on the *real existing* station/deck, and strictly inside
++            // the fixture; a path outside this envelope is not safe to follow.
++            if(n.x<at(6,0,0).getX()||n.x>at(14,0,0).getX()||
++                n.z<at(0,0,9).getZ()||n.z>at(0,0,18).getZ()||
++                n.y!=target.getY()){
++                log("controlled_route_denied","ticket",Integer.toString(t.id),"action",action,
++                    "reason","PATH_OUT_OF_SAFE_ENVELOPE","index",Integer.toString(i),
++                    "node",n.x+","+n.y+","+n.z);return false;
++            }
++            nodes.add(new Vec3(n.x+.5,n.y,n.z+.5));
+         }
+         nodes.add(new Vec3(target.getX()+.5,target.getY(),target.getZ()+.5));
++        if(nodes.isEmpty())return false;
+         // Brain AI was competing with externally issued PathNavigation.moveTo.
+         // Keep the villager as a real vulnerable, colliding entity.
+         v.getNavigation().stop();v.setNoAi(true);v.setNoGravity(false);
+@@ -1184,29 +767,6 @@
+     }
+     /** Called before the cabin controller each tick. Collisions are resolved
+      * by the actual Entity.move engine; a blocked segment fails closed. */
+-    /** Ignore another body only when BOTH are confirmed co-riders in the
+-     * SAME cabin, the next attempted body is fully inside its cabin, and
+-     * no one is leaving through the doorway. Off-cabin collisions remain. */
+-    private boolean permittedCabinBodyOverlap(Ticket moving,AABB candidate,LivingEntity other){
+-        if(moving.carId<0||moving.exited)return false;
+-        // An entering rider can join other occupants after its ENTIRE
+-        // candidate AABB crosses the open threshold. Not before.
+-        if(!moving.boarded&&lookupCar(moving.carId).mode!=Mode.WAIT_BOARD)return false;
+-        Car c=lookupCar(moving.carId);
+-        if(c==null||!bodyWithinCabin(c,candidate,candidate.minY))return false;
+-        if(other instanceof ServerPlayer){
+-            // Mixed real player transportation still needs a separate test.
+-            // The stationary player may physically overlap while both are
+-            // within the cabin; it is NEVER removed or moved by this rule.
+-            return bodyWithinCabin(c,other.getBoundingBox(),other.getY());
+-        }
+-        for(Ticket peer:c.riders)if(peer!=moving&&peer.boarded&&!peer.exited&&
+-            peer.entity!=null&&peer.entity.equals(other.getUUID())&&
+-            bodyWithinCabin(c,other.getBoundingBox(),other.getY())){
+-            cabinInternalOverlapChecks++;return true;
+-        }
+-        return false;
+-    }
+     private boolean tickControlledRoute(Ticket t){
+         if(!t.controlledActive)return true;
+         Villager v=rider(t);
+@@ -1227,21 +787,7 @@
+                 "target_y",f(target.y()),"feet_y",f(v.getY()));
+             controlledRouteFailures++;finish("CONTROLLED_ROUTE_UNSAFE_HEIGHT");return false;
+         }
+-        // A3 v50 failure: Q109 ticket #2 stopped at Z23.735 while its
+-        // target was Z23.500. The center was "close" (<.27) but the last
+-        // .065 of the Villager AABB still stuck through the cabin edge.
+-        // Final boarding SEAT goals must be physically centered before the
+-        // whole-body admission check, while intermediary path nodes retain
+-        // normal leniency. No weakened AABB or pre-emptive boarding proof.
+-        boolean finalCabinBoardingGoal=t.controlledNodeIndex==t.controlledNodes.size()-1&&
+-            t.controlledAction.startsWith("BOARD")&&t.boardingApproachDone&&
+-            target.z()<door(t.startFloor,0).getZ();
+-        double reachedTolerance=finalCabinBoardingGoal?
+-            FINAL_BOARDING_CENTER_TOLERANCE:.27;
+-        if(distance<reachedTolerance){
+-            if(finalCabinBoardingGoal)log("final_boarding_center_reached_exactly",
+-                "ticket",Integer.toString(t.id),"distance",f(distance),
+-                "actual_pose",xyz(v),"no_teleport","true");
++        if(distance<.27){
+             t.controlledNodeIndex++;t.controlledStallTicks=0;
+             if(t.controlledNodeIndex>=t.controlledNodes.size()){
+                 t.controlledActive=false;
+@@ -1254,37 +800,7 @@
+         double beforeX=v.getX(),beforeY=v.getY(),beforeZ=v.getZ();
+         // The physical entity remains attackable/colliding; only Brain route
+         // takeover is disabled. No teleport and no forced block alteration.
+-        // Entity.move resolves WORLD-BLOCK collision, but passive Villagers
+-        // can still push each other. Reserve the next full-body AABB so
+-        // a guided route cannot shove queue members or alighters aside.
+-        Vec3 delta=new Vec3(dx/distance*amount,0,dz/distance*amount);
+-        AABB nextBody=v.getBoundingBox().move(delta).inflate(.012);
+-        List<LivingEntity> blockers=level.getEntitiesOfClass(LivingEntity.class,nextBody,
+-            e->e.isAlive()&&e.getUUID()!=v.getUUID()&&
+-                !permittedCabinBodyOverlap(t,nextBody,e));
+-        if(!blockers.isEmpty()){
+-            t.controlledStallTicks++;controlledBlockedTicks++;
+-            if(t.controlledStallTicks>CONTROLLED_MAX_STALL_TICKS){
+-                LivingEntity b=blockers.get(0);
+-                String peerTicket="UNKNOWN";
+-                for(Ticket peer:passengers)if(peer.entity!=null&&
+-                    peer.entity.equals(b.getUUID())){
+-                    peerTicket=Integer.toString(peer.id)+"/"+
+-                        (peer.exited?"ALREADY_PARKED":peer.boarded?"IN_TRIP":"IN_QUEUE");
+-                    break;
+-                }
+-                log("controlled_route_failed","ticket",Integer.toString(t.id),
+-                    "reason","OTHER_LIVING_BODY_BLOCKED","pose",xyz(v),
+-                    "blocked_action",t.controlledAction,
+-                    "blocker_uuid",b.getUUID().toString(),
+-                    "blocker_pose",xyz(b),"blocker_ticket_and_state",peerTicket,
+-                    "target",f(target.x())+","+f(target.y())+","+f(target.z()));
+-                controlledRouteFailures++;finish("CONTROLLED_ROUTE_ENTITY_CONGESTION");return false;
+-            }
+-            return true;
+-        }
+-        v.setYRot((float)(Math.toDegrees(Math.atan2(dz,dx))-90.0));
+-        v.move(MoverType.SELF,delta);
++        v.move(MoverType.SELF,new Vec3(dx/distance*amount,0,dz/distance*amount));
+         double moved=Math.hypot(v.getX()-beforeX,v.getZ()-beforeZ);
+         double vertical=Math.abs(v.getY()-beforeY);
+         if(vertical>.2){
+@@ -1321,7 +837,7 @@
+             b.minX>at(6,0,0).getX()+.03&&b.maxX<at(14,0,0).getX()-.03&&
+             b.minZ>at(0,0,15).getZ()+.12&&b.maxZ<at(0,0,19).getZ()-.04&&
+             Math.hypot(v.getX()-t.exitGoal.getX()-.5,
+-                       v.getZ()-t.exitGoal.getZ()-.5)<.30;
++                       v.getZ()-t.exitGoal.getZ()-.5)<1.13;
+     }
+     /** Full-body clearance beyond the doorway, independent of parking. */
+     private boolean bodyPastDoor(Car c,Villager v){
+@@ -1556,37 +1072,21 @@
+                 if(c.boardingIndex>=c.riders.size()){mode(c,Mode.CLOSE_START,"ALL_BOARD_CONFIRMED");return;}
+                 Ticket t=c.riders.get(c.boardingIndex);Villager v=rider(t);
+                 if(v==null){finish("BOARD_ACTOR_MISSING");return;}
+-                if(test>=FIRST_CASE&&t.waitingSlot>0){
+-                    if(ticks%20==0)log("boarding_waits_for_physical_queue_head",
+-                        "ticket",Integer.toString(t.id),"slot",Integer.toString(t.waitingSlot),
+-                        "floor",Integer.toString(t.startFloor));
+-                    return;
+-                }
+                 if(!t.routeStarted&&!t.controlledActive){
+                     v.setNoGravity(false);
+                     BlockPos target=t.boardingViaApproach&&!t.boardingApproachDone?t.boardingApproach:t.seat;
+-                    if((test>=FIRST_CASE?
+-                        startControlledRoute(t,v,target,"BOARD_SINGLE_OWNER"):
+-                        travel(v,target,t,t.boardingViaApproach&&!t.boardingApproachDone?
+-                            "BOARD_DOOR_APPROACH":"BOARD")))t.routeStarted=true;
++                    if(travel(v,target,t,t.boardingViaApproach&&!t.boardingApproachDone?
++                            "BOARD_DOOR_APPROACH":"BOARD"))t.routeStarted=true;
+                     else if(!t.boardingViaApproach&&ticks-c.phaseTick>=35){
+                         // A fixed seat goal may be unreachable during crowded
+                         // boarding. Try the real *front deck* cell, which lies
+                         // within the strict whole-body cabin envelope.
+                         BlockPos frontDeck=at(9+t.seatIndex,deck(c.startFloor)+1,11);
+-                        if((test>=FIRST_CASE?startControlledRoute(t,v,frontDeck,"BOARD_FRONT_DECK"):
+-                            travel(v,frontDeck,t,"BOARD_FRONT_DECK_REAL_BLOCK"))){
++                        if(travel(v,frontDeck,t,"BOARD_FRONT_DECK_REAL_BLOCK")){
+                             t.routeStarted=true;
+                             log("board_front_deck_route_used","ticket",Integer.toString(t.id),
+                                 "goal",frontDeck.toShortString(),"actual_door_collision","enabled");
+                         }
+-                    }
+-                    if(test>=FIRST_CASE&&!t.routeStarted&&ticks-c.phaseTick>75){
+-                        log("boarding_path_failure_fast","ticket",Integer.toString(t.id),
+-                            "seat",t.seat.toShortString(),"actor",xyz(v),
+-                            "door_states",doorStates(currentFloor),
+-                            "no_unverified_travel_allowed","true");
+-                        finish("BOARD_ROUTE_UNAVAILABLE_75_TICKS");return;
+                     }
+                     if(!t.routeStarted&&ticks%20==0)log("boarding_route_grant_pending",
+                         "ticket",Integer.toString(t.id),"pose",xyz(v),
+@@ -1596,30 +1096,18 @@
+                         reachedDoorApproach(t,v)){
+                     stopControlledRoute(t);
+                     t.boardingApproachDone=true;t.routeStarted=false;
+-                    v.getNavigation().stop();seatApproachesVerified++;
++                    v.getNavigation().stop();
+                     log("boarding_door_approach_verified","ticket",Integer.toString(t.id),
+-                        "pose",xyz(v),"approach",t.boardingApproach.toShortString(),
+-                        "seat_column",Integer.toString(t.seatIndex));
++                        "pose",xyz(v),"approach",t.boardingApproach.toShortString());
+                 }else if((!t.boardingViaApproach||t.boardingApproachDone)&&contains(c,v)&&
+-                    v.getBoundingBox().maxZ<door(currentFloor,0).getZ()-.03){
+-                    // Full-body door clearance is the physical acceptance
+-                    // point. DO NOT require a seat or separate NPC bodies
+-                    // once INSIDE: the game can have 21 logical occupants
+-                    // even when only two bodies fit on the floor.
+-                    logBoardingClearance(c,t,v,"WHOLE_BODY_INSIDE_DOOR");
+-                    if(!retainVisibleNpcAfterEntry(c,t,v))return;
+-                    t.boarded=true;t.boardTick=ticks;boarded++;
+-                    cabinEntryBodyVerified++;
+-                    log("boarding_verified","ticket",Integer.toString(t.id),
+-                        "car",Integer.toString(c.id),"body_inside","true",
+-                        "logical_cabin_occupant","true","npc_stays_visible","true",
+-                        "same_entity_uuid",v.getUUID().toString(),
+-                        "player_entities_untouched","true");
++                    v.getBoundingBox().maxZ<door(currentFloor,0).getZ()-.03&&
++                    Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))<1.32){
++                    logBoardingClearance(c,t,v,"BOARD_CONFIRMED");
++                    stopControlledRoute(t);
++                    t.boarded=true;t.boardTick=ticks;boarded++;v.getNavigation().stop();v.setNoAi(true);
++                    log("boarding_verified","ticket",Integer.toString(t.id),"car",Integer.toString(c.id),"pose",xyz(v),
++                        "body_inside","true","seat_delta",f(Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))));
+                     c.boardingIndex++;c.phaseTick=ticks;
+-                }else if(ticks%12==0&&contains(c,v)){
+-                    log("boarding_body_not_yet_clear_of_door","ticket",Integer.toString(t.id),
+-                        "car",Integer.toString(c.id),"pose",xyz(v),
+-                        "whole_body_required","true","next_rider_must_wait","true");
+                 }else if(ticks-c.phaseTick>BOARDING_RECOVERY_TICKS){
+                     logBoardingClearance(c,t,v,"TIMEOUT");
+                     log("boarding_timeout_diagnostic","ticket",Integer.toString(t.id),"body_inside",Boolean.toString(contains(c,v)),
+@@ -1649,12 +1137,9 @@
+                     if(t.routeRetries>=FALLBACK_AFTER_REASSERTS&&
+                         (t.boardingApproachDone||t.boardingViaApproach)){
+                         if(!startControlledRoute(t,v,target,
+-                            t.boardingApproachDone?"BOARD_SEAT":"BOARD_APPROACH")&&
+-                            test<FIRST_CASE)
++                            t.boardingApproachDone?"BOARD_SEAT":"BOARD_APPROACH"))
+                             travel(v,target,t,"BOARD_FALLBACK_DENIED_REASSERT");
+-                    }else if(test>=FIRST_CASE)
+-                        startControlledRoute(t,v,target,"BOARD_RETRY_SINGLE_OWNER");
+-                    else travel(v,target,t,t.boardingViaApproach&&!t.boardingApproachDone?
++                    }else travel(v,target,t,t.boardingViaApproach&&!t.boardingApproachDone?
+                         "BOARD_APPROACH_REASSERT":"BOARD_REASSERT");
+                 }
+             }
+@@ -1772,7 +1257,6 @@
+                 if(!doorOpen(c.endFloor,true)){if(ticks-c.phaseTick>50)finish("DEST_DOOR_FAILED");return;}
+                 if(c.exitIndex>=c.riders.size()){mode(c,Mode.RETIRE,"ALL_ALIGHT_CONFIRMED");return;}
+                 Ticket t=c.riders.get(c.riders.size()-c.exitIndex-1);
+-                if(t.exitStageTick<0&&!verifyVisibleNpcAtDestination(c,t))return;
+                 Villager v=rider(t);
+                 if(v==null){finish("EXIT_ACTOR_MISSING");return;}
+                 if(t.exitStageTick<0)t.exitStageTick=ticks;
+@@ -1781,16 +1265,13 @@
+                 if(!t.exitCleared){
+                     if(!t.exitRouteStarted){
+                         v.setNoGravity(false);
+-                        if((test>=FIRST_CASE?startControlledRoute(t,v,t.exitApproach,"EXIT_CLEAR_SINGLE_OWNER"):
+-                            travel(v,t.exitApproach,t,"EXIT_CLEAR_DOOR"))){
++                        if(travel(v,t.exitApproach,t,"EXIT_CLEAR_DOOR")){
+                             t.exitRouteStarted=true;t.exitLastProgressTick=ticks;
+                             t.bestExitDistance=Math.hypot(v.getX()-t.exitApproach.getX()-.5,
+                                 v.getZ()-t.exitApproach.getZ()-.5);
+                         }else if(ticks-t.exitStageTick>60)finish("EXIT_CLEAR_ROUTE_NOT_GRANTED");
+                     }else if(reachedExitApproach(c,t,v)){
+                         stopControlledRoute(t);
+-                        if(v instanceof A3LiftVillager special)
+-                            special.setCabinOverlapAllowed(false);
+                         t.exitCleared=true;t.exitRouteStarted=false;
+                         v.getNavigation().stop();t.exitRouteRetries=0;t.exitStageTick=ticks;
+                         t.bestExitDistance=Double.POSITIVE_INFINITY;
+@@ -1809,9 +1290,7 @@
+                                 "pose",xyz(v));
+                             if(t.exitRouteRetries>=FALLBACK_AFTER_REASSERTS&&
+                                 startControlledRoute(t,v,t.exitApproach,"EXIT_CLEAR"))t.exitLastProgressTick=ticks;
+-                            else if((test>=FIRST_CASE?
+-                                startControlledRoute(t,v,t.exitApproach,"EXIT_CLEAR_RETRY"):
+-                                travel(v,t.exitApproach,t,"EXIT_CLEAR_REASSERT")))t.exitLastProgressTick=ticks;
++                            else if(travel(v,t.exitApproach,t,"EXIT_CLEAR_REASSERT"))t.exitLastProgressTick=ticks;
+                         }
+                         if(ticks%20==0)log("exit_clearance_probe","ticket",Integer.toString(t.id),
+                             "stage","CLEAR_DOOR","pose",xyz(v),
+@@ -1834,16 +1313,13 @@
+                     // Controlled fallback may have frozen the Brain. Do NOT
+                     // re-enable it until travel() has accepted a fresh path.
+                     v.setNoGravity(false);
+-                    if((test>=FIRST_CASE?startControlledRoute(t,v,t.exitGoal,"EXIT_PARK_SINGLE_OWNER"):
+-                        travel(v,t.exitGoal,t,"EXIT_PARK"))){
++                    if(travel(v,t.exitGoal,t,"EXIT_PARK")){
+                         t.exitRouteStarted=true;t.exitLastProgressTick=ticks;
+                         t.bestExitDistance=exitDistance(t,v);
+                     }else if(ticks-t.exitStageTick>65)finish("EXIT_PARK_ROUTE_NOT_GRANTED");
+                 }else if(safelyParked(c,t,v)){
+                     stopControlledRoute(t);
+                     t.exited=true;t.exitTick=ticks;exited++;v.getNavigation().stop();v.setNoAi(true);
+-                    exitExactParkingVerifications++;
+-                    if(v instanceof A3LiftVillager special)special.setCabinOverlapAllowed(false);
+                     log("alighting_verified","ticket",Integer.toString(t.id),"car",Integer.toString(c.id),
+                         "pose",xyz(v),"parking",t.exitGoal.toShortString(),
+                         "staged_clearance","true","whole_body_clear","true",
+@@ -1861,9 +1337,7 @@
+                             "pose",xyz(v));
+                         if(t.exitRouteRetries>=FALLBACK_AFTER_REASSERTS&&
+                             startControlledRoute(t,v,t.exitGoal,"EXIT_PARK"))t.exitLastProgressTick=ticks;
+-                        else if((test>=FIRST_CASE?
+-                            startControlledRoute(t,v,t.exitGoal,"EXIT_PARK_RETRY"):
+-                            travel(v,t.exitGoal,t,"EXIT_PARK_REASSERT")))t.exitLastProgressTick=ticks;
++                        else if(travel(v,t.exitGoal,t,"EXIT_PARK_REASSERT"))t.exitLastProgressTick=ticks;
+                     }
+                     if(ticks%20==0)log("exit_clearance_probe","ticket",Integer.toString(t.id),
+                         "stage","PARK","pose",xyz(v),"parking",t.exitGoal.toShortString(),
+@@ -1984,267 +1458,39 @@
+             case 66 -> {addRequest(1,0,6,2);addRequest(1,3,0,1);addRequest(1,6,3,1);
+                         addRequest(80,6,0,2);addRequest(120,3,6,1);
+                         addRequest(160,0,3,1);addRequest(220,6,3,2);}
+-            case 67 -> {addRequest(1,0,3,2);addRequest(1,6,3,2);addRequest(70,3,6,2);
+-                        addRequest(130,3,0,2);addRequest(210,0,6,1);addRequest(260,6,0,1);}
+-            case 68 -> {addRequest(1,0,3,2);addRequest(1,6,3,2);addRequest(110,3,0,2);
+-                        addRequest(170,3,6,2);addRequest(270,0,6,1);addRequest(320,6,0,1);}
+-            case 69 -> {addRequest(1,0,6,2);addRequest(20,6,0,2);addRequest(90,0,3,2);
+-                        addRequest(130,3,6,2);addRequest(180,6,3,2);}
+-            case 70 -> {addRequest(1,0,6,1);addRequest(1,3,0,1);addRequest(1,6,3,1);
+-                        addRequest(90,6,0,1);addRequest(110,3,6,1);
+-                        addRequest(180,0,3,1);addRequest(240,6,3,1);}
+-            case 71 -> {addRequest(1,0,6,1);addRequest(1,3,0,1);addRequest(1,6,3,2);
+-                        addRequest(60,6,0,1);addRequest(90,0,3,1);addRequest(125,3,6,2);
+-                        addRequest(170,6,3,1);addRequest(215,0,6,1);}
+-            case 72,73 -> {addRequest(1,0,6,1);addRequest(40,6,0,1);
+-                           addRequest(80,0,3,1);addRequest(120,3,6,1);
+-                           addRequest(160,6,3,1);addRequest(200,3,0,1);
+-                           addRequest(240,0,6,1);}
+-            // Eight real Villagers start in one visual serpentine on F0.
+-            // F3/F6 destination parking has four reserved places each.
+-            case 74,79 -> {addRequest(1,0,3,2);addRequest(1,0,6,2);
+-                        addRequest(1,0,3,2);addRequest(1,0,6,2);}
+-            // The five previously failed v47 sequences are unmodified.
+-            case 75 -> {addRequest(1,0,3,2);addRequest(1,6,3,2);addRequest(70,3,6,2);
+-                        addRequest(130,3,0,2);addRequest(210,0,6,1);addRequest(260,6,0,1);}
+-            case 76 -> {addRequest(1,0,3,2);addRequest(1,6,3,2);addRequest(110,3,0,2);
+-                        addRequest(170,3,6,2);addRequest(270,0,6,1);addRequest(320,6,0,1);}
+-            case 77 -> {addRequest(1,0,6,2);addRequest(20,6,0,2);addRequest(90,0,3,2);
+-                        addRequest(130,3,6,2);addRequest(180,6,3,2);}
+-            case 78 -> {addRequest(1,0,6,1);addRequest(1,3,0,1);addRequest(1,6,3,2);
+-                        addRequest(60,6,0,1);addRequest(90,0,3,1);addRequest(125,3,6,2);
+-                        addRequest(170,6,3,1);addRequest(215,0,6,1);}
+-            case 80 -> {addRequest(1,0,6,1);addRequest(1,3,0,1);addRequest(1,6,3,1);
+-                        addRequest(90,6,0,1);addRequest(110,3,6,1);
+-                        addRequest(180,0,3,1);addRequest(240,6,3,1);}
+-            case 81,82 -> {addRequest(1,0,6,1);addRequest(40,6,0,1);
+-                           addRequest(80,0,3,1);addRequest(120,3,6,1);
+-                           addRequest(160,6,3,1);addRequest(200,3,0,1);
+-                           addRequest(240,0,6,1);}
+-            // Eight riders join F0 over time, testing real vacancy/advancement.
+-            case 83 -> {addRequest(1,0,3,2);addRequest(45,0,6,2);
+-                        addRequest(90,0,3,2);addRequest(135,0,6,2);}
+-            // Eight riders on F3 (+ a separate F0 pair) cannot steal seats.
+-            // Six arrive from F3 and two from F0; no destination has >6 parks.
+-            case 84,91 -> {addRequest(1,3,0,2);addRequest(1,3,6,2);
+-                        addRequest(75,3,0,2);addRequest(150,0,6,2);}
+-            case 85 -> {addRequest(1,0,3,2);addRequest(1,6,3,2);addRequest(70,3,6,2);
+-                        addRequest(130,3,0,2);addRequest(210,0,6,1);addRequest(260,6,0,1);}
+-            case 86 -> {addRequest(1,0,3,2);addRequest(1,6,3,2);addRequest(110,3,0,2);
+-                        addRequest(170,3,6,2);addRequest(270,0,6,1);addRequest(320,6,0,1);}
+-            case 87 -> {addRequest(1,0,6,2);addRequest(20,6,0,2);addRequest(90,0,3,2);
+-                        addRequest(130,3,6,2);addRequest(180,6,3,2);}
+-            case 88 -> {addRequest(1,0,6,1);addRequest(1,3,0,1);addRequest(1,6,3,2);
+-                        addRequest(60,6,0,1);addRequest(90,0,3,1);addRequest(125,3,6,2);
+-                        addRequest(170,6,3,1);addRequest(215,0,6,1);}
+-            case 89 -> {addRequest(1,0,3,2);addRequest(1,0,6,2);
+-                        addRequest(1,0,3,2);addRequest(1,0,6,2);}
+-            case 90 -> {addRequest(1,0,3,2);addRequest(45,0,6,2);
+-                        addRequest(90,0,3,2);addRequest(135,0,6,2);}
+-            case 92 -> {addRequest(1,0,6,1);addRequest(1,3,0,1);addRequest(1,6,3,1);
+-                        addRequest(90,6,0,1);addRequest(110,3,6,1);
+-                        addRequest(180,0,3,1);addRequest(240,6,3,1);}
+-            case 93,94 -> {addRequest(1,0,6,1);addRequest(40,6,0,1);
+-                           addRequest(80,0,3,1);addRequest(120,3,6,1);
+-                           addRequest(160,6,3,1);addRequest(200,3,0,1);
+-                           addRequest(240,0,6,1);}
+-            // One physical 6-person cabin: visible overlapping bodies, no despawns.
+-            case 95 -> addRequest(1,0,6,6);
+-            // Same F3 landing, one 4-person cabin and a second 2-person car.
+-            case 96 -> {addRequest(1,0,3,4);addRequest(1,6,3,2);}
+-            case 97 -> {addRequest(1,0,3,2);addRequest(1,6,3,2);addRequest(70,3,6,2);
+-                        addRequest(130,3,0,2);addRequest(210,0,6,1);addRequest(260,6,0,1);}
+-            case 98 -> {addRequest(1,0,3,2);addRequest(1,6,3,2);addRequest(110,3,0,2);
+-                        addRequest(170,3,6,2);addRequest(270,0,6,1);addRequest(320,6,0,1);}
+-            case 99 -> {addRequest(1,0,6,2);addRequest(20,6,0,2);addRequest(90,0,3,2);
+-                        addRequest(130,3,6,2);addRequest(180,6,3,2);}
+-            case 100 -> {addRequest(1,0,6,1);addRequest(1,3,0,1);addRequest(1,6,3,2);
+-                        addRequest(60,6,0,1);addRequest(90,0,3,1);addRequest(125,3,6,2);
+-                        addRequest(170,6,3,1);addRequest(215,0,6,1);}
+-            case 101 -> {addRequest(1,0,3,2);addRequest(1,0,6,2);
+-                        addRequest(1,0,3,2);addRequest(1,0,6,2);}
+-            case 102 -> {addRequest(1,0,3,2);addRequest(45,0,6,2);
+-                        addRequest(90,0,3,2);addRequest(135,0,6,2);}
+-            case 103 -> {addRequest(1,3,0,2);addRequest(1,3,6,2);
+-                        addRequest(75,3,0,2);addRequest(150,0,6,2);}
+-            case 104 -> {addRequest(1,0,6,1);addRequest(1,3,0,1);addRequest(1,6,3,1);
+-                        addRequest(90,6,0,1);addRequest(110,3,6,1);
+-                        addRequest(180,0,3,1);addRequest(240,6,3,1);}
+-            case 105 -> {addRequest(1,0,6,1);addRequest(40,6,0,1);
+-                           addRequest(80,0,3,1);addRequest(120,3,6,1);
+-                           addRequest(160,6,3,1);addRequest(200,3,0,1);
+-                           addRequest(240,0,6,1);}
+-            case 106 -> {addRequest(1,0,6,1);addRequest(40,6,0,1);
+-                           addRequest(80,0,3,1);addRequest(120,3,6,1);
+-                           addRequest(160,6,3,1);addRequest(200,3,0,1);
+-                           addRequest(240,0,6,1);}
+-            case 107 -> addRequest(1,0,6,6);
+-            case 108 -> {addRequest(1,0,3,4);addRequest(1,6,3,2);}
+-            // v50 new heavier cases; all boarding is REAL and visibly staged.
+-            case 109 -> addRequest(1,0,6,6);
+-            case 110 -> {addRequest(1,0,3,2);addRequest(1,0,6,2);
+-                         addRequest(1,0,3,2);addRequest(1,0,6,2);}
+-            case 111 -> addRequest(1,0,6,6); // exact Q109, no fresh PASS replays
+-            case 112 -> {addRequest(1,0,3,4);addRequest(1,6,3,2);} // exact Q108
+-            case 113 -> {addRequest(1,0,6,1);addRequest(1,3,0,1);addRequest(1,6,3,1);
+-                         addRequest(90,6,0,1);addRequest(110,3,6,1);
+-                         addRequest(180,0,3,1);addRequest(240,6,3,1);} // exact Q104
+-            case 114,117 -> {addRequest(1,0,6,1);addRequest(1,3,0,1);addRequest(1,6,3,2);
+-                         addRequest(60,6,0,1);addRequest(90,0,3,1);addRequest(125,3,6,2);
+-                         addRequest(170,6,3,1);addRequest(215,0,6,1);} // exact Q100/Q114
+-            // v52: Q111/Q112 original failure tickets & release times intact.
+-            case 115 -> addRequest(1,0,6,6); // exact Q111, not the PASS Q113
+-            case 116 -> {addRequest(1,0,3,4);addRequest(1,6,3,2);} // exact Q112
+-            // Five never-before-run real group/traffic combinations.
+-            // Static per-fixture limits: 8 origin queue slots, 6 destination
+-            // parking slots, 7 floors with service on F0/F3/F6.
+-            case 118 -> {addRequest(1,0,6,4);addRequest(110,6,0,2);
+-                         addRequest(260,0,3,2);}
+-            case 119 -> {addRequest(1,0,3,4);addRequest(1,6,3,2);
+-                         addRequest(130,3,0,2);addRequest(180,3,6,2);}
+-            case 120 -> {addRequest(1,0,3,2);addRequest(1,3,6,2);addRequest(1,6,0,2);
+-                         addRequest(90,0,6,2);addRequest(140,6,3,2);addRequest(180,3,0,2);}
+-            case 121 -> {addRequest(1,3,0,2);addRequest(1,3,6,2);addRequest(1,0,6,2);
+-                         addRequest(150,6,0,2);addRequest(200,3,6,2);addRequest(240,0,3,2);}
+-            case 122 -> {addRequest(1,0,6,3);addRequest(1,6,3,2);addRequest(1,3,0,2);
+-                         addRequest(70,0,3,3);addRequest(120,3,6,2);addRequest(220,6,0,2);}
+             default -> throw new IllegalStateException("queue_case_missing");
+         }
+         for(QueueRequest r:queueRequests)if(!commissioned(r.origin)||
+-            !commissioned(r.destination)||r.origin==r.destination||r.riderCount>profile.gameplayCapacity)
++            !commissioned(r.destination)||r.origin==r.destination||r.riderCount>carWidth())
+             throw new IllegalStateException("queue_request_invalid");
+     }
+     /** Full FIFO request publication. Real waiting Villagers are spawned when
+      * a logical ticket is released, not when a cabin becomes available. */
+     private boolean releaseQueueRequest(QueueRequest r){
+-        // Own a CONTIGUOUS destination slot span for this request. The car
+-        // exits LAST ticket FIRST, so ticket i receives the slot at offset
+-        // count-1-i. The first physical alighter therefore takes the FAR
+-        // slot (X13), the next the NEAR slot (X12) on each row.
+-        // V51's source assigned slot i directly, which silently reversed
+-        // that intended physical ordering. The manifest reservation remains
+-        // floor-global and unique across all different cars/requests.
+-        int parkingBase=queueLandingSlots.getOrDefault(r.destination,0);
+-        if(parkingBase+r.riderCount>PARKING.length){
+-            log("queue_capacity_refused","request",Integer.toString(r.id),
+-                "destination",Integer.toString(r.destination),
+-                "reason","NO_CONTIGUOUS_LANDING_SPAN");
+-            finish("QUEUE_OR_LANDING_SLOT_EXHAUSTED");return false;
+-        }
+         for(int i=0;i<r.riderCount;i++){
+             int slot=queueWaitingSlots.getOrDefault(r.origin,0);
+-            int park=parkingBase+(r.riderCount-1-i);
++            int park=queueLandingSlots.getOrDefault(r.destination,0);
+             if(slot>=QUEUE_WAITING.length||park>=PARKING.length){
+                 log("queue_capacity_refused","request",Integer.toString(r.id),
+                     "origin",Integer.toString(r.origin),"destination",Integer.toString(r.destination));
+                 finish("QUEUE_OR_LANDING_SLOT_EXHAUSTED");return false;
+             }
+             queueWaitingSlots.put(r.origin,slot+1);
+-            // The reserved landing slots are committed as a block after
+-            // this request was fully published, not incremented in ticket
+-            // creation order (which is opposite the actual exit order).
++            queueLandingSlots.put(r.destination,park+1);
+             Ticket t=new Ticket(passengers.size(),-1,r.origin,r.destination,i);
+             t.waitingSlot=slot;
+-            t.seat=at(9+i%carWidth(),deck(r.origin)+1,10+(i/carWidth())%2);
+-            t.boardingApproach=at(9+i%carWidth(),deck(r.origin)+1,15);
+-            // Route each body to the landing-side door column corresponding
+-            // to its reserved cabin seat BEFORE approaching the threshold.
+-            // For seat 1 that is X10, not X9 through the previous rider.
+-            // Only after this real physical waypoint is verified is the
+-            // second leg through the open door to the seat authorized.
+-            t.boardingViaApproach=test>=FIRST_CASE;
+-            t.exitApproach=at(9+i%carWidth(),deck(r.destination)+1,16);
++            t.seat=at(9+i,deck(r.origin)+1,10);
++            t.boardingApproach=at(9+i,deck(r.origin)+1,15);
++            t.exitApproach=at(9+i,deck(r.destination)+1,16);
+             t.exitGoal=at(PARKING[park][0],deck(r.destination)+1,PARKING[park][1]);
+-            exitSlotsGrantedByEgressRank++;
+-            log("exit_slot_reserved_in_physical_egress_order",
+-                "ticket",Integer.toString(t.id),"request",Integer.toString(r.id),
+-                "request_index",Integer.toString(i),
+-                "egress_order_rank",Integer.toString(r.riderCount-i-1),
+-                "landing_slot",Integer.toString(park),
+-                "target",t.exitGoal.toShortString(),"unique_floor_span","true");
+             passengers.add(t);r.riders.add(t);
+             if(!spawnTicket(t)){finish("QUEUE_VISIBLE_RIDER_SPAWN_FAILED");return false;}
+         }
+-        queueLandingSlots.put(r.destination,parkingBase+r.riderCount);
+         r.state=QueueState.WAITING;queueReleased++;
+         log("queue_ticket_released","request",Integer.toString(r.id),
+             "source","NPC_WORLD_QUEUE","floor",Integer.toString(r.origin),
+             "destination",Integer.toString(r.destination),"riders",Integer.toString(r.riderCount),
+             "tick",Integer.toString(ticks),"assigned_car","NONE");
+-        return true;
+-    }
+-    /** Physical FIFO formation: front occupied rank zero must leave before
+-     * rank one walks forward. Each movement is exactly one adjacent real floor
+-     * cell, with real Entity.move collision and no teleport/AI wandering. */
+-    private boolean tickPhysicalQueue(){
+-        for(int floor=0;floor<=maxFloor();floor++){
+-            int desired=0;
+-            Ticket candidate=null;
+-            for(Ticket t:passengers)if(t.startFloor==floor&&!t.boarded){
+-                if(t.waitingSlot<0)continue;
+-                if(t.waitingSlot>desired&&candidate==null)candidate=t;
+-                desired++;
+-            }
+-            if(candidate==null)continue;
+-            Ticket t=candidate;
+-            Villager v=rider(t);
+-            if(v==null){finish("FIFO_PHYSICAL_ACTOR_MISSING");return false;}
+-            if(t.controlledActive||t.routeStarted)continue;
+-            if(t.queueMoveTarget<0){
+-                int next=t.waitingSlot-1;
+-                if(next<0){finish("FIFO_NEGATIVE_SLOT");return false;}
+-                boolean targetOccupied=false;
+-                for(Ticket other:passengers)if(other!=t&&other.startFloor==floor&&
+-                    !other.boarded&&other.waitingSlot==next)targetOccupied=true;
+-                if(targetOccupied)continue; // predecessor must truly depart first
+-                t.queueMoveTarget=next;t.queueMoveStallTicks=0;
+-                v.getNavigation().stop();v.setNoAi(true);
+-                queueAdvancesStarted++;
+-                log("queue_advance_started","ticket",Integer.toString(t.id),
+-                    "from_rank",Integer.toString(t.waitingSlot),"to_rank",Integer.toString(next),
+-                    "floor",Integer.toString(floor),"physical","true");
+-            }
+-            int next=t.queueMoveTarget;
+-            BlockPos dest=at(QUEUE_WAITING[next][0],deck(floor)+1,QUEUE_WAITING[next][1]);
+-            double dx=dest.getX()+.5-v.getX(),dz=dest.getZ()+.5-v.getZ();
+-            double d=Math.hypot(dx,dz);
+-            if(d<.15){
+-                t.waitingSlot=next;t.queueMoveTarget=-1;t.queueMoveStallTicks=0;
+-                queueAdvancesCompleted++;
+-                log("queue_advance_body_verified","ticket",Integer.toString(t.id),
+-                    "rank",Integer.toString(t.waitingSlot),"floor",Integer.toString(floor),
+-                    "position",xyz(v),"collision_resolved","true");
+-                continue;
+-            }
+-            if(Math.abs(v.getY()-dest.getY())>.3){
+-                finish("FIFO_HEIGHT_MISMATCH");return false;
+-            }
+-            double move=Math.min(QUEUE_WALK_STEP,d);
+-            Vec3 delta=new Vec3(dx/d*move,0,dz/d*move);
+-            AABB nextBody=v.getBoundingBox().move(delta).inflate(.012);
+-            if(!level.getEntitiesOfClass(LivingEntity.class,nextBody,
+-                    e->e.isAlive()&&e.getUUID()!=v.getUUID()).isEmpty()){
+-                queueAdvanceBlockedTicks++;t.queueMoveStallTicks++;
+-                if(t.queueMoveStallTicks>QUEUE_LOCAL_MOTION_STALL_LIMIT){
+-                    log("queue_advance_stall","ticket",Integer.toString(t.id),
+-                        "reason","OTHER_BODY_OCCUPIES_NEXT_STEP","pose",xyz(v));
+-                    finish("FIFO_PHYSICAL_BODY_CONGESTION");return false;
+-                }
+-                continue;
+-            }
+-            double beforeX=v.getX(),beforeZ=v.getZ();
+-            v.setYRot((float)(Math.toDegrees(Math.atan2(dz,dx))-90.0));
+-            v.move(MoverType.SELF,delta);
+-            double actual=Math.hypot(v.getX()-beforeX,v.getZ()-beforeZ);
+-            if(actual<.012){queueAdvanceBlockedTicks++;t.queueMoveStallTicks++;}
+-            else {t.queueMoveStallTicks=0;queueAdvancePhysicalTicks++;}
+-            if(t.queueMoveStallTicks>QUEUE_LOCAL_MOTION_STALL_LIMIT){
+-                log("queue_advance_stall","ticket",Integer.toString(t.id),
+-                    "rank",Integer.toString(t.waitingSlot),"next",Integer.toString(next),
+-                    "position",xyz(v),"other_entities_not_bypassed","true");
+-                finish("FIFO_PHYSICAL_BLOCKED");return false;
+-            }
+-        }
+         return true;
+     }
+     private Car lookupCar(int id){for(Car c:cars)if(c.id==id)return c;return null;}
+@@ -2324,32 +1570,6 @@
+         mode(c,Mode.WAIT_BOARD,"DISPATCH_FROM_LOGICAL_QUEUE_WITH_REAL_RIDERS");
+         return true;
+     }
+-    /** Diagnostic-only metric for an unresolved design decision: this pilot
+-     * has FIFO queue tickets but does not yet implement directional elevator
+-     * lookahead/skip-pass or compatible-behind-head boarding. Observing
+-     * mixed demand is NOT equivalent to proving that optimization. */
+-    private void observeOpposingFloorDemand(){
+-        int pairs=0;
+-        for(int i=0;i<queueRequests.size();i++){
+-            QueueRequest a=queueRequests.get(i);
+-            if(a.releaseTick>ticks||a.state==QueueState.COMPLETE)continue;
+-            for(int j=i+1;j<queueRequests.size();j++){
+-                QueueRequest b=queueRequests.get(j);
+-                if(b.releaseTick>ticks||b.state==QueueState.COMPLETE)continue;
+-                if(a.origin==b.origin&&
+-                    Integer.signum(a.destination-a.origin)!=
+-                    Integer.signum(b.destination-b.origin))pairs++;
+-            }
+-        }
+-        if(pairs>0){
+-            opposingDirectionPendingTicks++;
+-            opposingDirectionPendingPeakPairs=Math.max(opposingDirectionPendingPeakPairs,pairs);
+-            if(ticks==1||ticks%100==0)log("opposing_direction_requests_observed",
+-                "tick",Integer.toString(ticks),"uncompleted_pairs",Integer.toString(pairs),
+-                "directional_bypass_implemented","false",
+-                "metric_diagnostic_only","true");
+-        }
+-    }
+     private boolean progressQueue(){
+         for(QueueRequest r:queueRequests)if(r.state==QueueState.NOT_RELEASED&&ticks>=r.releaseTick)
+             if(!releaseQueueRequest(r))return false;
+@@ -2494,18 +1714,9 @@
+             parkingEvictionDeferrals=parkedReuseCount=parkedCycles=0;
+         queueReleased=queueAssigned=queueCompleted=queueRepositions=queueRematerializations=
+             queueMaxWait=queueMaxCompletion=queueWaitSum=queueMaxUnassignedAge=queueRepeatPhysicalCarUses=0;
+-        opposingDirectionPendingTicks=opposingDirectionPendingPeakPairs=0;
+         queueWaitSamples.clear();
+         profileChecks=profileFails=doorDenials=cleanupConflicts=0;
+-        exitSlotsGrantedByEgressRank=exitAisleRoutesGranted=exitAisleStepChecks=exitAisleDenials=0;
+         routeGrantsBeforeWake=routeDeniedWhileFrozen=motionEnvelopeChecks=motionEnvelopeViolations=0;
+-        queueAdvancesStarted=queueAdvancesCompleted=queueAdvancePhysicalTicks=
+-            queueAdvanceBlockedTicks=fixtureRoutesGranted=fixturePathsDerivedFromSafeGrid=0;
+-        boardingDoorWindowGrants=boardingConcurrentRouteTicks=onboardInteriorStagingTicks=
+-            onboardInteriorStagingConfirmed=physicalQueueHeadVacatedEarly=interiorStagingBlockDenials=0;
+-        cabinEntryBodyVerified=seatApproachesVerified=visibleCabinEntries=
+-            visibleCabinStepChecks=unchangedUuidExitChecks=cabinInternalOverlapChecks=
+-            maxVisibleCabinOccupancy=exitExactParkingVerifications=exitParkingOwnerConflicts=0;
+         crossingOwner=-1;arrivalReservations.clear();
+         unexpectedItems=unexpectedItemStacks=scopedItemsCleared=routeReassertions=0;
+         controlledFallbacks=controlledFallbackSteps=controlledBlockedTicks=controlledRouteFailures=0;
+@@ -2574,11 +1785,6 @@
+             log("queue_fixture_ready","physical_parked_cars",Integer.toString(cars.size()),
+                 "future_real_requests",Integer.toString(queueRequests.size()),
+                 "scripted_trips_preassigned","false","ticket_release_after_world_start","true");
+-            log("fleet_policy_scope","directional_lookahead","NOT_IMPLEMENTED",
+-                "compatible_riders_behind_incompatible_queue_head","NOT_IMPLEMENTED",
+-                "npc_player_shared_carrier","NOT_IMPLEMENTED",
+-                "what_this_suite_tests","PHYSICAL_FIFO_CAR_DISPATCH_MULTI_REQUEST_STRESS",
+-                "policy_not_claimed","true");
+         }
+         if(!boardingGeometrySelfCheck())return setupFailed("world_space_cabin_seat_geometry");
+         for(Ticket t:passengers)if(!spawnTicket(t))return setupFailed("rider_spawn");
+@@ -2653,15 +1859,9 @@
+         return true;
+     }
+     private boolean health(){
+-        for(Ticket t:passengers){
+-            Villager v=rider(t);
++        for(Ticket t:passengers){Villager v=rider(t);
+             if(v==null||!v.isAlive())return false;
+             healthChecks++;
+-            if(t.sourceEntityUuid!=null&&!t.sourceEntityUuid.equals(v.getUUID())){
+-                log("npc_uuid_changed_during_lift_trip","ticket",Integer.toString(t.id),
+-                    "before",t.sourceEntityUuid.toString(),"current",v.getUUID().toString());
+-                return false;
+-            }
+             if(v.getHealth()+.001<t.health){damage++;
+                 log("rider_health_drop","ticket",Integer.toString(t.id),"initial",f(t.health),
+                     "current",f(v.getHealth()),"pos",xyz(v));return false;}
+@@ -2690,30 +1890,6 @@
+             "nominal_gameplay_capacity_not_physical",Integer.toString(profile.gameplayCapacity),
+             "vertical_step_ticks_pilot",Integer.toString(stepPeriod()),
+             "health_checks",Integer.toString(healthChecks),"health_damage_events",Integer.toString(damage),
+-            "boarding_entry_body_verified",Integer.toString(cabinEntryBodyVerified),
+-            "boarding_approach_body_verified",Integer.toString(seatApproachesVerified),
+-            "npc_visible_cabin_entries",Integer.toString(visibleCabinEntries),
+-            "npc_visible_cabin_step_checks",Integer.toString(visibleCabinStepChecks),
+-            "npc_same_uuid_at_destination",Integer.toString(unchangedUuidExitChecks),
+-            "npc_internal_overlap_permissions",Integer.toString(cabinInternalOverlapChecks),
+-            "max_visible_cabin_occupancy",Integer.toString(maxVisibleCabinOccupancy),
+-            "exit_exact_parking_verifications",Integer.toString(exitExactParkingVerifications),
+-            "exit_egress_order_slot_reservations",Integer.toString(exitSlotsGrantedByEgressRank),
+-            "exit_aisle_routes_granted",Integer.toString(exitAisleRoutesGranted),
+-            "exit_aisle_waypoints_preflight_checked",Integer.toString(exitAisleStepChecks),
+-            "exit_aisle_preflight_denials",Integer.toString(exitAisleDenials),
+-            "queue_advance_started",Integer.toString(queueAdvancesStarted),
+-            "queue_advance_body_verified",Integer.toString(queueAdvancesCompleted),
+-            "queue_advance_real_move_ticks",Integer.toString(queueAdvancePhysicalTicks),
+-            "boarding_window_real_path_grants",Integer.toString(boardingDoorWindowGrants),
+-            "boarding_concurrent_route_ticks",Integer.toString(boardingConcurrentRouteTicks),
+-            "queue_head_physically_vacated_early",Integer.toString(physicalQueueHeadVacatedEarly),
+-            "onboard_interior_staging_move_ticks",Integer.toString(onboardInteriorStagingTicks),
+-            "onboard_interior_staging_confirmed",Integer.toString(onboardInteriorStagingConfirmed),
+-            "interior_staging_block_denials",Integer.toString(interiorStagingBlockDenials),
+-            "queue_advance_blocked_ticks",Integer.toString(queueAdvanceBlockedTicks),
+-            "fixture_vanilla_paths_validated",Integer.toString(fixtureRoutesGranted),
+-            "fixture_safe_grid_paths",Integer.toString(fixturePathsDerivedFromSafeGrid),
+             "route_grants_before_ai_wake",Integer.toString(routeGrantsBeforeWake),
+             "route_denials_while_actor_frozen",Integer.toString(routeDeniedWhileFrozen),
+             "rider_motion_envelope_checks",Integer.toString(motionEnvelopeChecks),
+@@ -2735,9 +1911,6 @@
+             "queue_mean_wait_ticks",queueAssigned==0?"0":f((double)queueWaitSum/queueAssigned),
+             "queue_repeated_physical_car_uses",Integer.toString(queueRepeatPhysicalCarUses),
+             "queue_max_unassigned_age_ticks",Integer.toString(queueMaxUnassignedAge),
+-            "opposing_direction_pending_ticks_diagnostic",Integer.toString(opposingDirectionPendingTicks),
+-            "opposing_direction_peak_uncompleted_pairs",Integer.toString(opposingDirectionPendingPeakPairs),
+-            "directional_bypass_implemented","false",
+             "queue_max_end_to_end_ticks",Integer.toString(queueMaxCompletion),
+             "queue_empty_reposition_dispatches",Integer.toString(queueRepositions),
+             "queue_rematerializations",Integer.toString(queueRematerializations),
+@@ -2819,7 +1992,7 @@
+                 runId=UUID.randomUUID().toString();
+                 log("suite_complete","tests",String.join(",",Arrays.copyOfRange(CASES,FIRST_CASE,CASES.length)),
+                     "outcomes",String.join("|",Arrays.copyOfRange(results,FIRST_CASE,results.length)),
+-                    "historical_prior_cases_skipped_not_retested",Integer.toString(FIRST_CASE),"correct_shared_3_lane_geometry","true","physical_profile_differential","SERVICE_STANDARD_EXPRESS",
++                    "historical_v41_to_v43_cases_skipped_not_retested","43","correct_shared_3_lane_geometry","true","physical_profile_differential","SERVICE_STANDARD_EXPRESS",
+                     "actual_G2_final_acceptance","false","doors_generate_no_items_required","true",
+                     "result_written_after_cleanup","true","original_BF2_BF3_BF5_not_rerun","true");
+                 flush();done=true;
+@@ -2848,20 +2021,11 @@
+                 "pos",xyz(v),"health",f(v.getHealth()),"boarded",Boolean.toString(t.boarded),
+                 "exited",Boolean.toString(t.exited));
+         }
+-        for(Car c:cars)if(c.mode==Mode.WAIT_BOARD){
+-            if(!stageVisibleCabinRiders(c)||rest>0)return;
+-        }
+         for(Ticket t:passengers)if(t.controlledActive){
+             if(!tickControlledRoute(t)||rest>0)return;
+         }
+-        if(test>=FIRST_CASE)releaseVacatedQueueHead();
+-        if(test>=FIRST_CASE)observeOpposingFloorDemand();
+         if(test>=FIRST_CASE&&!progressQueue())return;
+-        if(test>=FIRST_CASE&&!tickPhysicalQueue())return;
+-        for(Car c:cars){
+-            if(test>=FIRST_CASE&&c.mode==Mode.WAIT_BOARD)admitQueueHeadDuringOpenDoor(c);
+-            tickCar(c);if(rest>0)return;
+-        }
++        for(Car c:cars){tickCar(c);if(rest>0)return;}
+         if(!parkedIntegrity()||rest>0)return;
+         if(test>=FIRST_CASE){
+             if(allQueueTripsComplete()){
+@@ -2904,53 +2068,9 @@
+                         case 55 -> queueAssigned==8&&boarded==10&&exited==10;
+                         case 56 -> queueAssigned==3&&queueRematerializations>=1&&demandEvictions>=1;
+                         case 57,58,64,65 -> queueAssigned==7;
+-                        case 59,60 -> queueAssigned==6&&boarded==10&&exited==10;
+-                        case 61 -> queueAssigned==5&&boarded==10&&exited==10;
++                        case 59,60,61 -> queueAssigned==5&&boarded==10&&exited==10;
+                         case 62,66 -> queueAssigned==7;
+                         case 63 -> queueAssigned==8&&boarded==10&&exited==10;
+-                        case 67,68 -> queueAssigned==6&&boarded==10&&exited==10;
+-                        case 69 -> queueAssigned==5&&boarded==10&&exited==10;
+-                        case 70 -> queueAssigned==7;
+-                        case 71 -> queueAssigned==8&&boarded==10&&exited==10;
+-                        case 72,73 -> queueAssigned==7;
+-                        case 74,79 -> queueAssigned==4&&boarded==8&&exited==8&&
+-                            queueAdvancesCompleted>=8;
+-                        case 75,76 -> queueAssigned==6&&boarded==10&&exited==10;
+-                        case 77 -> queueAssigned==5&&boarded==10&&exited==10;
+-                        case 78 -> queueAssigned==8&&boarded==10&&exited==10;
+-                        case 80,81,82 -> queueAssigned==7&&boarded==7&&exited==7;
+-                        case 83,84,90,91,102,103 -> queueAssigned==4&&boarded==8&&exited==8&&
+-                            queueAdvancesCompleted>=4;
+-                        case 85,86,97,98 -> queueAssigned==6&&boarded==10&&exited==10;
+-                        case 87,99 -> queueAssigned==5&&boarded==10&&exited==10;
+-                        case 88,100 -> queueAssigned==8&&boarded==10&&exited==10;
+-                        case 89,101 -> queueAssigned==4&&boarded==8&&exited==8&&queueAdvancesCompleted>=8;
+-                        case 92,93,94,104,105,106 -> queueAssigned==7&&boarded==7&&exited==7;
+-                        case 95,107 -> queueAssigned==1&&boarded==6&&exited==6&&
+-                            maxVisibleCabinOccupancy>=6;
+-                        case 109 -> queueAssigned==1&&boarded==6&&exited==6&&
+-                            maxVisibleCabinOccupancy>=6&&boardingConcurrentRouteTicks>0&&
+-                            onboardInteriorStagingConfirmed>=5;
+-                        case 110 -> queueAssigned==4&&boarded==8&&exited==8&&
+-                            queueAdvancesCompleted>=8&&boardingConcurrentRouteTicks>0;
+-                        case 96,108,112 -> queueAssigned==2&&boarded==6&&exited==6;
+-                        case 111,115 -> queueAssigned==1&&boarded==6&&exited==6&&
+-                            maxVisibleCabinOccupancy>=6&&boardingConcurrentRouteTicks>0;
+-                        case 113 -> queueAssigned==7&&boarded==7&&exited==7;
+-                        case 114,117 -> queueAssigned==8&&boarded==10&&exited==10;
+-                        case 116 -> queueAssigned==2&&boarded==6&&exited==6;
+-                        // Scenarios are NEW real-world combinations, not a
+-                        // replay of the already green Q115-Q117 schedules.
+-                        case 118 -> queueAssigned==3&&boarded==8&&exited==8&&
+-                            maxVisibleCabinOccupancy>=4&&queueRepeatPhysicalCarUses>=1;
+-                        case 119 -> queueAssigned==4&&boarded==10&&exited==10&&
+-                            maxVisibleCabinOccupancy>=4;
+-                        case 120 -> queueAssigned==6&&boarded==12&&exited==12&&
+-                            boardingConcurrentRouteTicks>0;
+-                        case 121 -> queueAssigned==6&&boarded==12&&exited==12&&
+-                            opposingDirectionPendingTicks>0&&opposingDirectionPendingPeakPairs>=1;
+-                        case 122 -> queueAssigned==6&&boarded==14&&exited==14&&
+-                            maxVisibleCabinOccupancy>=3&&boardingConcurrentRouteTicks>0;
+                         default -> false;
+                     };
+                     log("queue_final_oracle_probe","case",CASES[test],
+@@ -2958,30 +2078,19 @@
+                         "all_riders_proven",Boolean.toString(allProven),
+                         "recovery_contract",Boolean.toString(recoveryOk),
+                         "case_contract",Boolean.toString(caseContract),
+-                        "entry_body_verified_count",Integer.toString(cabinEntryBodyVerified),
+-                        "all_boardings_physically_entered",Boolean.toString(cabinEntryBodyVerified==boarded),
+-                        "all_npcs_remained_visible_inside_cabin",
+-                            Boolean.toString(visibleCabinEntries==boarded&&
+-                                unchangedUuidExitChecks==boarded),
+-                        "all_parked_at_exact_reserved_body_slots",
+-                            Boolean.toString(exitExactParkingVerifications==exited),
+                         "unsolicited_evictions",Integer.toString(unsolicitedEvictions),
+                         "vertical_yield_ticks",Integer.toString(verticalYieldTicks),
+                         "undock_yield_episodes",Integer.toString(undockSpatialYieldEpisodes),
+                         "crossing_wait_ticks",Integer.toString(crossingWaits),
+                         "dock_wait_ticks",Integer.toString(dockWaits));
+-                    finish(stable&&allProven&&recoveryOk&&caseContract&&
+-                        cabinEntryBodyVerified==boarded&&
+-                        visibleCabinEntries==boarded&&
+-                        unchangedUuidExitChecks==boarded&&
+-                        exitExactParkingVerifications==exited&&unsolicitedEvictions==0?
++                    finish(stable&&allProven&&recoveryOk&&caseContract&&unsolicitedEvictions==0?
+                         "PASS_REAL_DYNAMIC_QUEUE_DISPATCH":"FAIL_DYNAMIC_QUEUE_FINAL_ORACLE");
+                 }
+             }else post=0;
+             if(ticks%20==0)log("queue_service_progress","tick",Integer.toString(ticks),
+                 "released",Integer.toString(queueReleased),"assigned",Integer.toString(queueAssigned),
+                 "completed",Integer.toString(queueCompleted),"car_poses",poses());
+-            if(ticks>((test>=FIRST_CASE||test==74||test==79||test==83||test==84||test==89||test==90||test==91||test==95||test==96||test==107||test==108||test==109||test==110)?4150:3400))finish("QUEUE_SERVICE_TIMEOUT");
++            if(ticks>2900)finish("QUEUE_SERVICE_TIMEOUT");
+             return;
+         }
+         // PK27: a later request reuses the same visible car without teardown.

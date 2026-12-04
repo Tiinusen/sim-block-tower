@@ -1,0 +1,397 @@
+{
+  "format": "sbt-migration-review-boundary-v1",
+  "boundary": "Temporary review receipt. No independent approval, artifact retirement, source deletion, or development authority. All original inputs retained until accepted.",
+  "parent_inspections": [
+    {
+      "operation": {
+        "kind": "scoped-move",
+        "workspaceId": "sim-block-tower",
+        "selectedPath": ".topics/architecture/001-9-offscreen-certification.decision.trace.md",
+        "scope": "alone",
+        "placement": "append",
+        "parentPolicy": "new",
+        "targetPath": ".topics/architecture/001-8-chunk-lifecycle.decision.trace.md",
+        "targetDirectory": ".topics/architecture"
+      },
+      "result": "blocked",
+      "findings": [
+        {
+          "severity": "error",
+          "code": "scoped-move.inspect.projected-plan-blocked",
+          "message": "Core plan did not qualify.",
+          "details": [
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/architecture/001-10-layering-and-ports.decision.trace.md",
+              "params": {
+                "from": ".topics/architecture/001-10-layering-and-ports.decision.trace.md",
+                "to": ".topics/architecture/001-9-layering-and-ports.decision.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/architecture/001-11-command-event-identity.decision.trace.md",
+              "params": {
+                "from": ".topics/architecture/001-11-command-event-identity.decision.trace.md",
+                "to": ".topics/architecture/001-10-command-event-identity.decision.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/architecture/001-12-budgeted-execution.decision.trace.md",
+              "params": {
+                "from": ".topics/architecture/001-12-budgeted-execution.decision.trace.md",
+                "to": ".topics/architecture/001-11-budgeted-execution.decision.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/architecture/001-13-1-wait-for-cycles.decision.trace.md",
+              "params": {
+                "from": ".topics/architecture/001-13-1-wait-for-cycles.decision.trace.md",
+                "to": ".topics/architecture/001-12-1-wait-for-cycles.decision.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/architecture/001-13-ordinary-recovery.decision.trace.md",
+              "params": {
+                "from": ".topics/architecture/001-13-ordinary-recovery.decision.trace.md",
+                "to": ".topics/architecture/001-12-ordinary-recovery.decision.trace.md"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "operation": {
+        "kind": "scoped-move",
+        "workspaceId": "sim-block-tower",
+        "selectedPath": ".topics/rooms/001-5-commissioning-readback.decision.trace.md",
+        "scope": "alone",
+        "placement": "append",
+        "parentPolicy": "new",
+        "targetPath": ".topics/rooms/001-4-room-definition.decision.trace.md",
+        "targetDirectory": ".topics/rooms"
+      },
+      "result": "blocked",
+      "findings": [
+        {
+          "severity": "error",
+          "code": "scoped-move.inspect.projected-plan-blocked",
+          "message": "Core plan did not qualify.",
+          "details": [
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/rooms/001-6-current-service-implementation.evidence.trace.md",
+              "params": {
+                "from": ".topics/rooms/001-6-current-service-implementation.evidence.trace.md",
+                "to": ".topics/rooms/001-5-current-service-implementation.evidence.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/rooms/001-7-commercial-visit-profiles.decision.trace.md",
+              "params": {
+                "from": ".topics/rooms/001-7-commercial-visit-profiles.decision.trace.md",
+                "to": ".topics/rooms/001-6-commercial-visit-profiles.decision.trace.md"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "operation": {
+        "kind": "scoped-move",
+        "workspaceId": "sim-block-tower",
+        "selectedPath": ".topics/tower/001-4-late-towers.decision.trace.md",
+        "scope": "alone",
+        "placement": "append",
+        "parentPolicy": "new",
+        "targetPath": ".topics/tower/001-3-global-start.decision.trace.md",
+        "targetDirectory": ".topics/tower"
+      },
+      "result": "blocked",
+      "findings": [
+        {
+          "severity": "error",
+          "code": "scoped-move.inspect.projected-plan-blocked",
+          "message": "Core plan did not qualify.",
+          "details": [
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/tower/001-5-initial-lobby.decision.trace.md",
+              "params": {
+                "from": ".topics/tower/001-5-initial-lobby.decision.trace.md",
+                "to": ".topics/tower/001-4-initial-lobby.decision.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/tower/001-6-buried-treasure.decision.trace.md",
+              "params": {
+                "from": ".topics/tower/001-6-buried-treasure.decision.trace.md",
+                "to": ".topics/tower/001-5-buried-treasure.decision.trace.md"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "operation": {
+        "kind": "scoped-move",
+        "workspaceId": "sim-block-tower",
+        "selectedPath": ".topics/verification/001-19-integration-oracles.decision.trace.md",
+        "scope": "alone",
+        "placement": "append",
+        "parentPolicy": "new",
+        "targetPath": ".topics/verification/001-1-test-discipline.decision.trace.md",
+        "targetDirectory": ".topics/verification"
+      },
+      "result": "blocked",
+      "findings": [
+        {
+          "severity": "error",
+          "code": "scoped-move.inspect.projected-plan-blocked",
+          "message": "Core plan did not qualify.",
+          "details": [
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-20-a0-b2-cross-domain.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-20-a0-b2-cross-domain.evidence.trace.md",
+                "to": ".topics/verification/001-19-a0-b2-cross-domain.evidence.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-21-early-adapter-probes.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-21-early-adapter-probes.evidence.trace.md",
+                "to": ".topics/verification/001-20-early-adapter-probes.evidence.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-22-frozen-contract-fixture.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-22-frozen-contract-fixture.evidence.trace.md",
+                "to": ".topics/verification/001-21-frozen-contract-fixture.evidence.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-23-open-design-qualification.condition.trace.md",
+              "params": {
+                "from": ".topics/verification/001-23-open-design-qualification.condition.trace.md",
+                "to": ".topics/verification/001-22-open-design-qualification.condition.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-24-bounded-adapter-probe.decision.trace.md",
+              "params": {
+                "from": ".topics/verification/001-24-bounded-adapter-probe.decision.trace.md",
+                "to": ".topics/verification/001-23-bounded-adapter-probe.decision.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-25-design-review-provenance.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-25-design-review-provenance.evidence.trace.md",
+                "to": ".topics/verification/001-24-design-review-provenance.evidence.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-26-historical-evidence-catalog.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-26-historical-evidence-catalog.evidence.trace.md",
+                "to": ".topics/verification/001-25-historical-evidence-catalog.evidence.trace.md"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "operation": {
+        "kind": "scoped-move",
+        "workspaceId": "sim-block-tower",
+        "selectedPath": ".topics/verification/001-24-bounded-adapter-probe.decision.trace.md",
+        "scope": "alone",
+        "placement": "append",
+        "parentPolicy": "new",
+        "targetPath": ".topics/verification/001-19-integration-oracles.decision.trace.md",
+        "targetDirectory": ".topics/verification"
+      },
+      "result": "blocked",
+      "findings": [
+        {
+          "severity": "error",
+          "code": "scoped-move.inspect.projected-plan-blocked",
+          "message": "Core plan did not qualify.",
+          "details": [
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-25-design-review-provenance.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-25-design-review-provenance.evidence.trace.md",
+                "to": ".topics/verification/001-24-design-review-provenance.evidence.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-26-historical-evidence-catalog.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-26-historical-evidence-catalog.evidence.trace.md",
+                "to": ".topics/verification/001-25-historical-evidence-catalog.evidence.trace.md"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "d1_alias_comparisons": [
+    {
+      "sha256": "1df543f92f96bcfe6fd363eb3cd2e98dc28062b491a519ce32c25f44d3502380",
+      "member": "HUVUDKRAV (1).md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [
+        "> **AKTUELL D1-BASLINJE – A3 v27 (PRETEST), 2026-11-22.** Senaste verifierade SC0–SC4: alla logg-PASS men **BlockDisplay visuellt underkänd** av produktägaren. Nytt fastställt krav: **riktiga, grid-alignade scaffoldblock**. v27/NB0–NB8 **NOT_RUN**. D1 öppet, I0 ej påbörjad. För exakt grindöversikt: `00-LAS-MIG-AKTUELL-STATUS.md`. Äldre daterade statusavsnitt nedan är historik."
+      ],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    },
+    {
+      "sha256": "1f13cdb76e685b5131c71b4ce83913cccbf9759997788f63c88101b7a9fd4f8a",
+      "member": "D1-BASLINJE/SimBlockTower-HUVUDKRAV-D1-SYNKAD-v13.md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [
+        "> **D1 status synkad 21 november 2026 (efter A3 v12 M0–M3):** Detta är den fullständiga kanoniska huvudkravspecifikationen, med bibehållna §§1–23 och uppdaterat verifieringsläge i tillägget längst ned. Spelkraven är inte ändrade av testresultaten. Äldre A3-planer och markeringar `R:NOT_RUN` inne i historiska provanteckningar beskriver **den tidigare skrivtidpunkten**, inte aktuell runtime-status. För aktuella beslut och hela körningsindexet: läs `SimBlockTower-D1-TEKNISK-DESIGN-LEVANDE-v13.md` och `SimBlockTower-D1-BEVIS-OCH-BESLUTSREGISTER-v13.md`. **D1 är fortfarande inte slutgiltigt signerat; I0 har inte påbörjats.**"
+      ],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    },
+    {
+      "sha256": "414bf345e4a5ea10cb049691ea176f37689f9e013585f44d8c9170e710881edb",
+      "member": "SimBlockTower – Huvudkravspecifikation (spelmanualens ordning) (8).md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    },
+    {
+      "sha256": "5456803a7bdea119d450569bb53834a6da1ba036b14a40f76998cf740dd369ad",
+      "member": "D1-BASLINJE/SimBlockTower-HUVUDKRAV-D1-SYNKAD-v14.md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [
+        "> **D1 status synkad 21 november 2026 (efter A3 v12 M0–M3):** Detta är den fullständiga kanoniska huvudkravspecifikationen, med bibehållna §§1–23 och uppdaterat verifieringsläge i tillägget längst ned. Spelkraven är inte ändrade av testresultaten. Äldre A3-planer och markeringar `R:NOT_RUN` inne i historiska provanteckningar beskriver **den tidigare skrivtidpunkten**, inte aktuell runtime-status. För aktuella beslut och hela körningsindexet: läs `SimBlockTower-D1-TEKNISK-DESIGN-LEVANDE-v13.md` och `SimBlockTower-D1-BEVIS-OCH-BESLUTSREGISTER-v13.md`. **D1 är fortfarande inte slutgiltigt signerat; I0 har inte påbörjats.**"
+      ],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    },
+    {
+      "sha256": "dabb9de67426e871d28450d4abb9d8de0b94b0cc505dd282fba89b038fadb9ae",
+      "member": "D1-BASLINJE/SimBlockTower-HUVUDKRAV-D1-SYNKAD-v12-PRETEST.md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [
+        "> **D1 status synkad 21 november 2026 (efter A3 v11.1):** Detta är den fullständiga kanoniska huvudkravspecifikationen, med bibehållna §§1–23 och uppdaterat verifieringsläge i tillägget längst ned. Spelkraven är inte ändrade av testresultaten. Äldre A3-planer och markeringar `R:NOT_RUN` inne i historiska provanteckningar beskriver **den tidigare skrivtidpunkten**, inte aktuell runtime-status. För aktuella beslut och hela körningsindexet: läs `SimBlockTower-D1-TEKNISK-DESIGN-LEVANDE-2026-11-21.md` och `SimBlockTower-D1-BEVIS-OCH-BESLUTSREGISTER-2026-11-21.md`. **D1 är fortfarande inte slutgiltigt signerat; I0 har inte påbörjats.**"
+      ],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    },
+    {
+      "sha256": "db9ece31f205927cd66cce1a313d0ea506252140d849d9f7645ebc9df6e02c57",
+      "member": "D1-BASLINJE/SimBlockTower-HUVUDKRAV-D1-SYNKAD-v15.md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [
+        "> **D1 status synkad 21 november 2026 (efter A3 v12 M0–M3):** Detta är den fullständiga kanoniska huvudkravspecifikationen, med bibehållna §§1–23 och uppdaterat verifieringsläge i tillägget längst ned. Spelkraven är inte ändrade av testresultaten. Äldre A3-planer och markeringar `R:NOT_RUN` inne i historiska provanteckningar beskriver **den tidigare skrivtidpunkten**, inte aktuell runtime-status. För aktuella beslut och hela körningsindexet: läs `SimBlockTower-D1-TEKNISK-DESIGN-LEVANDE-v13.md` och `SimBlockTower-D1-BEVIS-OCH-BESLUTSREGISTER-v13.md`. **D1 är fortfarande inte slutgiltigt signerat; I0 har inte påbörjats.**"
+      ],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    },
+    {
+      "sha256": "e40b2962948c118c8198df77fc0e283908a523403bda762cca5be6c42ffc7676",
+      "member": "HISTORIK/HUVUDKRAV-TIDIGARE-A3-STATUSBILAGA-v11-v34-OFORANDRAD.md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [
+        "# HISTORIK / EJ GÄLLANDE STATUS – BEVARAD URSPRUNGLIG BILAGA",
+        "Detta är det ursprungliga kronologiska tillägget efter huvudkravens kapitel 23. Det är inte den aktuella normativa kravtexten. Gamla `gällande` och `NOT_RUN` gäller sin respektive historiska version. Nyare verifierade resultat och beslut finns i den konsoliderade 23-kapitliga `HUVUDKRAV.md`, `BEVIS-OCH-BESLUT.md` och råregistret."
+      ],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    }
+  ],
+  "remaining_index_comparisons": [
+    {
+      "sha256": "2baea957279155a9305cc21c4c68656cfd3850e27399e5cae836380b9ad5569d",
+      "member": "D1-BASLINJE/BEVISREGISTER-RAW.json",
+      "referenced_hashes": 71,
+      "unknown_hashes": [],
+      "interpretation": "Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."
+    },
+    {
+      "sha256": "7ec5de51ac94da22ab06632e823b90d95c1116187e4292da0f21c40c7da7483b",
+      "member": "D1-BASLINJE/BEVISREGISTER-RAW.json",
+      "referenced_hashes": 46,
+      "unknown_hashes": [],
+      "interpretation": "Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."
+    },
+    {
+      "sha256": "9b11771b822dd3166c2e8c043e7b4ef6a2d416604686e57a17a69b29ca73ba89",
+      "member": "REFERENSER/RECEPTUNDERLAG/POC-EXTRAKT/SHA256-RESURSREGISTER.json",
+      "referenced_hashes": 37,
+      "unknown_hashes": [],
+      "interpretation": "Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."
+    },
+    {
+      "sha256": "a2d4188d8be4eaa438dfed906f33831c13c4d47bfc021582f24c16e9067d9f35",
+      "member": "SPARBARHET/A1.5-PAKETKONTROLL.json",
+      "referenced_hashes": 6,
+      "unknown_hashes": [],
+      "interpretation": "Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."
+    },
+    {
+      "sha256": "e44fececb04ef70c08e7a7c936766e91ad9f478f04700080fd3b0b30d75b3b87",
+      "member": "SPARBARHET/A1.7-TILLAGG-OCH-KALLINTEGRITET.json",
+      "referenced_hashes": 4,
+      "unknown_hashes": [
+        "a285dce7bb7a72d4119dbe52059d2058d840dc600d9752cafbdc1f87948c5670"
+      ],
+      "interpretation": "Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."
+    },
+    {
+      "sha256": "fe8549916d432b312911d8e8f8ed657a7af354d6cad109f499ee13af18619282",
+      "member": "REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/SPARBARHET/BYGG-SCAFFOLD-RAW-MANIFEST.json",
+      "referenced_hashes": 47,
+      "unknown_hashes": [],
+      "interpretation": "Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."
+    }
+  ],
+  "currentness": "Earlier official operative-state projection verified hypothetical qualified successor and conflicting facts. No actual product acceptance.",
+  "production_variants": "365 variants compared by Java parser against 116 baseline classes; matching class identity and removed declaration review are not proof of semantic equivalence. Main source consolidation deferred.",
+  "remaining": "Historical document line and semantic review, unresolved Parent proposal disposition, baseline clause mapping acceptance and candidate archive-retirement evaluation. Exact reconstruction is not semantic coverage.",
+  "historical_document_group_review": {
+    "path": "sources/adoption/historical-document-group-review.json",
+    "reviewed_candidate_members": 164,
+    "families": 26,
+    "remaining_historical_document_review": 977,
+    "boundary": "Thematic review and targeted reconciliation of 164 exact historical documents. Candidate ownership and retirement rationale only; this does not assert every clause is independently accepted or permit source deletion. Retain all original inputs until migration audit closes. Remaining documents and baseline clause coverage remain open."
+  },
+  "historical_document_ordered_comparison": {
+    "duplicate_occurrence_candidates": 122,
+    "planning_versions_reviewed_candidates": 19,
+    "remaining_document_identities": 836,
+    "boundary": "Ordered paragraph coverage is not semantic acceptance; representatives are still open."
+  }
+}

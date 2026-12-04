@@ -1,0 +1,24 @@
+--- a/AsyncFoundationSuite.java
++++ b/AsyncFoundationSuite.java
+@@ -106,20 +106,5 @@
+         var d2=new ControlledDisk();var r2=new SimulationRoot(d2);var lane2=r2.enableRuntime(4);var t=lane2.submit(()->r2.world.planClaim(i.cell(),i.tower(),"air",w)).orElseThrow();lane2.cancelQueuedForShutdown();ok(t.state()==AsyncCommandLane.State.REJECTED&&lane2.idle(),"queued world command cancelled without execution");r2.close();
+         pass("IO deadline fail-closed + late ACK ignored + shutdown cancels unstarted commands");
+     }
+-    private static void startSubmittedOrder()throws Exception{
+-        var d=new ControlledDisk();var w=new World();var i=intent(950,1,cell(950),0,"air","stone");var r=new SimulationRoot(d);var lane=r.enableRuntime(8);
+-        try{
+-            run(lane,()->r.world.planClaim(i.cell(),i.tower(),"air",w));run(lane,()->r.world.planStage(i));
+-            long seq=r.sequence();d.hold();var attempt=lane.submit(()->r.world.planAdvance(i.id(),w)).orElseThrow();
+-            var effect=lane.submit(()->r.world.planAdvance(i.id(),w)).orElseThrow();
+-            ok(!lane.startSubmitted(effect),"later command cannot bypass FIFO head");
+-            ok(lane.startSubmitted(attempt),"explicit head starts without another tick");d.waitEntered();
+-            for(int n=0;n<16;n++){ok(!lane.startSubmitted(effect)&&w.writes==0&&r.sequence()==seq,"no effect before durable attempt ACK");}
+-            d.unblock();await(lane,effect);ok(effect.value().code()==Code.COMPLETED&&w.writes==1,"one original effect after ACK");
+-            ok(!lane.startSubmitted(effect),"completed ticket cannot start again");
+-            var cancelled=lane.submit(()->r.world.planAdvance(i.id(),w)).orElseThrow();lane.cancelQueuedForShutdown();ok(!lane.startSubmitted(cancelled)&&w.writes==1,"stopped lane cannot start cancelled work");
+-        }finally{if(d.release!=null)d.unblock();drain(r,lane);}
+-        pass("explicit FIFO head start, no ACK polling or bypass, no effect before durable attempt, shutdown guard");
+-    }
+-    public static void main(String[] args)throws Exception{stallAndRejoin();readinessRace();faults();realFile();timeoutAndShutdown();startSubmittedOrder();System.out.println("I0.2b ASYNC PASS_JVM "+groups+" groups / "+checks+" checks; Minecraft NOT_RUN");}
++    public static void main(String[] args)throws Exception{stallAndRejoin();readinessRace();faults();realFile();timeoutAndShutdown();System.out.println("I0.2b ASYNC PASS_JVM "+groups+" groups / "+checks+" checks; Minecraft NOT_RUN");}
+ }

@@ -1,0 +1,28 @@
+--- a/OfficeLifecycleSuite.java
++++ b/OfficeLifecycleSuite.java
+@@ -120,24 +120,5 @@
+         try(var r=new SimulationRoot(new FileJournal(cp))){ok(r.offices.office(checkout.room()).orElseThrow().phase()==OfficeBook.Phase.MOVING_IN&&r.offices.keyAction(checkout.room()).isEmpty(),"checkpoint suffix replays exact completion");}
+         pass("prepared key checkout/handover/return: exact endpoints, no effect before ACK, stale body/revision, independent tower, cancellation, journal/checkpoint; physical proof fixtures only");
+     }
+-    private static void separateCustomer(Path dir)throws Exception{
+-        Path file=dir.resolve("distinct-customer"),cp=dir.resolve("distinct-customer-cp");var tower=new TowerId(id(1));UUID entity=id(99201),app=manager(1);ReceptionBook.Layout layout;
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(file))){
+-            h.setup(1,4,64,true);h.registerRoom(1,1);layout=h.r.reception.layout(tower).orElseThrow();ok(layout.distinctRentalApplicant()&&layout.rentalHandover().equals(node(1,8))&&layout.nodes().size()==7,"separate rental staff and customer declaration");
+-            ok(h.r.commissioning.view(layout.section()).orElseThrow().intent().reception().equals(layout),"commission receipt includes seventh node");
+-            var o=h.office(1,1);h.r.offices.enablePreparedKeyActions();var checkout=checkout(o,member(1),4);h.run(()->h.r.offices.planPrepareKeyAction(checkout,Q,P,ACCEPT,PROOF));var loan=h.run(()->h.r.offices.planCompleteKeyAction(checkout,Q,P,ACCEPT,PROOF));
+-            var p=h.run(()->h.r.people.planCreate(app,"Distinct customer",Depth.VISITOR,layout.rentalHandover()));var reserved=h.run(()->h.r.people.planReserveBody(app,p.revision(),entity,BODY));h.run(()->h.r.people.planConfirmBody(app,reserved.body().generation(),entity,BODY));
+-            var terms=new OfficeBook.Terms(1000,100,1000,"distinct-customer");var action=new OfficeBook.KeyAction(loan.layout().room(),loan.revision(),loan.keyGeneration(),OfficeBook.Transfer.HANDOVER,member(1).player(),app,terms,checkout.to(),new OfficeBook.KeySlot(entity,reserved.body().generation(),0));
+-            h.reject(()->h.r.offices.planPrepareKeyAction(action,Q,(person,n)->!person.id().equals(app),ACCEPT,PROOF));
+-            h.reject(()->h.r.offices.planPrepareKeyAction(action,Q,(person,n)->person.id().equals(app),ACCEPT,PROOF));
+-            h.run(()->h.r.offices.planPrepareKeyAction(action,Q,P,ACCEPT,PROOF));ok(!h.r.offices.keyActionReady(action,Q,(person,n)->!person.id().equals(app),ACCEPT,PROOF),"pre-effect rechecks distinct customer");
+-            ok(!h.r.offices.keyActionCanComplete(action,Q,(person,n)->person.id().equals(app),ACCEPT,PROOF),"post-effect rechecks distinct staff");
+-            h.reject(()->h.r.offices.planCompleteKeyAction(action,Q,(person,n)->!person.id().equals(app),ACCEPT,PROOF));
+-            var result=h.run(()->h.r.offices.planCompleteKeyAction(action,Q,P,ACCEPT,PROOF));ok(result.phase()==OfficeBook.Phase.MOVING_IN&&h.r.calendar.series(OfficeBook.rentSeries(action.room())).isEmpty(),"distinct handover does not create arrival or rent");
+-        }
+-        try(var r=new SimulationRoot(new FileJournal(file))){ok(r.reception.layout(tower).orElseThrow().equals(layout),"v2 journal replay");r.exportCheckpoint(cp);}
+-        try(var r=new SimulationRoot(new FileJournal(cp))){ok(r.reception.layout(tower).orElseThrow().equals(layout)&&r.commissioning.view(layout.section()).orElseThrow().intent().reception().equals(layout),"v2 checkpoint replay");}
+-        pass("separate customer and staff anchor, seven-node commissioning, exact presence at each phase, v2 journal/checkpoint");
+-    }
+-    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-office-lifecycle");try{activation(dir);closure(dir);preparedKeys(dir);separateCustomer(dir);}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("OFFICE_LIFECYCLE_JVM_PASS %d checks / %d groups%n",checks+BusinessEconomySuite.fixtureChecks(),groups);}
++    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-office-lifecycle");try{activation(dir);closure(dir);preparedKeys(dir);}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("OFFICE_LIFECYCLE_JVM_PASS %d checks / %d groups%n",checks+BusinessEconomySuite.fixtureChecks(),groups);}
+ }

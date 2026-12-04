@@ -1,0 +1,73 @@
+--- a/CrewOrderSuite.java
++++ b/CrewOrderSuite.java
+@@ -91,63 +91,6 @@
+         disk.failOn=-1;try(var h=new BusinessEconomySuite.H(disk)){ok(h.r.crewOrders.view(s.id()).isPresent()==durable&&h.r.builds.section(s.id()).isPresent()==durable,"order and section in same frame");h.run(()->h.r.crewOrders.planPurchase(actor(1),o,s,(a,b)->true));ok(h.r.crewOrders.activeCount()==1&&h.r.builds.summary(s.id()).pending()==1,"idempotent retry");}
+         pass("paid order atomic admission durable="+durable);
+     }
+-    private static CrewOrders.Ports indexed(Set<UUID> denied,int budget){return new CrewOrders.Ports(){
+-        public int indexedRecruitmentBudget(){return budget;}
+-        public boolean canRecruit(CrewOrders.Order o,Person p){return !denied.contains(p.id());}
+-        public boolean safeReturn(CrewOrders.Order o,Person p){return true;}
+-        public boolean departed(CrewOrders.Order o,Person p){return false;}
+-    };}
+-    private static void indexedRecruitment(Path dir)throws Exception{
+-        Path file=dir.resolve("indexed-recruit"),cp=dir.resolve("indexed-recruit-cp");var s=section(1,8,Kind.ROOM,Policy.STRICT,"stone",1);var other=section(2,9,Kind.ROOM,Policy.STRICT,"stone",1);var deny=Set.of(worker(2),worker(4));
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(file))){
+-            h.setup(1,4,64);h.setup(2,4,64);
+-            for(int i=1;i<=5;i++)applicant(h,i,i==5?2:1);
+-            var p=h.r.people.require(worker(1));h.run(()->h.r.people.planEmployment(p.id(),p.revision(),new Job(Employment.OUT_OF_TOWN,null,"")));
+-            var paid=order(h,s,1,8,2);var remote=order(h,other,2,9,1);
+-            h.run(()->h.r.crewOrders.planPurchase(actor(1),paid,s,(a,b)->true));h.run(()->h.r.crewOrders.planPurchase(actor(2),remote,other,(a,b)->true));
+-            var ports=indexed(deny,1);
+-            ok(!h.run(()->h.r.crewOrders.planStep(s.id(),ports,WALK,256)).progressed(),"bounded rejected first unemployed");
+-            ok(h.run(()->h.r.crewOrders.planStep(other.id(),ports,WALK,256)).progressed(),"other tower independent");
+-            ok(h.run(()->h.r.crewOrders.planStep(s.id(),ports,WALK,256)).progressed(),"second unemployed selected before lower-ID out-of-town");
+-            ok(h.r.crewOrders.member(worker(3)).isPresent()&&h.r.crewOrders.member(worker(1)).isEmpty(),"unemployed priority");
+-            for(int i=0;i<8;i++)h.run(()->h.r.crewOrders.planStep(s.id(),ports,WALK,256));
+-            ok(h.r.crewOrders.member(worker(1)).isPresent()&&h.r.crewOrders.view(s.id()).orElseThrow().members().size()==2,"paged fallback to out-of-town after full unemployed search");
+-            ok(h.r.people.require(worker(1)).jobGeneration()==2&&h.r.people.require(worker(3)).depth()==Depth.PERSISTENT,"same identities promoted, job generation fenced");
+-            ok(h.r.people.applicants(node(1,4),Employment.UNEMPLOYED,null,8).equals(List.of(worker(2),worker(4))),"local index excludes hired members");
+-        }
+-        try(var root=new SimulationRoot(new FileJournal(file))){root.exportCheckpoint(cp);}
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(cp))){
+-            ok(h.r.people.applicants(node(1,4),Employment.UNEMPLOYED,null,8).equals(List.of(worker(2),worker(4))),"index rebuilt on checkpoint");
+-            ok(h.r.crewOrders.member(worker(1)).isPresent()&&h.r.crewOrders.member(worker(5)).isPresent(),"atomic membership after reopen");
+-            var p=h.r.people.require(worker(2));var trip=h.run(()->h.r.trips.planStart(p.id(),p.revision(),node(1,6),WALK,256));h.arrive(trip);
+-            ok(h.r.people.applicants(node(1,4),Employment.UNEMPLOYED,null,8).equals(List.of(worker(4)))&&h.r.people.applicants(node(1,6),Employment.UNEMPLOYED,null,8).equals(List.of(worker(2))),"arrival reindexes same person");
+-        }
+-        pass("indexed bounded recruitment priority, two towers, fallback, employment identity and checkpoint/arrival index");
+-    }
+-    private static void indexedLostAck(boolean durable)throws Exception{
+-        var disk=new FoundationSuite.Disk();var s=section(1,10,Kind.ROOM,Policy.STRICT,"stone",1);var ports=indexed(Set.of(),1);
+-        try(var h=new BusinessEconomySuite.H(disk)){
+-            h.setup(1,4,64);applicant(h,1,1);var paid=order(h,s,1,10,1);h.run(()->h.r.crewOrders.planPurchase(actor(1),paid,s,(a,b)->true));
+-            disk.ambiguous=durable;disk.failOn=disk.calls+1;var ticket=h.lane.submit(()->h.r.crewOrders.planStep(s.id(),ports,WALK,256)).orElseThrow();h.waitFor(ticket);ok(ticket.state()==AsyncCommandLane.State.UNKNOWN,"hire lost ACK unknown");
+-        }
+-        disk.failOn=-1;try(var h=new BusinessEconomySuite.H(disk)){
+-            ok(h.r.crewOrders.member(worker(1)).isPresent()==durable&&(h.r.people.require(worker(1)).job().type()==Employment.TOWER)==durable,"both hire states or neither");
+-            h.run(()->h.r.crewOrders.planStep(s.id(),ports,WALK,256));ok(h.r.crewOrders.view(s.id()).orElseThrow().members().size()==1&&h.r.people.require(worker(1)).jobGeneration()==1,"one member once on retry");
+-        }
+-        pass("indexed hire lost ACK durable="+durable);
+-    }
+-    private static void reservedBody()throws Exception{
+-        try(var h=new BusinessEconomySuite.H(new FoundationSuite.Disk())){
+-            h.setup(1,4,64);applicant(h,1,1);var p=h.r.people.require(worker(1));var body=h.run(()->h.r.people.planReserveBody(p.id(),p.revision(),new UUID(991,1),BODY));
+-            var s=section(1,11,Kind.ROOM,Policy.STRICT,"stone",1);var paid=order(h,s,1,11,1);h.run(()->h.r.crewOrders.planPurchase(actor(1),paid,s,(a,b)->true));
+-            var ports=indexed(Set.of(),1);for(int i=0;i<5;i++)h.run(()->h.r.crewOrders.planStep(s.id(),ports,WALK,256));
+-            ok(h.r.crewOrders.member(p.id()).isEmpty(),"reserved body not eligible even with admission proof");
+-            h.run(()->h.r.people.planConfirmBody(p.id(),body.body().generation(),body.body().entity(),BODY));
+-            for(int i=0;i<5;i++)h.run(()->h.r.crewOrders.planStep(s.id(),ports,WALK,256));
+-            ok(h.r.crewOrders.member(p.id()).isPresent(),"same confirmed identity eligible");
+-        }
+-        pass("indexed recruitment requires current body authorization");
+-    }
+     private static void migration(Path dir)throws Exception{
+         Path copy=dir.resolve("legacy-i10a");Files.copy(Path.of("VERIFIERING/compatibility/i10a-crew-worksite-checkpoint.bin"),copy);
+         var b=id(97801);var section=id(50101);
+@@ -160,5 +103,5 @@
+         try(var r=new SimulationRoot(new FileJournal(copy))){ok(r.worksites.mandate(b).isPresent()&&r.commissioning.activeCount()==1&&r.trips.trip(b).isEmpty(),"new suffix after exact predecessor checkpoint");}
+         pass("actual I0.10a checkpoint with live worksite/trip and additive modules");
+     }
+-    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-crew-orders-");try{lifecycle(dir);atomic(false);atomic(true);migration(dir);indexedRecruitment(dir);indexedLostAck(false);indexedLostAck(true);reservedBody();}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("CREW_ORDER_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
++    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-crew-orders-");try{lifecycle(dir);atomic(false);atomic(true);migration(dir);}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("CREW_ORDER_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
+ }

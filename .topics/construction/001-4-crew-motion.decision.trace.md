@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:00:35
   - Authors: Forge (ChatGPT)
-  - Why: Revise the local migration candidate for source consolidation, experiment preservation and Sigma archive-retirement policy.
+  - Why: Retain the PoC stair exclusion distinction and the old crew dispatch/lease safety boundary without adopting old geometry.
   - Summary: Foreman, visible work and safe builder motion
   - Status: ready/local
 
@@ -29,6 +29,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Foreman builds first reception. Order-specific crews arrive through reception, travel to work, visibly perform and return/leave after last task including superseded jobs. Choose safe work position with headroom, real support or explicitly allowed workspace flight. Do not wall in workers or obstruct next step. Sequence nearby coherent sections, not repeated long trips per layer. Upper shaft work from safe floor below requires verified lift access and door state.
 - Use normal Minecraft navigation to area, avoid repeated identical orders causing jitter. If blocked by another NPC, short wait, safe alternative work spot or common movement arbitration; never require killing blocker. No timer teleport. Controlled visible builder flight may change height in bounded active work volume (facade/shaft); collision-tested, no crossing world walls, bodies, protected volumes or occupied cars. No free flight as travel authority. Unreachable jobs pause with understandable reason.
 - Work is completed on verified intended result, not attempted motion, timer or display. Do not hold active crews/chunks loaded solely for accounting or progress; retain logical obligations and safe pending physical work. Crew size, labor price, killed crew replacement and broad real end-user cases still open.
+
+- A historically useful stair-worksite negative: travel on a legitimate completed flight may be permitted, but a stationary construction feet anchor must not occupy the future rising-tread/upper-landing swept volume. Include unfinished paid transit plans and other crews, not only the current builder's job, in conflict checks; a completed job must not leave a phantom corridor reservation. The PoC's hard-coded stair lane/dimensions are historical geometry, not authority to replace current plans, shared physical ownership or actual readback. The original source identity is retained with the selected PoC recipe.
 
 ## Basis
 
@@ -57,4 +59,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: G_x73V0t8xZyefIMMxEkwVyXaGxLFijsRA_YpuAD9xA
+  - Value: LDe3QHqBbO5vgSNgUrKP29zaR2UK_FYOVYUk2WtJkfg

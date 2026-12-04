@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "Create Your Tower",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Choose a name for your tower."
+  },
+  "inputs": [
+    {
+      "type": "minecraft:text",
+      "key": "towername",
+      "label": "Tower name",
+      "initial": "My Tower",
+      "max_length": 40
+    }
+  ],
+  "columns": 1,
+  "actions": [
+    {
+      "label": "Create Tower",
+      "width": 180,
+      "action": {
+        "type": "dynamic/run_command",
+        "template": "simblocktower deploy blue $(towername)"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Cancel"
+  }
+}

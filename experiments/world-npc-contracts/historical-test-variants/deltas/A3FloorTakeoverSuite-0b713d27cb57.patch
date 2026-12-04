@@ -1,0 +1,152 @@
+--- a/A3FloorTakeoverSuite.java
++++ b/A3FloorTakeoverSuite.java
+@@ -47,10 +47,7 @@
+         "FS6_body_occupancy_blocks_retirement",
+         "FS7_64_sections_256_leases_floor_takeover_stress",
+         "FS8_opposite_directions_heading_speed_and_retire"};
+-    private static final int REST=20, FIRST_PAUSE=100;
+-    // Tick budgets by case: single 14s, 2/abort 17s, four/reverse 20s.
+-    // Previously 1450 ticks (over 70s) hid a lifecycle guard defect.
+-    private int deadline(){return test==3||test==8?400:test==2?340:test==4?300:280;}
++    private static final int REST=20, FIRST_PAUSE=100, TIMEOUT=1450;
+     private static final double SPEED=.18;
+     private final ServerLevel level;
+     private final ServerPlayer observer;
+@@ -67,7 +64,6 @@
+     private int deferredBody,deferredLease,skippedForeign,forcedClean,travelTicks,backwardTicks;
+     private int startedTrips,completedTrips,stepUpdates,mobRemoved,externalChanges,headingGood;
+     private int stressIndex,stressPhase,gradualRemovals,retiredDuringReturn;
+-    private int lastProgressTick, diagnosticSnapshots, movementStalls;
+     private double speedMax,speedMin=1,headingErrorMax,observedSpeed;
+     private boolean done, ioFailure, abort, displayStarted, firstCross, prepared, externalPreserved;
+     private boolean[] headed=new boolean[4],returned=new boolean[4],releaseLogged=new boolean[4];
+@@ -164,7 +160,6 @@
+         deferredBody=deferredLease=skippedForeign=forcedClean=travelTicks=backwardTicks=0;
+         startedTrips=completedTrips=stepUpdates=mobRemoved=externalChanges=headingGood=0;
+         stressIndex=stressPhase=gradualRemovals=retiredDuringReturn=0;
+-        lastProgressTick=diagnosticSnapshots=movementStalls=0;
+         speedMax=observedSpeed=headingErrorMax=0;speedMin=1;
+         abort=displayStarted=firstCross=prepared=externalPreserved=false;
+         Arrays.fill(headed,false);Arrays.fill(returned,false);Arrays.fill(releaseLogged,false);
+@@ -219,7 +214,7 @@
+         BlockState scaffold=A3NativeScaffoldBlocks.TEST_SCAFFOLD.get().defaultBlockState();
+         if(!level.setBlockAndUpdate(c.at,scaffold))return false;
+         if(!scaffold.getCollisionShape(level,c.at).isEmpty())return false;
+-        c.scaffold=true;created++;lastProgressTick=ticks;
++        c.scaffold=true;created++;
+         log("scaffold_just_in_time","tick",Integer.toString(ticks),"actor",Integer.toString(actor),
+             "cell",c.at.toShortString(),"approach_distance",n(dst));return true;
+     }
+@@ -240,7 +235,7 @@
+             skippedForeign++;return false;
+         }
+         if(!level.setBlockAndUpdate(c.at,floor?Blocks.STONE_BRICKS.defaultBlockState():Blocks.AIR.defaultBlockState()))return false;
+-        removed++;gradualRemovals++;lastProgressTick=ticks;
++        removed++;gradualRemovals++;
+         if(floor){c.floor=true;floors++;}c.scaffold=false;
+         log(floor?"scaffold_replaced_by_permanent_floor":"scaffold_retired_behind_last_builder",
+             "tick",Integer.toString(ticks),"cell",c.at.toShortString(),"remaining_temp",Integer.toString(created-removed),
+@@ -254,17 +249,7 @@
+         v.setYRot(yaw);v.setYHeadRot(yaw);v.setYBodyRot(yaw);
+         Vec3 before=v.position();v.move(MoverType.SELF,new Vec3(step,0,0));
+         double moved=v.position().distanceTo(before);
+-        if(moved<.01){
+-            movementStalls++;
+-            if(movementStalls==1||movementStalls%20==0){
+-                log("worker_move_no_progress","tick",Integer.toString(ticks),
+-                    "actor",Integer.toString(actor),"leg",leg,
+-                    "target_world_x",n(targetX),"actual_world_x",n(v.getX()),
+-                    "no_progress_ticks",Integer.toString(movementStalls));
+-            }
+-            return false;
+-        }
+-        movementStalls=0;lastProgressTick=ticks;
++        if(moved<.01)return false;
+         speedMax=Math.max(speedMax,moved);speedMin=Math.min(speedMin,moved);observedSpeed+=moved;
+         float angle=Math.abs(net.minecraft.util.Mth.wrapDegrees(v.getYRot()-yaw));
+         headingErrorMax=Math.max(headingErrorMax,angle);if(angle<8)headingGood++;
+@@ -303,10 +288,7 @@
+         ticks++;
+         if(observer.level()!=level||!observer.isAlive()){finish("INCONCLUSIVE_OBSERVER_LEFT");return;}
+         if(!level.hasChunkAt(anchor)){finish("INCONCLUSIVE_CHUNK_LOST");return;}
+-        if(ticks>deadline()){
+-            logRetirementDiagnostic("CASE_DEADLINE",-1);
+-            finish("TIMEOUT_CASE_BUDGET_"+deadline());return;
+-        }
++        if(ticks>TIMEOUT){finish("TIMEOUT");return;}
+         pruneWildMobs();
+         if(!noProtectedMobs()){finish("INCONCLUSIVE_PROTECTED_ENTITY_ENTERED");return;}
+         // Each case validates a DISTINCT constraint; don't silently turn a fixture failure into PASS.
+@@ -384,13 +366,7 @@
+                     Villager v=worker(i);
+                     if(v==null){finish("WORKER_LOST_DURING_RETURN");return;}
+                     boolean returningToLeft=!(test==8&&i==1);
+-                    // This MUST be the real block X, not local fixture x (8..12).
+-                    // v.getX() is a WORLD coordinate. v31 used x-.20/x+1.20,
+-                    // so the guard never cleared outside the origin region.
+-                    double cellWorldX=c.at.getX();
+-                    boolean past=headed[i] && (returningToLeft
+-                        ? v.getX()<cellWorldX-.20
+-                        : v.getX()>cellWorldX+1.20);
++                    boolean past= headed[i]&&(returningToLeft?v.getX()<x-.20:v.getX()>x+1.20);
+                     if(!past){allReturnedPast=false;break;}
+                 }
+                 if(allReturnedPast){c.holders.clear();
+@@ -399,14 +375,6 @@
+                     break;
+                 }
+             }
+-        }
+-        if(ticks%40==0&&created>removed&&diagnosticSnapshots<12){
+-            logRetirementDiagnostic("PERIODIC",-1);diagnosticSnapshots++;
+-        }
+-        if(ticks>=145&&created>removed&&ticks-lastProgressTick>50){
+-            // Bounded, explicit failure rather than another 70-second silent TIMEOUT.
+-            logRetirementDiagnostic("NO_PROGRESS_50_TICKS",-1);
+-            finish("STALL_NO_MOVEMENT_OR_RETIREMENT_50_TICKS");return;
+         }
+         if(completedTrips==n){
+             log("physical_floor_handoff_audit","test",NAMES[test],
+@@ -430,31 +398,6 @@
+                 :"FLOOR_HANDOFF_VISUAL_OR_SAFETY_UNVERIFIED";
+             finish(result);
+         }
+-    }
+-    private void logRetirementDiagnostic(String reason,int candidateLocalX){
+-        StringBuilder builders=new StringBuilder();
+-        for(int i=0;i<participants();i++){
+-            if(i>0)builders.append(";");
+-            Villager v=worker(i);
+-            builders.append(i).append(":").append(v==null?"MISSING":n(v.getX()))
+-                .append(":out=").append(headed[i]).append(":returned=").append(returned[i]);
+-        }
+-        StringBuilder live=new StringBuilder();
+-        for(int x=8;x<=12;x++){
+-            Cell c=get(x,5);
+-            if(x>8)live.append(";");
+-            live.append(x).append("@").append(c.at.getX())
+-                .append(":").append(c.scaffold?"S":c.floor?"F":"AIR")
+-                .append(":holders=").append(c.holders.size());
+-        }
+-        log("scaffold_retirement_diagnostic","tick",Integer.toString(ticks),
+-            "reason",reason,"candidate_local_x",Integer.toString(candidateLocalX),
+-            "anchor_world_x",Integer.toString(anchor.getX()),
+-            "builders_world_x_and_state",builders.toString(),
+-            "cells_local_and_world_x",live.toString(),
+-            "trips_finished",Integer.toString(completedTrips),
+-            "created",Integer.toString(created),"removed",Integer.toString(removed),
+-            "last_progress_tick",Integer.toString(lastProgressTick));
+     }
+     private void runBody(){
+         Villager v=worker(0);if(v==null){finish("MISSING_OCCUPANT");return;}
+@@ -489,10 +432,6 @@
+             "builders",Integer.toString(workers.size()),"native_scaffolds_created",Integer.toString(created),
+             "native_scaffolds_removed",Integer.toString(removed),"permanent_floors_written",Integer.toString(floors),
+             "retired_during_return",Integer.toString(retiredDuringReturn),
+-            "deadline_ticks",Integer.toString(deadline()),
+-            "last_progress_tick",Integer.toString(lastProgressTick),
+-            "world_anchor_x",Integer.toString(anchor.getX()),
+-            "detected_stall_ticks",Integer.toString(movementStalls),
+             "max_speed_blocks_per_tick",n(speedMax),"mean_motion_speed",n(travelTicks==0?0:observedSpeed/travelTicks),
+             "max_heading_error_degrees",n(headingErrorMax),"heading_valid_ticks",Integer.toString(headingGood),
+             "body_removal_denials",Integer.toString(deferredBody),"lease_denials",Integer.toString(deferredLease),

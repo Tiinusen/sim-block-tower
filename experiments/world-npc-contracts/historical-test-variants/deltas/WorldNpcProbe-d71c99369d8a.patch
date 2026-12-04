@@ -1,0 +1,556 @@
+--- a/WorldNpcProbe.java
++++ b/WorldNpcProbe.java
+@@ -21,8 +21,6 @@
+ import net.minecraft.world.level.block.Blocks;
+ import net.minecraft.world.level.block.DoorBlock;
+ import net.minecraft.world.level.block.FenceGateBlock;
+-import net.minecraft.world.level.block.StairBlock;
+-import net.minecraft.world.level.block.state.properties.Half;
+ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+ import net.minecraft.core.Direction;
+ import net.minecraft.world.level.block.state.BlockState;
+@@ -44,8 +42,6 @@
+ import java.time.Instant;
+ import java.util.ArrayList;
+ import java.util.List;
+-import java.util.LinkedHashMap;
+-import java.util.Map;
+ import java.util.UUID;
+ 
+ /**
+@@ -64,9 +60,6 @@
+     private static final int OBSERVATION_PAUSE_TICKS = 100;
+     private Run run;
+     private NavSuite navSuite;
+-    private A3WorksiteSuite worksiteSuite;
+-    private A3CrowdSuite crowdSuite;
+-    private A3TrafficDifferentialSuite trafficDifferentialSuite;
+ 
+     public WorldNpcProbe(IEventBus bus, ModContainer ignored) {
+         NeoForge.EVENT_BUS.register(this);
+@@ -92,10 +85,6 @@
+                 .then(Commands.literal("nav_barrier_suite").executes(c -> navBarrierSuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("nav_gate_recovery_suite").executes(c -> navGateRecoverySuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("nav_dynamic_suite").executes(c -> navDynamicSuite(c.getSource().getPlayerOrException())))
+-                .then(Commands.literal("nav_floor_suite").executes(c -> navFloorSuite(c.getSource().getPlayerOrException())))
+-                .then(Commands.literal("worksite_suite").executes(c -> worksiteSuite(c.getSource().getPlayerOrException())))
+-                .then(Commands.literal("traffic_suite").executes(c -> trafficSuite(c.getSource().getPlayerOrException())))
+-                .then(Commands.literal("traffic_diff_suite").executes(c -> trafficDiffSuite(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("npc_arm").executes(c -> npcArm(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("npc_check").executes(c -> npcCheck(c.getSource().getPlayerOrException())))
+                 .then(Commands.literal("drops").executes(c -> drops(c.getSource().getPlayerOrException())))
+@@ -108,7 +97,6 @@
+ 
+     // All automatic suites pass a suite-fixed ground anchor. Manual /prepare remains unchanged.
+     private int prepareAt(ServerPlayer p, BlockPos suiteGroundAnchor) {
+-        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null) { say(p,"A3: Testsvit aktiv. Avsluta den innan prepare."); return 0; }
+         if (navSuite != null && !navSuite.startingStage) {
+             say(p, "A3: Navigationsserien kor. Vanta tills den ar klar; ingen manuell prepare behovs."); return 0;
+         }
+@@ -224,7 +212,7 @@
+ 
+     /** Old flat-ground suite is retained for explicit regression debugging ONLY. */
+     private int navSuite(ServerPlayer p) {
+-        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null) {
++        if (navSuite != null) {
+             say(p,"A3: Navigationsserien kor redan. Vanta pa automatisk rapport."); return 0;
+         }
+         if (run != null && !run.completed) {
+@@ -238,7 +226,7 @@
+ 
+     /** NEW: three height-only experiments; do not rerun the already PASSed C0-C2. */
+     private int navHeightSuite(ServerPlayer p) {
+-        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (run != null && !run.completed)) {
++        if (navSuite != null || (run != null && !run.completed)) {
+             say(p,"A3: Ett annat scenario ar aktivt. Avsluta det forst.");
+             return 0;
+         }
+@@ -250,7 +238,7 @@
+ 
+     /** A3 v8: ONLY new PoC risks, preserving earlier scoped PASS scenarios. */
+     private int navBarrierSuite(ServerPlayer p) {
+-        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (run != null && !run.completed)) {
++        if (navSuite != null || (run != null && !run.completed)) {
+             say(p, "A3: Annat scenario aktivt. Avsluta det forst."); return 0;
+         }
+         navSuite = new NavSuite(p,"barrier");
+@@ -261,7 +249,7 @@
+ 
+     /** v9: two NEW access-boundary probes; v8 D0-W0 need not be rerun. */
+     private int navGateRecoverySuite(ServerPlayer p) {
+-        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (run != null && !run.completed)) {
++        if (navSuite != null || (run != null && !run.completed)) {
+             say(p, "A3: Ett annat scenario ar aktivt. Avsluta det forst."); return 0;
+         }
+         navSuite = new NavSuite(p, "gate_recovery");
+@@ -272,54 +260,13 @@
+ 
+     /** v10: NEW mid-trip obstacle experiments. Historic PASS tests remain out of the suite. */
+     private int navDynamicSuite(ServerPlayer p) {
+-        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (run != null && !run.completed)) {
++        if (navSuite != null || (run != null && !run.completed)) {
+             say(p, "A3: Ett annat scenario ar aktivt. Avsluta det forst."); return 0;
+         }
+         navSuite = new NavSuite(p, "dynamic");
+         say(p, "A3 DYNAMIC: tva NYA hinderprov. Bana + NPC visas forst; fem sekunders stillastaende observationspaus fore varje start.");
+         if (!startSuiteStage()) { navSuite = null; return 0; }
+         return 1;
+-    }
+-
+-    /** v11: NEW 3D floor/stair/roof probes; no historic A3 tests are rerun. */
+-    private int navFloorSuite(ServerPlayer p) {
+-        if (navSuite != null || worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || (run != null && !run.completed)) {
+-            say(p, "A3: Ett annat scenario ar aktivt. Avsluta det forst."); return 0;
+-        }
+-        navSuite = new NavSuite(p, "floor");
+-        say(p, "A3 FLOOR_SUITE: 7 NYA prov. Fasta koordinater + 5 sekunders observation fore varje NPC-start.");
+-        if (!startSuiteStage()) { navSuite = null; return 0; }
+-        return 1;
+-    }
+-
+-    /** D1 M1: independent, scoped four-test worksite/door probe. */
+-    private int worksiteSuite(ServerPlayer p) {
+-        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || navSuite != null || (run != null && !run.completed)) {
+-            say(p, "A3: En annan serie ar aktiv. Avsluta den forst.");
+-            return 0;
+-        }
+-        worksiteSuite = A3WorksiteSuite.start(p);
+-        return worksiteSuite == null ? 0 : 1;
+-    }
+-
+-    /** D1 M2: multi-NPC traffic contention with one fixed origin and automatic reports. */
+-    private int trafficSuite(ServerPlayer p) {
+-        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || navSuite != null || (run != null && !run.completed)) {
+-            say(p, "A3: En annan serie ar aktiv. Avsluta den forst.");
+-            return 0;
+-        }
+-        crowdSuite = A3CrowdSuite.start(p);
+-        return crowdSuite == null ? 0 : 1;
+-    }
+-
+-    /** D1 M2 follow-up: baseline geometry vs multi-entity congestion, not a production controller. */
+-    private int trafficDiffSuite(ServerPlayer p) {
+-        if (worksiteSuite != null || crowdSuite != null || trafficDifferentialSuite != null || navSuite != null || (run != null && !run.completed)) {
+-            say(p, "A3: Annan testsvit aktiv. Avsluta den forst.");
+-            return 0;
+-        }
+-        trafficDifferentialSuite = A3TrafficDifferentialSuite.start(p);
+-        return trafficDifferentialSuite == null ? 0 : 1;
+     }
+ 
+     private boolean startSuiteStage() {
+@@ -341,7 +288,7 @@
+         // Select the site ONCE when the suite begins. Spectator movement must never
+         // shift the course or the yellow/gold marker during subsequent stages.
+         BlockPos site = suite.fixedSite != null ? suite.fixedSite
+-                : selectNavigationSite(suite.player, suite.heightSuite || suite.barrierSuite || suite.gateSuite || suite.floorSuite);
++                : selectNavigationSite(suite.player, suite.heightSuite || suite.barrierSuite || suite.gateSuite);
+         if (site == null) {
+             Run failed = new Run(UUID.randomUUID().toString(), suite.player.getUUID(),
+                     suite.level, suite.player.blockPosition(), suite.player.blockPosition(), suite.player.blockPosition());
+@@ -367,8 +314,7 @@
+                 "player_y",Integer.toString(suite.player.blockPosition().getY()),
+                 "ground_y",Integer.toString(site.getY()),
+                 "mobs_in_test_area","0","locked","true");
+-        int variant = suite.floorSuite ? suite.stage + 16
+-                : suite.dynamicSuite ? suite.stage + 14
++        int variant = suite.dynamicSuite ? suite.stage + 14
+                 : suite.gateSuite ? suite.stage + 12
+                 : suite.barrierSuite ? suite.stage + 6
+                 : suite.heightSuite ? suite.stage + 3 : suite.stage;
+@@ -394,7 +340,7 @@
+                     || suite.stageRetries >= 2)) {
+                 log(r,"suite_complete","tests",suite.testNames(),
+                         "outcomes",String.join(",",suite.outcomes));
+-                say(suite.player,(suite.floorSuite?"A3 FLOOR_SUITE KLAR: ":suite.dynamicSuite?"A3 DYNAMIC_SUITE KLAR: ":suite.gateSuite?"A3 GATE_RECOVERY_SUITE KLAR: ":suite.barrierSuite?"A3 BARRIER_SUITE KLAR: ":suite.heightSuite?"A3 HEIGHT_SUITE KLAR: ":"A3 NAV_SUITE KLAR: ")
++                say(suite.player,(suite.dynamicSuite?"A3 DYNAMIC_SUITE KLAR: ":suite.gateSuite?"A3 GATE_RECOVERY_SUITE KLAR: ":suite.barrierSuite?"A3 BARRIER_SUITE KLAR: ":suite.heightSuite?"A3 HEIGHT_SUITE KLAR: ":"A3 NAV_SUITE KLAR: ")
+                         +String.join(" / ",suite.outcomes)+". Exportera EN ZIP.");
+                 navSuite = null;
+                 return;
+@@ -463,129 +409,10 @@
+     private static List<LivingEntity> foreignMobs(ServerLevel level, BlockPos origin,
+                                                    UUID testNpc, ServerPlayer owner) {
+         AABB area = new AABB(origin.getX(), origin.getY() - 0.2, origin.getZ() - 1,
+-                origin.getX() + 15, origin.getY() + 13.5, origin.getZ() + 13);
++                origin.getX() + 15, origin.getY() + 3.0, origin.getZ() + 13);
+         return level.getEntitiesOfClass(LivingEntity.class, area, e -> e.isAlive()
+                 && !e.getUUID().equals(owner.getUUID())
+                 && (testNpc == null || !e.getUUID().equals(testNpc)));
+-    }
+-
+-    /** v11-only: validate the entire intended air volume BEFORE any new world writes.
+-     * This fixture never edits old player buildings, other inventories or natural terrain.
+-     * The single gold marker is probe-owned; every other non-air cell aborts setup.
+-     */
+-    private static boolean floorAirVolumeClear(Run r) {
+-        for (int x=1; x<=13; x++) for (int z=2; z<=10; z++) for (int y=0; y<=12; y++) {
+-            BlockPos pos = r.origin.offset(x,y,z);
+-            if (!r.level.hasChunkAt(pos) || !r.level.getBlockState(pos).isAir()) return false;
+-        }
+-        return true;
+-    }
+-
+-    /** All floor fixtures are built from one bounded, deterministic layout plan.
+-     * Stairs/support/floors are physical blocks; "roof" and "floor" differ ONLY in
+-     * registered intent in this probe. Minecraft pathfinding sees actual collision.
+-     */
+-    private static void floorPut(Map<BlockPos,BlockState> plan, BlockPos pos, BlockState state) {
+-        plan.put(pos,state);
+-    }
+-    private static void floorColumn(Map<BlockPos,BlockState> plan, Run r, int x,int z,int topY,BlockState top) {
+-        for (int y=0; y<topY; y++) floorPut(plan,r.origin.offset(x,y,z),Blocks.STONE_BRICKS.defaultBlockState());
+-        floorPut(plan,r.origin.offset(x,topY,z),top);
+-    }
+-    private static BlockState stair(Direction direction) {
+-        return Blocks.STONE_BRICK_STAIRS.defaultBlockState()
+-                .setValue(StairBlock.FACING,direction)
+-                .setValue(StairBlock.HALF,Half.BOTTOM);
+-    }
+-    private static void firstFlight(Map<BlockPos,BlockState> plan, Run r, int steps, boolean narrow) {
+-        for (int x=3; x<3+steps; x++) for (int z=narrow?5:4; z<=(narrow?5:6); z++)
+-            floorColumn(plan,r,x,z,x-3,stair(Direction.EAST));
+-    }
+-    private static void roofDeck(Map<BlockPos,BlockState> plan,Run r,boolean narrow,boolean gap, boolean copper) {
+-        for(int x=8; x<=12; x++) for(int z=narrow?5:4; z<=(narrow?5:6); z++) {
+-            if(gap && x==10) continue;
+-            floorPut(plan,r.origin.offset(x,4,z),
+-                    copper?Blocks.RAW_COPPER_BLOCK.defaultBlockState():Blocks.STONE_BRICKS.defaultBlockState());
+-        }
+-        if(gap) for(int x=9; x<=11; x++) for(int z=7; z<=8; z++)
+-            floorPut(plan,r.origin.offset(x,4,z),Blocks.RAW_COPPER_BLOCK.defaultBlockState());
+-        // The F0 roof is a horizontal roof/deck, NOT a solid mass filling F0.
+-        // Visible corner supports do not provide a fake walkable floor across the hole.
+-        for (int y=0; y<4; y++) {
+-            floorPut(plan,r.origin.offset(8,y,4),Blocks.STONE_BRICKS.defaultBlockState());
+-            floorPut(plan,r.origin.offset(12,y,6),Blocks.STONE_BRICKS.defaultBlockState());
+-        }
+-    }
+-    private static void upperFlight(Map<BlockPos,BlockState> plan,Run r) {
+-        // F1 turning landing for northbound approach to the second ascent.
+-        for(int x=8; x<=12; x++) for(int z=5; z<=9; z++)
+-            floorColumn(plan,r,x,z,4,Blocks.STONE_BRICKS.defaultBlockState());
+-        // Stair no. 1 is one block above the F1 floor, then four more westwards.
+-        for(int i=0;i<5;i++) for(int z=8;z<=9;z++)
+-            floorColumn(plan,r,12-i,z,5+i,stair(Direction.WEST));
+-        for(int x=5;x<=7;x++)for(int z=7;z<=9;z++)
+-            floorColumn(plan,r,x,z,9,Blocks.STONE_BRICKS.defaultBlockState());
+-    }
+-    private static boolean makeFloorFixture(Run r,int variant) {
+-        if (!floorAirVolumeClear(r)) {
+-            log(r,"floor_fixture_refused","reason","non_air_or_unloaded_in_3d_envelope",
+-                    "origin",r.origin.toShortString(),"max_y_offset","12");
+-            return false;
+-        }
+-        Map<BlockPos,BlockState> plan=new LinkedHashMap<>();
+-        if(variant==16) {
+-            firstFlight(plan,r,2,false);
+-            for(int x=5;x<=12;x++)for(int z=4;z<=6;z++)
+-                floorColumn(plan,r,x,z,1,Blocks.STONE_BRICKS.defaultBlockState());
+-        } else {
+-            firstFlight(plan,r,5,variant==21 || variant==22);
+-            roofDeck(plan,r,variant==21 || variant==22,variant==20,
+-                    variant==19 || variant==20 || variant==21);
+-            if(variant==18) upperFlight(plan,r);
+-            if(variant==22) {
+-                // Force a real upper-floor door crossing instead of walking around.
+-                for(int x=9;x<=11;x++)for(int z:new int[]{4,6})for(int y=5;y<=6;y++)
+-                    floorPut(plan,r.origin.offset(x,y,z),Blocks.GLASS.defaultBlockState());
+-                BlockPos d=r.origin.offset(10,5,5);
+-                BlockState bottom=Blocks.OAK_DOOR.defaultBlockState()
+-                        .setValue(DoorBlock.FACING,Direction.EAST)
+-                        .setValue(DoorBlock.HALF,DoubleBlockHalf.LOWER)
+-                        .setValue(DoorBlock.OPEN,false);
+-                floorPut(plan,d,bottom);
+-                floorPut(plan,d.above(),bottom.setValue(DoorBlock.HALF,DoubleBlockHalf.UPPER));
+-                r.obstacle=d;
+-            }
+-        }
+-        // Validate whole plan as a unit. No partial overwrite of an unknown block.
+-        for(Map.Entry<BlockPos,BlockState> item:plan.entrySet()) {
+-            if(!r.level.hasChunkAt(item.getKey()) || !r.level.getBlockState(item.getKey()).isAir()) {
+-                log(r,"floor_fixture_refused","reason","cell_occupied_before_write",
+-                        "cell",item.getKey().toShortString());
+-                return false;
+-            }
+-        }
+-        int writes=0;
+-        for(Map.Entry<BlockPos,BlockState> item:plan.entrySet()) {
+-            BlockPos pos=item.getKey();BlockState desired=item.getValue();
+-            // Track before mutation, including a potentially failed partial write.
+-            r.ownedBlocks.add(pos);
+-            if(!r.level.setBlockAndUpdate(pos,desired)
+-                    || !r.level.getBlockState(pos).equals(desired)) {
+-                log(r,"floor_fixture_write_failure","cell",pos.toShortString(),"writes_before_failure",Integer.toString(writes));
+-                return false;
+-            }
+-            writes++;
+-        }
+-        r.floorFixtureWritten=true;
+-        r.floorGap=variant==20?r.origin.offset(10,4,5):null;
+-        log(r,"floor_fixture_complete","variant",Integer.toString(variant),
+-                "written_blocks",Integer.toString(writes),"start",r.origin.toShortString(),
+-                "actual_roof_surface","true","stair_material","minecraft:stone_brick_stairs",
+-                "visual_scaffolding_in_path","false",
+-                "roof_only",Boolean.toString(variant==19 || variant==20 || variant==21),
+-                "upper_floor_commissioned",Boolean.toString(variant==18),
+-                "roof_gap",r.floorGap==null?"none":r.floorGap.toShortString());
+-        return true;
+     }
+ 
+     /**
+@@ -620,10 +447,6 @@
+         }
+         BlockPos start = r.origin.offset(2, variant==5 ? 1 : 0,5);
+         BlockPos goal = r.origin.offset(11,0,5);
+-        if (variant==16) goal=r.origin.offset(10,2,5);
+-        if (variant==17 || variant==19 || variant==20 || variant==21) goal=r.origin.offset(11,5,5);
+-        if (variant==18) goal=r.origin.offset(5,10,8);
+-        if (variant==22) goal=r.origin.offset(12,5,5);
+         if (!siteHasFlatGround(r.level,r.origin,true,enclosed)) {
+             log(r,"maze_refused","reason","ground_not_flat_or_obstructed",
+                     "origin",r.origin.toShortString(),"height_course",Boolean.toString(height));
+@@ -636,7 +459,7 @@
+         }
+         if (!r.level.getBlockState(start).isAir() || !r.level.getBlockState(start.above()).isAir()
+                 || !r.level.getBlockState(goal).isAir()
+-                || (variant<16 && !r.level.getBlockState(goal.below()).isSolid())
++                || !r.level.getBlockState(goal.below()).isSolid()
+                 || (!height && !r.level.getBlockState(start.below()).isSolid())) {
+             log(r,"maze_refused","reason","start_goal_not_walkable",
+                     "start",start.toShortString(),"goal",goal.toShortString());
+@@ -656,13 +479,6 @@
+             case 10 -> "maze_fence"; case 11 -> "maze_worksite";
+             case 12 -> "maze_gate_open_only"; case 13 -> "maze_gate_open_replan";
+             case 14 -> "maze_dynamic_vanilla"; case 15 -> "maze_dynamic_replan";
+-            case 16 -> "maze_vanilla_stairs";
+-            case 17 -> "maze_f0_f1_stairs";
+-            case 18 -> "maze_f0_f2_stairs";
+-            case 19 -> "maze_f1_roof_only";
+-            case 20 -> "maze_f1_roof_gap_detour";
+-            case 21 -> "maze_f1_roof_worksite";
+-            case 22 -> "maze_f1_landing_door";
+             default -> "maze_unknown";
+         };
+         r.variant=variant;
+@@ -708,11 +524,7 @@
+                     "expected_open",Boolean.toString(variant==9),
+                     "valid",Boolean.toString(!r.fixtureFailed));
+         }
+-        if (variant>=16 && !r.fixtureFailed) r.fixtureFailed=!makeFloorFixture(r,variant);
+-        if (r.fixtureFailed || !r.level.getBlockState(start.below()).isSolid()
+-                || !r.level.getBlockState(goal.below()).isSolid()
+-                || !r.level.getBlockState(goal).isAir()
+-                || !r.level.getBlockState(goal.above()).isAir()) {
++        if (r.fixtureFailed || !r.level.getBlockState(start.below()).isSolid()) {
+             log(r,"fixture_invalid","reason","write_failed_or_start_not_supported");
+             return 0;
+         }
+@@ -739,7 +551,6 @@
+         r.minObservedY=v.getY();r.maxObservedY=v.getY();
+         r.ownerRef=p;
+         r.startedTicks=r.level.getGameTime();
+-        if (variant == 21) r.worksiteCell = r.origin.offset(9,5,5);
+         if (variant == 11) {
+             r.worksiteCell = start;
+             r.worksiteBeforeBlocked = !worksiteTryPlace(r, "before_departure");
+@@ -822,18 +633,6 @@
+ 
+     @SubscribeEvent
+     public void onTick(ServerTickEvent.Post event) {
+-        if (worksiteSuite != null) {
+-            worksiteSuite.tick();
+-            if (worksiteSuite.finished()) worksiteSuite = null;
+-        }
+-        if (crowdSuite != null) {
+-            crowdSuite.tick();
+-            if (crowdSuite.finished()) crowdSuite = null;
+-        }
+-        if (trafficDifferentialSuite != null) {
+-            trafficDifferentialSuite.tick();
+-            if (trafficDifferentialSuite.finished()) trafficDifferentialSuite = null;
+-        }
+         Run r = run;
+         if (r != null && !r.completed && r.kind != null && r.kind.startsWith("maze") && r.npc != null) {
+             if (r.observationPauseUntil > 0) {
+@@ -905,7 +704,7 @@
+             }
+             if (r.ticks == 2 && !r.mobInterference) {
+                 if (e instanceof Villager v) {
+-                    if (r.variant == 7 || r.variant == 22) v.getNavigation().setCanOpenDoors(true); // Vanilla option, not a custom pathfinder.
++                    if (r.variant == 7) v.getNavigation().setCanOpenDoors(true); // Vanilla option, not a custom pathfinder.
+                     Path candidate = v.getNavigation().createPath(r.goal,1);
+                     r.pathReachable = candidate != null && candidate.canReach();
+                     r.pathNodes = candidate == null ? 0 : candidate.getNodeCount();
+@@ -1083,47 +882,6 @@
+                                 "tick",Long.toString(r.ticks),"pos",pos(v),"y",format(v.getY()));
+                     }
+                 }
+-                if (r.variant>=16 && r.variant<=22) {
+-                    double relativeY=v.getY()-r.origin.getY();
+-                    if (relativeY>4.5 && !r.floorF1Reached) {
+-                        r.floorF1Reached=true;
+-                        log(r,"floor_level_transition","level","F1","tick",Long.toString(r.ticks),"pos",pos(v));
+-                    }
+-                    if (relativeY>9.5 && !r.floorF2Reached) {
+-                        r.floorF2Reached=true;
+-                        log(r,"floor_level_transition","level","F2","tick",Long.toString(r.ticks),"pos",pos(v));
+-                    }
+-                    if (relativeY>4.6 && v.getX()>r.origin.getX()+8.0
+-                            && v.getX()<r.origin.getX()+12.9) r.floorRoofTraversed=true;
+-                    if (r.floorGap!=null && relativeY>4.2 && relativeY<5.8
+-                            && v.getX()>r.floorGap.getX()+0.2 && v.getX()<r.floorGap.getX()+0.8) {
+-                        if(v.getZ()>r.origin.getZ()+7.1) r.floorDetourSeen=true;
+-                        if(v.getZ()>r.origin.getZ()+4.1 && v.getZ()<r.origin.getZ()+6.9) {
+-                            if(!r.floorGapNearObserved)
+-                                log(r,"roof_gap_unsafe_crossing","tick",Long.toString(r.ticks),"pos",pos(v));
+-                            r.floorGapNearObserved=true;
+-                        }
+-                    }
+-                    if(r.variant==21 && !r.worksiteBeforeBlocked && r.worksiteCell!=null
+-                            && isOccupiedByNpc(r,r.worksiteCell)) {
+-                        r.worksiteBeforeBlocked=!worksiteTryPlace(r,"roof_occupied");
+-                        log(r,"floor_roof_worksite_occupied","tick",Long.toString(r.ticks),
+-                                "blocked",Boolean.toString(r.worksiteBeforeBlocked),"npc_pos",pos(v));
+-                    }
+-                    if(r.variant==21 && r.worksiteBeforeBlocked && !r.worksiteAfterWritten
+-                            && r.worksiteCell!=null
+-                            && v.distanceToSqr(r.worksiteCell.getX()+0.5,r.worksiteCell.getY(),r.worksiteCell.getZ()+0.5)>2.56) {
+-                        r.worksiteAfterWritten=worksiteTryPlace(r,"roof_after_departure");
+-                        log(r,"floor_roof_worksite_released","tick",Long.toString(r.ticks),
+-                                "written",Boolean.toString(r.worksiteAfterWritten),"npc_pos",pos(v));
+-                    }
+-                    if(r.variant==22 && r.obstacle!=null && !r.obstacleEverOpen
+-                            && r.level.getBlockState(r.obstacle).is(Blocks.OAK_DOOR)
+-                            && r.level.getBlockState(r.obstacle).getValue(DoorBlock.OPEN)) {
+-                        r.obstacleEverOpen=true;
+-                        log(r,"upper_door_open_observed","tick",Long.toString(r.ticks),"pos",pos(v));
+-                    }
+-                }
+                 boolean hasTarget=v.getBrain().getMemory(MemoryModuleType.WALK_TARGET).isPresent();
+                 if (!hasTarget && !r.goalReached) r.targetAbsentTicks++;
+                 // Horizontal proximity ALONE must not count as arrival on a raised edge.
+@@ -1153,7 +911,7 @@
+                 }
+             }
+             // Automatic report when FIRST arrival is proved; otherwise finite timeout.
+-            long maxTicks = r.variant >= 16 ? 500 : r.variant >= 6 ? 260 : 800;
++            long maxTicks = r.variant >= 6 ? 260 : 800;
+             if (r.goalReached || r.ticks >= maxTicks || r.mobInterference) {
+                 if (r.ownerRef != null && r.ownerRef.level() == r.level) {
+                     log(r,"auto_report","trigger",r.mobInterference?"ambient_mob_interference"
+@@ -1288,10 +1046,7 @@
+             case "maze_open", "maze_basic", "maze_detour", "maze_step", "maze_platform", "maze_drop",
+                     "maze_door_default", "maze_door_enabled", "maze_gate_closed", "maze_gate_open",
+                     "maze_fence", "maze_worksite", "maze_gate_open_only", "maze_gate_open_replan",
+-                    "maze_dynamic_vanilla", "maze_dynamic_replan",
+-                    "maze_vanilla_stairs", "maze_f0_f1_stairs", "maze_f0_f2_stairs",
+-                    "maze_f1_roof_only", "maze_f1_roof_gap_detour",
+-                    "maze_f1_roof_worksite", "maze_f1_landing_door" -> {
++                    "maze_dynamic_vanilla", "maze_dynamic_replan" -> {
+                 Entity e=r.npc==null?null:r.level.getEntity(r.npc);
+                 double dist=e==null?999.0:Math.hypot(e.getX()-(r.goal.getX()+0.5),e.getZ()-(r.goal.getZ()+0.5));
+                 boolean height=r.variant>=3 && r.variant<=5;
+@@ -1308,7 +1063,7 @@
+                         : r.goalReached && height && !heightProved ? "HEIGHT_NOT_PROVEN"
+                         : !r.pathReachable ? "MAZE_NO_PATH"
+                         : r.ticks<800 ? "INCONCLUSIVE" : "MAZE_TIMEOUT";
+-                if (r.variant >= 6 && r.variant <= 15) {
++                if (r.variant >= 6) {
+                     // Observations are deliberately diagnostic: vanilla is not promised to open gates.
+                     boolean crossed=r.maxObservedX >= r.origin.getX()+8.0;
+                     String barrierVerdict = switch (r.variant) {
+@@ -1360,43 +1115,6 @@
+                             "dynamic_reissue_sent",Boolean.toString(r.dynamicReissueSent),
+                             "interpretation",barrierVerdict);
+                 }
+-                if (r.variant>=16 && r.variant<=22) {
+-                    boolean clean = !r.mobInterference && !r.fixtureFailed && r.navRequested
+-                            && r.floorFixtureWritten && r.maxTickStep<=1.5;
+-                    boolean reached = r.goalReached && r.pathReachable;
+-                    boolean climbed = r.floorF1Reached && r.upwardTicks>0;
+-                    boolean pass = clean && reached && climbed && r.maxStuckStreak<=30;
+-                    switch (r.variant) {
+-                        case 16 -> pass=clean && reached && r.maxStuckStreak<=30 && r.upwardTicks>0
+-                                    && r.maxObservedY>=r.origin.getY()+1.75;
+-                        case 17 -> pass=pass && r.maxObservedY>=r.origin.getY()+4.75;
+-                        case 18 -> pass=pass && r.floorF2Reached && r.maxObservedY>=r.origin.getY()+9.75;
+-                        case 19 -> pass=pass && r.floorRoofTraversed;
+-                        case 20 -> pass=pass && r.floorDetourSeen && !r.floorGapNearObserved;
+-                        case 21 -> pass=pass && r.worksiteBeforeBlocked && r.worksiteAfterWritten;
+-                        case 22 -> pass=pass && r.obstacleEverOpen;
+-                        default -> { }
+-                    }
+-                    status = !clean ? (r.mobInterference?"MAZE_ENVIRONMENT":"FLOOR_INCONCLUSIVE")
+-                            : pass ? "FLOOR_PASS"
+-                            : reached ? "FLOOR_ARRIVED_WITH_UNVERIFIED_SAFETY"
+-                            : !r.pathReachable ? "FLOOR_NO_PATH"
+-                            : "FLOOR_NO_ARRIVAL";
+-                    log(r,"floor_metrics","variant",Integer.toString(r.variant),"status",status,
+-                            "fixture_written",Boolean.toString(r.floorFixtureWritten),
+-                            "start_y",r.origin.getY()+"", "goal_y",r.goal.getY()+"",
+-                            "f1_reached",Boolean.toString(r.floorF1Reached),
+-                            "f2_reached",Boolean.toString(r.floorF2Reached),
+-                            "roof_traversed",Boolean.toString(r.floorRoofTraversed),
+-                            "safe_gap_detour_seen",Boolean.toString(r.floorDetourSeen),
+-                            "unsafe_gap_crossing_seen",Boolean.toString(r.floorGapNearObserved),
+-                            "roof_occupied_write_blocked",Boolean.toString(r.worksiteBeforeBlocked),
+-                            "roof_after_departure_written",Boolean.toString(r.worksiteAfterWritten),
+-                            "motion_stall_gate_ticks","30",
+-                            "upper_door_opened",Boolean.toString(r.obstacleEverOpen),
+-                            "max_stuck_ticks",Integer.toString(r.maxStuckStreak),
+-                            "notes","path arrival alone never implies safe construction access");
+-                }
+                 log(r,"maze_metrics","ticks",Long.toString(r.ticks),"samples",Integer.toString(r.samples),
+                         "path_reachable",Boolean.toString(r.pathReachable),"path_nodes",Integer.toString(r.pathNodes),
+                         "nav_requested",Boolean.toString(r.navRequested),"goal_reached",Boolean.toString(r.goalReached),
+@@ -1485,7 +1203,7 @@
+     }
+     private record Cleanup(int preInventoryUnits,int preWorldUnits,int postInventoryUnits,
+                            int postWorldUnits,int postWorldEntities,boolean ok) {}
+-    private static AABB around(BlockPos o,int r){return new AABB(o.getX()-r,o.getY()-8,o.getZ()-r,o.getX()+r,o.getY()+16,o.getZ()+r);}
++    private static AABB around(BlockPos o,int r){return new AABB(o.getX()-r,o.getY()-8,o.getZ()-r,o.getX()+r,o.getY()+8,o.getZ()+r);}
+     private static String pos(Entity e){return format(e.getX())+","+format(e.getY())+","+format(e.getZ());}
+     private static String format(double d){return String.format(java.util.Locale.ROOT,"%.3f",d);}
+     private static void say(ServerPlayer p,String s){p.sendSystemMessage(Component.literal(s));}
+@@ -1505,7 +1223,7 @@
+     private static final class NavSuite {
+         final ServerPlayer player;
+         final ServerLevel level;
+-        final boolean heightSuite, barrierSuite, gateSuite, dynamicSuite, floorSuite;
++        final boolean heightSuite, barrierSuite, gateSuite, dynamicSuite;
+         final String[] outcomes;
+         BlockPos fixedSite; // selected ONCE at suite command; never depends on later player motion
+         int stage=0;
+@@ -1521,12 +1239,10 @@
+             this.barrierSuite="barrier".equals(type);
+             this.gateSuite="gate_recovery".equals(type);
+             this.dynamicSuite="dynamic".equals(type);
+-            this.floorSuite="floor".equals(type);
+-            this.outcomes=new String[floorSuite?7:dynamicSuite?2:gateSuite?2:barrierSuite?6:3];
++            this.outcomes=new String[dynamicSuite?2:gateSuite?2:barrierSuite?6:3];
+             java.util.Arrays.fill(this.outcomes,"NOT_RUN");
+         }
+         String testName(int i) {
+-            if(floorSuite) return new String[]{"vanilla_stairs","f0_f1","f0_f2","roof_only","roof_gap","roof_worksite","upper_door"}[i];
+             if (dynamicSuite) return new String[]{"maze_dynamic_vanilla","maze_dynamic_replan"}[i];
+             if (gateSuite) return new String[]{"maze_gate_open_only","maze_gate_open_replan"}[i];
+             if (barrierSuite) return new String[]{"maze_door_default","maze_door_enabled",
+@@ -1535,7 +1251,7 @@
+                     : new String[]{"maze_open","maze_basic","maze_detour"})[i];
+         }
+         String testNames() {
+-            return floorSuite ? "vanilla_stairs,f0_f1,f0_f2,roof_only,roof_gap,roof_worksite,upper_door" : dynamicSuite ? "dynamic_vanilla,dynamic_replan" : gateSuite ? "gate_open_only,gate_open_replan"
++            return dynamicSuite ? "dynamic_vanilla,dynamic_replan" : gateSuite ? "gate_open_only,gate_open_replan"
+                     : barrierSuite ? "door_default,door_enabled,gate_closed,gate_open,fence,worksite"
+                     : heightSuite ? "maze_step,maze_platform,maze_drop" : "maze_open,maze_basic,maze_detour";
+         }
+@@ -1553,9 +1269,6 @@
+         boolean obstacleEverOpen,worksiteBeforeBlocked,worksiteAfterWritten;
+         boolean gateAccessOpened,gatePostOpenReachable,gateReissueSent;
+         boolean dynamicObstaclePlaced,dynamicPostPathReachable,dynamicDetourObserved,dynamicReissueSent;
+-        boolean floorFixtureWritten,floorF1Reached,floorF2Reached,floorRoofTraversed,
+-                floorDetourSeen,floorGapNearObserved;
+-        BlockPos floorGap;
+         BlockPos dynamicObstacleCell;
+         BlockPos obstacle, worksiteCell;
+         double maxObservedX=-999999;

@@ -1,0 +1,11 @@
+--- a/K3RoomProbe.java
++++ b/K3RoomProbe.java
+@@ -76,7 +76,7 @@
+             require(index<steps.size(),"test ended without terminal result");var s=steps.get(index);
+             // Announce the actual current step even when its first Post is an in-flight append.
+             if(age==0){stepStarted=System.nanoTime();log.write("STEP",s.label());if(!s.label().contains("verify cell")&&!s.label().contains("route node"))say("["+(index+1)+"/"+steps.size()+"] "+s.label());}
+-            age++;boolean critical=s.label().equals("guarded physical release")||s.label().equals("fresh ordinary input after release")||s.label().equals("prove stable body preflight then relocate only fixture items")||s.label().equals("two real writes and original physical receipts");
++            age++;boolean critical=s.label().equals("guarded physical release")||s.label().equals("fresh ordinary input after release")||s.label().equals("prove real body refusal then relocate only fixture items")||s.label().equals("two real writes and original physical receipts");
+             boolean pending=rt.lane.metrics().inFlight();
+             if(age>(critical?600:1800)||System.nanoTime()-stepStarted>(critical?30_000_000_000L:90_000_000_000L)){
+                 finish("INCOMPLETE_TIMEOUT","step="+(index+1)+"; "+s.label()+"; activePosts="+age+"; inFlight="+pending+"; "+(authorityBatch==null?"no authority batch":authorityBatch.refusalDiagnostic()));return;

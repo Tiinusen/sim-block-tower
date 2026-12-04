@@ -1,0 +1,20 @@
+--- a/K3RoomProbe.java
++++ b/K3RoomProbe.java
+@@ -88,7 +88,7 @@
+     private void move(int x,int y,int z){player.teleportTo(x+.5,y+1,z+.5);}
+     private void observeWorld(){
+         var o=observer;if(o!=null){var status=o.sample(post);if(a.absent())absentPosts++;else if(!rejoining)absentPosts=0;
+-            if(status!=lastContinuity){lastContinuity=status;log.write("CONTINUITY",post+"; "+status+"; absentPosts="+absentPosts+"; queues="+o.lastQueueSample());}}
++            if(status!=lastContinuity){lastContinuity=status;log.write("CONTINUITY",post+"; "+status+"; absentPosts="+absentPosts);}}
+         var t=target;if(t==null)return;
+         // Try one explicit foreign edit at the raw rejoin boundary, before the ordinary ticket is usable.
+         // No forced load and no attempt if vanilla has not made the cell entity-ticking. This is a
+@@ -143,7 +143,7 @@
+     private void recordDelayed(){for(var v:delayedBatch.outcomes()){log.write("CASE",v.id()+"; "+v.status()+"; "+v.detail());for(var row:v.evidence())log.write("CASE_ROW",v.id()+"; "+row);}delayedPassed=delayedBatch.passed();delayedCase=null;delayedBatch=null;}
+     private void capture(){
+         lastContinuity=null;observer=new RegionPaletteObserver(level,rt.port,a.readback);
+-        boolean captured=observer.capture(post);log.write("BASELINE",captured+"; profile="+a.layout.profile().section().id()+"; post="+post+"; queues="+observer.lastQueueSample()+"; logical fixture lease, no authority");
++        boolean captured=observer.capture(post);log.write("BASELINE",captured+"; profile="+a.layout.profile().section().id()+"; post="+post+"; logical fixture lease, no authority");
+         if(captured)occurrence=observer.bind(rt.root,a.office(),inputs,post);
+         // Independent exact target trace remains useful even when palette capture is refused.
+         target=new K3RejoinTarget(level,rt.port,a.layout.corridor(),post,80);

@@ -1,0 +1,89 @@
+{
+  "type": "minecraft:multi_action",
+  "title": "SimBlockTower · Physical Elevator",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "The shaft is bought without a car. Build up/down, then buy or manually register a cabin. Disabled stops can be maintained; active stops cannot be hand-opened."
+  },
+  "inputs": [
+    {
+      "type": "minecraft:number_range",
+      "key": "offset",
+      "label": "Shaft floors (-1 / 0 / +1)",
+      "start": -1,
+      "end": 1,
+      "step": 1,
+      "initial": 0
+    }
+  ],
+  "columns": 2,
+  "actions": [
+    {
+      "label": "Build / extend shaft",
+      "width": 190,
+      "action": {
+        "type": "dynamic/run_command",
+        "template": "simblocktower room liftbatch $(offset)"
+      }
+    },
+    {
+      "label": "Buy first cabin · 500 Coins",
+      "width": 190,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower room liftcar"
+      }
+    },
+    {
+      "label": "Register handmade cabin",
+      "width": 190,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower room liftdetect"
+      }
+    },
+    {
+      "label": "Repair shaft station",
+      "width": 180,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower room liftstationrepair"
+      }
+    },
+    {
+      "label": "Repair call button",
+      "width": 170,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower room liftrepair"
+      }
+    },
+    {
+      "label": "Enable / Disable stop",
+      "width": 170,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower room lifttoggle"
+      }
+    },
+    {
+      "label": "Maintenance doors",
+      "width": 170,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower room liftaccess"
+      }
+    },
+    {
+      "label": "Clear debris",
+      "width": 165,
+      "action": {
+        "type": "run_command",
+        "command": "simblocktower room clear"
+      }
+    }
+  ],
+  "exit_action": {
+    "label": "Close"
+  }
+}

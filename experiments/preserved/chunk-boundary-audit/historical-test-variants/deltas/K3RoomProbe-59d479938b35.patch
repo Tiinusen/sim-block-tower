@@ -1,0 +1,42 @@
+--- a/K3RoomProbe.java
++++ b/K3RoomProbe.java
+@@ -35,13 +35,13 @@
+     private final List<Step> steps=new ArrayList<>();
+     private volatile ServerFoundationRuntime rt;private ServerLevel level;private ServerPlayer player;private MinecraftServer server;
+     private Evidence log;private String session,startupError;
+-    private K3StoredRoomBatch storageBatch;private K3StoredProjectionBatch projectionBatch;private boolean resume;
++    private K3StoredRoomBatch storageBatch;private boolean resume;
+     private int warmup,joinWait,index,age;private long post,deferredReads;
+     private boolean done,configured;
+     public K3RoomProbe(IEventBus bus,ModContainer ignored){NeoForge.EVENT_BUS.register(this);}
+     @SubscribeEvent public void start(ServerStartedEvent e){
+         var s=e.getServer();if(!s.isSingleplayer())return;server=s;player=null;rt=null;log=null;session=null;startupError=null;steps.clear();
+-        warmup=joinWait=index=age=0;deferredReads=0;post=0;done=configured=false;storageBatch=null;projectionBatch=null;resume=false;
++        warmup=joinWait=index=age=0;deferredReads=0;post=0;done=configured=false;storageBatch=null;resume=false;
+         try{
+             session=UUID.fromString(Files.readString(SESSION).trim()).toString();Files.writeString(CLAIM,session,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);
+             var path=s.getWorldPath(LevelResource.ROOT).toRealPath();var saves=Path.of("saves").toRealPath();log=new Evidence(path,session);
+@@ -56,7 +56,7 @@
+         }catch(Exception ex){startupError=ex.toString();ex.printStackTrace(System.err);}
+     }
+     @SubscribeEvent public void stop(ServerStoppingEvent e){if(server!=e.getServer())return;
+-        try{if(projectionBatch!=null)projectionBatch.close();if(storageBatch!=null)storageBatch.close();if(rt!=null){rt.stop();log.write("STOP","journal drained");}}
++        try{if(storageBatch!=null)storageBatch.close();if(rt!=null){rt.stop();log.write("STOP","journal drained");}}
+         catch(Exception ex){if(log!=null)log.write("STOP_FAILED",ex.toString());ex.printStackTrace(System.err);}
+         finally{rt=null;server=null;}
+     }
+@@ -86,12 +86,8 @@
+     private void configure(){
+         int y=resume?rt.root.builds.section(new UUID(0x5342544b33L,104)).orElseThrow().specs().stream().mapToInt(s->s.cell().y()).min().orElseThrow():level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,X,Z)+3;
+         var a=new K3OfficeFixture(rt,level,X,y,Z,100,K3FinalRoomBatch.INTERVAL);
+-        var b=new K3OfficeFixture(rt,level,X+64,y,Z,200,K3FinalRoomBatch.INTERVAL);
+-        storageBatch=new K3StoredRoomBatch(rt,level,a,REMOTE,this::move,log::write);
+-        projectionBatch=new K3StoredProjectionBatch(rt,level,b,a,REMOTE,this::move,log::write);
+-        if(resume){storageBatch.enqueueRestartRead(this,2);projectionBatch.enqueueRestartRead(this);storageBatch.enqueueRestartVisit(this);projectionBatch.enqueueRestartVisit(this);}
+-        else{storageBatch.enqueue(this,false);projectionBatch.enqueueReference(this,level);}
+-        action("finish native storage scope",()->finish(resume?"PASS_K3_STORAGE_PROJECTION_RESTART_SCOPED":"PASS_K3_STORAGE_PROJECTION_REFERENCE_SCOPED","native storage and projected structural inspection; no operational authority or new economic proof"));
++        storageBatch=new K3StoredRoomBatch(rt,level,a,REMOTE,this::move,log::write);storageBatch.enqueue(this,resume);
++        action("finish native storage scope",()->finish(resume?"PASS_K3_STORAGE_RESTART_SCOPED":"PASS_K3_STORAGE_REFERENCE_SCOPED","native storage method only; no operational authority or new economic proof"));
+     }
+     private void disableNaturalSpawning(MinecraftServer s){
+         var rules=s.getGameRules();var spawn=net.minecraft.world.level.gamerules.GameRules.SPAWN_MOBS;

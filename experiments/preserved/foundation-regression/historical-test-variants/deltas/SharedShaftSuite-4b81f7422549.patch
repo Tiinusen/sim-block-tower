@@ -1,0 +1,34 @@
+--- a/SharedShaftSuite.java
++++ b/SharedShaftSuite.java
+@@ -444,30 +444,5 @@
+         try(var h=new BusinessEconomySuite.H(new FileJournal(file))){var m=new GroupModel(h.world);ok(h.run(()->h.r.world.planGroupAdvance(g,m)).reason().equals("GROUP_ORPHAN_ATTEMPT")&&m.calls==0,"never replay orphan group on reboot");}
+         pass("orphaned grouped attempt not replayed (local journal)");
+     }
+-    /** Deliberately never-ending physical progress from a test MotionPort. Only
+-     * the scheduler is under test here, not a physical effect or a fake receipt. */
+-    private static void physicalRounds(Path dir)throws Exception{
+-        try(var h=new BusinessEconomySuite.H(new FileJournal(dir.resolve("physical-rounds")))){
+-            setup(h,1,8,2,0,7);arm(h,1,0);arm(h,1,1);
+-            request(h,1,1,0,2);request(h,2,1,7,5);
+-            for(int i=0;i<2;i++){dispatch(h,1,i);open(h,1,i);board(h,1,i,offer(h,1,i));close(h,1,i);}
+-            dispatch(h,1,0);dispatch(h,1,1);
+-            var calls=new LinkedHashMap<Long,Map<UUID,Integer>>();var actions=new ArrayList<UUID>();boolean[] waiting={false};
+-            LiftStepper.MotionPort motion=a->{calls.computeIfAbsent(h.now(),k->new HashMap<>()).merge(a.car(),1,Integer::sum);actions.add(a.car());return Optional.of(com.simblocktower.foundation.journal.Transition.done(new Result(waiting[0]?Outcome.WAITING:Outcome.PHYSICAL_PROGRESS,"SCHEDULER_TEST_SIGNAL")));};
+-            var d=h.r.driver(new SimulationDriver.Ports(s->false,(a,b,c)->RevenueProof.UNKNOWN,(a,b)->false,(a,b)->true),Set.of(Mode.LIFT),4096,null,0,null,null,new LiftStepper.Ports((p,t)->Optional.of(service(1)),ACCESS,OFF,motion));
+-            long target=h.now()+1000,deadline=System.nanoTime()+java.util.concurrent.TimeUnit.SECONDS.toNanos(10);
+-            while(actions.size()<40){var r=d.pump(target,1);if(r.state()!=SimulationDriver.State.WORKING||System.nanoTime()>deadline)throw new AssertionError("physical progress scheduler "+r);Thread.yield();}
+-            ok(calls.size()>=5,"calendar advances despite never-ending physical progress");
+-            ok(calls.values().stream().flatMap(m->m.values().stream()).allMatch(n->n<=4),"at most four physical-only rounds at one cursor");
+-            ok(java.util.stream.IntStream.range(1,actions.size()).allMatch(n->!actions.get(n).equals(actions.get(n-1))),"round robin across disjoint active cars");
+-            ok(state(h,1,0).phase()==Phase.MOVING&&state(h,1,1).phase()==Phase.MOVING&&h.r.lifts.activeTickets()==2,"no inferred arrival or custody release from scheduling signal");
+-            waiting[0]=true;calls.clear();actions.clear();long now=h.now();deadline=System.nanoTime()+java.util.concurrent.TimeUnit.SECONDS.toNanos(10);
+-            while(h.lane.metrics().inFlight()||h.now()<now+5){var r=d.pump(target,1);if(r.state()!=SimulationDriver.State.WORKING||System.nanoTime()>deadline)throw new AssertionError("physical wait scheduler "+r);Thread.yield();}
+-            while(!h.lane.idle()){h.lane.pump();if(System.nanoTime()>deadline)throw new AssertionError("lane drain deadline");Thread.yield();}
+-            ok(calls.values().stream().flatMap(m->m.values().stream()).allMatch(n->n<=1),"real waiting does not repeat rounds at the same cursor");
+-            ok(h.r.lifts.activeTickets()==2&&state(h,1,0).phase()==Phase.MOVING&&state(h,1,1).phase()==Phase.MOVING,"waiting retains both manifests and envelopes");
+-        }
+-        pass("bounded physical-only rounds: continuous progress does not starve calendar, both cars rotate, actual waiting never spins");
+-    }
+-    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-shared-shaft-");try{if(args.length==1&&args[0].equals("managed-work")){managedStationWork(dir);}else if(args.length==1&&args[0].equals("legacy-work")){workPermit(dir);}else if(args.length==1&&args[0].equals("physical-rounds")){physicalRounds(dir);}else{disjointMotion(dir);competingSweep(dir);parking(dir);workPermit(dir);buildGuard(dir);legacy(dir);parkingLostAck(false);parkingLostAck(true);stress(dir,1,2,60);stress(dir,2,3,80);stress(dir,3,3,100);dynamicTraffic(dir);physicalGeometry(dir);groupedMotion(dir);orphanGroup(dir);managedStationWork(dir);physicalRounds(dir);}}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("SHARED_SHAFT_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
++    public static void main(String[] args)throws Exception{Path dir=Files.createTempDirectory("sbt-shared-shaft-");try{if(args.length==1&&args[0].equals("managed-work")){managedStationWork(dir);}else if(args.length==1&&args[0].equals("legacy-work")){workPermit(dir);}else{disjointMotion(dir);competingSweep(dir);parking(dir);workPermit(dir);buildGuard(dir);legacy(dir);parkingLostAck(false);parkingLostAck(true);stress(dir,1,2,60);stress(dir,2,3,80);stress(dir,3,3,100);dynamicTraffic(dir);physicalGeometry(dir);groupedMotion(dir);orphanGroup(dir);managedStationWork(dir);}}finally{try(var files=Files.walk(dir)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}System.out.printf("SHARED_SHAFT_JVM_PASS %d explicit checks / %d groups (plus %d shared fixture assertions)%n",checks,groups,BusinessEconomySuite.fixtureChecks());}
+ }

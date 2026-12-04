@@ -1,0 +1,47 @@
+--- a/PersonTravelSuite.java
++++ b/PersonTravelSuite.java
+@@ -273,33 +273,14 @@
+             var p=run(l,()->r.people.planReserveBody(id(200),rev(r,200),id(500),port));
+             disk.entered=new java.util.concurrent.CountDownLatch(1);disk.release=new java.util.concurrent.CountDownLatch(1);
+             var ticket=l.submit(()->r.people.planConfirmBody(p.id(),p.body().generation(),id(500),port)).orElseThrow();l.pump();
+-            try{ok(disk.entered.await(3,TimeUnit.SECONDS),"confirm append entered");
+-                ok(!r.people.observesInstalledBodyForPairPush(p.id(),id(500),p.body().generation()),"uninstalled confirmation has no pair-push observation");
+-                r.people.invalidateBodyObservation(p.id());
+-                ok(!r.people.observesInstalledBodyForPairPush(p.id(),id(500),p.body().generation()),"invalidation during stalled append is immediate");}
++            try{ok(disk.entered.await(3,TimeUnit.SECONDS),"confirm append entered");r.people.invalidateBodyObservation(p.id());}
+             finally{disk.release.countDown();}
+             drain(l);ok(ticket.state()==AsyncCommandLane.State.SUCCEEDED,"historical confirmation durable");
+             ok(!r.people.authorizes(p.id(),id(500),p.body().generation()),"late confirm ACK cannot restore revoked session proof");
+-            ok(!r.people.observesInstalledBodyForPairPush(p.id(),id(500),p.body().generation()),"late confirm ACK cannot restore revoked pair observation");
+             disk.entered=null;run(l,()->r.people.planConfirmBody(p.id(),p.body().generation(),id(500),port));
+-            ok(r.people.authorizes(p.id(),id(500),p.body().generation()),"fresh rejoin proof");
+-            ok(r.people.observesInstalledBodyForPairPush(p.id(),id(500),p.body().generation()),"fresh installed body observed");
+-            ok(!r.people.observesInstalledBodyForPairPush(p.id(),id(501),p.body().generation())&&!r.people.observesInstalledBodyForPairPush(p.id(),id(500),p.body().generation()+1),"wrong entity/generation denied");
+-            run(l,()->r.people.planUnbind(p.id(),p.body().generation(),port));
+-            ok(!r.people.observesInstalledBodyForPairPush(p.id(),id(500),p.body().generation()),"installed unbind clears observation");l.stopAccepting();
++            ok(r.people.authorizes(p.id(),id(500),p.body().generation()),"fresh rejoin proof");l.stopAccepting();
+         }
+         pass("body observation invalidated during actual async journal stall; late ACK cannot restore authority");
+-    }
+-    private static void pairObservationFenced()throws Exception{
+-        var d=new FoundationSuite.Disk();var port=new BodyFixture();
+-        try(var r=new SimulationRoot(d)){
+-            setupTower(r,100,0,64);setupTower(r,101,40,90);r.towers.start(HOST);var l=r.enableRuntime(32);network(r,l);create(r,l,200,1);var p=bind(r,l,200,500,port);
+-            ok(r.people.observesInstalledBodyForPairPush(p.id(),id(500),p.body().generation()),"healthy installed pair identity");
+-            d.failOn=d.calls+1;d.ambiguous=true;var t=l.submit(()->r.people.planRename(p.id(),p.revision(),"fenced")).orElseThrow();drain(l);
+-            ok(t.state()==AsyncCommandLane.State.UNKNOWN&&!r.healthy(),"actual ambiguous disk failure fences journal");
+-            ok(!r.people.observesInstalledBodyForPairPush(p.id(),id(500),p.body().generation()),"fenced journal denies even formerly confirmed pair");l.stopAccepting();
+-        }
+-        pass("pair-push observation fails closed on unknown journal outcome");
+     }
+     private record Digest(List<UUID> anchors,List<Long> serials,List<String> outcomes,int activeTrips){}
+     private static Digest parityRun(Path file,boolean physical)throws Exception{
+@@ -327,7 +308,7 @@
+         pass("24 cross-tower people / 72 legs per run: equal nominal logical anchors, trip serials, outcomes at ticks 10/40/50; simulated proof ports only");
+     }
+     public static void main(String[] args)throws Exception{
+-        Path dir=Files.createTempDirectory("sbt-people-");try{routeAndBodies(dir);topologyAndCrew();agenda(dir);lostAck(false);lostAck(true);dueFairness(dir);visitorRetention(dir);oldCheckpoint(dir);staleConfirmAck();pairObservationFenced();parity(dir);}
++        Path dir=Files.createTempDirectory("sbt-people-");try{routeAndBodies(dir);topologyAndCrew();agenda(dir);lostAck(false);lostAck(true);dueFairness(dir);visitorRetention(dir);oldCheckpoint(dir);staleConfirmAck();parity(dir);}
+         finally{try(var paths=Files.walk(dir)){for(Path p:paths.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}
+         System.out.printf("PERSON_TRAVEL_JVM_PASS %d checks / %d groups%n",checks,groups);
+     }
