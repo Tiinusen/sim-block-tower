@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:07:35
   - Authors: Forge (ChatGPT)
-  - Why: Restore early actual input progression, original occurrence outcomes and distinct authority scope.
+  - Why: Preserve historical local attachment and one-shot handoff observations separately from native K3 evidence.
   - Summary: K3 native boundary evidence and retry lessons
   - Status: ready/local
 
@@ -60,6 +60,12 @@
     - K3r4a PASS_K3_RUNTIME_INPUT_SCOPED, 125/125 source hashes, actual build/client exit0 and drained STOP. Ordinary driver and explicit candidate input producer with controlled clock, six original due periods 20000..120000; A Q/N/N/Q/U/Q, B Q/N/Q/Q/Q/Q, A3000/B5000; Q=QUALIFIED, N=NOT_OPERATING, U=UNKNOWN. A absent Posts 95/93/113/93/109/94. Actual foreign obsidian preserved; intentionally discarded A observation yields UNKNOWN at original 100000, exactly one pending period4, future 120000 qualifies after new full readback; no retroactive money, no product writes. Exact original 605-frame journal and independent Java replay confirm 12 occurrences and six condition transitions. Test-only mob spawning false, no removals. r4a first actual physical execution of r4 generation; previous build failure remains distinct [engineering evidence](../engineering/001-6-native-build-and-carrier-incidents.evidence.trace.md).
   - Material Limits: No full functional commissioning, physical NPC/key/work, full ingress or durable restart coverage; controlled non-room premises are synthetic. G-U0 NOT_PASSED. `make test EXPERIMENT=preserved-witnesses` checks exact retained journal hashes and original due outcomes without old ZIPs, not an actual new reducer replay; the latter was done during migration in scratch using tested core. No routine rerun of already verified scope.
 
+- local-profile-and-storage-handoff-history
+  - Material: [Exact retained historical audit source identities](../../experiments/preserved/chunk-boundary-audit/checks/historical-local-models/source-manifest.json), including LiveProfileAttachmentAudit, LiveProfileAttachmentJournalAudit, LiveCommissionAttachmentAudit and the I0.17t/I0.17u StoredRoomReaderAudit variants.
+  - Material Kind: Reported historical JVM/API-double outcomes and exact source recipes; not newly executed here.
+  - Description: I0.17o reported 19 explicit profile-attachment checks/225 setup steps, two actual logical office owners, metadata-only bind/no-op, four change passes, deliberate B detach preserved until explicit recovery, A3000/B2000 and B's original UNKNOWN. The initial local fixture gave correct 0/0 under non-room RevenueProof.UNKNOWN; changing the explicit non-room test premise to QUALIFIED was not a production change or a relaxation of the room oracle. Eight explicit live-commission checks/211 setup steps reported waiting on missing reviewed profile or blocked ingress, atomic office.create/commission/bind-commission, idle Post attachment, fresh physical API-double sample and no duplicate commit/write. Five targeted JVM suites exited zero (7109 reported checks/35 groups with shared fixtures); previous full 52-suite report was not rerun. I0.17m reported pre-first-fact reboot guard, lost-ACK alternatives and reattach with empty current-session coverage: A UNKNOWN/QUALIFIED/UNKNOWN and B QUALIFIED/QUALIFIED/QUALIFIED, A1000/B3000, two UNKNOWN, zero writes. I0.17u's one-shot storage handoff variant must not be attributed to the earlier I0.17t K3r6 sent source. The [room commissioning contract](../rooms/001-5-commissioning-readback.decision.trace.md) owns the applicable failure boundaries.
+  - Material Limits: Historical report statements, not independent result replay for these particular cases. The source recipes are retained; actual native behavior, first-tick exposure, full ingress, general room-kind coverage and G-U0 remain distinct gates.
+
 ## Preservation And Fidelity
 
 - Preservation State: r8 (two phases), r9, r10c and r10d exact journals and compressed scoped block/entity payloads where required, source/member hashes, saved scope values, negative oracle and repeated audit outputs preserved. `make test EXPERIMENT=preserved-witnesses` independently rechecks 2016 earlier cells and eight saved-marker scope digests, in addition to r10d; r10c trace-identified marker and two plank identities remain verifiable. The r7 and aborted-retry witnesses add 1766 distinct phase/cell checks, including the two unsealed B roof cells separately. This offline check does not replay the full journal or qualify native behavior.
@@ -86,4 +92,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: qGRzbmgSPnYLHRChc0YsLxilKxzFvApxMaCnchp42pw
+  - Value: fCvjAqQDWxABtFn9Fpd6kB85Fgh1cXtK4RTxem3e7ds
