@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:07:40
   - Authors: Forge (ChatGPT)
-  - Why: Preserve the historical collector custody lesson without reintroducing office-specific transport or old remainder semantics.
+  - Why: Complete exact source-delta review and maintain one semantic owner; preserve historical limitations without implementation.
   - Summary: Manager CashLot transport and serialized cashier service
   - Status: ready/local
 
@@ -34,6 +34,10 @@ This records the inherited operative design, not a new game-design decision or a
 
 - Historical OfficeCollector source variants distinguished the pickup from the later delivery/service state and checked original manager/job-generation custody before advancement. Reuse this separation through the shared collector, not a second office-specific trip owner. A manager with uncollected or non-spendable local value is not proof of carried coins; wait/reconcile on missing or stale authority, and never round a sub-denomination amount into a new physical payment. Final transfer and remainder semantics remain owned by [currency transfer](001-3-currency-transfer.decision.trace.md).
 
+- Historical collector selection makes an active office's next authorized microstep, not another income source. An office leaving the active index still has its existing cash, key and recovery obligations; the selection index may not erase them. A transient selection cursor is not a claim. PROCESSING after restart or participant/observation invalidation has no valid old live service window: explicit no-transfer reconciliation and a new legitimate service interval are required. A local domain refusal is WAIT with cause, not success; unknown errors are not swallowed. A service-window query is readiness only. Carry the original lot and transfer identity through the ordinary settlement boundary.
+
+- Frozen collector adds closed-lot recovery to the shared cash chain: no new pickup on a closed source; ASSIGNED can cancel only with no-transfer proof, CARRIED/QUEUED can continue legitimate settlement, PROCESSING needs a fresh service window, DROP_PENDING/RECONCILIATION retain recovery ownership. Current carrier/job authority and actual body are required even if the room closed. Earlier Office-only source is not an alternate collector for services.
+
 ## Basis
 
 D1 §§18,18.4–18.5, §11; A1.12 §§4,5D,10.3,10.6. `ManagerCash`, `OfficeCollector`, `TreasuryRecord/Access` current core uses 70 ordinary ticks, not native real-duration proof (IMPLEMENTATION §6).
@@ -54,6 +58,11 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 960–976.
 - `TEKNISK-DESIGN.md` (historical source locator) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 217–224.
 - `IMPLEMENTATION.md` (historical source locator) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 74–76.
+- Historical `I0.5b-DOMANKONTRAKT.md` — SHA-256 `7cac177baf8ad7bbb8b9aec0c9558c3239619a3621b602127fe955d2151175ac`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `I0.8a-DOMANKONTRAKT.md` — SHA-256 `24f1367d5b47b74b907709aeedfc82e114512b32f48c21199958e4e8769ee2bb`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `I0.8b-DOMANKONTRAKT.md` — SHA-256 `47954059117f4d6bb6655efe0122bb5b2d03b932b518e2e781386738dc9153da`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `OfficeCollector.java` — SHA-256 `49aeef959964872bb5d800fad48b3b214b56df6c8a258a80576bd27426677f99`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `OfficeCollector.java` — SHA-256 `d5508426da8fd4bfe59daf02879e3ea61dc6902f3e82be162f8776daf8b0db57`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -65,4 +74,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: jvkWcndewWCn9fsK6ku6UPiIWo30aHvLQ4IhZYo4_78
+  - Value: zm0K-qrg46y2_jFikKD9PMGh8DdYmNUy7aYo5Z0MsSY

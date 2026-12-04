@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 20:12:29
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
+  - Why: Complete exact source-delta review and maintain one semantic owner; preserve historical limitations without implementation.
   - Summary: Port authority and receipt boundaries
   - Status: ready/local
 
@@ -35,6 +35,8 @@ This records the inherited operative design, not a new game-design decision or a
 
 - Frozen `WorldCellsPort` source comparison adds a negative-only room-exposure gate: even completely verified writes cannot establish functional exposure while a scoped rejoin fence is held. A true return is not a room/body certificate. The guarded wrapper forwards observations and advisory preflight, then independently tests domain authority at actual compare/write; a refusal guarantees no write. `UNCHECKED` preserves the durable attempt protocol for adapters without preflight. A WAIT must not reserve resources, move a body or mutate the world. Earlier ports without these methods do not justify skipping final authority or claiming availability.
 
+- Earlier direct inbox acceptance committed the frame itself; the frozen planner composes validated domain events and exact inbox acceptance into one Transition under the command lane. Reusing an effect key with a different payload is rejected, an identical replay is not a new domain action. Include accepted-effect state in checkpoint/replay; do not keep a second delivery history or independently ACK a not-yet-durable consumer.
+
 ## Basis
 
 D1 §§21.3,21.3a,21.18,21.24; A1.4/24 sections A/B/E. See [layering](001-10-layering-and-ports.decision.trace.md) and [commands](001-11-command-event-identity.decision.trace.md).
@@ -56,6 +58,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1834–1843.
 - `24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md`, lines 1–38.
 - `24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md`, lines 61–82.
+- Historical `EffectInbox.java` — SHA-256 `96884239ca14e4670a506f84f718e29a0fd9ad81f4d9317517f92bbfe4035333`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `EffectInbox.java` — SHA-256 `cffd1e1f397a5f007186e05977292da25e12a080cd1808f466713a766209b96a`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -67,4 +71,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: s_TKaAODB5AO9cs-4YW9-frBAaepPnMM08Xad2c4S_A
+  - Value: 1v8wRpK6V_syM-5TSLzXwlM5XawkBZqqyPw3VhpDndE

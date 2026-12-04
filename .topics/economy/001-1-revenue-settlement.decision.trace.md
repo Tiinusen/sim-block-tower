@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:07:38
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Complete exact source-delta review and maintain one semantic owner; preserve historical limitations without implementation.
   - Summary: Revenue events, ownership and contract settlement
   - Status: ready/local
 
@@ -32,6 +32,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Revenue events create due/local cash not spendable treasury. One manager may consolidate own lots in one actual visit; no fictitious manager where no role specified. Incident loss only qualifying actual failed/interrupted case, handled by [arrest compensation](001-6-arrest-compensation.decision.trace.md). Physical money is retained, journal controls rather than replaces it.
 - Settlement phases: authorize, reserve, actually move stacks if needed, durable receipt, close; interrupted unresolved transfer remains visibly fenced pending reconciliation, not both paid and refunded. Same operation ID idempotent on duplicate click, no shared atomic commit across SavedData/inventory/chunk.
 
+- Paid visit completion and its local income occurrence share the exact room/lease/value transaction; a free service does not create a cash source. Cumulative earned statistics are not a spendable balance. The historical I0.6a model verified this with synthetic service/custody observations, not native payment.
+
 ## Basis
 
 D1 §§18,18.4–18.5; D1 §14 supplies tenure. Historical PoC PAPER rent envelope is not safe physical cash. A1.12 §9.3 preserves money UX not double authority.
@@ -50,6 +52,7 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 867–867.
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 916–936.
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 945–960.
+- Historical `I0.6a-DOMANKONTRAKT.md` — SHA-256 `12f8ea11eb36702434d6d78527eeda40b6a47983c2b2381dfe035c70c4ef4e1b`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -61,4 +64,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: nElpgqjwG2N1UJ7lsiy06m-C1n2G4leEaEp6fScOexk
+  - Value: 8WQa23s-cE5CC9VI1AtSH2fNCK3ByWUoyGwHxJjiQ_M

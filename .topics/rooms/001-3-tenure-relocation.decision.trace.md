@@ -11,13 +11,15 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:00:54
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
+  - Why: Consolidate exact historical domain contracts at their existing owner, preserving source and evidence scope; explain player-facing meaning before implementation details.
   - Summary: New tenure, direct relocation and actual operation
   - Status: ready/local
 
 ---
 
 # New tenure, direct relocation and actual operation
+
+A key and a contract belong to a person and room, even while that person is travelling. Moving a household or business must preserve its identity and settle the old agreement before the new room becomes active.
 
 This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
 
@@ -32,6 +34,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Unhappy tenants may return key and leave. Found key remains a physical object, not automatic new contract or duplicate right; common register owns return, issue, replacement and revocation. Open: rent negotiation thresholds, ordinary manager delay vs death handling, found-key authority, sabotage economics, physical payout of debt.
 
 - Frozen `HousingLedger` source comparison: a bounded round-robin selection of outstanding household debt uses a derived ordered index maintained in the same install/remove reducer as the liability and per-tower index. Do not copy the liability into an independent payment queue or retire a still-unpaid account to reduce scan cost. Exact amount and original creditor remain authoritative; selection does not pay or create new debt. The corresponding treasury housing event is bound to the household generation/revision (see [exclusive treasury record](../economy/001-4-treasury-rebind.decision.trace.md)). Source-only implementation boundary; physical settlement and full lifecycle remain subject to the existing acceptance conditions.
+
+- Historical I0.14b implementation: relocation blocks competing *new* schedule/recruitment/service/hotel/search/cash admissions; an existing visit or custody obligation may finish. An already pending Office lifecycle takes precedence over waiting Condo relocation, and new Office admission is rejected during Condo move. This is a bounded implementation ordering, not a new game-wide priority or all-combination liveness proof. A blocked family member does not freeze unrelated members/towers. Physical key return and payout proof remain necessary; the existing debt and denomination/capacity owner handles partial payout, not the relocation driver.
 
 ## Basis
 
@@ -48,6 +52,7 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 ## References
 
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 551–564.
+- Historical `I0.14b-DOMANKONTRAKT.md` — SHA-256 `4bf4a7832f99faf8390349fab5808664df7b94acf24cb4a0340bdee692f9b744`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -59,4 +64,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: cuKqUpBKGste-5rfPRqFpyLAVbus0f7bzxOOGkKmX0g
+  - Value: FPn92xWTb0QyuI4qgTGGWbfIAB9uLRRGlhhU_5ghOVM

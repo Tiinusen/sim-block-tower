@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 18:52:13
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
+  - Why: Preserve exact historical managed save cutover and its limited evidence.
   - Summary: I0.18zk technical baseline and evidence boundary
   - Status: ready/local
 
@@ -68,6 +68,18 @@
   - Description: `JournalStore` first added frame streaming and then checkpoint-aware `replayState`; legacy default `readAll`/`replay` implementations do not prove bounded startup or checkpoint restoration. `AsyncCommandLane.startSubmitted` can start only the newly submitted FIFO head when there is no pending command and cannot bypass older work or poll an ACK. After stop/drain, the single final save-seal command is permitted only for the same bound journal while healthy, idle and stopping; it cannot admit gameplay. `SaveIdentity` requires separately authoritative save identity, not mutable path; legacy unbound files need explicit offline migration, never silent adoption. Old native seal match is consumed by a fresh durable OPEN before scheduler boot, not transferable current chunk/body authority. Publish a new marker only after exact SEAL ACK; actual native save still must persist marker and chunks. `EstateIndex.keyAt` adds claim identity without changing global spatial owner. Early wrappers reported genuine predecessor checkpoint checks, but I0.11a/b and I0.16b completed regression suites over multiple batches after interruption, not one uninterrupted run. Keep version-specific observations, not cumulative assertion count as native coverage. I0.17a/b explicitly suspended old turn estimates in favor of physical prerequisite gates; the old FND scope remained NOT_RUN in those versions. Underlying domain contracts and other historical reports still require their own semantic review.
   - Material Limits: No new runtime or crash guarantee. Exact old control inputs needed for decisive scopes are retained separately; reviewed predecessor source variations are candidate dispositions only, not deletion authorization.
 
+- historical-profile-and-manifest-evolution
+  - Material: [Original source identities](../../experiments/preserved/source-provenance/source-members.json); earlier ProgressionBook `cf639230ad6d73bdfc77ee47c1857582bc58824304bf9e2a89dada899213ee13`, SimulationManifest `bf6b2d3fb13fb0e3f70350be9f8284f0ead6f5c0d84cc034fc4a6432f1fd0907` and `e5f8c2894d8d6f09ce19cc0e008eb0816e1f57fb0af61c3bcd291f79da20725b`; exact frozen baseline counterpart through [source transfer](../../experiments/preserved/frozen-baseline/source-manifest.json).
+  - Material Kind: Exact source-body comparison, not executed tests or new accepted product rules.
+  - Description: The earlier progression model checked profile version but did not persist the complete canonical rule table. The frozen code binds the exact ordered levels 2–5 and their requirements/population with the first normal award in one validated frame, excludes test override, restores that profile and rejects differing later installation. Positive VIP is obtained from the composed durable VIP evidence producer, not an arbitrary producer's positive requirement bit. Current assessment, profile availability and final event proof remain separate. The [Prestige Decision](../progression/001-1-prestige.decision.trace.md) owns the inherited product rule and [VIP](../progression/001-1-1-vip-visit.decision.trace.md) owns visit evidence; do not infer final thresholds or acceptance from this implementation inventory. The older exact manifest prefixes ending before arrival-sources-v1 and room-inputs-v1 were extended additively; only explicitly reviewed prefixes are supported. Restore existing modules and original save identity; do not allow arbitrary order or omitted older module, and never open newer data with old code.
+  - Material Limits: No new native or JVM run, profile balance, general schema migration or destructive source retirement.
+
+- stopped-generation-cutover-and-scope
+  - Material: Historical `I0.8a-DOMANKONTRAKT.md`, SHA-256 `24f1367d5b47b74b907709aeedfc82e114512b32f48c21199958e4e8769ee2bb`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+  - Material Kind: Historical reported managed headless directory implementation and scoped tests, not a new execution.
+  - Description: `save.lock` spans the manager lifecycle, not merely the active journal handle. `CURRENT` is the sole selected generation and binds the expected save UUID. Missing/corrupt pointer, missing selected journal or orphan files require explicit diagnosis, never an empty replacement or automatic older-generation fallback. Rotate only with stopped root; export candidate, replay and validate exact identity/base sequence, close it, force directory, then force and atomically replace pointer and force directory again. An uncertain cutover fences that manager; reopen only the selected CURRENT and verify it. Archive the old generation unchanged after cutover, not automatic deletion. Three actual child-JVM abort points (candidate written, verified, pointer replaced) were exercised in the Linux/JDK21 headless slice. This is not power-loss proof, a live Minecraft save rotation, Windows durability, or permission to prune semantic history. In the 30-day fixture, daily selected digests matched but were not a full state hash; measured active-file reduction did not include retained archived generations.
+  - Material Limits: These are version-specific source-reported mechanics and results; actual current filesystem/target lifecycle and full domain retention remain open.
+
 ## Preservation And Fidelity
 
 - Preservation State: Inherited source observations and exact selected test sources are preserved: [56 I0.18zk foundation regression files](../../experiments/preserved/foundation-regression/retained-test-source-manifest.json) and [three native FND probe files](../../experiments/preserved/foundation-native-probe/retained-test-source-manifest.json). They depend on production contracts not yet migrated; no full foundation or native build claim. Original archives are temporary migration review inputs, not repository dependencies.
@@ -95,4 +107,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: gp6GLZCd7ojbMpXmbn-ximBC3au3-M5b74nVlNtOXZU
+  - Value: vzBvQDzrfb3KlqNeJZu6WqxkXqkR4-C7Jf3kpRXwGUk

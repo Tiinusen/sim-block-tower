@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:48:07
   - Authors: Forge (ChatGPT)
-  - Why: Restore the causal historical queue-versus-in-flight starvation diagnosis without copying transport outcome authority.
+  - Why: Consolidate exact historical domain contracts at their existing owner, preserving source and evidence scope; explain player-facing meaning before implementation details.
   - Summary: Current construction integration boundary
   - Status: ready/local
 
@@ -47,6 +47,14 @@
   - Material Kind: Reported historical integration against local API doubles, not a new native run.
   - Description: The first scaffold support starved when Entity Pre observed a queued driver plan even with inFlight=false; lane.idle was never true at actual need. Earlier manually drained component tests masked that distinction. Preserve the existing FIFO admission with one pending need per builder (max 128), fresh pre-journal reevaluation and no write on stale need; do not add another owner or queue. FS4 must retire at least one support while safeOrigin=false under the controlled external return-platform obstruction, with actual body safe outside, then remove the stimulus. No manufactured body/receipt. Reported composed model: 79 steps, 1722 write calls, 10 original supports, 47 verified carrier steps, zero policy denials. This is separate from the ZC native result, and does not establish full native vertical abort, shared supports or paid construction.
 
+- historical-payment-and-restoration-oracles
+  - Material: [I0.11a/b and I0.16a domain-contract source identities](../../experiments/preserved/source-provenance/source-members.json).
+  - Material Kind: Historical reported JVM tests; synthetic proof ports, actual journal and checkpoints.
+  - Description: I0.11a payment binds buyer/tower/section/order/payment/marker, exact coin tender, versioned pricing and length-prefixed plan-event digest. QUOTED cannot debit; ARMED after durable ACK requires fresh actual proof, not a blind repeated transfer on restart. UNKNOWN waits, terminal no-transfer must exclude a future original transfer, EXCLUSIVE_DEBIT requires original custody. DEBITED with stale plan stays reconciliation-required until the same authorized plan can consume the receipt; no new debit, auto-refund or reprice. CONSUMED/CANCELLED identities remain terminal. The old trusted unreserved direct API is not the production marker path. Initial reception bootstrap creates the original foreman, employment, construction order and commission intent atomically; the zero-price bootstrap is not free general building. Legitimate late towers use the same path; actual inventory, blueprint and body authority remain open.
+    - I0.11b quarantined operation recovery only restores the already registered expected fingerprint using fresh full observation and revision, without a write or adoption of foreign blocks. An ambiguous target match after an unknown write is not a receipt. A new monotonic build attempt identity requires the old attempt terminal and baseline legitimately restored; no write on allocation. Logical rebase preserves original builder, mandate, receipt and work; no double recruitment or payment. Actual physical proof producers and permanent conflict/refund remain open.
+    - I0.16a CONSUMED quote compacts duplicated specifications only after durable install, preserving identity, reservation, amount/pricing and digests, with canonical immutable section for exact reconstruction. Original legacy snapshot had ten quote-spec rows (eight consumed, two cancelled), new snapshot two plus compact headers; old snapshot verified against actual order, altered retry refused. Nonconsumed/cancelled full quotes and tombstones remain; no general TTL or downgrade guarantee. The section must remain until coordinated retention.
+  - Material Limits: No actual inventory debit, native order-to-build chain or global journal compaction acceptance follows from these local reported cases.
+
 ## Preservation And Fidelity
 
 - Preservation State: Inherited source observations are preserved in this artifact; original archives are temporary migration review inputs, not repository dependencies.
@@ -62,6 +70,9 @@
 ## References
 
 - `IMPLEMENTATION.md` (historical source locator) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 32–40.
+- Historical `I0.11a-DOMANKONTRAKT.md` — SHA-256 `5334176110dcf074b0bbbcbbb8d22c2081ecb00f9f2d10149e937fa60afa0d51`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `I0.11b-DOMANKONTRAKT.md` — SHA-256 `7108177e724706245b4be67d26aa9624187bfba1b0a51c7f7f2d6bb4284eb90c`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `I0.16a-DOMANKONTRAKT.md` — SHA-256 `e9869189aba1b1e337518c0face4495262ff5ffa26d54df2ba54aace4bc71075`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -73,4 +84,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: KSZun3yUANiTjjqCjU9G80STlgulHz72Rbr6gUCaXAo
+  - Value: MGz1NKNxZRR4g9DiFzVDQoPS61sabQZJp7X09KDvQSI

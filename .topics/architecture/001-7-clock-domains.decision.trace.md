@@ -11,13 +11,15 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 20:08:00
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
+  - Why: Consolidate exact historical domain contracts at their existing owner, preserving source and evidence scope; explain player-facing meaning before implementation details.
   - Summary: Three distinct clock domains
   - Status: ready/local
 
 ---
 
 # Three distinct clock domains
+
+The calendar determines when a game event is due; a processing clock determines which operation may run; and real elapsed service time determines whether a person has actually finished a time-based activity. These clocks must not stand in for one another.
 
 This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
 
@@ -36,6 +38,8 @@ This records the inherited operative design, not a new game-design decision or a
 
 - Frozen `CalendarTimeline` source comparison: an upcoming or retired series may be replanned at a genuine planning point with exact expected generation; an already due occurrence must be processed, never erased by a replan. `calendar.series.replan.v1` increments generation and maintains the same due index. An acceleration barrier applies to sleep acceleration only: ordinary elapsed time must still process legitimate deadlines. A separate session-local input boundary installed once by idle runtime composition limits **all** advances (including sleep/admin) and due completion: an actual pending input at or before the cursor blocks agenda completion until settled. Restart must re-establish that boundary from fresh producers; it is not another durable clock. `OccurrenceRegistry` composes domain events and the original occurrence receipt in one planned transaction, rejects changed payload for the same key, and includes the same receipt identities in its checkpoint. The earlier direct-commit/non-checkpoint variants are not competing authorities. These are source-confirmed implementation boundaries of the frozen candidate, not native proof or a diagnosis of the unresolved ZK boarding failure.
 
+- Historical I0.17a candidate requires installed driver, positive budget and strictly increasing session-local normal-Post ordinal; one actual call counts at most once and an ordinal jump does not grant missed service ticks. Calendar catch-up, ACK and lane pumping cannot create service credit. ServerFoundationRuntime kept legacy lane-only FND by default, with explicit enableDriverPosts only after a real driver was installed: port.post then root.runtimePost, not a second lane pump. That historical source-only slice did not prove installed lifecycle, real dayTime provider, restart accumulation or real seconds under lag. G-U0 fixture disagreement at equal logical tick remained a negative, not offscreen proof.
+
 ## Basis
 
 A1.12 §4 corrects the A1.4 epoch-key example; IMPLEMENTATION §2 records current behavior. [Shared calendar](../time/001-1-shared-calendar.decision.trace.md) and [fast-forward](../time/001-2-controlled-fast-forward.decision.trace.md) own player-facing time rules.
@@ -53,6 +57,7 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1426–1445.
 - `TEKNISK-DESIGN.md` (historical source locator) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 74–81.
 - `IMPLEMENTATION.md` (historical source locator) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 22–27.
+- Historical `I0.17a-DOMANKONTRAKT.md` — SHA-256 `ee7ae8490d1ccbff6bdfc2fbef727cd496e26b0d463b0c4f52d17e7b288b12fd`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -64,4 +69,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: k2yf9mmqbJTGf7yjXu4WUGdSU_mBxOr2oANAQEy8TOU
+  - Value: wG1QHV2W9B8Q8lMdKLQr8DJGMOtQGc2AmNFxssXTw-c

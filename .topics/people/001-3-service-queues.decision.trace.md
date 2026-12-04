@@ -11,13 +11,15 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 16:23:41
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Complete exact source-delta review and maintain one semantic owner; preserve historical limitations without implementation.
   - Summary: Visits, queues, staffing capacity and stress
   - Status: ready/local
 
 ---
 
 # Visits, queues, staffing capacity and stress
+
+A visitor comes to the tower to do something, not to occupy a decorative queue. The service must actually have enough staff and time to help that visitor. A failed visit is a real outcome, even when it produces no income.
 
 This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
 
@@ -31,6 +33,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Stationary corridor waiting gives stress; already admitted service queues normally do not accrue same corridor stress. Excess stress abandons visit, forfeits revenue, and must not instantly reset the same attempt in an infinite loop. Retain logical order, wait time, reservation and stress; visible population may be bounded without losing identities. Physical queue is a single connected serpentine where needed, genuinely moving, safe AABB/door reservations and not a cluster; see [station queues](../transport/001-2-station-queues.decision.trace.md).
 - Service failure directly affects that business evaluation. Repeated unmet relevant needs may indirectly affect household Condo or workplace; do not multiply punishments from one delay without causal reason. Witnessed assault can cause panic and security alert, not automatic knowledge across an entire floor.
 - Open: stress curves, alternatives, throughput, maximum waits and attribution weights.
+
+- A visit's stable activity generation must prevent creating a new serial for the same abandoned or completed activity. A legitimately new need may create the next activity; no immediate retry loop after abandonment. Corridor FIFO age begins on entry, an internal reservation is not arrival, and a customer cannot serve themself. Abandonment requires no-purchase proof and actual departure at the proper anchor; an existing trip remains until safely resolved. A completed visit passes its exact outcome to the [income owner](../economy/001-1-revenue-settlement.decision.trace.md). Retiring a light visitor also closes its activity state with the actual dependent owners, not by TTL.
 
 ## Basis
 
@@ -47,6 +51,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 ## References
 
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 519–546.
+- Historical `I0.15b-DOMANKONTRAKT.md` — SHA-256 `d08612563cfa1c26345530f13425be6e30149fa6f26ee19b71125f29fee5250f`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `I0.6a-DOMANKONTRAKT.md` — SHA-256 `12f8ea11eb36702434d6d78527eeda40b6a47983c2b2381dfe035c70c4ef4e1b`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -58,4 +64,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: _yS1qcQuGo9De3mCMZmNcrMkQ2aeu4XOdlErB05RkOA
+  - Value: hTOtbKoW4D5gonOUlaRJQ9oNC1zndk7yfMoWEzLqx6g

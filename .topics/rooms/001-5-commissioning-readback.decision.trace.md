@@ -11,13 +11,15 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:29:39
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
+  - Why: Complete exact source-delta review and maintain one semantic owner; preserve historical limitations without implementation.
   - Summary: Room commissioning and materialization
   - Status: ready/local
 
 ---
 
 # Room commissioning and materialization
+
+A room is not operational simply because its planned blocks exist. Commissioning verifies that the room can actually perform its function, including access and external dependencies.
 
 This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
 
@@ -42,6 +44,10 @@ This records the inherited operative design, not a new game-design decision or a
 
 - Frozen-source comparison: stored room observations and loaded shutdown fingerprints must exclude block entities in the checked scope; embedded chunk entities also exclude the stored observation. The projected office composition remains diagnostic-only. Rejoin readiness separates WAIT_BOUNDARY from WAIT_BODY and READY using the current original intent, observation and permit state; no positive authority before the required ACK. The implementation's bounded blocker-identity sample (up to 33) is not an exhaustive entity inventory. Preserve the fresh lifecycle and fingerprint/readback checks on rejoin rather than treating an old sample as current.
 
+- The early I0.17b RoomVolumeReadback was current-only ENTITY_TICKING, no writes or certificate: max512 cells, reviewed paths 2–64, max32 nodes/max64 edges and double observation. Its fixture showed a changed external sand cell while section-only readback still passed, omitted support, external fence, stale generation and route revision refusal. A closed-door fixture was not the final room rule. The isolated roomprobe was source-only, production writes denied, actual NeoForge/client/export and physical proof NOT_RUN at that point. Later K3 evidence supersedes that historical execution status only within its tested scope.
+
+- Earlier six-node reception records remain readable but lack a distinct applicant footprint. The frozen v2 layout separately validates every registered node's actual anchor; two different node IDs are not necessarily two safe physical positions. Old registration overloads and direct service APIs cannot bypass the installed commissioning guard. A rejoin witness may capture up to 33 blocker UUIDs for diagnostics; clearing that diagnostic list or matching the stored fingerprints alone cannot establish clear physical volume. Recheck full lifecycle, actual body absence, relevant block entities and fresh fingerprints before accepting current function. The cap bounds diagnostics, not the number of bodies that may exist.
+
 ## Basis
 
 IMPLEMENTATION §4; [offscreen certification](../architecture/001-9-offscreen-certification.decision.trace.md), [room function](001-1-function-design.decision.trace.md).
@@ -57,6 +63,12 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 ## References
 
 - `IMPLEMENTATION.md` (historical source locator) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 42–46.
+- Historical `I0.17b-DOMANKONTRAKT.md` — SHA-256 `9dbfadd2c0393b109c169cb7eee35acc891896a551ce8538c04ddc90c6672cb6`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `ReceptionBook.java` — SHA-256 `7cb052160b9bc84ad78f873cf88be6d176387a42d07dc512cee415c212ec9dce`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `ReceptionBook.java` — SHA-256 `81f386ae157d9d0f27fdbf308ed0578efe4f59c58b341d0ab80bcfde70b84e36`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `ServiceBook.java` — SHA-256 `d869f9f96738942ad65de3a834fd02fdae03e9866efdf09d9dd53180a04e467a`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `ServiceBook.java` — SHA-256 `f7201924f1de9696b3205048551ffc1eb62be124e6247e8b0c8137b211e666a5`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `RoomBoundaryWitness.java` — SHA-256 `dfa9bf4899769bc9f2e6489299c93d3fd1ecce5899e8640190818bb6b64283a5`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -68,4 +80,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: hmubUd7ot4JxWs96wJavRL-NThEo2sIeaPMcGOLad4I
+  - Value: sWt6NJPZBOF99DPVMBgXpHVYHf_hvBpSA0asU7KYJAo

@@ -11,13 +11,15 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:13:02
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
+  - Why: Consolidate exact early historical domain contracts at their existing owner; preserve source and scope without introducing new implementation or balance rules.
   - Summary: Budgeted maintenance and damage ownership
   - Status: ready/local
 
 ---
 
 # Budgeted maintenance and damage ownership
+
+The maintenance desk funds repairs to the tower’s registered structure and access paths. Repairing a real obstruction is different from changing the player’s approved design.
 
 This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
 
@@ -32,6 +34,10 @@ This records the inherited operative design, not a new game-design decision or a
 - Consequences follow actual impaired function, traffic stress, service and evaluation. Explain defects in inspection/reception. Facade or reception damage may have local condition effect, not arbitrary tower-wide punishment. Logical plan may wait unloaded, no fictitious physical repair receipt. PoC MaintenancePlanner, MaintenanceCrew, MaintenanceDeskService, ReceptionTrades are experience/recipe references, not authority to port competing owners.
 
 - Frozen `MaintenanceBudget` source comparison: releasing an unused repair reservation is a distinct durable transition, not charging for a completed action and not depositing new funds. The release decreases only reserved value, preserves balance and funding serial, and rejects an absent/insufficient reservation both at planning and replay. It requires the actual repair owner to close or cancel the original obligation safely; the earlier fund/reserve/charge-only version is not a reason to strand or erase a reservation. No new price, debt limit or native repair acceptance is implied.
+
+- I0.14a source scope: the active repair index sorted registered AIR targets before other work, then stable cell order and a circular cursor. That is a clearance heuristic, not proof of the required corridor priority or fairness. Autonomous selection of a registered maintenance employee still needs actual arrival, exclusive work, safety and duration proof; it does not create an implicit trip or work mandate. A permanently blocked repair needs legitimate recovery rather than a free repair or stranded reservation.
+
+- The rebuilt I0.7a candidate explicitly discarded verification claims from an interrupted predecessor whose modified source and raw test log were unavailable. Its repair reservation was separable from the actual debit: I0.7b allowed release before adoption/stage only when no registered or active mutation existed, jointly reopening the reported damage and releasing reserved funds. Advance reservation generation, so an old release cannot free a later reservation. Damage, foreign material and quarantine remain until ordinary verified recovery; release is not a repair or payment.
 
 ## Basis
 
@@ -48,6 +54,9 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 ## References
 
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 648–664.
+- Historical `I0.14a-DOMANKONTRAKT.md` — SHA-256 `fc5c6672135ed66ab954a0f3144e1bbc18a845aaf0e4950d60946bc1f5906423`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `I0.7a-DOMANKONTRAKT.md` — SHA-256 `68fcb92f81f82633c52fc61e78eabe93ce6c1c719e8522016494e584a4496d74`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `I0.7b-DOMANKONTRAKT.md` — SHA-256 `2a8668129530a5571f17b2262088af53db14a0780f3e7238643d603b27e7dfa9`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -59,4 +68,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: L5X8ZRwmvKpME85ocwusq0b1D-io0leL8uejSlEf0fQ
+  - Value: pPl1UBWPu4f5DP5zH56cRa8pCm-PsA7jSIZ3-Q2xFLs

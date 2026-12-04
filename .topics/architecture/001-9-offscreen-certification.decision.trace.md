@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:05:19
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Consolidate exact historical delivery plans and clarify player-facing purpose, evidence and decision boundaries; no new implementation.
   - Summary: Logical completion certificates and distinct physical receipts
   - Status: ready/local
 
@@ -19,7 +19,7 @@
 
 # Logical completion certificates and distinct physical receipts
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
+A tower should keep developing while nobody is nearby. That does not mean an absent Minecraft room can be assumed to have been safely built, visited or repaired. This contract defines when logical completion may legitimately support later operation and when real-world proof is still required.
 
 ## Decision
 
@@ -32,6 +32,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Access channels closed from registration before arbitrary first callback order; short local managed-cell MaterializationBarrier during reconciliation only, release after verified rebind. Normal legal player/world edits allowed outside fence. No general immunity, force-load, or static fixture pretending to prove active body safety.
 - A1.11 sand probe falsified player-only claims/fences: ingress may originate outside target list. Require dependency-closed verification volume (target and protected air, neighbor/gravity/fluid/piston/explosion/redstone/door/BE/route/support dependencies and permitted ingress); finite halo alone is no guarantee. Actual product profile activation requires full current proof from last safe loaded observation through true unload, partial load and first tick. CERTIFICATE_INELIGIBLE local pending before revenue is a safe fallback, NOT accepted solution to product parity.
 - Mandatory G-U0 before offscreen commissioning: representative functional room with real door/service/route/support and at least two chunks; actual legal player edits and relevant natural dynamic mutations, identical legitimate inputs/ticks loaded versus truly unloaded; attempt to falsify certificate before rejoin fence. Require real room commission, identical legitimate income IDs/times, no fake world receipts, correct materialization, preserve foreign block and later legal edit. If method cannot guarantee this, stop activation and reconsider it before dependent implementation. No third static pair, disguised income, retrospective compensation or blanket wait as product parity solution.
+
+- Historical I0.17f plan explicitly distinguished actual external vanilla events from counterfactual events that would have occurred if an absent chunk had ticked. It recommended the former as an interpretation, not a new approved game rule. Compare equal legitimate actual inputs/ticks; retain known earlier input effects, including support removal, and do not invent a hypothetical physical mutation or discard already scheduled latent input as harmless. Pending block/fluid ticks, moving/falling entities and other external dependencies may falsify closure before exposure. If the eventual method cannot satisfy D1/A1.12 with ordinary free vanilla play, expose the exact contradiction and obtain a product decision rather than silently relaxing parity. This is an historical design boundary, not evidence that the present method resolves it.
 
 ## Basis
 
@@ -62,4 +64,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: YeWqvrRkQiJufFaxzi4V3fd2DoVTEjkVQCgaqd8gpDk
+  - Value: lT-S5Mp8q6CMwM-TCPV56i9TalERqttqqSXyiDycZTE

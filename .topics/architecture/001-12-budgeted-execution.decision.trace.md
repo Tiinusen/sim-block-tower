@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 19:53:00
   - Authors: Forge (ChatGPT)
-  - Why: Preserve exact historical batching constraints without promoting fixture bounds to final limits.
+  - Why: Consolidate exact early historical domain contracts at their existing owner; preserve source and scope without introducing new implementation or balance rules.
   - Summary: Bounded scheduling and fair server work
   - Status: ready/local
 
@@ -33,6 +33,8 @@ This records the inherited operative design, not a new game-design decision or a
 
 - Historical TD02 batching contract (TEKNISK-KVALITET.md SHA-256 `0527b7f91bedb4d9d1aa55992cbd029dae25960a823e854d98816e8e6b714fdc`, line 232): the verified JVM slice bounded independent logical batches at 64 jobs and 128 tower visits. No physical writes or safety fences in those batches. ACK batching applies only after prerequisite effects already have receipts; it cannot replace a business transaction or physical ACK. Preserve durable acknowledgment and failed-write fencing; verify actual runtime driver uses bounded batching before accepting scale. These historical limits are evidence of one implementation, not universal balance parameters.
 
+- A caught-up driver cursor means the current eligible sweep has been processed; it does not mean pending physical jobs, receipts, outbox, money or return journeys are complete. Unknown occurrence routing or unexpected command failure is explicit halt/diagnosis, not a generic agenda ACK. Blocked local work retains its reason and does not starve other towers. Historical active indices for office and construction could be reconstructed and cursors could rotate at unchanged logical time; repeated pumps do not earn service duration. Readiness, actual worksite and the final world-access proof are distinct guards. Preserve those distinctions while improving workload selection.
+
 ## Basis
 
 D1 §§21.4–21.4b,21.15; PoC PopulationSystem.Registry.tick full registry scan is known anti-pattern. [Chunk lifecycle](001-8-chunk-lifecycle.decision.trace.md) separates availability from scheduling.
@@ -49,6 +51,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1410–1445.
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1695–1706.
+- Historical `I0.8a-DOMANKONTRAKT.md` — SHA-256 `24f1367d5b47b74b907709aeedfc82e114512b32f48c21199958e4e8769ee2bb`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `I0.8b-DOMANKONTRAKT.md` — SHA-256 `47954059117f4d6bb6655efe0122bb5b2d03b932b518e2e781386738dc9153da`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -60,4 +64,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: kRfValNtdu4KUvKz4wfIKVyXkhnPXo4wBdxK_o30V4s
+  - Value: GcZBA-rx70syz1NceLP4LZ7akYfmGF5dbLxSZNqhX2g

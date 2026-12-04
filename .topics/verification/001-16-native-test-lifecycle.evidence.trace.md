@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:30:46
   - Authors: Forge (ChatGPT)
-  - Why: Keep native fixture and lifecycle report identity resolution after retirement.
+  - Why: Preserve K2 build/start/oracle distinction and link later actual test-environment outcome.
   - Summary: Native clock, test startup and bounded chunk method
   - Status: ready/local
 
@@ -47,7 +47,7 @@
 - chunk-method
   - Material: `I0.18zk` historical baseline (provenance only).
   - Material Kind: Earlier native scoped PASS and raw audit references.
-  - Description: K2r4 JDK25/NeoForge 26.3.0.103, 119 source hashes, build/client exit0, PASS_K2_SCOPED. 80 plan+172 external cells; actual falling sand obstructed walk; 80 absent +101 driver Posts absent, zero writes; rejoin actual office registration cursor709, exactly one create/commission, foreign edit preserved. K2r4-PASS-original.zip, K2r4-SOURCE-original.zip, K2r4-SLUTGRANSKNING.txt, K2-JOURNALGRANSKARE and negative r3 raw. Use actual negative sand witness, not synthetic proof of general room function.
+  - Description: Historical K2r1 failed actual build on the clock API; r2 reused the previously validated WorldClocks API, with 169/171 source hashes unchanged including all 137 src members. Actual r2 build/client exit0 did not run the fixture because the world name New World was rejected. r3 corrected the start/terminal harness and reached step104/110, but its projection observer read during commit pending and failed; normal shutdown and FAIL export worked. r4 corrected the observer only, with actual r3 journal replay and a delayed-ACK local negative check. Do not equate any of these harness/build events with a new product-method failure or successful runtime. K2r4 JDK25/NeoForge 26.3.0.103, 119 source hashes, build/client exit0, PASS_K2_SCOPED. 80 plan+172 external cells; actual falling sand obstructed walk; 80 absent +101 driver Posts absent, zero writes; rejoin actual office registration cursor709, exactly one create/commission, foreign edit preserved. K2r4-PASS-original.zip, K2r4-SOURCE-original.zip, K2r4-SLUTGRANSKNING.txt, K2-JOURNALGRANSKARE and negative r3 raw. Use actual negative sand witness, not synthetic proof of general room function.
 
 - historical-delivery-context
   - Material: [Selected historical checks](../../experiments/preserved/native-launcher-recipes/historical-profiles/selected-check-manifest.json), [build/config profiles](../../experiments/preserved/native-launcher-recipes/historical-profiles/config-pool.json), [other test configurations](../../experiments/preserved/native-launcher-recipes/historical-profiles/other-config-pool.json), [run-control metadata](../../experiments/preserved/native-launcher-recipes/historical-profiles/run-control-pool.json), [short historical reports](../../experiments/preserved/historical-test-logs/evidence/short-report-pool.json), [saved level metadata](../../experiments/preserved/chunk-boundary-audit/evidence/historical-level-metadata.json).
@@ -63,6 +63,11 @@
   - Material: Historical A3 v9, v10, v13 and v15 change reports; exact source identities in [permanent source identities](../../experiments/preserved/source-provenance/source-members.json), group `A3-early-change-reports`.
   - Material Kind: Source-reported fixture and diagnostic lifecycle, not new runtime evidence.
   - Description: `NavSuite.fixedSite` is captured at suite start and reused across cases even if the player subsequently moves; `suite_origin_locked/reused` records identity and step. If a body prevents the intended controlled stimulus, do not relocate it or count the test as successful. v13 corrected the omitted last-fixture cleanup after v12's suite_complete; a terminal label alone does not establish cleanup. Protect against simultaneous active suites/legacy commands. v15 buffers at most 128 observation rows or flushes at terminal outcome, not a disk write per NPC per tick. Sudden JVM loss may lose the last buffer: require the actual terminal report and distinguish partial trace, NOT_RUN and FAIL. No mandate to retain every routine raw event; preserve decisive negative and positive witnesses with sufficient source identity and scope. No historical timing constant is imposed on the future launcher.
+
+- scoped-test-environment-versus-product-freedom
+  - Material: [Historical I0.17k and I0.17s planning source identities](../../experiments/preserved/source-provenance/source-members.json), group `historical-development-plans`.
+  - Material Kind: Reported historical fixture-specific instruction and local API-model observation, not new runtime evidence.
+  - Description: The operator requested suppression of unintended natural mob spawning for a particular disposable K3 diagnostic batch; I0.17k proposed and locally verified `SPAWN_MOBS=false` set/readback, with the historical native outcome not established by that report; the later [K3r4a observation](001-7-k3-method.evidence.trace.md) records false spawning and no removals. A narrowly justified, logged cleanup of only unintended unowned mobs in the fixture was allowed if needed; preserve test actors, registered NPCs and players. This differs from early open-world arena search which refused to alter ambient mobs to manufacture a result. Never generalize the diagnostic exception to ordinary production, Chaos Monkey or scenarios whose intended stimulus is natural spawning/collision. Preserve actual environmental blockers and explicit test scope.
 
 ## Preservation And Fidelity
 
@@ -90,4 +95,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: rH-sY2tlCmUODazkl_VFzjZuGYZIWI2lAUYyGaltu0A
+  - Value: PgzvwsEdUaY6gla4aimsiQSCUh2PxHSPwvIvCmYcOJE

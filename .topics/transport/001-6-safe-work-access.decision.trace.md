@@ -11,13 +11,15 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 20:08:12
   - Authors: Forge (ChatGPT)
-  - Why: Preserve bounded historical damage/repair evidence and clarify revision-bound safe reopening; no new gameplay rule.
+  - Why: Complete exact source-delta review and maintain one semantic owner; preserve historical limitations without implementation.
   - Summary: Safe transport maintenance and builder access
   - Status: ready/local
 
 ---
 
 # Safe transport maintenance and builder access
+
+When a shaft needs repairs, passengers need a safe way out and builders need a safe place to work. A shaft cannot be available for traffic just because one block has been repaired.
 
 This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
 
@@ -32,6 +34,10 @@ This records the inherited operative design, not a new game-design decision or a
 - Ordinary block mining protection is not proof against explosions, piston, foreign writes or unload. Test these separately before broad safety acceptance. The historical v58.1 damage probes Q139–Q143 used synthetic edits/ownership predicates, not a real player attack or maintenance worker: missing F3 button denies its call only, missing F3 door denies the station while intact stops remain available, missing fixed wall denies the affected segment even if cleanup records the changed block, wrong repair owner is refused. Reopening requires readback of the complete commissioned profile and actual release of the work lease. No automatic recreation from a stale fault report: if a foreign block now occupies the target, reconcile rather than overwrite. An expected-denial PASS establishes the refusal, not successful repair, normal operation under damage or an end-to-end Construction Disable sequence. See the [historical oracle distinction](../verification/001-18-intermediate-exchange-recipes.evidence.trace.md).
 
 - Affected waiting trips replan against actual available service or remain explicitly paused. Manual opening for construction requires explicit service disable, safe drained/parked state and acknowledged work-access locks; no manual override of rider custody.
+
+- In the historical shared-shaft model a work permit covered one original mutation and an exclusive absolute body/work envelope, not general building access. It required current disabled/unsafe scope, no overlapping car/sweep, other permit, active mutation or support obligation. Reservation survives boot or observation invalidation but write authority must be freshly reconciled. Release requires actual retreat/clearance and no outstanding world or support obligation; a single completed mutation does not release the shaft. Health cannot become traffic-ready while the permit remains. This narrow model did not support complete multi-operation scaffold access or real native construction disable; use the existing M1.4 scope rather than adopting it as a permanent limitation.
+
+- The older health reducer allowed shaft-level READY or SHAFT_UNSAFE; the frozen reducer also admits shaft-level PLANNED_DISABLED. Do not equate damage and planned disable or narrow the current access contract to station-only disable.
 
 ## Basis
 
@@ -50,6 +56,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 391–391.
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 423–431.
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 453–456.
+- Historical `I0.10a-DOMANKONTRAKT.md` — SHA-256 `833c4b0908e9902d4da4a59330f6cb7b0cd165b2c5114fbb5360fd86579adbac`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `LiftHealth.java` — SHA-256 `24074ec7c5345797b554dbb37606980f7257ddda3ce918e8a0d56a26a0730b2f`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -61,4 +69,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: i3TU0GHk3DnfuKPw61Bjy1GDwVP0TG15kkGoNFDqQnM
+  - Value: 5H8NzbqpJvrSsa5t4jndjBsHX-tE-eHM7iBPpFWMvVg

@@ -11,13 +11,15 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:00:24
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Consolidate exact historical domain contracts at their existing owner, preserving source and evidence scope; explain player-facing meaning before implementation details.
   - Summary: Person identity, households and recruitment
   - Status: ready/local
 
 ---
 
 # Person identity, households and recruitment
+
+The person is the continuing character in the tower. A visible Minecraft entity is that person’s current physical representation; unloading the entity does not mean the person died, left or lost a job.
 
 This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
 
@@ -47,6 +49,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 ## References
 
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 463–493.
+- Historical `I0.12a-DOMANKONTRAKT.md` — SHA-256 `ff7eb69141549f477867706cd7b00e57ec24a8d24d50d9d38102c17529169e98`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
+- Historical `I0.12b-DOMANKONTRAKT.md` — SHA-256 `4f33d7b1488b61a0b29e5f6c1145da8c4fbadde948eb7528e3347dbb087abe75`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -58,4 +62,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: tSFIqf2n_E97tgPnS1snJ0Kzu7PyZWRdHlcL3j_UP58
+  - Value: cGXUlHLQ-awb4WVW6NuiAQkn1TN5n0t1IB1KsSoJ-AA

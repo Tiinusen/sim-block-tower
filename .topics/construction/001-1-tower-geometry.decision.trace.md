@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:00:30
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Complete exact source-delta review and maintain one semantic owner; preserve historical limitations without implementation.
   - Summary: Tower geometry, floor bounds and land preparation
   - Status: ready/local
 
@@ -30,6 +30,8 @@ This records the inherited operative design, not a new game-design decision or a
 - On verified purchase, prepare only newly acquired footprint across full registered template width, from one floor step below currently lowest floor to one above highest. Below F0 approved volume becomes dirt; from F0 approved volume becomes air. Actual diff only. No bedrock, dimension limits, protected builds, inventories, active lifts, other claim overwrite; present conflict and refuse or require separate explicit authorization. Natural hills/vegetation/caves in allowed volume may be normalized. Outside/deeper/higher unaffected. Prepared state is durable; subsequent room purchase, edits or reload never reset earlier cells. Later adjacent new floor band may be prepared once on already-owned land, not repeat purchase preparation.
 - Purchase/zone first, preparation second, hidden treasure placement third (never erase new chest). Stable operation ID, finance and bounded world writes/readback/recovery. PoC 17 Z depth, 5-block floor step, 3-block room clearance, X length, F0 lobby are references only; actual template and dimension limits determine height; 100 floors is a site-probe comparison, not startup minimum. Open: precise final band geometry, order coordination, exception UX and pending preparation display.
 
+- Historical F0-only purchase records retain their original prepared band; the later version binds the quote to the then-current floor-range revision and records the purchased lowest/highest floor and absolute band. Reject stale quote after a floor-range change. Later expansion is a separate delta job, not rewriting the purchase or charging/clearing its entire original band again. Legacy version-one records decode as the original F0 scope, not the current taller building. This is a source-format compatibility boundary, not a new price or permitted height.
+
 ## Basis
 
 D1 §§5–5.1 and tower startup rules; [tower establishment](../tower/001-tower.trace.md).
@@ -45,6 +47,7 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 ## References
 
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 193–235.
+- Historical `LandPurchases.java` — SHA-256 `77bc404a3b5084f28804a71beb34291ff3b434706886661adda438e7c04ab92c`; [original member identity](../../experiments/preserved/source-provenance/source-members.json).
 
 ---
 
@@ -56,4 +59,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: y4yoFl5Qq40f2bubfUUCSl-2SYb0gLNsMS0uMUqHufo
+  - Value: nw7vvNrgLLlP_ceVgYllUaV55XlGdLnKEDSjUGAZVsM
