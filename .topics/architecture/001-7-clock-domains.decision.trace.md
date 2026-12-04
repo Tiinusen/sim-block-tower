@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 20:08:00
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
   - Summary: Three distinct clock domains
   - Status: ready/local
 
@@ -33,6 +33,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Current `OrdinaryDayTime` uses `WorldClocks`, not `getGameTime`. The cashier's 70 ordinary server ticks are not calendar jumps or guaranteed wall time; do not treat that candidate as proof of real duration.
 
 - Persist the common time anchor, calendar date and last processed event cursor against the same Minecraft clock. Process due events in (due time, priority, durable ID) order under a measured budget; restart is not a new occurrence. A forward `/time` or rate discontinuity processes due work in order or pauses visibly if game-relevant timing is unavailable. Backward changes preserve already acknowledged periods; the exact calendar presentation remains open if the choice changes gameplay. Frozen cycle, empty group, logout and reload require deterministic wait/abort/reconciliation. Controlled sleep advances only to the next safe boundary before morning and stops for critical events, waking or joining participants. NeoForge 26.3 `CanPlayerSleepEvent` regression fix #3541 in 26.3.0.30-beta is an API lead, not proof of actual sleep interception.
+
+- Frozen `CalendarTimeline` source comparison: an upcoming or retired series may be replanned at a genuine planning point with exact expected generation; an already due occurrence must be processed, never erased by a replan. `calendar.series.replan.v1` increments generation and maintains the same due index. An acceleration barrier applies to sleep acceleration only: ordinary elapsed time must still process legitimate deadlines. A separate session-local input boundary installed once by idle runtime composition limits **all** advances (including sleep/admin) and due completion: an actual pending input at or before the cursor blocks agenda completion until settled. Restart must re-establish that boundary from fresh producers; it is not another durable clock. `OccurrenceRegistry` composes domain events and the original occurrence receipt in one planned transaction, rejects changed payload for the same key, and includes the same receipt identities in its checkpoint. The earlier direct-commit/non-checkpoint variants are not competing authorities. These are source-confirmed implementation boundaries of the frozen candidate, not native proof or a diagnosis of the unresolved ZK boarding failure.
 
 ## Basis
 
@@ -62,4 +64,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: QaTN4eg15e-gBEpSuv6pjBTLgKamko58D5mv6cM-QLI
+  - Value: k2yf9mmqbJTGf7yjXu4WUGdSU_mBxOr2oANAQEy8TOU

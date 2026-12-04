@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 20:12:29
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
   - Summary: Port authority and receipt boundaries
   - Status: ready/local
 
@@ -32,6 +32,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Keep [durable operation](001-4-durable-operation.decision.trace.md), [treasury](../economy/001-4-treasury-rebind.decision.trace.md) and [world claims](../construction/001-6-spatial-plan-composition.decision.trace.md) authoritative over subjects. Apply same principle to normal physical item, NPC body and movement adapters. D1 proposes port semantics, A1.12/current implementation qualify exact method; not evidence every port exists.
 
 - The D1 conceptual effect outcomes are `Applied`, `AlreadyApplied`, `NeedsLoadedChunk`, `Conflict`, and `Uncertain`; none alone replaces physical readback or a durable domain commit. Recovery may safely resume or compensate only under matching owner/revision, otherwise fence that operation. Keep server-wide SavedData (e.g. CoreIssueId, `MinecraftServer#getDataStorage`) distinct from dimension-specific storage. These are version-qualified design/API leads, not a requirement to reimplement the current JournalEngine. `ResourceHandler<ItemResource>` and `Transaction.openRoot()/commit()` may qualify local transfer, not independent disk-save atomicity. Review exact target version and actual adapter routes.
+
+- Frozen `WorldCellsPort` source comparison adds a negative-only room-exposure gate: even completely verified writes cannot establish functional exposure while a scoped rejoin fence is held. A true return is not a room/body certificate. The guarded wrapper forwards observations and advisory preflight, then independently tests domain authority at actual compare/write; a refusal guarantees no write. `UNCHECKED` preserves the durable attempt protocol for adapters without preflight. A WAIT must not reserve resources, move a body or mutate the world. Earlier ports without these methods do not justify skipping final authority or claiming availability.
 
 ## Basis
 
@@ -65,4 +67,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: OW8-2d89nyfcRajz6DR3FUcNuARNDbLm8vh6mtF1oFE
+  - Value: s_TKaAODB5AO9cs-4YW9-frBAaepPnMM08Xad2c4S_A

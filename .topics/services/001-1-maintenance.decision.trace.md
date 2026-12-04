@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:13:02
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
   - Summary: Budgeted maintenance and damage ownership
   - Status: ready/local
 
@@ -30,6 +30,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Approved reference geometry and ownership, never current arbitrary block arrangement, determine damage. Protect corridor clearance and legitimate openings; shell, load-bearing registered parts, lifts, stairs and special facilities remain maintenance responsibilities even in adjacent edit sessions. Ordinary active rooms repaired against last approved version. Authorized edits of disabled/available ordinary room's editable cells temporarily excluded; other player's damage still damage. Free custom-room interior ignored, registered walls/openings retained. Unregistered free building left alone unless obstructing registered clearance or another explicit protection.
 - Only actual verified block changes update durable per-cell damage refs; use common registry and budgeted orders rather than scan every floor every tick. Later approved construction/edit takes precedence over stale repair, no foreign inventory demolition or fighting live lift. Legitimate temporary leased scaffold is not debris; decorative flight is not physical obstruction. Real body/work clearance still required. Demolition only via ordered process; actual block break does not unregister a room or lease. Respect server protection.
 - Consequences follow actual impaired function, traffic stress, service and evaluation. Explain defects in inspection/reception. Facade or reception damage may have local condition effect, not arbitrary tower-wide punishment. Logical plan may wait unloaded, no fictitious physical repair receipt. PoC MaintenancePlanner, MaintenanceCrew, MaintenanceDeskService, ReceptionTrades are experience/recipe references, not authority to port competing owners.
+
+- Frozen `MaintenanceBudget` source comparison: releasing an unused repair reservation is a distinct durable transition, not charging for a completed action and not depositing new funds. The release decreases only reserved value, preserves balance and funding serial, and rejects an absent/insufficient reservation both at planning and replay. It requires the actual repair owner to close or cancel the original obligation safely; the earlier fund/reserve/charge-only version is not a reason to strand or erase a reservation. No new price, debt limit or native repair acceptance is implied.
 
 ## Basis
 
@@ -57,4 +59,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: rCkA50fAoCpxLdYbvJTSuNrOO9XrM0xrJlR1evnSEFA
+  - Value: L5X8ZRwmvKpME85ocwusq0b1D-io0leL8uejSlEf0fQ

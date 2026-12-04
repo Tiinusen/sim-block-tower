@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:00:18
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical dock-handoff order and durable ticket lifecycle.
+  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
   - Summary: Exclusive docking and demand-driven visible parking
   - Status: ready/local
 
@@ -32,6 +32,8 @@ This records the inherited operative design, not a new game-design decision or a
 - The user allowed noncolliding cars inside the shaft if real bodies and UI remain valid. V71 BlockDisplay spike was an unapproved method; no visual-only rider support. Shared shaft, exclusive safe dock and genuine body support remain required.
 
 - Explicit handoff order: verified safe retirement of old empty owner → actual lease release → new claim → physically verified revival of the same requested CabinId → door-open acknowledgement. Require original revision, empty manifest, no pending action/reservation and actual body clearance; preserve waiting ticket across the handoff. A pickup reposition never completes a passenger ticket. Commit delivery only after actual alighting and verified door closure/safe parking before allowing demand retirement. Each physical effect and receipt remains independently durable; an attempted same-tick handoff is not an atomic Minecraft save. See [historical dock failure](001-12-projection-and-client-failures.evidence.trace.md).
+
+- Frozen `CabinGeometry` source comparison: a dock-lifecycle operation derives its stable identity from the same existing car and committed lifecycle revision (`dock-lifecycle-v1`), with exact palette bound into the command. The materialized and retired targets share one complete geometry scope; the retired target explicitly contains AIR for all those cells. This is an effect target, never a permission to clear foreign blocks or bodies, and must pass the existing readback and custody gates. Do not invent a fresh car/operation because the old geometry-only source lacked these helpers. This source comparison is not an additional native dock-revival result.
 
 ## Basis
 
@@ -62,4 +64,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: wSTSjOOtKA3XKD9psockVWWoTamQDXMGyRPOkdzIMkI
+  - Value: MtLz0S9UL-QB48yzCscPhAOYBDsbl8kbi_DbMrnAJdo

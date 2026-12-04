@@ -7,6 +7,13 @@ sys.path[:0]=[str(ROOT/'experiments/preserved/frozen-baseline'),str(HERE.parent)
 from replay_support import prepare, compile_core, replay, checked, read
 from region_decoder import NBT, block
 def uid(e):return str(uuid.UUID(int=sum((v&0xffffffff)<<(96-32*i) for i,v in enumerate(e['UUID']))))
+def require_terminal(report,marker,expected):
+    rows=[line for line in report.splitlines() if line.startswith(marker+' ')]
+    if len(rows)!=1:raise ValueError(f'{marker}: missing or duplicate terminal report')
+    fields=dict(re.findall(r'(\w+)=(\[[^\]]*\]|[^\s]+)',rows[0]))
+    for key,value in expected.items():
+        if fields.get(key)!=value:raise ValueError(f'{marker}: {key} expected {value}, got {fields.get(key)}')
+
 def run(output):
     checked(read(HERE/'replay-manifest.json')['decoder'])
     output,trace,journal,rows,oracles,witnesses=prepare(HERE,output)
@@ -15,8 +22,11 @@ def run(output):
     assert counts['STEP_DONE']==182 and counts['CAPACITY_BODY']==21 and counts['CAPACITY_READY']==22 and counts['CAPACITY_STEP']==counts['CAPACITY_EXIT']==21
     classes=compile_core(output,[oracles['CapacityJournalAudit.java'],oracles['CapacitySavedAudit.java']])
     cells=output/'derived-cells.tsv';bodies=output/'derived-bodies.tsv'
-    replay(classes,'CapacityJournalAudit',journal,output/'trace-copy.journal',[trace])
+    journal_report=replay(classes,'CapacityJournalAudit',journal,output/'trace-copy.journal',[trace])
+    require_terminal(journal_report,'CAPACITY_JOURNAL_REPLAY_PASS',{'sequence':'318','total_groups':'26','other_pending':'[]'})
     report=replay(classes,'CapacitySavedAudit',journal,output/'save-copy.journal',[cells,bodies])
+    require_terminal(report,'CAPACITY_SAVED_REPLAY_PASS',{'sequence':'318','cells':'1673','bodies':'21','groups':'26','verified':'26','writes':'702'})
+    assert not any(line.startswith('OTHER_GROUP ') for line in report.splitlines()),'unexpected non-verified group'
     seal=re.search(r' seal=([^\r\n]+)',report).group(1)
     chunks={};entities={};nbt={}
     for row,p,b in witnesses:

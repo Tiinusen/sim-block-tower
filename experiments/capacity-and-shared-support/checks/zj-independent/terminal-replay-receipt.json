@@ -1,0 +1,59 @@
+{
+  "format": "sbt-zj-terminal-replay-v1",
+  "boundary": "Forge local replay of original ZJ journal against original saved payloads. Strict terminal group and changed-cell assertions added outside the byte-exact historical oracles. Not external independent execution, native run, or broader acceptance. Reduced log hashes are locators for the unavailable full log, not full-log verification.",
+  "input_hashes": {
+    "experiments/capacity-and-shared-support/checks/zj-independent/replay.py": "dce285af5c601bff9197cf704f66219d00c489be3292d23b0b4b9aedf1be2ec9",
+    "experiments/capacity-and-shared-support/checks/zj-independent/tested-source-manifest.json": "c43e81cd04859029ab7f6c02c07189320720905fa8841adf45af01e2ef633e2d",
+    "experiments/capacity-and-shared-support/checks/zj-independent/replay-manifest.json": "6deb405dd72fbc8381691c9ddaea9e0a03ee8a29f77f68bf22f175472d4a753c",
+    "experiments/preserved/frozen-baseline/restore.py": "724445c1fac9eec8b5545de0b394961c9f2e53a1a08c5a65c7a0f2345676b0c8",
+    "experiments/preserved/frozen-baseline/replay_support.py": "3c0340eba3658d1b64533d79e59aed4e206fe5c13f79a54b2facafd1ea6cf9ea",
+    "scripts/run_experiment.py": "8ca6989b3c40a60f5a6f1a3ec9f37a299797b3f8ab77815a8d467064ada5d235",
+    "Makefile": "52fe1a0ec3274d526e1410271112d5660798587f48c7e22af8ab3911c320b84c"
+  },
+  "tools": {
+    "python": "Python 3.13.5",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)",
+    "javac": "javac 21.0.12.1",
+    "make": "GNU Make 4.4.1\nBuilt for x86_64-pc-linux-gnu\nCopyright (C) 1988-2023 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law."
+  },
+  "runs": {
+    "zj-independent": {
+      "exit": 0,
+      "command": [
+        "make",
+        "test",
+        "EXPERIMENT=zj-independent",
+        "PYTHON=/usr/bin/python3"
+      ],
+      "cwd": "workspace root",
+      "output": "fresh dist/test/zj-independent/replay",
+      "log_sha256": "1fbf51ebca36ca6b86ea3bc1a297f1c560ba9dd95a7611f11fa9a14f3991f7ac",
+      "lines": 8,
+      "observations": [
+        {
+          "line": 4,
+          "text": "CAPACITY_JOURNAL_REPLAY_PASS sequence=318 bodies=21 arrivals=21 unique_landings=21 originals=21 overflow=1 resumed=OperationId[value=e459fe8b-e4d8-3b3f-9683-44ea25b025b2] total_groups=26 other_pending=[] posts=[1313, 1340, 1344, 1371, 1375, 1402, 1406, 1433, 1437, 1489, 1493, 1520, 1524, 1551, 1580, 1609, 1638, 1667, 1696, 1725, 1754]"
+        },
+        {
+          "line": 5,
+          "text": "CAPACITY_SAVED_REPLAY_PASS sequence=318 save=c2227897-b541-4f06-ab9a-e6e10171d5c7 cells=1673 bodies=21 groups=26 verified=26 writes=702 seal=c2227897-b541-4f06-ab9a-e6e10171d5c7;162e24bc-3831-4ca1-8cf0-9ae7adc23417;318;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "line": 7,
+          "text": "ZJ_INDEPENDENT_JOURNAL_TO_RAW_NBT_PASS 1673 derived cells, 21 original NPCs, 21 distinct traced exits, one overflow, exact save seal; selected original payloads only"
+        },
+        {
+          "line": 8,
+          "text": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+        }
+      ]
+    }
+  },
+  "earlier_failed_supplemental_parser_attempt": {
+    "exit": 2,
+    "runner_sha256": "e13a65865702814863544d4d9a55eaf08f03f7e44fa12ffc439e9ed7977788d5",
+    "log_sha256": "c7dc6a13315f9b193eb1f236cd1945152c38251deb3461cc768d8feeacf14698",
+    "observed_terminal": "CAPACITY_JOURNAL_REPLAY_PASS sequence=318 bodies=21 arrivals=21 unique_landings=21 originals=21 overflow=1 resumed=OperationId[value=e459fe8b-e4d8-3b3f-9683-44ea25b025b2] total_groups=26 other_pending=[] posts=[1313, 1340, 1344, 1371, 1375, 1402, 1406, 1433, 1437, 1489, 1493, 1520, 1524, 1551, 1580, 1609, 1638, 1667, 1696, 1725, 1754]",
+    "failure": "New supplemental parser incorrectly double-escaped its regular expression. Original journal oracle passed; terminal parser rejected sequence as missing. No production/source/oracle edit."
+  }
+}

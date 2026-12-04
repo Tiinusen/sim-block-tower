@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 16:46:07
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
   - Summary: One simulation and a guarded physical chunk lifecycle
   - Status: ready/local
 
@@ -33,6 +33,8 @@ This records the inherited operative design, not a new game-design decision or a
 - UNLOADING → HEADLESS_DOMAIN_ONLY/PENDING_WORLD → CHUNK_LOAD_OBSERVED → WAIT_FULL_SAFE_TICK → RECONCILING → PHYSICAL_ACTIVE. Check ID, revision/generation, last verified physical state, safe pending diff, foreign blocks, actual occupancy before exactly one materialization/receipt; local BLOCKED_RECONCILIATION if uncertain. No blanketing force-load, auto sync or premature release.
 - Planning, bookings and due events may advance logically; build/repair never physically VERIFIED before real write/readback. Logical offscreen commissioning is separately gated in [offscreen certification](001-9-offscreen-certification.decision.trace.md). Treasury record deposit is a separately qualified exception; never fake manager service or duplicate physical cash.
 - Explicit intertower exception, D1 §21.2/§22: after 60 real seconds from outdoor leg start, ordinary unobserved intertower NPC not halfway may receive ONE safe invisible correction to approximately halfway, valid actual route/protection/destination/body/TripId; no bypass of known blocker. Never for player, observed body, pursuit, arrest, escort or stalled builder. Requires own acceptance oracle. General teleport rescue prohibited.
+
+- Frozen `ChunkObservationGate` source comparison: the early version assigned generations per observed key. The later implementation uses one increasing session serial when invalidating a key, immediately marks it UNKNOWN, and publishes only against the exact session, key and current UNKNOWN generation. Final observation owner release removes both pending and tracked state. Re-watching a released key cannot reuse a former generation (ABA) within the same session, without keeping a tombstone for every visited chunk. No world load, cell write or positive entity authority follows from watch/release. An UNKNOWN result remains pending for bounded reevaluation. Preserve the separation between safe observation retirement and durable world/body ownership; the latter cannot be retired on mere unwatch. This is a frozen source fact, not an additional native parity result.
 
 ## Basis
 
@@ -64,4 +66,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: LIhDs-IpbfsgaFkxLEBcGgiRZBEzk-ofJbrLKiFdyQs
+  - Value: uNjOSYDhRDAdbSqZYgf51fMebb2GTrTLF1KKKhWr5n0

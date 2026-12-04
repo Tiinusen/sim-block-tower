@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:00:54
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
   - Summary: New tenure, direct relocation and actual operation
   - Status: ready/local
 
@@ -30,6 +30,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Approved direct relocation of Condo or Office to vacant functionally accepted room of SAME type preserves individual, household, relationships, jobs and personnel affiliation. Condo settles difference between original contract sale value and destination sale price: higher pays tower, lower receives difference. Office future rent changes, never retroactive billing. Actual address causes route/schedule updates; no duplicate active holder or recruitment just for move.
 - This is not Disable. One durable transfer case reserves new key/room, freezes old key for physical return and books settlement exactly once. Old key cannot be reissued before reception registry receipt. Destination operation only on actual arrival. Broken route, logout/reload must not duplicate keys, refund, ownership or jobs. Open: physical key exchange UI/order and safe cancellation.
 - Unhappy tenants may return key and leave. Found key remains a physical object, not automatic new contract or duplicate right; common register owns return, issue, replacement and revocation. Open: rent negotiation thresholds, ordinary manager delay vs death handling, found-key authority, sabotage economics, physical payout of debt.
+
+- Frozen `HousingLedger` source comparison: a bounded round-robin selection of outstanding household debt uses a derived ordered index maintained in the same install/remove reducer as the liability and per-tower index. Do not copy the liability into an independent payment queue or retire a still-unpaid account to reduce scan cost. Exact amount and original creditor remain authoritative; selection does not pay or create new debt. The corresponding treasury housing event is bound to the household generation/revision (see [exclusive treasury record](../economy/001-4-treasury-rebind.decision.trace.md)). Source-only implementation boundary; physical settlement and full lifecycle remain subject to the existing acceptance conditions.
 
 ## Basis
 
@@ -57,4 +59,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: SlLoyW0tgk6mtHbaHu0GHdudFi75MEEQC4A7ppHRPvw
+  - Value: cuKqUpBKGste-5rfPRqFpyLAVbus0f7bzxOOGkKmX0g

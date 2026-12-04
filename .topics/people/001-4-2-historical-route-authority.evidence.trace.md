@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-04 02:18:09
   - Authors: Forge (ChatGPT)
-  - Why: Clarify reported fixture dimensions, overlap count and the original false door-crossing oracle.
+  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
   - Summary: Historical physical route authority and queue handoff
   - Status: ready/local
 
@@ -50,6 +50,11 @@
   - Description: v18 M24–26 actually crossed the door; the reported reachRange=1 path stopped at preceding node (~0.958 from target center versus 0.90 oracle), letting Brain take over after path end. Keep original long-stall/timeout outcomes. v19 reachRange=0 M27–29 3/3, exact destination cell and door closure; M28 opened in motion without replan, 27-tick arrival, five max-stall ticks, zero foreign ticks. v20 M30 1/4; M31 4/4 and four door cycles but one waiting-drift tick (old report ~0.062 block preparation); terminal failure remains failure; distinguish reserved waiting from authorized preparation, not arbitrary drift forgiveness. M32 no complete exact path. v21 M33 2/4, M34 one open-door +5 stair PASS, M35 reached upper floor then lost route and descended per report; M36 NOT_RUN prerequisite. v22 M37 one stair PASS with five Brain-memory erases; M38 injected one route steal and exactly one bounded replan, PASS; M39 2/4 and route lost; M40 NOT_RUN. v23 M41 accepted route then lost authority (reported 128 foreign ticks, premature finish 13.43 blocks short), 0/1. M42 1/1 but zero pre-grant rival ticks/clears: not a strictly causal comparison proving the guard. M43 4/4 retained bodies, six pre-grant clears and 14 walking memory erases; M44 4/4 retained bodies and four door cycles with +5 fixture stair, one pre-grant clear and five walking memory erases; both zero overlap, waiting/parking drift. Use explicit WAITING → ACCESS_GRANTED → TRIP_ACTIVE → ARRIVED/PARKED handoff with one authoritative exact goal and a bounded real arrival proof; diagnostic blanket Brain clearing is not a production behavior layer.
   - Material Limits: These are pre-Foundation fixtures, not a proof of current movement, automatic arrival without physical body, general liveness, real mixed lift/stair flows, or final user-visible quality.
 
+- early-reported-gate-and-dynamic-obstacle-differential
+  - Material: Original A3 v9/v10 change reports (exact source identities recorded in the historical document disposition register), and the retained v15 diagnostic producer.
+  - Material Kind: Source-reported v9 observations and proposed v10–v15 oracles, not independently recovered early raw exports.
+  - Description: G2 (opening the owned gate without new navigation request) reported PASS but 78 stationary ticks; G3 (same opening with one new WALK_TARGET) reported PASS without that long pause. Do not equate eventual arrival with acceptable progress. H0/H1 introduce the same two-block-high obstacle only after movement begins, differing by one fresh vanilla route request; record actual successful insertion and alternative X/Z route. A body overlap must refuse insertion and mark the differential inconclusive rather than attribute the missing stimulus to pathfinding. v10's 100 active-server-tick observation pause starts after fixture/entity materialization, only the test NPC AI is paused; start motion timing after release. M7–M11 distinguish immediate route probe from the later active path; M12–M16 compare one owned PathNavigation order and one Brain request, with at most two additional reacquire attempts and separate door-half receipts. These are historical fixture controls, not generic gameplay path ownership or retry thresholds. The original v11 visual-only scaffold proposal was superseded by the actual physical-support requirement; its roof/stair navigation tests did not establish safe paid builder integration.
+
 ## Preservation And Fidelity
 
 - Preservation State: Relevant terminal result and stage metrics for v14–23 are in the linked reduced reports with source-row identity. The historical prose supplies diagnostic and human observations where it remains the only available source; it is not normative status or fabricated raw evidence.
@@ -72,4 +77,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: hyCddorvTdcAtjL7F2HiLidKfLbMhrbdALzLnRdZ-Ag
+  - Value: KVl222ZWrLh0_rfE6Bk2ruTbNhnvh5R-XpTTIz7Lw50

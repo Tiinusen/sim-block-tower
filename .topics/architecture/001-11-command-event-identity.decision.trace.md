@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 16:52:49
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
   - Summary: Durable commands, facts and lifecycle identity
   - Status: ready/local
 
@@ -31,6 +31,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Persistent records carry typed aggregate ID, monotonic revision, schemaVersion, validated data and terminal tombstones when needed. Distinguish TowerId (globally unique, independent of name/F0), CoreIssueId, PlayerUuid, PersonId, EntityBindingId, RoomId, DesignRevision, CellKey, CellRevision, OrderId, WorkTaskId, ShaftId, CarId, StopId, TripId, LegId, LeaseId, KeyId, RevenueEventId, CashLotId, TransferId, InventoryContainerId, IncidentId, EventOccurrenceId, OperationId and CorrelationId. Prevent accidental interchange at compile time where practical; a PlayerUuid is never a PersonId. CellKey follows the canonical world/dimension boundary in [physical resources](001-3-physical-resources.decision.trace.md). Identity survives names, chunk/entity, UI and item loss. Migration explicit, backup and dry run; no promised automatic PoC migration or downgrade; future/unknown data diagnosed/fenced. Defaults cannot invent value, persons, property or towers.
 - Terminal reasons distinguish death, moving out, termination, logout, unload, missing body and persistence fault; never collapse into null/remove. Lifecycle Setup→Running once; Core Issued/Provisional/Activated or Invalidated; order Quoted/Reserved/PendingPhysical/Verified/Closed or Cancelled/Superseded/Blocked; room Planned/Building/Available/Leased/Operating/Paused/Editing/Disabled; lease Offered/Reserved/Active/Ending/Closed and key Available/Issued/ReturnDue/Retired; trip Planned/EnRoute/Waiting/Boarding/Riding/Arrived or Blocked/Cancelled; fleet Operating/DrainRequested/AccessGranted/WorkValidated/Operating or Faulted; lot Earned/Prepared/Carried/Queued/CashierProcessing/Deposited or Dropped/PickedUp/Lost; incident Observed/Classified/Assigned/Investigating/Resolved/Expired, possible arrest/detention; sleep Requested/Eligible/Advancing/Interrupted/Completed/Abandoned. Semantic design states, not demands to rename concrete enums.
 - Only owner advances transition; physical result uses [durable operation](001-4-durable-operation.decision.trace.md). No arrival on schedule, duplicated key, old repair after supersession, debt solely from alert or cash credit from menu/rendering.
+
+- Historical source-body comparison through frozen I0.18zk: the journal frame-validation guard is owner-thread, read-only and non-nesting, including replay validation before the journal becomes healthy. Open requires the exact ordered module manifest; only explicitly reviewed historical prefixes are recognized, never arbitrary missing modules. The inbox checkpoint retains applied exact effect identity and payload; outbox recognition of an already acknowledged effect is historical identity, not permission to issue a fresh effect. These are inherited implementation constraints, not evidence that all cross-domain transactions are qualified.
 
 ## Basis
 
@@ -60,4 +62,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: RB-rApc_ClapU75EzIXV7YJgK77UKoJ5-LGzkyIPkv0
+  - Value: bXv2t3zsly2o9s0AUtNtsvIuRBmc6ZxQoDhTc9EzGuY

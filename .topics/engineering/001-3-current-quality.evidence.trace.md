@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 18:52:13
   - Authors: Forge (ChatGPT)
-  - Why: Keep platform-specific durability limits from historical launch/readme reports.
+  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
   - Summary: I0.18zk technical baseline and evidence boundary
   - Status: ready/local
 
@@ -62,6 +62,12 @@
   - Material Kind: Historical reported platform boundary; not a new execution.
   - Description: I0.8a reported 23 assertion suites, 152670 checks in 118 groups on Linux/JDK21, including child-JVM process-abort and managed-directory tests. Windows managed-directory rotation and 30-day managed integration were explicitly NOT_RUN until directory force and atomic rename were verified on Windows. The tests used temporary directories, not actual Minecraft saves. Copy old checkpoint fixtures before reopen; compile historical exporters against their specified predecessor sources. Do not equate script availability or Linux atomic rename behavior with actual Windows durability qualification.
 
+- historical-source-version-boundaries
+  - Material: Exact older `JournalStore`, `AsyncCommandLane`, `SaveIdentity` and `EstateIndex` sources compared against the frozen I0.18zk source transfer, and historical I0.2b–I0.17b version-specific start documents.
+  - Material Kind: Source-body comparison and historical reported local test scopes, not a new game or native execution.
+  - Description: `JournalStore` first added frame streaming and then checkpoint-aware `replayState`; legacy default `readAll`/`replay` implementations do not prove bounded startup or checkpoint restoration. `AsyncCommandLane.startSubmitted` can start only the newly submitted FIFO head when there is no pending command and cannot bypass older work or poll an ACK. After stop/drain, the single final save-seal command is permitted only for the same bound journal while healthy, idle and stopping; it cannot admit gameplay. `SaveIdentity` requires separately authoritative save identity, not mutable path; legacy unbound files need explicit offline migration, never silent adoption. Old native seal match is consumed by a fresh durable OPEN before scheduler boot, not transferable current chunk/body authority. Publish a new marker only after exact SEAL ACK; actual native save still must persist marker and chunks. `EstateIndex.keyAt` adds claim identity without changing global spatial owner. Early wrappers reported genuine predecessor checkpoint checks, but I0.11a/b and I0.16b completed regression suites over multiple batches after interruption, not one uninterrupted run. Keep version-specific observations, not cumulative assertion count as native coverage. I0.17a/b explicitly suspended old turn estimates in favor of physical prerequisite gates; the old FND scope remained NOT_RUN in those versions. Underlying domain contracts and other historical reports still require their own semantic review.
+  - Material Limits: No new runtime or crash guarantee. Exact old control inputs needed for decisive scopes are retained separately; reviewed predecessor source variations are candidate dispositions only, not deletion authorization.
+
 ## Preservation And Fidelity
 
 - Preservation State: Inherited source observations and exact selected test sources are preserved: [56 I0.18zk foundation regression files](../../experiments/preserved/foundation-regression/retained-test-source-manifest.json) and [three native FND probe files](../../experiments/preserved/foundation-native-probe/retained-test-source-manifest.json). They depend on production contracts not yet migrated; no full foundation or native build claim. Original archives are temporary migration review inputs, not repository dependencies.
@@ -89,4 +95,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: UkLCZMc9pbJV6qqJNp6i9RjGG0VaO586ZQrPSpSqYdU
+  - Value: gp6GLZCd7ojbMpXmbn-ximBC3au3-M5b74nVlNtOXZU

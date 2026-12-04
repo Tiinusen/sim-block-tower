@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:29:39
   - Authors: Forge (ChatGPT)
-  - Why: Make functional room definitions an explicit input to the independent commissioning lifecycle.
+  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
   - Summary: Room commissioning and materialization
   - Status: ready/local
 
@@ -40,6 +40,8 @@ This records the inherited operative design, not a new game-design decision or a
 
 - Preserve coherent alternatives for grouped states: a legitimate door/state-group variant must fit the entire observed group, not merely allow each leaf independently. Full physical proof requires current dependency/route observations and rechecking the same ownership and relevant sample after route inspection; BLOCK_DATA_ONLY cannot certify ENTITY_TICKING. Historical RoomVolumeReadback source comparisons identify the older per-sample/certificate helpers, not an additional certification owner; the current profile, materialization and source-gap rules above govern. A preflight certificate cannot survive an intervening change just because its original digest is still known.
 
+- Frozen-source comparison: stored room observations and loaded shutdown fingerprints must exclude block entities in the checked scope; embedded chunk entities also exclude the stored observation. The projected office composition remains diagnostic-only. Rejoin readiness separates WAIT_BOUNDARY from WAIT_BODY and READY using the current original intent, observation and permit state; no positive authority before the required ACK. The implementation's bounded blocker-identity sample (up to 33) is not an exhaustive entity inventory. Preserve the fresh lifecycle and fingerprint/readback checks on rejoin rather than treating an old sample as current.
+
 ## Basis
 
 IMPLEMENTATION §4; [offscreen certification](../architecture/001-9-offscreen-certification.decision.trace.md), [room function](001-1-function-design.decision.trace.md).
@@ -66,4 +68,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: GD2fH_-BOoXj18J2ajvwuloocA5e7vfwivP7u-bCA-8
+  - Value: hmubUd7ot4JxWs96wJavRL-NThEo2sIeaPMcGOLad4I

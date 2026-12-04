@@ -1,1 +1,1967 @@
-{"format":"sbt-migration-review-boundary-v1","boundary":"Temporary review receipt. No independent approval, artifact retirement, source deletion, or development authority. All original inputs retained until accepted.","parent_inspections":[{"operation":{"kind":"scoped-move","workspaceId":"sim-block-tower","selectedPath":".topics/architecture/001-9-offscreen-certification.decision.trace.md","scope":"alone","placement":"append","parentPolicy":"new","targetPath":".topics/architecture/001-8-chunk-lifecycle.decision.trace.md","targetDirectory":".topics/architecture"},"result":"blocked","findings":[{"severity":"error","code":"scoped-move.inspect.projected-plan-blocked","message":"Core plan did not qualify.","details":[{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/architecture/001-10-layering-and-ports.decision.trace.md","params":{"from":".topics/architecture/001-10-layering-and-ports.decision.trace.md","to":".topics/architecture/001-9-layering-and-ports.decision.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/architecture/001-11-command-event-identity.decision.trace.md","params":{"from":".topics/architecture/001-11-command-event-identity.decision.trace.md","to":".topics/architecture/001-10-command-event-identity.decision.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/architecture/001-12-budgeted-execution.decision.trace.md","params":{"from":".topics/architecture/001-12-budgeted-execution.decision.trace.md","to":".topics/architecture/001-11-budgeted-execution.decision.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/architecture/001-13-1-wait-for-cycles.decision.trace.md","params":{"from":".topics/architecture/001-13-1-wait-for-cycles.decision.trace.md","to":".topics/architecture/001-12-1-wait-for-cycles.decision.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/architecture/001-13-ordinary-recovery.decision.trace.md","params":{"from":".topics/architecture/001-13-ordinary-recovery.decision.trace.md","to":".topics/architecture/001-12-ordinary-recovery.decision.trace.md"}}]}],"semantic_disposition":"keep-sibling-reference","semantic_basis":"Offscreen certification owns logical commission/revenue activation and cross-domain dependency closure; chunk lifecycle supplies physical availability and readiness. Neither supersedes the other. Existing precise reference is sufficient."},{"operation":{"kind":"scoped-move","workspaceId":"sim-block-tower","selectedPath":".topics/rooms/001-5-commissioning-readback.decision.trace.md","scope":"alone","placement":"append","parentPolicy":"new","targetPath":".topics/rooms/001-4-room-definition.decision.trace.md","targetDirectory":".topics/rooms"},"result":"blocked","findings":[{"severity":"error","code":"scoped-move.inspect.projected-plan-blocked","message":"Core plan did not qualify.","details":[{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/rooms/001-6-current-service-implementation.evidence.trace.md","params":{"from":".topics/rooms/001-6-current-service-implementation.evidence.trace.md","to":".topics/rooms/001-5-current-service-implementation.evidence.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/rooms/001-7-commercial-visit-profiles.decision.trace.md","params":{"from":".topics/rooms/001-7-commercial-visit-profiles.decision.trace.md","to":".topics/rooms/001-6-commercial-visit-profiles.decision.trace.md"}}]}],"semantic_disposition":"keep-sibling-reference","semantic_basis":"Functional room definitions govern type/version and required service shape; commissioning owns independent observed input, lifecycle and materialization across all types. A direct definition dependency is now explicit, with no second owner."},{"operation":{"kind":"scoped-move","workspaceId":"sim-block-tower","selectedPath":".topics/tower/001-4-late-towers.decision.trace.md","scope":"alone","placement":"append","parentPolicy":"new","targetPath":".topics/tower/001-3-global-start.decision.trace.md","targetDirectory":".topics/tower"},"result":"blocked","findings":[{"severity":"error","code":"scoped-move.inspect.projected-plan-blocked","message":"Core plan did not qualify.","details":[{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/tower/001-5-initial-lobby.decision.trace.md","params":{"from":".topics/tower/001-5-initial-lobby.decision.trace.md","to":".topics/tower/001-4-initial-lobby.decision.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/tower/001-6-buried-treasure.decision.trace.md","params":{"from":".topics/tower/001-6-buried-treasure.decision.trace.md","to":".topics/tower/001-5-buried-treasure.decision.trace.md"}}]}],"semantic_disposition":"keep-sibling-reference","semantic_basis":"Global Start owns one-time shared activation and invalidation; later towers own separate activation and allocation lifecycle after Start. Direct dependency makes the distinction explicit rather than implying a successor that changes global Start."},{"operation":{"kind":"scoped-move","workspaceId":"sim-block-tower","selectedPath":".topics/verification/001-19-integration-oracles.decision.trace.md","scope":"alone","placement":"append","parentPolicy":"new","targetPath":".topics/verification/001-1-test-discipline.decision.trace.md","targetDirectory":".topics/verification"},"result":"blocked","findings":[{"severity":"error","code":"scoped-move.inspect.projected-plan-blocked","message":"Core plan did not qualify.","details":[{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/verification/001-20-a0-b2-cross-domain.evidence.trace.md","params":{"from":".topics/verification/001-20-a0-b2-cross-domain.evidence.trace.md","to":".topics/verification/001-19-a0-b2-cross-domain.evidence.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/verification/001-21-early-adapter-probes.evidence.trace.md","params":{"from":".topics/verification/001-21-early-adapter-probes.evidence.trace.md","to":".topics/verification/001-20-early-adapter-probes.evidence.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/verification/001-22-frozen-contract-fixture.evidence.trace.md","params":{"from":".topics/verification/001-22-frozen-contract-fixture.evidence.trace.md","to":".topics/verification/001-21-frozen-contract-fixture.evidence.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/verification/001-23-open-design-qualification.condition.trace.md","params":{"from":".topics/verification/001-23-open-design-qualification.condition.trace.md","to":".topics/verification/001-22-open-design-qualification.condition.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/verification/001-24-bounded-adapter-probe.decision.trace.md","params":{"from":".topics/verification/001-24-bounded-adapter-probe.decision.trace.md","to":".topics/verification/001-23-bounded-adapter-probe.decision.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/verification/001-25-design-review-provenance.evidence.trace.md","params":{"from":".topics/verification/001-25-design-review-provenance.evidence.trace.md","to":".topics/verification/001-24-design-review-provenance.evidence.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/verification/001-26-historical-evidence-catalog.evidence.trace.md","params":{"from":".topics/verification/001-26-historical-evidence-catalog.evidence.trace.md","to":".topics/verification/001-25-historical-evidence-catalog.evidence.trace.md"}}]}],"semantic_disposition":"keep-sibling-reference","semantic_basis":"Test discipline owns when and how to select reusable evidence and manual batches; integration oracles own cross-domain acceptance facts, faults and gates. Existing direct dependency retained; overlapping general test principles should be reduced in a separate semantic pass, not renumbered."},{"operation":{"kind":"scoped-move","workspaceId":"sim-block-tower","selectedPath":".topics/verification/001-24-bounded-adapter-probe.decision.trace.md","scope":"alone","placement":"append","parentPolicy":"new","targetPath":".topics/verification/001-19-integration-oracles.decision.trace.md","targetDirectory":".topics/verification"},"result":"blocked","findings":[{"severity":"error","code":"scoped-move.inspect.projected-plan-blocked","message":"Core plan did not qualify.","details":[{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/verification/001-25-design-review-provenance.evidence.trace.md","params":{"from":".topics/verification/001-25-design-review-provenance.evidence.trace.md","to":".topics/verification/001-24-design-review-provenance.evidence.trace.md"}},{"severity":"error","code":"lineage-maintenance.insertion-unselected-renumber","message":"Insertion would renumber an unselected artifact: .topics/verification/001-26-historical-evidence-catalog.evidence.trace.md","params":{"from":".topics/verification/001-26-historical-evidence-catalog.evidence.trace.md","to":".topics/verification/001-25-historical-evidence-catalog.evidence.trace.md"}}]}],"semantic_disposition":"prefer-refinement-if-qualified","semantic_basis":"A bounded native adapter experiment is a genuine specialized application of integration/fault-injection oracles, but also has own isolation and diagnostic constraints. Existing explicit references keep it discoverable. Earlier pinned tooling rejected unselected renumbering; no bypass. Reinspect exact current Core operation only if required for a useful lineage improvement."}],"d1_alias_comparisons":[{"sha256":"1df543f92f96bcfe6fd363eb3cd2e98dc28062b491a519ce32c25f44d3502380","member":"HUVUDKRAV (1).md","unique_nonblank_lines_outside_reviewed_d1_versions":["> **AKTUELL D1-BASLINJE – A3 v27 (PRETEST), 2026-11-22.** Senaste verifierade SC0–SC4: alla logg-PASS men **BlockDisplay visuellt underkänd** av produktägaren. Nytt fastställt krav: **riktiga, grid-alignade scaffoldblock**. v27/NB0–NB8 **NOT_RUN**. D1 öppet, I0 ej påbörjad. För exakt grindöversikt: `00-LAS-MIG-AKTUELL-STATUS.md`. Äldre daterade statusavsnitt nedan är historik."],"disposition":"Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."},{"sha256":"1f13cdb76e685b5131c71b4ce83913cccbf9759997788f63c88101b7a9fd4f8a","member":"D1-BASLINJE/SimBlockTower-HUVUDKRAV-D1-SYNKAD-v13.md","unique_nonblank_lines_outside_reviewed_d1_versions":["> **D1 status synkad 21 november 2026 (efter A3 v12 M0–M3):** Detta är den fullständiga kanoniska huvudkravspecifikationen, med bibehållna §§1–23 och uppdaterat verifieringsläge i tillägget längst ned. Spelkraven är inte ändrade av testresultaten. Äldre A3-planer och markeringar `R:NOT_RUN` inne i historiska provanteckningar beskriver **den tidigare skrivtidpunkten**, inte aktuell runtime-status. För aktuella beslut och hela körningsindexet: läs `SimBlockTower-D1-TEKNISK-DESIGN-LEVANDE-v13.md` och `SimBlockTower-D1-BEVIS-OCH-BESLUTSREGISTER-v13.md`. **D1 är fortfarande inte slutgiltigt signerat; I0 har inte påbörjats.**"],"disposition":"Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."},{"sha256":"414bf345e4a5ea10cb049691ea176f37689f9e013585f44d8c9170e710881edb","member":"SimBlockTower – Huvudkravspecifikation (spelmanualens ordning) (8).md","unique_nonblank_lines_outside_reviewed_d1_versions":[],"disposition":"Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."},{"sha256":"5456803a7bdea119d450569bb53834a6da1ba036b14a40f76998cf740dd369ad","member":"D1-BASLINJE/SimBlockTower-HUVUDKRAV-D1-SYNKAD-v14.md","unique_nonblank_lines_outside_reviewed_d1_versions":["> **D1 status synkad 21 november 2026 (efter A3 v12 M0–M3):** Detta är den fullständiga kanoniska huvudkravspecifikationen, med bibehållna §§1–23 och uppdaterat verifieringsläge i tillägget längst ned. Spelkraven är inte ändrade av testresultaten. Äldre A3-planer och markeringar `R:NOT_RUN` inne i historiska provanteckningar beskriver **den tidigare skrivtidpunkten**, inte aktuell runtime-status. För aktuella beslut och hela körningsindexet: läs `SimBlockTower-D1-TEKNISK-DESIGN-LEVANDE-v13.md` och `SimBlockTower-D1-BEVIS-OCH-BESLUTSREGISTER-v13.md`. **D1 är fortfarande inte slutgiltigt signerat; I0 har inte påbörjats.**"],"disposition":"Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."},{"sha256":"dabb9de67426e871d28450d4abb9d8de0b94b0cc505dd282fba89b038fadb9ae","member":"D1-BASLINJE/SimBlockTower-HUVUDKRAV-D1-SYNKAD-v12-PRETEST.md","unique_nonblank_lines_outside_reviewed_d1_versions":["> **D1 status synkad 21 november 2026 (efter A3 v11.1):** Detta är den fullständiga kanoniska huvudkravspecifikationen, med bibehållna §§1–23 och uppdaterat verifieringsläge i tillägget längst ned. Spelkraven är inte ändrade av testresultaten. Äldre A3-planer och markeringar `R:NOT_RUN` inne i historiska provanteckningar beskriver **den tidigare skrivtidpunkten**, inte aktuell runtime-status. För aktuella beslut och hela körningsindexet: läs `SimBlockTower-D1-TEKNISK-DESIGN-LEVANDE-2026-11-21.md` och `SimBlockTower-D1-BEVIS-OCH-BESLUTSREGISTER-2026-11-21.md`. **D1 är fortfarande inte slutgiltigt signerat; I0 har inte påbörjats.**"],"disposition":"Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."},{"sha256":"db9ece31f205927cd66cce1a313d0ea506252140d849d9f7645ebc9df6e02c57","member":"D1-BASLINJE/SimBlockTower-HUVUDKRAV-D1-SYNKAD-v15.md","unique_nonblank_lines_outside_reviewed_d1_versions":["> **D1 status synkad 21 november 2026 (efter A3 v12 M0–M3):** Detta är den fullständiga kanoniska huvudkravspecifikationen, med bibehållna §§1–23 och uppdaterat verifieringsläge i tillägget längst ned. Spelkraven är inte ändrade av testresultaten. Äldre A3-planer och markeringar `R:NOT_RUN` inne i historiska provanteckningar beskriver **den tidigare skrivtidpunkten**, inte aktuell runtime-status. För aktuella beslut och hela körningsindexet: läs `SimBlockTower-D1-TEKNISK-DESIGN-LEVANDE-v13.md` och `SimBlockTower-D1-BEVIS-OCH-BESLUTSREGISTER-v13.md`. **D1 är fortfarande inte slutgiltigt signerat; I0 har inte påbörjats.**"],"disposition":"Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."},{"sha256":"e40b2962948c118c8198df77fc0e283908a523403bda762cca5be6c42ffc7676","member":"HISTORIK/HUVUDKRAV-TIDIGARE-A3-STATUSBILAGA-v11-v34-OFORANDRAD.md","unique_nonblank_lines_outside_reviewed_d1_versions":["# HISTORIK / EJ GÄLLANDE STATUS – BEVARAD URSPRUNGLIG BILAGA","Detta är det ursprungliga kronologiska tillägget efter huvudkravens kapitel 23. Det är inte den aktuella normativa kravtexten. Gamla `gällande` och `NOT_RUN` gäller sin respektive historiska version. Nyare verifierade resultat och beslut finns i den konsoliderade 23-kapitliga `HUVUDKRAV.md`, `BEVIS-OCH-BESLUT.md` och råregistret."],"disposition":"Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."}],"remaining_index_comparisons":[{"sha256":"2baea957279155a9305cc21c4c68656cfd3850e27399e5cae836380b9ad5569d","member":"D1-BASLINJE/BEVISREGISTER-RAW.json","referenced_hashes":71,"unknown_hashes":[],"interpretation":"Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."},{"sha256":"7ec5de51ac94da22ab06632e823b90d95c1116187e4292da0f21c40c7da7483b","member":"D1-BASLINJE/BEVISREGISTER-RAW.json","referenced_hashes":46,"unknown_hashes":[],"interpretation":"Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."},{"sha256":"9b11771b822dd3166c2e8c043e7b4ef6a2d416604686e57a17a69b29ca73ba89","member":"REFERENSER/RECEPTUNDERLAG/POC-EXTRAKT/SHA256-RESURSREGISTER.json","referenced_hashes":37,"unknown_hashes":[],"interpretation":"Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."},{"sha256":"a2d4188d8be4eaa438dfed906f33831c13c4d47bfc021582f24c16e9067d9f35","member":"SPARBARHET/A1.5-PAKETKONTROLL.json","referenced_hashes":6,"unknown_hashes":[],"interpretation":"Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."},{"sha256":"e44fececb04ef70c08e7a7c936766e91ad9f478f04700080fd3b0b30d75b3b87","member":"SPARBARHET/A1.7-TILLAGG-OCH-KALLINTEGRITET.json","referenced_hashes":4,"unknown_hashes":["a285dce7bb7a72d4119dbe52059d2058d840dc600d9752cafbdc1f87948c5670"],"interpretation":"Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."},{"sha256":"fe8549916d432b312911d8e8f8ed657a7af354d6cad109f499ee13af18619282","member":"REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/SPARBARHET/BYGG-SCAFFOLD-RAW-MANIFEST.json","referenced_hashes":47,"unknown_hashes":[],"interpretation":"Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."}],"currentness":"Earlier official operative-state projection verified hypothetical qualified successor and conflicting facts. No actual product acceptance.","production_variants":"365 variants compared by Java parser against 116 baseline classes; matching class identity and removed declaration review are not proof of semantic equivalence. Main source consolidation deferred.","remaining":"Historical semantic source disposition (806 separate pending identities plus candidate-level review), 55 baseline mapped and six contained review-pending members, six other-member review, 344 older production body-difference retirement candidates, one previously blocked refinement proposal (four sibling dispositions recorded), selective-grounding/retirement probes, independent review and Sigma acceptance. No source deletion authorization. Exact recovery does not prove semantic coverage. Some original archives presently unreadable in current runtime; no new source loss assumed.","historical_document_group_review":{"path":"sources/adoption/historical-document-group-review.json","reviewed_candidate_members":164,"families":26,"remaining_historical_document_review":977,"boundary":"Thematic review and targeted reconciliation of 164 exact historical documents. Candidate ownership and retirement rationale only; this does not assert every clause is independently accepted or permit source deletion. Retain all original inputs until migration audit closes. Remaining documents and baseline clause coverage remain open."},"historical_document_ordered_comparison":{"duplicate_occurrence_candidates":122,"planning_versions_reviewed_candidates":19,"remaining_document_identities":836,"boundary":"Ordered paragraph coverage is not semantic acceptance; representatives are still open."},"historical_index_and_headless_wrappers":{"boundary":"Forge candidate disposition only. Original sources remain available until independent audit and approval. Underlying source/evidence coverage is not implied by wrapper retirement.","indexes":[{"sha256":"e6300e6b29d76dc4bfdd619293d4f0282e1e48b82ac3e3725039bdc5a3ef1da2","member":"DOKUMENTATION/SPARBARHET/historik-medlemsindex.csv","rows":7140,"disposition":"identity-only index, exact hash and byte-size matches archive/member inventory; old archive storage paths are superseded; underlying material retains separate dispositions"},{"sha256":"f9d9c1efb19bd0722726c6d9db1fb453828a4bf4ff4867566f6dd9709317c996","member":"DOKUMENTATION/SPARBARHET/historik-originalindex.csv","rows":101,"disposition":"identity-only index, exact hash and byte-size matches archive/member inventory; old archive storage paths are superseded; underlying material retains separate dispositions"},{"sha256":"98b82ff9521a4bfdd79dbc84c029c61d5b2b8bc6229c9c8893de5394169bb857","member":"SPARBARHET/A1.3-ADDITIONS-SHA256.csv","rows":10,"disposition":"identity-only index, exact hash and byte-size matches archive/member inventory; old archive storage paths are superseded; underlying material retains separate dispositions"},{"sha256":"30594c76bee1b0cfc880a01adabe0ef137e0da08d9c06421790439401272d30a","member":"DOKUMENTATION/SPARBARHET/raw-register.csv","rows":583,"disposition":"All shared non-storage-path fields match frozen register, including raw event and row identities or archive hash/counts. Existing independently verified raw-register rows and scoped reductions supersede redundant locator index; no oracle or native acceptance inference."},{"sha256":"51bd353e21380b5a46b27d9f68c6a38e2d6688c96dd43fa837d8080075b54de1","member":"DOKUMENTATION/SPARBARHET/raw-archive-index.csv","rows":54,"disposition":"All shared non-storage-path fields match frozen register, including raw event and row identities or archive hash/counts. Existing independently verified raw-register rows and scoped reductions supersede redundant locator index; no oracle or native acceptance inference."}],"wrappers":[{"sha256":"0b79c96b559959388d9ed4ef913bcaedd7ed5968fc739c6da9551be4ab005bab","member":"PRODUKTION-I0.12b/README.md","version":"I0.12b","retained_report_sha256":["8a1c250ff07ec3d499e4b10a3150810dc038533ff44a64b0e48bac0d45b2368b"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"109ed42bc29cdbc7c2d03be22be58e188be29e341f88ffef167acd0b364ce938","member":"PRODUKTION-I0.15b/README.md","version":"I0.15b","retained_report_sha256":["6f06b7a347d74325473cf4611a536b044ba524faf911d62719aee2b57ea50ba5"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"11863259db89ef996fdd8c72e023dfe9e71280854ddd1916767603c9583ec6b8","member":"PRODUKTION-I0.11b/README.md","version":"I0.11b","retained_report_sha256":["b54962fc7562ce2f755e25bde971d3c65160d423f4b8c152af4dbc3db09737c9"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"1d5960fb64417806d8b17bdce461500b3604bd14dde02ecdfb499100fd4b8cfc","member":"PRODUKTION-I0.10a/README.md","version":"I0.10a","retained_report_sha256":["8aa1685e73d7c91881401a6e00f9f4b2ac577f4739c943710e75ffb2b744c309"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"257f6513e5f5196a9877439aafbf6aab213c1e053f09d4c0353faf00e0a0bd54","member":"PRODUKTION-I0.10b/README.md","version":"I0.10b","retained_report_sha256":["773ab6b9ca6e8edb13108c4ef3890dbd4dab3acf6a47076f37186cfae4c59e18"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"45d82d0659d69b0a548add6c50755eda55efa6fbafdf9fababb3f971657f0f9e","member":"PRODUKTION-I0.11a/README.md","version":"I0.11a","retained_report_sha256":["bee080af0df05359a85ced847f727778bd22ac803d5a06f7ced7e2eab9f5f283","2bf05b2038d02e2b3763e3ebec99bcbfdddac55054b8ce81487c4843e6aa9a56"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"47302d635d4021528dc84d1258ba8668539c868e8d796f98b2c4db235ce1772b","member":"PRODUKTION-I0.13b/README.md","version":"I0.13b","retained_report_sha256":["fcf54501b99f96fd64f1e369273a9c18b728d5d3d349277586cda4d399b7982a"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"4c9662ea6dfe9d0ca6d24d22c0f2d4dee29d40af95417387b3bc0e18da16ed62","member":"PRODUKTION-I0.15a/README.md","version":"I0.15a","retained_report_sha256":["e14c9188b17a7c2722a1b59a549502b56105ff060596d45ff200525f17b59045"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"5453e2ecfd8383bd5cb789c09ee8a228924d6dee94c10585b047dcc8539b1e5a","member":"PRODUKTION-I0.4b/README.md","version":"I0.4b","retained_report_sha256":["793c1ab2e0e4d976140d4f9ab9f71e81b40156820d3d009e275e3cc6a3b96c89"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"639a5c585c3e1b81868829916474648d08f0f7018e90ed6fbf8293abf2c6c259","member":"PRODUKTION-I0.3b/README.md","version":"I0.3b","retained_report_sha256":["85d62b21a19cdbf3f9385e5d4fee6339cbb22f1129f3e34be7e01c02a10528c9"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"6ae1cbd19e7531bb92ecf44c92c8a168715cb77972259b187d81058f26f83a0f","member":"PRODUKTION-I0.16b/README.md","version":"I0.16b","retained_report_sha256":["80ca3249ac5b42ba3f6ad9bcd9c73083ff58f15717dd314ca6bc36aad0329930"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"7bddf3b57d630583126c9a0aeff804ad0a1f8499496f96ad030c060e8c895c43","member":"PRODUKTION-I0.9a/README.md","version":"I0.9a","retained_report_sha256":["d427f4509ab6a52c1109c9232b6fda1bcc1aba16408bbeb9afa900a1c31a61c6"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"8a1675b7f25b050682464491a152dbb02f4ab3d410fe02ca2879892019418e89","member":"PRODUKTION-I0.14b/README.md","version":"I0.14b","retained_report_sha256":["504dfd8245ea6a653ad0f2d349ddd1bcc3473301165c5c01f08a5d0f6f27fa5c"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"8c4090bf6e72d26bc8ca8b477e33a80fce9c9a9aea33cc57637c432aeb11c87a","member":"PRODUKTION-I0.12a/README.md","version":"I0.12a","retained_report_sha256":["d8f356f8b30ec3745c0570938ffd34f5587f0f24050f9b6981222a32b316a900"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"9f0937cbefae2bdfcc879781dc7fae6d4f2ddc6fcd3b58ae45e3378510f81c80","member":"PRODUKTION-I0.6b/README.md","version":"I0.6b","retained_report_sha256":["4119a72415e436c3b083f355a3ae187f606c45e7d48e90769da4258dc039c460"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"a5f44d42d405f6234485cfd4a0c4f2e1b0441f0a134d0d9fc9ed4804f2af6daf","member":"PRODUKTION-I0.14a/README.md","version":"I0.14a","retained_report_sha256":["64decc58aa94a720253a923f6cd5b02b3cd2533f18094145407baf3fa01da9bb"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"b4b9ef681642667b4a2cfb55df962f2b18d293fe0e15e8d66b5d635e9ec25b25","member":"PRODUKTION-I0.8b/README.md","version":"I0.8b","retained_report_sha256":["e1b1c960d16dbd52bb82ce74f0b8022eb61c8bc1811597c2b98cf5356a3a1150"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"ba0def2c1ba322972f392e73fcb6fc53f645033d95dab7f2352f469e65d515cf","member":"PRODUKTION-I0.6a/README.md","version":"I0.6a","retained_report_sha256":["68feeb55f29b7ff2fc39d7b374b9bc90259f554d03d793f7b4ee9bcf478dfe21"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"dd96fc4dbcc9c76ae5354148cb4fc5f22b33a52ee6fae59fe56a4516a85f8b7c","member":"PRODUKTION-I0.5a/README.md","version":"I0.5a","retained_report_sha256":["7469bcefa5367c09ac016672f64bb13527587d6e0cd00ec6fd27b1fd4f444145"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"e5dffaecd7aba72ef066ff9fa1be458e1949674e5b9736d14d287d02d791ef39","member":"PRODUKTION-I0.16a/README.md","version":"I0.16a","retained_report_sha256":["6b81a6818f1914139fa15ebf41b15beb3b3a688dfdcb533848d728c2475d668d"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"e76f34880a81287ebaec8995346408be7d19f4c2136f6aa938ef5e060a6c7f53","member":"PRODUKTION-I0.9b/README.md","version":"I0.9b","retained_report_sha256":["d55e0feecf4d0ffa52487b679382e757457c9f72b1c66d78c1c17acf397f90c0"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"ee9c48b8286799f58b7706c44f841263dbfb0c241f6f2176b135956e18f56c0a","member":"PRODUKTION-I0.7b/README.md","version":"I0.7b","retained_report_sha256":["cba59b6dcc0595cc324300f10fbc5454e724bfe25f91911d01148fa33cbba208"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"f1e2b98f0fd3e2b55ad31f339f6731c23555d572d4574883d1aa7844a5e52be7","member":"PRODUKTION-I0.5b/README.md","version":"I0.5b","retained_report_sha256":["0207d47b589c6b73627ae9e0d8b27e50c5c78bdc516bb57ef2434499bf553456"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"f7ab11da87ddef5c22759d57efc0c2522a23c632bc6f04ca9db6a97c54ac581d","member":"PRODUKTION-I0.13a/README.md","version":"I0.13a","retained_report_sha256":["4241fc2b50b24d48f421515f4db7d86048e4aa5ecfbf79beedb2f4ae3bc1fac7"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."},{"sha256":"fc920ed48bedc6a5b677c25a28a94fe51738f8d450c188715730e0dad7f8502c","member":"PRODUKTION-I0.8a/README.md","version":"I0.8a","retained_report_sha256":["ae380ebc2b14103962f6fcd7ebbe8c5b2d7f7b7e9e209b064bd750c0cd87f022"],"disposition":"Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."}]},"current_baseline_targeted_pass":{"baseline_sha256":"1a86a8110c301cd0b417ad82bc853a13892036b51b4d2406a5580b5da1accb1f","semantic_comparison_rows":187,"boundary":"Targeted Forge comparison only; current D1, A1.12, implementation, plan and evidence register. Neither coverage counts nor a qualified carrier establish complete preservation. All original material remains available. No request for full migration approval yet.","newly_revised_owners":[".topics/services/001-4-arrival-facilities.decision.trace.md",".topics/transport/001-8-current-native-transport.evidence.trace.md",".topics/verification/001-9-native-integration-lessons.evidence.trace.md",".topics/verification/001-7-k3-method.evidence.trace.md",".topics/construction/001-8-current-construction.evidence.trace.md"]},"audit2_followup":{"audited_snapshot":"c864b9aa608da68b8e63a1d7ebda851c0972b1ac","recovered_from_carrier_sha256":"e1611295eb0ac6af74373e952155a4128ec46b3b5989af9d63c4a24d722bf2f4","boundary":"Forge candidate correction and new local replay after fork; not independent audit, migration acceptance, or deletion authority.","A01":{"negative_source_manifest":"experiments/preserved/adapter-model-fixtures/negative-controls/source-manifest.json","receipt":"experiments/preserved/adapter-model-fixtures/negative-controls/observations.json","runner":"experiments/preserved/adapter-model-fixtures/negative-controls/run_controls.py","scope":"Six exact sources, three historical negative mechanisms and their positive comparators, old/new driver pair 518/127 Posts."},"A02":{"manifest":"experiments/preserved/frozen-baseline/source-manifest.json","members":329,"original_checksums":328,"scope":"Inactive exact baseline recovery, no active src/main."},"A03":{"zj":"experiments/capacity-and-shared-support/checks/zj-independent/replay-manifest.json","k3r10d":"experiments/preserved/chunk-boundary-audit/checks/k3r10d-independent/replay-manifest.json","scope":"Journal-to-selected-raw-NBT derivation, exact tested source and original oracle; no full region or new native acceptance."},"A04":{"material":"experiments/capacity-and-shared-support/evidence/migration-zk-local-replay/observations.json","scope":"Earlier failed 20-rider departure, RETURN before CLOSING, exact input/fixture/journal/trace hashes preserved. Investigation deferred to authorized M1.2."},"A05":{"pending_documents":806,"pending_changed_body_candidates":344,"scope":"Exact source transfer removes 21 old production variants from disposition queue, original-clause and historical semantic reviews remain open. No new document disposition claimed."}},"anchor_followup":{"reviewed_commit":"c04071520b1ec8d2385cbc0dcdb97561827d47c2","boundary":"Both supplied reviews address predecessor workspace, not independent review of recovered A01–A03.","parent_proposals":"Four explicit keep-sibling dispositions and one qualified-refinement proposal still blocked; no manual renumbering.","guard":"SBT local migration profile; fail closed under optimized Python. Core qualification separate.","remaining":"Selective grounding, simulated retirement, full original-clause review; no new migration Task or CI required now.","guard_checks":{"optimized_make_verify":"refused, exit 2","optimized_direct_preserved_source":"refused, exit 1","one_hash_tamper_in_disposable_manifest":"rejected, exit 1; retained manifest unchanged","scope":"Project-local guard, not Core schema or lifecycle qualification."},"unreadable_original_parts_this_runtime":["part-2.zip","part-5.zip","part-6.zip"]}}
+{
+  "format": "sbt-migration-review-boundary-v1",
+  "boundary": "Temporary review receipt. No independent approval, artifact retirement, source deletion, or development authority. All original inputs retained until accepted.",
+  "parent_inspections": [
+    {
+      "operation": {
+        "kind": "scoped-move",
+        "workspaceId": "sim-block-tower",
+        "selectedPath": ".topics/architecture/001-9-offscreen-certification.decision.trace.md",
+        "scope": "alone",
+        "placement": "append",
+        "parentPolicy": "new",
+        "targetPath": ".topics/architecture/001-8-chunk-lifecycle.decision.trace.md",
+        "targetDirectory": ".topics/architecture"
+      },
+      "result": "blocked",
+      "findings": [
+        {
+          "severity": "error",
+          "code": "scoped-move.inspect.projected-plan-blocked",
+          "message": "Core plan did not qualify.",
+          "details": [
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/architecture/001-10-layering-and-ports.decision.trace.md",
+              "params": {
+                "from": ".topics/architecture/001-10-layering-and-ports.decision.trace.md",
+                "to": ".topics/architecture/001-9-layering-and-ports.decision.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/architecture/001-11-command-event-identity.decision.trace.md",
+              "params": {
+                "from": ".topics/architecture/001-11-command-event-identity.decision.trace.md",
+                "to": ".topics/architecture/001-10-command-event-identity.decision.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/architecture/001-12-budgeted-execution.decision.trace.md",
+              "params": {
+                "from": ".topics/architecture/001-12-budgeted-execution.decision.trace.md",
+                "to": ".topics/architecture/001-11-budgeted-execution.decision.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/architecture/001-13-1-wait-for-cycles.decision.trace.md",
+              "params": {
+                "from": ".topics/architecture/001-13-1-wait-for-cycles.decision.trace.md",
+                "to": ".topics/architecture/001-12-1-wait-for-cycles.decision.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/architecture/001-13-ordinary-recovery.decision.trace.md",
+              "params": {
+                "from": ".topics/architecture/001-13-ordinary-recovery.decision.trace.md",
+                "to": ".topics/architecture/001-12-ordinary-recovery.decision.trace.md"
+              }
+            }
+          ]
+        }
+      ],
+      "semantic_disposition": "keep-sibling-reference",
+      "semantic_basis": "Offscreen certification owns logical commission/revenue activation and cross-domain dependency closure; chunk lifecycle supplies physical availability and readiness. Neither supersedes the other. Existing precise reference is sufficient."
+    },
+    {
+      "operation": {
+        "kind": "scoped-move",
+        "workspaceId": "sim-block-tower",
+        "selectedPath": ".topics/rooms/001-5-commissioning-readback.decision.trace.md",
+        "scope": "alone",
+        "placement": "append",
+        "parentPolicy": "new",
+        "targetPath": ".topics/rooms/001-4-room-definition.decision.trace.md",
+        "targetDirectory": ".topics/rooms"
+      },
+      "result": "blocked",
+      "findings": [
+        {
+          "severity": "error",
+          "code": "scoped-move.inspect.projected-plan-blocked",
+          "message": "Core plan did not qualify.",
+          "details": [
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/rooms/001-6-current-service-implementation.evidence.trace.md",
+              "params": {
+                "from": ".topics/rooms/001-6-current-service-implementation.evidence.trace.md",
+                "to": ".topics/rooms/001-5-current-service-implementation.evidence.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/rooms/001-7-commercial-visit-profiles.decision.trace.md",
+              "params": {
+                "from": ".topics/rooms/001-7-commercial-visit-profiles.decision.trace.md",
+                "to": ".topics/rooms/001-6-commercial-visit-profiles.decision.trace.md"
+              }
+            }
+          ]
+        }
+      ],
+      "semantic_disposition": "keep-sibling-reference",
+      "semantic_basis": "Functional room definitions govern type/version and required service shape; commissioning owns independent observed input, lifecycle and materialization across all types. A direct definition dependency is now explicit, with no second owner."
+    },
+    {
+      "operation": {
+        "kind": "scoped-move",
+        "workspaceId": "sim-block-tower",
+        "selectedPath": ".topics/tower/001-4-late-towers.decision.trace.md",
+        "scope": "alone",
+        "placement": "append",
+        "parentPolicy": "new",
+        "targetPath": ".topics/tower/001-3-global-start.decision.trace.md",
+        "targetDirectory": ".topics/tower"
+      },
+      "result": "blocked",
+      "findings": [
+        {
+          "severity": "error",
+          "code": "scoped-move.inspect.projected-plan-blocked",
+          "message": "Core plan did not qualify.",
+          "details": [
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/tower/001-5-initial-lobby.decision.trace.md",
+              "params": {
+                "from": ".topics/tower/001-5-initial-lobby.decision.trace.md",
+                "to": ".topics/tower/001-4-initial-lobby.decision.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/tower/001-6-buried-treasure.decision.trace.md",
+              "params": {
+                "from": ".topics/tower/001-6-buried-treasure.decision.trace.md",
+                "to": ".topics/tower/001-5-buried-treasure.decision.trace.md"
+              }
+            }
+          ]
+        }
+      ],
+      "semantic_disposition": "keep-sibling-reference",
+      "semantic_basis": "Global Start owns one-time shared activation and invalidation; later towers own separate activation and allocation lifecycle after Start. Direct dependency makes the distinction explicit rather than implying a successor that changes global Start."
+    },
+    {
+      "operation": {
+        "kind": "scoped-move",
+        "workspaceId": "sim-block-tower",
+        "selectedPath": ".topics/verification/001-19-integration-oracles.decision.trace.md",
+        "scope": "alone",
+        "placement": "append",
+        "parentPolicy": "new",
+        "targetPath": ".topics/verification/001-1-test-discipline.decision.trace.md",
+        "targetDirectory": ".topics/verification"
+      },
+      "result": "blocked",
+      "findings": [
+        {
+          "severity": "error",
+          "code": "scoped-move.inspect.projected-plan-blocked",
+          "message": "Core plan did not qualify.",
+          "details": [
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-20-a0-b2-cross-domain.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-20-a0-b2-cross-domain.evidence.trace.md",
+                "to": ".topics/verification/001-19-a0-b2-cross-domain.evidence.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-21-early-adapter-probes.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-21-early-adapter-probes.evidence.trace.md",
+                "to": ".topics/verification/001-20-early-adapter-probes.evidence.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-22-frozen-contract-fixture.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-22-frozen-contract-fixture.evidence.trace.md",
+                "to": ".topics/verification/001-21-frozen-contract-fixture.evidence.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-23-open-design-qualification.condition.trace.md",
+              "params": {
+                "from": ".topics/verification/001-23-open-design-qualification.condition.trace.md",
+                "to": ".topics/verification/001-22-open-design-qualification.condition.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-24-bounded-adapter-probe.decision.trace.md",
+              "params": {
+                "from": ".topics/verification/001-24-bounded-adapter-probe.decision.trace.md",
+                "to": ".topics/verification/001-23-bounded-adapter-probe.decision.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-25-design-review-provenance.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-25-design-review-provenance.evidence.trace.md",
+                "to": ".topics/verification/001-24-design-review-provenance.evidence.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-26-historical-evidence-catalog.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-26-historical-evidence-catalog.evidence.trace.md",
+                "to": ".topics/verification/001-25-historical-evidence-catalog.evidence.trace.md"
+              }
+            }
+          ]
+        }
+      ],
+      "semantic_disposition": "keep-sibling-reference",
+      "semantic_basis": "Test discipline owns when and how to select reusable evidence and manual batches; integration oracles own cross-domain acceptance facts, faults and gates. Existing direct dependency retained; overlapping general test principles should be reduced in a separate semantic pass, not renumbered."
+    },
+    {
+      "operation": {
+        "kind": "scoped-move",
+        "workspaceId": "sim-block-tower",
+        "selectedPath": ".topics/verification/001-24-bounded-adapter-probe.decision.trace.md",
+        "scope": "alone",
+        "placement": "append",
+        "parentPolicy": "new",
+        "targetPath": ".topics/verification/001-19-integration-oracles.decision.trace.md",
+        "targetDirectory": ".topics/verification"
+      },
+      "result": "blocked",
+      "findings": [
+        {
+          "severity": "error",
+          "code": "scoped-move.inspect.projected-plan-blocked",
+          "message": "Core plan did not qualify.",
+          "details": [
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-25-design-review-provenance.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-25-design-review-provenance.evidence.trace.md",
+                "to": ".topics/verification/001-24-design-review-provenance.evidence.trace.md"
+              }
+            },
+            {
+              "severity": "error",
+              "code": "lineage-maintenance.insertion-unselected-renumber",
+              "message": "Insertion would renumber an unselected artifact: .topics/verification/001-26-historical-evidence-catalog.evidence.trace.md",
+              "params": {
+                "from": ".topics/verification/001-26-historical-evidence-catalog.evidence.trace.md",
+                "to": ".topics/verification/001-25-historical-evidence-catalog.evidence.trace.md"
+              }
+            }
+          ]
+        }
+      ],
+      "semantic_disposition": "prefer-refinement-if-qualified",
+      "semantic_basis": "A bounded native adapter experiment is a genuine specialized application of integration/fault-injection oracles, but also has own isolation and diagnostic constraints. Existing explicit references keep it discoverable. Earlier pinned tooling rejected unselected renumbering; no bypass. Reinspect exact current Core operation only if required for a useful lineage improvement."
+    }
+  ],
+  "d1_alias_comparisons": [
+    {
+      "sha256": "1df543f92f96bcfe6fd363eb3cd2e98dc28062b491a519ce32c25f44d3502380",
+      "member": "HUVUDKRAV (1).md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [
+        "> **AKTUELL D1-BASLINJE – A3 v27 (PRETEST), 2026-11-22.** Senaste verifierade SC0–SC4: alla logg-PASS men **BlockDisplay visuellt underkänd** av produktägaren. Nytt fastställt krav: **riktiga, grid-alignade scaffoldblock**. v27/NB0–NB8 **NOT_RUN**. D1 öppet, I0 ej påbörjad. För exakt grindöversikt: `00-LAS-MIG-AKTUELL-STATUS.md`. Äldre daterade statusavsnitt nedan är historik."
+      ],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    },
+    {
+      "sha256": "1f13cdb76e685b5131c71b4ce83913cccbf9759997788f63c88101b7a9fd4f8a",
+      "member": "D1-BASLINJE/SimBlockTower-HUVUDKRAV-D1-SYNKAD-v13.md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [
+        "> **D1 status synkad 21 november 2026 (efter A3 v12 M0–M3):** Detta är den fullständiga kanoniska huvudkravspecifikationen, med bibehållna §§1–23 och uppdaterat verifieringsläge i tillägget längst ned. Spelkraven är inte ändrade av testresultaten. Äldre A3-planer och markeringar `R:NOT_RUN` inne i historiska provanteckningar beskriver **den tidigare skrivtidpunkten**, inte aktuell runtime-status. För aktuella beslut och hela körningsindexet: läs `SimBlockTower-D1-TEKNISK-DESIGN-LEVANDE-v13.md` och `SimBlockTower-D1-BEVIS-OCH-BESLUTSREGISTER-v13.md`. **D1 är fortfarande inte slutgiltigt signerat; I0 har inte påbörjats.**"
+      ],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    },
+    {
+      "sha256": "414bf345e4a5ea10cb049691ea176f37689f9e013585f44d8c9170e710881edb",
+      "member": "SimBlockTower – Huvudkravspecifikation (spelmanualens ordning) (8).md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    },
+    {
+      "sha256": "5456803a7bdea119d450569bb53834a6da1ba036b14a40f76998cf740dd369ad",
+      "member": "D1-BASLINJE/SimBlockTower-HUVUDKRAV-D1-SYNKAD-v14.md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [
+        "> **D1 status synkad 21 november 2026 (efter A3 v12 M0–M3):** Detta är den fullständiga kanoniska huvudkravspecifikationen, med bibehållna §§1–23 och uppdaterat verifieringsläge i tillägget längst ned. Spelkraven är inte ändrade av testresultaten. Äldre A3-planer och markeringar `R:NOT_RUN` inne i historiska provanteckningar beskriver **den tidigare skrivtidpunkten**, inte aktuell runtime-status. För aktuella beslut och hela körningsindexet: läs `SimBlockTower-D1-TEKNISK-DESIGN-LEVANDE-v13.md` och `SimBlockTower-D1-BEVIS-OCH-BESLUTSREGISTER-v13.md`. **D1 är fortfarande inte slutgiltigt signerat; I0 har inte påbörjats.**"
+      ],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    },
+    {
+      "sha256": "dabb9de67426e871d28450d4abb9d8de0b94b0cc505dd282fba89b038fadb9ae",
+      "member": "D1-BASLINJE/SimBlockTower-HUVUDKRAV-D1-SYNKAD-v12-PRETEST.md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [
+        "> **D1 status synkad 21 november 2026 (efter A3 v11.1):** Detta är den fullständiga kanoniska huvudkravspecifikationen, med bibehållna §§1–23 och uppdaterat verifieringsläge i tillägget längst ned. Spelkraven är inte ändrade av testresultaten. Äldre A3-planer och markeringar `R:NOT_RUN` inne i historiska provanteckningar beskriver **den tidigare skrivtidpunkten**, inte aktuell runtime-status. För aktuella beslut och hela körningsindexet: läs `SimBlockTower-D1-TEKNISK-DESIGN-LEVANDE-2026-11-21.md` och `SimBlockTower-D1-BEVIS-OCH-BESLUTSREGISTER-2026-11-21.md`. **D1 är fortfarande inte slutgiltigt signerat; I0 har inte påbörjats.**"
+      ],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    },
+    {
+      "sha256": "db9ece31f205927cd66cce1a313d0ea506252140d849d9f7645ebc9df6e02c57",
+      "member": "D1-BASLINJE/SimBlockTower-HUVUDKRAV-D1-SYNKAD-v15.md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [
+        "> **D1 status synkad 21 november 2026 (efter A3 v12 M0–M3):** Detta är den fullständiga kanoniska huvudkravspecifikationen, med bibehållna §§1–23 och uppdaterat verifieringsläge i tillägget längst ned. Spelkraven är inte ändrade av testresultaten. Äldre A3-planer och markeringar `R:NOT_RUN` inne i historiska provanteckningar beskriver **den tidigare skrivtidpunkten**, inte aktuell runtime-status. För aktuella beslut och hela körningsindexet: läs `SimBlockTower-D1-TEKNISK-DESIGN-LEVANDE-v13.md` och `SimBlockTower-D1-BEVIS-OCH-BESLUTSREGISTER-v13.md`. **D1 är fortfarande inte slutgiltigt signerat; I0 har inte påbörjats.**"
+      ],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    },
+    {
+      "sha256": "e40b2962948c118c8198df77fc0e283908a523403bda762cca5be6c42ffc7676",
+      "member": "HISTORIK/HUVUDKRAV-TIDIGARE-A3-STATUSBILAGA-v11-v34-OFORANDRAD.md",
+      "unique_nonblank_lines_outside_reviewed_d1_versions": [
+        "# HISTORIK / EJ GÄLLANDE STATUS – BEVARAD URSPRUNGLIG BILAGA",
+        "Detta är det ursprungliga kronologiska tillägget efter huvudkravens kapitel 23. Det är inte den aktuella normativa kravtexten. Gamla `gällande` och `NOT_RUN` gäller sin respektive historiska version. Nyare verifierade resultat och beslut finns i den konsoliderade 23-kapitliga `HUVUDKRAV.md`, `BEVIS-OCH-BESLUT.md` och råregistret."
+      ],
+      "disposition": "Body lines covered by reviewed D1 corpus; only historical headings or old status references differ. Scaffold visual rejection, real grid-aligned scaffold rule and NOT_RUN distinction already retained. Not independent acceptance."
+    }
+  ],
+  "remaining_index_comparisons": [
+    {
+      "sha256": "2baea957279155a9305cc21c4c68656cfd3850e27399e5cae836380b9ad5569d",
+      "member": "D1-BASLINJE/BEVISREGISTER-RAW.json",
+      "referenced_hashes": 71,
+      "unknown_hashes": [],
+      "interpretation": "Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."
+    },
+    {
+      "sha256": "7ec5de51ac94da22ab06632e823b90d95c1116187e4292da0f21c40c7da7483b",
+      "member": "D1-BASLINJE/BEVISREGISTER-RAW.json",
+      "referenced_hashes": 46,
+      "unknown_hashes": [],
+      "interpretation": "Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."
+    },
+    {
+      "sha256": "9b11771b822dd3166c2e8c043e7b4ef6a2d416604686e57a17a69b29ca73ba89",
+      "member": "REFERENSER/RECEPTUNDERLAG/POC-EXTRAKT/SHA256-RESURSREGISTER.json",
+      "referenced_hashes": 37,
+      "unknown_hashes": [],
+      "interpretation": "Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."
+    },
+    {
+      "sha256": "a2d4188d8be4eaa438dfed906f33831c13c4d47bfc021582f24c16e9067d9f35",
+      "member": "SPARBARHET/A1.5-PAKETKONTROLL.json",
+      "referenced_hashes": 6,
+      "unknown_hashes": [],
+      "interpretation": "Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."
+    },
+    {
+      "sha256": "e44fececb04ef70c08e7a7c936766e91ad9f478f04700080fd3b0b30d75b3b87",
+      "member": "SPARBARHET/A1.7-TILLAGG-OCH-KALLINTEGRITET.json",
+      "referenced_hashes": 4,
+      "unknown_hashes": [
+        "a285dce7bb7a72d4119dbe52059d2058d840dc600d9752cafbdc1f87948c5670"
+      ],
+      "interpretation": "Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."
+    },
+    {
+      "sha256": "fe8549916d432b312911d8e8f8ed657a7af354d6cad109f499ee13af18619282",
+      "member": "REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/SPARBARHET/BYGG-SCAFFOLD-RAW-MANIFEST.json",
+      "referenced_hashes": 47,
+      "unknown_hashes": [],
+      "interpretation": "Historical source index; inventory match is identity, not proof of reported outcome or full semantic disposition."
+    }
+  ],
+  "currentness": "Earlier official operative-state projection verified hypothetical qualified successor and conflicting facts. No actual product acceptance.",
+  "production_variants": "365 variants compared by Java parser against 116 baseline classes; matching class identity and removed declaration review are not proof of semantic equivalence. Main source consolidation deferred.",
+  "remaining": "Historical semantic source disposition ({'historical-document-review': 743, 'historical-production-counterpart-reviewed-candidate': 324, 'baseline-document-mapped-review-pending': 52, 'baseline-text-contained-review-pending': 6, 'other-member-review': 1}); candidate-level review, A1.6 outer archive identity, remaining PoC aggregate variants, selective-grounding/retirement probes, independent review and Sigma acceptance. Original inputs remain held. Exact reconstruction and source-body comparison do not establish full clause coverage.",
+  "historical_document_group_review": {
+    "path": "sources/adoption/historical-document-group-review.json",
+    "reviewed_candidate_members": 164,
+    "families": 26,
+    "remaining_historical_document_review": 977,
+    "boundary": "Thematic review and targeted reconciliation of 164 exact historical documents. Candidate ownership and retirement rationale only; this does not assert every clause is independently accepted or permit source deletion. Retain all original inputs until migration audit closes. Remaining documents and baseline clause coverage remain open."
+  },
+  "historical_document_ordered_comparison": {
+    "duplicate_occurrence_candidates": 122,
+    "planning_versions_reviewed_candidates": 19,
+    "remaining_document_identities": 836,
+    "boundary": "Ordered paragraph coverage is not semantic acceptance; representatives are still open."
+  },
+  "historical_index_and_headless_wrappers": {
+    "boundary": "Forge candidate disposition only. Original sources remain available until independent audit and approval. Underlying source/evidence coverage is not implied by wrapper retirement.",
+    "indexes": [
+      {
+        "sha256": "e6300e6b29d76dc4bfdd619293d4f0282e1e48b82ac3e3725039bdc5a3ef1da2",
+        "member": "DOKUMENTATION/SPARBARHET/historik-medlemsindex.csv",
+        "rows": 7140,
+        "disposition": "identity-only index, exact hash and byte-size matches archive/member inventory; old archive storage paths are superseded; underlying material retains separate dispositions"
+      },
+      {
+        "sha256": "f9d9c1efb19bd0722726c6d9db1fb453828a4bf4ff4867566f6dd9709317c996",
+        "member": "DOKUMENTATION/SPARBARHET/historik-originalindex.csv",
+        "rows": 101,
+        "disposition": "identity-only index, exact hash and byte-size matches archive/member inventory; old archive storage paths are superseded; underlying material retains separate dispositions"
+      },
+      {
+        "sha256": "98b82ff9521a4bfdd79dbc84c029c61d5b2b8bc6229c9c8893de5394169bb857",
+        "member": "SPARBARHET/A1.3-ADDITIONS-SHA256.csv",
+        "rows": 10,
+        "disposition": "identity-only index, exact hash and byte-size matches archive/member inventory; old archive storage paths are superseded; underlying material retains separate dispositions"
+      },
+      {
+        "sha256": "30594c76bee1b0cfc880a01adabe0ef137e0da08d9c06421790439401272d30a",
+        "member": "DOKUMENTATION/SPARBARHET/raw-register.csv",
+        "rows": 583,
+        "disposition": "All shared non-storage-path fields match frozen register, including raw event and row identities or archive hash/counts. Existing independently verified raw-register rows and scoped reductions supersede redundant locator index; no oracle or native acceptance inference."
+      },
+      {
+        "sha256": "51bd353e21380b5a46b27d9f68c6a38e2d6688c96dd43fa837d8080075b54de1",
+        "member": "DOKUMENTATION/SPARBARHET/raw-archive-index.csv",
+        "rows": 54,
+        "disposition": "All shared non-storage-path fields match frozen register, including raw event and row identities or archive hash/counts. Existing independently verified raw-register rows and scoped reductions supersede redundant locator index; no oracle or native acceptance inference."
+      }
+    ],
+    "wrappers": [
+      {
+        "sha256": "0b79c96b559959388d9ed4ef913bcaedd7ed5968fc739c6da9551be4ab005bab",
+        "member": "PRODUKTION-I0.12b/README.md",
+        "version": "I0.12b",
+        "retained_report_sha256": [
+          "8a1c250ff07ec3d499e4b10a3150810dc038533ff44a64b0e48bac0d45b2368b"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "109ed42bc29cdbc7c2d03be22be58e188be29e341f88ffef167acd0b364ce938",
+        "member": "PRODUKTION-I0.15b/README.md",
+        "version": "I0.15b",
+        "retained_report_sha256": [
+          "6f06b7a347d74325473cf4611a536b044ba524faf911d62719aee2b57ea50ba5"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "11863259db89ef996fdd8c72e023dfe9e71280854ddd1916767603c9583ec6b8",
+        "member": "PRODUKTION-I0.11b/README.md",
+        "version": "I0.11b",
+        "retained_report_sha256": [
+          "b54962fc7562ce2f755e25bde971d3c65160d423f4b8c152af4dbc3db09737c9"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "1d5960fb64417806d8b17bdce461500b3604bd14dde02ecdfb499100fd4b8cfc",
+        "member": "PRODUKTION-I0.10a/README.md",
+        "version": "I0.10a",
+        "retained_report_sha256": [
+          "8aa1685e73d7c91881401a6e00f9f4b2ac577f4739c943710e75ffb2b744c309"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "257f6513e5f5196a9877439aafbf6aab213c1e053f09d4c0353faf00e0a0bd54",
+        "member": "PRODUKTION-I0.10b/README.md",
+        "version": "I0.10b",
+        "retained_report_sha256": [
+          "773ab6b9ca6e8edb13108c4ef3890dbd4dab3acf6a47076f37186cfae4c59e18"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "45d82d0659d69b0a548add6c50755eda55efa6fbafdf9fababb3f971657f0f9e",
+        "member": "PRODUKTION-I0.11a/README.md",
+        "version": "I0.11a",
+        "retained_report_sha256": [
+          "bee080af0df05359a85ced847f727778bd22ac803d5a06f7ced7e2eab9f5f283",
+          "2bf05b2038d02e2b3763e3ebec99bcbfdddac55054b8ce81487c4843e6aa9a56"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "47302d635d4021528dc84d1258ba8668539c868e8d796f98b2c4db235ce1772b",
+        "member": "PRODUKTION-I0.13b/README.md",
+        "version": "I0.13b",
+        "retained_report_sha256": [
+          "fcf54501b99f96fd64f1e369273a9c18b728d5d3d349277586cda4d399b7982a"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "4c9662ea6dfe9d0ca6d24d22c0f2d4dee29d40af95417387b3bc0e18da16ed62",
+        "member": "PRODUKTION-I0.15a/README.md",
+        "version": "I0.15a",
+        "retained_report_sha256": [
+          "e14c9188b17a7c2722a1b59a549502b56105ff060596d45ff200525f17b59045"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "5453e2ecfd8383bd5cb789c09ee8a228924d6dee94c10585b047dcc8539b1e5a",
+        "member": "PRODUKTION-I0.4b/README.md",
+        "version": "I0.4b",
+        "retained_report_sha256": [
+          "793c1ab2e0e4d976140d4f9ab9f71e81b40156820d3d009e275e3cc6a3b96c89"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "639a5c585c3e1b81868829916474648d08f0f7018e90ed6fbf8293abf2c6c259",
+        "member": "PRODUKTION-I0.3b/README.md",
+        "version": "I0.3b",
+        "retained_report_sha256": [
+          "85d62b21a19cdbf3f9385e5d4fee6339cbb22f1129f3e34be7e01c02a10528c9"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "6ae1cbd19e7531bb92ecf44c92c8a168715cb77972259b187d81058f26f83a0f",
+        "member": "PRODUKTION-I0.16b/README.md",
+        "version": "I0.16b",
+        "retained_report_sha256": [
+          "80ca3249ac5b42ba3f6ad9bcd9c73083ff58f15717dd314ca6bc36aad0329930"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "7bddf3b57d630583126c9a0aeff804ad0a1f8499496f96ad030c060e8c895c43",
+        "member": "PRODUKTION-I0.9a/README.md",
+        "version": "I0.9a",
+        "retained_report_sha256": [
+          "d427f4509ab6a52c1109c9232b6fda1bcc1aba16408bbeb9afa900a1c31a61c6"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "8a1675b7f25b050682464491a152dbb02f4ab3d410fe02ca2879892019418e89",
+        "member": "PRODUKTION-I0.14b/README.md",
+        "version": "I0.14b",
+        "retained_report_sha256": [
+          "504dfd8245ea6a653ad0f2d349ddd1bcc3473301165c5c01f08a5d0f6f27fa5c"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "8c4090bf6e72d26bc8ca8b477e33a80fce9c9a9aea33cc57637c432aeb11c87a",
+        "member": "PRODUKTION-I0.12a/README.md",
+        "version": "I0.12a",
+        "retained_report_sha256": [
+          "d8f356f8b30ec3745c0570938ffd34f5587f0f24050f9b6981222a32b316a900"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "9f0937cbefae2bdfcc879781dc7fae6d4f2ddc6fcd3b58ae45e3378510f81c80",
+        "member": "PRODUKTION-I0.6b/README.md",
+        "version": "I0.6b",
+        "retained_report_sha256": [
+          "4119a72415e436c3b083f355a3ae187f606c45e7d48e90769da4258dc039c460"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "a5f44d42d405f6234485cfd4a0c4f2e1b0441f0a134d0d9fc9ed4804f2af6daf",
+        "member": "PRODUKTION-I0.14a/README.md",
+        "version": "I0.14a",
+        "retained_report_sha256": [
+          "64decc58aa94a720253a923f6cd5b02b3cd2533f18094145407baf3fa01da9bb"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "b4b9ef681642667b4a2cfb55df962f2b18d293fe0e15e8d66b5d635e9ec25b25",
+        "member": "PRODUKTION-I0.8b/README.md",
+        "version": "I0.8b",
+        "retained_report_sha256": [
+          "e1b1c960d16dbd52bb82ce74f0b8022eb61c8bc1811597c2b98cf5356a3a1150"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "ba0def2c1ba322972f392e73fcb6fc53f645033d95dab7f2352f469e65d515cf",
+        "member": "PRODUKTION-I0.6a/README.md",
+        "version": "I0.6a",
+        "retained_report_sha256": [
+          "68feeb55f29b7ff2fc39d7b374b9bc90259f554d03d793f7b4ee9bcf478dfe21"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "dd96fc4dbcc9c76ae5354148cb4fc5f22b33a52ee6fae59fe56a4516a85f8b7c",
+        "member": "PRODUKTION-I0.5a/README.md",
+        "version": "I0.5a",
+        "retained_report_sha256": [
+          "7469bcefa5367c09ac016672f64bb13527587d6e0cd00ec6fd27b1fd4f444145"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "e5dffaecd7aba72ef066ff9fa1be458e1949674e5b9736d14d287d02d791ef39",
+        "member": "PRODUKTION-I0.16a/README.md",
+        "version": "I0.16a",
+        "retained_report_sha256": [
+          "6b81a6818f1914139fa15ebf41b15beb3b3a688dfdcb533848d728c2475d668d"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "e76f34880a81287ebaec8995346408be7d19f4c2136f6aa938ef5e060a6c7f53",
+        "member": "PRODUKTION-I0.9b/README.md",
+        "version": "I0.9b",
+        "retained_report_sha256": [
+          "d55e0feecf4d0ffa52487b679382e757457c9f72b1c66d78c1c17acf397f90c0"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "ee9c48b8286799f58b7706c44f841263dbfb0c241f6f2176b135956e18f56c0a",
+        "member": "PRODUKTION-I0.7b/README.md",
+        "version": "I0.7b",
+        "retained_report_sha256": [
+          "cba59b6dcc0595cc324300f10fbc5454e724bfe25f91911d01148fa33cbba208"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "f1e2b98f0fd3e2b55ad31f339f6731c23555d572d4574883d1aa7844a5e52be7",
+        "member": "PRODUKTION-I0.5b/README.md",
+        "version": "I0.5b",
+        "retained_report_sha256": [
+          "0207d47b589c6b73627ae9e0d8b27e50c5c78bdc516bb57ef2434499bf553456"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "f7ab11da87ddef5c22759d57efc0c2522a23c632bc6f04ca9db6a97c54ac581d",
+        "member": "PRODUKTION-I0.13a/README.md",
+        "version": "I0.13a",
+        "retained_report_sha256": [
+          "4241fc2b50b24d48f421515f4db7d86048e4aa5ecfbf79beedb2f4ae3bc1fac7"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      },
+      {
+        "sha256": "fc920ed48bedc6a5b677c25a28a94fe51738f8d450c188715730e0dad7f8502c",
+        "member": "PRODUKTION-I0.8a/README.md",
+        "version": "I0.8a",
+        "retained_report_sha256": [
+          "ae380ebc2b14103962f6fcd7ebbe8c5b2d7f7b7e9e209b064bd750c0cd87f022"
+        ],
+        "disposition": "Historical headless README wrapper: version and build/verification summary, old launch entrypoint and proof boundary; retained exact version logs, test discipline and current engineering boundary supersede active use. Older feature readiness is not current acceptance."
+      }
+    ]
+  },
+  "current_baseline_targeted_pass": {
+    "baseline_sha256": "1a86a8110c301cd0b417ad82bc853a13892036b51b4d2406a5580b5da1accb1f",
+    "semantic_comparison_rows": 187,
+    "boundary": "Targeted Forge comparison only; current D1, A1.12, implementation, plan and evidence register. Neither coverage counts nor a qualified carrier establish complete preservation. All original material remains available. No request for full migration approval yet.",
+    "newly_revised_owners": [
+      ".topics/services/001-4-arrival-facilities.decision.trace.md",
+      ".topics/transport/001-8-current-native-transport.evidence.trace.md",
+      ".topics/verification/001-9-native-integration-lessons.evidence.trace.md",
+      ".topics/verification/001-7-k3-method.evidence.trace.md",
+      ".topics/construction/001-8-current-construction.evidence.trace.md"
+    ]
+  },
+  "audit2_followup": {
+    "audited_snapshot": "c864b9aa608da68b8e63a1d7ebda851c0972b1ac",
+    "recovered_from_carrier_sha256": "e1611295eb0ac6af74373e952155a4128ec46b3b5989af9d63c4a24d722bf2f4",
+    "boundary": "Forge candidate correction and new local replay after fork; not independent audit, migration acceptance, or deletion authority.",
+    "A01": {
+      "negative_source_manifest": "experiments/preserved/adapter-model-fixtures/negative-controls/source-manifest.json",
+      "receipt": "experiments/preserved/adapter-model-fixtures/negative-controls/observations.json",
+      "runner": "experiments/preserved/adapter-model-fixtures/negative-controls/run_controls.py",
+      "scope": "Six exact sources, three historical negative mechanisms and their positive comparators, old/new driver pair 518/127 Posts."
+    },
+    "A02": {
+      "manifest": "experiments/preserved/frozen-baseline/source-manifest.json",
+      "members": 329,
+      "original_checksums": 328,
+      "scope": "Inactive exact baseline recovery, no active src/main."
+    },
+    "A03": {
+      "zj": "experiments/capacity-and-shared-support/checks/zj-independent/replay-manifest.json",
+      "k3r10d": "experiments/preserved/chunk-boundary-audit/checks/k3r10d-independent/replay-manifest.json",
+      "scope": "Journal-to-selected-raw-NBT derivation, exact tested source and original oracle; no full region or new native acceptance."
+    },
+    "A04": {
+      "material": "experiments/capacity-and-shared-support/evidence/migration-zk-local-replay/observations.json",
+      "scope": "Earlier failed 20-rider departure, RETURN before CLOSING, exact input/fixture/journal/trace hashes preserved. Investigation deferred to authorized M1.2."
+    },
+    "A05": {
+      "pending_documents": 806,
+      "pending_changed_body_candidates": 344,
+      "scope": "Exact source transfer removes 21 old production variants from disposition queue, original-clause and historical semantic reviews remain open. No new document disposition claimed."
+    }
+  },
+  "anchor_followup": {
+    "reviewed_commit": "c04071520b1ec8d2385cbc0dcdb97561827d47c2",
+    "boundary": "Both supplied reviews address predecessor workspace, not independent review of recovered A01–A03.",
+    "parent_proposals": "Four explicit keep-sibling dispositions and one qualified-refinement proposal still blocked; no manual renumbering.",
+    "guard": "SBT local migration profile; fail closed under optimized Python. Core qualification separate.",
+    "remaining": "Selective grounding, simulated retirement, full original-clause review; no new migration Task or CI required now.",
+    "guard_checks": {
+      "optimized_make_verify": "refused, exit 2",
+      "optimized_direct_preserved_source": "refused, exit 1",
+      "one_hash_tamper_in_disposable_manifest": "rejected, exit 1; retained manifest unchanged",
+      "scope": "Project-local guard, not Core schema or lifecycle qualification."
+    },
+    "unreadable_original_parts_this_runtime": [],
+    "source_access_update": "All eight root part hashes match inventory. Previously unreadable parts 2, 5 and 6 were reuploaded and pass ZIP CRC. Exact 1254 pending document/body/other member identities recovered."
+  },
+  "audit4_followup": {
+    "audited_commit": "b9c75ce69bf6bcd8ccfdbd5a7ef1aaf0e41e3e55",
+    "checkpoint_parent_sha256": "fda1e911137ab8f12b0c67621238fe50cef176c49dc2442a71ac549472c5e269",
+    "boundary": "Audit 4 accepts A01-A04 within scope, Anchor requests residual controls. Forge actions here are not external independent execution, adoption acceptance or deletion authority.",
+    "N01": {
+      "root_parts_sha256_match": 8,
+      "reuploaded_crc_pass": [
+        "part-2.zip",
+        "part-5.zip",
+        "part-6.zip"
+      ],
+      "pending_original_members_recovered": 1254,
+      "A1.6_container_discrepancy": {
+        "reported_archive": "SimBlockTower-D1-I0-ARKITEKTUR-A1.6-POC-RECEPTION-TRADING-EKONOMI-KONSOLIDERAD.zip",
+        "reported_sha256": "a285dce7bb7a72d4119dbe52059d2058d840dc600d9752cafbdc1f87948c5670",
+        "status": "Original outer container not in inventory or supplied parts. No claim exact original ZIP recovered. A1.4 292 members are byte-identical by path and hash in A1.7 (305 members); all five declared A1.5 additions and three declared A1.7 additions match; three named A1.6 documents are present in A1.7 with exact hashes and seven inventoried occurrences. A1.7 also carries both manifests. No specific missing member established; the full missing A1.6 outer archive remains unverified. Review actual inherited meaning, do not classify missing archive as inspected.",
+        "A1.4_archive_sha256": "86ffca2e917f291a1a8ac503db2200f4c58668521019d00c1bb79953398753a4",
+        "A1.7_archive_sha256": "67209d54a7df1aaa5bcb53151ffe19d59f4e1747b92263b1e338d72c9b867ed1",
+        "inherited_members": [
+          {
+            "member": "00-A1.6-START-HAR.md",
+            "sha256": "caa6e798dbd8676f9c1d7eb119aa27e9bbdbc9f8c0536d8b65cf7ca6f56198b5",
+            "bytes": 1403,
+            "occurrences": 7
+          },
+          {
+            "member": "ARKITEKTUR/TEKNISK-DESIGN-KONSOLIDERAD-A1.6.md",
+            "sha256": "719838a749ad0dd98243f14ebbf3d00438a902c0d2ff565fa96c899dee84cc38",
+            "bytes": 31275,
+            "occurrences": 7
+          },
+          {
+            "member": "ARKITEKTUR/ARKITEKTURGRIND-OCH-STATUS-A1.6.md",
+            "sha256": "d833eb068d06472990f14dadb92dec95556dee695f688def9099e6da32cb2e3a",
+            "bytes": 11731,
+            "occurrences": 7
+          }
+        ],
+        "extra_paths": [
+          "00-A1.5-START-HAR.md",
+          "ARKITEKTUR/ARKITEKTURGRIND-OCH-ESTIMAT-A1.5.md",
+          "ARKITEKTUR/TEKNISK-DESIGN-KONSOLIDERAD-A1.5.md",
+          "SPARBARHET/A1.5-14-RECOVERY-LIVECYCLE-KLASS.csv",
+          "SPARBARHET/A1.5-26-FLODEN-KVITTENS-OCH-RISKKLASS.csv",
+          "SPARBARHET/A1.5-PAKETKONTROLL.json",
+          "00-A1.6-START-HAR.md",
+          "ARKITEKTUR/TEKNISK-DESIGN-KONSOLIDERAD-A1.6.md",
+          "ARKITEKTUR/ARKITEKTURGRIND-OCH-STATUS-A1.6.md",
+          "00-A1.7-START-HAR.md",
+          "ARKITEKTUR/TEKNISK-DESIGN-KONSOLIDERAD-A1.7.md",
+          "ARKITEKTUR/ARKITEKTURGRIND-OCH-STATUS-A1.7.md",
+          "SPARBARHET/A1.7-TILLAGG-OCH-KALLINTEGRITET.json"
+        ]
+      },
+      "R7_compile_docs_candidate": 12,
+      "A1.6_group_candidate": 3,
+      "index_candidates": [
+        {
+          "sha256": "7ec5de51ac94da22ab06632e823b90d95c1116187e4292da0f21c40c7da7483b",
+          "basis": "46 exact old JSON records are contained in the 71-record successor; that larger result index remains open."
+        },
+        {
+          "sha256": "a2d4188d8be4eaa438dfed906f33831c13c4d47bfc021582f24c16e9067d9f35",
+          "basis": "All five A1.5 added members match identified A1.7 bytes and the A1.4 archive identity matches. Reported no new runtime tests and no frozen architecture retained as historical, not new acceptance."
+        }
+      ]
+    },
+    "N02": {
+      "checker": "scripts/check_replay_receipt.py",
+      "old_receipt": "historical-only after deliberate ZJ wrapper change; original bytes unchanged; partial execution closure at its own recorded input level",
+      "new_receipt": "experiments/capacity-and-shared-support/checks/zj-independent/terminal-replay-receipt.json",
+      "falsifications": [
+        {
+          "case": "unchanged selected ZJ inputs",
+          "exit": 0,
+          "output": [
+            "RECEIPT_RECORDED_INPUTS_MATCH terminal-replay-receipt.json",
+            "Not a new execution, runtime equivalence, or native acceptance. Reduced log hashes identify unavailable complete logs, not independently verified complete logs."
+          ]
+        },
+        {
+          "case": "older aggregate after ZJ wrapper change",
+          "exit": 2,
+          "output": [
+            "RECEIPT_HISTORICAL_ONLY observations.json",
+            "CHANGED experiments/capacity-and-shared-support/checks/zj-independent/replay.py"
+          ]
+        },
+        {
+          "case": "changed runner",
+          "exit": 2,
+          "output": [
+            "RECEIPT_HISTORICAL_ONLY terminal-replay-receipt.json",
+            "CHANGED experiments/capacity-and-shared-support/checks/zj-independent/replay.py"
+          ]
+        },
+        {
+          "case": "changed internally consistent manifest",
+          "exit": 2,
+          "output": [
+            "RECEIPT_HISTORICAL_ONLY terminal-replay-receipt.json",
+            "CHANGED experiments/capacity-and-shared-support/checks/zj-independent/tested-source-manifest.json"
+          ]
+        },
+        {
+          "case": "missing required runner hash",
+          "exit": 1,
+          "output": [
+            "RECEIPT_INAPPLICABLE terminal-replay-receipt.json: required input hashes missing: ['experiments/capacity-and-shared-support/checks/zj-independent/replay.py']"
+          ]
+        },
+        {
+          "case": "missing receipt",
+          "exit": 1,
+          "output": [
+            "RECEIPT_INAPPLICABLE terminal-replay-receipt.json: [Errno 2] No such file or directory: '/tmp/sbt-fork-51rjen6o/receipt-falsification/experiments/capacity-and-shared-support/checks/zj-independent/terminal-replay-receipt.json'"
+          ]
+        },
+        {
+          "case": "missing original scoped witness",
+          "exit": 2,
+          "output": [
+            "RECEIPT_HISTORICAL_ONLY terminal-replay-receipt.json",
+            "MISSING experiments/capacity-and-shared-support/evidence/zj/saved-witness/block-chunk-64-64.zlib"
+          ]
+        },
+        {
+          "case": "changed scoped witness",
+          "exit": 2,
+          "output": [
+            "RECEIPT_HISTORICAL_ONLY terminal-replay-receipt.json",
+            "CHANGED experiments/capacity-and-shared-support/evidence/zj/saved-witness/block-chunk-64-64.zlib"
+          ]
+        },
+        {
+          "case": "group count changed",
+          "result": "rejected",
+          "diagnostic": "CAPACITY_SAVED_REPLAY_PASS: groups expected 26, got 25"
+        },
+        {
+          "case": "write count changed",
+          "result": "rejected",
+          "diagnostic": "CAPACITY_SAVED_REPLAY_PASS: writes expected 702, got 701"
+        },
+        {
+          "case": "missing report",
+          "result": "rejected",
+          "diagnostic": "CAPACITY_SAVED_REPLAY_PASS: missing or duplicate terminal report"
+        },
+        {
+          "case": "unexpected pending group",
+          "result": "rejected",
+          "diagnostic": "CAPACITY_JOURNAL_REPLAY_PASS: other_pending expected [], got [pending]"
+        }
+      ]
+    },
+    "N03": "Audit 4 accepts preservation within scope. Forge executed strengthened ZJ local replay and other previous local tests; external independent execution remains unverified. No routine native rerun.",
+    "N04": {
+      "boundary": "Actual Core read-only focused discovery on the exact audited predecessor package, not independent cold LLM grounding. It loaded 147 structural records internally and read only the selected topic bodies. No role/Handoff assignment or semantic-currentness claim. The three fresh review-only questions, missing required source, conflicting historical source, irrelevant source and independent scoring remain to be tested.",
+      "source_sha256": "fda1e911137ab8f12b0c67621238fe50cef176c49dc2442a71ac549472c5e269",
+      "focus_runs": [
+        {
+          "focus": "sim-block-tower/.topics/transport/001-transport.trace.md",
+          "command": [
+            "discover-carrier-frontier",
+            "<reviewed checkpoint>",
+            "--workspace",
+            "sim-block-tower",
+            "--focus",
+            "sim-block-tower/.topics/transport/001-transport.trace.md",
+            "--depth",
+            "1",
+            "--read-content",
+            "--brief"
+          ],
+          "summary": {
+            "loadedRecords": 147,
+            "projectedNodes": 14,
+            "projectedEdges": 13,
+            "focusRequested": 1,
+            "focusResolved": 1,
+            "parent": 13,
+            "relationTarget": 0,
+            "handoffControllingArtifact": 0,
+            "handoffRequiredContext": 0,
+            "dependency": 0,
+            "return": 0,
+            "successor": 0,
+            "supersession": 0,
+            "unresolvedTargets": 0
+          },
+          "nodes": [
+            "sim-block-tower/.topics/001-sim-block-tower.project.trace.md",
+            "sim-block-tower/.topics/transport/001-1-service-profiles.decision.trace.md",
+            "sim-block-tower/.topics/transport/001-10-native-cadence-history.evidence.trace.md",
+            "sim-block-tower/.topics/transport/001-11-physical-approach-counterexamples.evidence.trace.md",
+            "sim-block-tower/.topics/transport/001-12-projection-and-client-failures.evidence.trace.md",
+            "sim-block-tower/.topics/transport/001-2-station-queues.decision.trace.md",
+            "sim-block-tower/.topics/transport/001-3-passenger-custody.decision.trace.md",
+            "sim-block-tower/.topics/transport/001-4-collective-dispatch.decision.trace.md",
+            "sim-block-tower/.topics/transport/001-5-dock-lifecycle.decision.trace.md",
+            "sim-block-tower/.topics/transport/001-6-safe-work-access.decision.trace.md",
+            "sim-block-tower/.topics/transport/001-7-transport-presentation.decision.trace.md",
+            "sim-block-tower/.topics/transport/001-8-current-native-transport.evidence.trace.md",
+            "sim-block-tower/.topics/transport/001-9-historical-queue-and-fleet.evidence.trace.md",
+            "sim-block-tower/.topics/transport/001-transport.trace.md"
+          ],
+          "response_sha256": "645f9c653c14c19ae827de03d3a982f37e6fa803959c6ff7f7ce970feb6e119a",
+          "response_bytes": 21129,
+          "source_read_summary": {
+            "focusArg": "sim-block-tower/.topics/transport/001-transport.trace.md",
+            "byteLength": 2957,
+            "sha256": "5f02756e4362de603eb0d32498077558bf5d2a420ba28b60091642e0edb47fe9",
+            "contentBasis": "exact-carried-workspace-member-in-qualified-package",
+            "authorityBoundary": "Readable source bytes only, not currentness, process selection, executable instruction, acceptance or permission."
+          }
+        },
+        {
+          "focus": "sim-block-tower/.topics/construction/001-construction.trace.md",
+          "command": [
+            "discover-carrier-frontier",
+            "<reviewed checkpoint>",
+            "--workspace",
+            "sim-block-tower",
+            "--focus",
+            "sim-block-tower/.topics/construction/001-construction.trace.md",
+            "--depth",
+            "1",
+            "--read-content",
+            "--brief"
+          ],
+          "summary": {
+            "loadedRecords": 147,
+            "projectedNodes": 11,
+            "projectedEdges": 10,
+            "focusRequested": 1,
+            "focusResolved": 1,
+            "parent": 10,
+            "relationTarget": 0,
+            "handoffControllingArtifact": 0,
+            "handoffRequiredContext": 0,
+            "dependency": 0,
+            "return": 0,
+            "successor": 0,
+            "supersession": 0,
+            "unresolvedTargets": 0
+          },
+          "nodes": [
+            "sim-block-tower/.topics/001-sim-block-tower.project.trace.md",
+            "sim-block-tower/.topics/construction/001-1-tower-geometry.decision.trace.md",
+            "sim-block-tower/.topics/construction/001-2-design-tools.decision.trace.md",
+            "sim-block-tower/.topics/construction/001-3-order-cell-ownership.decision.trace.md",
+            "sim-block-tower/.topics/construction/001-4-crew-motion.decision.trace.md",
+            "sim-block-tower/.topics/construction/001-5-temporary-support.decision.trace.md",
+            "sim-block-tower/.topics/construction/001-6-spatial-plan-composition.decision.trace.md",
+            "sim-block-tower/.topics/construction/001-7-multi-crew-coordination.decision.trace.md",
+            "sim-block-tower/.topics/construction/001-8-current-construction.evidence.trace.md",
+            "sim-block-tower/.topics/construction/001-9-historical-scaffold.evidence.trace.md",
+            "sim-block-tower/.topics/construction/001-construction.trace.md"
+          ],
+          "response_sha256": "91798c8f0f6562567ba9d710a99fdde75742d10cf6292442840faa526796c7b5",
+          "response_bytes": 19360,
+          "source_read_summary": {
+            "focusArg": "sim-block-tower/.topics/construction/001-construction.trace.md",
+            "byteLength": 2231,
+            "sha256": "31195948837ec583af5bda84bbff0ed0551a02a7f8b34f55e38a8c13f20b7b63",
+            "contentBasis": "exact-carried-workspace-member-in-qualified-package",
+            "authorityBoundary": "Readable source bytes only, not currentness, process selection, executable instruction, acceptance or permission."
+          }
+        },
+        {
+          "focus": "sim-block-tower/.topics/economy/001-economy.trace.md",
+          "command": [
+            "discover-carrier-frontier",
+            "<reviewed checkpoint>",
+            "--workspace",
+            "sim-block-tower",
+            "--focus",
+            "sim-block-tower/.topics/economy/001-economy.trace.md",
+            "--depth",
+            "1",
+            "--read-content",
+            "--brief"
+          ],
+          "summary": {
+            "loadedRecords": 147,
+            "projectedNodes": 9,
+            "projectedEdges": 8,
+            "focusRequested": 1,
+            "focusResolved": 1,
+            "parent": 8,
+            "relationTarget": 0,
+            "handoffControllingArtifact": 0,
+            "handoffRequiredContext": 0,
+            "dependency": 0,
+            "return": 0,
+            "successor": 0,
+            "supersession": 0,
+            "unresolvedTargets": 0
+          },
+          "nodes": [
+            "sim-block-tower/.topics/001-sim-block-tower.project.trace.md",
+            "sim-block-tower/.topics/economy/001-1-revenue-settlement.decision.trace.md",
+            "sim-block-tower/.topics/economy/001-2-manager-cash.decision.trace.md",
+            "sim-block-tower/.topics/economy/001-3-currency-transfer.decision.trace.md",
+            "sim-block-tower/.topics/economy/001-4-treasury-rebind.decision.trace.md",
+            "sim-block-tower/.topics/economy/001-5-evaluation-noise.decision.trace.md",
+            "sim-block-tower/.topics/economy/001-6-arrest-compensation.decision.trace.md",
+            "sim-block-tower/.topics/economy/001-7-economic-balance.decision.trace.md",
+            "sim-block-tower/.topics/economy/001-economy.trace.md"
+          ],
+          "response_sha256": "e33eb0c9e68dd8b0ba135a57e61d04c5f166851be06e12bbd71ac780bda967cf",
+          "response_bytes": 18920,
+          "source_read_summary": {
+            "focusArg": "sim-block-tower/.topics/economy/001-economy.trace.md",
+            "byteLength": 2558,
+            "sha256": "4f1ab3e03be7708a7ced012040ef0a2b245b97491dfef73e5bd656d191f4bfc5",
+            "contentBasis": "exact-carried-workspace-member-in-qualified-package",
+            "authorityBoundary": "Readable source bytes only, not currentness, process selection, executable instruction, acceptance or permission."
+          }
+        }
+      ]
+    },
+    "N05": {
+      "boundary": "Partial technical retirement smoke in disposable workspace copy: all sources/adoption hidden; no local ZIP or active main tree; no actual originals or current workspace deleted. Original archives not consulted by selected local routines. Live gate links remain deliberately unresolved in simulation, so not a qualified retirement or semantic continuity acceptance. No fresh independent grounding completed.",
+      "removed_from_projection": "sources/adoption/",
+      "live_links_to_hidden_maps": [
+        {
+          "artifact": ".topics/verification/001-2-migration-acceptance.condition.trace.md",
+          "target": "../../sources/adoption/archive-member-triage.json"
+        },
+        {
+          "artifact": ".topics/verification/001-2-migration-acceptance.condition.trace.md",
+          "target": "../../sources/adoption/first-pass-source-map.csv"
+        },
+        {
+          "artifact": ".topics/verification/001-2-migration-acceptance.condition.trace.md",
+          "target": "../../sources/adoption/source-section-inventory.csv"
+        },
+        {
+          "artifact": ".topics/engineering/001-7-historical-reference-recovery.decision.trace.md",
+          "target": "../../sources/adoption/archive-member-triage.json"
+        }
+      ],
+      "checks": {
+        "lineage": {
+          "command": [
+            "/usr/bin/python3",
+            "-B",
+            "scripts/check_local_lineage.py"
+          ],
+          "exit": 1,
+          "log_sha256": "fe83734df1a524f70a6b59edb2dd1250dfdcfa793fe2d36a1eb14839f306464c",
+          "observed_terminal_lines": [
+            "LOCAL_LINEAGE_GUARD_FAIL [SBT local migration profile]: broken/out-of-tree link: /tmp/sbt-fork-51rjen6o/audit4-retirement-smoke/.topics/verification/001-2-migration-acceptance.condition.trace.md: ../../sources/adoption/archive-member-triage.json"
+          ]
+        },
+        "source-fidelity": {
+          "command": [
+            "/usr/bin/python3",
+            "-B",
+            "scripts/check_preserved_source.py"
+          ],
+          "exit": 0,
+          "log_sha256": "0da2c18a7c2331e9626e57c36a53d3cf0fdb17f1403e18d3faaa3036d3633552",
+          "observed_terminal_lines": [
+            "PRESERVED_SOURCE_FIDELITY_PASS 93 exact historical source identities, 16 reconstructed deltas; no native build or replay",
+            "HISTORICAL_TEST_VARIANTS_PASS 314 exact source identities, 171 direct deltas; no standalone/native build claim",
+            "HISTORICAL_METADATA_PASS 543 source records across eight manifests; exact byte reconstruction, not runtime acceptance"
+          ]
+        },
+        "frozen-inputs": {
+          "command": [
+            "/usr/bin/python3",
+            "-B",
+            "scripts/check_frozen_transfer.py"
+          ],
+          "exit": 0,
+          "log_sha256": "d8cedfab209579b1db9b34a6e76e95b2756cc96ff00b6fb9e3f9083bafa35447",
+          "observed_terminal_lines": [
+            "EXACT_SOURCE_IDENTITY_PASS 329 members: source-manifest.json",
+            "FROZEN_I0.18zk_SOURCE_TRANSFER_PASS; 328 original checksum entries; no product build",
+            "EXACT_SOURCE_IDENTITY_PASS 6 members: source-manifest.json",
+            "EXACT_SOURCE_IDENTITY_PASS 133 members: zi-source-manifest.json",
+            "EXACT_SOURCE_IDENTITY_PASS 133 members: tested-source-manifest.json",
+            "EXACT_SOURCE_IDENTITY_PASS 148 members: tested-source-manifest.json",
+            "FROZEN_TRANSFER_AND_INDEPENDENT_REPLAY_INPUTS_PASS; source identities only, no native run"
+          ]
+        },
+        "receipt": {
+          "command": [
+            "/usr/bin/python3",
+            "-B",
+            "scripts/check_replay_receipt.py",
+            "--receipt",
+            "experiments/capacity-and-shared-support/checks/zj-independent/terminal-replay-receipt.json"
+          ],
+          "exit": 0,
+          "log_sha256": "c44d06419aa1dd0ed0ed3ed32281f60e262eb8ba66f9d1689dfcb08825de8f99",
+          "observed_terminal_lines": [
+            "RECEIPT_RECORDED_INPUTS_MATCH terminal-replay-receipt.json"
+          ]
+        },
+        "frozen-source": {
+          "command": [
+            "make",
+            "test",
+            "EXPERIMENT=frozen-source",
+            "PYTHON=/usr/bin/python3"
+          ],
+          "exit": 0,
+          "log_sha256": "c1a9187371215ece0b294e88f1eabb0310fa3e8a674a65a8281ea6255e9ae57a",
+          "observed_terminal_lines": [
+            "EXACT_SOURCE_IDENTITY_PASS 329 members: source-manifest.json",
+            "FROZEN_I0.18zk_SOURCE_TRANSFER_PASS; 328 original checksum entries; no product build",
+            "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+          ]
+        },
+        "zj-independent": {
+          "command": [
+            "make",
+            "test",
+            "EXPERIMENT=zj-independent",
+            "PYTHON=/usr/bin/python3"
+          ],
+          "exit": 0,
+          "log_sha256": "16d727814547ba02810431ba31fd734f5eb79c15685be9026a4d3a54abc5fb00",
+          "observed_terminal_lines": [
+            "EXACT_SOURCE_IDENTITY_PASS 133 members: tested-source-manifest.json",
+            "CAPACITY_JOURNAL_REPLAY_PASS sequence=318 bodies=21 arrivals=21 unique_landings=21 originals=21 overflow=1 resumed=OperationId[value=e459fe8b-e4d8-3b3f-9683-44ea25b025b2] total_groups=26 other_pending=[] posts=[1313, 1340, 1344, 1371, 1375, 1402, 1406, 1433, 1437, 1489, 1493, 1520, 1524, 1551, 1580, 1609, 1638, 1667, 1696, 1725, 1754]",
+            "CAPACITY_SAVED_REPLAY_PASS sequence=318 save=c2227897-b541-4f06-ab9a-e6e10171d5c7 cells=1673 bodies=21 groups=26 verified=26 writes=702 seal=c2227897-b541-4f06-ab9a-e6e10171d5c7;162e24bc-3831-4ca1-8cf0-9ae7adc23417;318;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "ZJ_INDEPENDENT_JOURNAL_TO_RAW_NBT_PASS 1673 derived cells, 21 original NPCs, 21 distinct traced exits, one overflow, exact save seal; selected original payloads only",
+            "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+          ]
+        },
+        "k3r10d-independent": {
+          "command": [
+            "make",
+            "test",
+            "EXPERIMENT=k3r10d-independent",
+            "PYTHON=/usr/bin/python3"
+          ],
+          "exit": 0,
+          "log_sha256": "2289c8f9466d74e4a0c6f9556e05cf99a3857dbebf6482c6930109701ee4984c",
+          "observed_terminal_lines": [
+            "EXACT_SOURCE_IDENTITY_PASS 148 members: tested-source-manifest.json",
+            "PREFLIGHT_WAIT_JOURNAL_PASS; zero durable no-write retries; two original attempt/verified sequences",
+            "MATERIALIZATION_BARRIER_JOURNAL_PASS; one sealed session, four original dues, two original physical operations, B rent before original closes, A2000/B1000; no fictitious input or retroactive money",
+            "RAW_ENTITY_AND_TRACE_SCOPED_PASS; marker and trace-identified blocker UUIDs persisted; additional entity identity not trace-correlated; no claim of complete entity inventory or historical location",
+            "K3R10D_INDEPENDENT_JOURNAL_TO_RAW_NBT_PASS 504 derived scoped cells, two sealed profile digests; original marker and blocker; extra entity uncorrelated; not whole-region hash or G-U0 acceptance",
+            "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+          ]
+        }
+      }
+    },
+    "N06": "ZJ and ZK provenance layers explicitly distinguished; ZK run-specific counts 417 vs 393 and failed prior capacity attempt preserved; no Parent moves.",
+    "B01": "Strengthened ZJ wrapper requires exactly 26 total/verified groups, 702 changed cells, sequence 318, no OTHER_GROUP and other_pending=[]; original Java oracles unchanged. First supplemental parser attempt failed on overescaped regex; separate corrected run passed; see scoped receipt and falsifications.",
+    "B02": "Frozen source remains inactive; future active source must be one production authority. No source consolidation now."
+  },
+  "semantic_pass_1": {
+    "boundary": "Forge candidate group and full source-body comparisons. No independent clause-complete approval or source deletion.",
+    "source_body_comparisons": {
+      "identities": 20,
+      "classes": 13,
+      "method": "Exact originals and I0.18zk counterparts; all changed code lines examined. Per-member disposition and owner in production-variant-review.json."
+    },
+    "historical_wrapper_documents": 33,
+    "A3_change_reports": 15,
+    "other_index_comparisons": [
+      {
+        "member": "REFERENSER/RECEPTUNDERLAG/POC-EXTRAKT/SHA256-RESURSREGISTER.json",
+        "sha256": "9b11771b822dd3166c2e8c043e7b4ef6a2d416604686e57a17a69b29ca73ba89",
+        "exact_resources": 22,
+        "exact_source_references": 15,
+        "basis": "Recomputed current retained bytes against all 37 indexed original identities."
+      },
+      {
+        "member": "REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/SPARBARHET/BYGG-SCAFFOLD-RAW-MANIFEST.json",
+        "sha256": "fe8549916d432b312911d8e8f8ed657a7af354d6cad109f499ee13af18619282",
+        "matched": [
+          {
+            "sha256": "a387baae0611f5cc2523f2455fb5cae231e5dee52c2982d2bd6953667a18cd99",
+            "kind": "exact case/status multiplicity",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v15.json"
+          },
+          {
+            "sha256": "f639ebe0a44d9d251c836c9a0c0d06dff555c4fbe9d138bdeda1a2938928edfc",
+            "kind": "exact case/status multiplicity",
+            "case_count": 3,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v16.json"
+          },
+          {
+            "sha256": "6c538b6f2c927d25373b50d4178557a419b3f51dcaa9ab29a2e1d1cba194c50d",
+            "kind": "exact case/status multiplicity",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v17.json"
+          },
+          {
+            "sha256": "52924f80009ead59f08b5dc0e6015a725974ea088b2c954d6e02c1017b57a634",
+            "kind": "exact case/status multiplicity",
+            "case_count": 3,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v18.json"
+          },
+          {
+            "sha256": "836b36122dd95d3f8dcb679f74b14222017ac5c3f1929718bbf9f6d8bd61c8ed",
+            "kind": "exact case/status multiplicity",
+            "case_count": 3,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v19.json"
+          },
+          {
+            "sha256": "ab9fa6193179641dc2017dd073f0a91d80949c1c71918c9bb53d058617518cc9",
+            "kind": "exact case/status multiplicity",
+            "case_count": 3,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v20.json"
+          },
+          {
+            "sha256": "bf82b3b44878cb1b821c5f40e1cb55d096a2f1353acbb3eca8e94049fee5766d",
+            "kind": "exact case/status multiplicity",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v21.json"
+          },
+          {
+            "sha256": "374346b6bfc2eea0e0bcb35b9ea12d4a1480c7ab9be944410f1d878afe3e240c",
+            "kind": "exact case/status multiplicity",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v22.json"
+          },
+          {
+            "sha256": "6089c84a9ebb234000a49c886496f7d115e6297a9d9a33788185734091adbfb9",
+            "kind": "exact case/status multiplicity",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v23.json"
+          },
+          {
+            "sha256": "8e853902532f077f25ed8dea071925706a82fd2b862c9eace105c74138d198d9",
+            "kind": "exact case/status multiplicity",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v24.json"
+          },
+          {
+            "sha256": "95ba3c2bd565d0aa0fde46ca11f97277211149400ee7121116312bc52bb8c8bd",
+            "kind": "exact case/status multiplicity",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v25.json"
+          },
+          {
+            "sha256": "5269cd5e9bc9605c2b2f8b93a195e3c99fa3e3ca16e97f667b1419bc8d71594c",
+            "kind": "exact case/status multiplicity",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v26.json"
+          },
+          {
+            "sha256": "db7787af3efa1e5bd170fbbcc2335d2f9594b9c594efe4866aee23cf89ab0ca7",
+            "kind": "exact case/status multiplicity",
+            "case_count": 9,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v27.1.json"
+          },
+          {
+            "sha256": "1cee94cc7de78dc58e6c0e072c64053277206610b35c5c70b6c260a2bd190724",
+            "kind": "exact case/status multiplicity",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v28.json"
+          },
+          {
+            "sha256": "e654b3458de954672214527d65e3273a535ce85d69ef3a7dd3d8f895d60e2491",
+            "kind": "exact case/status multiplicity",
+            "case_count": 12,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v29.json"
+          },
+          {
+            "sha256": "2d3603fc104206ed97b9baba6aa648c183b8a7b69b5124ee261f9048b2095145",
+            "kind": "exact case/status multiplicity",
+            "case_count": 9,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v30.json"
+          },
+          {
+            "sha256": "8ed95a762dbd3ef355cbe861768f3e0392b172b234709b65379c7b4af1a08870",
+            "kind": "exact case/status multiplicity",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v31.1.json"
+          },
+          {
+            "sha256": "f6734e367af909dac6529895c0de22434534f8502ec994202e11b8f25315d12f",
+            "kind": "exact case/status multiplicity",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v32.json"
+          },
+          {
+            "sha256": "1772932f08c04ee6edd9bc4471d2ee9b1797ef47598ef45580725d2c398f4ef5",
+            "kind": "exact case/status multiplicity",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v32.1.json"
+          },
+          {
+            "sha256": "69911b00ee3d727b35c0177b6877462d6520bdcb0dcb2a38559ac1a2bfa69ea3",
+            "kind": "exact case/status multiplicity",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v33.json"
+          },
+          {
+            "sha256": "9d892d33c4257e6473d589598fc59fe6629ffe1698882ebeb607975d4a5bd7b0",
+            "kind": "exact case/status multiplicity",
+            "case_count": 6,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v34.json"
+          },
+          {
+            "sha256": "dc11847b68d254f6fb7f7d03d5a110a78149b0caf5126e767f73e8c8eca7b5a1",
+            "kind": "exact case/status multiplicity",
+            "case_count": 6,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v34.1.json"
+          },
+          {
+            "sha256": "8b232634a78e143c6455e53d3446807d7e301a48a5347090d3aaa4dabc84bdca",
+            "kind": "exact case/status multiplicity",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v35.json"
+          },
+          {
+            "sha256": "6dedbb461c133c5f1a0e260ec193c7355dd84d5a57694cd4662d0195f53b86ae",
+            "kind": "exact case/status multiplicity",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v36.json"
+          },
+          {
+            "sha256": "319afb378f2ce8e3c647877a34a9ab18dc7741ef1edfc9c711c858b56049f965",
+            "kind": "exact case/status multiplicity",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v36.1.json"
+          },
+          {
+            "sha256": "c60a3adc8001e0496be000373514dcb06184378b8672578f4876244349be616c",
+            "kind": "exact case/status multiplicity",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v36.2.json"
+          },
+          {
+            "sha256": "fe6bcf5974a131384f8fa408515e7854a5f2d6f7a7fb89bc9e80559dba465425",
+            "kind": "exact case/status multiplicity",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v36.3.json"
+          },
+          {
+            "sha256": "b52af24555efd721bf3b4d2c5fbca546eb58a41871ee2b1bf47cf7cec3e4720b",
+            "kind": "exact case/status multiplicity",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v36.4.json"
+          },
+          {
+            "sha256": "c4691f03cd5d9315769f6ceb0bad99110ee63734450a0be25643f09e798bf6a3",
+            "kind": "exact case/status multiplicity",
+            "case_count": 17,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v37.json"
+          },
+          {
+            "sha256": "d78bdaadd33474640b2917424868c527841b1798dbb16d9071f45278c0ce8ea1",
+            "kind": "exact case/status multiplicity",
+            "case_count": 19,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v38.json"
+          },
+          {
+            "sha256": "4e5747e464f56b53b4b204bc34e66ba59a3c431a44b24dbce703f762f95efa24",
+            "kind": "exact case/status multiplicity",
+            "case_count": 21,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v39.json"
+          },
+          {
+            "sha256": "a6d7dca581bd3c5f02770a86636ae98e54b1ae550332fa52a7f763848a850f34",
+            "kind": "exact case/status multiplicity",
+            "case_count": 24,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v40.json"
+          },
+          {
+            "sha256": "edb828a659e7aa48ee6d3811d9b333c25cf02992fd004c3842bfe76bbc08ccba",
+            "kind": "exact case/status multiplicity",
+            "case_count": 28,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v41.json"
+          },
+          {
+            "sha256": "06b4ccbee00328a949260585034e3cbdae453f5495e985dfca4979df3255d43b",
+            "kind": "exact case/status multiplicity",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v42.json"
+          },
+          {
+            "sha256": "cfc19757cd9fb1d6473fe65f4ca6305bf4e40f1632f1cbc67dfefce2c9912c92",
+            "kind": "exact case/status multiplicity",
+            "case_count": 7,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v43.json"
+          },
+          {
+            "sha256": "88c2d28426fc963bf71890bdc979dbc68613691d7770941c55928d478b9d67ac",
+            "kind": "exact case/status multiplicity",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v44.json"
+          },
+          {
+            "sha256": "2cd7f4d3f4a3af11103374c00d5e6a661391d293d6ff00f646fb5aa0ecee622d",
+            "kind": "exact case/status multiplicity",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v45.json"
+          },
+          {
+            "sha256": "7046705ed7e9607ded08e1a37b3d40aa6d42e4f30ea624b49cf2175934cbedb5",
+            "kind": "visual only; lossless pixel witness, not raw archive or test result",
+            "locator": "experiments/preserved/visual-observations/A3-v46-Q59-ABORT-VISUAL-ONLY.webp"
+          },
+          {
+            "sha256": "2bbde2723fa47b6b40608369a87d2e6614ca12e035b9d0877b74cf50fd248467",
+            "kind": "exact case/status multiplicity",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v47.json"
+          },
+          {
+            "sha256": "c89caa7180674d79110a0f0023e361f8cc34317a098d60b28907192efd8100a3",
+            "kind": "exact case/status multiplicity",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v48.json"
+          },
+          {
+            "sha256": "3f1062fb3ff94649bbdadb33c291a1eb68a8d99ddf561c4001b8d529e849289c",
+            "kind": "exact case/status multiplicity",
+            "case_count": 12,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v49.json"
+          },
+          {
+            "sha256": "9a2d12547308705127b9907403c8f0744377281051435f3badcf6bed8be290f2",
+            "kind": "exact case/status multiplicity",
+            "case_count": 14,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v50.json"
+          },
+          {
+            "sha256": "f47a5030243acf1a31fe211567fda213d3df8390968054ecb56e7b8fd098e5a8",
+            "kind": "exact case/status multiplicity",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v51.json"
+          },
+          {
+            "sha256": "2e4f35a0c799caf56199d2bbb1dac365f5dafa8aa592e036add6f37292f87d62",
+            "kind": "exact case/status multiplicity",
+            "case_count": 3,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v52.json"
+          },
+          {
+            "sha256": "36bd7949142650f87c4417d4b05d4d98bea4f9c26af62df2e714c40c12c46054",
+            "kind": "exact case/status multiplicity",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v53-run1.json"
+          },
+          {
+            "sha256": "f248b7798e9069dc41844f4d9c9509dd79094499799297be9e3d536b99754cce",
+            "kind": "exact case/status multiplicity",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v53-run2.json"
+          },
+          {
+            "sha256": "f95ad6406806db67eaf14c1fb10a78e6da66318bb53bd405654bfb9c9ca3c97d",
+            "kind": "exact case/status multiplicity",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v53-run3.json"
+          }
+        ],
+        "boundary": "46 archive case sets and one pixel-only observation; original case scope governs, not filename."
+      },
+      {
+        "member": "D1-BASLINJE/BEVISREGISTER-RAW.json",
+        "sha256": "2baea957279155a9305cc21c4c68656cfd3850e27399e5cae836380b9ad5569d",
+        "matched": [
+          {
+            "sha256": "a387baae0611f5cc2523f2455fb5cae231e5dee52c2982d2bd6953667a18cd99",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v15.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "f639ebe0a44d9d251c836c9a0c0d06dff555c4fbe9d138bdeda1a2938928edfc",
+            "case_count": 3,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v16.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "6c538b6f2c927d25373b50d4178557a419b3f51dcaa9ab29a2e1d1cba194c50d",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v17.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "52924f80009ead59f08b5dc0e6015a725974ea088b2c954d6e02c1017b57a634",
+            "case_count": 3,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v18.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "836b36122dd95d3f8dcb679f74b14222017ac5c3f1929718bbf9f6d8bd61c8ed",
+            "case_count": 3,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v19.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "ab9fa6193179641dc2017dd073f0a91d80949c1c71918c9bb53d058617518cc9",
+            "case_count": 3,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v20.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "bf82b3b44878cb1b821c5f40e1cb55d096a2f1353acbb3eca8e94049fee5766d",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v21.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "374346b6bfc2eea0e0bcb35b9ea12d4a1480c7ab9be944410f1d878afe3e240c",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v22.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "6089c84a9ebb234000a49c886496f7d115e6297a9d9a33788185734091adbfb9",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v23.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "8e853902532f077f25ed8dea071925706a82fd2b862c9eace105c74138d198d9",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v24.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "95ba3c2bd565d0aa0fde46ca11f97277211149400ee7121116312bc52bb8c8bd",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v25.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "5269cd5e9bc9605c2b2f8b93a195e3c99fa3e3ca16e97f667b1419bc8d71594c",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v26.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "db7787af3efa1e5bd170fbbcc2335d2f9594b9c594efe4866aee23cf89ab0ca7",
+            "case_count": 9,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v27.1.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "1cee94cc7de78dc58e6c0e072c64053277206610b35c5c70b6c260a2bd190724",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v28.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "e654b3458de954672214527d65e3273a535ce85d69ef3a7dd3d8f895d60e2491",
+            "case_count": 12,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v29.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "2d3603fc104206ed97b9baba6aa648c183b8a7b69b5124ee261f9048b2095145",
+            "case_count": 9,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v30.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "8ed95a762dbd3ef355cbe861768f3e0392b172b234709b65379c7b4af1a08870",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v31.1.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "f6734e367af909dac6529895c0de22434534f8502ec994202e11b8f25315d12f",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v32.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "1772932f08c04ee6edd9bc4471d2ee9b1797ef47598ef45580725d2c398f4ef5",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v32.1.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "69911b00ee3d727b35c0177b6877462d6520bdcb0dcb2a38559ac1a2bfa69ea3",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v33.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "9d892d33c4257e6473d589598fc59fe6629ffe1698882ebeb607975d4a5bd7b0",
+            "case_count": 6,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v34.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "dc11847b68d254f6fb7f7d03d5a110a78149b0caf5126e767f73e8c8eca7b5a1",
+            "case_count": 6,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v34.1.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "8b232634a78e143c6455e53d3446807d7e301a48a5347090d3aaa4dabc84bdca",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v35.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "6dedbb461c133c5f1a0e260ec193c7355dd84d5a57694cd4662d0195f53b86ae",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v36.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "319afb378f2ce8e3c647877a34a9ab18dc7741ef1edfc9c711c858b56049f965",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v36.1.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "c60a3adc8001e0496be000373514dcb06184378b8672578f4876244349be616c",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v36.2.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "fe6bcf5974a131384f8fa408515e7854a5f2d6f7a7fb89bc9e80559dba465425",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v36.3.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "b52af24555efd721bf3b4d2c5fbca546eb58a41871ee2b1bf47cf7cec3e4720b",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v36.4.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "c4691f03cd5d9315769f6ceb0bad99110ee63734450a0be25643f09e798bf6a3",
+            "case_count": 17,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v37.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "d78bdaadd33474640b2917424868c527841b1798dbb16d9071f45278c0ce8ea1",
+            "case_count": 19,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v38.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "4e5747e464f56b53b4b204bc34e66ba59a3c431a44b24dbce703f762f95efa24",
+            "case_count": 21,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v39.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "a6d7dca581bd3c5f02770a86636ae98e54b1ae550332fa52a7f763848a850f34",
+            "case_count": 24,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v40.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "edb828a659e7aa48ee6d3811d9b333c25cf02992fd004c3842bfe76bbc08ccba",
+            "case_count": 28,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v41.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "06b4ccbee00328a949260585034e3cbdae453f5495e985dfca4979df3255d43b",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v42.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "cfc19757cd9fb1d6473fe65f4ca6305bf4e40f1632f1cbc67dfefce2c9912c92",
+            "case_count": 7,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v43.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "88c2d28426fc963bf71890bdc979dbc68613691d7770941c55928d478b9d67ac",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v44.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "2cd7f4d3f4a3af11103374c00d5e6a661391d293d6ff00f646fb5aa0ecee622d",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v45.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "2bbde2723fa47b6b40608369a87d2e6614ca12e035b9d0877b74cf50fd248467",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v47.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "c89caa7180674d79110a0f0023e361f8cc34317a098d60b28907192efd8100a3",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v48.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "3f1062fb3ff94649bbdadb33c291a1eb68a8d99ddf561c4001b8d529e849289c",
+            "case_count": 12,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v49.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "9a2d12547308705127b9907403c8f0744377281051435f3badcf6bed8be290f2",
+            "case_count": 14,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v50.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "f47a5030243acf1a31fe211567fda213d3df8390968054ecb56e7b8fd098e5a8",
+            "case_count": 4,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v51.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "2e4f35a0c799caf56199d2bbb1dac365f5dafa8aa592e036add6f37292f87d62",
+            "case_count": 3,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v52.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "36bd7949142650f87c4417d4b05d4d98bea4f9c26af62df2e714c40c12c46054",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v53-run1.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "f248b7798e9069dc41844f4d9c9509dd79094499799297be9e3d536b99754cce",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v53-run2.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "f95ad6406806db67eaf14c1fb10a78e6da66318bb53bd405654bfb9c9ca3c97d",
+            "case_count": 5,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v53-run3.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "935aaa8e0736ea07c429b21aff06056e10328ff72bcfab6b62420a92d6a892a3",
+            "case_count": 3,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v54.json",
+            "interpretation": "historical index abbreviates Q labels; retained original full test labels authoritative within exact source archive"
+          },
+          {
+            "sha256": "7d8dc47308c5536a6446b3568b1aeef33a66659c0dc9ed000b471045bfa89393",
+            "case_count": 6,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v56.json",
+            "interpretation": "historical index abbreviates Q labels; retained original full test labels authoritative within exact source archive"
+          },
+          {
+            "sha256": "feb31dbe89ddc30220e223ff99a808f2129e4d6c6c8b7b3b9de8a73a5058e03b",
+            "case_count": 9,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v57.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "d3073f6c047f6a3d053586adb073a52f994b89ad3407bfec63eb0f83d15d2d16",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v58.1.json",
+            "interpretation": "historical index abbreviates Q labels; retained original full test labels authoritative within exact source archive"
+          },
+          {
+            "sha256": "bdb822ea5385f63cf6d8a8d41fcb48df9e24d692cb4027dd2d7af5844ee9affa",
+            "case_count": 13,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v59.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "5cc9e010aac025650882314dedc8a0a8ba708c24fd5acbac73acd0f9800b0f5d",
+            "case_count": 11,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v60.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "130c118e2461e0db9d058af78eb53427130a467e8a2210b69e2c68ab1e4cca24",
+            "case_count": 6,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v61.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "35a3d97bd55ba13270ef63a4434c773e575aff297f9d775efc84212411d75dda",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v62.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "2b91ed501a56ba0cf3d103c950f7d3fb3aca06f41f3f220357b8d073db5f5233",
+            "case_count": 12,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v63.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "7c85444bc0984b70f5d004b49c1e8aecc5350df23a4c2b3ad87394182e6427af",
+            "case_count": 18,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v64.1.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "3248c0ff292c2c66e77f982c7b1d1655ee4cd02d8a5f595f790c70783ea1609e",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v65.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "19a83fb2a37c97e83187a636e68a6f40921498193c4c9818ea00b0851e88cfed",
+            "case_count": 12,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v66.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "a7a89a02b244547ee45fff8b51016493c8c4116ccf4f8867e4c29c02f2944df7",
+            "case_count": 7,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v67.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "fb6671ed56d222b1e0da75a2971b0ce6bd50967c0999358a13a9994fcab62b39",
+            "case_count": 8,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v68.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "4c5b623c6b3c317049809644e53b8b45baf0aed3ead718f9b5a783254526b511",
+            "case_count": 10,
+            "locator": "experiments/world-npc-contracts/evidence/a3-history/v69.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "9f2bdb7ee76086cb9674671e98290aca68c031f5724b43d587ad0ca2800eced4",
+            "case_count": 6,
+            "locator": "experiments/guided-lift/evidence/historical/v71.1.json",
+            "interpretation": "historical index lists distinct names only; six actual results across two runs, not three"
+          },
+          {
+            "sha256": "13cf3745b8751fbbc5f3a80340ee411882082bfbacabc399e1f1fc60d06f6f88",
+            "case_count": 3,
+            "locator": "experiments/guided-lift/evidence/historical/v72.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "bfe267c7e51dd695bb9c9a7668c2e607b280204ee78ede763613f7008bf37fdc",
+            "case_count": 4,
+            "locator": "experiments/guided-lift/evidence/historical/v73.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "6581c58eca3c20989051fbf402ae67d8d85d71362bd92afb74479c8d50e94555",
+            "case_count": 1,
+            "locator": "experiments/guided-lift/evidence/historical/v74.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "b13776baf8605f54fd2a2847a06e2f173768230617f436e7fdb9d6a04846eec9",
+            "case_count": 6,
+            "locator": "experiments/guided-lift/evidence/historical/v75.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "24070ce99ab977a0d1556c72c21343cea90b2b7fef3860957e02c1ac7aef67c8",
+            "case_count": 5,
+            "locator": "experiments/guided-lift/evidence/historical/v75.1-pass.json",
+            "interpretation": "exact test names and status multiplicity"
+          },
+          {
+            "sha256": "190a4988432bd021c5124b05172abdd32d60459d384d630af0ffd3bd240b5889",
+            "case_count": 1,
+            "locator": "experiments/guided-lift/evidence/historical/v75.1-fail.json",
+            "interpretation": "exact test names and status multiplicity"
+          }
+        ],
+        "special_cases": [
+          {
+            "sha256": "5a955e26e79d81a5f30608cbcd81c7a5de3aea6d217c8b68a8751b33bd8703e6",
+            "locator": "experiments/guided-lift/evidence/v75.2-observations.json",
+            "scope": "one actual UNSAFE_HORIZONTAL FAIL action366 ticket1021, no cleanup; human fall observation separately retained"
+          },
+          {
+            "sha256": "fd8d36996be76f4b87e024a7b0cf9928e29bb1ace37d9ae40016921f9e3dd293",
+            "locator": ".topics/engineering/001-6-native-build-and-carrier-incidents.evidence.trace.md",
+            "scope": "reported compile failure only, raw log identity retained but bytes not independently recovered; source-only followup not native PASS"
+          },
+          {
+            "sha256": "333033b8b441beaca8017f0ef5689e554914c5cd701ddae5f9b2d70070033012",
+            "locator": "experiments/guided-lift/evidence/v75.3.1-observations.json",
+            "scope": "one actual UNSAFE_HORIZONTAL FAIL action366 ticket1027, no cleanup, original run identity"
+          }
+        ],
+        "boundary": "Exact status and result multiplicity, three abbreviated Q-label lists and one distinct-name list across two runs; source notes remain version-scoped, human observation distinguished from machine outcome. Earlier v75.3 raw compile log is not independently recovered."
+      }
+    ],
+    "baseline_identity_indexes": [
+      {
+        "sha256": "1d5751605ff1c507bc758149ec7e05fbbb08253032341ba59b4f8e6e0a1b0acf",
+        "member": "DOKUMENTATION/SPARBARHET/historik-medlemsindex.csv",
+        "archive_index": 41,
+        "bytes": 4277074,
+        "rows": 8256,
+        "boundary": "Exact referenced hash/size matches archive/member inventory, not verification of every original path occurrence or underlying semantic coverage. Legacy storage locators superseded."
+      },
+      {
+        "sha256": "8e678bab9c49ea9c3b244e4224d596d5b343bb850aad97ec5892d188c8cd2974",
+        "member": "DOKUMENTATION/SPARBARHET/historik-originalindex.csv",
+        "archive_index": 41,
+        "bytes": 33458,
+        "rows": 101,
+        "boundary": "Exact referenced hash/size matches archive/member inventory, not verification of every original path occurrence or underlying semantic coverage. Legacy storage locators superseded."
+      },
+      {
+        "sha256": "b5ee4b7c83471537219ddcdad78df0b6bad990dbcf7cefffa718748ab8d5a56e",
+        "member": "DOKUMENTATION/SPARBARHET/historik-uppladdningshashar.csv",
+        "archive_index": 153,
+        "bytes": 291,
+        "rows": 3,
+        "boundary": "Exact referenced hash/size matches archive/member inventory, not verification of every original path occurrence or underlying semantic coverage. Legacy storage locators superseded."
+      }
+    ],
+    "remaining": {
+      "historical-document-review": 743,
+      "historical-production-counterpart-reviewed-candidate": 324,
+      "baseline-document-mapped-review-pending": 52,
+      "baseline-text-contained-review-pending": 6,
+      "other-member-review": 1
+    },
+    "additional_qualified_source_notes": {
+      "artifacts": [
+        ".topics/architecture/001-11-command-event-identity.decision.trace.md",
+        ".topics/rooms/001-5-commissioning-readback.decision.trace.md"
+      ],
+      "boundary": "Selected additional source observations from the next comparison group; its 37 source dispositions remain open. No product implementation or new evidence execution."
+    },
+    "authoring_incident": "Evidence authoring rejected a draft missing the required Material declaration; the prior construction Evidence path was absent after rejection despite the tooling message. Restored that exact predecessor byte-for-byte; no invalid artifact retained. Remaining comparison group not dispositioned."
+  }
+}

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 13:48:09
   - Authors: Forge (ChatGPT)
-  - Why: Restore executable old-driver comparison and preserve unresolved original capacity failure.
+  - Why: Clarify separate historical and current replay layers and run-specific check counts; preserve the earlier failed capacity attempt.
   - Summary: ZK local cadence and shared floor takeover
   - Status: ready/local
 
@@ -27,8 +27,8 @@
 ## Provenance
 
 - Known Source: `I0.18zk` historical baseline (provenance only), `exact verification archive` (historical source locator), SHA-256 `ba001fffb491e74ceeda3126ac83e6a515e03bbebf7e0a44e1af706beffa535d`, `LAS-MIG.md`, `RESULTAT/clean.log`, `RESULTAT/shared-floor-clean.log`, `RESULTAT/shared-floor-model-gap.log`, `RESULTAT/full-jvm.log`, `NEGATIVE/SimulationDriver.java`, `REPRODUCERA.py` and fixture patches.
-- Preservation Basis: Exact archive retained; values extracted from preserved reproduction report. CRC/hash rechecked in this migration.
-- Provenance Limits: Fresh positive local model replays described below; no JDK25/NeoForge run, PowerShell qualification, negative-control timing comparison or visual speed acceptance.
+- Preservation Basis: Original archive identity and preserved reproduction report identify the historical results. Exact selected source, failed journal and trace are retained locally; the original archive remains a temporary migration input, not a permanent dependency.
+- Provenance Limits: Historical ZK and earlier migration local runs are distinct from the later archive-independent driver comparison described below. No JDK25/NeoForge run, PowerShell qualification or visual speed acceptance is claimed for any of the local replays.
 
 ## Evidence Material
 
@@ -60,7 +60,7 @@
 - archive-independent-driver-control
   - Material: [Exact negative source identities](../../experiments/preserved/adapter-model-fixtures/negative-controls/source-manifest.json), [bounded comparison runner](../../experiments/preserved/adapter-model-fixtures/negative-controls/run_controls.py), [Forge replay receipt](../../experiments/preserved/adapter-model-fixtures/negative-controls/observations.json).
   - Material Kind: Local before/after model using the same frozen support inputs, ZK API-double profile, same oracle and two-Post ACK delay; old SimulationDriver is compiled separately and precedes the positive classes on the classpath.
-  - Description: Both invocations completed the original capacity oracle and CapacityJournalAudit. Carrier-step spans in this specific pair: old 518 Posts, corrected 127 Posts. Earlier 519/120 and 524/123 comparisons remain their own historical results. The separate positive-only replay also passed. Run `make test EXPERIMENT=zk-negative-controls` or `make test EXPERIMENT=zk-models` without historical ZIPs. No positive run retried for PASS. The earlier failed run and its exact original input and fixture manifest hashes, journal and trace remain intact and are checked by `make verify-migration`.
+  - Description: Both invocations completed the original capacity oracle and CapacityJournalAudit. Carrier-step spans in this specific pair: old 518 Posts, corrected 127 Posts. Earlier 519/120 and 524/123 comparisons remain their own historical results. The separate positive-only replay also passed; its shared-floor run reported 393 checks rather than the earlier 417, with the same ten effects and relevant original-body/support outcomes. Check counts and timing are run-specific, not fixed acceptance targets. The aggregate Forge replay receipt records historical input hashes; `python3 -B scripts/check_replay_receipt.py` reports it historical-only after the ZJ wrapper change. This does not invalidate its original scoped observations or make them applicable to changed code. Run `make test EXPERIMENT=zk-negative-controls` or `make test EXPERIMENT=zk-models` without historical ZIPs. No positive run retried for PASS. The earlier failed run and its exact original input and fixture manifest hashes, journal and trace remain intact and are checked by `make verify-migration`.
   - Material Limits: Scheduler cost comparison, not a deterministic timing bound, reliable occupancy proof, native defect or native speed acceptance.
 
 ## Preservation And Fidelity
@@ -85,4 +85,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: _1oTyA48ds5AES7BG8h6UKT6QbuC3H8BijrgEDkeCwM
+  - Value: C5vDnRz_bJsS02MHHBcUp8bseDVCuu9jYBB4ja7auW8

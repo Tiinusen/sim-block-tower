@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 15:03:09
   - Authors: Forge (ChatGPT)
-  - Why: Retain source-only API fixes and fixture-scope comments from historical checksum manifests.
+  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
   - Summary: Early treasury and world adapter feasibility
   - Status: ready/local
 
@@ -46,6 +46,11 @@
   - Material Kind: Original delivery header context, not a new successful compilation.
   - Description: v4 disambiguated `net.minecraft.world.level.pathfinder.Path` and `java.nio.file.Path`; do not treat an import repair as proof of movement. v5 explicitly source-only targeting Minecraft 26.3 / NeoForge 26.3.0.103. v6 source-unverified, only C0–C2 navigation fixture modifications. These headers are source and test-scope boundaries, not new runtime outcomes.
 
+- early-fixture-environment-counterexample
+  - Material: Original A3 v6 change report SHA-256 `b42d1025c61c` (prefix; exact original member identity in the source review inventory), with the preserved v6 producer.
+  - Material Kind: Source-reported cause of an inconclusive environment and bounded corrective recipe, not a new successful native run.
+  - Description: v5 anchored the arena at `player.blockPosition()`, which when the Creative player flew could place the test in mid-air (`start_goal_not_walkable`). v6 instead used `getHeightmapPos(MOTION_BLOCKING_NO_LEAVES)` and at most 12 deterministic loaded candidate anchors, with 13×12 supporting cells and two clear air blocks. An unrelated living entity entering the fixture during traversal emits `environment_interference` (tick/type/position); MAZE_ENVIRONMENT is not a navigation failure. Up to two further attempts were allowed only for that environment-invalidated scenario, not to reroll genuine FAIL. Only current-process owned fixtures may be removed. This is a historical experiment setup, not product geometry or permission to excavate terrain.
+
 ## Preservation And Fidelity
 
 - Preservation State: Selected exact historical sources are preserved: [A0 menu-only negative](../../experiments/treasury-menu-negative/source-manifest.json), [A1 private container](../../experiments/treasury-private-container/source-manifest.json), [A2 persistent container](../../experiments/treasury-persistent-container/source-manifest.json) and [A3 world/NPC contracts](../../experiments/world-npc-contracts/source-manifest.json). Early A3 v5/v6 source, v15 producer selection and v22 delta are also retained with [exact source locators](../../experiments/world-npc-contracts/retained-test-source-manifest.json). These are selected recipes, not full source trees or demonstrated native builds. JSONL/text evidence reduction is separate; originals remain temporary review inputs.
@@ -74,4 +79,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: wOhXht-d-3K9QkEbv6kWaEuWG3cKQIt5rLgQHyitYos
+  - Value: FRIXRfsA6l5WIY4fLaQKxXpKMMGVAEWWjBEBLXYSWyM
