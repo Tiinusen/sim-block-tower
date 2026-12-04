@@ -1,0 +1,22 @@
+license="MIT"
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="SimBlockTower K3 Diagnostic Probe"
+authors="SimBlockTower architecture experiments"
+description='''Disposable K3 diagnostic batch; no G-U0 authority or playable mod.'''
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="[${neo_version},)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="[${minecraft_version},)"
+ordering="NONE"
+side="BOTH"
+
+[[mixins]]
+config="sbt-k3-continuity.mixins.json"

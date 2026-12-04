@@ -1,0 +1,134 @@
+package com.simblocktower.neoforge;
+import com.simblocktower.foundation.SimulationRoot;
+import com.simblocktower.foundation.SimulationDriver;
+import com.simblocktower.foundation.journal.*;
+import com.simblocktower.foundation.world.MutationIntent;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.clock.WorldClocks;
+import net.minecraft.world.level.storage.LevelResource;
+import java.io.*;
+import java.nio.file.*;
+import java.util.Objects;
+import java.util.function.Predicate;
+import java.util.function.LongSupplier;
+import java.util.function.UnaryOperator;
+/** One root per save, opened during lifecycle startup, not during a tick. */
+public final class ServerFoundationRuntime {
+    public final SimulationRoot root;public final AsyncCommandLane lane;public final NeoForgeCellPort port;public final Path saveRoot;
+    private final WorldSaveMarker worldMarker;
+    private final MinecraftServer server;private final Thread owner=Thread.currentThread();
+    private long posts,maxPumpNanos;
+    private RoomInputProducer roomProducer;private NativeStationPresence stationPresence;private NativeOfficeKeyCustody officeKeys;
+    private java.util.List<RoomInputProducer.Restore> initialRoomRestore=java.util.List.of();
+    private LongSupplier dayTime;private long advanceBudget;private SimulationDriver.Result lastDriverResult;
+    public ServerFoundationRuntime(MinecraftServer server,Predicate<MutationIntent> permission,UnaryOperator<JournalStore> instrumentation)throws IOException{
+        this(server,permission,instrumentation,false);
+    }
+    /** Explicit native-world composition. Legacy journals cannot be silently claimed. */
+    public static ServerFoundationRuntime openBound(MinecraftServer server,Predicate<MutationIntent> permission,UnaryOperator<JournalStore> instrumentation)throws IOException{
+        return new ServerFoundationRuntime(server,permission,instrumentation,true);
+    }
+    private ServerFoundationRuntime(MinecraftServer server,Predicate<MutationIntent> permission,UnaryOperator<JournalStore> instrumentation,boolean bound)throws IOException{
+        this.server=Objects.requireNonNull(server);saveRoot=server.getWorldPath(LevelResource.ROOT).toRealPath();
+        if(!Files.isDirectory(saveRoot))throw new IOException("not a save root");
+        var journalPath=saveRoot.resolve("simblocktower").resolve("foundation-v1.journal");
+        var startup=bound?WorldSaveMarker.read(server.overworld()):null;
+        var disk=new FileJournal(journalPath);JournalStore store;
+        try{store=Objects.requireNonNull(instrumentation.apply(disk));}catch(RuntimeException e){disk.close();throw e;}
+        root=startup==null?new SimulationRoot(store):new SimulationRoot(store,java.util.random.RandomGenerator.getDefault(),null,startup.identity());
+        worldMarker=startup==null?null:startup.marker();try{if(startup!=null)startup.publish(server.overworld());}catch(RuntimeException ex){try{root.close();}catch(IOException close){ex.addSuppressed(close);}throw ex;}
+        lane=root.enableRuntime(128);port=new NeoForgeCellPort(server.overworld(),root.chunks,i->permission.test(i)&&permitsOperationalProjection(i));
+    }
+    /** A historical operational receipt is not a new native permit. Any still-pending
+     * original projection from it must pass the live barrier, including after boot/abort.
+     * Ordinary construction and already closed physical effects retain their own paths. */
+    private boolean permitsOperationalProjection(MutationIntent intent){
+        var task=root.builds.claimAt(intent.cell()).orElse(null);
+        if(task==null||root.commissioning.operationalReceipt(task.section()).isEmpty()||root.logicalBuilds.receipt(task.section(),intent.cell()).isEmpty())return true;
+        var guard=RoomMaterializationBarrier.forLevel(server.overworld());return guard!=null&&guard.covers(new net.minecraft.core.BlockPos(intent.cell().x(),intent.cell().y(),intent.cell().z()));
+    }
+    /** Vanilla ordinary overworld clock; same registry/clock-manager read used by real A0 B2. */
+    public static long ordinaryDayTime(ServerLevel level){
+        var clock=level.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
+        return level.clockManager().getInstance(clock).totalTicks();
+    }
+    /** Explicit native physical-station composition; no positive offscreen/custody proof. */
+    public NativeStationPresence installStationPresence(java.util.Collection<com.simblocktower.foundation.business.RoomVolumeReadback.Profile> profiles){
+        checkOwner();if(stationPresence!=null||worldMarker==null||!lane.idle()||dayTime!=null)throw new IllegalStateException("station presence requires a bound idle runtime");
+        return stationPresence=new NativeStationPresence(this,profiles);
+    }
+    /** Explicit candidate only. Registered product key item and server negotiation/GUI
+     * composition are separate; legacy diagnostic paths are not implicitly upgraded. */
+    public NativeOfficeKeyCustody installOfficeKeyCandidate(net.minecraft.world.item.Item carrier){
+        checkOwner();if(officeKeys!=null||stationPresence==null||!lane.idle()||dayTime!=null)throw new IllegalStateException("key candidate requires bound idle station presence");
+        return officeKeys=new NativeOfficeKeyCustody(this,stationPresence,carrier);
+    }
+    public boolean belongsTo(MinecraftServer candidate){return server==candidate;}
+    /** Explicit integration seam, NOT automatic activation of unproven production profiles.
+     * Caller must install the root's one driver with actual evidence ports first. FND remains lane-only. */
+    public void enableDriverPosts(LongSupplier authoritativeOrdinaryDayTime,long budget){
+        checkOwner();if(dayTime!=null||!root.hasRuntimeDriver()||budget<1)throw new IllegalStateException("driver not configured or already bound");
+        dayTime=Objects.requireNonNull(authoritativeOrdinaryDayTime);advanceBudget=budget;
+    }
+    /** One composition step binds the producer, inbox and resolver to this save's actual driver.
+     * Invoke before driver posts, instead of separately installing a resolver or inbox. */
+    public RoomInputProducer installRoomInputProducer(SimulationDriver driver,int capacity){return installRoomInputProducer(driver,capacity,null);}
+    /** Explicit candidate composition. A new coverage observer is made for every durable
+     * profile attachment including boot and reviewed replacement. No default grant. */
+    public RoomInputProducer installRoomInputProducer(SimulationDriver driver,int capacity,RoomInputProducer.CoverageFactory coverage){
+        checkOwner();if(roomProducer!=null||dayTime!=null||!lane.idle()||!root.ownsRuntimeDriver(driver))throw new IllegalStateException("producer requires own idle driver before runtime starts");
+        var p=new RoomInputProducer(this,driver.enableOrderedRoomInputs(capacity),coverage);driver.installOfficeInputProfiles(p::profile);driver.installCommittedRoomMaintenance(p::committedMaintenance);roomProducer=p;initialRoomRestore=p.restoreBoundProfiles();return p;
+    }
+    ServerLevel level(){checkOwner();return server.overworld();}
+    java.util.Map<String,String> matchedStoredEvidence(){checkOwner();return worldMarker!=null&&root.saveIdentity.matchedStartupBoundary().isPresent()?worldMarker.evidence():java.util.Map.of();}
+    /** Candidate only, never default. Exact reviewed profiles, native save boundary and fresh
+     * scoped acquisition all required. Install before ordinary clock Posts. */
+    public void enableStoredRoomStartup(java.util.Set<String> reviewedProfiles){
+        checkOwner();if(worldMarker==null||roomProducer==null||dayTime!=null)throw new IllegalStateException("bound native world and installed producer required");
+        roomProducer.enableStoredStartup(reviewedProfiles);
+    }
+    /** Explicit opt-in before runtime start. Startup restore remains independent; newly
+     * committed reviewed generations attach at the next idle Post, without default coverage. */
+    public void enableLiveRoomProfileAttachment(){checkOwner();if(roomProducer==null||dayTime!=null)throw new IllegalStateException("requires installed producer before driver posts");roomProducer.enableLiveAttachment();}
+    public java.util.List<RoomInputProducer.Restore> initialRoomRestore(){checkOwner();return initialRoomRestore;}
+    public void post(){postObserved(()->{});}
+    /** Owner-thread observation seam before any new command is planned at this Post.
+     * Observer is read-only world instrumentation and must not read an uncommitted domain projection. */
+    public void postObserved(Runnable observation){Objects.requireNonNull(observation);postWithObservation((ordinal,raw)->observation.run());}
+    @FunctionalInterface public interface ClockObservation {void sample(long postOrdinal,long rawDayTick);}
+    /** Same single authoritative clock observation is passed to the producer and runtime driver.
+     * A caller may enqueue actual physical input via registered scopes, not supply an earlier time.
+     * This seam does not register profiles, grant offscreen authority or scan the world. */
+    public void postObservedAtClock(ClockObservation observation){checkOwner();if(dayTime==null)throw new IllegalStateException("clock observation requires configured driver");postWithObservation(observation);}
+    private void postWithObservation(ClockObservation observation){
+        checkOwner();long t=System.nanoTime();port.post();var clock=dayTime;long raw=clock==null?0:clock.getAsLong();
+        if(roomProducer!=null&&clock!=null){roomProducer.reconcileCommittedProfiles();roomProducer.post(raw);}
+        Objects.requireNonNull(observation).sample(posts,raw);
+        if(clock==null)lane.pump();else lastDriverResult=root.runtimePost(posts,raw,advanceBudget);
+        if(stationPresence!=null)stationPresence.advanceInitialBody();
+        if(officeKeys!=null)officeKeys.advance();
+        posts=Math.addExact(posts,1);maxPumpNanos=Math.max(maxPumpNanos,System.nanoTime()-t);
+    }
+    public java.util.Optional<SimulationDriver.Result> lastDriverResult(){checkOwner();return java.util.Optional.ofNullable(lastDriverResult);}
+    public long posts(){return posts;} public long maxPumpNanos(){return maxPumpNanos;}
+    private void checkOwner(){if(Thread.currentThread()!=owner)throw new IllegalStateException("server owner only");}
+    /** Shutdown lifecycle only. Cancel never-executed commands; drain already submitted append
+     * without a world step. Publish native marker only after the final seal ACK. Vanilla's actual
+     * subsequent native save is independent; a match at next startup is not chunk proof. */
+    public void stop()throws IOException{
+        checkOwner();if(officeKeys!=null)officeKeys.close();if(stationPresence!=null)stationPresence.close();lane.cancelQueuedForShutdown();long deadline=System.nanoTime()+10_000_000_000L;drain(deadline);
+        try{
+            var evidence=worldMarker!=null&&roomProducer!=null&&root.healthy()?roomProducer.collectSealEvidence(Math.min(deadline-2_000_000_000L,System.nanoTime()+5_000_000_000L)):java.util.Map.<String,String>of();
+            if(roomProducer!=null&&root.healthy())roomProducer.close();
+            if(worldMarker!=null&&root.healthy()){
+                var ticket=lane.sealWorldAfterDrain(root.saveIdentity,WorldSaveMarker.digest(evidence)).orElseThrow(()->new IOException("final world seal refused"));drain(deadline);
+                if(ticket.state()!=AsyncCommandLane.State.SUCCEEDED||root.sequence()!=ticket.value().sequence())throw new IOException("final world seal not acknowledged: "+ticket.reason());
+                worldMarker.seal(ticket.value(),evidence);
+            }
+        }finally{if(lane.idle())root.close();}
+    }
+    private void drain(long deadline)throws IOException{
+        while(!lane.idle()){lane.pump();if(System.nanoTime()>deadline){lane.abandonAfterTimeout();throw new IOException("journal drain timed out; late ACK discarded, writer closes when I/O returns");}try{Thread.sleep(1);}catch(InterruptedException e){Thread.currentThread().interrupt();lane.abandonAfterTimeout();throw new IOException(e);}}
+    }
+}

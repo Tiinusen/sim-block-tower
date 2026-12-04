@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 13:48:07
   - Authors: Forge (ChatGPT)
-  - Why: Revise the local migration candidate for source consolidation, experiment preservation and Sigma archive-retirement policy.
+  - Why: Restore exact archive-independent ZJ domain journal to raw NBT replay and its scoped receipt.
   - Summary: ZJ mixed STANDARD capacity and same-operation resume
   - Status: ready/local
 
@@ -41,8 +41,14 @@
 - independent-audit
   - Material: [Journal replay](../../experiments/capacity-and-shared-support/evidence/zj/zj-replay.txt), [saved projection audit](../../experiments/capacity-and-shared-support/evidence/zj/zj-saved.txt), [audit sources](../../experiments/capacity-and-shared-support/source-manifest.json).
   - Material Kind: Re-executed independent journal/raw save verification and preserved reproduction method.
-  - Description: Replay original journal only on separate copies (replay adds `job.boot`), compile audit classes against compatible core, compare cell/body output with raw chunks and source. This oracle is stronger than terminal PASS. The [standalone preserved-witness checker](../../experiments/capacity-and-shared-support/checks/verify-preserved-witnesses.py) checks seven historical native saved-state scopes without opening any original ZIP: 57 manifest entries, 7981 cell comparisons (7980 matches plus the expected ZI mismatch), original ZJ body/exit identities and all 264 retained ACK pairs, plus the K3 uncorrelated entity. This is a saved-state witness check, not full source or journal replay. Original full archive not needed to interpret these observations; the historical full-source/ZIP-oriented audit script is retained as a recipe and not yet a standalone archive-free launcher.
+  - Description: Replay original journal only on separate copies (replay adds `job.boot`), compile audit classes against compatible core, compare cell/body output with raw chunks and source. This oracle is stronger than terminal PASS. The [standalone preserved-witness checker](../../experiments/capacity-and-shared-support/checks/verify-preserved-witnesses.py) checks seven historical native saved-state scopes without opening any original ZIP: 57 manifest entries, 7981 cell comparisons (7980 matches plus the expected ZI mismatch), original ZJ body/exit identities and all 264 retained ACK pairs, plus the K3 uncorrelated entity. This is a saved-state witness check, not full source or journal replay. Original full archive not needed to interpret these observations; the historical full-source/ZIP-oriented audit script is retained as a recipe and not the archive-independent replay below.
   - Material Limits: Not a new native execution and not general clean rejoin or damage proof.
+
+- archive-independent-domain-replay
+  - Material: [Exact ZJ tested source](../../experiments/capacity-and-shared-support/checks/zj-independent/tested-source-manifest.json), [journal/source/oracle binding](../../experiments/capacity-and-shared-support/checks/zj-independent/replay-manifest.json), [runner](../../experiments/capacity-and-shared-support/checks/zj-independent/replay.py), [original trace](../../experiments/capacity-and-shared-support/evidence/zj/original-trace.tsv), [Forge replay receipt](../../experiments/preserved/adapter-model-fixtures/negative-controls/observations.json).
+  - Material Kind: Original journal and actual retained NBT independently compared using exact identified ZJ source (133/133), original CapacityJournalAudit and CapacitySavedAudit from the ZK verification package; no original ZIP or cached expected-state tables used as replay input.
+  - Description: `make test EXPERIMENT=zj-independent` compiles the original oracles, derives cells and body/arrival identities afresh on disposable journal copies, compares 1673 derived physical cells to original compressed Minecraft chunk payloads, confirms exact save marker/seal 318, 21 original NPCs, 21 distinct traced exits, same original blocked-operation resume, 26 verified groups and one waiting overflow. This replay passed. The original journal remains unchanged. The older scoped witness checker is a cheaper check, not the domain journal replay path.
+  - Material Limits: Scoped original chunk payloads and player/marker NBT, not whole original region files or new native execution. Client ACK scope remains the earlier retained frame/ACK evidence. No broadened acceptance or external reviewer approval.
 
 ## Preservation And Fidelity
 
@@ -66,4 +72,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: bjliIHMzEe51MdcYBA6JYA-p6Mada5QMoFZckSmRFV0
+  - Value: tP6UO3AWTWZnas9grOeq4W7asCv0y6_czsV_WKdjrIs

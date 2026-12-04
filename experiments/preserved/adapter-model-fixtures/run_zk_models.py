@@ -1,7 +1,10 @@
-"""Replay selected exact I0.18zk local models, requiring separately supplied historical main Java sources.
+"""Replay selected exact I0.18zk local models, using verified inactive frozen source by default.
 No archives or Minecraft dependencies are consumed. Never modifies source or retained evidence.
-The baseline main source is deliberately not included in the migration workspace.
+The inactive source transfer is not a product build.
 """
+
+if not __debug__:
+    raise SystemExit('Refusing optimized Python: verification requires assertions')
 from pathlib import Path
 import argparse, os, shutil, subprocess
 from check_fixture_pool import HERE, ROOT, materialize, read, safe, sha
@@ -11,13 +14,17 @@ def run_models(main, output):
     if (ROOT/'dist').is_symlink() or (ROOT/'dist/test').is_symlink() or not output.resolve().is_relative_to(root):
         raise ValueError('output must be under disposable dist/test')
     output=output.resolve()
-    if main.resolve().is_relative_to(output) or output.is_relative_to(main.resolve()):
+    if main is not None and (main.resolve().is_relative_to(output) or output.is_relative_to(main.resolve())):
         raise ValueError('source and output must be separate')
     output.mkdir(parents=True,exist_ok=False)
     k=output/'KALLKOD';k.mkdir()
     manifest=read(HERE/'zk-java-inputs.json')
+    frozen={r['member']:r for r in read(ROOT/'experiments/preserved/frozen-baseline/source-manifest.json')['records']}
     for row in manifest['inputs']:
-        src=safe(main,row['path']) if row['role']=='deferred-main' else safe(ROOT,row['retained_path'])
+        if row['role']=='deferred-main':
+            src=safe(main,row['path']) if main is not None else safe(ROOT,frozen[row['path']]['path'])
+        else:
+            src=safe(ROOT,row['retained_path'])
         b=src.read_bytes();assert sha(b)==row['sha256'] and len(b)==row['bytes'],src
         dst=safe(k,row['path']);dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(b)
     p=materialize('I0.18zk',output/'fixture')
@@ -39,4 +46,4 @@ def run_models(main, output):
     print('ZK_POSITIVE_MODEL_REPLAY_PASS; exact historical source, local API model only; not a new native run or negative-control comparison')
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--main-source-root',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args();run_models(a.main_source_root.resolve(),a.output)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--main-source-root',type=Path);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args();run_models(a.main_source_root.resolve() if a.main_source_root else None,a.output)

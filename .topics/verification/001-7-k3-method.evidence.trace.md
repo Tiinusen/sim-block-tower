@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:07:35
   - Authors: Forge (ChatGPT)
-  - Why: Capture exact runtime acceptance and predecessor verification boundaries from the frozen evidence register.
+  - Why: Restore exact K3r10d domain journal and saved-scope derivation without original archives.
   - Summary: K3 native boundary evidence and retry lessons
   - Status: ready/local
 
@@ -76,6 +76,12 @@
   - Material Kind: Historical reported scoped acceptance and local regression, not a new execution.
   - Description: I0.18k closed M1.1 within scope: 148/148 source hashes, JDK25.0.5/NeoForge 26.3.0.103, build/client exit0, actual ticking, drained STOP, 16 WAIT_BODY, zero durable no-write retries, two original writes and 80/80 completed B blocks. The scoped entity audit retained the extra uncorrelated plank rather than claiming an exhaustive entity inventory. I0.18h reported 52 JVM suites plus two gates, two 273-step API-model paths and both journal audits, 13 negative/reopen cases, 11 entity decoder, 15 body spawn, 35 station and 48 inventory checks. H→J→K reported no production source change; the changed Java test file was the K3RoomProbe diagnostic timeout label. I0.18i's interrupted 8/13 did not invalidate the earlier complete run. Preserve embedded-entity, absent-ABA, rejoin-BE, rejoin-ABA and abort-permit/reopen fences as negative questions. None establishes full G-U0 or general body/custody closure.
 
+- archive-independent-r10d-derivation
+  - Material: [148 exact tested source identities](../../experiments/preserved/chunk-boundary-audit/checks/k3r10d-independent/tested-source-manifest.json), [original journal and oracle binding](../../experiments/preserved/chunk-boundary-audit/checks/k3r10d-independent/replay-manifest.json), [replay runner](../../experiments/preserved/chunk-boundary-audit/checks/k3r10d-independent/replay.py), [original trace](../../experiments/preserved/chunk-boundary-audit/evidence/k3r10d/original-trace.tsv), [Forge replay receipt](../../experiments/preserved/adapter-model-fixtures/negative-controls/observations.json).
+  - Material Kind: Original domain journal replay using exact tested source and original OperationalAuthorityJournalAudit and SealScopeAudit, not cached scope tables.
+  - Description: `make test EXPERIMENT=k3r10d-independent` re-executes the original preflight-wait and materialization-barrier oracle and derives two journal-sealed room scopes. The actual saved NBT yields matching digests for all 504 scoped cells (252 per profile). Re-run the original entity oracle with an explicitly sparse synthetic region envelope containing the two exact retained entity payloads. Both digests, original marker and trace-identified blocker match; the additional plank identity f68140d4-d05a-486c-9c63-88095f2aacba remains uncorrelated. All checks passed; original journal unchanged.
+  - Material Limits: Not whole original region hash, complete entity inventory or full G-U0. No new native execution or external reviewer approval.
+
 ## Preservation And Fidelity
 
 - Preservation State: r8 (two phases), r9, r10c and r10d exact journals and compressed scoped block/entity payloads where required, source/member hashes, saved scope values, negative oracle and repeated audit outputs preserved. `make test EXPERIMENT=preserved-witnesses` independently rechecks 2016 earlier cells and eight saved-marker scope digests, in addition to r10d; r10c trace-identified marker and two plank identities remain verifiable. The r7 and aborted-retry witnesses add 1766 distinct phase/cell checks, including the two unsealed B roof cells separately. This offline check does not replay the full journal or qualify native behavior.
@@ -102,4 +108,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 11xBg7SX6ZmVOtCK3GQzv7IBlOsqakMzok63ECCUJJM
+  - Value: B0mbKTEdEQOQ1LpY7wv7b1gRHNKPIm5CWUpuJib8nO8

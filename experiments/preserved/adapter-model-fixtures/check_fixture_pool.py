@@ -1,6 +1,9 @@
 """Check exact historical API doubles, overlay bindings, and retained model sources.
 No Minecraft runtime or product-source qualification is inferred.
 """
+
+if not __debug__:
+    raise SystemExit('Refusing optimized Python: verification requires assertions')
 from pathlib import Path, PurePosixPath
 import argparse, hashlib, json, subprocess, tempfile
 
@@ -49,8 +52,12 @@ def load():
     t=d['standalone_test'];b=safe(ROOT,t['path']).read_bytes();assert sha(b)==t['sha256'] and len(b)==t['bytes']
     manifest=read(HERE/'zk-java-inputs.json')
     assert len({a['path'] for a in manifest['inputs']})==255
+    frozen={a['member']:a for a in read(ROOT/'experiments/preserved/frozen-baseline/source-manifest.json')['records']}
     for a in [*manifest['inputs'],*manifest['audit_inputs']]:
-        if a.get('role')=='deferred-main':continue
+        if a.get('role')=='deferred-main':
+            row=frozen[a['path']];raw=safe(ROOT,row['path']).read_bytes()
+            assert sha(raw)==a['sha256'] and len(raw)==a['bytes'],a['path']
+            continue
         raw=safe(ROOT,a['retained_path']).read_bytes();assert sha(raw)==a['sha256'] and len(raw)==a['bytes'],a['path']
     assert sum(a['role']=='deferred-main' for a in manifest['inputs'])==116
     print(f'API_DOUBLE_FIDELITY_PASS {len(sources)} exact sources, {sum(len(s) for s in sources)} bytes, {sum(len(m) for m in sets.values())} archived path bindings, {len(d["profiles"])} exact overlay profiles; NOT_NATIVE_PROOF')

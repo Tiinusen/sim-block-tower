@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:13:05
   - Authors: Forge (ChatGPT)
-  - Why: Retain the ZB falsified exit oracle in verification; move measured transport outcome to the domain owner.
+  - Why: Restore exact executable negative controls with bounded before/after evidence.
   - Summary: Loaded integration evidence and falsified transport oracles
   - Status: ready/local
 
@@ -48,8 +48,14 @@
 
 - local-negative-model-recipes
   - Material: [30 exact historical M1.2/body audit source identities](../../experiments/capacity-and-shared-support/checks/historical-local-models/source-manifest.json); earlier variants preserved as exact sources or verified deltas.
-  - Material Kind: Historical model/source oracles for production body, client, composition and capacity boundaries. Source fidelity checked here; no rerun against the deferred production source.
+  - Material Kind: Historical model/source oracles for production body, client, composition and capacity boundaries. Source fidelity checked; selected historical falsification recipes have the executable replay below.
   - Description: The recovered bootstrap model requires the first real client callback to return an observation for the configured transport endpoint; the scaffold-only scenario must not activate gravity/ACK. Composition checks bind actual callback ACK to session and sequence, release restores gravity, and sample collision callbacks while the real command lane is pending and idle. Invalidation while append is pending must immediately revoke an own-NPC soft-pair observation; unrelated ACK must not restore it without a fresh matching body confirmation. The scoped historic capacity model exercises partial door passage and return of the original queue order, collision-limited motion without forged pose, absence of verified door support, 22 actual tickets for 21 seats, complete translated original bodies and individual egress. Its old separate player-column/intersection restriction is a model of the scoped implementation, not the later required cabin policy allowing own NPC and real-player overlap; [passenger custody](../transport/001-3-passenger-custody.decision.trace.md) owns the operative design. Unknown/foreign bodies remain hard blockers. No new native or model PASS is inferred merely from source retention.
+
+- executable-negative-controls
+  - Material: [Six exact negative source identities](../../experiments/preserved/adapter-model-fixtures/negative-controls/source-manifest.json), [ZI tested source profile](../../experiments/preserved/adapter-model-fixtures/negative-controls/zi-source-manifest.json), [ZJ tested source profile](../../experiments/capacity-and-shared-support/checks/zj-independent/tested-source-manifest.json), [original recipe identities](../../experiments/preserved/adapter-model-fixtures/negative-controls/recipe-manifest.json), [runner](../../experiments/preserved/adapter-model-fixtures/negative-controls/run_controls.py) and [Forge replay receipt](../../experiments/preserved/adapter-model-fixtures/negative-controls/observations.json).
+  - Material Kind: Exact historical negative Java sources, original API-double overlays and identified tested-source profiles; new local falsification runs, not native tests.
+  - Description: ZI-profile control compiles older NativeStationPresence plus PersonRegistry in a separate classpath prefix: reproduces `journal unavailable or commit pending` from confirmedPairBody; corrected profile passes 488 checks in NativeSharedCapacityAudit. Old TransportInputStress reproduces absence of first frame at the configured client endpoint; corrected four-switch bootstrap cases pass. ZJ-profile control compiles original ZI NativeLiftAccess and NativeMovementController into a separate classpath prefix: original door-lip obstruction and `departure without full mixed occupancy` reproduced, corrected comparator passes 182 steps/742 model writes and 21 arrivals. Before/after SimulationDriver comparison belongs to [ZK local candidates](001-4-zk-local-candidates.evidence.trace.md). Run `make test EXPERIMENT=zk-negative-controls` or select one control in the runner. Exact tested native source profiles and historical model overlays use frozen compatible support code; the unrelated newer TransportRecoverySuite is excluded from older builds because its delegatedLiftWakes API did not exist then.
+  - Material Limits: Selected local controls, not exact full historical distribution builds or native rerun. Failure of an old variant must show the expected diagnostic and comparable scope. A new positive failure must be retained, not retried until green.
 
 ## Preservation And Fidelity
 
@@ -78,4 +84,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: uOTtutP5UmW-AuyTKtZpHcS7ZtskA8JalDD68FmAxGA
+  - Value: 5xwx29OfPTxdw9dDlLfAuBMV7Zw6_mkP4K53bwmNfFY

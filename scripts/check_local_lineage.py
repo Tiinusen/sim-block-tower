@@ -1,6 +1,6 @@
-"""Read-only local Tiinex candidate guard.
+"""Read-only supplemental SimBlockTower migration-profile guard.
 Check primary c14n-v2 seals, local Parent identity, target digest and acyclic
-rooted graph. Not a Tiinex authoring or currentness authority.
+rooted graph. This profile assumes the two current local roots and the current\nrelative Parent representation; legitimate future external or independent roots\nrequire profile revision, not a Tiinex schema failure. Core qualification is separate.\nNot a Tiinex authoring or currentness authority.
 """
 from pathlib import Path
 import base64
@@ -100,10 +100,10 @@ def verify(root):
             req(q.is_relative_to(root) and q.exists(), f"broken/out-of-tree link: {p}: {value}")
             req(q.suffix.lower() != ".zip", f"historical ZIP dependency: {p}: {value}")
             links += 1
-    print(f"LOCAL_LINEAGE_GUARD_PASS {len(entries)} self seals, {len(entries)-len(roots)} Parent relations, {len(roots)} roots, max depth {max(depths.values())}, {links} local links, no cycles; NOT semantic acceptance")
+    print(f"LOCAL_LINEAGE_GUARD_PASS [SBT local migration profile] {len(entries)} self seals, {len(entries)-len(roots)} Parent relations, {len(roots)} roots, max depth {max(depths.values())}, {links} local links, no cycles; NOT semantic acceptance")
 
 if __name__ == "__main__":
     try:
         verify(Path(sys.argv[1] if len(sys.argv)>1 else Path(__file__).resolve().parents[1]).resolve())
     except (ValueError, KeyError, OSError) as exc:
-        sys.exit(f"LOCAL_LINEAGE_GUARD_FAIL: {exc}")
+        sys.exit(f"LOCAL_LINEAGE_GUARD_FAIL [SBT local migration profile]: {exc}")

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 13:43:07
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Distinguish late tower activation from the one-time global lifecycle and link its dependency.
   - Summary: Towers founded after Start
   - Status: ready/local
 
@@ -38,7 +38,7 @@ D1 §2 step 9 is an explicit product decision, not a provisional technical sugge
 
 ## Consequences
 
-The one-time first-Start cleanup cannot invalidate later allocations. Tower-specific lifecycle must not create another global simulation.
+The [global Start and issued Core lifecycle](001-3-global-start.decision.trace.md) owns the one-time first-Start cleanup; it cannot invalidate later allocations. The late-tower lifecycle is a distinct post-Start activation branch, not another global Start. Tower-specific lifecycle must not create another global simulation.
 
 ## Review Conditions
 
@@ -58,4 +58,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Nb0UZdg9U-UXHFyjsVSDpOcctKHrWEmvEe2yY8T4X1I
+  - Value: ygtMW4jSgwHFE8D0xg-jxRY5xWAUpSHIA17DRymgZyM

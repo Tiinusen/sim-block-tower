@@ -1,0 +1,1 @@
+c9614af92c4b2c0f367988ece377c3fc309f79ee5f033a9605b871095021de25  VERIFIERING/compatibility/i08b-scaffold-checkpoint.bin

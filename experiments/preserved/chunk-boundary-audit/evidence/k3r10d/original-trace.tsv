@@ -1,0 +1,578 @@
+2026-12-02T17:05:52.348774800Z	f4f755f3-59d0-436e-884e-6a24921867e6	SAVE	C:\Minecraft\SimBlockTower-A3-World-NPC-Batch-v12\k3-work\run\saves\New World
+2026-12-02T17:05:52.472070600Z	f4f755f3-59d0-436e-884e-6a24921867e6	TEST_RULE	spawn_mobs=false in new disposable world only; no unrelated entity removals
+2026-12-02T17:05:52.472070600Z	f4f755f3-59d0-436e-884e-6a24921867e6	START	scoped pre-unload and entity storage diagnostic; residual synthetic closure; two permitted roof writes; G-U0=NOT_PASSED
+2026-12-02T17:06:05.273944500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	visit physical reference A
+2026-12-02T17:06:05.275453200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	visit physical reference A
+2026-12-02T17:06:05.279471900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A world observation ready
+2026-12-02T17:06:05.329472Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A world observation ready
+2026-12-02T17:06:05.374915400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fresh fixture construction
+2026-12-02T17:06:05.383018900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fresh fixture construction
+2026-12-02T17:06:05.426418700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A exact fixture readback
+2026-12-02T17:06:05.427951700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A exact fixture readback
+2026-12-02T17:06:05.474466500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A issue Core
+2026-12-02T17:06:05.576342Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A issue Core
+2026-12-02T17:06:05.624300600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A place Core
+2026-12-02T17:06:05.727836100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A place Core
+2026-12-02T17:06:05.775806400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	start common logical fixture clock
+2026-12-02T17:06:05.876043600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	start common logical fixture clock
+2026-12-02T17:06:05.925479900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A route node 282d1e05-866d-312b-96d5-090de1db59f3
+2026-12-02T17:06:06.026051500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A route node 282d1e05-866d-312b-96d5-090de1db59f3
+2026-12-02T17:06:06.074930100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A route node 67b89681-373c-396f-9b85-687da7cca432
+2026-12-02T17:06:06.175406300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A route node 67b89681-373c-396f-9b85-687da7cca432
+2026-12-02T17:06:06.225306300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A route node 00000053-4254-4b33-0000-000000000078
+2026-12-02T17:06:06.328487100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A route node 00000053-4254-4b33-0000-000000000078
+2026-12-02T17:06:06.374539300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A route node 00000053-4254-4b33-0000-000000000079
+2026-12-02T17:06:06.473879500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A route node 00000053-4254-4b33-0000-000000000079
+2026-12-02T17:06:06.524548800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A route node 00000053-4254-4b33-0000-00000000007a
+2026-12-02T17:06:06.623919200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A route node 00000053-4254-4b33-0000-00000000007a
+2026-12-02T17:06:06.675312500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A route node 00000053-4254-4b33-0000-00000000007b
+2026-12-02T17:06:06.774687400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A route node 00000053-4254-4b33-0000-00000000007b
+2026-12-02T17:06:06.823931400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A route node 00000053-4254-4b33-0000-00000000007c
+2026-12-02T17:06:06.924308500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A route node 00000053-4254-4b33-0000-00000000007c
+2026-12-02T17:06:06.974724600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A route edge 2b113af8-d108-3afe-bbf5-68dd07a1b8e8
+2026-12-02T17:06:07.075016Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A route edge 2b113af8-d108-3afe-bbf5-68dd07a1b8e8
+2026-12-02T17:06:07.124619700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A route edge 55d93242-af9c-3608-abbc-4639d4c2c952
+2026-12-02T17:06:07.223898800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A route edge 55d93242-af9c-3608-abbc-4639d4c2c952
+2026-12-02T17:06:07.274717400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A declare build plan 00000053-4254-4b33-0000-000000000068
+2026-12-02T17:06:07.376795200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A declare build plan 00000053-4254-4b33-0000-000000000068
+2026-12-02T17:06:07.424155500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-57, z=1033]
+2026-12-02T17:06:07.674345Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-57, z=1033]
+2026-12-02T17:06:07.724230100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-57, z=1034]
+2026-12-02T17:06:07.974578Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-57, z=1034]
+2026-12-02T17:06:08.024117800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-57, z=1035]
+2026-12-02T17:06:08.274345100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-57, z=1035]
+2026-12-02T17:06:08.324303Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-57, z=1036]
+2026-12-02T17:06:08.573828700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-57, z=1036]
+2026-12-02T17:06:08.623753Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-57, z=1033]
+2026-12-02T17:06:08.873973Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-57, z=1033]
+2026-12-02T17:06:08.924028600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-57, z=1034]
+2026-12-02T17:06:09.174264900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-57, z=1034]
+2026-12-02T17:06:09.224166400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-57, z=1035]
+2026-12-02T17:06:09.474432500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-57, z=1035]
+2026-12-02T17:06:09.524681700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-57, z=1036]
+2026-12-02T17:06:09.774173500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-57, z=1036]
+2026-12-02T17:06:09.823792800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-57, z=1033]
+2026-12-02T17:06:10.074435700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-57, z=1033]
+2026-12-02T17:06:10.124340800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-57, z=1034]
+2026-12-02T17:06:10.373889900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-57, z=1034]
+2026-12-02T17:06:10.423719200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-57, z=1035]
+2026-12-02T17:06:10.673921200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-57, z=1035]
+2026-12-02T17:06:10.724386200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-57, z=1036]
+2026-12-02T17:06:10.974326200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-57, z=1036]
+2026-12-02T17:06:11.024308600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-57, z=1033]
+2026-12-02T17:06:11.274194500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-57, z=1033]
+2026-12-02T17:06:11.324066900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-57, z=1034]
+2026-12-02T17:06:11.574349Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-57, z=1034]
+2026-12-02T17:06:11.624309600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-57, z=1035]
+2026-12-02T17:06:11.874253400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-57, z=1035]
+2026-12-02T17:06:11.923831200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-57, z=1036]
+2026-12-02T17:06:12.173806Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-57, z=1036]
+2026-12-02T17:06:12.224201800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-57, z=1033]
+2026-12-02T17:06:12.474508300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-57, z=1033]
+2026-12-02T17:06:12.524333700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-57, z=1034]
+2026-12-02T17:06:12.773881700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-57, z=1034]
+2026-12-02T17:06:12.824239900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-57, z=1035]
+2026-12-02T17:06:13.074422800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-57, z=1035]
+2026-12-02T17:06:13.124753700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-57, z=1036]
+2026-12-02T17:06:13.374437100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-57, z=1036]
+2026-12-02T17:06:13.423851300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-56, z=1033]
+2026-12-02T17:06:13.674527900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-56, z=1033]
+2026-12-02T17:06:13.724003200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-56, z=1034]
+2026-12-02T17:06:13.973972Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-56, z=1034]
+2026-12-02T17:06:14.024353700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-56, z=1035]
+2026-12-02T17:06:14.274256900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-56, z=1035]
+2026-12-02T17:06:14.324177200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-56, z=1036]
+2026-12-02T17:06:14.573846800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-56, z=1036]
+2026-12-02T17:06:14.623720200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-56, z=1033]
+2026-12-02T17:06:14.874655300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-56, z=1033]
+2026-12-02T17:06:14.923906200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-56, z=1034]
+2026-12-02T17:06:15.173944900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-56, z=1034]
+2026-12-02T17:06:15.224757Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-56, z=1035]
+2026-12-02T17:06:15.473938700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-56, z=1035]
+2026-12-02T17:06:15.523142500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-56, z=1036]
+2026-12-02T17:06:15.773810700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-56, z=1036]
+2026-12-02T17:06:15.824135500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-56, z=1033]
+2026-12-02T17:06:16.074189200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-56, z=1033]
+2026-12-02T17:06:16.123514900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-56, z=1034]
+2026-12-02T17:06:16.374046Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-56, z=1034]
+2026-12-02T17:06:16.424018200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-56, z=1035]
+2026-12-02T17:06:16.673978200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-56, z=1035]
+2026-12-02T17:06:16.723895200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-56, z=1036]
+2026-12-02T17:06:16.973955500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-56, z=1036]
+2026-12-02T17:06:17.023863Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-56, z=1033]
+2026-12-02T17:06:17.273897Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-56, z=1033]
+2026-12-02T17:06:17.323924300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-56, z=1034]
+2026-12-02T17:06:17.574358300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-56, z=1034]
+2026-12-02T17:06:17.624305800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-56, z=1035]
+2026-12-02T17:06:17.873918900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-56, z=1035]
+2026-12-02T17:06:17.923916400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-56, z=1036]
+2026-12-02T17:06:18.174505500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-56, z=1036]
+2026-12-02T17:06:18.223794200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-56, z=1033]
+2026-12-02T17:06:18.473912800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-56, z=1033]
+2026-12-02T17:06:18.524365700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-56, z=1034]
+2026-12-02T17:06:18.773704900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-56, z=1034]
+2026-12-02T17:06:18.824106100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-56, z=1035]
+2026-12-02T17:06:19.074323200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-56, z=1035]
+2026-12-02T17:06:19.124268400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-56, z=1036]
+2026-12-02T17:06:19.373641400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-56, z=1036]
+2026-12-02T17:06:19.424042400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-55, z=1033]
+2026-12-02T17:06:19.673856Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-55, z=1033]
+2026-12-02T17:06:19.724031800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-55, z=1034]
+2026-12-02T17:06:19.973986500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-55, z=1034]
+2026-12-02T17:06:20.023837900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-55, z=1035]
+2026-12-02T17:06:20.274650300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-55, z=1035]
+2026-12-02T17:06:20.323959900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-55, z=1036]
+2026-12-02T17:06:20.573972700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-55, z=1036]
+2026-12-02T17:06:20.623964400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-55, z=1033]
+2026-12-02T17:06:20.874174700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-55, z=1033]
+2026-12-02T17:06:20.924013200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-55, z=1034]
+2026-12-02T17:06:21.174010500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-55, z=1034]
+2026-12-02T17:06:21.224288900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-55, z=1035]
+2026-12-02T17:06:21.473919700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-55, z=1035]
+2026-12-02T17:06:21.524244900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-55, z=1036]
+2026-12-02T17:06:21.773972200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-55, z=1036]
+2026-12-02T17:06:21.823958Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-55, z=1033]
+2026-12-02T17:06:22.074582100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-55, z=1033]
+2026-12-02T17:06:22.124108800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-55, z=1034]
+2026-12-02T17:06:22.373912700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-55, z=1034]
+2026-12-02T17:06:22.424222100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-55, z=1035]
+2026-12-02T17:06:22.673974400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-55, z=1035]
+2026-12-02T17:06:22.723868600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-55, z=1036]
+2026-12-02T17:06:22.973745100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-55, z=1036]
+2026-12-02T17:06:23.024119500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-55, z=1033]
+2026-12-02T17:06:23.274030300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-55, z=1033]
+2026-12-02T17:06:23.324804400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-55, z=1034]
+2026-12-02T17:06:23.574108900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-55, z=1034]
+2026-12-02T17:06:23.623935700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-55, z=1035]
+2026-12-02T17:06:23.874938800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-55, z=1035]
+2026-12-02T17:06:23.924273800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-55, z=1036]
+2026-12-02T17:06:24.173920200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-55, z=1036]
+2026-12-02T17:06:24.224158700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-55, z=1033]
+2026-12-02T17:06:24.473979700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-55, z=1033]
+2026-12-02T17:06:24.523704800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-55, z=1034]
+2026-12-02T17:06:24.774107300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-55, z=1034]
+2026-12-02T17:06:24.823929900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-55, z=1035]
+2026-12-02T17:06:25.074577400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-55, z=1035]
+2026-12-02T17:06:25.123633700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-55, z=1036]
+2026-12-02T17:06:25.373827400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-55, z=1036]
+2026-12-02T17:06:25.424106400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-54, z=1033]
+2026-12-02T17:06:25.674360200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-54, z=1033]
+2026-12-02T17:06:25.724699800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-54, z=1034]
+2026-12-02T17:06:25.974179200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-54, z=1034]
+2026-12-02T17:06:26.023070900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-54, z=1035]
+2026-12-02T17:06:26.274768100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-54, z=1035]
+2026-12-02T17:06:26.323888400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-54, z=1036]
+2026-12-02T17:06:26.574281800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1039, y=-54, z=1036]
+2026-12-02T17:06:26.624227Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-54, z=1033]
+2026-12-02T17:06:26.874423Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-54, z=1033]
+2026-12-02T17:06:26.922903100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-54, z=1034]
+2026-12-02T17:06:27.174353Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-54, z=1034]
+2026-12-02T17:06:27.223833400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-54, z=1035]
+2026-12-02T17:06:27.475130100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-54, z=1035]
+2026-12-02T17:06:27.524047700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-54, z=1036]
+2026-12-02T17:06:27.774838900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1040, y=-54, z=1036]
+2026-12-02T17:06:27.824204200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-54, z=1033]
+2026-12-02T17:06:28.074968200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-54, z=1033]
+2026-12-02T17:06:28.124301900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-54, z=1034]
+2026-12-02T17:06:28.373920300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-54, z=1034]
+2026-12-02T17:06:28.423743400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-54, z=1035]
+2026-12-02T17:06:28.673959100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-54, z=1035]
+2026-12-02T17:06:28.723854200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-54, z=1036]
+2026-12-02T17:06:28.974122900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1041, y=-54, z=1036]
+2026-12-02T17:06:29.023831600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-54, z=1033]
+2026-12-02T17:06:29.274377600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-54, z=1033]
+2026-12-02T17:06:29.324281900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-54, z=1034]
+2026-12-02T17:06:29.574121700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-54, z=1034]
+2026-12-02T17:06:29.623983700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-54, z=1035]
+2026-12-02T17:06:29.872984200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-54, z=1035]
+2026-12-02T17:06:29.923772400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-54, z=1036]
+2026-12-02T17:06:30.174221100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1042, y=-54, z=1036]
+2026-12-02T17:06:30.224242700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-54, z=1033]
+2026-12-02T17:06:30.472975800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-54, z=1033]
+2026-12-02T17:06:30.524382Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-54, z=1034]
+2026-12-02T17:06:30.774038Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-54, z=1034]
+2026-12-02T17:06:30.824020400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-54, z=1035]
+2026-12-02T17:06:31.074125800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-54, z=1035]
+2026-12-02T17:06:31.123722600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-54, z=1036]
+2026-12-02T17:06:31.373932100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1043, y=-54, z=1036]
+2026-12-02T17:06:31.423913500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A declare build plan 00000053-4254-4b33-0000-000000000082
+2026-12-02T17:06:31.523750600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A declare build plan 00000053-4254-4b33-0000-000000000082
+2026-12-02T17:06:31.574161Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A verify cell CellKey[dimension=minecraft:overworld, x=1046, y=-57, z=1038]
+2026-12-02T17:06:31.824025700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A verify cell CellKey[dimension=minecraft:overworld, x=1046, y=-57, z=1038]
+2026-12-02T17:06:31.873956400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A declare office commission
+2026-12-02T17:06:31.973795400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A declare office commission
+2026-12-02T17:06:32.024146500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A loaded closed door qualified
+2026-12-02T17:06:32.029721300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A loaded closed door qualified
+2026-12-02T17:06:32.074590600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A loaded open door qualified
+2026-12-02T17:06:32.076621Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A loaded open door qualified
+2026-12-02T17:06:32.124455800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A ordinary office commission
+2026-12-02T17:06:32.226275400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A ordinary office commission
+2026-12-02T17:06:32.273733300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A register fixture reception
+2026-12-02T17:06:32.374514500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A register fixture reception
+2026-12-02T17:06:32.424156100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fixture rental identity
+2026-12-02T17:06:32.525432100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fixture rental identity
+2026-12-02T17:06:32.573773300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fixture rental employment
+2026-12-02T17:06:32.673792500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fixture rental employment
+2026-12-02T17:06:32.724162400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fixture rental post
+2026-12-02T17:06:32.824114900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fixture rental post
+2026-12-02T17:06:32.873897900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fixture manager identity
+2026-12-02T17:06:32.974096200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fixture manager identity
+2026-12-02T17:06:33.023913900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fixture logical key checkout
+2026-12-02T17:06:33.124204400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fixture logical key checkout
+2026-12-02T17:06:33.173919300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fixture logical key acceptance
+2026-12-02T17:06:33.274123200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fixture logical key acceptance
+2026-12-02T17:06:33.324018800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fixture route to office
+2026-12-02T17:06:33.426183700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fixture route to office
+2026-12-02T17:06:33.474139800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A advance to logical arrival
+2026-12-02T17:06:33.574364500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A advance to logical arrival
+2026-12-02T17:06:33.624184700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fixture logical arrival
+2026-12-02T17:06:33.724043500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fixture logical arrival
+2026-12-02T17:06:33.773842400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A activate fixture lease
+2026-12-02T17:06:33.876057200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A activate fixture lease
+2026-12-02T17:06:33.924624100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	go to unfinished construction site
+2026-12-02T17:06:33.979468300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	go to unfinished construction site
+2026-12-02T17:06:33.982496400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B world observation ready
+2026-12-02T17:06:34.323903300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B world observation ready
+2026-12-02T17:06:34.373798800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B fresh fixture construction
+2026-12-02T17:06:34.375340400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B fresh fixture construction
+2026-12-02T17:06:34.423457800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B exact fixture readback
+2026-12-02T17:06:34.424481900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B exact fixture readback
+2026-12-02T17:06:34.474185200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B issue Core
+2026-12-02T17:06:34.573947600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B issue Core
+2026-12-02T17:06:34.623747400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B place Core
+2026-12-02T17:06:34.722828900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B place Core
+2026-12-02T17:06:34.773535700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B route node c3c736db-4a3f-304c-bd03-7104aab3a631
+2026-12-02T17:06:34.874445500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B route node c3c736db-4a3f-304c-bd03-7104aab3a631
+2026-12-02T17:06:34.924079700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B route node 0c22b66d-f5bf-303b-ae15-bf296ac544a7
+2026-12-02T17:06:35.023894300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B route node 0c22b66d-f5bf-303b-ae15-bf296ac544a7
+2026-12-02T17:06:35.074969700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B route node 00000053-4254-4b33-0000-0000000000dc
+2026-12-02T17:06:35.173867600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B route node 00000053-4254-4b33-0000-0000000000dc
+2026-12-02T17:06:35.223813200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B route node 00000053-4254-4b33-0000-0000000000dd
+2026-12-02T17:06:35.323928300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B route node 00000053-4254-4b33-0000-0000000000dd
+2026-12-02T17:06:35.374068900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B route node 00000053-4254-4b33-0000-0000000000de
+2026-12-02T17:06:35.474015100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B route node 00000053-4254-4b33-0000-0000000000de
+2026-12-02T17:06:35.524120700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B route node 00000053-4254-4b33-0000-0000000000df
+2026-12-02T17:06:35.624509700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B route node 00000053-4254-4b33-0000-0000000000df
+2026-12-02T17:06:35.673894400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B route node 00000053-4254-4b33-0000-0000000000e0
+2026-12-02T17:06:35.774477200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B route node 00000053-4254-4b33-0000-0000000000e0
+2026-12-02T17:06:35.824404Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B route edge 1d65c70e-f542-3a2c-809c-3e6dfd981390
+2026-12-02T17:06:35.923837800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B route edge 1d65c70e-f542-3a2c-809c-3e6dfd981390
+2026-12-02T17:06:35.974197500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B route edge 903cda0c-7cc1-306f-adc6-ab4e06ee2392
+2026-12-02T17:06:36.074545600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B route edge 903cda0c-7cc1-306f-adc6-ab4e06ee2392
+2026-12-02T17:06:36.125217800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B declare build plan 00000053-4254-4b33-0000-0000000000cc
+2026-12-02T17:06:36.225487Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B declare build plan 00000053-4254-4b33-0000-0000000000cc
+2026-12-02T17:06:36.274369100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-57, z=1033]
+2026-12-02T17:06:36.523788300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-57, z=1033]
+2026-12-02T17:06:36.574351500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-57, z=1034]
+2026-12-02T17:06:36.823751600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-57, z=1034]
+2026-12-02T17:06:36.873858200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-57, z=1035]
+2026-12-02T17:06:37.124544100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-57, z=1035]
+2026-12-02T17:06:37.174136100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-57, z=1036]
+2026-12-02T17:06:37.425710300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-57, z=1036]
+2026-12-02T17:06:37.475251Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-57, z=1033]
+2026-12-02T17:06:37.724285500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-57, z=1033]
+2026-12-02T17:06:37.774181300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-57, z=1034]
+2026-12-02T17:06:38.024007900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-57, z=1034]
+2026-12-02T17:06:38.075089900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-57, z=1035]
+2026-12-02T17:06:38.323931800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-57, z=1035]
+2026-12-02T17:06:38.374315Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-57, z=1036]
+2026-12-02T17:06:38.624336600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-57, z=1036]
+2026-12-02T17:06:38.674590500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-57, z=1033]
+2026-12-02T17:06:38.923741100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-57, z=1033]
+2026-12-02T17:06:38.974265200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-57, z=1034]
+2026-12-02T17:06:39.224152300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-57, z=1034]
+2026-12-02T17:06:39.274130Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-57, z=1035]
+2026-12-02T17:06:39.524277700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-57, z=1035]
+2026-12-02T17:06:39.574115200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-57, z=1036]
+2026-12-02T17:06:39.824709500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-57, z=1036]
+2026-12-02T17:06:39.874196100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-57, z=1033]
+2026-12-02T17:06:40.124170500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-57, z=1033]
+2026-12-02T17:06:40.174424400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-57, z=1034]
+2026-12-02T17:06:40.423060800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-57, z=1034]
+2026-12-02T17:06:40.474337300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-57, z=1035]
+2026-12-02T17:06:40.723937400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-57, z=1035]
+2026-12-02T17:06:40.773868200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-57, z=1036]
+2026-12-02T17:06:41.023807900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-57, z=1036]
+2026-12-02T17:06:41.074125300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-57, z=1033]
+2026-12-02T17:06:41.323591700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-57, z=1033]
+2026-12-02T17:06:41.374095800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-57, z=1034]
+2026-12-02T17:06:41.623835Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-57, z=1034]
+2026-12-02T17:06:41.673136800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-57, z=1035]
+2026-12-02T17:06:41.924150700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-57, z=1035]
+2026-12-02T17:06:41.973954Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-57, z=1036]
+2026-12-02T17:06:42.224156400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-57, z=1036]
+2026-12-02T17:06:42.273942400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-56, z=1033]
+2026-12-02T17:06:42.522902900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-56, z=1033]
+2026-12-02T17:06:42.573732800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-56, z=1034]
+2026-12-02T17:06:42.823822200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-56, z=1034]
+2026-12-02T17:06:42.873719300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-56, z=1035]
+2026-12-02T17:06:43.124385600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-56, z=1035]
+2026-12-02T17:06:43.174874100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-56, z=1036]
+2026-12-02T17:06:43.424279500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-56, z=1036]
+2026-12-02T17:06:43.474028200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-56, z=1033]
+2026-12-02T17:06:43.723840100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-56, z=1033]
+2026-12-02T17:06:43.773805200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-56, z=1034]
+2026-12-02T17:06:44.023841600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-56, z=1034]
+2026-12-02T17:06:44.073748Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-56, z=1035]
+2026-12-02T17:06:44.324186300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-56, z=1035]
+2026-12-02T17:06:44.374060600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-56, z=1036]
+2026-12-02T17:06:44.624140100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-56, z=1036]
+2026-12-02T17:06:44.673957200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-56, z=1033]
+2026-12-02T17:06:44.924325500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-56, z=1033]
+2026-12-02T17:06:44.973091200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-56, z=1034]
+2026-12-02T17:06:45.224061700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-56, z=1034]
+2026-12-02T17:06:45.273872Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-56, z=1035]
+2026-12-02T17:06:45.523903Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-56, z=1035]
+2026-12-02T17:06:45.574265Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-56, z=1036]
+2026-12-02T17:06:45.823814900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-56, z=1036]
+2026-12-02T17:06:45.873828600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-56, z=1033]
+2026-12-02T17:06:46.123509700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-56, z=1033]
+2026-12-02T17:06:46.173812700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-56, z=1034]
+2026-12-02T17:06:46.423789600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-56, z=1034]
+2026-12-02T17:06:46.474052500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-56, z=1035]
+2026-12-02T17:06:46.724333100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-56, z=1035]
+2026-12-02T17:06:46.773120900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-56, z=1036]
+2026-12-02T17:06:47.023871700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-56, z=1036]
+2026-12-02T17:06:47.073753Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-56, z=1033]
+2026-12-02T17:06:47.323901100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-56, z=1033]
+2026-12-02T17:06:47.374181900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-56, z=1034]
+2026-12-02T17:06:47.623659800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-56, z=1034]
+2026-12-02T17:06:47.673075500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-56, z=1035]
+2026-12-02T17:06:47.924047Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-56, z=1035]
+2026-12-02T17:06:47.973918500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-56, z=1036]
+2026-12-02T17:06:48.223727200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-56, z=1036]
+2026-12-02T17:06:48.273530600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-55, z=1033]
+2026-12-02T17:06:48.524206Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-55, z=1033]
+2026-12-02T17:06:48.573066200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-55, z=1034]
+2026-12-02T17:06:48.823744500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-55, z=1034]
+2026-12-02T17:06:48.874029400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-55, z=1035]
+2026-12-02T17:06:49.125164Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-55, z=1035]
+2026-12-02T17:06:49.174522200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-55, z=1036]
+2026-12-02T17:06:49.424037600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-55, z=1036]
+2026-12-02T17:06:49.474312500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-55, z=1033]
+2026-12-02T17:06:49.723752900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-55, z=1033]
+2026-12-02T17:06:49.774306400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-55, z=1034]
+2026-12-02T17:06:50.024046500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-55, z=1034]
+2026-12-02T17:06:50.074134700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-55, z=1035]
+2026-12-02T17:06:50.323037300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-55, z=1035]
+2026-12-02T17:06:50.373771400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-55, z=1036]
+2026-12-02T17:06:50.623932600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-55, z=1036]
+2026-12-02T17:06:50.674370100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-55, z=1033]
+2026-12-02T17:06:50.923007100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-55, z=1033]
+2026-12-02T17:06:50.973767300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-55, z=1034]
+2026-12-02T17:06:51.223727800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-55, z=1034]
+2026-12-02T17:06:51.272982500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-55, z=1035]
+2026-12-02T17:06:51.524341800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-55, z=1035]
+2026-12-02T17:06:51.574312900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-55, z=1036]
+2026-12-02T17:06:51.824138600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-55, z=1036]
+2026-12-02T17:06:51.873886900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-55, z=1033]
+2026-12-02T17:06:52.124387300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-55, z=1033]
+2026-12-02T17:06:52.173894200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-55, z=1034]
+2026-12-02T17:06:52.423401500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-55, z=1034]
+2026-12-02T17:06:52.474321300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-55, z=1035]
+2026-12-02T17:06:52.723889400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-55, z=1035]
+2026-12-02T17:06:52.774364Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-55, z=1036]
+2026-12-02T17:06:53.024110200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-55, z=1036]
+2026-12-02T17:06:53.073905100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-55, z=1033]
+2026-12-02T17:06:53.323946800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-55, z=1033]
+2026-12-02T17:06:53.373827100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-55, z=1034]
+2026-12-02T17:06:53.623823300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-55, z=1034]
+2026-12-02T17:06:53.673102500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-55, z=1035]
+2026-12-02T17:06:53.923501600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-55, z=1035]
+2026-12-02T17:06:53.974342600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-55, z=1036]
+2026-12-02T17:06:54.223804900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-55, z=1036]
+2026-12-02T17:06:54.273771200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-54, z=1033]
+2026-12-02T17:06:54.523782300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-54, z=1033]
+2026-12-02T17:06:54.573691900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-54, z=1035]
+2026-12-02T17:06:54.823696Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-54, z=1035]
+2026-12-02T17:06:54.874027Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-54, z=1036]
+2026-12-02T17:06:55.124312300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3087, y=-54, z=1036]
+2026-12-02T17:06:55.174026400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-54, z=1033]
+2026-12-02T17:06:55.423682700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-54, z=1033]
+2026-12-02T17:06:55.474548200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-54, z=1035]
+2026-12-02T17:06:55.723917700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-54, z=1035]
+2026-12-02T17:06:55.773818200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-54, z=1036]
+2026-12-02T17:06:56.023920Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3088, y=-54, z=1036]
+2026-12-02T17:06:56.073997400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-54, z=1033]
+2026-12-02T17:06:56.323747100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-54, z=1033]
+2026-12-02T17:06:56.373072300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-54, z=1034]
+2026-12-02T17:06:56.624018Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-54, z=1034]
+2026-12-02T17:06:56.673850700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-54, z=1035]
+2026-12-02T17:06:56.924346100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-54, z=1035]
+2026-12-02T17:06:56.974339100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-54, z=1036]
+2026-12-02T17:06:57.223779800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3089, y=-54, z=1036]
+2026-12-02T17:06:57.273884300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-54, z=1033]
+2026-12-02T17:06:57.524094500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-54, z=1033]
+2026-12-02T17:06:57.573774Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-54, z=1034]
+2026-12-02T17:06:57.823985800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-54, z=1034]
+2026-12-02T17:06:57.873895100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-54, z=1035]
+2026-12-02T17:06:58.123881300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-54, z=1035]
+2026-12-02T17:06:58.172911Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-54, z=1036]
+2026-12-02T17:06:58.423769200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3090, y=-54, z=1036]
+2026-12-02T17:06:58.474029200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-54, z=1033]
+2026-12-02T17:06:58.723802600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-54, z=1033]
+2026-12-02T17:06:58.774259900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-54, z=1034]
+2026-12-02T17:06:59.024126200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-54, z=1034]
+2026-12-02T17:06:59.073866300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-54, z=1035]
+2026-12-02T17:06:59.324227400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-54, z=1035]
+2026-12-02T17:06:59.373498300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-54, z=1036]
+2026-12-02T17:06:59.624054Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3091, y=-54, z=1036]
+2026-12-02T17:06:59.674552400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B declare build plan 00000053-4254-4b33-0000-0000000000e6
+2026-12-02T17:06:59.773995300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B declare build plan 00000053-4254-4b33-0000-0000000000e6
+2026-12-02T17:06:59.824100600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B verify cell CellKey[dimension=minecraft:overworld, x=3094, y=-57, z=1038]
+2026-12-02T17:07:00.073911700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B verify cell CellKey[dimension=minecraft:overworld, x=3094, y=-57, z=1038]
+2026-12-02T17:07:00.124309300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B declare office commission
+2026-12-02T17:07:00.224166900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B declare office commission
+2026-12-02T17:07:00.274045600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A claim roof baseline 0
+2026-12-02T17:07:00.374298900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A claim roof baseline 0
+2026-12-02T17:07:00.424597600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fixture builder 0
+2026-12-02T17:07:00.523829800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fixture builder 0
+2026-12-02T17:07:00.573690800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fixture employment 0
+2026-12-02T17:07:00.673854800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fixture employment 0
+2026-12-02T17:07:00.723947100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A ordinary roof mandate 0
+2026-12-02T17:07:00.824350Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A ordinary roof mandate 0
+2026-12-02T17:07:00.873710500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A claim roof baseline 1
+2026-12-02T17:07:00.974892500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A claim roof baseline 1
+2026-12-02T17:07:01.023700800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fixture builder 1
+2026-12-02T17:07:01.123055800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fixture builder 1
+2026-12-02T17:07:01.174103700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A fixture employment 1
+2026-12-02T17:07:01.274186300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A fixture employment 1
+2026-12-02T17:07:01.323929400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A ordinary roof mandate 1
+2026-12-02T17:07:01.424174800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A ordinary roof mandate 1
+2026-12-02T17:07:01.474147800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B register fixture reception
+2026-12-02T17:07:01.573816Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B register fixture reception
+2026-12-02T17:07:01.624338900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B fixture rental identity
+2026-12-02T17:07:01.723166Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B fixture rental identity
+2026-12-02T17:07:01.774073600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B fixture rental employment
+2026-12-02T17:07:01.874368Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B fixture rental employment
+2026-12-02T17:07:01.924380900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B fixture rental post
+2026-12-02T17:07:02.023164Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B fixture rental post
+2026-12-02T17:07:02.072947100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B fixture manager identity
+2026-12-02T17:07:02.173676300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B fixture manager identity
+2026-12-02T17:07:02.224109900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	real body inside room refuses pre-unload barrier
+2026-12-02T17:07:02.230688500Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_BODY_REFUSAL	real loaded armor stand refused; no scope or writes
+2026-12-02T17:07:02.232203400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	real body inside room refuses pre-unload barrier
+2026-12-02T17:07:02.274030Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	create separate persistent entity-region witness
+2026-12-02T17:07:02.275042400Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_ENTITY_MARKER	uuid=d88d5ee7-5256-48be-b7da-74c567721595; chunk=193,64; outside room, inside watched chunk
+2026-12-02T17:07:02.275544400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	create separate persistent entity-region witness
+2026-12-02T17:07:02.324141800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	capture unfinished physical baseline
+2026-12-02T17:07:02.330812600Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_PRE_UNLOAD	loaded boundary armed before departure
+2026-12-02T17:07:02.330812600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	capture unfinished physical baseline
+2026-12-02T17:07:02.374100500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	leave unfinished site
+2026-12-02T17:07:02.380656200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	leave unfinished site
+2026-12-02T17:07:02.433918400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A both room chunks actually absent
+2026-12-02T17:07:02.531806100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A both room chunks actually absent
+2026-12-02T17:07:02.534341200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A logical roof work 0
+2026-12-02T17:07:02.625639600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A logical roof work 0
+2026-12-02T17:07:02.676185700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A release fixture worksite 0
+2026-12-02T17:07:02.774280200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A release fixture worksite 0
+2026-12-02T17:07:02.823674800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A logical roof work 1
+2026-12-02T17:07:02.923670700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A logical roof work 1
+2026-12-02T17:07:02.975500200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	A release fixture worksite 1
+2026-12-02T17:07:03.075329200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	A release fixture worksite 1
+2026-12-02T17:07:03.125212600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	verify two original logical receipts
+2026-12-02T17:07:03.125714900Z	f4f755f3-59d0-436e-884e-6a24921867e6	FINAL_LOGICAL	two original receipts; 78/80 verified; absent=true; no commission; writes=0
+2026-12-02T17:07:03.125714900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	verify two original logical receipts
+2026-12-02T17:07:03.173716Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	80 actual absent Posts before certificate
+2026-12-02T17:07:06.423921900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	80 actual absent Posts before certificate
+2026-12-02T17:07:06.473835500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	native entity-region storage while block and entity chunks absent
+2026-12-02T17:07:06.624048700Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_ENTITY_STORAGE	uuid=d88d5ee7-5256-48be-b7da-74c567721595; chunks=2; markerOccurrences=1; absent=true; no entity instantiation; other dependencies unknown
+2026-12-02T17:07:06.624556700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	native entity-region storage while block and entity chunks absent
+2026-12-02T17:07:06.673974Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	begin original logical witness and native read
+2026-12-02T17:07:06.678519100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	begin original logical witness and native read
+2026-12-02T17:07:06.723816100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	native projection sample
+2026-12-02T17:07:06.880931Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_CERT	two original receipts; 78/80 physical; actual stored sample; guarded candidate; residual synthetic closure
+2026-12-02T17:07:06.880931Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	native projection sample
+2026-12-02T17:07:06.924284700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	ordinary logical office commission B
+2026-12-02T17:07:07.024540100Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_COMMISSION	operational receipt; physical 78/80; writes=0
+2026-12-02T17:07:07.024540100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	ordinary logical office commission B
+2026-12-02T17:07:07.073939300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B fixture logical key checkout
+2026-12-02T17:07:07.174087100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B fixture logical key checkout
+2026-12-02T17:07:07.223441100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B fixture logical key acceptance
+2026-12-02T17:07:07.324200500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B fixture logical key acceptance
+2026-12-02T17:07:07.373999600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B fixture route to office
+2026-12-02T17:07:07.474090500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B fixture route to office
+2026-12-02T17:07:07.523864100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B advance to logical arrival
+2026-12-02T17:07:07.624003600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B advance to logical arrival
+2026-12-02T17:07:07.673803100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B fixture logical arrival
+2026-12-02T17:07:07.774441200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B fixture logical arrival
+2026-12-02T17:07:07.824347500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	B activate fixture lease
+2026-12-02T17:07:07.924042900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	B activate fixture lease
+2026-12-02T17:07:07.973874900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	install ordinary driver and deferred attachment
+2026-12-02T17:07:08.000066600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	install ordinary driver and deferred attachment
+2026-12-02T17:07:08.036392400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	original due prerequisites 1
+2026-12-02T17:07:08.375353500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	original due prerequisites 1
+2026-12-02T17:07:08.424588Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	advance original due 1
+2026-12-02T17:07:08.424588Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	advance original due 1
+2026-12-02T17:07:08.475365500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	original due committed 1
+2026-12-02T17:07:09.224421700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	original due committed 1
+2026-12-02T17:07:09.273744700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	verify original due 1
+2026-12-02T17:07:09.276761Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_DUE	period=1; A=1000; B=1000; writes=0; absentA=0; absentB=137
+2026-12-02T17:07:09.276761Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	verify original due 1
+2026-12-02T17:07:09.324513200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	assert first rent with unmaterialized room
+2026-12-02T17:07:09.324513200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	assert first rent with unmaterialized room
+2026-12-02T17:07:09.374263Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	visit B before enabling writes
+2026-12-02T17:07:09.378792100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	visit B before enabling writes
+2026-12-02T17:07:09.435735600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	actual B loaded
+2026-12-02T17:07:09.624042300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	actual B loaded
+2026-12-02T17:07:09.676194700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	same persistent entity reappears after rejoin
+2026-12-02T17:07:09.677206Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_ENTITY_REJOIN	uuid=d88d5ee7-5256-48be-b7da-74c567721595; same persistent entity identity; not NPC authority
+2026-12-02T17:07:09.677206Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	same persistent entity reappears after rejoin
+2026-12-02T17:07:09.726900300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	native packet selection withheld before materialization
+2026-12-02T17:07:09.774430800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	native packet selection withheld before materialization
+2026-12-02T17:07:09.825422900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	native game-mode break and door use while guarded
+2026-12-02T17:07:09.827457900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	native game-mode break and door use while guarded
+2026-12-02T17:07:09.874941900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	native explosion with outside witness
+2026-12-02T17:07:09.887606800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	native explosion with outside witness
+2026-12-02T17:07:09.926536400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	verify explosion affected-list refusal and outside effect
+2026-12-02T17:07:09.926536400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	verify explosion affected-list refusal and outside effect
+2026-12-02T17:07:09.973930100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	schedule actual sand fluid and powered piston outside guarded volume
+2026-12-02T17:07:10.025942400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	schedule actual sand fluid and powered piston outside guarded volume
+2026-12-02T17:07:10.082330800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	natural falling fluid and piston reached guarded boundary
+2026-12-02T17:07:10.425118200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	natural falling fluid and piston reached guarded boundary
+2026-12-02T17:07:10.475310600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	verify unchanged pending volume and retained native sources
+2026-12-02T17:07:10.526578900Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_NATIVE_GUARD	break=1; use=1; explosion=68; falling=3; fluid=6; piston=1; send=44; occupiedExplosion=14; resolvedPiston=1; baseline=exact; outsideExplosion=applied
+2026-12-02T17:07:10.527085500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	verify unchanged pending volume and retained native sources
+2026-12-02T17:07:10.575366400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	invalidate old certificate before projection
+2026-12-02T17:07:10.575366400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	invalidate old certificate before projection
+2026-12-02T17:07:10.627714400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	prove stable body preflight then relocate only fixture items
+2026-12-02T17:07:12.777558300Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_BODY_WAIT	actual WAIT_BODY; preflight waits=16; actual refusals=0; original writes=0; fixture blocker=808d8309-c7c8-41c5-bd61-f016fcdcf454; blockers=[808d8309-c7c8-41c5-bd61-f016fcdcf454]
+2026-12-02T17:07:12.777558300Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_BODY_CLEARED	only identified fixture items relocated; no body exclusion; no writes
+2026-12-02T17:07:12.777558300Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	prove stable body preflight then relocate only fixture items
+2026-12-02T17:07:12.824351Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	two real writes and original physical receipts
+2026-12-02T17:07:13.825234600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	two real writes and original physical receipts
+2026-12-02T17:07:13.874011200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	completed receipts alone cannot expose B
+2026-12-02T17:07:13.924320500Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_EXPOSURE_FENCE	complete physical receipts; no current room qualification or actual input
+2026-12-02T17:07:13.924320500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	completed receipts alone cannot expose B
+2026-12-02T17:07:13.973695600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	guarded physical release
+2026-12-02T17:07:13.976207800Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_BARRIER_RELEASE	two admitted native writes; full committed readback; scope released
+2026-12-02T17:07:13.976710Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	guarded physical release
+2026-12-02T17:07:14.036207900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	fresh ordinary input after release
+2026-12-02T17:07:14.328979600Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_FIRST_ACTUAL_INPUT	condition=BLOCKED; after committed physical release
+2026-12-02T17:07:14.329485500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	fresh ordinary input after release
+2026-12-02T17:07:14.374446500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	verify materialization
+2026-12-02T17:07:14.374446500Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_MATERIALIZED	80/80; writes=2; original commission retained; actual fact
+2026-12-02T17:07:14.374446500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	verify materialization
+2026-12-02T17:07:14.424377900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	native sends resume after physical release
+2026-12-02T17:07:14.474797400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	native sends resume after physical release
+2026-12-02T17:07:14.526184100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	native break succeeds after release; reset piston power
+2026-12-02T17:07:14.527697100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	native break succeeds after release; reset piston power
+2026-12-02T17:07:14.575292700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	retrigger same native piston
+2026-12-02T17:07:14.624698400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	retrigger same native piston
+2026-12-02T17:07:14.677134800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	deferred native sand fluid and piston have actual effects
+2026-12-02T17:07:14.776117200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	deferred native sand fluid and piston have actual effects
+2026-12-02T17:07:14.824722800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	record actual post-release effects
+2026-12-02T17:07:14.824722800Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_NATIVE_RELEASE	chunksSent=2; break=applied; use=applied; sand=applied; fluid=applied; piston=applied
+2026-12-02T17:07:14.824722800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	record actual post-release effects
+2026-12-02T17:07:14.874425400Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	original due prerequisites 2
+2026-12-02T17:07:14.926691700Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	original due prerequisites 2
+2026-12-02T17:07:14.974133800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	advance original due 2
+2026-12-02T17:07:14.975642900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	advance original due 2
+2026-12-02T17:07:15.025709100Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	original due committed 2
+2026-12-02T17:07:15.625042600Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	original due committed 2
+2026-12-02T17:07:15.673887900Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	verify original due 2
+2026-12-02T17:07:15.674890800Z	f4f755f3-59d0-436e-884e-6a24921867e6	AUTH_DUE	period=2; A=2000; B=1000; writes=2; absentA=125; absentB=0
+2026-12-02T17:07:15.674890800Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP_DONE	verify original due 2
+2026-12-02T17:07:15.725207500Z	f4f755f3-59d0-436e-884e-6a24921867e6	STEP	finish scoped native barrier sequence
+2026-12-02T17:07:15.725207500Z	f4f755f3-59d0-436e-884e-6a24921867e6	COMPLETE	PASS_K3_BOUNDARY_ENTITY_STORAGE_SCOPED; pre-unload/rejoin boundary, native separate entity storage, selected ingress; residual synthetic closure; no full G-U0 acceptance; G-U0=NOT_PASSED; general physical NPC/key/work/BE/ingress and pre-exposure closure=NOT_RUN
+2026-12-02T17:07:20.789409200Z	f4f755f3-59d0-436e-884e-6a24921867e6	STOP	journal drained

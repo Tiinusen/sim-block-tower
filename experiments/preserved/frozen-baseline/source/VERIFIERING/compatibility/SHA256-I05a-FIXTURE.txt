@@ -1,0 +1,2 @@
+56ba233e31f2712ac9651f65ef12e1a5b603220bbb04627bd42a49b016f96c3b  VERIFIERING/compatibility/ExportI05aCheckpoint.java
+445c737b62c94bcbaa2580416ad3ed5911dc352a02711db835201800f00bf706  VERIFIERING/compatibility/i05a-checkpoint.bin

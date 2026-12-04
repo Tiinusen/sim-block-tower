@@ -1,4 +1,7 @@
 """Read-only check of selected historic source recipes; not a native build."""
+
+if not __debug__:
+    raise SystemExit('Refusing optimized Python: verification requires assertions')
 from pathlib import Path
 import hashlib
 import json

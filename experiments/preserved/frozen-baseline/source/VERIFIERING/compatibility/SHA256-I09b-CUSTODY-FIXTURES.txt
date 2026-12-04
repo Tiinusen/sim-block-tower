@@ -1,0 +1,2 @@
+8b89e3d364f79327f379f569d17ff540563da2a828f61c65320981b866a86b10  VERIFIERING/compatibility/i09b-active-custody-checkpoint.bin
+83804a03c0c69a9bc706a94047a9a47fa0fe01e81d5df4f11255d17fe68b2b3f  VERIFIERING/compatibility/i09b-active-custody.journal

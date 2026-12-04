@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.condition.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/knowledge/condition/tiinex.condition.v1.schema.md)
   - Created At: 2026-12-03 13:47:20
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate the unaccepted migration candidate with exact historical source evidence; retain artifact identity and qualified Parent.
+  - Why: Clarify distinct inactive source transfer, semantic acceptance and retirement boundaries.
   - Summary: Semantic migration acceptance
   - Status: ready/local
 
@@ -34,7 +34,7 @@
 ## Evaluation Boundary
 
 - Evaluation Scope: One complete SimBlockTower migration from I0.18zk; compare the exact frozen archive and subsequent explicit owner decisions with the current Tiinex semantic model.
-- Inputs Needed: Exact original I0.18zk and historical inputs held temporarily by migration reviewers (not tracked Git material), [source identities](../../experiments/preserved/source-provenance/source-members.json), exact source manifests, [temporary archive-member triage](../../sources/adoption/archive-member-triage.json), [candidate range map](../../sources/adoption/first-pass-source-map.csv), [source section inventory](../../sources/adoption/source-section-inventory.csv), explicit disposition for every material clause, review of shared definitions/relations and conflicts, qualified artifact and Parent integrity, including explicit rooted acyclicity and local-link verification (`make verify-migration` is a supplemental read-only check; portable namespace qualification alone does not establish this), previous-conversation review and applicable operator acceptance. Current incomplete candidate map is not sufficient coverage evidence. The archive-family inventory, source and asset manifests, producer-aware evidence reductions and negative observations require review. Main source consolidation and transfer are separate from this archival migration; no product implementation is authorized.
+- Inputs Needed: Exact original I0.18zk and historical inputs held temporarily by migration reviewers (not tracked Git material), [source identities](../../experiments/preserved/source-provenance/source-members.json), exact source manifests, [temporary archive-member triage](../../sources/adoption/archive-member-triage.json), [candidate range map](../../sources/adoption/first-pass-source-map.csv), [source section inventory](../../sources/adoption/source-section-inventory.csv), explicit disposition for every material clause, review of shared definitions/relations and conflicts, qualified artifact and Parent integrity, including explicit rooted acyclicity and local-link verification (`make verify-migration` is a supplemental read-only check; portable namespace qualification alone does not establish this), previous-conversation review and applicable operator acceptance. Current incomplete candidate map is not sufficient coverage evidence. The archive-family inventory, source and asset manifests, producer-aware evidence reductions and negative observations require review. The inactive [frozen source transfer](../../experiments/preserved/frozen-baseline/source-manifest.json) reconstructs all 329 original KALLKOD members and their source/resource identities without enabling a product build. Verified transfer is not new gameplay implementation, semantic acceptance or permission to delete the original material. Active source consolidation, target build/resource closure and destructive retirement remain distinct from the semantic review gate; no product implementation is authorized.
 - Evaluation State: not-evaluated
 
 ## Branch Outcomes
@@ -60,4 +60,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: azBc9IOn6FNyaMz0LnGsS-ToOa_b0NKV2MKgvH6kYM0
+  - Value: zU3NuHRrKrvJrt3A1LYDi0RxWnDga81uaro-Ud72j8o

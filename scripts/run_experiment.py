@@ -2,6 +2,9 @@
 
 This runner does not qualify NeoForge/Minecraft behavior or run the main mod.
 """
+
+if not __debug__:
+    raise SystemExit('Refusing optimized Python: verification requires assertions')
 from pathlib import Path
 import argparse
 import shutil
@@ -104,15 +107,36 @@ def adapter_fixtures(src, output):
     run([sys.executable, '-B', EXPERIMENTS/'preserved/adapter-model-fixtures/check_fixture_pool.py', '--profile', 'I0.18zk', '--output', output.parent/'fixture-source'], output.parent)
 
 
+def frozen_source(src, output):
+    run([sys.executable, '-B', EXPERIMENTS/'preserved/frozen-baseline/restore.py', '--output', output.parent/'KALLKOD'], output.parent)
+
+
+def zk_models(src, output):
+    run([sys.executable, '-B', EXPERIMENTS/'preserved/adapter-model-fixtures/run_zk_models.py', '--output', output.parent/'replay'], output.parent)
+
+
+def zk_negative_controls(src, output):
+    for selection in ('pair-bootstrap','door','driver'):
+        run([sys.executable, '-B', EXPERIMENTS/'preserved/adapter-model-fixtures/negative-controls/run_controls.py', '--selection', selection, '--output', output.parent/selection], output.parent)
+
+
+def zj_independent(src, output):
+    run([sys.executable, '-B', EXPERIMENTS/'capacity-and-shared-support/checks/zj-independent/replay.py', '--output', output.parent/'replay'], output.parent)
+
+
+def k3r10d_independent(src, output):
+    run([sys.executable, '-B', EXPERIMENTS/'preserved/chunk-boundary-audit/checks/k3r10d-independent/replay.py', '--output', output.parent/'replay'], output.parent)
+
+
 RUNNERS = {'guided-lift': guided_lift, 'chunk-treasury-method': chunk_treasury, 'cross-domain-b2': cross_domain,
-           'design-counterexamples': design_counterexamples, 'preserved-witnesses': preserved_witnesses, 'transport-history': transport_history, 'poc-policies': poc_policies, 'preserved-resources': preserved_resources, 'poc-physical-policies': poc_physical_policies, 'dispatch-model': dispatch_model, 'adapter-fixtures': adapter_fixtures}
+           'design-counterexamples': design_counterexamples, 'preserved-witnesses': preserved_witnesses, 'transport-history': transport_history, 'poc-policies': poc_policies, 'preserved-resources': preserved_resources, 'poc-physical-policies': poc_physical_policies, 'dispatch-model': dispatch_model, 'adapter-fixtures': adapter_fixtures, 'frozen-source': frozen_source, 'zk-models': zk_models, 'zk-negative-controls': zk_negative_controls, 'zj-independent': zj_independent, 'k3r10d-independent': k3r10d_independent}
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('experiment',nargs='?',default=DEFAULT,choices=sorted(RUNNERS))
     args=parser.parse_args()
-    if args.experiment not in ('design-counterexamples', 'preserved-witnesses', 'transport-history', 'preserved-resources') and (not shutil.which('java') or not shutil.which('javac')):
+    if args.experiment not in ('design-counterexamples', 'preserved-witnesses', 'transport-history', 'preserved-resources', 'frozen-source') and (not shutil.which('java') or not shutil.which('javac')):
         raise SystemExit('A JDK supporting --release 21 is required. Native experiments require JDK 25 separately.')
     # Refuse symlinked output roots, and make each run fresh without touching evidence.
     for p in (ROOT/'dist',OUTPUT,OUTPUT/args.experiment):

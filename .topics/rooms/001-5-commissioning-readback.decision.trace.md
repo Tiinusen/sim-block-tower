@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:29:39
   - Authors: Forge (ChatGPT)
-  - Why: Extract the reusable coherent-group and repeat-readback boundaries from older RoomVolumeReadback declarations; keep current proof ownership.
+  - Why: Make functional room definitions an explicit input to the independent commissioning lifecycle.
   - Summary: Room commissioning and materialization
   - Status: ready/local
 
@@ -26,7 +26,7 @@ This records the inherited operative design, not a new game-design decision or a
 - State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Room commissioning and materialization
 
-- RoomVolumeReadback.Profile describes section, actual support, air, service, door and route observations and state groups. Require fresh complete observations and canonical bindings; one proof cell or plan fingerprint insufficient. RoomInputBook owns reviewed profiles and latest input/guard. Recipe/Bindings/Digest preserve generation, review/bind/suspend and same-session baseline. Trusted office composition with explicit installation has no legacy fallback; atomic create/commission/bind, no invented facts. Inbox orders original due work, no retroactive income.
+- The [versioned room definition](001-4-room-definition.decision.trace.md) supplies the required functional shape and service/route dependencies, not a physical receipt. RoomVolumeReadback.Profile describes section, actual support, air, service, door and route observations and state groups. Require fresh complete observations and canonical bindings; one proof cell or plan fingerprint insufficient. RoomInputBook owns reviewed profiles and latest input/guard. Recipe/Bindings/Digest preserve generation, review/bind/suspend and same-session baseline. Trusted office composition with explicit installation has no legacy fallback; atomic create/commission/bind, no invented facts. Inbox orders original due work, no retroactive income.
 - Loaded producer observes world; StoredRoomReader observes saved blocks without loading/writing, with save UUID, journal seal, profile scope/digest and session controls. Saved entity-region reading is separate diagnostic observation, not general absence or custody proof.
 - RoomBoundaryWitness and RoomMaterializationBarrier arm local guard before unload, preserve lifecycle/fingerprint and original mutation identities. Rejoin needs actual ENTITY_TICKING, checks bodies/BE/ingress, only original operations and actual readback before release. Seven tested K3 ingress paths are not exhaustive or normal startup acceptance. K3 fixture manipulates only identified own planks.
 - OperationalCommissionReceipt is not WorldEffectReceipt. Diagnostic certification and projected-office test seam use synthetic premises. G-U0 remains open; functional offscreen commissioning prohibited until reviewed dependent profile and all gates. Loaded M1 work need not wait for unsafe offscreen activation. Permanent physical blockers require normal safe recovery, not timeout-DONE.
@@ -66,4 +66,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: aXJEc8ognLcHyf6HliuBGy-xP4PZozKWR-1FrZSAYM8
+  - Value: GD2fH_-BOoXj18J2ajvwuloocA5e7vfwivP7u-bCA-8
