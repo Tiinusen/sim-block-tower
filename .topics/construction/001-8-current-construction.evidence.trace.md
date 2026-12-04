@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:48:07
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Restore the causal historical queue-versus-in-flight starvation diagnosis without copying transport outcome authority.
   - Summary: Current construction integration boundary
   - Status: ready/local
 
@@ -42,6 +42,11 @@
     - Vertical support span up to 16 levels, safe adjacent endpoints outside shaft, exact air→scaffold; overlap exception only assigned builder during creation, never retire or permanent replacement. No vertical floor takeover. ZC native ascent +3 and cleanup; native vertical abort and shared support open.
     - Managed station sidewall work: PLANNED_DISABLED atomic with permit; no crossing promised trip, sweep or foreign fences, unrelated travel continues. No new crossing offers. Restore clearance before release/READY; DOCK_UNSAFE not blindly READY. Stateless ShaftWorkCoordination composes owners. NativeShaftWorkAccess single exact sidewall, grounded adjacent platform outside shaft, gateway writes; 60 managed+78 legacy checks, 26 adapter incl11 setup, two original writes, four JVM and two gates. Continuous demand can starve; full drain/park/open/grant/work/clear/reopen belongs M1.4. No claim of full legitimate paid construction.
 
+- composed-runtime-scaffold-starvation-counterexample
+  - Material: Frozen `DOKUMENTATION/BEVIS-OCH-BESLUT.md`, line 77; original I0.18z historical local verification.
+  - Material Kind: Reported historical integration against local API doubles, not a new native run.
+  - Description: The first scaffold support starved when Entity Pre observed a queued driver plan even with inFlight=false; lane.idle was never true at actual need. Earlier manually drained component tests masked that distinction. Preserve the existing FIFO admission with one pending need per builder (max 128), fresh pre-journal reevaluation and no write on stale need; do not add another owner or queue. FS4 must retire at least one support while safeOrigin=false under the controlled external return-platform obstruction, with actual body safe outside, then remove the stimulus. No manufactured body/receipt. Reported composed model: 79 steps, 1722 write calls, 10 original supports, 47 verified carrier steps, zero policy denials. This is separate from the ZC native result, and does not establish full native vertical abort, shared supports or paid construction.
+
 ## Preservation And Fidelity
 
 - Preservation State: Inherited source observations are preserved in this artifact; original archives are temporary migration review inputs, not repository dependencies.
@@ -68,4 +73,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: fLXRaml3OSja9AcJpgN2i00kEoHgPHb6brQeDRAtKUY
+  - Value: KSZun3yUANiTjjqCjU9G80STlgulHz72Rbr6gUCaXAo

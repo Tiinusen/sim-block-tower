@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:07:35
   - Authors: Forge (ChatGPT)
-  - Why: Preserve concrete historical dependency inventory, distinguishing fixture premises from actual authority.
+  - Why: Capture exact runtime acceptance and predecessor verification boundaries from the frozen evidence register.
   - Summary: K3 native boundary evidence and retry lessons
   - Status: ready/local
 
@@ -71,6 +71,11 @@
   - Material Kind: Historical source-reported dependency audit, not a new verification or claim that all of these limitations remain in later code.
   - Description: OfficeProbeLayout declared 252 observed cells including office support/walk/door. K3OfficeFixture.receptionSection had a stone proof cell outside that office profile and five station/return/queue nodes without actual room-volume readback. enqueueOfficeLease supplied constant-positive Presence/key/custody/travel proofs; K3FinalRoomBatch.proof used fixture mandate and body-NONE. An entity-region observation can establish raw identity during absence but not live generation/ownership, custody, neighboring-chunk entity ingress, passengers, actual worker/NPC service, station qualification or full dependency closure. Keep these premises explicit when reusing the K3 fixtures. Inspect the later actual implementation before inferring which gaps persist. This inventory explains why a successful room-scope save check alone cannot establish functional G-U0. The operative boundary remains the [offscreen certification contract](../architecture/001-9-offscreen-certification.decision.trace.md).
 
+- accepted-runtime-and-local-predecessor-boundary
+  - Material: Frozen `DOKUMENTATION/BEVIS-OCH-BESLUT.md`, lines 7–9, and the r10d preserved material above.
+  - Material Kind: Historical reported scoped acceptance and local regression, not a new execution.
+  - Description: I0.18k closed M1.1 within scope: 148/148 source hashes, JDK25.0.5/NeoForge 26.3.0.103, build/client exit0, actual ticking, drained STOP, 16 WAIT_BODY, zero durable no-write retries, two original writes and 80/80 completed B blocks. The scoped entity audit retained the extra uncorrelated plank rather than claiming an exhaustive entity inventory. I0.18h reported 52 JVM suites plus two gates, two 273-step API-model paths and both journal audits, 13 negative/reopen cases, 11 entity decoder, 15 body spawn, 35 station and 48 inventory checks. H→J→K reported no production source change; the changed Java test file was the K3RoomProbe diagnostic timeout label. I0.18i's interrupted 8/13 did not invalidate the earlier complete run. Preserve embedded-entity, absent-ABA, rejoin-BE, rejoin-ABA and abort-permit/reopen fences as negative questions. None establishes full G-U0 or general body/custody closure.
+
 ## Preservation And Fidelity
 
 - Preservation State: r8 (two phases), r9, r10c and r10d exact journals and compressed scoped block/entity payloads where required, source/member hashes, saved scope values, negative oracle and repeated audit outputs preserved. `make test EXPERIMENT=preserved-witnesses` independently rechecks 2016 earlier cells and eight saved-marker scope digests, in addition to r10d; r10c trace-identified marker and two plank identities remain verifiable. The r7 and aborted-retry witnesses add 1766 distinct phase/cell checks, including the two unsealed B roof cells separately. This offline check does not replay the full journal or qualify native behavior.
@@ -97,4 +102,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: v5Rg2yoSn4PI34hy0jqFtEBL5XUsGZ9zcMBUef8Yywo
+  - Value: 11xBg7SX6ZmVOtCK3GQzv7IBlOsqakMzok63ECCUJJM

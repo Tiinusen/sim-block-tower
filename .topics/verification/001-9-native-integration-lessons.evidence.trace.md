@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:13:05
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate the unaccepted migration candidate with exact historical source evidence; retain artifact identity and qualified Parent.
+  - Why: Retain the ZB falsified exit oracle in verification; move measured transport outcome to the domain owner.
   - Summary: Loaded integration evidence and falsified transport oracles
   - Status: ready/local
 
@@ -37,9 +37,10 @@
   - Material Kind: Prior native evidence and local diagnosis.
   - Description: The [loaded body/walk evidence](001-15-body-and-walk.evidence.trace.md) owns the R/S NoAI/contact negative and correction. The [historical scaffold evidence](../construction/001-9-historical-scaffold.evidence.trace.md) owns the earlier NB/SL/JT and FS4 outcomes and their negative limits. ZC native scaffold observations are consolidated in [current construction integration](../construction/001-8-current-construction.evidence.trace.md); the selected raw and journal witnesses below remain reproduction material.
 - loaded-transport-and-oracle
-  - Material: [Scoped ZB raw audit](../../experiments/capacity-and-shared-support/evidence/zb/raw.txt), [journal replay](../../experiments/capacity-and-shared-support/evidence/zb/replay.txt), [saved witness](../../experiments/capacity-and-shared-support/evidence/zb/saved-witness/saved-witness-manifest.json).
-  - Material Kind: Native proof and explicitly corrected test oracle.
-  - Description: ZB terminal FAIL was incorrect late IDLE pose check after successful physical exit. 131/131 source, 6/6 saved, 738/738 cells, 62 groups VERIFIED, 34 NPC plus 13 player carrier steps, 168/168 frame ACK, seven keyboard patterns, same second car PARK/RESTORE; player.exit seq971, zero tickets, seal1111. Human confirmed control after exit. Correct oracle uses positive production exit proof and subsequent durable release, not final arbitrary idle position; negative missing proof still fails. Raw `I0.18zb-NATIVE-PLAYER-EXIT-TEST-FAIL-original.zip`, source `I0.18zb-NATIVE-LOADED-INTEGRATION-SOURCE.zip`, audit `I0.18zc-M1.2-VERIFIERING.zip`. The repeated ZB raw/journal check confirms these observations including exit seq971. No full mixed capacity, free ride input, rejoin or cadence proof.
+  - Material: [ZB native transport result and saved witnesses](../transport/001-8-current-native-transport.evidence.trace.md).
+  - Material Kind: Falsified terminal oracle, with independently checked positive production receipt.
+  - Description: ZB terminal FAIL was a late IDLE pose check after successful physical exit. Correct oracle uses the positive production exit proof and subsequent durable release, not final arbitrary idle position; a negative missing-proof test must still fail. The domain artifact owns the actual measured native result. Do not treat all terminal FAIL as oracle faults or widen that scoped result.
+
 - capacity-negative-chain
   - Material: [Scoped ZG raw audit](../../experiments/capacity-and-shared-support/evidence/zg/raw.txt), [journal replay](../../experiments/capacity-and-shared-support/evidence/zg/replay.txt), [saved witness](../../experiments/capacity-and-shared-support/evidence/zg/saved-witness/saved-witness-manifest.json). [ZH audit](../../experiments/capacity-and-shared-support/evidence/zh/raw.txt), [ZI audit](../../experiments/capacity-and-shared-support/evidence/zi/raw.txt).
   - Material Kind: Native failures plus bounded correction evidence.
@@ -77,4 +78,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: xyVk1sBFPT4v5kuFKAnwS6XPdPqPC25xZhaIdsXRhTc
+  - Value: uOTtutP5UmW-AuyTKtZpHcS7ZtskA8JalDD68FmAxGA

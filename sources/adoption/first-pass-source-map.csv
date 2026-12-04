@@ -236,7 +236,7 @@ REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/22-A1.4-TVARDOMAN-INTERLOCK-ATTACK.md,1,52,
 REFERENSER/RECEPTUNDERLAG/D1-BASLINJE/TEKNISKA-RECEPT-FRAN-VERKLIGA-TESTER.md,105,153,.topics/verification/001-18-intermediate-exchange-recipes.evidence.trace.md,candidate-extracted; not independently reviewed
 REFERENSER/RECEPTUNDERLAG/D1-BASLINJE/TEKNISKA-RECEPT-FRAN-VERKLIGA-TESTER.md,271,300,.topics/verification/001-18-intermediate-exchange-recipes.evidence.trace.md,candidate-extracted; not independently reviewed
 DOKUMENTATION/IMPLEMENTATION.md,32,40,.topics/construction/001-8-current-construction.evidence.trace.md,candidate-extracted; not independently reviewed
-DOKUMENTATION/IMPLEMENTATION.md,58,72,.topics/transport/001-8-current-native-transport.evidence.trace.md,candidate-extracted; not independently reviewed
+DOKUMENTATION/IMPLEMENTATION.md,58,70,.topics/transport/001-8-current-native-transport.evidence.trace.md,candidate-extracted; not independently reviewed
 DOKUMENTATION/IMPLEMENTATION.md,78,78,.topics/reception/001-8-current-key-custody.evidence.trace.md,candidate-extracted; not independently reviewed
 DOKUMENTATION/IMPLEMENTATION.md,80,80,.topics/rooms/001-6-current-service-implementation.evidence.trace.md,candidate-extracted; not independently reviewed
 DOKUMENTATION/IMPLEMENTATION.md,84,97,.topics/engineering/001-3-current-quality.evidence.trace.md,candidate-extracted; not independently reviewed
@@ -356,3 +356,5 @@ DOKUMENTATION/HUVUDKRAV.md,1136,1170,.topics/verification/001-19-integration-ora
 DOKUMENTATION/HUVUDKRAV.md,1805,1814,.topics/verification/001-19-integration-oracles.decision.trace.md,explicit artifact reference; independent semantic review pending
 DOKUMENTATION/HUVUDKRAV.md,1815,1833,.topics/verification/001-24-bounded-adapter-probe.decision.trace.md,explicit artifact reference; independent semantic review pending
 DOKUMENTATION/HUVUDKRAV.md,1888,1943,.topics/verification/001-24-bounded-adapter-probe.decision.trace.md,explicit artifact reference; independent semantic review pending
+DOKUMENTATION/IMPLEMENTATION.md,72,72,.topics/services/001-4-arrival-facilities.decision.trace.md,candidate-extracted; not independently reviewed
+DOKUMENTATION/BEVIS-OCH-BESLUT.md,81,81,.topics/transport/001-8-current-native-transport.evidence.trace.md,candidate-extracted; not independently reviewed

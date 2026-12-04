@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:48:08
   - Authors: Forge (ChatGPT)
-  - Why: Revise the local migration candidate for source consolidation, experiment preservation and Sigma archive-retirement policy.
+  - Why: Preserve native ZB measurements and exact current group-motion constraints at the transport evidence owner.
   - Summary: Current physical transport ports and custody
   - Status: ready/local
 
@@ -40,7 +40,13 @@
     - DOCK_LIFECYCLE binds car/action/revision; only empty demand PARKING/RESTORING, fresh door/body/BE/wall support checks, support removed last, verified readback and Fleet commit before release. Same ID revival, no foreign overwrite. U 59 local; Z/ZA native scoped parking/revival; exact historical observations and replay below. NPC/PLAYER ticket discriminator; allowedPlayer default false; original player UUID/serial, no synthetic NPC or offscreen player ACK, additive replay, distinct PersonRegistry identities. X reverse-order exit candidates retain legitimate occupied slots; actual grounded full-body egress; 523 local incl432 fixture, full occupied egress unresolved.
     - Current shared STANDARD path 21 total, one player, separate column, at least 21 distinct landings. D1 allows multiple players and in-korg overlap; current NativeLiftAccess.mixedOffer/knownCabin limitations are implementation gaps, not general policy. ZJ guidedNpcDoor reuses the bounded physical doorway recipe with actual full-body grounding and current grant; implementation details and negative history belong to [native integration evidence](../verification/001-9-native-integration-lessons.evidence.trace.md), [capacity evidence](../verification/001-3-zj-capacity.evidence.trace.md) and [station queues](001-2-station-queues.decision.trace.md).
     - NativePlayerCarrier disposable 64 sessions; Post at most 16 online players. Explicit client module registration and network path. Session nonce/ticket/sequence with actual server and client pose; armed ACK before movement is not physical completion; retry same frame/operation. Rebind only from verified stationary safe body/support and current receipt cursor. Actual reconnect, death/dimension, menu/cancel, unrestricted WASD/jump/sprint and mixed state remain open. NoGravity lifecycle needs recovery. Client-only accessor clears both keyPresses and moveVector; local V45+432 and codec15, not general native stress.
-    - ArrivalSources atomically qualifies/adopts person/trip/parking/metro; retain parking return obligation until verified return even after promotion, metro quota per period. Actual ramp/station geometry, provider commuters, alternative source selection and closure/reconfiguration absent.
+    - `NativeCabinMotion` composes `LiftStepper.MotionPort` with the existing gateway and readback. The historical CellGroup limit is 96 cells including unchanged clearance/support, bound to exact Fleet action/layout/palette and previous receipt; default-deny group guard, advisory preflight, fresh after-ACK check, support-first clear/move/fill and full block/body readback. A partial/unknown group fences its entire scope; manual adoption cannot split it. A verified restored original source state and same mandate can reopen the same original without a false ACK or write. Mixed-state repair and step-history retention remain open. Local 514 API checks/34 steps and three negative cases do not prove native runtime.
+    - Parking/metro arrival admission is a separate [arrival facilities contract](../services/001-4-arrival-facilities.decision.trace.md), not lift or native cadence evidence.
+
+- loaded-transport-zb
+  - Material: [Scoped ZB raw audit](../../experiments/capacity-and-shared-support/evidence/zb/raw.txt), [journal replay](../../experiments/capacity-and-shared-support/evidence/zb/replay.txt), [saved witness](../../experiments/capacity-and-shared-support/evidence/zb/saved-witness/saved-witness-manifest.json).
+  - Material Kind: Prior actual native transport outcome, independently checked in migration.
+  - Description: ZB terminal FAIL was incorrect late IDLE pose check after successful physical exit. 131/131 source, 6/6 saved, 738/738 cells, 62 groups VERIFIED, 34 NPC plus 13 player carrier steps, 168/168 frame ACK, seven keyboard patterns, same second car PARK/RESTORE; player.exit seq971, zero tickets, seal1111. Human confirmed control after exit. The corrected [test oracle](../verification/001-9-native-integration-lessons.evidence.trace.md) is not a new successful native run. Raw `I0.18zb-NATIVE-PLAYER-EXIT-TEST-FAIL-original.zip`, source `I0.18zb-NATIVE-LOADED-INTEGRATION-SOURCE.zip`, audit `I0.18zc-M1.2-VERIFIERING.zip`. The repeated ZB raw/journal check confirms these observations including exit seq971. No full mixed capacity, free ride input, rejoin or cadence proof.
 
 - parking-revival-scope
   - Material: [Z exact witness](../../experiments/capacity-and-shared-support/evidence/z/source-manifest.json), [ZA exact witness](../../experiments/capacity-and-shared-support/evidence/za/source-manifest.json), [Z journal replay](../../experiments/capacity-and-shared-support/evidence/z/journal-replay.txt), [ZA journal replay](../../experiments/capacity-and-shared-support/evidence/za/journal-replay.txt), [ZA client ACK](../../experiments/capacity-and-shared-support/evidence/za/client-frame-ack.json).
@@ -61,7 +67,9 @@
 
 ## References
 
-- `IMPLEMENTATION.md` (historical source locator) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 58–72.
+- `IMPLEMENTATION.md` (historical source locator) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 58–70.
+- `IMPLEMENTATION.md` (historical source locator) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 30–30.
+- `BEVIS-OCH-BESLUT.md` (historical source locator) — archive member `DOKUMENTATION/BEVIS-OCH-BESLUT.md`, lines 81–81.
 
 ---
 
@@ -73,4 +81,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: oeJ74R_LYKKP_EnLIPfybXeuWevsCrJwbODk7Zy6bjg
+  - Value: TXyehmAtltVy6Zdj6nqWy4sjRuLcgvRTi_x_9YOiDR0

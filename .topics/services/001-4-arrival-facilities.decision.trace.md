@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:11:10
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Consolidate baseline arrival-source implementation at its service owner, not native lift evidence.
   - Summary: Medical, parking, ramps and metro
   - Status: ready/local
 
@@ -30,6 +30,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Parking underground, connected ramp and real route to rest of tower; distinguish space capacity, access and arrivals. Broken ramp or painted space not functional. Expose terrain limitations in planner. Demand from businesses, hotel and VIP prerequisites.
 - Metro is underground registered accessible arrival source with finite data-driven arrivals into ordinary Population/Trip/Queue, not an anonymous infinite generator or new NPC lifecycle. Original underground retail/food traffic plus work/residence flows; exact siting/capacity/profile open, minecart track system not decided.
 
+At the frozen I0.18zk baseline, `ArrivalSources` qualifies sources and atomically admits person/trip/parking/metro; the parking reservation and return obligation survive promotion until verified return, and metro has a quota per period. Physical ramp/station/route geometry, commuters/providers, alternative source selection and closure/reconfiguration remain open. This source-based inventory is not native acceptance.
+
 ## Basis
 
 D1 §§15.1,16.3; original manual as reference.
@@ -45,6 +47,7 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 ## References
 
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 683–692.
+- `IMPLEMENTATION.md` (historical source locator) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 72–72.
 
 ---
 
@@ -56,4 +59,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 8pr_17disBtyPb5j_353qPpjWFAc8se-9j-_G7Nlx6c
+  - Value: n6iSyLadSdrev6AEf3g7SG_R0Hj6HY2goZFVEZI19Pk
