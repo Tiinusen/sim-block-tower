@@ -54,8 +54,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-progression.trace.md](001-progression.trace.md)
-  - Value: YHCJ_OMvPi9GYFrkYRZaHqJ7oygvrw8UwJoatk8bz_A
+  - Value: sVIRyAbVRERd1uKH6xkkmARZGy4PqG-PlA3R6PkDWVM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: ESnK7y-OWLnYxokyczaZpDVkAsLhECFTluM7MXCQ9fA
+  - Value: vvUv83vx74UQrnQfBw5e1A2xJ5-RuMfJK6I54FAXH8Q

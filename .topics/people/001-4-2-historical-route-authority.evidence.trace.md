@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-04 02:18:09
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
+  - Why: Keep route diagnostics provenance independent of temporary review indexes.
   - Summary: Historical physical route authority and queue handoff
   - Status: ready/local
 
@@ -51,7 +51,7 @@
   - Material Limits: These are pre-Foundation fixtures, not a proof of current movement, automatic arrival without physical body, general liveness, real mixed lift/stair flows, or final user-visible quality.
 
 - early-reported-gate-and-dynamic-obstacle-differential
-  - Material: Original A3 v9/v10 change reports (exact source identities recorded in the historical document disposition register), and the retained v15 diagnostic producer.
+  - Material: Original A3 v9/v10 change reports ([permanent source identities](../../experiments/preserved/source-provenance/source-members.json), group `A3-early-change-reports`), and the retained v15 diagnostic producer.
   - Material Kind: Source-reported v9 observations and proposed v10–v15 oracles, not independently recovered early raw exports.
   - Description: G2 (opening the owned gate without new navigation request) reported PASS but 78 stationary ticks; G3 (same opening with one new WALK_TARGET) reported PASS without that long pause. Do not equate eventual arrival with acceptable progress. H0/H1 introduce the same two-block-high obstacle only after movement begins, differing by one fresh vanilla route request; record actual successful insertion and alternative X/Z route. A body overlap must refuse insertion and mark the differential inconclusive rather than attribute the missing stimulus to pathfinding. v10's 100 active-server-tick observation pause starts after fixture/entity materialization, only the test NPC AI is paused; start motion timing after release. M7–M11 distinguish immediate route probe from the later active path; M12–M16 compare one owned PathNavigation order and one Brain request, with at most two additional reacquire attempts and separate door-half receipts. These are historical fixture controls, not generic gameplay path ownership or retry thresholds. The original v11 visual-only scaffold proposal was superseded by the actual physical-support requirement; its roof/stair navigation tests did not establish safe paid builder integration.
 
@@ -77,4 +77,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: KVl222ZWrLh0_rfE6Bk2ruTbNhnvh5R-XpTTIz7Lw50
+  - Value: T-2lInYWd4V7R4VW4Fy1tW2hSMFbGT6HEgm2GcNnJ9M

@@ -25,7 +25,7 @@ Normal progression follows SimTower's stars and unlocks through real functioning
 
 ## Design Direction
 
-Use the common actual room, service, arrival and population rules. Keep [historical star reference](001-2-star-reference.evidence.trace.md) distinct from adopted rules.
+Use the common actual room, service, arrival and population rules. Keep [historical star reference](001-1-2-star-reference.evidence.trace.md) distinct from adopted rules.
 
 ---
 
@@ -37,4 +37,4 @@ Use the common actual room, service, arrival and population rules. Keep [histori
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: YHCJ_OMvPi9GYFrkYRZaHqJ7oygvrw8UwJoatk8bz_A
+  - Value: sVIRyAbVRERd1uKH6xkkmARZGy4PqG-PlA3R6PkDWVM

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:30:46
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
+  - Why: Keep native fixture and lifecycle report identity resolution after retirement.
   - Summary: Native clock, test startup and bounded chunk method
   - Status: ready/local
 
@@ -60,7 +60,7 @@
   - Description: v6 searched nearby loaded flat 13×12 fixtures with two blocks of clear air. No eligible arena means INCONCLUSIVE_ENVIRONMENT, not a movement failure; never kill ambient mobs, disable spawning or overwrite existing builds to force a result. The early height-series diagnostics retained at most 800 tick positions, 160 nodes per path and 12 active path versions; `route_trace_truncated` explicitly indicates exceeded capacity. These are historical fixture limits, not current product thresholds. v32 FP0 reported BOARDING_DOOR_NOT_OPEN and FP1–FP9 were inconclusive because incorrect residual door halves contaminated the arena. v32.1 proposed correcting the harness and retaining the ten distinct scenarios; the instruction itself is not a successful rerun. Technical PASS cannot substitute for observed visual motion. Identify every result by version, suite and source, not a bare Q/FP identifier: planned cases may be reused for different scenarios in later suites. Preserve environment, actual failure, incomplete trace and planned-but-not-run as different states.
 
 - early-suite-isolation-and-buffered-observation
-  - Material: Historical A3 v9, v10, v13 and v15 change reports; exact source identities in the historical document disposition register.
+  - Material: Historical A3 v9, v10, v13 and v15 change reports; exact source identities in [permanent source identities](../../experiments/preserved/source-provenance/source-members.json), group `A3-early-change-reports`.
   - Material Kind: Source-reported fixture and diagnostic lifecycle, not new runtime evidence.
   - Description: `NavSuite.fixedSite` is captured at suite start and reused across cases even if the player subsequently moves; `suite_origin_locked/reused` records identity and step. If a body prevents the intended controlled stimulus, do not relocate it or count the test as successful. v13 corrected the omitted last-fixture cleanup after v12's suite_complete; a terminal label alone does not establish cleanup. Protect against simultaneous active suites/legacy commands. v15 buffers at most 128 observation rows or flushes at terminal outcome, not a disk write per NPC per tick. Sudden JVM loss may lose the last buffer: require the actual terminal report and distinguish partial trace, NOT_RUN and FAIL. No mandate to retain every routine raw event; preserve decisive negative and positive witnesses with sufficient source identity and scope. No historical timing constant is imposed on the future launcher.
 
@@ -90,4 +90,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: RzFTjx6UdrEXjUD1PNLz_DQmME1nKYkufb7fCSOW1xg
+  - Value: rH-sY2tlCmUODazkl_VFzjZuGYZIWI2lAUYyGaltu0A

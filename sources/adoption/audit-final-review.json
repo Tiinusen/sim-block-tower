@@ -1963,5 +1963,26 @@
       "boundary": "Selected additional source observations from the next comparison group; its 37 source dispositions remain open. No product implementation or new evidence execution."
     },
     "authoring_incident": "Evidence authoring rejected a draft missing the required Material declaration; the prior construction Evidence path was absent after rejection despite the tooling message. Restored that exact predecessor byte-for-byte; no invalid artifact retained. Remaining comparison group not dispositioned."
+  },
+  "source_recovery_and_progression_followup": {
+    "source_recovery": {
+      "requested_members": 1299,
+      "verified_members": 1299,
+      "boundary": "All eight original part archives opened and match the original inventory hash and size. This restores source access, not semantic acceptance."
+    },
+    "permanent_provenance": {
+      "manifest": "experiments/preserved/source-provenance/source-members.json",
+      "additional_historical_member_identities": 45,
+      "boundary": "All 45 identities checked against source inventory; 37 also byte-checked from the recovered working set in this pass. Four Evidence revisions reference permanent identities. No new historical execution claim."
+    },
+    "progression": {
+      "parent": ".topics/progression/001-1-prestige.decision.trace.md",
+      "children": [
+        ".topics/progression/001-1-1-vip-visit.decision.trace.md",
+        ".topics/progression/001-1-2-star-reference.evidence.trace.md"
+      ],
+      "boundary": "Two Core-qualified scoped moves; only the semantic dependencies warranted by the content. The historical Evidence is not a parent of the VIP Decision. Review navigation has 120 actual leaves instead of 121."
+    },
+    "tooling": "An earlier move plan failed closed on input drift after the Evidence revisions. Reprojected on current bytes and applied through Core; no manual renumbering. Core renders plain sha256-base64url-c14n-v2 Parent method ID. Supplemental local guard now recognizes exact plain ID and two maintained linked equivalents, preserving exact digest, identity and target checks. Tampered moved artifact rejected; no seal hand-edited."
   }
 }

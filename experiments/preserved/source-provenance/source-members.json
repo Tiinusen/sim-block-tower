@@ -208,6 +208,432 @@
         7,
         7
       ]
+    },
+    {
+      "member": "SimBlockTower-DevKit/CHANGELOG-R7.64.2.md",
+      "sha256": "0107660641177df51fd8c1b8c098173007b1311deeae65afa9c8acb6b3e27a88",
+      "bytes": 1320,
+      "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/SimBlockTower-0.7.79-alpha-POC-SOURCE-original.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "R7-compile-hotfix-family"
+      ]
+    },
+    {
+      "member": "D1-BASLINJE/HUVUDKRAV.md",
+      "sha256": "0141bf919c598277ed684cf129ea0468f0bdace8e66a7fa301351ccbdc769041",
+      "bytes": 459703,
+      "archive_sha256": "dc0b00cee5a53e6b6e53f62581b1fc2c1b184c55a059e51887c3e1247936c053",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v23.1-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "exact identity from earlier verified member inventory; not reread in this pass"
+    },
+    {
+      "member": "SimBlockTower-DevKit/CHANGELOG-R7.48.md",
+      "sha256": "047d896e12d9533d42607ed434f355ff27518455487e36d296e4278431fe11fa",
+      "bytes": 2410,
+      "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/SimBlockTower-0.7.79-alpha-POC-SOURCE-original.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "R7-compile-hotfix-family"
+      ]
+    },
+    {
+      "member": "PRODUKTION-I0.7a/TEKNISK-KVALITET.md",
+      "sha256": "0527b7f91bedb4d9d1aa55992cbd029dae25960a823e854d98816e8e6b714fdc",
+      "bytes": 36166,
+      "archive_sha256": "d7099948a897628d2e91d9aa136dd310142f25080fe269b52b66b6346a461986",
+      "original_archive_locator": "part-4.zip!/SimBlockTower-I0.17b-K2-GODKAND-KONSOLIDERAD-KOMPLETT.zip!/HISTORIK.zip!/arkiv/SimBlockTower-I0.17b-K2-GRANSKNING-KOMPLETT.zip",
+      "identity_basis": "exact identity from earlier verified member inventory; not reread in this pass"
+    },
+    {
+      "member": "DOKUMENTATION/UTVECKLINGSPLAN.md",
+      "sha256": "05cf06f3173a6d755ed8d3ce8d1d028bee4e29431206024fe0e1b6f98fddfad0",
+      "bytes": 84185,
+      "archive_sha256": "befdab90300c41b2711425a422c4c2d242370cccc3ffb8b6bba1ba0fabafce56",
+      "original_archive_locator": "part-6.zip!/SimBlockTower-I0.18i-K3-GRINDBESLUT-KOMPLETT.zip!/EVIDENS/I0.17t-ERSATTA-AKTIVA-FILER.zip",
+      "identity_basis": "member bytes verified during this follow-up"
+    },
+    {
+      "member": "PRODUKTION-I0.8a/TEKNISK-KVALITET.md",
+      "sha256": "067dbadd47991e0f6948bd401d7d0d3ebe0d363ac8dbc0338c4f1c882e91ff76",
+      "bytes": 42215,
+      "archive_sha256": "d7099948a897628d2e91d9aa136dd310142f25080fe269b52b66b6346a461986",
+      "original_archive_locator": "part-4.zip!/SimBlockTower-I0.17b-K2-GODKAND-KONSOLIDERAD-KOMPLETT.zip!/HISTORIK.zip!/arkiv/SimBlockTower-I0.17b-K2-GRANSKNING-KOMPLETT.zip",
+      "identity_basis": "exact identity from earlier verified member inventory; not reread in this pass"
+    },
+    {
+      "member": "REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/SPARBARHET/A1.2-A3-HISTORISKA-RESULTATRADER.csv",
+      "sha256": "0865b859c27c9c1f56fb4d38bf7fc8a8b0e7b84722d53c77c40372fb7365d7e8",
+      "bytes": 124954,
+      "archive_sha256": "1a86a8110c301cd0b417ad82bc853a13892036b51b4d2406a5580b5da1accb1f",
+      "original_archive_locator": "part-8.zip!/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip",
+      "identity_basis": "member bytes verified during this follow-up"
+    },
+    {
+      "member": "D1-BASLINJE/HUVUDKRAV.md",
+      "sha256": "0a88a3de18a8f0433d34635054ca3717d485bdc9641bb6ae68874ee015251a92",
+      "bytes": 510501,
+      "archive_sha256": "57ae97d3dcd503811eee9b4df56a5b516b19fa6cd06707976ef3f1d277c37f11",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v47-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "exact identity from earlier verified member inventory; not reread in this pass"
+    },
+    {
+      "member": "SimBlockTower-DevKit/CHANGELOG-R7.20.md",
+      "sha256": "0c1c7e763d571d360ff8386bf2ff3c4afb98bf7efb0470ddc16fd6ab58a930fe",
+      "bytes": 1624,
+      "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/SimBlockTower-0.7.79-alpha-POC-SOURCE-original.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "R7-compile-hotfix-family"
+      ]
+    },
+    {
+      "member": "D1-BASLINJE/TEKNISK-DESIGN.md",
+      "sha256": "0c8502531d35bfa7d3de31259ac8ee58fce0ff1e75ab36d98f7cb3d6f0223288",
+      "bytes": 23008,
+      "archive_sha256": "c701d07c96ed034386c8c8e0b7d5cec71f40857e1a665a4af121e42e49b8fffe",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-v53-TVA-RUNTIME-PASS-CHUNKGATE-KOMPLETT-KALLKOD.zip",
+      "identity_basis": "exact identity from earlier verified member inventory; not reread in this pass"
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v2.md",
+      "sha256": "0d7afbbd454c4d1d55708da179105f0036f86836556e81cd8052c76919cb9d44",
+      "bytes": 1183,
+      "archive_sha256": "edeed4da1af6b3fdb833251afb1ff8029daca93483ddce319c6ea9a7bda75a3c",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v6-COMPLETE.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v15.md",
+      "sha256": "12303268df36556b039d68da1ebf0e497732b0fa4ed484e33bac84f0024bd25b",
+      "bytes": 1232,
+      "archive_sha256": "a2edd17faad6eeb8b98128159af0692b99ea945ddce28bd09c778e9467f17768",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v15-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v11.1.md",
+      "sha256": "1763bd19dcc020eefe0318c400af6b8c1dce7292456126ec3ae5cdf2e5972924",
+      "bytes": 1397,
+      "archive_sha256": "a2edd17faad6eeb8b98128159af0692b99ea945ddce28bd09c778e9467f17768",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v15-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v7.md",
+      "sha256": "3b56a743f76340f2addf42254f866569d0f1d9c3a86ded0d124f47f7e6b408c6",
+      "bytes": 1037,
+      "archive_sha256": "11bfa217550108ded870990e5066b376a4427692187832f77b7dfe0059da0771",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v9-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "MANIFEST-SOURCE-SHA256.txt",
+      "sha256": "424ec2d7e5fb78eff305a8b7293647642ddfdfe72ab2e5b8f29a062c9cfe8be2",
+      "bytes": 1148,
+      "archive_sha256": "a3096692462b2a70d3c8b330b1bc1d580b33fa32c585dbb4bf8de7bbddb93e02",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v5-COMPLETE.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "SimBlockTower-DevKit/CHANGELOG-R7.45.md",
+      "sha256": "4fee6bdafbbfc2be9400bf69ad3cdcb057dfe35c2677027dcea45cc53fc3f459",
+      "bytes": 1841,
+      "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/SimBlockTower-0.7.79-alpha-POC-SOURCE-original.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "R7-compile-hotfix-family"
+      ]
+    },
+    {
+      "member": "SimBlockTower-DevKit/CHANGELOG-R7.61.1.md",
+      "sha256": "509eba682ffc72611acbccf9484d28e5b97151c6a00720b3c770c472de1f572e",
+      "bytes": 1807,
+      "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/SimBlockTower-0.7.79-alpha-POC-SOURCE-original.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "R7-compile-hotfix-family"
+      ]
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v3.md",
+      "sha256": "5563e9aa0af424fd0a863e41fbbce0bee5be3db28292013ecc7d090b699690dd",
+      "bytes": 1340,
+      "archive_sha256": "edeed4da1af6b3fdb833251afb1ff8029daca93483ddce319c6ea9a7bda75a3c",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v6-COMPLETE.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v10.md",
+      "sha256": "640603a4f11e5f1b4d93e230d6a55f76c62eb7918febaec358b9aef752e8d7db",
+      "bytes": 1468,
+      "archive_sha256": "a2edd17faad6eeb8b98128159af0692b99ea945ddce28bd09c778e9467f17768",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v15-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "TESTINSTRUKTIONER.md",
+      "sha256": "7248e9360e590e2625d787ae6c53dcd5f06e484d4852e844eb2d0f37d9668c68",
+      "bytes": 5626,
+      "archive_sha256": "19e7ce142d3e8b7b8dde5eb0accea037d942262afc62bfff25f96b79d0f31a17",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v32.1-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "member bytes verified during this follow-up"
+    },
+    {
+      "member": "HISTORIK/G2-V64-SOFT-NPC-KOLLISION-OCH-TEKNISK-SKULDSANERING.md",
+      "sha256": "8446721bb3370689c6a05df7f08ad3d2308205d6505931b07803374c28dd23b7",
+      "bytes": 4617,
+      "archive_sha256": "dbd332132f4fb5b756655a46e9219f8d930dd67df16792379f103298f077fdef",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/A3-v75.3.2-SOURCE-REFERENCE.zip!/D1-BASLINJE/HISTORIK/D1-v69-TIDIGARE-HISTORIK.zip",
+      "identity_basis": "exact identity from earlier verified member inventory; not reread in this pass"
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v5.md",
+      "sha256": "90851786dbe5999a43278e4e124b0490ad31a21c7bbb3c72998484cac13f559a",
+      "bytes": 1898,
+      "archive_sha256": "edeed4da1af6b3fdb833251afb1ff8029daca93483ddce319c6ea9a7bda75a3c",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v6-COMPLETE.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "D1-BASLINJE/TEKNISK-DESIGN.md",
+      "sha256": "969b3bcaac38134c7905bb8db31332ebf3092ad4651b0e0c5f81c24b636eefd4",
+      "bytes": 41488,
+      "archive_sha256": "26373764d27b5314f50b2c3d940b1576d8b840a2d1ccb2b1691cedc3e5e11b32",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/A3-v75.3.2-SOURCE-REFERENCE.zip",
+      "identity_basis": "exact identity from earlier verified member inventory; not reread in this pass"
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v11.md",
+      "sha256": "98d462d9c20a07cd3ab2d5f3a75546711e7686d9a8a114f992d0bbc87874dcf9",
+      "bytes": 2615,
+      "archive_sha256": "a2edd17faad6eeb8b98128159af0692b99ea945ddce28bd09c778e9467f17768",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v15-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "SimBlockTower-DevKit/CHANGELOG-R7.26-IMPORT-HOTFIX.md",
+      "sha256": "9be297c901f4f4bb0f3592f3a66aa1ae25485eeb7571395072b09f583db15194",
+      "bytes": 788,
+      "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/SimBlockTower-0.7.79-alpha-POC-SOURCE-original.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "R7-compile-hotfix-family"
+      ]
+    },
+    {
+      "member": "MANIFEST-SOURCE-SHA256.txt",
+      "sha256": "9e3904e0a00dc5712d6bbffdb1b1165976b1899a59c4ec71efcf9830a590ab2c",
+      "bytes": 1139,
+      "archive_sha256": "dff28294fe555d2b06a74ab033e379b2e91dcf4a16aa311f8ae87ebb251d7cde",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v4-COMPLETE.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v8.md",
+      "sha256": "adc59c11adb642d5e10184b1a8bfc4aa1898e672511d084b728e247faef2ba4a",
+      "bytes": 1207,
+      "archive_sha256": "11bfa217550108ded870990e5066b376a4427692187832f77b7dfe0059da0771",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v9-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v6.md",
+      "sha256": "b42d1025c61ca75e39576cfb440e5b7be0a0a37b0346561077a28ae2fdf35be6",
+      "bytes": 1739,
+      "archive_sha256": "edeed4da1af6b3fdb833251afb1ff8029daca93483ddce319c6ea9a7bda75a3c",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v6-COMPLETE.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "SimBlockTower-DevKit/CHANGELOG-R7.19.md",
+      "sha256": "b7e5ddd4e6cedc5e697d963df0afb3ce34aaf15d7a8e0784feb73a5c0a3ddf21",
+      "bytes": 1737,
+      "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/SimBlockTower-0.7.79-alpha-POC-SOURCE-original.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "R7-compile-hotfix-family"
+      ]
+    },
+    {
+      "member": "SimBlockTower-DevKit/CHANGELOG-R7.69.1.md",
+      "sha256": "bc1173d2a1abdd758bdf7b584100e6df544cd0aa6e33061538a7a25631eadc53",
+      "bytes": 1287,
+      "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/SimBlockTower-0.7.79-alpha-POC-SOURCE-original.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "R7-compile-hotfix-family"
+      ]
+    },
+    {
+      "member": "SimBlockTower-DevKit/CHANGELOG-R7.13.md",
+      "sha256": "bc820d145e9d362acc390f7fe97af6b8ba309d5e3a59afa2c45979e17b05ec9e",
+      "bytes": 1124,
+      "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/SimBlockTower-0.7.79-alpha-POC-SOURCE-original.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "R7-compile-hotfix-family"
+      ]
+    },
+    {
+      "member": "SimBlockTower-DevKit/CHANGELOG-R7.77.1.md",
+      "sha256": "c332d49856416a54d4cd4a84fc4b8e56a832c8947739b39ff2b22754af12d47f",
+      "bytes": 1984,
+      "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/SimBlockTower-0.7.79-alpha-POC-SOURCE-original.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "R7-compile-hotfix-family"
+      ]
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v13.md",
+      "sha256": "c3c2fdb5a8e0ce23e364f1700b5e76d228be30f141f2a000a7637ed9783f8046",
+      "bytes": 1068,
+      "archive_sha256": "a2edd17faad6eeb8b98128159af0692b99ea945ddce28bd09c778e9467f17768",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v15-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v9.md",
+      "sha256": "c5fc38c9efba5cb1c9512a0c2cf3a782376ac0bfc7a36a7025968441b433cd7b",
+      "bytes": 1115,
+      "archive_sha256": "11bfa217550108ded870990e5066b376a4427692187832f77b7dfe0059da0771",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v9-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v14.md",
+      "sha256": "c9001381971ed2a7550167152f7723b7b7f9a0ac17b5ec932d0d0a32b18bc2f2",
+      "bytes": 756,
+      "archive_sha256": "a2edd17faad6eeb8b98128159af0692b99ea945ddce28bd09c778e9467f17768",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v15-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "MANIFEST-SOURCE-SHA256.txt",
+      "sha256": "ca7a622cbace56c0e117c5fdb6acf92c0da9314c53c4c3d396c0a85c78bee971",
+      "bytes": 1215,
+      "archive_sha256": "edeed4da1af6b3fdb833251afb1ff8029daca93483ddce319c6ea9a7bda75a3c",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v6-COMPLETE.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "TESTINSTRUKTIONER.md",
+      "sha256": "d0cbde5f67aa3c04bdeb2aa5a8ec7f679f5553e21450af7531985e894d91c0b5",
+      "bytes": 5718,
+      "archive_sha256": "edeed4da1af6b3fdb833251afb1ff8029daca93483ddce319c6ea9a7bda75a3c",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v6-COMPLETE.zip",
+      "identity_basis": "member bytes verified during this follow-up"
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v12.md",
+      "sha256": "d2204ec3122a6dc34c4f6944eec6bf74c69d681d3fad3e8fcc3b85b823b1673d",
+      "bytes": 1245,
+      "archive_sha256": "a2edd17faad6eeb8b98128159af0692b99ea945ddce28bd09c778e9467f17768",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v15-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "ÄNDRINGAR-A3-v4.md",
+      "sha256": "d7a0c13086b62d35164cc1a4ee1a906ef75076d2f0f7e0bc07ecba213c4b3e40",
+      "bytes": 1426,
+      "archive_sha256": "edeed4da1af6b3fdb833251afb1ff8029daca93483ddce319c6ea9a7bda75a3c",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v6-COMPLETE.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "A3-early-change-reports"
+      ]
+    },
+    {
+      "member": "SimBlockTower-DevKit/CHANGELOG-R7.57.1.md",
+      "sha256": "d8c3e584710b80ccc51c32f8e2e0a95311007ec709a9694670ebab2ab7ff13ce",
+      "bytes": 2334,
+      "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/SimBlockTower-0.7.79-alpha-POC-SOURCE-original.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "R7-compile-hotfix-family"
+      ]
+    },
+    {
+      "member": "TESTINSTRUKTIONER.md",
+      "sha256": "dec9b7fa2659361fba4037c1da52d5e7f8e6a706cfd5033a859c7c466d7fcd13",
+      "bytes": 4609,
+      "archive_sha256": "369f5fe831f0fa463fff688bcd3098717f6102cc7052f097767486a2c74256bc",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-A3-World-NPC-Batch-v7-COMPLETE-SOURCE-UNVERIFIED.zip",
+      "identity_basis": "member bytes verified during this follow-up"
+    },
+    {
+      "member": "SimBlockTower-DevKit/CHANGELOG-R7.49.md",
+      "sha256": "e5c84c60c3f38102cf63a046445d6d2ba302a1d53277066a529abfcfd80d2ea7",
+      "bytes": 2404,
+      "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+      "original_archive_locator": "part-2.zip!/SimBlockTower-D1-I0-ARKITEKTUR-A1.7-OFFSCREEN-KASSA-KVITTENS-OCH-RECONCILIATION-KOMPLETT.zip!/REFERENSARKIV/SimBlockTower-0.7.79-alpha-POC-SOURCE-original.zip",
+      "identity_basis": "member bytes verified during this follow-up",
+      "source_groups": [
+        "R7-compile-hotfix-family"
+      ]
     }
   ]
 }

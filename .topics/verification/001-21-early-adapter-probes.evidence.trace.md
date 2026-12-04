@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 15:03:09
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
+  - Why: Bind early source-only reports and fixture counterexample to permanent full identities.
   - Summary: Early treasury and world adapter feasibility
   - Status: ready/local
 
@@ -42,12 +42,12 @@
     - Toolchain history: Player.displayClientMessage not target API at TreasuryProbe:223; use verified ServerPlayer/sendSystemMessage candidate, actual JDK25/NeoForge 26.3 compile required. Do not equate Java21 stubs with native build. Preserve source, per-run evidence, versioned fixture, explicit test-only cleanup and first-arrival oracle. See [test discipline](001-1-test-discipline.decision.trace.md).
 
 - historical-source-only-api-boundary
-  - Material: A3 v4 manifest header SHA-256 `9e3904e0a00d` (prefix; exact full identity in the source review inventory), A3 v5 `424ec2d7e5fb`, v6 `ca7a622cbace`.
+  - Material: A3 v4 manifest header SHA-256 `9e3904e0a00dc5712d6bbffdb1b1165976b1899a59c4ec71efcf9830a590ab2c` ([permanent source identities](../../experiments/preserved/source-provenance/source-members.json), group `A3-early-change-reports`), A3 v5 `424ec2d7e5fb78eff305a8b7293647642ddfdfe72ab2e5b8f29a062c9cfe8be2`, v6 `ca7a622cbace56c0e117c5fdb6acf92c0da9314c53c4c3d396c0a85c78bee971`.
   - Material Kind: Original delivery header context, not a new successful compilation.
   - Description: v4 disambiguated `net.minecraft.world.level.pathfinder.Path` and `java.nio.file.Path`; do not treat an import repair as proof of movement. v5 explicitly source-only targeting Minecraft 26.3 / NeoForge 26.3.0.103. v6 source-unverified, only C0–C2 navigation fixture modifications. These headers are source and test-scope boundaries, not new runtime outcomes.
 
 - early-fixture-environment-counterexample
-  - Material: Original A3 v6 change report SHA-256 `b42d1025c61c` (prefix; exact original member identity in the source review inventory), with the preserved v6 producer.
+  - Material: Original A3 v6 change report SHA-256 `b42d1025c61ca75e39576cfb440e5b7be0a0a37b0346561077a28ae2fdf35be6` (`ÄNDRINGAR-A3-v6.md`; [permanent source identities](../../experiments/preserved/source-provenance/source-members.json)), with the preserved v6 producer.
   - Material Kind: Source-reported cause of an inconclusive environment and bounded corrective recipe, not a new successful native run.
   - Description: v5 anchored the arena at `player.blockPosition()`, which when the Creative player flew could place the test in mid-air (`start_goal_not_walkable`). v6 instead used `getHeightmapPos(MOTION_BLOCKING_NO_LEAVES)` and at most 12 deterministic loaded candidate anchors, with 13×12 supporting cells and two clear air blocks. An unrelated living entity entering the fixture during traversal emits `environment_interference` (tick/type/position); MAZE_ENVIRONMENT is not a navigation failure. Up to two further attempts were allowed only for that environment-invalidated scenario, not to reroll genuine FAIL. Only current-process owned fixtures may be removed. This is a historical experiment setup, not product geometry or permission to excavate terrain.
 
@@ -79,4 +79,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: FRIXRfsA6l5WIY4fLaQKxXpKMMGVAEWWjBEBLXYSWyM
+  - Value: CTEJWCpI9RhjL-fIYvN9GNV2Qb3ithsbjmZTNnEwlW8

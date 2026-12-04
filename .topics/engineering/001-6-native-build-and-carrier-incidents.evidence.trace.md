@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 15:23:31
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical source-body comparison into the existing domain boundary; no new implementation.
+  - Why: Preserve permanent exact historical build-report identities after adoption register retirement.
   - Summary: Native API and complete test-carrier incidents
   - Status: ready/local
 
@@ -47,13 +47,13 @@
   - Material Limits: A complete hash manifest only describes delivered files, not transitive source/build closure. Compile the exact extracted standalone source set from an empty output/classpath with real target API where possible; mark explicit doubles separately. Do not borrow already compiled project/test classes. No new build of the actual Minecraft target was made in this migration.
 
 - historical-poc-build-gate-counterexamples
-  - Material: Twelve original R7 compile-only/hotfix reports (R7.13, .19, .20, .26 import, .45, .48, .49, .57.1, .61.1, .64.2, .69.1, .77.1). Historical member hashes are in the temporary migration review, not a permanent dependency.
+  - Material: Twelve original R7 compile-only/hotfix reports (R7.13, .19, .20, .26 import, .45, .48, .49, .57.1, .61.1, .64.2, .69.1, .77.1). Exact member and archive identities are recorded in [permanent source identities](../../experiments/preserved/source-provenance/source-members.json), source group `R7-compile-hotfix-family`.
   - Material Kind: Reported historical compile/API failures and corrected test contracts; not current target build results.
   - Description: Restrictive API doubles must not expose obsolete names: `entityTags()` not `getTags()`, `Blocks.BED.pick(DyeColor.RED)`, `Blocks.STAINED_GLASS.pick(DyeColor.LIGHT_BLUE)` and `instanceof BedBlock` (count complete paired halves; all dye colors). R7.49 exposed six checked CommandSyntaxException sites in command handlers; retain membership/player validation and explicit error boundary, not the old helper. Other actual failures were shadowed locals, wrong receiver, absent import, illegal effectively-final lambda capture, out-of-scope level, concrete adapter parameter instead of actual WorldView interface, and wrong overload accessibility hidden by name-only audits. R7.20/R7.57.1 compiled the actual extracted fragment against real core types; R7.77.1 checks actual overload, arity/type and access, with intentional original RED. Predicted Shell view is not physical receipt; virtual Tablet selection cannot erase paid order. R7.61.1 obsolete literal source guards rejected the changed commissioning predicate: initial reception completion gates cashier, subsequent repair belongs to maintenance; see [historical reception evidence](../reception/001-9-historical-reception-build.evidence.trace.md). R7.69.1 Windows list omitted ShaftWeatherSnow and other classes; a premature exit skipped a suite. Check identical source/test manifests and terminal gates across Windows/Linux rather than promoting Java21 core PASS to NeoForge/JDK25 acceptance.
   - Material Limits: Historical target API names are version-specific leads to reverify. Source repairs are not proof of actual game build. These reports do not adopt old PoC implementation, save formats, gameplay or the separately proposed NPC ecosystem design.
 
 - historical-a3-material-api-incident
-  - Material: Original A3 v11.1 change report SHA-256 `1763bd19dcc0` (prefix; exact identity in the source review inventory).
+  - Material: Original A3 v11.1 change report SHA-256 `1763bd19dcc020eefe0318c400af6b8c1dce7292456126ec3ae5cdf2e5972924` (`ÄNDRINGAR-A3-v11.1.md`; [permanent source identities](../../experiments/preserved/source-provenance/source-members.json)).
   - Material Kind: Reported actual Windows compile error and source-only replacement.
   - Description: Two `cannot find symbol` errors at WorldNpcProbe.java:471/474 arose because Minecraft 26.3 `Blocks.COPPER_BLOCK` is a `WeatheringCopperCollection<Block>`, not an ordinary `Block` with defaultBlockState(). The v11.1 test fixture changed both references to `Blocks.RAW_COPPER_BLOCK.defaultBlockState()` for a real full-block roof surface. Other source remained byte-identical by the old report; no native success was inferred before the next build. Reverify actual target API, not an accommodating stub or an assumed historical material name. This is not a product roof-material requirement.
 
@@ -85,4 +85,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 9spheLAixefXoSr27d4lVv3oiFVF-DOlhaGn56a6DB8
+  - Value: O8HBU9PwC3OgG4qljgAGW3XrKjBKX4LiyvPifAn145c

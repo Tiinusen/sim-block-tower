@@ -36,8 +36,10 @@ def parse(path):
     req(sep, f"missing envelope separator: {path}")
     before, sep, footer = s.partition("\n# Continuity Integrity\n")
     req(sep and "# Continuity Integrity" not in footer, f"ambiguous integrity footer: {path}")
+    # Core scoped-move may emit the exact plain method ID for a Parent seal.
+    # Recognize its maintained equivalent link forms as well; digest checks stay identical.
     entries = []
-    for m in re.finditer(r"^- \[sha256-base64url-c14n-v2\]\([^)]+\)\n  - Towards: (.+)\n  - Value: ([A-Za-z0-9_-]{43})$", footer, re.M):
+    for m in re.finditer(r"^- (?:sha256-base64url-c14n-v2|\[sha256-base64url-c14n-v2\]\(https://github\.com/Tiinex/docs/blob/(?:3988951208eb9a8926e84ab42625d4b42fa00c2d|053d46ce082d4ec261b82abc44ecca403d61e240)/\.topics/\.validators/sha256-base64url-c14n-v2\.validator\.md\))\n  - Towards: (.+)\n  - Value: ([A-Za-z0-9_-]{43})$", footer, re.M):
         entries.append((m.group(1), m.group(2), len(before)+len(sep)+m.start(2), len(before)+len(sep)+m.end(2)))
     own = [entry for entry in entries if entry[0] == "self"]
     req(len(own) == 1, f"missing or ambiguous self seal: {path}")
