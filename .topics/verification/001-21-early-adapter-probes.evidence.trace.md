@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 15:03:09
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Revise the local migration candidate for source consolidation, experiment preservation and Sigma archive-retirement policy.
   - Summary: Early treasury and world adapter feasibility
   - Status: ready/local
 
@@ -27,13 +27,13 @@
 ## Provenance
 
 - Known Source: D1 §§21.27–21.29 reports, original A0–A3 evidence exports retained or indexed in baseline.
-- Preservation Basis: Exact baseline retained; scoped extraction from the identified source ranges.
+- Preservation Basis: Scoped extraction from the identified historical source ranges; original inputs are retained temporarily during review.
 - Provenance Limits: Reported historical results or baseline code observations, not a new native execution. Numerical checks do not constitute product acceptance.
 
 ## Evidence Material
 
 - baseline-material
-  - Material: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip).
+  - Material: `I0.18zk` historical baseline (provenance only).
   - Material Kind: Source-bound technical evidence and limitations.
   - Description: Scope and observations follow.
     - A0 six unique runs: four completed, two incomplete (prepare/fixture_missing), not 15 independent trials. Observed outsider PICKUP and member QUICK_MOVE 3→2 and +1, one simulated alert for outsider only. Vanilla chest menu-only authority falsified: actual hopper drained 3 after 11360 ms without player movement. A0 PARTIAL, not PASS; do not make menu event the sole boundary.
@@ -43,7 +43,7 @@
 
 ## Preservation And Fidelity
 
-- Preservation State: Original source, evidence and reference indexes retained in frozen baseline.
+- Preservation State: Selected exact historical sources are preserved: [A0 menu-only negative](../../experiments/treasury-menu-negative/source-manifest.json), [A1 private container](../../experiments/treasury-private-container/source-manifest.json), [A2 persistent container](../../experiments/treasury-persistent-container/source-manifest.json) and [A3 world/NPC contracts](../../experiments/world-npc-contracts/source-manifest.json). Early A3 v5/v6 source, v15 producer selection and v22 delta are also retained with [exact source locators](../../experiments/world-npc-contracts/retained-test-source-manifest.json). These are selected recipes, not full source trees or demonstrated native builds. JSONL/text evidence reduction is separate; originals remain temporary review inputs.
 - Fidelity Notes: Keep implementation, test scope, normative rules and open gaps separate. Original historical status is not rewritten.
 - Known Losses: Detailed trace, exact fixture setup and full code remain in the original material; no new native experiment here.
 
@@ -55,9 +55,9 @@
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1912–1923.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1936–1942.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1958–1984.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1912–1923.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1936–1942.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1958–1984.
 
 ---
 
@@ -65,8 +65,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: x23O-G0XEPEWKClCNKOvzWnLSOBZX8Blb0tlCklpgPk
+  - Value: ry3Q9kakQ4rrAUlAGr2taoSt1nk6SsM5U3pkrfewSYI

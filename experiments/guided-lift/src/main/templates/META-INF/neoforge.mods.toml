@@ -1,0 +1,19 @@
+license="MIT"
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="SimBlockTower V75.1 Superflat Shaft Ground Clearance and Player Carrier Probe"
+authors="SimBlockTower architecture experiments"
+description='''''Isolated server-owned elevator kernel, non-solid shaft visuals, native UI, PoC-guided server/client player motion, FIFO and physical boarding experiment. Not the production mod, not full G2 acceptance.'''''
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="[${neo_version},)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="[${minecraft_version},)"
+ordering="NONE"
+side="BOTH"

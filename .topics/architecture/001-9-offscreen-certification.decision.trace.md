@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:05:19
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Logical completion certificates and distinct physical receipts
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Logical completion certificates and distinct physical receipts
 
 - Selected static method separates ManagedRegionCertificate (revocable revision-bound domain mandate), OperationalCommissionReceipt and WorldEffectReceipt for same underlying Plan/OperationId. A certificate is not an observed block or body. Must specify global owner/cells including protected AIR, blockentities/service points, routes/support, prior actual snapshot/known inputs, correct plan/claim, legitimate purchase/material/work schedule, control of permitted mutation paths, rejoin boundary, body/dynamic vanilla/visibility policy. Unknown or partially loaded dependencies → ineligible, not guessed permission.
@@ -43,14 +43,14 @@ M2 owns representative closure proof. M1 must not activate unsupported offscreen
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [TEKNISK-DESIGN.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 324–326.
-- [TEKNISK-DESIGN.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 347–368.
-- [TEKNISK-DESIGN.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 398–404.
-- [BEVIS-OCH-BESLUT.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/BEVIS-OCH-BESLUT.md`, lines 108–114.
+- `TEKNISK-DESIGN.md` (historical source locator) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 324–326.
+- `TEKNISK-DESIGN.md` (historical source locator) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 347–368.
+- `TEKNISK-DESIGN.md` (historical source locator) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 398–404.
+- `BEVIS-OCH-BESLUT.md` (historical source locator) — archive member `DOKUMENTATION/BEVIS-OCH-BESLUT.md`, lines 108–114.
 
 ---
 
@@ -58,8 +58,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: X1k_5w5bz3P6IelC6_TIWvdo-mPDAGwSPAExg7nXnxo
+  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: RhC9DTWVihW4n8waFc5-7z6AeM0GVvFQmPOi8IkcWwc
+  - Value: YeWqvrRkQiJufFaxzi4V3fd2DoVTEjkVQCgaqd8gpDk

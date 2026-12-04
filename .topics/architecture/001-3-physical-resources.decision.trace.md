@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 13:43:49
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Global physical resources and occupancy
   - Status: ready/local
 
@@ -23,14 +23,13 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Global physical resources and occupancy
 
 - Physical exclusivity uses canonical global keys within a world/dimension: `PhysicalCellKey=(serverWorld, dimension, absoluteBlockPos)`, `PhysicalWorkspotKey=(dimension, absolute occupancy volume/sweep time slice)`, `DockVolumeKey=(dimension, canonical shaft/dock/volume identity)`. Do not include TowerId to make one location two resources. TowerId is owner/permission/billing metadata; it may order private data or reports.
 - Lifts and builders share spatial/sweep collision checks and normalize routes to the same global keys before lexicographic claim ordering. Spatial claims alone do not prove actual occupancy. Distinct tower IDs cannot permit overlapping exclusive workspots.
 - Separate `ReservedNextStep` (short lease) from `CurrentPhysicalOccupancy` (actual body/fence). Release other free/forward reservations during wait, but keep the occupied volume until actual retreat, advance or confirmed absence. An unsafe retreat is a real local blocker, not a lease to erase; do not remove a scaffold just because a previous lease expired.
-- Canonical physical keys prevent uncoordinated claims, not legitimate capacity-controlled shared occupancy. The accepted NPC soft-collision exception is scoped to verified bodies and actual transport policy; no global noClip, hard worldblock bypass, foreign-body bypass or builder-workspot exemption.
-- Source conflict to resolve explicitly: A1.12 §2.1 says its stated soft-collision exception must not apply to players, whereas D1 §10 explicitly allows NPCs and players to overlap inside the cabin and requires multiple real players. The approved technical handover already identifies the one-player restriction as an implementation gap. Treat the older NPC-specific recipe as scoped, not as a prohibition on the required passenger feature. Do not infer a broad player-collision exception outside the cabin; complete transport migration must retain both D1's rule and safety at thresholds, queues and exits.
+- Canonical physical keys prevent uncoordinated claims, not legitimate capacity-controlled shared occupancy. [Passenger custody](../transport/001-3-passenger-custody.decision.trace.md) owns the phase-aware body policy; apply its actual cabin and queue/threshold/exit boundaries through Fleet/BodySafety. Canonical keys, actual physical observation, hard world-block collision, protected threshold checks and exclusive builder workspots remain authoritative here. No global noClip or generic physical resource exemption. A1.12 §2.1 is the older narrower NPC recipe; D1 §10 is the later explicit passenger rule. Multiple real players remain an implementation/verification gap.
 
 ## Basis
 
@@ -38,16 +37,16 @@ A1.12 §§2.1–2.2, D1 §10 line 403, prior grounding-review (scope clarificati
 
 ## Consequences
 
-When bodies or geometry disagree, preserve actual safety fences and relevant blockers. Explicitly review the collision-policy relation during transport migration; do not silently make an older test limitation normative.
+When bodies or geometry disagree, preserve actual safety fences and relevant blockers. The architecture owns physical exclusivity, not a second passenger-collision policy. The shared policy interpretation remains subject to independent review.
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [TEKNISK-DESIGN.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 28–44.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 403–403.
+- `TEKNISK-DESIGN.md` (historical source locator) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 28–44.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 403–403.
 
 ---
 
@@ -55,8 +54,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: X1k_5w5bz3P6IelC6_TIWvdo-mPDAGwSPAExg7nXnxo
+  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: j1JePUSOTDPLi9Ftkjf-iUXhOktkdZjmotWGUCX2BXw
+  - Value: Wzgbe3HesAbLucq32ovXtLEK4w2oil5Fr1IL6JkTspU

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:26:28
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Dependency-ordered product acceptance boundaries
   - Status: ready/local
 
@@ -23,10 +23,10 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Dependency-ordered product acceptance boundaries
 
-- Preserve governing Project and M1→M2→M3→M4 order; no active Task/epic until migration review. Current M1.1 accepted within native scope. M1.2 active in legacy plan: native shared STANDARD21, original blocked op, scoped body/walk/playercarrier/scaffold accepted; post-ZK cadence and shared floor takeover local only, normal loaded recovery and actual reconnect, representative profile compatibility/multiple players/intermediate exchange open. No routine rerun of closed scopes.
+- Preserve governing Project and M1→M2→M3→M4 order. M1.1 covers the runtime/physical base; M1.2 covers common physical transport, body/walk/player carrier/scaffold, original-operation recovery, simultaneous real players, representative exchange and profiles, native cadence and shared supports. No routine rerun of closed scopes. [Engineering baseline/state lineage](001-3-current-quality.evidence.trace.md) owns progress and observed scope; this plan owns stable dependencies.
 - M1.3 physical cash/key: real registered single treasury, authenticated physical currency/trade/material debit, cashier FIFO, source/death/drop/withdraw/full/blocked/duplicate/lost-key/recovery, actual keys and separate applicant station, normal restart no duplicated spendable truth. KeyAction and native custody candidate local only; fixture planks/proof not product. M2 owns unload rebind, M4 abrupt disk faults.
 - M1.4 legitimate paid construction: actual physical shovel/Core/place/dialog/move/restore/consume and activation at natural ground/F0 (feet F0+1); payment/material/time mandate, crew/gateway/scaffold, full shaft access request→drain→park/open→grant→work→clearance→READY; real representative reception/office incl door/service/support/AIR/routing, actual commission no planRegister/certifyDiagnostic shortcut. M1.5 compose actual legitimate start-to-operation/first rent/physical cashier chain with two independent towers and local recoverable obstruction. M1.2/3 may use bounded starting fixture but never simulate its target result; M1.5 removes setup bypasses from the play chain.
 - M2.1 actual G-U0 dependency-closed functional representative profile across >=2 chunks: same valid inputs/ticks, original income and commission IDs, actual natural vanilla ingress falsifier, foreign edits preserved, no false receipts, real rejoin/exposure or explicit waiting and recover. M2.2 actual A/B/C rendered/not rendered/absent plus separate data-only observation for person/trip/lift/crew (16-floor case, multiple jobs, stable identity, stale callbacks, partial/full unloaded shaft both directions, carrier/scaffold/multiworker, independent tower). M2.3 treasury G-U5 actual manager/cashier/currency/rebind/old BE/menu/hopper and full raw G-U0–6 comparison. No new gameplay in M2. If a M1 port fails reopen only relevant M1 exit. No permanent certificate-ineligible/wait masquerading as parity. No force-load or false receipt.
@@ -35,20 +35,20 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Basis
 
-UTVECKLINGSPLAN §§1–7 and approved [grounding review](../../sources/adoption/grounding-review.md), particularly M1.2/M3 distinction. A1.12 §16 legacy order superseded as planning, not architecture. Original source remains authoritative during review.
+UTVECKLINGSPLAN §§1–7 and approved prior technical takeover (scope recorded in engineering baseline/state lineage), particularly M1.2/M3 distinction. A1.12 §16 legacy order superseded as planning, not architecture. Original source remains authoritative during review.
 
 ## Consequences
 
-Current technical planning principle and migration candidate, not a work backlog or permission to create work. Once review accepted, instantiate only relevant open epics and tasks with Project ancestry and consolidate closed results.
+Technical planning principle, not a work backlog or permission to create work. Subject to the shared migration gate, instantiate only relevant open epics and tasks with Project ancestry and consolidate closed results.
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [UTVECKLINGSPLAN.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/UTVECKLINGSPLAN.md`, lines 3–77.
-- [TEKNISK-DESIGN.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 414–428.
+- `UTVECKLINGSPLAN.md` (historical source locator) — archive member `DOKUMENTATION/UTVECKLINGSPLAN.md`, lines 3–77.
+- `TEKNISK-DESIGN.md` (historical source locator) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 414–428.
 
 ---
 
@@ -56,8 +56,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-engineering.trace.md](001-engineering.trace.md)
-  - Value: oOHcW0JYvijZcNwgR2dRCg1BW9n9wjtej62tpxvrjOI
+  - Value: v-TACm-4ZTebv30SOgk-fyOz64HDJiuSNJ9LOOMOBP8
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: XuJ4DB2PBOomiUaZ6jGwUOy-AMRgHFvq6W4ZBifHi-4
+  - Value: fzbS2p__-b0hK3WZuWvmZstsoyYxG1kqxPUwbJ5AAkU

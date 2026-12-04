@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 20:08:02
   - Authors: Forge (ChatGPT)
-  - Why: Restore exact inherited source details during semantic review; independent acceptance pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Vertical product chain and reproducible fixture
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Vertical product chain and reproducible fixture
 
 - First integrated demonstration: real Admin Tool/Core/F0 and Foreman, built reception with staffed cashier and lobby guard, paid physical construction of Office, commissioned room and issued physical key, manager arrival by actual trip, earned revenue carried by manager, cashier queue and 3–4 real seconds of service, verified treasury deposit, actual outsider withdrawal and one alert, save/reload and two real player interactions. Do not mistake a standalone adapter or prebuilt room for the paid chain. A separate mandatory physical F0/F1 lift fixture may establish transport mechanics.
@@ -43,12 +43,12 @@ Link existing acceptance Conditions for domain-specific oracles. Keep fixture va
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1446–1515.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1795–1813.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1446–1515.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1795–1813.
 
 ---
 
@@ -56,8 +56,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-engineering.trace.md](001-engineering.trace.md)
-  - Value: oOHcW0JYvijZcNwgR2dRCg1BW9n9wjtej62tpxvrjOI
+  - Value: v-TACm-4ZTebv30SOgk-fyOz64HDJiuSNJ9LOOMOBP8
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: JofDC2wm-CnHBr5u6wHe_WysGpB5G4Pz45dHYjBz8fI
+  - Value: HpJOEjA3dFb0C24vmI2Hx9InadUXXiQcRwchigYeFos

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
   - Created At: 2026-12-03 13:38:31
   - Authors: Forge (ChatGPT)
-  - Why: Maintain one English role branch directly under the Project.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Roles
   - Status: ready/local
 
@@ -39,8 +39,8 @@ This Topic owns the collaboration model, not the mandates themselves, product ru
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: BoH5NaZSPXlg5S971etqNr9-MosnDnG9_8cIQ1TaMuM
+  - Value: PHpLyJyVqOdgD198q3EzoJ2dRHEiO6QJpSwIBUpNVLY
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: MebmDdJcwR8b3sk8nX867vqfnyBt-CjeQG4FR-NeSwQ
+  - Value: s3kJAR9udjPl1JR6gMPJ0o9bSBSey9ld8YfwaojDnbo

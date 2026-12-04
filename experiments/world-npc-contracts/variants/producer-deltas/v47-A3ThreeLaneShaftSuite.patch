@@ -1,0 +1,375 @@
+diff --git a/before/A3ThreeLaneShaftSuite.java b/after/A3ThreeLaneShaftSuite.java
+index aacd95f..42bdb08 100644
+--- a/before/A3ThreeLaneShaftSuite.java
++++ b/after/A3ThreeLaneShaftSuite.java
+@@ -57,7 +57,7 @@ import java.util.UUID;
+  * shaft remains physically continuous and intermediate floors are sealed.
+  */
+ final class A3ThreeLaneShaftSuite {
+-    static final String SUITE="A3_G2_VIRTUAL_NPC_FIFO_V48";
++    static final String SUITE="A3_G2_PHYSICAL_FIFO_ROUTE_AUTHORITY_V47";
+     static final String[] CASES={
+         "TL0_two_physical_cars_opposite_shared_shaft",
+         "TL1_common_midfloor_dock_serialize_and_retire",
+@@ -133,17 +133,7 @@ final class A3ThreeLaneShaftSuite {
+         "Q71_Q63_ten_rider_three_car_stress",
+         "Q72_Q64_one_car_seven_ticket_reference",
+         "Q73_Q65_two_car_seven_ticket_reference",
+-        "Q74_eight_riders_one_real_serpentine_FIFO",
+-        "Q75_Q67_exact_second_rider_door_block_replay",
+-        "Q76_Q68_exact_alternative_F3_multirider_replay",
+-        "Q77_Q69_exact_ten_rider_bidirectional_replay",
+-        "Q78_Q71_exact_three_car_multirider_replay",
+-        "Q79_Q74_exact_eight_rider_FIFO_replay",
+-        "Q80_Q70_seven_single_riders_regression",
+-        "Q81_Q72_one_car_seven_single_riders_baseline",
+-        "Q82_Q73_two_car_matching_seven_single_riders",
+-        "Q83_eight_rider_staggered_serpentine_F0",
+-        "Q84_two_person_seats_F3_F0_F6_dense_regression"
++        "Q74_eight_riders_one_real_serpentine_FIFO"
+     };
+     static final int UP=0, DOWN=4, DOCK=8, CAR_D=4, CAR_H=5;
+     /** Strict PoC LiftCabinProfile geometry; never infer gameplay seats from physical hitbox cells. */
+@@ -168,17 +158,10 @@ final class A3ThreeLaneShaftSuite {
+     private int maxWallX(){return 9+carWidth();}
+     private int stepPeriod(){return profile.verticalStepTicks;}
+     private static final int FIRST_PAUSE=100, BETWEEN=20, MAX_TICKS=1050, POST_TICKS=40;
+-    /** V48 runs Q75-Q84. The five failed v47 source schedules are frozen
+-     * replays, the three PASS sources are controls, two new cases test
+-     * multi-rider cabin-seat and physical serpentine formation.
+-     * One second between fixtures, ten before the first. */
+-    private static final int FIRST_CASE=75;
+-    /** No individual physical seat separation INSIDE a cabin. After a
+-     * passenger's full body clears the open door, the passenger may be
+-     * represented by a logical cabin occupant and its world NPC hidden.
+-     * The entity is safely recreated at destination before PHYSICAL exit.
+-     * Players remain real world entities and MUST NEVER be virtualized. */
+-    private static final int VIRTUAL_RESTORE_WAIT_LIMIT=100;
++    /** V47 tests Q67-Q74. Q67 is exactly v46 Q59 (the aborted v45
++     * Q54 health replay), while Q74 makes a real serpentine FIFO observable.
++     * 1 second between fixtures, and 10 seconds before the first one. */
++    private static final int FIRST_CASE=67;
+     /** Prevent the old Q59/Q60 fixture-oracle mistake: six requests, not five. */
+     private static final int QUEUE_LOCAL_MOTION_STALL_LIMIT=55;
+     private static final double QUEUE_WALK_STEP=.145;
+@@ -254,8 +237,6 @@ final class A3ThreeLaneShaftSuite {
+     private int routeGrantsBeforeWake,routeDeniedWhileFrozen,motionEnvelopeChecks,motionEnvelopeViolations;
+     private int queueAdvancesStarted,queueAdvancesCompleted,queueAdvancePhysicalTicks,
+         queueAdvanceBlockedTicks,fixtureRoutesGranted,fixturePathsDerivedFromSafeGrid;
+-    private int cabinEntryBodyVerified,seatApproachesVerified,
+-        npcVirtualizedInside,npcRestoredForExit,virtualRestoreWaitTicks;
+     private int unexpectedItems,unexpectedItemStacks,scopedItemsCleared,routeReassertions;
+     private int controlledFallbacks,controlledFallbackSteps,controlledBlockedTicks,controlledRouteFailures;
+     private final Set<UUID> baselineDrops=new HashSet<>();
+@@ -287,9 +268,7 @@ final class A3ThreeLaneShaftSuite {
+         int queueMoveTarget=-1,queueMoveStallTicks;
+         int boardTick=-1,exitTick=-1;
+         float health;
+-        boolean boarded,exited,virtualized,routeStarted,exitRouteStarted,
+-            boardingViaApproach,boardingApproachDone,exitCleared;
+-        UUID sourceEntityUuid; // evidence for cosmetic NPC-only virtualization
++        boolean boarded,exited,routeStarted,exitRouteStarted,boardingViaApproach,boardingApproachDone,exitCleared;
+         int routeRetries,exitRouteRetries,exitLastProgressTick,exitStageTick=-1;
+         double bestExitDistance=Double.POSITIVE_INFINITY;
+         final List<Vec3> controlledNodes=new ArrayList<>();
+@@ -411,15 +390,7 @@ final class A3ThreeLaneShaftSuite {
+         int az=1+Math.min(fromZ,toZ);int bz=1+Math.max(fromZ,toZ)+4;
+         AABB volume=new AABB(at(9,ay,az).getX(),at(9,ay,az).getY(),at(9,ay,az).getZ(),
+                 at(maxWallX(),by,bz).getX(),at(maxWallX(),by,bz).getY(),at(maxWallX(),by,bz).getZ());
+-        if(player.getBoundingBox().intersects(volume)){
+-            // A3 is an automated NPC-only fixture. Do NOT silently
+-            // remove, virtualize or teleport a real player to bypass this.
+-            // PlayerCarrier integration is a separate, mandatory G2 gate.
+-            if(ticks%20==0)log("player_carrier_not_implemented_in_npc_lab",
+-                "car",Integer.toString(c.id),"player_uuid",player.getUUID().toString(),
+-                "never_virtualize_player","true","production_mixed_riders_open","true");
+-            return false;
+-        }
++        if(player.getBoundingBox().intersects(volume))return false;
+         Set<UUID> riding=new HashSet<>();for(Ticket t:c.riders)if(t.boarded&&!t.exited)riding.add(t.entity);
+         return level.getEntitiesOfClass(LivingEntity.class,volume,
+             e->e.isAlive()&&!riding.contains(e.getUUID())).isEmpty();
+@@ -516,17 +487,8 @@ final class A3ThreeLaneShaftSuite {
+         // Preflight was complete. A failed source/target verification will be
+         // reported and the experiment stops rather than guessing a rollback.
+         for(var e:old.entrySet())if(!to.containsKey(e.getKey())&&!write(e.getKey(),Blocks.AIR.defaultBlockState()))return false;
+-        // Physical world blocks move as before. Only *visualized* NPCs
+-        // require Entity.move; virtual cabin passengers are tracked by
+-        // ticket and CabinId instead. No ServerPlayer is ever hidden.
++        // Physics transport only for riders physically proven inside.
+         for(Ticket t:c.riders)if(t.boarded&&!t.exited){
+-            if(t.virtualized){
+-                if(t.carId!=c.id||t.sourceEntityUuid==null){
+-                    log("virtual_occupant_integrity_denied","ticket",Integer.toString(t.id),
+-                        "car",Integer.toString(c.id));return false;
+-                }
+-                continue;
+-            }
+             Villager v=rider(t);if(!contains(c,v))return false;
+             double beforeY=v.getY(),beforeZ=v.getZ();
+             v.move(MoverType.SELF,new Vec3(0,dy,dz));
+@@ -686,9 +648,9 @@ final class A3ThreeLaneShaftSuite {
+             case 28,33 -> cars.add(new Car(0,0,0));
+             case 29,32,34,35 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,2,2));}
+             case 30,36,37,38,41 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,3,3));cars.add(new Car(2,6,6));}
+-            case 39,42,44,45,47,50,51,54,58,59,60,61,65,67,68,69,73,74,75,76,77,79,82,83,84 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,6,6));}
+-            case 31,40,49,57,64,72,81 -> cars.add(new Car(0,0,0));
+-            case 43,46,48,52,53,55,62,63,66,70,71,78,80 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,3,3));cars.add(new Car(2,6,6));}
++            case 39,42,44,45,47,50,51,54,58,59,60,61,65,67,68,69,73,74 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,6,6));}
++            case 31,40,49,57,64,72 -> cars.add(new Car(0,0,0));
++            case 43,46,48,52,53,55,62,63,66,70,71 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,3,3));cars.add(new Car(2,6,6));}
+             case 56 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,2,2));}
+             default -> throw new IllegalStateException("case");
+         }
+@@ -733,75 +695,6 @@ final class A3ThreeLaneShaftSuite {
+         t.motionBaselineInitialized=true;
+         log("rider_spawn","ticket",Integer.toString(t.id),"pos",xyz(v),"car",Integer.toString(t.carId));return true;
+     }
+-    /** G2 lab policy: only a real Villager that has physically passed the
+-     * door may be temporarily hidden INSIDE the cabin. This is NOT a player
+-     * optimization. The ticket identity and original health remain.
+-     * No arbitrary teleport is used to enter the car. */
+-    private boolean virtualizeNpcAfterEntry(Car c,Ticket t,Villager v){
+-        if(t.virtualized||t.boarded||t.exited||!contains(c,v)||
+-            v.getBoundingBox().maxZ>=door(c.startFloor,0).getZ()-.03||
+-            c.riders.stream().filter(r->r.boarded&&!r.exited).count()>=profile.gameplayCapacity){
+-            finish("VIRTUAL_NPC_ENTRY_PREFLIGHT_DENIED");return false;
+-        }
+-        stopControlledRoute(t);
+-        v.getNavigation().stop();v.setNoAi(true);
+-        t.health=v.getHealth();t.sourceEntityUuid=v.getUUID();
+-        log("npc_virtualized_after_physical_boarding", "ticket",Integer.toString(t.id),
+-            "car",Integer.toString(c.id),"world_entity_uuid",v.getUUID().toString(),
+-            "health_preserved",f(t.health),"full_body_inside","true",
+-            "only_npc","true","player_not_virtualized","true");
+-        // No dropped items or death. A new NPC body will represent this same
+-        // LOGICAL ticket at the serviced destination before actual alighting.
+-        v.discard();t.entity=null;t.virtualized=true;
+-        npcVirtualizedInside++;
+-        return true;
+-    }
+-    /** A virtualized NPC returns only inside an arrived, physically parked
+-     * cabin at its true destination. Never spawn into a real player, other
+-     * NPC, closed terrain or unknown world cell. The player stays physical.
+-     * A blocked return waits a bounded time and then fails, never clips. */
+-    private boolean restoreNpcForExit(Car c,Ticket t){
+-        if(!t.virtualized)return true;
+-        if(!t.boarded||t.exited||t.carId!=c.id||c.mode!=Mode.WAIT_EXIT||
+-            c.y/5!=t.endFloor||c.z!=DOCK||!doorMatch(t.endFloor,true)){
+-            finish("VIRTUAL_NPC_EXIT_STATE_INVALID");return false;
+-        }
+-        BlockPos goal=at(9+t.seatIndex,deck(t.endFloor)+1,10);
+-        AABB body=new AABB(goal.getX()+.19,goal.getY(),goal.getZ()+.19,
+-            goal.getX()+.81,goal.getY()+1.95,goal.getZ()+.81);
+-        boolean freeBody=level.hasChunkAt(goal)&&level.getBlockState(goal).isAir()&&
+-            !player.getBoundingBox().intersects(body)&&
+-            level.getEntitiesOfClass(LivingEntity.class,body,LivingEntity::isAlive).isEmpty();
+-        if(!freeBody){
+-            virtualRestoreWaitTicks++;
+-            if(ticks%20==0)log("virtual_npc_restore_waits_for_clear_body", 
+-                "ticket",Integer.toString(t.id),"car",Integer.toString(c.id),
+-                "player_not_removed","true","goal",goal.toShortString());
+-            if(ticks-c.phaseTick>VIRTUAL_RESTORE_WAIT_LIMIT)
+-                finish("VIRTUAL_NPC_DESTINATION_BODY_BLOCKED");
+-            return false;
+-        }
+-        Villager v=new Villager(EntityTypes.VILLAGER,level);
+-        v.setPos(goal.getX()+.5,goal.getY(),goal.getZ()+.5);
+-        v.setCustomName(Component.literal("Lane rider "+t.id));
+-        v.addTag(entityTag);v.setPersistenceRequired();v.setNoAi(true);
+-        v.setHealth(t.health);
+-        if(!level.addFreshEntity(v)){
+-            finish("VIRTUAL_NPC_RESTORE_ENTITY_CREATE_FAILED");return false;
+-        }
+-        if(v.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation g)
+-            g.setCanOpenDoors(false);
+-        t.entity=v.getUUID();t.virtualized=false;
+-        t.motionBaselineInitialized=true;
+-        t.lastMotionX=v.getX();t.lastMotionY=v.getY();t.lastMotionZ=v.getZ();
+-        npcRestoredForExit++;
+-        log("npc_restored_in_cabin_for_physical_exit", 
+-            "ticket",Integer.toString(t.id),"car",Integer.toString(c.id),
+-            "logical_ticket_unchanged","true","from_uuid",t.sourceEntityUuid.toString(),
+-            "new_visual_entity_uuid",v.getUUID().toString(),
+-            "health_preserved",f(t.health),"player_untouched","true");
+-        return true;
+-    }
+     private Villager rider(Ticket t){
+         Entity e=t.entity==null?null:level.getEntity(t.entity);
+         return e instanceof Villager v&&v.entityTags().contains(entityTag)?v:null;
+@@ -1321,29 +1214,18 @@ final class A3ThreeLaneShaftSuite {
+                         reachedDoorApproach(t,v)){
+                     stopControlledRoute(t);
+                     t.boardingApproachDone=true;t.routeStarted=false;
+-                    v.getNavigation().stop();seatApproachesVerified++;
++                    v.getNavigation().stop();
+                     log("boarding_door_approach_verified","ticket",Integer.toString(t.id),
+-                        "pose",xyz(v),"approach",t.boardingApproach.toShortString(),
+-                        "seat_column",Integer.toString(t.seatIndex));
++                        "pose",xyz(v),"approach",t.boardingApproach.toShortString());
+                 }else if((!t.boardingViaApproach||t.boardingApproachDone)&&contains(c,v)&&
+-                    v.getBoundingBox().maxZ<door(currentFloor,0).getZ()-.03){
+-                    // Full-body door clearance is the physical acceptance
+-                    // point. DO NOT require a seat or separate NPC bodies
+-                    // once INSIDE: the game can have 21 logical occupants
+-                    // even when only two bodies fit on the floor.
+-                    logBoardingClearance(c,t,v,"WHOLE_BODY_INSIDE_DOOR");
+-                    if(!virtualizeNpcAfterEntry(c,t,v))return;
+-                    t.boarded=true;t.boardTick=ticks;boarded++;
+-                    cabinEntryBodyVerified++;
+-                    log("boarding_verified","ticket",Integer.toString(t.id),
+-                        "car",Integer.toString(c.id),"body_inside","true",
+-                        "logical_cabin_occupant","true","npc_virtualized","true",
+-                        "player_entities_untouched","true");
++                    v.getBoundingBox().maxZ<door(currentFloor,0).getZ()-.03&&
++                    Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))<1.32){
++                    logBoardingClearance(c,t,v,"BOARD_CONFIRMED");
++                    stopControlledRoute(t);
++                    t.boarded=true;t.boardTick=ticks;boarded++;v.getNavigation().stop();v.setNoAi(true);
++                    log("boarding_verified","ticket",Integer.toString(t.id),"car",Integer.toString(c.id),"pose",xyz(v),
++                        "body_inside","true","seat_delta",f(Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))));
+                     c.boardingIndex++;c.phaseTick=ticks;
+-                }else if(ticks%12==0&&contains(c,v)){
+-                    log("boarding_body_not_yet_clear_of_door","ticket",Integer.toString(t.id),
+-                        "car",Integer.toString(c.id),"pose",xyz(v),
+-                        "whole_body_required","true","next_rider_must_wait","true");
+                 }else if(ticks-c.phaseTick>BOARDING_RECOVERY_TICKS){
+                     logBoardingClearance(c,t,v,"TIMEOUT");
+                     log("boarding_timeout_diagnostic","ticket",Integer.toString(t.id),"body_inside",Boolean.toString(contains(c,v)),
+@@ -1496,7 +1378,6 @@ final class A3ThreeLaneShaftSuite {
+                 if(!doorOpen(c.endFloor,true)){if(ticks-c.phaseTick>50)finish("DEST_DOOR_FAILED");return;}
+                 if(c.exitIndex>=c.riders.size()){mode(c,Mode.RETIRE,"ALL_ALIGHT_CONFIRMED");return;}
+                 Ticket t=c.riders.get(c.riders.size()-c.exitIndex-1);
+-                if(t.virtualized&&!restoreNpcForExit(c,t))return;
+                 Villager v=rider(t);
+                 if(v==null){finish("EXIT_ACTOR_MISSING");return;}
+                 if(t.exitStageTick<0)t.exitStageTick=ticks;
+@@ -1722,32 +1603,8 @@ final class A3ThreeLaneShaftSuite {
+                            addRequest(240,0,6,1);}
+             // Eight real Villagers start in one visual serpentine on F0.
+             // F3/F6 destination parking has four reserved places each.
+-            case 74,79 -> {addRequest(1,0,3,2);addRequest(1,0,6,2);
++            case 74 -> {addRequest(1,0,3,2);addRequest(1,0,6,2);
+                         addRequest(1,0,3,2);addRequest(1,0,6,2);}
+-            // The five previously failed v47 sequences are unmodified.
+-            case 75 -> {addRequest(1,0,3,2);addRequest(1,6,3,2);addRequest(70,3,6,2);
+-                        addRequest(130,3,0,2);addRequest(210,0,6,1);addRequest(260,6,0,1);}
+-            case 76 -> {addRequest(1,0,3,2);addRequest(1,6,3,2);addRequest(110,3,0,2);
+-                        addRequest(170,3,6,2);addRequest(270,0,6,1);addRequest(320,6,0,1);}
+-            case 77 -> {addRequest(1,0,6,2);addRequest(20,6,0,2);addRequest(90,0,3,2);
+-                        addRequest(130,3,6,2);addRequest(180,6,3,2);}
+-            case 78 -> {addRequest(1,0,6,1);addRequest(1,3,0,1);addRequest(1,6,3,2);
+-                        addRequest(60,6,0,1);addRequest(90,0,3,1);addRequest(125,3,6,2);
+-                        addRequest(170,6,3,1);addRequest(215,0,6,1);}
+-            case 80 -> {addRequest(1,0,6,1);addRequest(1,3,0,1);addRequest(1,6,3,1);
+-                        addRequest(90,6,0,1);addRequest(110,3,6,1);
+-                        addRequest(180,0,3,1);addRequest(240,6,3,1);}
+-            case 81,82 -> {addRequest(1,0,6,1);addRequest(40,6,0,1);
+-                           addRequest(80,0,3,1);addRequest(120,3,6,1);
+-                           addRequest(160,6,3,1);addRequest(200,3,0,1);
+-                           addRequest(240,0,6,1);}
+-            // Eight riders join F0 over time, testing real vacancy/advancement.
+-            case 83 -> {addRequest(1,0,3,2);addRequest(45,0,6,2);
+-                        addRequest(90,0,3,2);addRequest(135,0,6,2);}
+-            // Eight riders on F3 (+ a separate F0 pair) cannot steal seats.
+-            // Six arrive from F3 and two from F0; no destination has >6 parks.
+-            case 84 -> {addRequest(1,3,0,2);addRequest(1,3,6,2);
+-                        addRequest(75,3,0,2);addRequest(150,0,6,2);}
+             default -> throw new IllegalStateException("queue_case_missing");
+         }
+         for(QueueRequest r:queueRequests)if(!commissioned(r.origin)||
+@@ -1771,12 +1628,6 @@ final class A3ThreeLaneShaftSuite {
+             t.waitingSlot=slot;
+             t.seat=at(9+i,deck(r.origin)+1,10);
+             t.boardingApproach=at(9+i,deck(r.origin)+1,15);
+-            // Route each body to the landing-side door column corresponding
+-            // to its reserved cabin seat BEFORE approaching the threshold.
+-            // For seat 1 that is X10, not X9 through the previous rider.
+-            // Only after this real physical waypoint is verified is the
+-            // second leg through the open door to the seat authorized.
+-            t.boardingViaApproach=test>=FIRST_CASE;
+             t.exitApproach=at(9+i,deck(r.destination)+1,16);
+             t.exitGoal=at(PARKING[park][0],deck(r.destination)+1,PARKING[park][1]);
+             passengers.add(t);r.riders.add(t);
+@@ -2089,8 +1940,6 @@ final class A3ThreeLaneShaftSuite {
+         routeGrantsBeforeWake=routeDeniedWhileFrozen=motionEnvelopeChecks=motionEnvelopeViolations=0;
+         queueAdvancesStarted=queueAdvancesCompleted=queueAdvancePhysicalTicks=
+             queueAdvanceBlockedTicks=fixtureRoutesGranted=fixturePathsDerivedFromSafeGrid=0;
+-        cabinEntryBodyVerified=seatApproachesVerified=
+-            npcVirtualizedInside=npcRestoredForExit=virtualRestoreWaitTicks=0;
+         crossingOwner=-1;arrivalReservations.clear();
+         unexpectedItems=unexpectedItemStacks=scopedItemsCleared=routeReassertions=0;
+         controlledFallbacks=controlledFallbackSteps=controlledBlockedTicks=controlledRouteFailures=0;
+@@ -2233,15 +2082,7 @@ final class A3ThreeLaneShaftSuite {
+         return true;
+     }
+     private boolean health(){
+-        for(Ticket t:passengers){
+-            if(t.virtualized){
+-                // Explicit logical occupant with invariant proof, NOT an
+-                // unexplained missing/dead Villager.
+-                if(!t.boarded||t.exited||t.sourceEntityUuid==null||
+-                    lookupCar(t.carId)==null)return false;
+-                continue;
+-            }
+-            Villager v=rider(t);
++        for(Ticket t:passengers){Villager v=rider(t);
+             if(v==null||!v.isAlive())return false;
+             healthChecks++;
+             if(v.getHealth()+.001<t.health){damage++;
+@@ -2272,11 +2113,6 @@ final class A3ThreeLaneShaftSuite {
+             "nominal_gameplay_capacity_not_physical",Integer.toString(profile.gameplayCapacity),
+             "vertical_step_ticks_pilot",Integer.toString(stepPeriod()),
+             "health_checks",Integer.toString(healthChecks),"health_damage_events",Integer.toString(damage),
+-            "boarding_entry_body_verified",Integer.toString(cabinEntryBodyVerified),
+-            "boarding_approach_body_verified",Integer.toString(seatApproachesVerified),
+-            "npc_virtualized_inside_cabin",Integer.toString(npcVirtualizedInside),
+-            "npc_restored_at_destination",Integer.toString(npcRestoredForExit),
+-            "npc_restore_body_blocked_ticks",Integer.toString(virtualRestoreWaitTicks),
+             "queue_advance_started",Integer.toString(queueAdvancesStarted),
+             "queue_advance_body_verified",Integer.toString(queueAdvancesCompleted),
+             "queue_advance_real_move_ticks",Integer.toString(queueAdvancePhysicalTicks),
+@@ -2471,14 +2307,8 @@ final class A3ThreeLaneShaftSuite {
+                         case 70 -> queueAssigned==7;
+                         case 71 -> queueAssigned==8&&boarded==10&&exited==10;
+                         case 72,73 -> queueAssigned==7;
+-                        case 74,79 -> queueAssigned==4&&boarded==8&&exited==8&&
++                        case 74 -> queueAssigned==4&&boarded==8&&exited==8&&
+                             queueAdvancesCompleted>=8;
+-                        case 75,76 -> queueAssigned==6&&boarded==10&&exited==10;
+-                        case 77 -> queueAssigned==5&&boarded==10&&exited==10;
+-                        case 78 -> queueAssigned==8&&boarded==10&&exited==10;
+-                        case 80,81,82 -> queueAssigned==7&&boarded==7&&exited==7;
+-                        case 83,84 -> queueAssigned==4&&boarded==8&&exited==8&&
+-                            queueAdvancesCompleted>=4;
+                         default -> false;
+                     };
+                     log("queue_final_oracle_probe","case",CASES[test],
+@@ -2486,25 +2316,19 @@ final class A3ThreeLaneShaftSuite {
+                         "all_riders_proven",Boolean.toString(allProven),
+                         "recovery_contract",Boolean.toString(recoveryOk),
+                         "case_contract",Boolean.toString(caseContract),
+-                        "entry_body_verified_count",Integer.toString(cabinEntryBodyVerified),
+-                        "all_boardings_physically_entered",Boolean.toString(cabinEntryBodyVerified==boarded),
+-                        "all_virtualized_npcs_restored_for_exit",
+-                            Boolean.toString(npcVirtualizedInside==npcRestoredForExit),
+                         "unsolicited_evictions",Integer.toString(unsolicitedEvictions),
+                         "vertical_yield_ticks",Integer.toString(verticalYieldTicks),
+                         "undock_yield_episodes",Integer.toString(undockSpatialYieldEpisodes),
+                         "crossing_wait_ticks",Integer.toString(crossingWaits),
+                         "dock_wait_ticks",Integer.toString(dockWaits));
+-                    finish(stable&&allProven&&recoveryOk&&caseContract&&
+-                        cabinEntryBodyVerified==boarded&&
+-                        npcVirtualizedInside==npcRestoredForExit&&unsolicitedEvictions==0?
++                    finish(stable&&allProven&&recoveryOk&&caseContract&&unsolicitedEvictions==0?
+                         "PASS_REAL_DYNAMIC_QUEUE_DISPATCH":"FAIL_DYNAMIC_QUEUE_FINAL_ORACLE");
+                 }
+             }else post=0;
+             if(ticks%20==0)log("queue_service_progress","tick",Integer.toString(ticks),
+                 "released",Integer.toString(queueReleased),"assigned",Integer.toString(queueAssigned),
+                 "completed",Integer.toString(queueCompleted),"car_poses",poses());
+-            if(ticks>((test==74||test==79||test==83||test==84)?4150:3400))finish("QUEUE_SERVICE_TIMEOUT");
++            if(ticks>(test==74?3750:2900))finish("QUEUE_SERVICE_TIMEOUT");
+             return;
+         }
+         // PK27: a later request reuses the same visible car without teardown.

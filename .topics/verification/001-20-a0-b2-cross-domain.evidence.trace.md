@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 15:00:19
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: A0 B2 physical cross-domain feasibility evidence
   - Status: ready/local
 
@@ -27,16 +27,16 @@
 ## Provenance
 
 - Known Source: A0 B2 raw export A0-evidence-export(6).zip SHA256 a1ef1861ab72e93812070e2ea27c1534869383395265ca599993e366980c637a, run c8f9f5fb-17ab-4a5d-9c1f-b6ead8f364da.
-- Preservation Basis: Exact baseline retained; scoped extraction from the identified source ranges.
+- Preservation Basis: Scoped extraction from the identified historical source ranges; original inputs are retained temporarily during review.
 - Provenance Limits: Reported historical results or baseline code observations, not a new native execution. Numerical checks do not constitute product acceptance.
 
 ## Evidence Material
 
 - baseline-material
-  - Material: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip).
+  - Material: `I0.18zk` historical baseline (provenance only).
   - Material Kind: Source-bound technical evidence and limitations.
   - Description: Scope and observations follow.
-    - Reported 27 distinct PASS, 0 FAIL, 7 NOT_RUN of 34; 43 result rows include repeated audits, not 43 scenarios. Normal save/quit and another client/server session, not process kill. Build success and client sessions are not unit tests (test NO-SOURCE). B1 baseline separately 38 PASS, 0 FAIL, 8 NOT_RUN.
+    - Reported 27 distinct PASS, 0 FAIL, 7 NOT_RUN of 34; 43 result rows include repeated audits, not 43 scenarios. Normal save/quit and another client/server session, not process kill. Build success and client sessions are not unit tests (test NO-SOURCE). B1 separately has 44 distinct cases: 36 PASS, 0 FAIL, 8 NOT_RUN. Its terminal counter of 38 PASS counts two repeated successful rows (VANILLA_HOPPER_TRANSFER and VANILLA_HOPPER_FULL_DESTINATION), not 38 distinct cases. The raw sequence has 46 result rows.
     - Gateway: 3 cell/3 operation replay, zero additional writes; real lapis attempted without receipt quarantined, stale plan could not restore player-removed block. Snapshot test format v1 and setDirty are not production migration or fsync.
     - Cash: 8 exact lots 134872, hopper 5 lots 103401, full chest 31415 preserved; player 17+39 with real ItemEntity 39 and pickup/restart; unmarked paper rejected. Paper CustomData is not authenticated production currency and no proof of all transfer/death paths.
     - Actual chunk unavailable/rejoin retained exactly one Villager UUID. Not evidence of offscreen schedules. Occurrence ID 1 survives without duplicate rent. Ground geometry observed, but flying start NOT_RUN (player Y equaled fixture Y).
@@ -44,9 +44,9 @@
 
 ## Preservation And Fidelity
 
-- Preservation State: Original source, evidence and reference indexes retained in frozen baseline.
+- Preservation State: B2 exact selected source and checks are preserved in [cross-domain-b2](../../experiments/cross-domain-b2/source-manifest.json); [B2 observations](../../experiments/cross-domain-b2/evidence/case-observations.json) and [B1 observations](../../experiments/cross-domain-b1/evidence/case-observations.json) preserve ordered case rows, terminal counts, source hashes and distinct counts. [B1 source recipe](../../experiments/cross-domain-b1/source-manifest.json) is not a standalone native build. Originals remain temporary review input.
 - Fidelity Notes: Keep implementation, test scope, normative rules and open gaps separate. Original historical status is not rewritten.
-- Known Losses: Detailed trace, exact fixture setup and full code remain in the original material; no new native experiment here.
+- Known Losses: Routine raw records are not replicated in the reduced reports. Migration replay of B2 pure checks passed (3944 matrix checks; 20764 contract assertions; Java syntax parse of 16 source files), not NeoForge compilation or native proof.
 
 ## Interpretation Limits
 
@@ -56,8 +56,8 @@
 
 ## References
 
-- [A0-B2-SCENARIOMATRIS-OCH-BEVISGRINDAR.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/RECEPTUNDERLAG/DOKUMENTATION/A0-B2-SCENARIOMATRIS-OCH-BEVISGRINDAR.md`, lines 1–40.
-- [A0-B2-VERKLIG-EVIDENS-OCH-ARKITEKTURBESLUT-20261125.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/RECEPTUNDERLAG/DOKUMENTATION/A0-B2-VERKLIG-EVIDENS-OCH-ARKITEKTURBESLUT-20261125.md`, lines 1–47.
+- `A0-B2-SCENARIOMATRIS-OCH-BEVISGRINDAR.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/DOKUMENTATION/A0-B2-SCENARIOMATRIS-OCH-BEVISGRINDAR.md`, lines 1–40.
+- `A0-B2-VERKLIG-EVIDENS-OCH-ARKITEKTURBESLUT-20261125.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/DOKUMENTATION/A0-B2-VERKLIG-EVIDENS-OCH-ARKITEKTURBESLUT-20261125.md`, lines 1–47.
 
 ---
 
@@ -65,8 +65,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: we26i-a4qoYWa5egSNMNddzJwEtaHlKVnJv4p8yXvjg
+  - Value: p6G1UX9O9oz1ZDaxVIy3z_kafcH02J6MkEIfeVg_wfA

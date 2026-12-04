@@ -1,0 +1,11 @@
+entity minecraft:item f68140d4-d05a-486c-9c63-88095f2aacba pos [3082.5, -60.0, 1036.5] item {'count': 1, 'id': 'minecraft:oak_planks'}
+entity minecraft:armor_stand d88d5ee7-5256-48be-b7da-74c567721595 pos [3095.5, -55.0, 1036.5] item None
+entity minecraft:item 808d8309-c7c8-41c5-bd61-f016fcdcf454 pos [3095.5, -55.5, 1030.5] item {'count': 1, 'id': 'minecraft:oak_planks'}
+Traceback (most recent call last):
+  File "/tmp/sbt-evidence/audit/audit-entities-current.py", line 16, in <module>
+    need(records[marker]['id']=='minecraft:armor_stand','marker type');need(all(records[b]['id']=='minecraft:item' and records[b]['Item']=={'count':1,'id':'minecraft:oak_planks'} for b in blockers),'fixture items not preserved');need(set(records)==blockers|{marker},'unexpected terminal entities');print('RAW_ENTITY_AND_TRACE_PASS; marker and observed blocker UUIDs persisted, plank items retained, no claim of historical location or universal body authority')
+                                                                                                                                                                                                                                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sbt-evidence/audit/region_decoder.py", line 9, in need
+    if not condition: raise ValueError(reason)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: unexpected terminal entities

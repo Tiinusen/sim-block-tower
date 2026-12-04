@@ -1,0 +1,6 @@
+SOURCE_MATCH 121
+SAVED_HASHES 4
+TRACE Counter({'STEP': 45, 'STEP_DONE': 44, 'OBSERVE': 44, 'CARRIER_RECEIPT': 34, 'WAIT_SAMPLE': 23, 'BOARDING': 2, 'RIDE': 2, 'SAVE': 1, 'START': 1, 'FIXTURE': 1, 'WRITE_SCOPE': 1, 'BODY': 1, 'WALK_ARRIVAL': 1, 'RESULT': 1, 'COMPLETE': 1, 'STOP': 1}) carrier Counter({'UP': 21, 'DOWN': 13}) doors 8 same original IDs in client and journal
+ENTITY b081643a-1679-490d-b767-74c48859ba15 position [1032.53164043745, -60.0, 1042.3351253933768] NoAI 1 OnGround 1 marker a27344eb-fa8b-446d-ba9b-e68d127e1705:00005342-544d-3132-0000-00000000000c:1 records 1
+RAW_SAVED_CELLS 692 chunks 2 Counter({'air': 338, 'stone': 324, 'iron': 16, 'glass': 6, 'lift-door:north:left:upper:closed': 2, 'lift-door:north:left:lower:closed': 2, 'lift-door:north:right:lower:closed': 2, 'lift-door:north:right:upper:closed': 2}) actual support stone, feet/head air
+RAW_NATIVE_TRANSPORT_SCOPED_PASS; no player/scaffold/multi-car or chunk-continuity acceptance

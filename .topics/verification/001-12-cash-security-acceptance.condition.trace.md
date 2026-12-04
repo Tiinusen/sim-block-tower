@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.condition.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/knowledge/condition/tiinex.condition.v1.schema.md)
   - Created At: 2026-12-03 19:01:08
   - Authors: Forge (ChatGPT)
-  - Why: Restore exact acceptance boundaries from D1 §22–23; independent review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Value, custody and security acceptance
   - Status: ready/local
 
@@ -53,12 +53,12 @@
 - Does Not Prove: M1.3, full legitimate economy, broad security or crash-safe third-party inventory from local or historic adapter method results.
 - Must Not Be Inferred: Design coverage or validation of this artifact constitutes product acceptance. A previously accepted scoped result is not to be rerun without a material question.
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1150–1159.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1216–1224.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2010–2023.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2027–2029.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2045–2045.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2051–2053.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1150–1159.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1216–1224.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2010–2023.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2027–2029.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2045–2045.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2051–2053.
 
 ---
 
@@ -66,8 +66,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: XiO2YQIw6N1u0o2G1H3eBTbh-YR7Eo4_dZ4QQqoO89k
+  - Value: FGCtJHdJ1n2OLPtM9HNBr0_Y43fdsQdVf6jAX8_bsuc

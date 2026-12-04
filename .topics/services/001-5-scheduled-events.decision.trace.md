@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 16:46:01
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate and correct an unaccepted migration candidate against exact frozen D1 clauses; independent review remains pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Cinema, ballroom and visible service animation
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Cinema, ballroom and visible service animation
 
 - Cinema choices of newer expensive films vs classics affect cost/attraction. Timed performance, actual admission/tickets/capacity, upper-floor entry and lower-floor exit; ensuing visits to food/retail within bounded range (original five floors each way, balance reference). No fake revenue before completed performance. Ordered demolition permitted even if original forbade it.
@@ -40,11 +40,11 @@ Same visit and reservation contracts; burst traffic rather than an alternate sim
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 693–704.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 693–704.
 
 ---
 
@@ -52,8 +52,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-services.trace.md](001-services.trace.md)
-  - Value: vpPn-UtOkDM6GOaZtZv3Usq-TkvVIt7HCEJKhShpCYg
+  - Value: dv6myrygsm9Ahl3nobOQWIAfPvxdQ3Padtkaqc7m-6o
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: ZZRuzad-BDq3gg1EJVtaui1vDFwmPqLjrX3PO_VvH-k
+  - Value: aBsm8DbNmo1wuU-buYIEGJngZgW4XPQNI7CpjBuXq8E

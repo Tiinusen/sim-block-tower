@@ -1,0 +1,27 @@
+package com.simblocktower.foundation;
+import com.simblocktower.foundation.business.*;
+import com.simblocktower.foundation.core.Ids.*;
+import com.simblocktower.foundation.journal.*;
+import com.simblocktower.foundation.navigation.RouteNetwork.*;
+import java.nio.file.*;
+import java.util.*;
+/** Compile and run against unmodified I0.16a only. */
+public final class ExportArrivalPredecessor {
+    public static void main(String[] args)throws Exception{
+        Path out=Path.of(args[0]);if(Files.exists(out))throw new IllegalArgumentException("destination exists");
+        Path f=Files.createTempFile("sbt-i16a-arrival-",".journal");Files.delete(f);
+        var entry=new UUID(905,98701);var tower=new TowerId(new UUID(905,1));var room=new UUID(906,1);
+        try{
+            try(var h=new BusinessEconomySuite.H(new FileJournal(f))){
+                ServiceVisitSuite.setup(h,1,1,1000);
+                h.run(()->h.r.routes.planNode(new Node(entry,tower,new CellKey("world",32,64,2),NodeKind.ENTRANCE)));
+                h.run(()->h.r.routes.planEdge(new Edge(new UUID(905,98761),entry,new UUID(905,10105),Mode.WALK,3,1,true)));
+                h.run(()->h.r.routes.planEdge(new Edge(new UUID(905,98762),new UUID(905,10104),entry,Mode.WALK,3,1,true)));
+                var ports=new ServiceDemand.Ports((r,n)->Optional.of(new ServiceDemand.Offer(entry,"Legacy pedestrian")),(p,n)->true,p->true);
+                h.run(()->h.r.serviceDemand.planIntake(room,s->true,ports,Set.of(Mode.WALK),128));
+                h.run(()->h.r.waste.planConfigure(tower,new WasteBook.Profile("legacy-fixture",5,7,10000,10)));
+            }
+            try(var r=new SimulationRoot(new FileJournal(f))){r.exportCheckpoint(out);}
+        }finally{Files.deleteIfExists(f);}
+    }
+}

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:13:02
   - Authors: Forge (ChatGPT)
-  - Why: Correct contextual reference to its actual owning artifact; no rule change.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Budgeted maintenance and damage ownership
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Budgeted maintenance and damage ownership
 
 - Trade physical gold coins with reception Maintenance villager into separate durable maintenance balance. Ordinary repair and corridor clearing require sufficient funds, safe actual access and visible work when loaded. Among feasible work, corridor passage/valid openings are highest priority, not free. Waiting cause visible. Only registered reception and its entrance arches may be repaired at zero balance by creating negative maintenance debt; subsequent coin deposits offset debt first. One cost per actual action, save/reload persists; price and credit cap open.
@@ -41,11 +41,11 @@ Maintenance and Hotel housekeeping are separate jobs; use actual damage receipts
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 648–664.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 648–664.
 
 ---
 
@@ -53,8 +53,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-services.trace.md](001-services.trace.md)
-  - Value: vpPn-UtOkDM6GOaZtZv3Usq-TkvVIt7HCEJKhShpCYg
+  - Value: dv6myrygsm9Ahl3nobOQWIAfPvxdQ3Padtkaqc7m-6o
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: pT8izt5AbVZ8X-3cmMBcgAkjUs-YeghQ1RxnLWoCizE
+  - Value: rCkA50fAoCpxLdYbvJTSuNrOO9XrM0xrJlR1evnSEFA

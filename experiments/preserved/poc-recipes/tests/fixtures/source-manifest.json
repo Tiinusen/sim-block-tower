@@ -1,0 +1,16 @@
+[
+  {
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/fixtures/r752-v17-reception.dat",
+    "sha256": "153ccf8e78bfeae846076b176a76a431cea829979856a15d182ea5fd34654d49",
+    "bytes": 244,
+    "file": "r752-v17-reception.dat"
+  },
+  {
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/fixtures/r753-v18-spruce-reception.dat",
+    "sha256": "89055c9f79c01104361fb6001791f9148d0417d220a9dc6bda673b44bfe3d5e8",
+    "bytes": 210,
+    "file": "r753-v18-spruce-reception.dat"
+  }
+]

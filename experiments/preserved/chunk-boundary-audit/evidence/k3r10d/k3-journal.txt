@@ -1,0 +1,2 @@
+PREFLIGHT_WAIT_JOURNAL_PASS; zero durable no-write retries; two original attempt/verified sequences
+MATERIALIZATION_BARRIER_JOURNAL_PASS; one sealed session, four original dues, two original physical operations, B rent before original closes, A2000/B1000; no fictitious input or retroactive money

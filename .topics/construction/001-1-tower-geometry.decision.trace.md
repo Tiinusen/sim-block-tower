@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:00:30
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Tower geometry, floor bounds and land preparation
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Tower geometry, floor bounds and land preparation
 
 - Fixed corridor orientation and opposite observation facade; floor shapes/heights may vary. Each tower has own origin, Core, F0 Minecraft Y and actual reachable external entrance. Different towers need not share Y/orientation or flat terrain. Logical geometry owns inside/outside, boundaries, corridor, support and connections; not a scan of unfinished blocks. Build zone governs ownership and known links, not invisible physical walls. Multiple anchored tower bodies with skybridges allowed; no blanket equal floor length. No free-floating ordinary rooms, but stairs/bridges may be laterally anchored. All blocks must lie in authorized zone. Rooms, corridor, facade, floors/roofs and openings remain separate logical components even with shared cells; floor survives partial damage/remodel.
@@ -40,11 +40,11 @@ Use template-derived geometry and world mutation authority. Treasure rules belon
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 193–235.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 193–235.
 
 ---
 
@@ -52,8 +52,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: diI2uFZHOwlWx8ta8OiL_SjkhsrEt4xLpaHdOuxifFM
+  - Value: M_xOzYEDlpepoV7G6oR7mcVkmz16vWVqmFLjZYyl0GE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: d0DhzhiSOpE_P4qzLVO1kK9C8vs5k96k1ZaznweY_WE
+  - Value: y4yoFl5Qq40f2bubfUUCSl-2SYb0gLNsMS0uMUqHufo

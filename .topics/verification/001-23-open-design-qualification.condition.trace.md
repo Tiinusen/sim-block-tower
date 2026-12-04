@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.condition.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/knowledge/condition/tiinex.condition.v1.schema.md)
   - Created At: 2026-12-03 15:03:16
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Remaining design qualification
   - Status: ready/local
 
@@ -48,7 +48,7 @@
 - Does Not Prove: Full migration, approval of any open number, completed detail design or native runtime.
 - Must Not Be Inferred: Old pre-I0 phase wording overrides current delivery plan; all eight families must be completely implemented before M1.2; a passed fixture or artifact integrity accepts the whole game.
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2064–2100.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2064–2100.
 
 ---
 
@@ -56,8 +56,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: FE7D3_KiWfQUUt1i939ncv_z3Ij4HaKdjTdyidmNi1w
+  - Value: 9m15WhTFud4lLLafuxjyITCYJDGawRg2gWhBdoCYIhU

@@ -1,0 +1,281 @@
+diff --git a/before/A3ThreeLaneShaftSuite.java b/after/A3ThreeLaneShaftSuite.java
+index b9c9e1b..5ad2801 100644
+--- a/before/A3ThreeLaneShaftSuite.java
++++ b/after/A3ThreeLaneShaftSuite.java
+@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.Blocks;
+ import net.minecraft.world.level.block.DoorBlock;
+ import net.minecraft.world.level.block.state.BlockState;
+ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
++import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+ import net.minecraft.world.level.levelgen.Heightmap;
+ import net.minecraft.world.level.pathfinder.Path;
+ import net.minecraft.world.phys.AABB;
+@@ -54,7 +55,7 @@ import java.util.UUID;
+  * pure profile tests; they are NOT claimed as real world travel tests.
+  */
+ final class A3ThreeLaneShaftSuite {
+-    static final String SUITE="A3_G2_SHARED_3LANE_SHAFT_V36_1";
++    static final String SUITE="A3_G2_SHARED_3LANE_SHAFT_V36_3";
+     static final String[] CASES={
+         "TL0_two_physical_cars_opposite_shared_shaft",
+         "TL1_common_midfloor_dock_serialize_and_retire",
+@@ -63,17 +64,23 @@ final class A3ThreeLaneShaftSuite {
+         "TL4_three_cars_one_shaft_seven_floors",
+         "TL5_two_empty_cars_lanes_and_docks",
+         "TL6_physical_external_block_denies_movement",
+-        "TL7_geometry_crossing_collision_and_capacity_contracts"
++        "TL7_geometry_crossing_collision_and_capacity_contracts",
++        "TL8_four_riders_two_cars_one_shaft_three_floors",
++        "TL9_six_riders_three_cars_one_shaft_seven_floors"
+     };
+     static final int UP=0, DOWN=4, DOCK=8, CAR_W=2, CAR_D=4, CAR_H=5;
+     private static final int FIRST_PAUSE=100, BETWEEN=20, MAX_TICKS=1050, STEP_TICKS=3, POST_TICKS=40;
+     /** The disposable fixture writes ONLY its own ledger cells. No indirect
+      * neighbor destruction/drops when cabin bricks move or doors change.
+      * Normal production block updates are a separate future design question. */
+-    private static final int FIXTURE_FLAGS=Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS;
++    private static final int FIXTURE_FLAGS=Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS |
++        Block.UPDATE_KNOWN_SHAPE; // All three: isolate owned shape writes from updateShape/drop cascades.
+     private static final BlockState FLOOR=Blocks.IRON_BLOCK.defaultBlockState();
+     private static final BlockState ROOF=Blocks.STONE_BRICKS.defaultBlockState();
+     private static final BlockState GLASS=Blocks.GLASS.defaultBlockState();
++    // Lift-owned doors must not be manipulated by Villager InteractWithDoor AI.
++    // Iron is a fixture choice, not a final art/material approval.
++    private static final Block DOOR_MATERIAL=Blocks.IRON_DOOR;
+     private final ServerPlayer player;
+     private final ServerLevel level;
+     private final BlockPos anchor;
+@@ -219,12 +226,53 @@ final class A3ThreeLaneShaftSuite {
+         return level.getEntitiesOfClass(LivingEntity.class,volume,
+             e->e.isAlive()&&!riding.contains(e.getUUID())).isEmpty();
+     }
++    /**
++     * Cabin geometry lives in shaft-local X/Y/Z; entity poses and hitboxes
++     * always live in absolute WORLD coordinates. Converting Y with at(...) is
++     * essential: v36.2 compared v.getY()=-56 with local expected Y=4,
++     * rejecting physically boarded passengers on every non-zero world origin.
++     *
++     * This is the ONLY place that defines the strict whole-body boarding
++     * envelope, shared by navigation confirmation and step preflight.
++     */
++    private double worldFeetY(Car c){return at(0,deck(0)+c.y+1,0).getY();}
++    private boolean bodyWithinCabin(Car c,AABB b,double feetY){
++        return b.minX>at(9,0,0).getX()+.03&&b.maxX<at(11,0,0).getX()-.03&&
++            b.minZ>at(0,0,1+c.z).getZ()+.03&&b.maxZ<at(0,0,4+c.z).getZ()-.03&&
++            Math.abs(feetY-worldFeetY(c))<.34;
++    }
+     private boolean contains(Car c,Villager v){
+-        if(v==null)return false;
++        return v!=null&&bodyWithinCabin(c,v.getBoundingBox(),v.getY());
++    }
++    private void logBoardingClearance(Car c,Ticket t,Villager v,String reason){
+         AABB b=v.getBoundingBox();
+-        return b.minX>at(9,0,0).getX()+.03&&b.maxX<at(11,0,0).getX()-.03&&
+-            b.minZ>at(0,0,2+c.z).getZ()+.03&&b.maxZ<at(0,0,4+c.z).getZ()-.03&&
+-            Math.abs(v.getY()-(deck(0)+c.y+1))<.34;
++        log("boarding_clearance_probe",
++            "ticket",Integer.toString(t.id),"reason",reason,
++            "anchor_y",Integer.toString(anchor.getY()),
++            "car_local_y",Integer.toString(c.y),"world_feet_expected",f(worldFeetY(c)),
++            "world_feet_actual",f(v.getY()),"delta_feet",f(v.getY()-worldFeetY(c)),
++            "x_margin_left",f(b.minX-at(9,0,0).getX()-.03),
++            "x_margin_right",f(at(11,0,0).getX()-.03-b.maxX),
++            "z_margin_back",f(b.minZ-at(0,0,1+c.z).getZ()-.03),
++            "z_margin_front",f(at(0,0,4+c.z).getZ()-.03-b.maxZ),
++            "door_margin",f(door(c.y/5,0).getZ()-.03-b.maxZ),
++            "full_body_inside",Boolean.toString(contains(c,v)),
++            "nav_done",Boolean.toString(v.getNavigation().isDone()));
++    }
++    /** Canary: a standard-width Villager-sized body centered on every seat
++     * must be inside the true world-space cabin at any anchor Y. */
++    private boolean boardingGeometrySelfCheck(){
++        for(Car c:cars)for(Ticket t:c.riders){
++            double x=t.seat.getX()+.5,z=t.seat.getZ()+.5,y=t.seat.getY();
++            AABB nominal=new AABB(x-.3,y,z-.3,x+.3,y+1.95,z+.3);
++            boolean okay=bodyWithinCabin(c,nominal,y);
++            log("seat_geometry_selfcheck","ticket",Integer.toString(t.id),
++                "anchor_y",Integer.toString(anchor.getY()),
++                "seat_world_y",f(y),"cabin_feet_world_y",f(worldFeetY(c)),
++                "nominal_inside",Boolean.toString(okay));
++            if(!okay)return false;
++        }
++        return true;
+     }
+     private boolean fullCandidate(Car c,int nextY,int nextZ){
+         if(collision(c,nextY,nextZ)){
+@@ -291,7 +339,7 @@ final class A3ThreeLaneShaftSuite {
+             "blocks",Integer.toString(c.live.size()),"other_cars",poses(),"shared_X_envelope","9,10");
+         return true;
+     }
+-    private int maxFloor(){return test==3||test==4?6:2;}
++    private int maxFloor(){return test==3||test==4||test==9?6:2;}
+     private String poses(){
+         StringBuilder s=new StringBuilder();for(Car c:cars)s.append(c.id).append(':').append(c.y).append('/').append(c.z).append('/').append(c.mode).append(';');
+         return s.toString();
+@@ -301,9 +349,12 @@ final class A3ThreeLaneShaftSuite {
+         for(int col=0;col<2;col++){
+             BlockPos p=door(floor,col);
+             BlockState lo=level.getBlockState(p),hi=level.getBlockState(p.above());
+-            if(!lo.is(Blocks.OAK_DOOR)||!hi.is(Blocks.OAK_DOOR)||
++            DoorHingeSide hinge=col==0?DoorHingeSide.LEFT:DoorHingeSide.RIGHT;
++            if(!lo.is(DOOR_MATERIAL)||!hi.is(DOOR_MATERIAL)||
+                 lo.getValue(DoorBlock.HALF)!=DoubleBlockHalf.LOWER||
+                 hi.getValue(DoorBlock.HALF)!=DoubleBlockHalf.UPPER||
++                lo.getValue(DoorBlock.FACING)!=Direction.SOUTH||hi.getValue(DoorBlock.FACING)!=Direction.SOUTH||
++                lo.getValue(DoorBlock.HINGE)!=hinge||hi.getValue(DoorBlock.HINGE)!=hinge||
+                 lo.getValue(DoorBlock.OPEN)!=open||hi.getValue(DoorBlock.OPEN)!=open)return false;
+         }
+         return true;
+@@ -336,10 +387,10 @@ final class A3ThreeLaneShaftSuite {
+             BlockPos p=door(floor,col);BlockState low=level.getBlockState(p);
+             if(!write(p,low.setValue(DoorBlock.OPEN,open)))return false;
+             BlockState up=level.getBlockState(p.above());
+-            if(up.is(Blocks.OAK_DOOR)&&up.getValue(DoorBlock.OPEN)!=open&&
++            if(up.is(DOOR_MATERIAL)&&up.getValue(DoorBlock.OPEN)!=open&&
+                 !write(p.above(),up.setValue(DoorBlock.OPEN,open)))return false;
+             // Vanilla may synchronize the top half from the bottom write.
+-            if(level.getBlockState(p.above()).is(Blocks.OAK_DOOR))expected.put(p.above(),level.getBlockState(p.above()));
++            if(level.getBlockState(p.above()).is(DOOR_MATERIAL))expected.put(p.above(),level.getBlockState(p.above()));
+         }
+         boolean okay=doorMatch(floor,open);
+         log("station_access","floor",Integer.toString(floor),"open",Boolean.toString(open),
+@@ -349,7 +400,7 @@ final class A3ThreeLaneShaftSuite {
+     private void ticket(Car c,int count){
+         for(int i=0;i<count;i++){
+             Ticket t=new Ticket(passengers.size(),c.id,c.startFloor,c.endFloor,i);
+-            t.seat=at(9+i,deck(c.startFloor)+1,11); // DOCK: standing Z10..11; body clear of door Z13
++            t.seat=at(9+i,deck(c.startFloor)+1,10); // Whole hitbox must be inside deck, clear of door Z13
+             t.exitGoal=at(9+i,deck(c.endFloor)+1,16);
+             passengers.add(t);c.riders.add(t);
+         }
+@@ -364,10 +415,13 @@ final class A3ThreeLaneShaftSuite {
+             case 4 -> {cars.add(new Car(0,0,6));cars.add(new Car(1,3,0));cars.add(new Car(2,6,3));}
+             case 5 -> {cars.add(new Car(0,0,2));cars.add(new Car(1,2,0));}
+             case 6,7 -> {cars.add(new Car(0,0,2));cars.add(new Car(1,2,0));}
++            case 8 -> {cars.add(new Car(0,0,2));cars.add(new Car(1,2,0));}
++            case 9 -> {cars.add(new Car(0,0,6));cars.add(new Car(1,3,0));cars.add(new Car(2,6,3));}
+             default -> throw new IllegalStateException("case");
+         }
+         if(test==0||test==1||test==3||test==4)for(Car c:cars)ticket(c,1);
+         if(test==2){ticket(cars.get(0),2);ticket(cars.get(1),1);}
++        if(test==8||test==9)for(Car c:cars)ticket(c,2);
+     }
+     private boolean spawnTicket(Ticket t){
+         BlockPos spawn=at(9+t.seatIndex,deck(t.startFloor)+1,16+t.seatIndex);
+@@ -459,14 +513,19 @@ final class A3ThreeLaneShaftSuite {
+                 }else if(contains(c,v)&&
+                     v.getBoundingBox().maxZ<door(currentFloor,0).getZ()-.03&&
+                     Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))<1.32){
++                    logBoardingClearance(c,t,v,"BOARD_CONFIRMED");
+                     t.boarded=true;t.boardTick=ticks;boarded++;v.getNavigation().stop();v.setNoAi(true);
+                     log("boarding_verified","ticket",Integer.toString(t.id),"car",Integer.toString(c.id),"pose",xyz(v),
+                         "body_inside","true","seat_delta",f(Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))));c.boardingIndex++;c.phaseTick=ticks;
+                 }else if(ticks-c.phaseTick>130){
++                    logBoardingClearance(c,t,v,"TIMEOUT");
+                     log("boarding_timeout_diagnostic","ticket",Integer.toString(t.id),"body_inside",Boolean.toString(contains(c,v)),
+                         "pose",xyz(v),"seat",t.seat.toShortString(),"navigation_done",Boolean.toString(v.getNavigation().isDone()),
+                         "door_states",doorStates(currentFloor),"retries",Integer.toString(t.routeRetries));
+                     finish("BOARD_PATH_LOST_OR_TIMEOUT");
++                }else if(ticks%30==0&&Math.hypot(v.getX()-(t.seat.getX()+.5),
++                    v.getZ()-(t.seat.getZ()+.5))<1.5){
++                    logBoardingClearance(c,t,v,"NEAR_SEAT");
+                 }else if(ticks%18==0&&t.routeRetries<6&&
+                         (v.getNavigation().isDone()||Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))>3.4)){
+                     t.routeRetries++;routeReassertions++;
+@@ -627,13 +686,15 @@ final class A3ThreeLaneShaftSuite {
+             for(int col=0;col<2;col++){
+                 BlockPos p=door(floor,col);
+                 if(!level.getBlockState(p).isAir()||!level.getBlockState(p.above()).isAir())return setupFailed("door_clearance");
+-                BlockState lower=Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING,Direction.SOUTH)
+-                    .setValue(DoorBlock.HALF,DoubleBlockHalf.LOWER).setValue(DoorBlock.OPEN,false);
++                BlockState lower=DOOR_MATERIAL.defaultBlockState().setValue(DoorBlock.FACING,Direction.SOUTH)
++                    .setValue(DoorBlock.HALF,DoubleBlockHalf.LOWER)
++                    .setValue(DoorBlock.HINGE,col==0?DoorHingeSide.LEFT:DoorHingeSide.RIGHT)
++                    .setValue(DoorBlock.OPEN,false);
+                 BlockState upper=lower.setValue(DoorBlock.HALF,DoubleBlockHalf.UPPER);
+                 // Minecraft may create the upper half as a neighbor update.
+                 if(!write(p,lower))return setupFailed("door_lower");
+                 if(level.getBlockState(p.above()).isAir()&&!write(p.above(),upper))return setupFailed("door_upper");
+-                if(level.getBlockState(p.above()).is(Blocks.OAK_DOOR)){
++                if(level.getBlockState(p.above()).is(DOOR_MATERIAL)){
+                     prior.putIfAbsent(p.above(),Blocks.AIR.defaultBlockState());
+                     expected.put(p.above(),level.getBlockState(p.above()));
+                 }
+@@ -646,12 +707,17 @@ final class A3ThreeLaneShaftSuite {
+             for(var e:form.entrySet())if(!write(e.getKey(),e.getValue()))return setupFailed("physical_cabin_spawn");
+             c.live.putAll(form);
+         }
++        if(!boardingGeometrySelfCheck())return setupFailed("world_space_cabin_seat_geometry");
+         for(Ticket t:passengers)if(!spawnTicket(t))return setupFailed("rider_spawn");
+         log("fixture_setup","case",CASES[test],"shared_shaft","true","shaft_count","1",
+             "cars",Integer.toString(cars.size()),"profile","STANDARD","room_width_x","4",
+             "moving_width_x","2","cabin_depth_z","4","cabin_height_y","5",
+             "lane_offsets","UP=0,DOWN=4,DOCK=8","same_X_for_all_cars","9,10",
+-            "floor_count",Integer.toString(maxFloor()+1),"door_face","Z13 at all floors",
++            "floor_count",Integer.toString(maxFloor()+1),
++            "origin_world",anchor.toShortString(),"first_cabin_feet_world_y",f(worldFeetY(cars.get(0))),
++            "door_face","Z13 at all floors",
++            "door_pair_hinges","LEFT|RIGHT","door_control","IRON_FIXTURE_ONLY","boarding_seat_local_z","10",
++            "body_y_comparison","ABSOLUTE_WORLD_TO_WORLD",
+             "real_world_blocks","true","strict_poc_three_lane","true",
+             "G2_final_approval","false","no_teleport_during_travel","true");
+         flush();say(CASES[test]+" klar, observera fore start.");return true;
+@@ -689,10 +755,21 @@ final class A3ThreeLaneShaftSuite {
+         log("provisional_result","test",CASES[test],"status",result);flush();rest=BETWEEN;
+         say(CASES[test]+": "+result);
+     }
++    private int remainingDoors(){
++        int n=0;
++        for(int floor=0;floor<=maxFloor();floor++)for(int col=0;col<2;col++){
++            BlockPos p=door(floor,col);
++            if(level.getBlockState(p).is(DOOR_MATERIAL))n++;
++            if(level.getBlockState(p.above()).is(DOOR_MATERIAL))n++;
++        }
++        return n;
++    }
+     private void cleanup(){
+         for(Ticket t:passengers){Villager v=rider(t);if(v!=null)v.discard();}
+-        // Remove doors before the blocks below, avoiding indirect vanilla
+-        // door neighbor removal and ownership-ledger false conflicts.
++        auditItems("before_door_restore",false);
++        // Remove both controlled door halves with UPDATE_KNOWN_SHAPE before support
++        // is removed: avoid updateShape->AIR breaking the other half and spawning items.
++        // The ownership ledger is still checked for every individual cell.
+         for(int floor=0;floor<=maxFloor();floor++)for(int col=0;col<2;col++){
+             BlockPos p=door(floor,col);
+             for(BlockPos q:List.of(p.above(),p)){
+@@ -702,6 +779,9 @@ final class A3ThreeLaneShaftSuite {
+                 }
+             }
+         }
++        auditItems("after_door_restore",false);
++        log("door_retire_audit","case",CASES[test],"new_items",Integer.toString(unexpectedItems),
++            "doors_remaining",Integer.toString(remainingDoors()));
+         List<BlockPos> keys=new ArrayList<>(prior.keySet());
+         keys.sort((a,b)->Integer.compare(b.getY(),a.getY()));
+         for(BlockPos p:keys){
+@@ -719,6 +799,7 @@ final class A3ThreeLaneShaftSuite {
+                 "pos",foreignAt.toShortString());
+             if(stays)level.setBlock(foreignAt,Blocks.AIR.defaultBlockState(),FIXTURE_FLAGS);
+         }
++        auditItems("after_support_restore",false);
+         auditItems("after_fixture_restore",true);
+         int left=0;for(BlockPos p:prior.keySet())if(!level.getBlockState(p).equals(prior.get(p)))left++;
+         if(unexpectedItems>0){
+@@ -761,7 +842,7 @@ final class A3ThreeLaneShaftSuite {
+         if(!started){started=true;log("observation_finished","tick","0");say(CASES[test]+" startar.");return;}
+         ticks++;
+         if(player.level()!=level||!player.isAlive()){finish("INCONCLUSIVE_PLAYER_LEFT");return;}
+-        if(test>=6){if(ticks==1&&!negative())finish("NEGATIVE_SETUP_FAILED");return;}
++        if(test==6||test==7){if(ticks==1&&!negative())finish("NEGATIVE_SETUP_FAILED");return;}
+         auditItems("during_scenario",false);
+         if(unexpectedItems>0){finish("FAIL_UNEXPECTED_ITEM_ENTITY");return;}
+         if(!health()){finish("HEALTH_LOSS_OR_RIDER_MISSING");return;}
+@@ -777,6 +858,6 @@ final class A3ThreeLaneShaftSuite {
+         if(ticks%20==0)log("fleet_tick","tick",Integer.toString(ticks),"poses",poses(),
+             "crossing_owner",Integer.toString(crossingOwner),"arrival_reservations",arrivalReservations.toString(),
+             "boardings",Integer.toString(boarded),"exits",Integer.toString(exited));
+-        if(ticks>(test==3||test==4?800:test==1||test==2?520:480))finish("TIMEOUT_SHARED_SHAFT");
++        if(ticks>(test==3||test==4||test==9?900:test==1||test==2||test==8?620:480))finish("TIMEOUT_SHARED_SHAFT");
+     }
+ }

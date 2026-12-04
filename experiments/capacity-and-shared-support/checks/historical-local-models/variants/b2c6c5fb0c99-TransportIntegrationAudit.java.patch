@@ -1,0 +1,57 @@
+diff --git a/before/TransportIntegrationAudit.java b/after/TransportIntegrationAudit.java
+index a94592c..d67db18 100644
+--- a/before/TransportIntegrationAudit.java
++++ b/after/TransportIntegrationAudit.java
+@@ -31,7 +31,6 @@ public final class TransportIntegrationAudit {
+    clock.incrementAndGet();rt.post();Thread.sleep(1);
+  }
+  public static void main(String[] args)throws Exception{
+-  boolean full=Boolean.getBoolean("sbt.test.transport");boolean displaced=false;
+   var s=new MinecraftServer();s.path=Files.createTempDirectory("sbt-m12-composition-model-");
+   var probe=new TransportProbe(new net.neoforged.bus.api.IEventBus(){},null);var rt=ServerFoundationRuntime.openBound(s,probe::permitsTransportMutation,real->real);
+   var clock=new AtomicLong();field(probe,"rt",rt);field(probe,"server",s);field(probe,"level",s.level);var player=new ServerPlayer(s.level);s.getPlayerList().players.add(player);s.level.bodies.add(player);field(probe,"player",player);
+@@ -44,19 +43,9 @@ public final class TransportIntegrationAudit {
+   try{
+    for(var item:(List<?>)field(probe,"steps")){
+     var label=item.getClass().getDeclaredMethod("label");label.setAccessible(true);var task=item.getClass().getDeclaredMethod("run");task.setAccessible(true);var name=(String)label.invoke(item);
+-    if(name.equals("terminal evidence")){var terminal=probe.getClass().getDeclaredMethod("verifyTerminal");terminal.setAccessible(true);terminal.invoke(probe);System.out.println("MODEL_TERMINAL_ORACLE_PASS");break;}
++    if(name.equals("terminal evidence"))break;
+     var fn=(BooleanSupplier)task.invoke(item);long limit=System.nanoTime()+90_000_000_000L;int ticks=0;
+-    for(;;){tick(s,rt,clock,probe,player);field(probe,"age",++ticks);
+-      if(!rt.lane.metrics().inFlight()){
+-       if(full&&!displaced&&name.equals("actual revive same second car and player descent")&&field(probe,"playerExit")!=null&&rt.root.lifts.ticket(player.getUUID()).isEmpty()&&!player.isNoGravity()){
+-        var snapshot=field(probe,"playerExit");field(probe,"playerExit",null);
+-        try{fn.getAsBoolean();throw new AssertionError("missing exit observation accepted");}catch(IllegalStateException expected){require(expected.getMessage().contains("missing committed physical player exit"),"wrong negative oracle");}
+-        field(probe,"playerExit",snapshot);
+-        var lower=(com.simblocktower.foundation.navigation.RouteNetwork.Node)field(probe,"a");player.teleportTo(lower.anchor().x()+3.6,lower.anchor().y(),lower.anchor().z()+9.8);displaced=true;
+-        System.out.println("MODEL_NEGATIVE_EXIT missing proof denied; player displaced after durable exit before test observation");
+-       }
+-       if(fn.getAsBoolean())break;
+-      }if(System.nanoTime()>limit){var diag=probe.getClass().getDeclaredMethod("diagnostic");diag.setAccessible(true);throw new AssertionError("timeout "+name+" "+diag.invoke(probe));}}
++    for(;;){tick(s,rt,clock,probe,player);field(probe,"age",++ticks);if(!rt.lane.metrics().inFlight()&&fn.getAsBoolean())break;if(System.nanoTime()>limit){var diag=probe.getClass().getDeclaredMethod("diagnostic");diag.setAccessible(true);throw new AssertionError("timeout "+name+" "+diag.invoke(probe));}}
+     count++;System.out.println("MODEL_STEP_OK "+count+" "+name+" ticks="+ticks);
+     if(name.equals("verify original upper parking")){
+      // Exact failure class in Z: already grounded but displaced from the later required station cell.
+@@ -65,18 +54,15 @@ public final class TransportIntegrationAudit {
+     }
+     if(name.startsWith("compose actual")){require(rt.root.towers.core(new UUID(0x5342544d3132L,3)).orElseThrow().placement().origin().y()==deck,"ground surface anchor");require(rt.port.writes()==0,"fixture no product writes before movement");field(rt,"dayTime",(LongSupplier)clock::get);}
+    }
+-   require((boolean)field(probe,"retreatProgress")&&(!full||(boolean)field(probe,"parkObserved")&&(boolean)field(probe,"restoreObserved")&&(boolean)field(probe,"playerRiding")&&displaced),"all selected scenario oracles");
+-   if(!full)require(rt.root.lifts.activeCarCount()==0&&rt.root.people.person(new UUID(0x5342544d3132L,12)).isEmpty(),"no redundant lift or transport NPC fixture");
++   require((boolean)field(probe,"parkObserved")&&(boolean)field(probe,"restoreObserved")&&(boolean)field(probe,"playerRiding")&&(boolean)field(probe,"retreatProgress"),"all new scenario oracles");
+    require(rt.root.scaffolds.activeCount()==0&&rt.root.lifts.ticket(player.getUUID()).isEmpty(),"no residual scaffold/custody");
+    require(rt.port.writes()>0,"actual gateway effects in model");
+    require((long)field(probe,"deniedChecks")==0,"no intended effect denied");
+-   var trace=Files.readString(s.path.resolve("trace.tsv"));require(trace.lines().filter(l->l.contains("\tPLAYER_STEP\t")).count()==(full?13:0),"exact selected player receipts");
+-   if(full){require(trace.lines().filter(l->l.contains("\tPLAYER_EXIT_PROOF\t")).count()==1&&trace.indexOf("\tPLAYER_EXIT_PROOF\t")<trace.indexOf("\tPLAYER_EXIT\t"),"physical exit observation before release");
+-   require(trace.lines().filter(l->l.contains("\tPLAYER_INITIAL\t")).count()==1&&trace.indexOf("\tPLAYER_INITIAL\t")>trace.indexOf("\tRIDE\tdirection=DOWN")&&trace.indexOf("\tPLAYER_READY\t")>trace.indexOf("\tPLAYER_INITIAL\t")&&trace.indexOf("\tPLAYER_BOARD\t")>trace.indexOf("\tPLAYER_READY\t"),"independent player setup once after NPC ride and before boarding");}
++   var trace=Files.readString(s.path.resolve("trace.tsv"));require(trace.lines().filter(l->l.contains("\tPLAYER_STEP\t")).count()==13,"13 original player receipts");
++   require(trace.lines().filter(l->l.contains("\tPLAYER_INITIAL\t")).count()==1&&trace.indexOf("\tPLAYER_INITIAL\t")>trace.indexOf("\tRIDE\tdirection=DOWN")&&trace.indexOf("\tPLAYER_READY\t")>trace.indexOf("\tPLAYER_INITIAL\t")&&trace.indexOf("\tPLAYER_BOARD\t")>trace.indexOf("\tPLAYER_READY\t"),"independent player setup once after NPC ride and before boarding");
+    require(trace.lines().filter(l->l.contains("\tSCAFFOLD_ARRIVAL\t")).count()==2,"horizontal and vertical oracles");
+    require(trace.lines().filter(l->l.contains("\tFS4_RETREAT\t")).count()==1,"FS4 oracle");
+-   require(trace.lines().filter(l->l.contains("\tSUPPORT_OBSERVED\t")).count()==10,"ten original supports");
+-   System.out.println((full?"M12_COMPOSITION_MODEL_PASS":"M12_SCAFFOLD_MODEL_PASS")+" steps="+count+" writes="+rt.port.writes()+"; physical client/engine NOT_RUN");
++   System.out.println("M12_COMPOSITION_MODEL_PASS steps="+count+" writes="+rt.port.writes()+"; physical client/engine NOT_RUN");
+   }finally{if(args.length>0&&Files.exists(s.path.resolve("trace.tsv")))Files.copy(s.path.resolve("trace.tsv"),Path.of(args[0]),StandardCopyOption.REPLACE_EXISTING);var lift=(NativeLiftAccess)field(probe,"lift");if(lift!=null)lift.close();rt.stop();try(var files=Files.walk(s.path)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}
+  }
+ }

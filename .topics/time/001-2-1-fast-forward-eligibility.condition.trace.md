@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.condition.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/knowledge/condition/tiinex.condition.v1.schema.md)
   - Created At: 2026-12-03 13:43:42
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Fast-forward eligibility
   - Status: ready/local
 
@@ -48,16 +48,16 @@
 - Does Not Prove: Implemented bed integration, specific speed, correct event processing, native multiplayer or human acceptance.
 - Must Not Be Inferred: Vanilla sleep percentage, proximity, client request or one tower's state is sufficient authority.
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 184–190.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 184–190.
 
 ---
 
 # Continuity Integrity
 
-- sha256-base64url-c14n-v2
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-2-controlled-fast-forward.decision.trace.md](001-2-controlled-fast-forward.decision.trace.md)
-  - Value: P5Yl-Arnu3jrYRdqzq29-wKrBmY-kf6Hi5p_1JlWD70
+  - Value: AnpwelVWxTnPFnJIGLbH34khL8LrIennwuhAciaLD7w
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 011gnexv1x8QL8YVUyNHPgD7oYGylMgC0CA5Uq-JjD8
+  - Value: cyTWZHb_-TR28VA0P7lqRCs8_DA2AA-EbBlZznv_Yzs

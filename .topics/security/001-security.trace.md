@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
   - Created At: 2026-12-03 14:11:15
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Security
   - Status: ready/local
 
@@ -33,8 +33,8 @@ Use [compensation](../economy/001-6-arrest-compensation.decision.trace.md) for m
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: BoH5NaZSPXlg5S971etqNr9-MosnDnG9_8cIQ1TaMuM
+  - Value: PHpLyJyVqOdgD198q3EzoJ2dRHEiO6QJpSwIBUpNVLY
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: EWk5LfH-aKtsxP_dZLCTvV8v-j0r7216u5INNCkYAAM
+  - Value: 0vBXp1rf7McHNa0R90wSuuBoCJF2_xp4_-DiILbK2lc

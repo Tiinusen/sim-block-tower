@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:29:39
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Preserve session-local ordered input, asymmetric partial evidence and actual historic atomic commissioning boundary.
   - Summary: Room commissioning and materialization
   - Status: ready/local
 
@@ -23,13 +23,16 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Room commissioning and materialization
 
 - RoomVolumeReadback.Profile describes section, actual support, air, service, door and route observations and state groups. Require fresh complete observations and canonical bindings; one proof cell or plan fingerprint insufficient. RoomInputBook owns reviewed profiles and latest input/guard. Recipe/Bindings/Digest preserve generation, review/bind/suspend and same-session baseline. Trusted office composition with explicit installation has no legacy fallback; atomic create/commission/bind, no invented facts. Inbox orders original due work, no retroactive income.
 - Loaded producer observes world; StoredRoomReader observes saved blocks without loading/writing, with save UUID, journal seal, profile scope/digest and session controls. Saved entity-region reading is separate diagnostic observation, not general absence or custody proof.
 - RoomBoundaryWitness and RoomMaterializationBarrier arm local guard before unload, preserve lifecycle/fingerprint and original mutation identities. Rejoin needs actual ENTITY_TICKING, checks bodies/BE/ingress, only original operations and actual readback before release. Seven tested K3 ingress paths are not exhaustive or normal startup acceptance. K3 fixture manipulates only identified own planks.
 - OperationalCommissionReceipt is not WorldEffectReceipt. Diagnostic certification and projected-office test seam use synthetic premises. G-U0 remains open; functional offscreen commissioning prohibited until reviewed dependent profile and all gates. Loaded M1 work need not wait for unsafe offscreen activation. Permanent physical blockers require normal safe recovery, not timeout-DONE.
+
+- Partial physical input may establish a stable negative contradiction only if no legitimate functional variant fits the available actual observations; a compatible partial read is never positive FUNCTIONAL. Unknown/partial repair cannot erase known BLOCKED. Require complete fresh physical observation for positive recovery. Latest durable fact is historical, not a certificate. An explicit candidate source binds canonical profile and logical dependency witness at committed idle, consumes ordered monotonic raw-tick observations through the ordinary Post/inbox before calendar advance and original due completion; dequeue after durable ACK/no-write only. Reject late/rewound/same-sealed-tick mutation, partial/missed Post, relevant palette/lifecycle ABA or a discarded sample; keep local sticky inputGap, not a second gap authority. Coverage is session-local and exact interval/profile/condition/lifecycle-bound; ABSENT must mean fully absent, not partial. Do not recover positive authority from historical FUNCTIONAL alone or reuse session coverage after restart. A new complete readback/review may qualify future work, never retroactive money. Unrelated scopes continue.
+- The historic I0.17n reviewed-office composition atomically paired `office.create.v1`, `commission.phase.v1(COMMISSIONED)`, and `room.input.bind-commission.v1` in the same frame against WAITING intent; missing or refused profile waited, no legacy fallback. This is a useful candidate mechanism, not permission for offscreen product activation. Historical source/test names `CellInputWatch`, `RoomInputProducer`, `RoomInputInbox.Continuity` identify bounded session observations; original limits (64 watch keys/256 leases, 4096 cell references/8192 reads per Post, 32 inputs/batch) were engineering candidates, not proven production scaling. See [early K3 evidence](../verification/001-7-k3-method.evidence.trace.md) and shared [budgeted execution](../architecture/001-12-budgeted-execution.decision.trace.md). Full body/BE/work/custody and G-U0 remain separate gates.
 
 ## Basis
 
@@ -41,11 +44,11 @@ Keep the shared materialization path and distinguish diagnostic certification fr
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [IMPLEMENTATION.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 42–46.
+- `IMPLEMENTATION.md` (historical source locator) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 42–46.
 
 ---
 
@@ -53,8 +56,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-rooms.trace.md](001-rooms.trace.md)
-  - Value: ZTudolu5eCBq-O9C-AlQtEz_SMuLOadbsFBo7JY6sSE
+  - Value: 4lzLYCnquB9SuwRkQd_9REvowxH9upT7FWAXcFy9164
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: UGMsJfEDRHc4nyubXdpT-hsaPFC6Tfkhy5vC7futO_k
+  - Value: P8BeT4Qguo6gwogY7a4kEXd-zO6Lcjcngcg6BOH3-6Y

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 16:23:44
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate and correct an unaccepted migration candidate against exact frozen D1 clauses; independent review remains pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Physical key interaction and leasing
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Physical key interaction and leasing
 
 - The player obtains a physical key item at the issue station. Empty-hand right-click on a waiting villager shows the requested room type; right-click with the appropriate key opens a small rental dialogue, allowing the player to choose rent and confirm. If accepted, register the agreement and hand the key to the NPC.
@@ -43,11 +43,11 @@ Physical key presence and server contract authority must be reconciled, not trea
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 155–168.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 155–168.
 
 ---
 
@@ -55,8 +55,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-reception.trace.md](001-reception.trace.md)
-  - Value: Fwrk95GzkOnF1SXrQcWFd8Ozr20IYO8J39HSKPKDTbk
+  - Value: PirEwRofDYUdI0d33_o5SsUecMHrlMKC1Z3ELee1DKc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 2DBRFwyWe48CIJ8qX2N1hNwfQNoj_7Id6HTy8WY2nyA
+  - Value: oLFIRN5Bs0IoxNgYBrYgqfguwbJyQ_iISdpPeRBcWpw

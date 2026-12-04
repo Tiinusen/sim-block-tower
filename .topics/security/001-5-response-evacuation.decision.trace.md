@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 19:40:49
   - Authors: Forge (ChatGPT)
-  - Why: Restore exact inherited source details during semantic review; independent acceptance pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Incident response, force and evacuation boundaries
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Incident response, force and evacuation boundaries
 
 - Arrest first for passive suspects and unauthorized release attempts, trespass or cash theft. No weapons solely because of alert, missed evacuation or old damage. In-game lethal response restricted to current violence or active sabotage, including attacks on NPC/guard, active registered destruction or violent escape from cell. Actual server/world rules apply. Cash theft gives normal physical currency, no automatic seizure or gunfire. No cell → warning/physical removal and persistent case. Recovery of physical currency requires a legitimate item transfer or actual drop, not confiscation by modifying inventory. Distinctive guard equipment is presentation; vanilla bow is an approved fallback if a custom in-game weapon is disproportionate. Use Minecraft’s actual line-of-sight and collision rules; no attacks through cover or omniscient targeting. Suspect expiry, stamina and any consequences after death remain open.
@@ -41,13 +41,13 @@ No fictional payment or blocked evacuation. Keep rescue and arrest/case outcomes
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 731–746.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 797–808.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 819–838.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 731–746.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 797–808.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 819–838.
 
 ---
 
@@ -55,8 +55,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-security.trace.md](001-security.trace.md)
-  - Value: EWk5LfH-aKtsxP_dZLCTvV8v-j0r7216u5INNCkYAAM
+  - Value: 0vBXp1rf7McHNa0R90wSuuBoCJF2_xp4_-DiILbK2lc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Fv8Mo7Fl6FEhQcXhUUEPBT1HWXiNnQZgz-i8wmAltmE
+  - Value: qsxuoL-VJRFqgwqqS6mb1-ZllQllt4lCEouZt0IJRv8

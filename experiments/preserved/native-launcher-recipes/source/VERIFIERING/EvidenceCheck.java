@@ -1,0 +1,3 @@
+package com.simblocktower.fnd;
+import java.nio.file.*;
+public class EvidenceCheck {public static void main(String[] a)throws Exception{Path root=Files.createTempDirectory("fnd-evidence-");Files.createDirectories(root.resolve("simblocktower"));var e=new FndEvidence(root);e.result("FND-02","PASS","first phase");var resumed=new FndEvidence(root);if(!e.run.equals(resumed.run))throw new AssertionError("run identity");resumed.result("FND-07","PASS","second phase");resumed.finish("test");var p=Path.of("sbt-a0-evidence","events-"+e.run+".jsonl");String text=Files.readString(p);if(!text.contains("\"pass\":\"2\"")||!text.contains("\"not_run\":\"8\""))throw new AssertionError(text);System.out.println("PASS_EVIDENCE_RESUME_2_PASS_8_NOT_RUN; NO_MINECRAFT");Files.delete(p);}}

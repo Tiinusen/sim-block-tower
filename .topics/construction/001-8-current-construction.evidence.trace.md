@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:48:07
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Current construction integration boundary
   - Status: ready/local
 
@@ -27,24 +27,24 @@
 ## Provenance
 
 - Known Source: IMPLEMENTATION §§4–5.
-- Preservation Basis: Exact baseline retained; scoped extraction from the identified source ranges.
+- Preservation Basis: Scoped extraction from the identified historical source ranges; original inputs are retained temporarily during review.
 - Provenance Limits: Reported historical results or baseline code observations, not a new native execution. Numerical checks do not constitute product acceptance.
 
 ## Evidence Material
 
 - baseline-material
-  - Material: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip).
+  - Material: [ZC native audit](../../experiments/capacity-and-shared-support/evidence/zc/raw.txt), [journal replay](../../experiments/capacity-and-shared-support/evidence/zc/replay.txt), [saved witness](../../experiments/capacity-and-shared-support/evidence/zc/saved-witness/saved-witness-manifest.json). Other implementation observations are source-based, not new runtime evidence.
   - Material Kind: Source-bound technical evidence and limitations.
   - Description: Scope and observations follow.
     - TowerRegistry logical setup/placement/start exists; actual physical shovel/confirmation/consumption remains incomplete. BuildPayments QUOTED/ARMED/DEBITED/CONSUMED/CANCELLED binds exact price/order; physical debit not established. BuildPlanRegistry, Assignments, Executor, CrewOrders, WorksiteBook, CrewWork, ScaffoldSupportRegistry retain owners. LogicalBuildBook paidTimedReceipt v2 binds original operation, consumed payment, mandate, builder role/revision, required and through ticks; v1 replay stays compatible without upgrading unpaid/untimed work retroactively.
-    - NativeScaffoldAccess explicit opt-in, registered horizontal WALK 2–16 cells, actual body generation/mandate, shaft excluded; 128 pending needs bounded one/person via shared FIFO. Fresh post-ACK checks; passable palette only via gateway; v29 Entity.move .105/tick, gravity fence, actual support and endpoints. v31.1 full-body retreat before retirement. ZC single loaded worker native scope only.
+    - NativeScaffoldAccess explicit opt-in, registered horizontal WALK 2–16 cells, actual body generation/mandate, shaft excluded; 128 pending needs bounded one/person via shared FIFO. Fresh post-ACK checks; passable palette only via gateway; v29 Entity.move .105/tick, gravity fence, actual support and endpoints. v31.1 full-body retreat before retirement. ZC single loaded worker native scope only. ZC real scaffold PASS: 40 steps including terminal, 131 source hashes, six saved hashes, 47 cells, 10 original supports, 20 verified create/retire, same UUID generation1, final grounded/gravity restored, no remaining trips/support/mandate. Horizontal +4, reverse abort with retirement before safeOrigin under real blocker, vertical +3 and cleanup. No lifts, no multiworker/floor handoff proof. Raw `I0.18zc-NATIVE-SCAFFOLD-PASS-original.zip`, source `I0.18zc-NATIVE-SCAFFOLD-SOURCE.zip`, audit `I0.18zd-M1.2-VERIFIERING.zip`. Native scoped single builder closed. The preserved ZC journal/region audit independently reproduces the 47 cell values and 20 operations, not a new native test.
     - Shared floor takeover through same support registry SUPPORTED→HANDOFF→PERMANENT, adjacent grounded builder and matching tower/mandate. Full solid stone/iron/obsidian palette, fresh permit/cell/fence and clearance; one replacement no AIR gap; existing leases retained. HANDOFF verified scaffold usable for retreat; permanent floor only once verified. Actual downward .01 collision probe, no setOnGround. NativeScaffoldBlock explicit DeferredRegister/noCollision/noOcclusion, not normal bootstrap. W local 27 support/retreat +40 floor/mixed cases, foreign body before/after ACK; ZK local 417, not real multi-builder acceptance.
     - Vertical support span up to 16 levels, safe adjacent endpoints outside shaft, exact air→scaffold; overlap exception only assigned builder during creation, never retire or permanent replacement. No vertical floor takeover. ZC native ascent +3 and cleanup; native vertical abort and shared support open.
     - Managed station sidewall work: PLANNED_DISABLED atomic with permit; no crossing promised trip, sweep or foreign fences, unrelated travel continues. No new crossing offers. Restore clearance before release/READY; DOCK_UNSAFE not blindly READY. Stateless ShaftWorkCoordination composes owners. NativeShaftWorkAccess single exact sidewall, grounded adjacent platform outside shaft, gateway writes; 60 managed+78 legacy checks, 26 adapter incl11 setup, two original writes, four JVM and two gates. Continuous demand can starve; full drain/park/open/grant/work/clear/reopen belongs M1.4. No claim of full legitimate paid construction.
 
 ## Preservation And Fidelity
 
-- Preservation State: Original source, evidence and reference indexes retained in frozen baseline.
+- Preservation State: Inherited source observations are preserved in this artifact; original archives are temporary migration review inputs, not repository dependencies.
 - Fidelity Notes: Keep implementation, test scope, normative rules and open gaps separate. Original historical status is not rewritten.
 - Known Losses: Detailed trace, exact fixture setup and full code remain in the original material; no new native experiment here.
 
@@ -56,7 +56,7 @@
 
 ## References
 
-- [IMPLEMENTATION.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 32–40.
+- `IMPLEMENTATION.md` (historical source locator) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 32–40.
 
 ---
 
@@ -64,8 +64,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: diI2uFZHOwlWx8ta8OiL_SjkhsrEt4xLpaHdOuxifFM
+  - Value: M_xOzYEDlpepoV7G6oR7mcVkmz16vWVqmFLjZYyl0GE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Oa9_xZgs7KBlOI0O2WlQVTVhItQvStJaZxYzlIdaqxU
+  - Value: fLXRaml3OSja9AcJpgN2i00kEoHgPHb6brQeDRAtKUY

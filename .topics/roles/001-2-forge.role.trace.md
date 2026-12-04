@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.party.role.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/party/role/tiinex.party.role.v1.schema.md)
   - Created At: 2026-12-03 13:38:34
   - Authors: Forge (ChatGPT)
-  - Why: Translate the complete Forge mandate; use only the Role name as the title and preserve the new migration gate.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Forge
   - Status: ready/local
 
@@ -59,8 +59,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-roles.trace.md](001-roles.trace.md)
-  - Value: MebmDdJcwR8b3sk8nX867vqfnyBt-CjeQG4FR-NeSwQ
+  - Value: s3kJAR9udjPl1JR6gMPJ0o9bSBSey9ld8YfwaojDnbo
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: BReCyNU1IGPllh8Pemq2PICRctBu2AoTrWAILIMC5F0
+  - Value: Q4yLzSKlQHi1CYqNhoAxepP2I9Qj55GO1_h9W7WEKBE

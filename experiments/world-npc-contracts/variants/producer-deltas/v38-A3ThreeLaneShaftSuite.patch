@@ -1,0 +1,502 @@
+diff --git a/before/A3ThreeLaneShaftSuite.java b/after/A3ThreeLaneShaftSuite.java
+index 7373b0d..026f952 100644
+--- a/before/A3ThreeLaneShaftSuite.java
++++ b/after/A3ThreeLaneShaftSuite.java
+@@ -57,7 +57,7 @@ import java.util.UUID;
+  * shaft remains physically continuous and intermediate floors are sealed.
+  */
+ final class A3ThreeLaneShaftSuite {
+-    static final String SUITE="A3_G2_SHARED_3LANE_SHAFT_V40";
++    static final String SUITE="A3_G2_SHARED_3LANE_SHAFT_V38";
+     static final String[] CASES={
+         "TL0_two_physical_cars_opposite_shared_shaft",
+         "TL1_common_midfloor_dock_serialize_and_retire",
+@@ -77,12 +77,7 @@ final class A3ThreeLaneShaftSuite {
+         "PX15_express_two_empty_cars_seven_floors",
+         "PX16_express_foreign_block_denial",
+         "PX17_express_real_f0_f15_two_loaded_cars_no_mid_stops",
+-        "PX18_express_uncommissioned_f1_door_denial",
+-        "PX19_service_one_rider_staged_exit_validation",
+-        "PX20_express_three_riders_staged_exit_validation",
+-        "PX21_express_three_riders_downstairs_staged_exit",
+-        "PX22_standard_two_riders_one_car_outbound_exit",
+-        "PX23_express_six_riders_three_cars_seven_floors"
++        "PX18_express_uncommissioned_f1_door_denial"
+     };
+     static final int UP=0, DOWN=4, DOCK=8, CAR_D=4, CAR_H=5;
+     /** Strict PoC LiftCabinProfile geometry; never infer gameplay seats from physical hitbox cells. */
+@@ -99,8 +94,7 @@ final class A3ThreeLaneShaftSuite {
+         }
+     }
+     private Profile profile=Profile.STANDARD;
+-    private Profile selectedProfile(){return test==10||test==19?Profile.SERVICE:
+-        test==22?Profile.STANDARD:test>=12?Profile.EXPRESS:Profile.STANDARD;}
++    private Profile selectedProfile(){return test==10?Profile.SERVICE:test>=12?Profile.EXPRESS:Profile.STANDARD;}
+     private int carWidth(){return profile.movingWidth;}
+     private int doorCount(){return profile.stationLeaves;}
+     private int maxWallX(){return 9+carWidth();}
+@@ -110,14 +104,6 @@ final class A3ThreeLaneShaftSuite {
+      * cabin. The door corridor (x=9/10,z=14-16) stays free for next alighters. */
+     private static final int[][] PARKING={{7,17},{12,17},{9,18},{13,18},{7,18},{10,18}};
+     private static final int MAX_VERTICAL_YIELD_TICKS=110;
+-    private static final int BOARDING_RECOVERY_TICKS=250;
+-    private static final int EXIT_CLEAR_TICKS=160,EXIT_PARK_TICKS=205;
+-    /** Fallback uses *vanilla Path nodes*, with small real collision-resolved
+-     * SELF moves. No setPos, no noclip, no teleport, no damage masking.
+-     * It is only enabled after several demonstrable Brain-owned route losses. */
+-    private static final int FALLBACK_AFTER_REASSERTS=3;
+-    private static final int CONTROLLED_MAX_STALL_TICKS=34;
+-    private static final double CONTROLLED_WALK_STEP=0.105;
+     /** The disposable fixture writes ONLY its own ledger cells. No indirect
+      * neighbor destruction/drops when cabin bricks move or doors change.
+      * Normal production block updates are a separate future design question. */
+@@ -143,7 +129,6 @@ final class A3ThreeLaneShaftSuite {
+     private int dockWaits, crossingWaits, verticalYieldTicks,collisionDenials,foreignDenials,healthChecks,damage,boarded,exited,retired;
+     private int profileChecks,profileFails,doorDenials,cleanupConflicts;
+     private int unexpectedItems,unexpectedItemStacks,scopedItemsCleared,routeReassertions;
+-    private int controlledFallbacks,controlledFallbackSteps,controlledBlockedTicks,controlledRouteFailures;
+     private final Set<UUID> baselineDrops=new HashSet<>();
+     private final Set<UUID> seenNewDrops=new HashSet<>();
+     private boolean started,done,ioError,foreignInjected;
+@@ -155,17 +140,12 @@ final class A3ThreeLaneShaftSuite {
+     private static final class Ticket {
+         final int id,carId,startFloor,endFloor,seatIndex;
+         UUID entity;
+-        BlockPos seat,boardingApproach,exitApproach,exitGoal;
++        BlockPos seat,exitGoal;
+         int boardTick=-1,exitTick=-1;
+         float health;
+-        boolean boarded,exited,routeStarted,exitRouteStarted,boardingViaApproach,boardingApproachDone,exitCleared;
+-        int routeRetries,exitRouteRetries,exitLastProgressTick,exitStageTick=-1;
++        boolean boarded,exited,routeStarted,exitRouteStarted;
++        int routeRetries,exitRouteRetries,exitLastProgressTick;
+         double bestExitDistance=Double.POSITIVE_INFINITY;
+-        final List<Vec3> controlledNodes=new ArrayList<>();
+-        int controlledNodeIndex,controlledStallTicks;
+-        boolean controlledActive;
+-        String controlledAction="none";
+-        double controlledPreviousDistance=Double.POSITIVE_INFINITY;
+         Ticket(int id,int carId,int startFloor,int endFloor,int seatIndex){
+             this.id=id;this.carId=carId;this.startFloor=startFloor;this.endFloor=endFloor;this.seatIndex=seatIndex;
+         }
+@@ -397,7 +377,7 @@ final class A3ThreeLaneShaftSuite {
+         return true;
+     }
+     private int maxFloor(){return test==17||test==18?15:
+-        test==3||test==4||test==9||test==14||test==15||test==23?6:2;}
++        test==3||test==4||test==9||test==14||test==15?6:2;}
+     /** Physical span != serviceable landings. The small EXPRESS rigs use
+      * 0/2 or 0/3/6 only to regression-test navigation on a compact fixture.
+      * PX17/PX18 separately use the historical SimTower reference F0/F15,
+@@ -408,7 +388,7 @@ final class A3ThreeLaneShaftSuite {
+             for(int f=0;f<=maxFloor();f++)all.add(f);
+             return all;
+         }
+-        if(test==14||test==15||test==23)return Set.of(0,3,6);
++        if(test==14||test==15)return Set.of(0,3,6);
+         if(test==17||test==18)return Set.of(0,15);
+         return Set.of(0,2);
+     }
+@@ -494,9 +474,7 @@ final class A3ThreeLaneShaftSuite {
+     private void ticket(Car c,int count){
+         for(int i=0;i<count;i++){
+             Ticket t=new Ticket(passengers.size(),c.id,c.startFloor,c.endFloor,i);
+-            t.seat=at(9+i,deck(c.startFloor)+1,10); // whole hitbox, no teleport
+-            t.boardingApproach=at(9+i,deck(c.startFloor)+1,15); // same physical door column
+-            t.exitApproach=at(9+i,deck(c.endFloor)+1,16); // straight through door before lateral parking
++            t.seat=at(9+i,deck(c.startFloor)+1,10); // Whole hitbox must be inside deck, clear of door Z13
+             // Final landing parking position is allocated across ALL cars
+             // after buildCases(), preventing same-floor passenger congestion.
+             t.exitGoal=null;
+@@ -522,20 +500,13 @@ final class A3ThreeLaneShaftSuite {
+             case 16 -> {cars.add(new Car(0,0,2));cars.add(new Car(1,2,0));}
+             case 17 -> {cars.add(new Car(0,0,15));cars.add(new Car(1,15,0));}
+             case 18 -> cars.add(new Car(0,0,15));
+-            case 19,20 -> cars.add(new Car(0,0,2));
+-            case 21 -> cars.add(new Car(0,2,0));
+-            case 22 -> cars.add(new Car(0,0,2));
+-            case 23 -> {cars.add(new Car(0,0,6));cars.add(new Car(1,3,0));cars.add(new Car(2,6,3));}
+             default -> throw new IllegalStateException("case");
+         }
+         if(test==0||test==1||test==3||test==4)for(Car c:cars)ticket(c,1);
+         if(test==2){ticket(cars.get(0),2);ticket(cars.get(1),1);}
+         if(test==8||test==9)for(Car c:cars)ticket(c,2);
+         if(test==10||test==11||test==12)ticket(cars.get(0),1);
+-        if(test==13||test==20||test==21)ticket(cars.get(0),3);
+-        if(test==22)ticket(cars.get(0),2);
+-        if(test==23)for(Car c:cars)ticket(c,2);
+-        if(test==19)ticket(cars.get(0),1);
++        if(test==13)ticket(cars.get(0),3);
+         if(test==14||test==17)for(Car c:cars)ticket(c,1);
+         // Reject invalid stop assignments BEFORE any test blocks are written.
+         for(Car c:cars)if(!commissioned(c.startFloor)||!commissioned(c.endFloor))
+@@ -583,110 +554,6 @@ final class A3ThreeLaneShaftSuite {
+         }
+         return true;
+     }
+-    /** Transfer route authority only after repeated vanilla Brain path loss.
+-     * Use the FULL path that vanilla has calculated, not a fabricated straight
+-     * line through walls or across uncommissioned station doors. */
+-    private boolean startControlledRoute(Ticket t,Villager v,BlockPos target,String action){
+-        if(t.controlledActive)return true;
+-        Path path=v.getNavigation().createPath(target,0);
+-        if(path==null||!path.canReach()||path.getNodeCount()<1){
+-            log("controlled_route_denied","ticket",Integer.toString(t.id),"action",action,
+-                "reason","NO_VANILLA_PATH","target",target.toShortString());return false;
+-        }
+-        List<Vec3> nodes=new ArrayList<>();
+-        int maxNodes=160;
+-        if(path.getNodeCount()>maxNodes){
+-            log("controlled_route_denied","ticket",Integer.toString(t.id),"action",action,
+-                "reason","PATH_TOO_LONG","nodes",Integer.toString(path.getNodeCount()));return false;
+-        }
+-        for(int i=0;i<path.getNodeCount();i++){
+-            var n=path.getNode(i);
+-            // Stay on the *real existing* station/deck, and strictly inside
+-            // the fixture; a path outside this envelope is not safe to follow.
+-            if(n.x<at(6,0,0).getX()||n.x>at(14,0,0).getX()||
+-                n.z<at(0,0,9).getZ()||n.z>at(0,0,18).getZ()||
+-                n.y!=target.getY()){
+-                log("controlled_route_denied","ticket",Integer.toString(t.id),"action",action,
+-                    "reason","PATH_OUT_OF_SAFE_ENVELOPE","index",Integer.toString(i),
+-                    "node",n.x+","+n.y+","+n.z);return false;
+-            }
+-            nodes.add(new Vec3(n.x+.5,n.y,n.z+.5));
+-        }
+-        nodes.add(new Vec3(target.getX()+.5,target.getY(),target.getZ()+.5));
+-        if(nodes.isEmpty())return false;
+-        // Brain AI was competing with externally issued PathNavigation.moveTo.
+-        // Keep the villager as a real vulnerable, colliding entity.
+-        v.getNavigation().stop();v.setNoAi(true);v.setNoGravity(false);
+-        t.controlledNodes.clear();t.controlledNodes.addAll(nodes);
+-        t.controlledNodeIndex=0;t.controlledStallTicks=0;t.controlledActive=true;
+-        t.controlledAction=action;t.controlledPreviousDistance=Double.POSITIVE_INFINITY;
+-        controlledFallbacks++;
+-        log("controlled_route_started","ticket",Integer.toString(t.id),"action",action,
+-            "target",target.toShortString(),"nodes",Integer.toString(nodes.size()),
+-            "start_pose",xyz(v),"movement","VANILLA_PATH_PHYSICAL_MOVE_NO_TELEPORT");
+-        return true;
+-    }
+-    /** Called before the cabin controller each tick. Collisions are resolved
+-     * by the actual Entity.move engine; a blocked segment fails closed. */
+-    private boolean tickControlledRoute(Ticket t){
+-        if(!t.controlledActive)return true;
+-        Villager v=rider(t);
+-        if(v==null||!v.isAlive()){
+-            log("controlled_route_failed","ticket",Integer.toString(t.id),"reason","ENTITY_MISSING");
+-            controlledRouteFailures++;finish("CONTROLLED_ROUTE_ENTITY_MISSING");return false;
+-        }
+-        if(t.controlledNodeIndex>=t.controlledNodes.size()){
+-            t.controlledActive=false;
+-            log("controlled_route_waypoints_complete","ticket",Integer.toString(t.id),
+-                "action",t.controlledAction,"pose",xyz(v));return true;
+-        }
+-        Vec3 target=t.controlledNodes.get(t.controlledNodeIndex);
+-        double dx=target.x()-v.getX(),dz=target.z()-v.getZ();
+-        double distance=Math.hypot(dx,dz);
+-        if(Math.abs(target.y()-v.getY())>.35){
+-            log("controlled_route_failed","ticket",Integer.toString(t.id),"reason","HEIGHT_MISMATCH",
+-                "target_y",f(target.y()),"feet_y",f(v.getY()));
+-            controlledRouteFailures++;finish("CONTROLLED_ROUTE_UNSAFE_HEIGHT");return false;
+-        }
+-        if(distance<.27){
+-            t.controlledNodeIndex++;t.controlledStallTicks=0;
+-            if(t.controlledNodeIndex>=t.controlledNodes.size()){
+-                t.controlledActive=false;
+-                log("controlled_route_waypoints_complete","ticket",Integer.toString(t.id),
+-                    "action",t.controlledAction,"pose",xyz(v));
+-            }
+-            return true;
+-        }
+-        double amount=Math.min(CONTROLLED_WALK_STEP,distance);
+-        double beforeX=v.getX(),beforeY=v.getY(),beforeZ=v.getZ();
+-        // The physical entity remains attackable/colliding; only Brain route
+-        // takeover is disabled. No teleport and no forced block alteration.
+-        v.move(MoverType.SELF,new Vec3(dx/distance*amount,0,dz/distance*amount));
+-        double moved=Math.hypot(v.getX()-beforeX,v.getZ()-beforeZ);
+-        double vertical=Math.abs(v.getY()-beforeY);
+-        if(vertical>.2){
+-            log("controlled_route_failed","ticket",Integer.toString(t.id),"reason","UNEXPECTED_VERTICAL_MOVE",
+-                "delta_y",f(v.getY()-beforeY));
+-            controlledRouteFailures++;finish("CONTROLLED_ROUTE_UNSAFE_VERTICAL_MOVE");return false;
+-        }
+-        if(moved<.015){t.controlledStallTicks++;controlledBlockedTicks++;}
+-        else {t.controlledStallTicks=0;controlledFallbackSteps++;}
+-        if(ticks%10==0)log("controlled_route_tick","ticket",Integer.toString(t.id),
+-            "action",t.controlledAction,"waypoint",Integer.toString(t.controlledNodeIndex),
+-            "distance",f(distance),"moved",f(moved),"pose",xyz(v),
+-            "stalled",Integer.toString(t.controlledStallTicks));
+-        if(t.controlledStallTicks>CONTROLLED_MAX_STALL_TICKS){
+-            log("controlled_route_failed","ticket",Integer.toString(t.id),
+-                "reason","PHYSICAL_COLLISION_OR_NO_PROGRESS","pose",xyz(v),
+-                "target",f(target.x())+","+f(target.y())+","+f(target.z()));
+-            controlledRouteFailures++;finish("CONTROLLED_ROUTE_PHYSICAL_BLOCKED");return false;
+-        }
+-        return true;
+-    }
+-    private void stopControlledRoute(Ticket t){
+-        t.controlledActive=false;t.controlledNodes.clear();
+-        t.controlledNodeIndex=0;t.controlledStallTicks=0;
+-    }
+     /** A verified exit means that the villager's WHOLE BODY has crossed the
+      * door plane onto the fixed landing, and is parked near its UNIQUE slot.
+      * A vanilla path may stop slightly short of a block center; requiring the
+@@ -700,24 +567,6 @@ final class A3ThreeLaneShaftSuite {
+             Math.hypot(v.getX()-t.exitGoal.getX()-.5,
+                        v.getZ()-t.exitGoal.getZ()-.5)<1.13;
+     }
+-    /** Full-body clearance beyond the doorway, independent of parking. */
+-    private boolean bodyPastDoor(Car c,Villager v){
+-        if(v==null)return false;
+-        AABB b=v.getBoundingBox();
+-        return Math.abs(v.getY()-worldFeetY(c))<.34&&
+-            b.minX>at(6,0,0).getX()+.03&&b.maxX<at(14,0,0).getX()-.03&&
+-            b.minZ>at(0,0,15).getZ()+.12&&b.maxZ<at(0,0,19).getZ()-.04;
+-    }
+-    private boolean reachedDoorApproach(Ticket t,Villager v){
+-        return v!=null&&Math.abs(v.getY()-t.boardingApproach.getY())<.34&&
+-            Math.hypot(v.getX()-t.boardingApproach.getX()-.5,
+-                       v.getZ()-t.boardingApproach.getZ()-.5)<.90;
+-    }
+-    private boolean reachedExitApproach(Car c,Ticket t,Villager v){
+-        return bodyPastDoor(c,v)&&
+-            Math.hypot(v.getX()-t.exitApproach.getX()-.5,
+-                       v.getZ()-t.exitApproach.getZ()-.5)<.98;
+-    }
+     private double exitDistance(Ticket t,Villager v){
+         return Math.hypot(v.getX()-t.exitGoal.getX()-.5,
+                           v.getZ()-t.exitGoal.getZ()-.5);
+@@ -768,59 +617,31 @@ final class A3ThreeLaneShaftSuite {
+                 if(v==null){finish("BOARD_ACTOR_MISSING");return;}
+                 if(!t.routeStarted){
+                     v.setNoAi(false);v.setNoGravity(false);
+-                    BlockPos target=t.boardingViaApproach&&!t.boardingApproachDone?t.boardingApproach:t.seat;
+-                    if(travel(v,target,t,t.boardingViaApproach&&!t.boardingApproachDone?
+-                            "BOARD_DOOR_APPROACH":"BOARD"))t.routeStarted=true;
+-                    else if(ticks-c.phaseTick>85)finish("BOARD_ROUTE_NOT_GRANTED");
+-                }else if(t.boardingViaApproach&&!t.boardingApproachDone&&
+-                        reachedDoorApproach(t,v)){
+-                    stopControlledRoute(t);
+-                    t.boardingApproachDone=true;t.routeStarted=false;
+-                    v.getNavigation().stop();
+-                    log("boarding_door_approach_verified","ticket",Integer.toString(t.id),
+-                        "pose",xyz(v),"approach",t.boardingApproach.toShortString());
+-                }else if((!t.boardingViaApproach||t.boardingApproachDone)&&contains(c,v)&&
++                    if(travel(v,t.seat,t,"BOARD"))t.routeStarted=true;
++                    else if(ticks-c.phaseTick>75)finish("BOARD_ROUTE_NOT_GRANTED");
++                }else if(contains(c,v)&&
+                     v.getBoundingBox().maxZ<door(currentFloor,0).getZ()-.03&&
+                     Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))<1.32){
+                     logBoardingClearance(c,t,v,"BOARD_CONFIRMED");
+-                    stopControlledRoute(t);
+                     t.boarded=true;t.boardTick=ticks;boarded++;v.getNavigation().stop();v.setNoAi(true);
+                     log("boarding_verified","ticket",Integer.toString(t.id),"car",Integer.toString(c.id),"pose",xyz(v),
+-                        "body_inside","true","seat_delta",f(Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))));
+-                    c.boardingIndex++;c.phaseTick=ticks;
+-                }else if(ticks-c.phaseTick>BOARDING_RECOVERY_TICKS){
++                        "body_inside","true","seat_delta",f(Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))));c.boardingIndex++;c.phaseTick=ticks;
++                }else if(ticks-c.phaseTick>130){
+                     logBoardingClearance(c,t,v,"TIMEOUT");
+                     log("boarding_timeout_diagnostic","ticket",Integer.toString(t.id),"body_inside",Boolean.toString(contains(c,v)),
+                         "pose",xyz(v),"seat",t.seat.toShortString(),"navigation_done",Boolean.toString(v.getNavigation().isDone()),
+-                        "door_states",doorStates(currentFloor),"retries",Integer.toString(t.routeRetries),
+-                        "approach_enabled",Boolean.toString(t.boardingViaApproach),
+-                        "approach_reached",Boolean.toString(t.boardingApproachDone));
++                        "door_states",doorStates(currentFloor),"retries",Integer.toString(t.routeRetries));
+                     finish("BOARD_PATH_LOST_OR_TIMEOUT");
+                 }else if(ticks%30==0&&Math.hypot(v.getX()-(t.seat.getX()+.5),
+                     v.getZ()-(t.seat.getZ()+.5))<1.5){
+                     logBoardingClearance(c,t,v,"NEAR_SEAT");
+-                }else if(!t.controlledActive&&ticks%18==0&&t.routeRetries<8&&
++                }else if(ticks%18==0&&t.routeRetries<6&&
+                         (v.getNavigation().isDone()||Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))>3.4)){
+                     t.routeRetries++;routeReassertions++;
+-                    // Villager brain can replace external path. If repeated
+-                    // attempts fail, approach through the correct door column
+-                    // and then resume the seat route; no teleportation.
+-                    if(t.routeRetries==3&&!t.boardingApproachDone){
+-                        t.boardingViaApproach=true;
+-                        log("boarding_approach_recovery_enabled","ticket",Integer.toString(t.id),
+-                            "pose",xyz(v),"waypoint",t.boardingApproach.toShortString());
+-                    }
+-                    BlockPos target=t.boardingViaApproach&&!t.boardingApproachDone?t.boardingApproach:t.seat;
+-                    log("route_authority_reassert","ticket",Integer.toString(t.id),
+-                        "attempt",Integer.toString(t.routeRetries),"pose",xyz(v),
+-                        "action",t.boardingViaApproach&&!t.boardingApproachDone?"DOOR_APPROACH":"SEAT");
+-                    if(t.routeRetries>=FALLBACK_AFTER_REASSERTS&&
+-                        (t.boardingApproachDone||t.boardingViaApproach)){
+-                        if(!startControlledRoute(t,v,target,
+-                            t.boardingApproachDone?"BOARD_SEAT":"BOARD_APPROACH"))
+-                            travel(v,target,t,"BOARD_FALLBACK_DENIED_REASSERT");
+-                    }else travel(v,target,t,t.boardingViaApproach&&!t.boardingApproachDone?
+-                        "BOARD_APPROACH_REASSERT":"BOARD_REASSERT");
++                    // The villager brain may replace an externally granted path.
++                    // A new navigation grant is explicit/logged; no teleport.
++                    log("route_authority_reassert","ticket",Integer.toString(t.id),"attempt",Integer.toString(t.routeRetries),"pose",xyz(v));
++                    travel(v,t.seat,t,"BOARD_REASSERT");
+                 }
+             }
+             case CLOSE_START -> {
+@@ -880,101 +701,45 @@ final class A3ThreeLaneShaftSuite {
+             case WAIT_EXIT -> {
+                 if(!doorOpen(c.endFloor,true)){if(ticks-c.phaseTick>50)finish("DEST_DOOR_FAILED");return;}
+                 if(c.exitIndex>=c.riders.size()){mode(c,Mode.RETIRE,"ALL_ALIGHT_CONFIRMED");return;}
++                // Unload passenger closest to front first to avoid crowding.
+                 Ticket t=c.riders.get(c.riders.size()-c.exitIndex-1);
+                 Villager v=rider(t);
+                 if(v==null){finish("EXIT_ACTOR_MISSING");return;}
+-                if(t.exitStageTick<0)t.exitStageTick=ticks;
+-                // STAGE 1: move straight forward and clear the ENTIRE door
+-                // before turning sideways. Position only counts after AABB.
+-                if(!t.exitCleared){
+-                    if(!t.exitRouteStarted){
+-                        v.setNoGravity(false);v.setNoAi(false);
+-                        if(travel(v,t.exitApproach,t,"EXIT_CLEAR_DOOR")){
+-                            t.exitRouteStarted=true;t.exitLastProgressTick=ticks;
+-                            t.bestExitDistance=Math.hypot(v.getX()-t.exitApproach.getX()-.5,
+-                                v.getZ()-t.exitApproach.getZ()-.5);
+-                        }else if(ticks-t.exitStageTick>60)finish("EXIT_CLEAR_ROUTE_NOT_GRANTED");
+-                    }else if(reachedExitApproach(c,t,v)){
+-                        stopControlledRoute(t);
+-                        t.exitCleared=true;t.exitRouteStarted=false;
+-                        v.getNavigation().stop();t.exitRouteRetries=0;t.exitStageTick=ticks;
+-                        t.bestExitDistance=Double.POSITIVE_INFINITY;
+-                        log("physical_door_clearance_verified","ticket",Integer.toString(t.id),
+-                            "pose",xyz(v),"approach",t.exitApproach.toShortString(),
+-                            "whole_body_past_door","true");
+-                    }else{
+-                        double dist=Math.hypot(v.getX()-t.exitApproach.getX()-.5,
+-                            v.getZ()-t.exitApproach.getZ()-.5);
+-                        if(dist<t.bestExitDistance-.12){t.bestExitDistance=dist;t.exitLastProgressTick=ticks;}
+-                        if(!t.controlledActive&&ticks%18==0&&t.exitRouteRetries<6&&
+-                            (v.getNavigation().isDone()||ticks-t.exitLastProgressTick>25)){
+-                            t.exitRouteRetries++;routeReassertions++;
+-                            log("exit_clear_route_reassert","ticket",Integer.toString(t.id),
+-                                "attempt",Integer.toString(t.exitRouteRetries),"distance",f(dist),
+-                                "pose",xyz(v));
+-                            if(t.exitRouteRetries>=FALLBACK_AFTER_REASSERTS&&
+-                                startControlledRoute(t,v,t.exitApproach,"EXIT_CLEAR"))t.exitLastProgressTick=ticks;
+-                            else if(travel(v,t.exitApproach,t,"EXIT_CLEAR_REASSERT"))t.exitLastProgressTick=ticks;
+-                        }
+-                        if(ticks%20==0)log("exit_clearance_probe","ticket",Integer.toString(t.id),
+-                            "stage","CLEAR_DOOR","pose",xyz(v),
+-                            "approach",t.exitApproach.toShortString(),"distance",f(dist),
+-                            "whole_body_past_door",Boolean.toString(bodyPastDoor(c,v)),
+-                            "reassertions",Integer.toString(t.exitRouteRetries));
+-                        if(ticks-t.exitStageTick>EXIT_CLEAR_TICKS){
+-                            log("exit_timeout_diagnostic","ticket",Integer.toString(t.id),
+-                                "stage","CLEAR_DOOR","pose",xyz(v),
+-                                "approach",t.exitApproach.toShortString(),"distance",f(dist),
+-                                "reassertions",Integer.toString(t.exitRouteRetries));
+-                            finish("EXIT_CLEAR_DOOR_TIMEOUT");
+-                        }
+-                    }
+-                    return;
+-                }
+-                // STAGE 2: walk laterally to this passenger's globally unique
+-                // floor parking reservation; finish only with physical proof.
+                 if(!t.exitRouteStarted){
+-                    // Controlled fallback may have paused Villager Brain during
+-                    // EXIT_CLEAR. Restore ordinary vanilla movement first.
+-                    v.setNoAi(false);v.setNoGravity(false);
+-                    if(travel(v,t.exitGoal,t,"EXIT_PARK")){
++                    v.setNoGravity(false);v.setNoAi(false);
++                    if(travel(v,t.exitGoal,t,"EXIT")){
+                         t.exitRouteStarted=true;t.exitLastProgressTick=ticks;
+                         t.bestExitDistance=exitDistance(t,v);
+-                    }else if(ticks-t.exitStageTick>65)finish("EXIT_PARK_ROUTE_NOT_GRANTED");
++                    }else if(ticks-c.phaseTick>70)finish("EXIT_ROUTE_NOT_GRANTED");
+                 }else if(safelyParked(c,t,v)){
+-                    stopControlledRoute(t);
+                     t.exited=true;t.exitTick=ticks;exited++;v.getNavigation().stop();v.setNoAi(true);
+                     log("alighting_verified","ticket",Integer.toString(t.id),"car",Integer.toString(c.id),
+                         "pose",xyz(v),"parking",t.exitGoal.toShortString(),
+-                        "staged_clearance","true","whole_body_clear","true",
+-                        "trip_ticks",Integer.toString(t.exitTick-t.boardTick));
++                        "whole_body_clear","true","trip_ticks",Integer.toString(t.exitTick-t.boardTick));
+                     c.exitIndex++;c.phaseTick=ticks;
+                 }else{
+                     double dist=exitDistance(t,v);
+                     if(dist<t.bestExitDistance-.12){t.bestExitDistance=dist;t.exitLastProgressTick=ticks;}
+-                    if(!t.controlledActive&&ticks%18==0&&t.exitRouteRetries<8&&
++                    if(ticks%18==0&&t.exitRouteRetries<8&&
+                         (v.getNavigation().isDone()||ticks-t.exitLastProgressTick>24)){
+                         t.exitRouteRetries++;routeReassertions++;
+                         log("exit_route_reassert","ticket",Integer.toString(t.id),
+-                            "stage","PARK","attempt",Integer.toString(t.exitRouteRetries),
+-                            "distance",f(dist),"nav_done",Boolean.toString(v.getNavigation().isDone()),
+-                            "pose",xyz(v));
+-                        if(t.exitRouteRetries>=FALLBACK_AFTER_REASSERTS&&
+-                            startControlledRoute(t,v,t.exitGoal,"EXIT_PARK"))t.exitLastProgressTick=ticks;
+-                        else if(travel(v,t.exitGoal,t,"EXIT_PARK_REASSERT"))t.exitLastProgressTick=ticks;
++                            "attempt",Integer.toString(t.exitRouteRetries),"distance",f(dist),
++                            "nav_done",Boolean.toString(v.getNavigation().isDone()),"pose",xyz(v));
++                        if(travel(v,t.exitGoal,t,"EXIT_REASSERT"))t.exitLastProgressTick=ticks;
+                     }
+                     if(ticks%20==0)log("exit_clearance_probe","ticket",Integer.toString(t.id),
+-                        "stage","PARK","pose",xyz(v),"parking",t.exitGoal.toShortString(),
++                        "pose",xyz(v),"parking",t.exitGoal.toShortString(),
+                         "distance",f(dist),"whole_body_parked",Boolean.toString(safelyParked(c,t,v)),
+                         "nav_done",Boolean.toString(v.getNavigation().isDone()),
+                         "reassertions",Integer.toString(t.exitRouteRetries));
+-                    if(ticks-t.exitStageTick>EXIT_PARK_TICKS){
++                    if(ticks-c.phaseTick>165){
+                         log("exit_timeout_diagnostic","ticket",Integer.toString(t.id),
+-                            "stage","PARK","pose",xyz(v),"parking",t.exitGoal.toShortString(),
++                            "pose",xyz(v),"parking",t.exitGoal.toShortString(),
+                             "distance",f(dist),"reassertions",Integer.toString(t.exitRouteRetries),
+                             "navigation_done",Boolean.toString(v.getNavigation().isDone()),
+                             "door_states",doorStates(c.endFloor));
+-                        finish("EXIT_PARK_TIMEOUT");
++                        finish("EXIT_PATH_LOST_OR_TIMEOUT");
+                     }
+                 }
+             }
+@@ -1065,7 +830,6 @@ final class A3ThreeLaneShaftSuite {
+         dockWaits=crossingWaits=verticalYieldTicks=collisionDenials=foreignDenials=healthChecks=damage=boarded=exited=retired=0;
+         profileChecks=profileFails=doorDenials=cleanupConflicts=0;crossingOwner=-1;arrivalReservations.clear();
+         unexpectedItems=unexpectedItemStacks=scopedItemsCleared=routeReassertions=0;
+-        controlledFallbacks=controlledFallbackSteps=controlledBlockedTicks=controlledRouteFailures=0;
+         baselineDrops.clear();seenNewDrops.clear();
+         for(ItemEntity item:level.getEntitiesOfClass(ItemEntity.class,itemArea()))baselineDrops.add(item.getUUID());
+         foreignInjected=false;foreignAt=null;started=false;buffer.setLength(0);
+@@ -1141,7 +905,6 @@ final class A3ThreeLaneShaftSuite {
+             "door_control","IRON_FIXTURE_ONLY","boarding_seat_local_z","10",
+             "body_y_comparison","ABSOLUTE_WORLD_TO_WORLD",
+             "real_world_blocks","true","strict_poc_three_lane","true",
+-            "nav_fallback","VANILLA_PATH_NODES_PLUS_COLLISION_RESOLVED_ENTITY_MOVE_AFTER_REPEATED_AI_OVERRIDE",
+             "G2_final_approval","false","no_teleport_during_travel","true");
+         flush();say(CASES[test]+" klar, observera fore start.");return true;
+     }
+@@ -1179,10 +942,6 @@ final class A3ThreeLaneShaftSuite {
+             "vertical_step_ticks_pilot",Integer.toString(stepPeriod()),
+             "health_checks",Integer.toString(healthChecks),"health_damage_events",Integer.toString(damage),
+             "retired_empty_cars",Integer.toString(retired),"route_reassertions",Integer.toString(routeReassertions),
+-            "controlled_fallbacks",Integer.toString(controlledFallbacks),
+-            "controlled_fallback_steps",Integer.toString(controlledFallbackSteps),
+-            "controlled_blocked_ticks",Integer.toString(controlledBlockedTicks),
+-            "controlled_route_failures",Integer.toString(controlledRouteFailures),
+             "unexpected_item_entities_so_far",Integer.toString(unexpectedItems),"poses",poses());
+         log("provisional_result","test",CASES[test],"status",result);flush();rest=BETWEEN;
+         say(CASES[test]+": "+result);
+@@ -1283,9 +1042,6 @@ final class A3ThreeLaneShaftSuite {
+                 "pos",xyz(v),"health",f(v.getHealth()),"boarded",Boolean.toString(t.boarded),
+                 "exited",Boolean.toString(t.exited));
+         }
+-        for(Ticket t:passengers)if(t.controlledActive){
+-            if(!tickControlledRoute(t)||rest>0)return;
+-        }
+         for(Car c:cars){tickCar(c);if(rest>0)return;}
+         if(cars.stream().allMatch(c->c.mode==Mode.FINISHED)){
+             if(++post>=POST_TICKS)finish("PASS_REAL_SHARED_SHAFT_TRIP");
+@@ -1294,8 +1050,7 @@ final class A3ThreeLaneShaftSuite {
+             "crossing_owner",Integer.toString(crossingOwner),"arrival_reservations",arrivalReservations.toString(),
+             "boardings",Integer.toString(boarded),"exits",Integer.toString(exited));
+         if(ticks>(test==17?1400:
+-            test==3||test==4||test==9||test==14||test==15||test==23?1220:
+-            test==1||test==2||test==8||test==13||test==20||test==21||test==22?1050:
+-            test==10||test==19?680:620))finish("TIMEOUT_SHARED_SHAFT");
++            test==3||test==4||test==9||test==14||test==15?900:
++            test==1||test==2||test==8||test==13?620:480))finish("TIMEOUT_SHARED_SHAFT");
+     }
+ }

@@ -1,0 +1,12 @@
+SOURCE_MATCH 133
+SAVED_HASHES 6
+TRACE {'SAVE': 1, 'START': 1, 'STEP': 181, 'STEP_DONE': 180, 'FIXTURE': 1, 'CAPACITY_PLAYER_INITIAL': 1, 'CAPACITY_READY': 22, 'CAPACITY_BODY': 21, 'CAPACITY_BLOCK': 1, 'CAPACITY_QUEUE': 1, 'WAIT_SAMPLE': 6, 'COMPLETE': 1, 'STOP': 1}
+LAST FAIL; step=180; java.lang.IllegalStateException: departure without full mixed occupancy; capacity car=Optional[Car[id=00005342-544d-3132-0000-000000000005, service=00005342-544d-3132-0000-000000000004, station=00005342-5
+NATIVE_SEAL_MARKER 96970eec-296f-448f-8d23-44e2c293d3eb;7642b720-f98d-4a2c-a6b8-f2c5fcce797a;237;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+RAW_WORLD_MATCH 1672 /1673; deliberate obstruction retained [(1041, -55, 1025, 'air', 'stone')] ; chunks [(64, 64), (64, 65), (65, 64), (65, 65), (66, 64), (66, 65)] data versions [5023]
+RAW_BODY_MATCH 21 of 21 original UUID/marker/generation, all grounded in exported region
+PLAYER_RAW 380df991-f603-344c-a090-369bad2a924a [1042.5, -60.0, 1035.5] OnGround 0 flying 0
+FRAME_ACK_MATCH 154 154 last ack ('5e17dc5f-987d-408b-b8e3-6a10aaeed735', '1', '154', 'true')
+ACTUAL_CARRIER_STEPS 0
+DOOR_LIP_BOARD_WAIT 92 observations; 15 original NPCs; total board WAIT_REPLAN 157
+NATIVE_ZI_BOARDING_RAW_AUDIT_PASS; capacity/ride/normal rejoin NOT_ACCEPTED

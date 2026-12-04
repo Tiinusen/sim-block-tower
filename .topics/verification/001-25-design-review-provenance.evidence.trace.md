@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 15:33:51
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Historical architecture review scope and conflict disposition
   - Status: ready/local
 
@@ -27,13 +27,13 @@
 ## Provenance
 
 - Known Source: A1.3/21 and A1.4/23 source reports, frozen A1.12 and current candidate artifacts.
-- Preservation Basis: Exact baseline retained; scoped extraction from the identified source ranges.
+- Preservation Basis: Scoped extraction from the identified historical source ranges; original inputs are retained temporarily during review.
 - Provenance Limits: Reported historical results or baseline code observations, not a new native execution. Numerical checks do not constitute product acceptance.
 
 ## Evidence Material
 
 - baseline-material
-  - Material: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip).
+  - Material: `I0.18zk` historical baseline (provenance only).
   - Material Kind: Source-bound technical evidence and limitations.
   - Description: Scope and observations follow.
     - A1.3 23 product-family rows were a family index, not clause signoff. A1.4 reviewed 23 chapter owners,112 structural headings,26 flows,14 original failure windows plus F0–F9,12 modeled interlocks, and reproduced four I0 v0.1 RED cases. Its then NO GO concerned incomplete contract adoption, not a present prohibition on production after A1.12. Preserve distinction between design readiness and physical release acceptance. A1.12 and current verified implementation are later authority; current migration acceptance is a different gate.
@@ -43,7 +43,7 @@
 
 ## Preservation And Fidelity
 
-- Preservation State: Original source, evidence and reference indexes retained in frozen baseline.
+- Preservation State: Inherited source observations are preserved in this artifact; original archives are temporary migration review inputs, not repository dependencies.
 - Fidelity Notes: Keep implementation, test scope, normative rules and open gaps separate. Original historical status is not rewritten.
 - Known Losses: Detailed trace, exact fixture setup and full code remain in the original material; no new native experiment here.
 
@@ -55,8 +55,8 @@
 
 ## References
 
-- [21-SLUTGRINDAR-OCH-KRAVSPARBARHET.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/21-SLUTGRINDAR-OCH-KRAVSPARBARHET.md`, lines 1–54.
-- [23-A1.4-KRAV-HELSPEL-OCH-MOTSAGELSER.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/23-A1.4-KRAV-HELSPEL-OCH-MOTSAGELSER.md`, lines 1–58.
+- `21-SLUTGRINDAR-OCH-KRAVSPARBARHET.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/21-SLUTGRINDAR-OCH-KRAVSPARBARHET.md`, lines 1–54.
+- `23-A1.4-KRAV-HELSPEL-OCH-MOTSAGELSER.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/23-A1.4-KRAV-HELSPEL-OCH-MOTSAGELSER.md`, lines 1–58.
 
 ---
 
@@ -64,8 +64,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: gsl6VjbVfUVOmqKw7sjsE-ja70FOP35EiNnJrMKQjrY
+  - Value: 7IhiPdl4ZGJqlSoP55Ln_r3JC3k30yDz6SrySMmJ_nQ

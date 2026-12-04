@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:11:22
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Physical pursuit and intertower handover
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Physical pursuit and intertower handover
 
 - Follow observed fleeing player on actual paths, stairs, lifts, outdoors normal terrain/elevation with vanilla local path, last known target and bounded replan. No omniscient target or intertower teleport shortcut. Same queue and boarding, capacity and stops; may share cabin with target, but lift domain owns safe motion and security cannot arrest or fire during queue/boarding/fare/exit; resume after safe exit. Full cabin can lose trail. This intentionally differs from original exterior emergency-stairs-only guards.
@@ -40,11 +40,11 @@ Shared trip/queue owner, no duplicate pursuit movement. Actual handover and boun
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 777–796.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 777–796.
 
 ---
 
@@ -52,8 +52,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-security.trace.md](001-security.trace.md)
-  - Value: EWk5LfH-aKtsxP_dZLCTvV8v-j0r7216u5INNCkYAAM
+  - Value: 0vBXp1rf7McHNa0R90wSuuBoCJF2_xp4_-DiILbK2lc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: xqSc3FQr3HSEr0MwMeT0m8DP73zk59Svy1q1d3e5zyY
+  - Value: d_ApIn5FST0fcxPjE2ma2qmbPziOnSm0fabSJchJtSk

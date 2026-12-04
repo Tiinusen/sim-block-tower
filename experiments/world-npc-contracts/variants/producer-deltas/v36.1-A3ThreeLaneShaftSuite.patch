@@ -1,0 +1,301 @@
+diff --git a/before/A3ThreeLaneShaftSuite.java b/after/A3ThreeLaneShaftSuite.java
+index e52acde..b9c9e1b 100644
+--- a/before/A3ThreeLaneShaftSuite.java
++++ b/after/A3ThreeLaneShaftSuite.java
+@@ -12,6 +12,8 @@ import net.minecraft.world.entity.Mob;
+ import net.minecraft.world.entity.MoverType;
+ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+ import net.minecraft.world.entity.npc.villager.Villager;
++import net.minecraft.world.entity.item.ItemEntity;
++import net.minecraft.world.level.block.Block;
+ import net.minecraft.world.level.block.Blocks;
+ import net.minecraft.world.level.block.DoorBlock;
+ import net.minecraft.world.level.block.state.BlockState;
+@@ -52,7 +54,7 @@ import java.util.UUID;
+  * pure profile tests; they are NOT claimed as real world travel tests.
+  */
+ final class A3ThreeLaneShaftSuite {
+-    static final String SUITE="A3_G2_SHARED_3LANE_SHAFT_V36";
++    static final String SUITE="A3_G2_SHARED_3LANE_SHAFT_V36_1";
+     static final String[] CASES={
+         "TL0_two_physical_cars_opposite_shared_shaft",
+         "TL1_common_midfloor_dock_serialize_and_retire",
+@@ -65,6 +67,10 @@ final class A3ThreeLaneShaftSuite {
+     };
+     static final int UP=0, DOWN=4, DOCK=8, CAR_W=2, CAR_D=4, CAR_H=5;
+     private static final int FIRST_PAUSE=100, BETWEEN=20, MAX_TICKS=1050, STEP_TICKS=3, POST_TICKS=40;
++    /** The disposable fixture writes ONLY its own ledger cells. No indirect
++     * neighbor destruction/drops when cabin bricks move or doors change.
++     * Normal production block updates are a separate future design question. */
++    private static final int FIXTURE_FLAGS=Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS;
+     private static final BlockState FLOOR=Blocks.IRON_BLOCK.defaultBlockState();
+     private static final BlockState ROOF=Blocks.STONE_BRICKS.defaultBlockState();
+     private static final BlockState GLASS=Blocks.GLASS.defaultBlockState();
+@@ -81,6 +87,9 @@ final class A3ThreeLaneShaftSuite {
+     private int test,pause,rest,ticks,post,lines,steps,vertSteps,horizSteps,loadedSteps,emptySteps;
+     private int dockWaits, crossingWaits, collisionDenials,foreignDenials,healthChecks,damage,boarded,exited,retired;
+     private int profileChecks,profileFails,doorDenials,cleanupConflicts;
++    private int unexpectedItems,unexpectedItemStacks,scopedItemsCleared,routeReassertions;
++    private final Set<UUID> baselineDrops=new HashSet<>();
++    private final Set<UUID> seenNewDrops=new HashSet<>();
+     private boolean started,done,ioError,foreignInjected;
+     private BlockPos foreignAt;
+     private int crossingOwner=-1;
+@@ -94,6 +103,7 @@ final class A3ThreeLaneShaftSuite {
+         int boardTick=-1,exitTick=-1;
+         float health;
+         boolean boarded,exited,routeStarted,exitRouteStarted;
++        int routeRetries;
+         Ticket(int id,int carId,int startFloor,int endFloor,int seatIndex){
+             this.id=id;this.carId=carId;this.startFloor=startFloor;this.endFloor=endFloor;this.seatIndex=seatIndex;
+         }
+@@ -168,7 +178,7 @@ final class A3ThreeLaneShaftSuite {
+         BlockState want=expected.get(p);
+         if(want==null){if(!now.isAir())return false;prior.put(p,now);}
+         else if(!now.equals(want))return false;
+-        if(!now.equals(value))level.setBlockAndUpdate(p,value);
++        if(!now.equals(value))level.setBlock(p,value,FIXTURE_FLAGS);
+         if(!level.getBlockState(p).equals(value))return false;
+         expected.put(p,value);return true;
+     }
+@@ -217,23 +227,39 @@ final class A3ThreeLaneShaftSuite {
+             Math.abs(v.getY()-(deck(0)+c.y+1))<.34;
+     }
+     private boolean fullCandidate(Car c,int nextY,int nextZ){
+-        if(collision(c,nextY,nextZ)||!worldBodyClear(c,c.y,c.z,nextY,nextZ))return false;
++        if(collision(c,nextY,nextZ)){
++            log("move_preflight_denied","car",Integer.toString(c.id),"reason","car_volume_intersects","other",poses());return false;
++        }
++        if(!worldBodyClear(c,c.y,c.z,nextY,nextZ)){
++            log("move_preflight_denied","car",Integer.toString(c.id),"reason","nonrider_entity_in_swept_volume");return false;
++        }
+         var next=shape(c,nextY,nextZ);
+         for(var e:next.entrySet()){
+-            BlockPos p=e.getKey();if(!level.hasChunkAt(p))return false;
++            BlockPos p=e.getKey();if(!level.hasChunkAt(p)){
++                log("move_preflight_denied","car",Integer.toString(c.id),"reason","unloaded_target","cell",p.toShortString());return false;
++            }
+             BlockState current=level.getBlockState(p);
+             if(c.live.containsKey(p)){
+-                if(!current.equals(c.live.get(p)))return false;
+-            }else if(!current.isAir())return false;
++                if(!current.equals(c.live.get(p))){
++                    log("move_preflight_denied","car",Integer.toString(c.id),"reason","live_cell_changed","cell",p.toShortString(),"actual",current.toString());return false;
++                }
++            }else if(!current.isAir()){
++                log("move_preflight_denied","car",Integer.toString(c.id),"reason","target_not_air","cell",p.toShortString(),"actual",current.toString());return false;
++            }
++        }
++        for(var e:c.live.entrySet())if(!level.getBlockState(e.getKey()).equals(e.getValue())){
++            log("move_preflight_denied","car",Integer.toString(c.id),"reason","source_changed","cell",e.getKey().toShortString());return false;
+         }
+-        for(var e:c.live.entrySet())if(!level.getBlockState(e.getKey()).equals(e.getValue()))return false;
+         return true;
+     }
+     private boolean step(Car c,int dy,int dz){
+         if(Math.abs(dy)+Math.abs(dz)!=1)return false;
+         int ny=c.y+dy,nz=c.z+dz;
+         if(ny<0||ny>maxFloor()*5||nz<UP||nz>DOCK)return false;
+-        if(dy!=0&&(c.z!=(dy>0?UP:DOWN)||crossingOwner>=0))return false;
++        // The crossover token protects horizontal DOCK/UP/DOWN changes only.
++        // A car already vertical in UP or DOWN must not be blocked simply
++        // because another car is crossing at a different station.
++        if(dy!=0&&c.z!=(dy>0?UP:DOWN))return false;
+         if(dz!=0&&crossingOwner!=c.id)return false;
+         if(!fullCandidate(c,ny,nz)){
+             collisionDenials++;log("physical_step_denied","car",Integer.toString(c.id),"fromY",Integer.toString(c.y),
+@@ -282,9 +308,22 @@ final class A3ThreeLaneShaftSuite {
+         }
+         return true;
+     }
++    private String doorStates(int floor){
++        StringBuilder b=new StringBuilder();
++        for(int col=0;col<2;col++){
++            BlockPos p=door(floor,col);
++            b.append(col).append(':').append(level.getBlockState(p)).append('|')
++                .append(level.getBlockState(p.above())).append('|')
++                .append("support=").append(level.getBlockState(p.below())).append(';');
++        }
++        return b.toString();
++    }
+     private boolean doorOpen(int floor,boolean open){
+         boolean current=doorMatch(floor,!open),already=doorMatch(floor,open);
+-        if(!current&&!already)return false;
++        if(!current&&!already){
++            log("door_state_mismatch","floor",Integer.toString(floor),"requested_open",Boolean.toString(open),
++                "door_states",doorStates(floor));return false;
++        }
+         if(already)return true;
+         if(!open){
+             BlockPos p=door(floor,0);
+@@ -339,6 +378,9 @@ final class A3ThreeLaneShaftSuite {
+         Villager v=new Villager(EntityTypes.VILLAGER,level);v.setPos(spawn.getX()+.5,spawn.getY(),spawn.getZ()+.5);
+         v.setCustomName(Component.literal("Lane rider "+t.id));v.addTag(entityTag);v.setPersistenceRequired();v.setNoAi(true);
+         if(!level.addFreshEntity(v))return false;
++        // Controlled station doors are operated by the lift, NOT mob AI.
++        if(v.getNavigation() instanceof net.minecraft.world.entity.ai.navigation.GroundPathNavigation g)
++            g.setCanOpenDoors(false);
+         t.entity=v.getUUID();t.health=v.getHealth();
+         log("rider_spawn","ticket",Integer.toString(t.id),"pos",xyz(v),"car",Integer.toString(t.carId));return true;
+     }
+@@ -414,12 +456,25 @@ final class A3ThreeLaneShaftSuite {
+                     v.setNoAi(false);v.setNoGravity(false);
+                     if(travel(v,t.seat,t,"BOARD"))t.routeStarted=true;
+                     else if(ticks-c.phaseTick>75)finish("BOARD_ROUTE_NOT_GRANTED");
+-                }else if(reached(v,t.seat)&&contains(c,v)&&
+-                    v.getBoundingBox().maxZ<door(currentFloor,0).getZ()-.03){
++                }else if(contains(c,v)&&
++                    v.getBoundingBox().maxZ<door(currentFloor,0).getZ()-.03&&
++                    Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))<1.32){
+                     t.boarded=true;t.boardTick=ticks;boarded++;v.getNavigation().stop();v.setNoAi(true);
+                     log("boarding_verified","ticket",Integer.toString(t.id),"car",Integer.toString(c.id),"pose",xyz(v),
+-                        "body_inside","true");c.boardingIndex++;c.phaseTick=ticks;
+-                }else if(ticks-c.phaseTick>130){finish("BOARD_PATH_LOST_OR_TIMEOUT");}
++                        "body_inside","true","seat_delta",f(Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))));c.boardingIndex++;c.phaseTick=ticks;
++                }else if(ticks-c.phaseTick>130){
++                    log("boarding_timeout_diagnostic","ticket",Integer.toString(t.id),"body_inside",Boolean.toString(contains(c,v)),
++                        "pose",xyz(v),"seat",t.seat.toShortString(),"navigation_done",Boolean.toString(v.getNavigation().isDone()),
++                        "door_states",doorStates(currentFloor),"retries",Integer.toString(t.routeRetries));
++                    finish("BOARD_PATH_LOST_OR_TIMEOUT");
++                }else if(ticks%18==0&&t.routeRetries<6&&
++                        (v.getNavigation().isDone()||Math.hypot(v.getX()-(t.seat.getX()+.5),v.getZ()-(t.seat.getZ()+.5))>3.4)){
++                    t.routeRetries++;routeReassertions++;
++                    // The villager brain may replace an externally granted path.
++                    // A new navigation grant is explicit/logged; no teleport.
++                    log("route_authority_reassert","ticket",Integer.toString(t.id),"attempt",Integer.toString(t.routeRetries),"pose",xyz(v));
++                    travel(v,t.seat,t,"BOARD_REASSERT");
++                }
+             }
+             case CLOSE_START -> {
+                 if(!doorOpen(currentFloor,false)){if(ticks-c.phaseTick>50)finish("START_DOOR_BLOCKED");return;}
+@@ -491,7 +546,7 @@ final class A3ThreeLaneShaftSuite {
+             // cabin roof would advance after a verified undock.
+             BlockPos obstacle=at(9,deck(0)+1,8);
+             if(!level.getBlockState(obstacle).isAir())return false;
+-            level.setBlockAndUpdate(obstacle,Blocks.REDSTONE_BLOCK.defaultBlockState());
++            level.setBlock(obstacle,Blocks.REDSTONE_BLOCK.defaultBlockState(),FIXTURE_FLAGS);
+             foreignAt=obstacle;foreignInjected=true;
+             // No world mutation by a failed horizontal step.
+             crossingOwner=c.id;
+@@ -524,14 +579,36 @@ final class A3ThreeLaneShaftSuite {
+         }
+         return false;
+     }
++    /** Dedicated creative fixture. Any new item is a failure, including
++     * items generated indirectly by vanilla neighbor physics. Never hide it
++     * behind a successful cleanup. The audit records every new entity first. */
++    private AABB itemArea(){
++        BlockPos min=at(5,0,0),max=at(18,44,20);
++        return new AABB(min.getX(),min.getY(),min.getZ(),max.getX(),max.getY(),max.getZ());
++    }
++    private void auditItems(String phase,boolean clearAfterLogging){
++        for(ItemEntity entity:level.getEntitiesOfClass(ItemEntity.class,itemArea())){
++            if(baselineDrops.contains(entity.getUUID()))continue;
++            if(seenNewDrops.add(entity.getUUID())){
++                unexpectedItems++;unexpectedItemStacks+=entity.getItem().getCount();
++                log("unexpected_item_spawn","phase",phase,"item",entity.getItem().toString(),
++                    "count",Integer.toString(entity.getItem().getCount()),"pos",xyz(entity));
++            }
++            if(clearAfterLogging){entity.discard();scopedItemsCleared++;}
++        }
++    }
+     private boolean setup(){
+         runId=UUID.randomUUID().toString();entityTag="a3-lanes-"+runId;
+         lines=ticks=pause=rest=post=steps=vertSteps=horizSteps=loadedSteps=emptySteps=0;
+         dockWaits=crossingWaits=collisionDenials=foreignDenials=healthChecks=damage=boarded=exited=retired=0;
+         profileChecks=profileFails=doorDenials=cleanupConflicts=0;crossingOwner=-1;arrivalReservations.clear();
++        unexpectedItems=unexpectedItemStacks=scopedItemsCleared=routeReassertions=0;
++        baselineDrops.clear();seenNewDrops.clear();
++        for(ItemEntity item:level.getEntitiesOfClass(ItemEntity.class,itemArea()))baselineDrops.add(item.getUUID());
+         foreignInjected=false;foreignAt=null;started=false;buffer.setLength(0);
+         prior.clear();expected.clear();buildCases();
+         if(!free(level,anchor))return setupFailed("arena_not_empty_or_unloaded");
++        if(!baselineDrops.isEmpty())return setupFailed("preexisting_items_in_arena");
+         // PoC: fixed X side walls; 12-deep common shaft, three 4-deep lanes.
+         for(int y=deck(0);y<=deck(maxFloor())+4;y++){
+             for(int z=1;z<=12;z++){
+@@ -582,7 +659,7 @@ final class A3ThreeLaneShaftSuite {
+     private boolean setupFailed(String reason){
+         results[test]="INCONCLUSIVE_FIXTURE_"+reason;
+         log("setup_refused","reason",reason,"case",CASES[test]);
+-        log("result","test",CASES[test],"status",results[test]);flush();rest=BETWEEN;
++        log("provisional_result","test",CASES[test],"status",results[test]);flush();rest=BETWEEN;
+         say("Fixture nekad: "+reason);return true;
+     }
+     private boolean health(){
+@@ -607,8 +684,9 @@ final class A3ThreeLaneShaftSuite {
+             "alighted",Integer.toString(exited),"docking_wait_ticks",Integer.toString(dockWaits),
+             "crossing_wait_ticks",Integer.toString(crossingWaits),"collision_denials",Integer.toString(collisionDenials),
+             "health_checks",Integer.toString(healthChecks),"health_damage_events",Integer.toString(damage),
+-            "retired_empty_cars",Integer.toString(retired),"poses",poses());
+-        log("result","test",CASES[test],"status",result);flush();rest=BETWEEN;
++            "retired_empty_cars",Integer.toString(retired),"route_reassertions",Integer.toString(routeReassertions),
++            "unexpected_item_entities_so_far",Integer.toString(unexpectedItems),"poses",poses());
++        log("provisional_result","test",CASES[test],"status",result);flush();rest=BETWEEN;
+         say(CASES[test]+": "+result);
+     }
+     private void cleanup(){
+@@ -620,7 +698,7 @@ final class A3ThreeLaneShaftSuite {
+             for(BlockPos q:List.of(p.above(),p)){
+                 BlockState prev=prior.get(q),want=expected.get(q);
+                 if(prev!=null&&want!=null&&level.getBlockState(q).equals(want)){
+-                    level.setBlockAndUpdate(q,prev);expected.put(q,prev);
++                    level.setBlock(q,prev,FIXTURE_FLAGS);expected.put(q,prev);
+                 }
+             }
+         }
+@@ -631,7 +709,7 @@ final class A3ThreeLaneShaftSuite {
+             if(want==null||base==null)continue;
+             if(level.getBlockState(p).equals(base))continue;
+             if(!level.hasChunkAt(p)||!level.getBlockState(p).equals(want)){cleanupConflicts++;continue;}
+-            level.setBlockAndUpdate(p,base);
++            level.setBlock(p,base,FIXTURE_FLAGS);
+             if(!level.getBlockState(p).equals(base))cleanupConflicts++;
+         }
+         if(foreignInjected&&foreignAt!=null){
+@@ -639,12 +717,24 @@ final class A3ThreeLaneShaftSuite {
+             boolean stays=level.getBlockState(foreignAt).is(Blocks.REDSTONE_BLOCK);
+             log("foreign_block_preserved_before_fixture_retract","preserved",Boolean.toString(stays),
+                 "pos",foreignAt.toShortString());
+-            if(stays)level.setBlockAndUpdate(foreignAt,Blocks.AIR.defaultBlockState());
++            if(stays)level.setBlock(foreignAt,Blocks.AIR.defaultBlockState(),FIXTURE_FLAGS);
+         }
++        auditItems("after_fixture_restore",true);
+         int left=0;for(BlockPos p:prior.keySet())if(!level.getBlockState(p).equals(prior.get(p)))left++;
++        if(unexpectedItems>0){
++            log("item_safety_failure","test",CASES[test],"provisional",results[test],
++                "unexpected_entities",Integer.toString(unexpectedItems),"stacks",Integer.toString(unexpectedItemStacks));
++            results[test]="FAIL_UNEXPECTED_ITEM_DROP";
++        }else if(cleanupConflicts>0||left>0){
++            log("world_restore_failure","test",CASES[test],"provisional",results[test],
++                "conflicts",Integer.toString(cleanupConflicts),"remaining_cells",Integer.toString(left));
++            results[test]="FAIL_UNRESTORED_FIXTURE_CELLS";
++        }
+         log("fixture_cleanup","test",CASES[test],"restored",Boolean.toString(left==0&&cleanupConflicts==0),
+             "remaining_cells",Integer.toString(left),"conflicts",Integer.toString(cleanupConflicts),
+-            "riders_alive_in_world","0");flush();
++            "riders_alive_in_world","0","unexpected_item_entities",Integer.toString(unexpectedItems),
++            "item_stacks",Integer.toString(unexpectedItemStacks),"scoped_new_items_removed_after_logging",Integer.toString(scopedItemsCleared));
++        log("result","test",CASES[test],"status",results[test]);flush();
+     }
+     void tick(){
+         if(done)return;
+@@ -653,7 +743,8 @@ final class A3ThreeLaneShaftSuite {
+                 runId=UUID.randomUUID().toString();
+                 log("suite_complete","tests",String.join(",",CASES),
+                     "outcomes",String.join("|",results),"correct_shared_3_lane_geometry","true",
+-                    "actual_G2_final_acceptance","false","original_BF2_BF3_BF5_not_rerun","true");
++                    "actual_G2_final_acceptance","false","doors_generate_no_items_required","true",
++                    "result_written_after_cleanup","true","original_BF2_BF3_BF5_not_rerun","true");
+                 flush();done=true;
+                 if(!ioError)try{
+                     java.nio.file.Path file=java.nio.file.Path.of("sbt-a3-evidence","events-"+runId+".jsonl");
+@@ -671,6 +762,8 @@ final class A3ThreeLaneShaftSuite {
+         ticks++;
+         if(player.level()!=level||!player.isAlive()){finish("INCONCLUSIVE_PLAYER_LEFT");return;}
+         if(test>=6){if(ticks==1&&!negative())finish("NEGATIVE_SETUP_FAILED");return;}
++        auditItems("during_scenario",false);
++        if(unexpectedItems>0){finish("FAIL_UNEXPECTED_ITEM_ENTITY");return;}
+         if(!health()){finish("HEALTH_LOSS_OR_RIDER_MISSING");return;}
+         if(ticks%10==0)for(Ticket t:passengers){Villager v=rider(t);
+             if(v!=null)log("rider_pose","ticket",Integer.toString(t.id),"tick",Integer.toString(ticks),

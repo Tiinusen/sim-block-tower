@@ -1,0 +1,87 @@
+diff --git a/before/CapacityCompositionAudit.java b/after/CapacityCompositionAudit.java
+index c33177e..227ae9d 100644
+--- a/before/CapacityCompositionAudit.java
++++ b/after/CapacityCompositionAudit.java
+@@ -51,17 +51,9 @@ public final class CapacityCompositionAudit {
+    final RegisterPayloadHandlersEvent event=new RegisterPayloadHandlersEvent();
+    final LocalPlayer client=new LocalPlayer();
+    int frames,acks,releases;final Set<String> sequences=new HashSet<>();
+-   // Delay only armed client-generated ACKs by a bounded number of model Posts.
+-   // Exact same client/server callbacks, no synthesized frame or pose. This
+-   // exercises the native uneven-ACK/sweep boundary without an infinite wait.
+-   final int armedDelay=Integer.getInteger("sbt.model.armedAckDelay",0);
+-   record Delivery(long due,PlayerCarrierNetwork.Observed observation){}
+-   final ArrayDeque<Delivery> waiting=new ArrayDeque<>();long tick;
+-   void accept(PlayerCarrierNetwork.Observed observed,ServerPlayer p){event.dispatchServer(observed,p);acks++;var a=observed.ack();sequences.add(a.session()+":"+a.sequence());}
+-   ClientLink(){require(armedDelay>=0&&armedDelay<=8,"bounded model ACK delay");Minecraft.getInstance().player=client;}
++   ClientLink(){Minecraft.getInstance().player=client;}
+    void initialTeleport(ServerPlayer p){client.box=p.getBoundingBox();client.ground=p.onGround();}
+    void deliver(ServerPlayer p){
+-     tick++;while(!waiting.isEmpty()&&waiting.peek().due()<=tick)accept(waiting.remove().observation(),p);
+      TransportInputStress.pre(new ClientTickEvent.Pre());
+      var packet=PacketDistributor.last;PacketDistributor.last=null;
+      if(packet==null)return;
+@@ -72,7 +64,7 @@ public final class CapacityCompositionAudit {
+        require(reply instanceof PlayerCarrierNetwork.Observed,"real client callback did not acknowledge frame "+f+" (bootstrap or modeled pose)");
+        var observed=(PlayerCarrierNetwork.Observed)reply;
+        require(observed.ack().session().equals(f.session())&&observed.ack().sequence()==f.sequence(),"wrong client observation");
+-       if(f.armed()&&armedDelay>0)waiting.add(new Delivery(tick+armedDelay,observed));else accept(observed,p);
++       event.dispatchServer(observed,p);acks++;sequences.add(f.session()+":"+f.sequence());
+      }else if(packet instanceof PlayerCarrierNetwork.Release){releases++;require(!client.isNoGravity(),"actual client callback did not restore gravity");}
+    }
+  }
+@@ -93,32 +85,13 @@ public final class CapacityCompositionAudit {
+    if(presence!=null)for(var e:List.copyOf(s.level.bodies))if(e instanceof Villager v){
+      if(!v.modelCarrierGroundLoss){v.modelCarrierGroundLoss=true;v.modelSupport=y->{var b=v.getBoundingBox();int x=(int)Math.floor((b.minX+b.maxX)/2),z=(int)Math.floor((b.minZ+b.maxZ)/2);return !s.level.getBlockState(new BlockPos(x,(int)Math.floor(y)-1,z)).is(net.minecraft.world.level.block.Blocks.AIR);};}
+      v.getNavigation().modelPath=t->path(v,t,rt,probe);presence.movementTick(new EntityTickEvent.Pre(v));
+-     // No instant path-node placement. The former composition assigned poses,
+-     // masking both real door lip clipping and time spent in the station.
+-     // Model a measured short vanilla movement with the native ZI drift near
+-     // the left door, and ask the geometric door/solid model about each sweep.
+-     if(!v.isNoAi()){
+-       var p=v.getNavigation().getPath();var b=v.getBoundingBox();double x=(b.minX+b.maxX)/2,z=(b.minZ+b.maxZ)/2;
+-       double tx,tz;boolean nav=p!=null&&p.next<p.getNodeCount();
+-       if(nav){var n=p.getNode(p.next);tx=n.x+.5;tz=n.z+.5;var layout=(Layout)field(probe,"layout");
+-          // Reproduce native ZI's slight leftward path drift into the open
+-          // leaf. The production guide must clear it, not rely on this model
+-          // spontaneously re-centering a jammed body.
+-          if(n.x==layout.x()+1&&n.z>=layout.z()+9&&n.z<=layout.z()+14)tx=n.x+.475;
+-       }else{tx=v.getMoveControl().x;tz=v.getMoveControl().z;}
+-       double dx=tx-x,dz=tz-z,dist=Math.hypot(dx,dz);double speed=.18;
+-       if(dist>1e-6){double ratio=Math.min(1,speed/dist);dx*=ratio;dz*=ratio;
+-         var sweep=new net.minecraft.world.phys.AABB(Math.min(b.minX,b.minX+dx),b.minY,Math.min(b.minZ,b.minZ+dz),Math.max(b.maxX,b.maxX+dx),b.maxY,Math.max(b.maxZ,b.maxZ+dz));
+-         if(s.level.noCollision(v,sweep)){v.move(net.minecraft.world.entity.MoverType.SELF,new net.minecraft.world.phys.Vec3(dx,0,dz));v.move(net.minecraft.world.entity.MoverType.SELF,new net.minecraft.world.phys.Vec3(0,-.01,0));}
+-       }
+-       b=v.getBoundingBox();if(nav&&Math.abs((b.minX+b.maxX)/2-tx)<1e-5&&Math.abs((b.minZ+b.maxZ)/2-tz)<1e-5){p.next++;if(p.next>=p.getNodeCount())v.getNavigation().done=true;}
+-     }
++     var p=v.getNavigation().getPath();if(!v.isNoAi()&&p!=null&&p.next<p.getNodeCount()){var n=p.getNode(p.next++);v.setPos(n.x+.5,n.y,n.z+.5);v.ground=true;if(p.next>=p.getNodeCount())v.getNavigation().done=true;}
+    }
+    link.deliver(player);
+-   player.ground=!player.isNoGravity();s.level.modelTime=clock.incrementAndGet();rt.post();Thread.sleep(1);
++   player.ground=!player.isNoGravity();clock.incrementAndGet();rt.post();Thread.sleep(1);
+  }
+  public static void main(String[] args)throws Exception{
+-  var s=new MinecraftServer();s.level.modelDoorCollision=true;s.path=Files.createTempDirectory("sbt-m12-capacity-composition-");
++  var s=new MinecraftServer();s.path=Files.createTempDirectory("sbt-m12-capacity-composition-");
+   var link=new ClientLink();var probe=new TransportProbe(TransportClientBootstrapAudit.bus(link.event),null);var rt=ServerFoundationRuntime.openBound(s,probe::permitsTransportMutation,real->real);
+   var clock=new AtomicLong();field(probe,"rt",rt);field(probe,"server",s);field(probe,"level",s.level);var player=new ServerPlayer(s.level);s.getPlayerList().players.add(player);s.level.bodies.add(player);field(probe,"player",player);field(probe,"trace",s.path.resolve("trace.tsv"));field(probe,"session",UUID.randomUUID().toString());
+   var configure=probe.getClass().getDeclaredMethod("configure");configure.setAccessible(true);configure.invoke(probe);
+@@ -132,14 +105,14 @@ public final class CapacityCompositionAudit {
+     for(;;){tickCapacity(s,rt,clock,probe,player,link);field(probe,"age",++ticks);if(!rt.lane.metrics().inFlight()&&fn.getAsBoolean())break;if(System.nanoTime()>limit){var diag=probe.getClass().getDeclaredMethod("diagnostic");diag.setAccessible(true);throw new AssertionError("timeout "+name+" "+diag.invoke(probe));}}
+     if(name.equals("paint initial capacity fixture only"))link.initialTeleport(player);
+     count++;System.out.println("CAPACITY_MODEL_STEP_OK "+count+" "+name+" ticks="+ticks);
+-
++    if(name.equals("start ordinary dispatch with full demand")){field(rt,"dayTime",(LongSupplier)clock::get);}
+    }
+    Object cap=field(probe,"capacity");var terminal=cap.getClass().getDeclaredMethod("verifyTerminal");terminal.setAccessible(true);terminal.invoke(cap);require((boolean)field(cap,"fullyBoarded")&&((Set<?>)field(cap,"receipts")).size()==21&&((Set<?>)field(cap,"arrived")).size()==21,"full mixed original ride");require(((Map<?,?>)field(cap,"bodies")).size()==21&&new HashSet<>(((Map<?,?>)field(cap,"exits")).values()).size()==21,"distinct actual egress observations");require((long)field(probe,"deniedChecks")==0,"no intended effect denied");require((boolean)field(cap,"obstacleCleared")&&((Set<?>)field(cap,"receipts")).contains(field(cap,"obstructedOriginal")),"same original resumes after real modeled external obstruction");
+    var trace=Files.readString(s.path.resolve("trace.tsv"));require(trace.lines().filter(l->l.contains("\tCAPACITY_BODY\t")).count()==21&&trace.lines().filter(l->l.contains("\tCAPACITY_READY\t")).count()==22,"real production first-body and physical queue setup");require(trace.lines().filter(l->l.contains("\tCAPACITY_EXIT\t")).count()==21,"physical exit before terminal ticket release");
+-   link.deliver(player);require(link.frames>21&&link.frames==link.acks&&link.releases==1&&link.waiting.isEmpty(),"actual client callback transcript incomplete");
++   link.deliver(player);require(link.frames>21&&link.frames==link.acks&&link.releases==1,"actual client callback transcript incomplete");
+    require(pendingPairSamples>0&&idlePairSamples>0,"did not exercise vanilla pair observation across real pending/idle command lane");System.out.println("CAPACITY_PAIR_CALLBACK_MODEL_PASS pending="+pendingPairSamples+" idle="+idlePairSamples);
+-   System.out.println("CAPACITY_CLIENT_WIRE_MODEL_PASS frames="+link.frames+" acks="+link.acks+" unique="+link.sequences.size()+" releases="+link.releases+"; armedAckDelay="+link.armedDelay+"; native=NOT_RUN");
+-   System.out.println("MODEL_DOOR_LIP_COLLISION_COUNT "+s.level.modelDoorLipBlocks);System.out.println("M12_CAPACITY_COMPOSITION_MODEL_PASS steps="+count+" writes="+rt.port.writes()+" bodies=21 passenger=21 overflow=1 steps=21 native=NOT_RUN");
++   System.out.println("CAPACITY_CLIENT_WIRE_MODEL_PASS frames="+link.frames+" acks="+link.acks+" unique="+link.sequences.size()+" releases="+link.releases+"; native=NOT_RUN");
++   System.out.println("M12_CAPACITY_COMPOSITION_MODEL_PASS steps="+count+" writes="+rt.port.writes()+" bodies=21 passenger=21 overflow=1 steps=21 native=NOT_RUN");
+   }finally{if(args.length>0&&Files.exists(s.path.resolve("trace.tsv")))Files.copy(s.path.resolve("trace.tsv"),Path.of(args[0]),StandardCopyOption.REPLACE_EXISTING);var lift=(NativeLiftAccess)field(probe,"lift");if(lift!=null)lift.close();rt.stop();if(args.length>0)Files.copy(s.path.resolve("simblocktower/foundation-v1.journal"),Path.of(args[0]+".journal"),StandardCopyOption.REPLACE_EXISTING);try(var files=Files.walk(s.path)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}
+  }
+ }

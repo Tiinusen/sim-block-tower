@@ -27,5 +27,7 @@
 .env
 .env.*
 !.env.example
-# Do not blanket-ignore ZIPs or evidence/; preserved raw evidence is deliberate source material.
+# Delivery and test export packages are temporary transport material, never Git source.
 *.zip
+# Explicit local libraries (only if an unavailable dependency genuinely requires one).
+!/lib/*.jar

@@ -1,0 +1,288 @@
+diff --git a/before/A3PhysicalLiftSuite.java b/after/A3PhysicalLiftSuite.java
+index 489d1ed..992f5e3 100644
+--- a/before/A3PhysicalLiftSuite.java
++++ b/after/A3PhysicalLiftSuite.java
+@@ -44,19 +44,19 @@ import java.util.UUID;
+  * not the final elevator implementation. No save/reload guarantee is claimed.
+  */
+ final class A3PhysicalLiftSuite {
+-    static final String SUITE="A3_G2_PASSENGER_CLEARANCE_V33";
++    static final String SUITE="A3_G2_PHYSICAL_LIFT_V32";
+     static final String[] CASES={
+-        "FC0_one_passenger_F0_to_F1_verified_clearance",
+-        "FC1_two_passengers_F0_to_F1_verified_clearance",
+-        "FC2_four_passengers_two_F0_to_F1_FIFO_trips",
+-        "FC3_two_passengers_F1_to_F0_verified_clearance",
+-        "FC4_four_passengers_two_F1_to_F0_FIFO_trips"
++        "FP0_one_passenger_F0_to_F1",
++        "FP1_one_passenger_F1_to_F0",
++        "FP2_two_passengers_F0_to_F1",
++        "FP3_four_passengers_two_F0_to_F1_trips_FIFO",
++        "FP4_station_door_occupied_close_refused",
++        "FP5_occupied_swept_shaft_refused_no_damage",
++        "FP6_uncommissioned_upper_station_denied",
++        "FP7_builder_worksite_lease_denies_departure",
++        "FP8_cabin_block_tamper_detected_preserved",
++        "FP9_empty_cabin_up_down_round_trip"
+     };
+-    /** Older FP cases 0,2,3 were unsafe at boarding; FC3/4 are new. */
+-    private int physicalCase(){return switch(test){case 0->0;case 1->2;case 2->3;case 3->10;default->11;};}
+-    private boolean isDown(){return physicalCase()==10||physicalCase()==11;}
+-    private boolean isFour(){return physicalCase()==3||physicalCase()==11;}
+-    private boolean isTwo(){return physicalCase()==2||physicalCase()==10;}
+     private static final int FIRST_PAUSE=100, BETWEEN=20, STOP_GAP=5;
+     private static final BlockState DECK=Blocks.IRON_BLOCK.defaultBlockState();
+     private static final BlockState WALL=Blocks.GLASS.defaultBlockState();
+@@ -78,7 +78,7 @@ final class A3PhysicalLiftSuite {
+     private int queueCursor,boardCursor,exitCursor,tripCount,boardedTotal,exitedTotal;
+     private int movementSteps,doorsOpened,doorsClosed,stepRejected,foreignTargets,ownedWrites;
+     private int noProgressTicks,passengersLost,externalPreserved,forcedDropsRemoved,mobCleanup;
+-    private int crossingIn,crossingOut,stallTicks,stepsChecked,bodyClearanceChecks,bodyClearanceDeferrals;
++    private int crossingIn,crossingOut,stallTicks,stepsChecked;
+     private boolean started,done,ioFailure,up,upperDock,lowerDoorOpen,upperDoorOpen,blocked,lease;
+     private boolean stepPayloadPreserved,upperDockCommissioned,doorWasBlocked,insideSensorConfirmed;
+     private BlockPos injectedBlock;
+@@ -255,7 +255,8 @@ final class A3PhysicalLiftSuite {
+         boolean was=floor==0?lowerDoorOpen:upperDoorOpen;
+         if(!doorMatches(floor,was))return false;
+         BlockPos pos=floor==0?at(9,0,5):at(12,5,5);
+-        AABB threshold=stationDoorZone(floor);
++        AABB threshold=new AABB(pos.getX()-.04,pos.getY()-.02,pos.getZ()-.04,
++            pos.getX()+1.04,pos.getY()+2.05,pos.getZ()+1.04);
+         if(!open){
+             for(LivingEntity e:level.getEntitiesOfClass(LivingEntity.class,threshold,
+                 e->e.isAlive()&&!e.getUUID().equals(observer.getUUID()))){
+@@ -309,8 +310,8 @@ final class A3PhysicalLiftSuite {
+         movementSteps=doorsOpened=doorsClosed=stepRejected=foreignTargets=ownedWrites=0;
+         boardedTotal=exitedTotal=mobCleanup=0;
+         noProgressTicks=passengersLost=externalPreserved=forcedDropsRemoved=0;
+-        crossingIn=crossingOut=stallTicks=stepsChecked=bodyClearanceChecks=bodyClearanceDeferrals=0;
+-        up=!isDown();upperDock=true;upperDockCommissioned=true;
++        crossingIn=crossingOut=stallTicks=stepsChecked=0;
++        up=test!=1;upperDock=test!=6;upperDockCommissioned=upperDock;
+         lowerDoorOpen=upperDoorOpen=blocked=lease=doorWasBlocked=insideSensorConfirmed=false;
+         stepPayloadPreserved=true;injectedBlock=null;injectedState=null;blockerId=null;
+         started=false;firstWait=test==0?FIRST_PAUSE:0;lastStageAt=0;
+@@ -345,21 +346,38 @@ final class A3PhysicalLiftSuite {
+             if(!setFixed(at(12,7,5),Blocks.STONE_BRICKS.defaultBlockState()))return setupFailure("F1_lintel");
+         }
+         // A real, world-owned moving deck/side walls/roof, not BlockDisplay/NBT.
+-        if(!createCabin(isDown()?5:0))return setupFailure("cabin_world_write");
+-        // Every FC case is a physical passenger journey. No already-passed
+-        // safety/model cases are replayed in this focused G2 batch.
+-        {
+-            int count=isFour()?4:isTwo()?2:1;
+-            int startFloor=isDown()?5:0;
++        if(!createCabin(test==1?5:0))return setupFailure("cabin_world_write");
++        if(test<=3){
++            int count=test==2?2:test==3?4:1;
++            int startFloor=test==1?5:0;
+             for(int i=0;i<count;i++){
+-                int x=(isDown()?15:5)+(i%3);
++                int x=test==1?17:5+(i%3);
+                 int z=i%2==0?5:6;
+                 Villager v=spawn(x,startFloor,z,"Rider "+(i+1));
+                 if(v==null)return setupFailure("rider_spawn_"+i);
+                 passengers.add(v.getUUID());
+             }
+             phase=10;step="BOARD_OPEN";
+-        }
++        }else if(test==4){
++            if(!doorAccess(0,true,"door_safety_probe"))return setupFailure("blocked_door_open_failed");
++            Villager b=spawn(9,0,5,"A3 Door Obstruction");
++            if(b==null)return setupFailure("door_blocker_spawn_failed");
++            blockerId=b.getUUID();phase=70;step="DOOR_OBSTRUCTION";
++        }else if(test==5){
++            // Roof sweeps into this foreign stone. The cabin MUST NOT overwrite it.
++            injectedBlock=at(10,4,5);injectedState=Blocks.REDSTONE_BLOCK.defaultBlockState();
++            if(!setFixed(injectedBlock,injectedState))return setupFailure("shaft_obstacle_write");
++            phase=71;step="SHAFT_OBSTRUCTION";
++        }else if(test==6){phase=72;step="MISSING_UPPER_DOCK";
++        }else if(test==7){
++            Villager b=spawn(10,0,5,"A3 Shaft Worksite Builder");
++            if(b==null)return setupFailure("worksite_builder_spawn_failed");
++            blockerId=b.getUUID();lease=true;phase=73;step="WORKSITE_LEASE";
++        }else if(test==8){
++            injectedBlock=at(10,-1,5);injectedState=Blocks.GOLD_BLOCK.defaultBlockState();
++            if(!level.setBlockAndUpdate(injectedBlock,injectedState))return setupFailure("cabin_tamper_setup");
++            phase=74;step="CABIN_TAMPER";
++        }else{phase=75;step="EMPTY_ROUND_TRIP";}
+         log("fixture_setup","test",CASES[test],"anchor",anchor.toShortString(),
+             "real_cabin_blocks",Integer.toString(cabinLive.size()),
+             "real_villagers",Integer.toString(passengers.size()),
+@@ -412,7 +430,7 @@ final class A3PhysicalLiftSuite {
+     private boolean ownedRiderClear(){
+         for(int i:boarded){
+             Villager v=rider(i);
+-            if(v==null||!cabinBodyContained(v)){passengersLost++;return false;}
++            if(v==null||!inside(v)){passengersLost++;return false;}
+         }
+         return true;
+     }
+@@ -542,40 +560,11 @@ final class A3PhysicalLiftSuite {
+     private int entryFloor(){return up?0:5;}
+     private int exitFloor(){return up?5:0;}
+     private BlockPos seat(int onThisTrip){
+-        // Seat assignment must be on the opposite side of each station door.
+-        // F0 door spans X=9..10; F1 door spans X=12..13.
+-        // An F0 boarding waypoint in X=10 allowed the front half of the Villager
+-        // body to occupy the F0 door even when PathNavigation said "arrived".
+-        int safeX=isDown()?10:11;
+-        return at(safeX,entryFloor(),onThisTrip==0?5:6);
+-    }
+-    private AABB stationDoorZone(int floor){
+-        BlockPos pos=floor==0?at(9,0,5):at(12,5,5);
+-        return new AABB(pos.getX()-.04,pos.getY()-.02,pos.getZ()-.04,
+-            pos.getX()+1.04,pos.getY()+2.05,pos.getZ()+1.04);
++        return onThisTrip==0?at(10,entryFloor(),5):at(11,entryFloor(),6);
+     }
+-    private boolean cabinBodyContained(Villager v){
+-        if(v==null||!inside(v))return false;
+-        AABB box=v.getBoundingBox();
+-        // Safe 2x2 walking volume is X [10,12], Z [5,7]. Use actual
+-        // passenger hitboxes rather than trusting a blockPosition or a path
+-        // completion signal. This is a provisional pilot-space validator.
+-        double left=at(10,0,5).getX(),right=at(12,0,5).getX();
+-        double back=at(10,0,5).getZ(),front=at(10,0,7).getZ();
+-        double bottom=anchor.getY()+deckY-.05,top=anchor.getY()+deckY+3.05;
+-        return box.minX>=left&&box.maxX<=right&&
+-            box.minZ>=back&&box.maxZ<=front&&
+-            box.minY>=bottom&&box.maxY<=top;
+-    }
+-    private boolean safeInsideAndClear(Villager v,int floor){
+-        return cabinBodyContained(v)&&!v.getBoundingBox().intersects(stationDoorZone(floor));
+-    }
+-    private BlockPos exitGoal(int ticketIndex){
+-        // Exited passengers remain physically present across multiple trips.
+-        // Reserve a distinct world cell for each passenger, not a recycled
+-        // local seat number which would overlap the first batch.
+-        return exitFloor()==0?at(5+ticketIndex,0,5+(ticketIndex%2)):
+-            at(15+ticketIndex,5,5+(ticketIndex%2));
++    private BlockPos exitGoal(int onThisTrip){
++        return exitFloor()==0?at(6+onThisTrip,0,5+onThisTrip):
++            at(15+onThisTrip,5,5+onThisTrip);
+     }
+     private boolean stageElapsed(int max){return ticks-lastStageAt>max;}
+     private void phase(int next,String why){
+@@ -607,35 +596,19 @@ final class A3PhysicalLiftSuite {
+                 }else if(stageElapsed(35)){finish("BOARDING_PATH_NOT_GRANTED");return;}
+             }else{
+                 guardBrain(v);
+-                bodyClearanceChecks++;
+-                boolean reachedSeat=exact(v,seat(boardCursor))&&cabinBodyContained(v);
+-                boolean bodyClear=!v.getBoundingBox().intersects(stationDoorZone(entryFloor()));
+-                if(reachedSeat&&bodyClear){
++                if(exact(v,seat(boardCursor))&&inside(v)){
+                     insideSensorConfirmed=true;crossingIn++;boarded.add(current);boardedTotal++;
+                     v.getNavigation().stop();v.setNoAi(true);
+                     log("boarding_verified","ticket",Integer.toString(current),
+                         "uuid",v.getUUID().toString(),"pos",xyz(v),
+                         "door_open",Boolean.toString(doorMatches(entryFloor(),true)),
+-                        "exact_deck_sensor","true","full_body_clearance","true",
+-                        "body_inside_cabin","true","seat",seat(boardCursor).toShortString());
++                        "exact_deck_sensor","true");
+                     boardCursor++;
+                     if(boardCursor>=participantsThisTrip())phase(12,"BOARDING_COMPLETE");
+                     else phase(11,"NEXT_TICKET");
+-                }else if(reachedSeat&&!bodyClear){
+-                    bodyClearanceDeferrals++;
+-                    if(bodyClearanceDeferrals<=12 || bodyClearanceDeferrals%10==0)
+-                        log("boarding_body_clearance_deferred","tick",Integer.toString(ticks),
+-                            "ticket",Integer.toString(current),"pos",xyz(v),
+-                            "path_done",Boolean.toString(v.getNavigation().isDone()),
+-                            "seat",seat(boardCursor).toShortString(),
+-                            "body_intersects_door","true");
+-                    if(ticks-boardingGrantedAt>25&&v.getNavigation().isDone()){
+-                        finish("BOARDING_POSE_STILL_IN_DOOR_ZONE");return;
+-                    }
+                 }else if(ticks-boardingGrantedAt>110){
+                     log("boarding_failed","ticket",Integer.toString(current),"pos",xyz(v),
+-                        "path_done",Boolean.toString(v.getNavigation().isDone()),
+-                        "body_clear",Boolean.toString(bodyClear));
++                        "path_done",Boolean.toString(v.getNavigation().isDone()));
+                     finish("BOARDING_TARGET_TIMEOUT");return;
+                 }else if(ticks-boardingGrantedAt>8&&!pathAlive(v,seat(boardCursor))){
+                     finish("BOARDING_ROUTE_LOST");return;
+@@ -679,7 +652,7 @@ final class A3PhysicalLiftSuite {
+             if(v==null||!boarded.contains(idx)){
+                 finish("ONBOARD_RIDER_ID_MISMATCH");return;
+             }
+-            BlockPos goal=exitGoal(idx);
++            BlockPos goal=exitGoal(exitCursor);
+             if(exitingGrantedAt<0){
+                 v.setNoGravity(false);v.setNoAi(false);
+                 if(route(v,goal,"EXIT",idx))exitingGrantedAt=ticks;
+@@ -726,28 +699,23 @@ final class A3PhysicalLiftSuite {
+                    exitedTotal!=passengers.size()){
+                     finish("MISSING_EXACT_BOARDING_OR_EXIT_SENSOR");return;
+                 }
+-                if(isFour()&&(tripCount!=2||passengers.size()!=4)){
++                if(test==3&&(tripCount!=2||passengers.size()!=4)){
+                     finish("FOUR_PASSENGER_FIFO_CAPACITY_UNVERIFIED");return;
+                 }
+-                finish(physicalCase()==0?"PASS_CLEARANCE_ONE_REAL_RIDER_UP":
+-                    physicalCase()==2?"PASS_CLEARANCE_TWO_REAL_RIDERS_UP":
+-                    physicalCase()==3?"PASS_CLEARANCE_FOUR_RIDERS_TWO_FIFO_UP":
+-                    physicalCase()==10?"PASS_CLEARANCE_TWO_REAL_RIDERS_DOWN":
+-                    "PASS_CLEARANCE_FOUR_RIDERS_TWO_FIFO_DOWN");
++                finish(test==0?"PASS_ONE_PHYSICAL_UP_TRIP":test==1?
++                    "PASS_ONE_PHYSICAL_DOWN_TRIP":test==2?
++                    "PASS_TWO_REAL_RIDERS_UP":"PASS_FOUR_REAL_RIDERS_TWO_FIFO_TRIPS");
+             }else{
+-                if(!isFour()){finish("LEFTOVER_TICKETS_INVALID");return;}
++                if(test!=3){finish("LEFTOVER_TICKETS_INVALID");return;}
+                 phase(17,"EMPTY_CABIN_RETURN_TO_F0");
+             }
+         }else if(phase==17){
+             if(!boarded.isEmpty()){finish("EMPTY_RETURN_WITH_PASSENGERS");return;}
+             if(stepDelay++%STOP_GAP==0){
+-                if(deckY!=entryFloor()){
+-                    int d=entryFloor()>deckY?1:-1;
+-                    if(!moveCabin(d)){finish("EMPTY_RETURN_STEP_FAILED");return;}
+-                }
+-                if(deckY==entryFloor()){
+-                    boardCursor=0;exitCursor=0;phase(10,"SECOND_FIFO_BATCH");
++                if(deckY>0&&!moveCabin(-1)){
++                    finish("EMPTY_RETURN_STEP_FAILED");return;
+                 }
++                if(deckY==0){boardCursor=0;exitCursor=0;phase(10,"SECOND_FIFO_BATCH");}
+             }
+         }
+     }
+@@ -816,9 +784,8 @@ final class A3PhysicalLiftSuite {
+             runId=UUID.randomUUID().toString();
+             log("suite_complete","tests",String.join(",",CASES),
+                 "outcomes",String.join("|",outcomes),"real_world_cabin","true",
+-                "targeted_retests","FP0,FP2,FP3",
+-                "new_passenger_tests","2_down,4_down_two_FIFO_trips",
+-                "already_passed_not_retested","FP1,FP4,FP5,FP6,FP7,FP8,FP9",
++                "passenger_tests","FP0,FP1,FP2,FP3",
++                "physical_safety_tests","FP4,FP5,FP6,FP7,FP8,FP9",
+                 "multi_floor_three_plus","false",
+                 "full_production_lift","false","no_previous_tests_rerun","true");
+             flush();done=true;
+@@ -853,13 +820,13 @@ final class A3PhysicalLiftSuite {
+         if(!level.hasChunkAt(anchor)||!level.hasChunkAt(at(18,7,6))){
+             finish("INCONCLUSIVE_CHUNK_UNLOADED");return;
+         }
+-        int max=isFour()?680:330;
++        int max=test==3?680:test<=2?315:95;
+         if(ticks>max){
+             log("timeout_debug","phase",Integer.toString(phase),"queue",Integer.toString(queueCursor),
+                 "boarded",Integer.toString(boarded.size()),"deck_y",Integer.toString(deckY));
+             finish("TIMEOUT_BOUNDED_"+phase);return;
+         }
+-        passengerTick();
++        if(test<=3)passengerTick();else safetyTick();
+         if(done)return;
+         if(ticks%10==0){
+             log("cabin_state_tick","tick",Integer.toString(ticks),"phase",Integer.toString(phase),
+@@ -889,8 +856,6 @@ final class A3PhysicalLiftSuite {
+             "tampered_external_preserved",Integer.toString(externalPreserved),
+             "competing_ai_targets_cleared",Integer.toString(foreignTargets),
+             "passengers_lost",Integer.toString(passengersLost),
+-            "full_body_clearance_checks",Integer.toString(bodyClearanceChecks),
+-            "full_body_clearance_deferrals",Integer.toString(bodyClearanceDeferrals),
+             "real_world_cabin","true","entity_teleport_used","false",
+             "smooth_cabin_motion","false","G2_full_acceptance","false");
+         log("result","test",CASES[test],"status",status);

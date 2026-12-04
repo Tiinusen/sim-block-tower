@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 13:48:09
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate durable verification or repository semantics without beginning product implementation.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: ZK local cadence and shared floor takeover
   - Status: ready/local
 
@@ -26,7 +26,7 @@
 
 ## Provenance
 
-- Known Source: [I0.18zk baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip), [exact verification archive](../../evidence/verification/I0.18zk-M1.2-VERIFIERING.zip), SHA-256 `ba001fffb491e74ceeda3126ac83e6a515e03bbebf7e0a44e1af706beffa535d`, `LAS-MIG.md`, `RESULTAT/clean.log`, `RESULTAT/shared-floor-clean.log`, `RESULTAT/shared-floor-model-gap.log`, `RESULTAT/full-jvm.log`, `NEGATIVE/SimulationDriver.java`, `REPRODUCERA.py` and fixture patches.
+- Known Source: `I0.18zk` historical baseline (provenance only), `exact verification archive` (historical source locator), SHA-256 `ba001fffb491e74ceeda3126ac83e6a515e03bbebf7e0a44e1af706beffa535d`, `LAS-MIG.md`, `RESULTAT/clean.log`, `RESULTAT/shared-floor-clean.log`, `RESULTAT/shared-floor-model-gap.log`, `RESULTAT/full-jvm.log`, `NEGATIVE/SimulationDriver.java`, `REPRODUCERA.py` and fixture patches.
 - Preservation Basis: Exact archive retained; values extracted from preserved reproduction report. CRC/hash rechecked in this migration.
 - Provenance Limits: No fresh reproduction, JDK25/NeoForge run, PowerShell qualification or visual speed acceptance in this migration.
 
@@ -69,8 +69,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: OJY3N82KS8OEnBrqyzaBJCrd4FTNhQNMpIDmeP5OLkI
+  - Value: qzHxZ-cSeqzU2UAsFM5KW4K7dVFSt7g4e9vi3kVOQbU

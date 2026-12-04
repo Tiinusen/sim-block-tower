@@ -1,0 +1,185 @@
+diff --git a/before/A3ThreeLaneShaftSuite.java b/after/A3ThreeLaneShaftSuite.java
+index 30296c4..dc920b8 100644
+--- a/before/A3ThreeLaneShaftSuite.java
++++ b/after/A3ThreeLaneShaftSuite.java
+@@ -57,7 +57,7 @@ import java.util.UUID;
+  * shaft remains physically continuous and intermediate floors are sealed.
+  */
+ final class A3ThreeLaneShaftSuite {
+-    static final String SUITE="A3_G2_NEW_TRAFFIC_COVERAGE_V53";
++    static final String SUITE="A3_G2_EXIT_SLOT_EGRESS_AISLE_V52";
+     static final String[] CASES={
+         "TL0_two_physical_cars_opposite_shared_shaft",
+         "TL1_common_midfloor_dock_serialize_and_retire",
+@@ -176,12 +176,7 @@ final class A3ThreeLaneShaftSuite {
+         "Q114_Q100_exact_three_car_multi_rider_exit_congestion",
+         "Q115_Q111_six_visible_riders_reverse_slot_aisle_replay",
+         "Q116_Q112_two_car_same_floor_slot_aisle_replay",
+-        "Q117_Q114_three_car_multi_rider_slot_aisle_replay",
+-        "Q118_one_car_four_riders_then_remote_return_and_third_wave",
+-        "Q119_two_car_six_riders_same_F3_plus_four_outbound",
+-        "Q120_three_car_twelve_riders_bidirectional_six_requests",
+-        "Q121_two_car_six_requests_opposed_F3_waiting_directions",
+-        "Q122_three_car_fourteen_riders_mixed_group_sizes"
++        "Q117_Q114_three_car_multi_rider_slot_aisle_replay"
+     };
+     static final int UP=0, DOWN=4, DOCK=8, CAR_D=4, CAR_H=5;
+     /** Strict PoC LiftCabinProfile geometry; never infer gameplay seats from physical hitbox cells. */
+@@ -206,11 +201,10 @@ final class A3ThreeLaneShaftSuite {
+     private int maxWallX(){return 9+carWidth();}
+     private int stepPeriod(){return profile.verticalStepTicks;}
+     private static final int FIRST_PAUSE=100, BETWEEN=20, MAX_TICKS=1050, POST_TICKS=40;
+-    /** V53: five NEW physical traffic stress probes. Preserves all three
+-     * v52 PASS evidences Q115-117 without rerunning identical schedules.
+-     * This is neither a production fleet scheduler nor a player co-ride test.
+-     * Local/Express direction-specific bypass is still an open G2 gate. */
+-    private static final int FIRST_CASE=118;
++    /** v52: Q111/Q112/Q114 failed on the same EXIT_PARK topology.
++     * The one PASS Q113 remains archived and is NOT replayed.
++     * This batch runs ONLY exact frozen schedules Q115-Q117. */
++    private static final int FIRST_CASE=115;
+     /** Final boarding body cannot count before the last door lip is clear.
+      * 0.27 block generic waypoint tolerance proved too loose in v50 Q109. */
+     private static final double FINAL_BOARDING_CENTER_TOLERANCE=.055;
+@@ -294,9 +288,6 @@ final class A3ThreeLaneShaftSuite {
+         parkingEvictionDeferrals, parkedReuseCount, parkedCycles;
+     private int queueReleased,queueAssigned,queueCompleted,queueRepositions,queueRematerializations,
+         queueRepeatPhysicalCarUses,queueMaxWait,queueMaxCompletion,queueWaitSum,queueMaxUnassignedAge;
+-    /** Observation only: same-origin opposite sign requests, including ones
+-     * already in service. NOT a claim that a direction-aware bypass exists. */
+-    private int opposingDirectionPendingTicks,opposingDirectionPendingPeakPairs;
+     private final List<Integer> queueWaitSamples=new ArrayList<>();
+     private final List<QueueRequest> queueRequests=new ArrayList<>();
+     private final Map<Integer,Integer> queueWaitingSlots=new LinkedHashMap<>();
+@@ -761,9 +752,9 @@ final class A3ThreeLaneShaftSuite {
+             case 30,36,37,38,41 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,3,3));cars.add(new Car(2,6,6));}
+             case 39,42,44,45,47,50,51,54,58,59,60,61,65,67,68,69,73,74,75,76,77,79,82,83,84,
+                  85,86,87,89,90,91,94,96,
+-                 97,98,99,101,102,103,106,108,110,112,116,119,121 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,6,6));}
+-            case 31,40,49,57,64,72,81,93,95,105,107,109,111,115,118 -> cars.add(new Car(0,0,0));
+-            case 43,46,48,52,53,55,62,63,66,70,71,78,80,88,92,100,104,113,114,117,120,122 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,3,3));cars.add(new Car(2,6,6));}
++                 97,98,99,101,102,103,106,108,110,112,116 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,6,6));}
++            case 31,40,49,57,64,72,81,93,95,105,107,109,111,115 -> cars.add(new Car(0,0,0));
++            case 43,46,48,52,53,55,62,63,66,70,71,78,80,88,92,100,104,113,114,117 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,3,3));cars.add(new Car(2,6,6));}
+             case 56 -> {cars.add(new Car(0,0,0));cars.add(new Car(1,2,2));}
+             default -> throw new IllegalStateException("case");
+         }
+@@ -2095,19 +2086,6 @@ final class A3ThreeLaneShaftSuite {
+             // v52: Q111/Q112 original failure tickets & release times intact.
+             case 115 -> addRequest(1,0,6,6); // exact Q111, not the PASS Q113
+             case 116 -> {addRequest(1,0,3,4);addRequest(1,6,3,2);} // exact Q112
+-            // Five never-before-run real group/traffic combinations.
+-            // Static per-fixture limits: 8 origin queue slots, 6 destination
+-            // parking slots, 7 floors with service on F0/F3/F6.
+-            case 118 -> {addRequest(1,0,6,4);addRequest(110,6,0,2);
+-                         addRequest(260,0,3,2);}
+-            case 119 -> {addRequest(1,0,3,4);addRequest(1,6,3,2);
+-                         addRequest(130,3,0,2);addRequest(180,3,6,2);}
+-            case 120 -> {addRequest(1,0,3,2);addRequest(1,3,6,2);addRequest(1,6,0,2);
+-                         addRequest(90,0,6,2);addRequest(140,6,3,2);addRequest(180,3,0,2);}
+-            case 121 -> {addRequest(1,3,0,2);addRequest(1,3,6,2);addRequest(1,0,6,2);
+-                         addRequest(150,6,0,2);addRequest(200,3,6,2);addRequest(240,0,3,2);}
+-            case 122 -> {addRequest(1,0,6,3);addRequest(1,6,3,2);addRequest(1,3,0,2);
+-                         addRequest(70,0,3,3);addRequest(120,3,6,2);addRequest(220,6,0,2);}
+             default -> throw new IllegalStateException("queue_case_missing");
+         }
+         for(QueueRequest r:queueRequests)if(!commissioned(r.origin)||
+@@ -2324,32 +2302,6 @@ final class A3ThreeLaneShaftSuite {
+         mode(c,Mode.WAIT_BOARD,"DISPATCH_FROM_LOGICAL_QUEUE_WITH_REAL_RIDERS");
+         return true;
+     }
+-    /** Diagnostic-only metric for an unresolved design decision: this pilot
+-     * has FIFO queue tickets but does not yet implement directional elevator
+-     * lookahead/skip-pass or compatible-behind-head boarding. Observing
+-     * mixed demand is NOT equivalent to proving that optimization. */
+-    private void observeOpposingFloorDemand(){
+-        int pairs=0;
+-        for(int i=0;i<queueRequests.size();i++){
+-            QueueRequest a=queueRequests.get(i);
+-            if(a.releaseTick>ticks||a.state==QueueState.COMPLETE)continue;
+-            for(int j=i+1;j<queueRequests.size();j++){
+-                QueueRequest b=queueRequests.get(j);
+-                if(b.releaseTick>ticks||b.state==QueueState.COMPLETE)continue;
+-                if(a.origin==b.origin&&
+-                    Integer.signum(a.destination-a.origin)!=
+-                    Integer.signum(b.destination-b.origin))pairs++;
+-            }
+-        }
+-        if(pairs>0){
+-            opposingDirectionPendingTicks++;
+-            opposingDirectionPendingPeakPairs=Math.max(opposingDirectionPendingPeakPairs,pairs);
+-            if(ticks==1||ticks%100==0)log("opposing_direction_requests_observed",
+-                "tick",Integer.toString(ticks),"uncompleted_pairs",Integer.toString(pairs),
+-                "directional_bypass_implemented","false",
+-                "metric_diagnostic_only","true");
+-        }
+-    }
+     private boolean progressQueue(){
+         for(QueueRequest r:queueRequests)if(r.state==QueueState.NOT_RELEASED&&ticks>=r.releaseTick)
+             if(!releaseQueueRequest(r))return false;
+@@ -2494,7 +2446,6 @@ final class A3ThreeLaneShaftSuite {
+             parkingEvictionDeferrals=parkedReuseCount=parkedCycles=0;
+         queueReleased=queueAssigned=queueCompleted=queueRepositions=queueRematerializations=
+             queueMaxWait=queueMaxCompletion=queueWaitSum=queueMaxUnassignedAge=queueRepeatPhysicalCarUses=0;
+-        opposingDirectionPendingTicks=opposingDirectionPendingPeakPairs=0;
+         queueWaitSamples.clear();
+         profileChecks=profileFails=doorDenials=cleanupConflicts=0;
+         exitSlotsGrantedByEgressRank=exitAisleRoutesGranted=exitAisleStepChecks=exitAisleDenials=0;
+@@ -2574,11 +2525,6 @@ final class A3ThreeLaneShaftSuite {
+             log("queue_fixture_ready","physical_parked_cars",Integer.toString(cars.size()),
+                 "future_real_requests",Integer.toString(queueRequests.size()),
+                 "scripted_trips_preassigned","false","ticket_release_after_world_start","true");
+-            log("fleet_policy_scope","directional_lookahead","NOT_IMPLEMENTED",
+-                "compatible_riders_behind_incompatible_queue_head","NOT_IMPLEMENTED",
+-                "npc_player_shared_carrier","NOT_IMPLEMENTED",
+-                "what_this_suite_tests","PHYSICAL_FIFO_CAR_DISPATCH_MULTI_REQUEST_STRESS",
+-                "policy_not_claimed","true");
+         }
+         if(!boardingGeometrySelfCheck())return setupFailed("world_space_cabin_seat_geometry");
+         for(Ticket t:passengers)if(!spawnTicket(t))return setupFailed("rider_spawn");
+@@ -2735,9 +2681,6 @@ final class A3ThreeLaneShaftSuite {
+             "queue_mean_wait_ticks",queueAssigned==0?"0":f((double)queueWaitSum/queueAssigned),
+             "queue_repeated_physical_car_uses",Integer.toString(queueRepeatPhysicalCarUses),
+             "queue_max_unassigned_age_ticks",Integer.toString(queueMaxUnassignedAge),
+-            "opposing_direction_pending_ticks_diagnostic",Integer.toString(opposingDirectionPendingTicks),
+-            "opposing_direction_peak_uncompleted_pairs",Integer.toString(opposingDirectionPendingPeakPairs),
+-            "directional_bypass_implemented","false",
+             "queue_max_end_to_end_ticks",Integer.toString(queueMaxCompletion),
+             "queue_empty_reposition_dispatches",Integer.toString(queueRepositions),
+             "queue_rematerializations",Integer.toString(queueRematerializations),
+@@ -2855,7 +2798,6 @@ final class A3ThreeLaneShaftSuite {
+             if(!tickControlledRoute(t)||rest>0)return;
+         }
+         if(test>=FIRST_CASE)releaseVacatedQueueHead();
+-        if(test>=FIRST_CASE)observeOpposingFloorDemand();
+         if(test>=FIRST_CASE&&!progressQueue())return;
+         if(test>=FIRST_CASE&&!tickPhysicalQueue())return;
+         for(Car c:cars){
+@@ -2939,18 +2881,6 @@ final class A3ThreeLaneShaftSuite {
+                         case 113 -> queueAssigned==7&&boarded==7&&exited==7;
+                         case 114,117 -> queueAssigned==8&&boarded==10&&exited==10;
+                         case 116 -> queueAssigned==2&&boarded==6&&exited==6;
+-                        // Scenarios are NEW real-world combinations, not a
+-                        // replay of the already green Q115-Q117 schedules.
+-                        case 118 -> queueAssigned==3&&boarded==8&&exited==8&&
+-                            maxVisibleCabinOccupancy>=4&&queueRepeatPhysicalCarUses>=1;
+-                        case 119 -> queueAssigned==4&&boarded==10&&exited==10&&
+-                            maxVisibleCabinOccupancy>=4;
+-                        case 120 -> queueAssigned==6&&boarded==12&&exited==12&&
+-                            boardingConcurrentRouteTicks>0;
+-                        case 121 -> queueAssigned==6&&boarded==12&&exited==12&&
+-                            opposingDirectionPendingTicks>0&&opposingDirectionPendingPeakPairs>=1;
+-                        case 122 -> queueAssigned==6&&boarded==14&&exited==14&&
+-                            maxVisibleCabinOccupancy>=3&&boardingConcurrentRouteTicks>0;
+                         default -> false;
+                     };
+                     log("queue_final_oracle_probe","case",CASES[test],
+@@ -2981,7 +2911,7 @@ final class A3ThreeLaneShaftSuite {
+             if(ticks%20==0)log("queue_service_progress","tick",Integer.toString(ticks),
+                 "released",Integer.toString(queueReleased),"assigned",Integer.toString(queueAssigned),
+                 "completed",Integer.toString(queueCompleted),"car_poses",poses());
+-            if(ticks>((test>=FIRST_CASE||test==74||test==79||test==83||test==84||test==89||test==90||test==91||test==95||test==96||test==107||test==108||test==109||test==110)?4150:3400))finish("QUEUE_SERVICE_TIMEOUT");
++            if(ticks>((test==74||test==79||test==83||test==84||test==89||test==90||test==91||test==95||test==96||test==107||test==108||test==109||test==110)?4150:3400))finish("QUEUE_SERVICE_TIMEOUT");
+             return;
+         }
+         // PK27: a later request reuses the same visible car without teardown.

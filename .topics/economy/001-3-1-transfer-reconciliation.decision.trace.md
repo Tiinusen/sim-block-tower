@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 19:38:17
   - Authors: Forge (ChatGPT)
-  - Why: Restore exact inherited source details during semantic review; independent acceptance pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Cash transfer intent and independent save epochs
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Cash transfer intent and independent save epochs
 
 - Before transfer, reserve exact value and source/destination revisions under a durable CashTransferIntent: transferId, optional lotId, container identities, denomination and amount, actor, ledgerClaimId, phase and evidence chain. A competing operation cannot spend the reserved claim. Same ID and payload replay recorded result; changed payload CONFLICT. Verify source and destination against expected actual change and legal entitlement before spendable balance changes.
@@ -41,13 +41,13 @@ No extra ledger or physical inventory authority; journal and treasury owner must
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1767–1782.
-- [TEKNISK-DESIGN.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 174–177.
-- [TEKNISK-DESIGN.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 328–336.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1767–1782.
+- `TEKNISK-DESIGN.md` (historical source locator) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 174–177.
+- `TEKNISK-DESIGN.md` (historical source locator) — archive member `DOKUMENTATION/TEKNISK-DESIGN.md`, lines 328–336.
 
 ---
 
@@ -55,8 +55,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-3-currency-transfer.decision.trace.md](001-3-currency-transfer.decision.trace.md)
-  - Value: kD69JXhIGHWNVuoHkAQBXnmBq8zk2gjmA1XZG6yuADU
+  - Value: Nqss-tS8Dds9sBcL2qxX_ZxTe0Iy9c7aSSd02HWsLxo
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: gIqvqbpQ2B1Fkbw9B_YeHAncJHiIl2g--_ZTKe_6Juk
+  - Value: AJ_SD-2nRMoWMaP8nrQ-7yRxeKKcODBp1wXtBN4R6Nw

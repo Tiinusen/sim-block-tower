@@ -1,0 +1,48 @@
+diff --git a/before/A3JustInTimeScaffoldSuite.java b/after/A3JustInTimeScaffoldSuite.java
+index a347394..d01bd3a 100644
+--- a/before/A3JustInTimeScaffoldSuite.java
++++ b/after/A3JustInTimeScaffoldSuite.java
+@@ -40,7 +40,7 @@ import java.util.UUID;
+  * This does not prove elevator or autonomous path integration.
+  */
+ final class A3JustInTimeScaffoldSuite {
+-    private static final int PAUSE=0, REST=20, TIMEOUT=1050;
++    private static final int PAUSE=100, REST=38, TIMEOUT=1050;
+     private static final String SUITE="A3_JT0_JT11_LAZY_SCAFFOLD";
+     private static final String[] TESTS={
+         "JT0_reserved_future_route_stays_invisible",
+@@ -201,7 +201,7 @@ final class A3JustInTimeScaffoldSuite {
+             "scene_origin",anchor.toShortString(),"placement_policy","ONLY_WHEN_WORKER_REACHES_NEXT_CELL",
+             "scaffold_prebuilt","false","wild_mobs_cleared",Integer.toString(foreignRemoved),
+             "protected_mobs_skipped",Integer.toString(foreignSkipped));
+-        flush();say(TESTS[test]+": automatiskt startklar.");return true;
++        flush();say(TESTS[test]+": 5 sekunders observationspaus.");return true;
+     }
+     private boolean failSetup(String reason){
+         log("setup_refused","reason",reason);cleanup();flush();done=true;
+@@ -439,23 +439,11 @@ final class A3JustInTimeScaffoldSuite {
+                     runId=UUID.randomUUID().toString();log("suite_complete","tests",String.join(",",TESTS),
+                         "outcomes",String.join(",",outcomes),"previous_passed_NB_tests_rerun","false",
+                         "real_lift_verified","false");flush();done=true;
+-                    if(!ioError){
+-                        try{
+-                            java.nio.file.Path file=java.nio.file.Path.of("sbt-a3-evidence","events-"+runId+".jsonl");
+-                            if(Files.exists(file)&&Files.readString(file,StandardCharsets.UTF_8)
+-                                    .contains("\"event\":\"suite_complete\"")){
+-                                Files.writeString(java.nio.file.Path.of("a3-auto-exit.ready"),
+-                                    SUITE+"\n"+runId+"\n",StandardCharsets.UTF_8,
+-                                    StandardOpenOption.CREATE,StandardOpenOption.TRUNCATE_EXISTING);
+-                                log("auto_exit_armed","expected_client_wait_ticks","200");flush();
+-                            }
+-                        }catch(IOException e){say("Auto-stangning nekad: "+e.getMessage());}
+-                    }
+-                    say("A3 LAZY_SCAFFOLD KLAR. Klienten stangs automatiskt om 10 sekunder.");
++                    say("A3 LAZY_SCAFFOLD KLAR. Stang Minecraft for autoexport.");
+                 }else setup();
+             }return;
+         }
+-        if(pause++<(test==0?100:PAUSE))return;
++        if(pause++<PAUSE)return;
+         if(!started){started=true;age=0;say(TESTS[test]+" startar.");log("observation_pause_ended");return;}
+         age++;
+         if(observer.level()!=level||!observer.isAlive()){finish("INCONCLUSIVE_OBSERVER_GONE");return;}

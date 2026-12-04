@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 19:38:19
   - Authors: Forge (ChatGPT)
-  - Why: Restore exact inherited source details during semantic review; independent acceptance pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Physical tower simulation
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Physical tower simulation
 
 - Show the tower through a glass facade opposite the fixed corridor so the player can see elevators, stairs and active businesses in a SimTower-like cross-section.
@@ -42,11 +42,11 @@ Make the reasons for room failure, waiting, lower revenue and idle crews underst
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 65–82 and 2088–2100.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 65–82 and 2088–2100.
 - [SimTower user manual](https://manuals.plus/m/a433f22aaf4c1fedd7d2cd5fdcf38572160626e08c2d600f073e684e3869ca5f.pdf) — primary historical experience reference (Tutorial, Reference, Strategy, Inside the Simulation).
 - [Patrick Coston FAQ](https://patcoston.com/st/faq.aspx) and [PC 1.0 reference](https://relentlessoptimizer.com/gaming/2021/03/13/simtower-reference/) — version-qualified comparison sources, not universal constants.
 - [NeoForge documentation](https://docs.neoforged.net/), [26.3 migration primer](https://docs.neoforged.net/primer/docs/26.3/), [Saved Data](https://docs.neoforged.net/docs/datastorage/saveddata/) — technical references; actual locked version and behavior must be checked before implementation.
@@ -57,8 +57,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-gameplay.trace.md](001-gameplay.trace.md)
-  - Value: l9Ld3Jo_lMOEoDDvzJPOaiTXDVCmf-3Y6338tMhErV0
+  - Value: VZ3v-khRjbrn7SSmeKk0Ff_SU8O_GF1GxABq8T2j6qI
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: YMnMwKkPtvKdNJGjiA7lB4eDMiadVXd-DZ3EjnZIvsM
+  - Value: RHz6whV0e_ErP3nSO590zT7jeBvvCgiSGcrx_R7ka6s

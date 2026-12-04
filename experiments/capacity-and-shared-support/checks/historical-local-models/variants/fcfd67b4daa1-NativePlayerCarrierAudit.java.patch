@@ -1,0 +1,30 @@
+diff --git a/before/NativePlayerCarrierAudit.java b/after/NativePlayerCarrierAudit.java
+index 2a34fa9..eec2a1d 100644
+--- a/before/NativePlayerCarrierAudit.java
++++ b/after/NativePlayerCarrierAudit.java
+@@ -84,15 +84,7 @@ public final class NativePlayerCarrierAudit {
+     for(int i=0;i<350;i++){rt.post();if(w.latest.armed())break;w.deliver();}
+     check(w.latest.armed()&&p.isNoGravity(),"deep boarding arms actual client before any car movement");
+     long writes=rt.port.writes();check(step(rt,ports).outcome()==Outcome.BLOCKED&&rt.port.writes()==writes&&rt.root.lifts.ticket(p.getUUID()).orElseThrow().state()==TicketState.OFFERED,"client prearm not yet ACKed, no boarding or write");
+-    check(w.deliver(),"exact deep arm ACK");p.ground=false;
+-    var boardBox=p.getBoundingBox();var under=cell((int)Math.floor((boardBox.minX+boardBox.maxX)/2),(int)Math.floor(boardBox.minY)-1,(int)Math.floor((boardBox.minZ+boardBox.maxZ)/2));
+-    var oldDeck=server.level.getBlockState(pos(under));server.level.setBlock(pos(under),Blocks.AIR.defaultBlockState(),3);
+-    check(step(rt,ports).outcome()==Outcome.BLOCKED&&rt.port.writes()==writes,"false ground flag is not permission on absent deck");
+-    server.level.setBlock(pos(under),oldDeck,3);
+-    p.box=new AABB(boardBox.minX,boardBox.minY+.02,boardBox.minZ,boardBox.maxX,boardBox.maxY+.02,boardBox.maxZ);p.ground=true;
+-    check(step(rt,ports).outcome()==Outcome.BLOCKED&&rt.port.writes()==writes,"even true ground flag and near ACK cannot prove feet above deck");
+-    p.box=boardBox;p.ground=false;
+-    check(step(rt,ports).outcome()==Outcome.PROGRESSED&&rt.root.lifts.ticket(p.getUUID()).orElseThrow().state()==TicketState.RIDING,"actual mixed manifest player boarded");
++    check(w.deliver(),"exact deep arm ACK");check(step(rt,ports).outcome()==Outcome.PROGRESSED&&rt.root.lifts.ticket(p.getUUID()).orElseThrow().state()==TicketState.RIDING,"actual mixed manifest player boarded");
+     reach(presence,v,grant(presence,v));reach(presence,v,grant(presence,v));check(step(rt,ports).outcome()==Outcome.PROGRESSED,"same car NPC boarding");
+     advance(rt,car(rt).due());phase(rt,ports,Phase.IDLE,8,w);check(step(rt,ports).outcome()==Outcome.PROGRESSED&&car(rt).phase()==Phase.MOVING,"closed and armed departure");advance(rt,Math.max(car(rt).due(),rt.root.trips.trip(id(12)).orElseThrow().due()));
+     p.modelCarrierGroundLoss=true;p.modelSupport=y->{var bb=p.getBoundingBox();return server.level.getBlockState(new net.minecraft.core.BlockPos((int)Math.floor((bb.minX+bb.maxX)/2),(int)Math.floor(y)-1,(int)Math.floor((bb.minZ+bb.maxZ)/2))).is(Blocks.IRON_BLOCK);};
+@@ -106,7 +98,7 @@ public final class NativePlayerCarrierAudit {
+     p.box=saved;p.ground=true;for(int i=0;i<10&&w.latest.equals(previous);i++)rt.post();
+     check(!w.latest.session().equals(previous.session())&&w.latest.sequence()==1&&w.latest.armed()&&w.latest.ticket()==previous.ticket(),"verified deck starts fresh observation with same ticket");
+     writes=rt.port.writes();step(rt,ports);check(rt.port.writes()==writes,"rejoin cannot move before fresh client ACK");check(w.deliver(),"fresh rejoin ACK");
+-    phase(rt,ports,Phase.OPENING,80,w);check(p.contactCalls==0&&v.motionCalls==21,"same player/NPC on all 21 steps with actual deck proof; no synthetic player ground");p.modelCarrierGroundLoss=false;p.ground=true;
++    phase(rt,ports,Phase.OPENING,80,w);check(p.contactCalls==21&&v.motionCalls==21,"same player/NPC on all 21 steps with actual contact checks");p.modelCarrierGroundLoss=false;
+     phase(rt,ports,Phase.ALIGHT,8,w);reach(presence,v,grant(presence,v));reach(presence,v,grant(presence,v));drive(rt,w,()->centered(p,sb.egress().get(1)),350);
+     check(!p.isNoGravity()&&step(rt,ports).outcome()==Outcome.PROGRESSED,"observed safe actual model exit");posts(rt);check(w.releases==1&&rt.root.lifts.ticket(p.getUUID()).isEmpty()&&rt.root.people.person(p.getUUID()).isEmpty()&&rt.root.people.require(id(12)).anchor().equals(b.id()),"same player ticket retired only after exit and NPC arrived");
+     check(!w.pc.acknowledge(p,w.ack(w.latest)),"released session cannot acknowledge");

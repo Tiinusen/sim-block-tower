@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:41:27
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Multiple crews and safe retreat coordination
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Multiple crews and safe retreat coordination
 
 - WorkTeamId, TaskId, TowerId, PlanRevision and worker generation identify every crew mandate. Separate paid jobs share one spatial/workstep/route/scaffold coordinator; no second AI, cross-tower reassignment from proximity or worker cleanup of someone else's support. Keep actual world/dimension/owner bound from purchase through physical receipt; F0 from verified ground/Core, not player Y.
@@ -41,12 +41,12 @@ Keep physical safety and economic job responsibility independent. Native shared 
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [13-BYGGLAG-SCAFFOLD-DEADLOCK.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/13-BYGGLAG-SCAFFOLD-DEADLOCK.md`, lines 1–44.
-- [14-CHUNK-HISS-FLERTORN-GRANSER.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/14-CHUNK-HISS-FLERTORN-GRANSER.md`, lines 1–33.
+- `13-BYGGLAG-SCAFFOLD-DEADLOCK.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/13-BYGGLAG-SCAFFOLD-DEADLOCK.md`, lines 1–44.
+- `14-CHUNK-HISS-FLERTORN-GRANSER.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/14-CHUNK-HISS-FLERTORN-GRANSER.md`, lines 1–33.
 
 ---
 
@@ -54,8 +54,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: diI2uFZHOwlWx8ta8OiL_SjkhsrEt4xLpaHdOuxifFM
+  - Value: M_xOzYEDlpepoV7G6oR7mcVkmz16vWVqmFLjZYyl0GE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: ahFpfuaEAs-0BPv3I36VUvbm0ZEvx7AqQxVCjMt1kww
+  - Value: _eVhtvZ1aNiq41tSH_LfuP35c3JZcTsCOcaG8qeFufQ

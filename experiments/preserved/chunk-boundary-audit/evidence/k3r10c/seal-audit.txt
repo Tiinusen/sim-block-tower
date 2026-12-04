@@ -1,0 +1,5 @@
+Phase 1: DataVersion=5023; native marker matches journal sequence 428; 5/5 raw file hashes match; 2/2 scope manifest entries
+00000053-4254-4b33-0000-0000000000cd 252 raw blocks matched sealed digest {'air': 177, 'stone': 67, 'foreign:Block{minecraft:oak_door}[facing=west,half=lower,hinge=left,open=true,powered=false]': 1, 'foreign:Block{minecraft:oak_door}[facing=west,half=upper,hinge=left,open=true,powered=false]': 1, 'foreign:Block{minecraft:water}[level=8]': 3, 'foreign:Block{minecraft:water}[level=1]': 1, 'iron': 1, 'foreign:Block{minecraft:sand}': 1}
+00000053-4254-4b33-0000-000000000069 252 raw blocks matched sealed digest {'air': 182, 'stone': 67, 'foreign:Block{minecraft:oak_door}[facing=west,half=lower,hinge=left,open=false,powered=false]': 1, 'foreign:Block{minecraft:oak_door}[facing=west,half=upper,hinge=left,open=false,powered=false]': 1, 'iron': 1}
+FULL chunks 4
+RAW_NATIVE_SEAL_PASS; 5 saved file hashes; 1 native seal boundary; 2 scope digests; 504 actual saved block values; terminal scope only, no closure claim

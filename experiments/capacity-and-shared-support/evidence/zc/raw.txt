@@ -1,0 +1,11 @@
+SOURCE_MATCH 131
+SAVED_HASHES 6
+TRACE_JOURNAL_SUPPORT_IDS_MATCH 10
+TRACE {'SAVE': 1, 'START': 1, 'STEP': 40, 'STEP_DONE': 39, 'FIXTURE': 1, 'PLAYER_STAGING': 1, 'WRITE_SCOPE': 1, 'BUILDER_BODY': 1, 'SUPPORT_OBSERVED': 10, 'WAIT_SAMPLE': 4, 'SCAFFOLD_ARRIVAL': 2, 'FS4_ABORT_POINT': 1, 'FS4_BLOCK': 1, 'FS4_RETIRE': 3, 'FS4_UNBLOCK': 1, 'FS4_RETREAT': 1, 'RESULT': 1, 'COMPLETE': 1, 'STOP': 1} progressive retirement 1
+NATIVE_SEAL 4b081c0e-1c7e-4a30-9fe6-0d62bb0e1f48;13e82a0c-1e4d-4b33-a92f-347e8358809f;267;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+RAW_WORLD_MATCH 47 /47; chunks [(64, 64), (64, 65), (65, 65)] data versions [5023]
+BUILDER_RAW ad0aa940-a1be-4609-88d0-5ae460e4bee7 [1044.5, -52.0, 1044.5] OnGround 1 NoGravity 0 entity records 1
+DURATION actual horizontal scaffold crossing and cleanup 8.693 s
+DURATION actual FS4 safe retreat and progressive cleanup 4.75 s
+DURATION actual vertical JIT climb and cleanup 11.799 s
+NATIVE_ZC_SCAFFOLD_RAW_PASS

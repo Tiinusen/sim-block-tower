@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
   - Created At: 2026-12-03 14:11:25
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Progression
   - Status: ready/local
 
@@ -25,7 +25,7 @@ Normal progression follows SimTower's stars and unlocks through real functioning
 
 ## Design Direction
 
-Use the common actual room, service, arrival and population rules. Keep [historical star reference](001-2-star-reference.decision.trace.md) distinct from adopted rules.
+Use the common actual room, service, arrival and population rules. Keep [historical star reference](001-2-star-reference.evidence.trace.md) distinct from adopted rules.
 
 ---
 
@@ -33,8 +33,8 @@ Use the common actual room, service, arrival and population rules. Keep [histori
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: BoH5NaZSPXlg5S971etqNr9-MosnDnG9_8cIQ1TaMuM
+  - Value: PHpLyJyVqOdgD198q3EzoJ2dRHEiO6QJpSwIBUpNVLY
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Sd3NvIASjKf4BJYZC8-K6gElzTcY5yHbNrs08rFN1BI
+  - Value: YHCJ_OMvPi9GYFrkYRZaHqJ7oygvrw8UwJoatk8bz_A

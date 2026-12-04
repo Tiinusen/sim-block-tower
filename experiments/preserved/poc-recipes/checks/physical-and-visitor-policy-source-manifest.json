@@ -1,0 +1,98 @@
+[
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/Geometry.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/Geometry.java",
+    "sha256": "054882f58e5ab4f8b6e896bc437014fa38e7288ba575e8a35eb98983832d4c86"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/BlockStepLift.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/BlockStepLift.java",
+    "sha256": "fff4f4e88f0d95e5a4612e220f1dc9dcf4d6c7eea9cd69dd4f975038efe9dabe"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/PhysicalLiftMotion.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/PhysicalLiftMotion.java",
+    "sha256": "0b08ed3bd7dd6dcab9f9f81dc31a0496a3d067cbbadaef3dfafc6a0b0111ba80"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/GridLiftCabin.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/GridLiftCabin.java",
+    "sha256": "5d0035688634d8f2f2f9497bf130ef26adbf4a4993eb156ccc832087f7c1f3f3"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/LiftPassengerQueue.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/LiftPassengerQueue.java",
+    "sha256": "b8a196adacd6fba91831cfea554bee0f6fef0bd1c0657a1b82b118dc9dd05f20"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/LiftQueueLayout.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/LiftQueueLayout.java",
+    "sha256": "2b32abe0c5ba447ec0ebe6ef249e2ee153b19b1cbc6df96fcecadef2b8539040"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/LiftSpeedProfile.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/LiftSpeedProfile.java",
+    "sha256": "6a1dbd1a41e28ee346b5380747073dc5849ed8e454b2b6485980fcf5811a35ba"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/LiftStationPolicy.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/LiftStationPolicy.java",
+    "sha256": "00a8efe0c32648c4a6563ddc4677f2173a65fa5864a33c3c61a9a72c5978c5c4"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/LiftStressDistribution.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/LiftStressDistribution.java",
+    "sha256": "75c5b4d7ac303cf64794042f35c3083c624c2395de0a55c00ec22fe0fbe0e104"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/VisitorJournal.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/VisitorJournal.java",
+    "sha256": "26bc18156f9d20e2e6e669db28f5db9abed5f2f89d07d607ddab4587f4ae073b"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/tests/LobbyElevationTest.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/LobbyElevationTest.java",
+    "sha256": "8e694eb1de703c0878f9fc053d598bebbec27e855f530a6d13710f43f6b1c29b"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/tests/BlockStepLiftTest.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/BlockStepLiftTest.java",
+    "sha256": "012c1f031ddbf1eb207fb2ef22cb782ad4cbb3b6a9c9b5d8722e51767aaa63ff"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/tests/PhysicalLiftMotionTest.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/PhysicalLiftMotionTest.java",
+    "sha256": "a5718e3149d285108c119f1c2f4223884b946dcbd01397cab6062d812f04b0fc"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/tests/GridLiftCabinTest.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/GridLiftCabinTest.java",
+    "sha256": "276d29e3455a91d4f7502fbf881fe2c24ad3702fce46c2c486ec7f4056c2b3fe"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/tests/LiftPassengerQueueTest.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/LiftPassengerQueueTest.java",
+    "sha256": "dae4e258836ebc7e0ae9e4eadaebe137a8b572111e1cbeada12ddd93706a150e"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/tests/VisitorJournalTest.java",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/VisitorJournalTest.java",
+    "sha256": "e42c6a1277f4958fd4298a7b5283b1fdc1edb09b092ff8bdaa4f904de9116df0"
+  }
+]

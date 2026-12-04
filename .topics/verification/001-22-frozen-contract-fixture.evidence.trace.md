@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 20:08:07
   - Authors: Forge (ChatGPT)
-  - Why: Restore exact inherited source details during semantic review; independent acceptance pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Historical I0 contract fixture and model counterexamples
   - Status: ready/local
 
@@ -27,13 +27,13 @@
 ## Provenance
 
 - Known Source: D1 §§21.25–21.26, SimBlockTower-D1-gransutforskare.py and SimBlockTower-I0-kedjesimulering.py as described in D1.
-- Preservation Basis: Exact baseline retained; scoped extraction from the identified source ranges.
+- Preservation Basis: Scoped extraction from the identified historical source ranges; original inputs are retained temporarily during review.
 - Provenance Limits: Reported historical results or baseline code observations, not a new native execution. Numerical checks do not constitute product acceptance.
 
 ## Evidence Material
 
 - baseline-material
-  - Material: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip).
+  - Material: `I0.18zk` historical baseline (provenance only).
   - Material Kind: Source-bound technical evidence and limitations.
   - Description: Scope and observations follow.
     - `sbt-i0-contract-v1`: normal separate Overworld, F0 Y80 F1 Y85, footprint11×17, Foreman, at least one Builder, one cashier in three-station reception, lobby guard, office manager, valid door/corridor and separate F0/F1 lift/work-permit fixture. 100000 test treasury, two revenue lots2000/1000, physical denomination1000, one FIFO cashier slot3500ms, member and outsider, old cell job and active lift; version/revision/op/payload hash. None are universal terrain, balance or template values. Actual geometry needs collision/escape measurement.
@@ -44,7 +44,7 @@
 
 ## Preservation And Fidelity
 
-- Preservation State: Original source, evidence and reference indexes retained in frozen baseline.
+- Preservation State: Inherited source observations are preserved in this artifact; original archives are temporary migration review inputs, not repository dependencies.
 - Fidelity Notes: Keep implementation, test scope, normative rules and open gaps separate. Original historical status is not rewritten.
 - Known Losses: Detailed trace, exact fixture setup and full code remain in the original material; no new native experiment here.
 
@@ -56,7 +56,7 @@
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1844–1886.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1844–1886.
 
 ---
 
@@ -64,8 +64,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: HMZNQNmgKwdVdRfKv8_yBpFik3LCqLsX5pcK-68pMlc
+  - Value: VGqXvU3H0WSNg0AhqTu9ZND6q_1MwIhwk4m4fpaK7PE

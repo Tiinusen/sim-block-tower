@@ -1,0 +1,15 @@
+diff --git a/before/A3ClientAutoShutdown.java b/after/A3ClientAutoShutdown.java
+index 3ee945c..b80509e 100644
+--- a/before/A3ClientAutoShutdown.java
++++ b/after/A3ClientAutoShutdown.java
+@@ -26,8 +26,8 @@ public final class A3ClientAutoShutdown {
+             if(!Files.isRegularFile(READY))return;
+             try {
+                 String value=Files.readString(READY,StandardCharsets.UTF_8);
+-                if(!value.startsWith("A3_G2_SHARED_3LANE_SHAFT_V41\n"))return;
+-                delay=20; // one second after confirmed suite_complete
++                if(!value.startsWith("A3_FS0_FS8_FLOOR_TAKEOVER\n"))return;
++                delay=200; // 10 client seconds * 20 ticks
+             }catch(IOException e){return;}
+         }
+         if(--delay==0){

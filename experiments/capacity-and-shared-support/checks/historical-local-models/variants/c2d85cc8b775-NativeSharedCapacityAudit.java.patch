@@ -1,0 +1,102 @@
+diff --git a/before/NativeSharedCapacityAudit.java b/after/NativeSharedCapacityAudit.java
+index c3ab87a..5a751be 100644
+--- a/before/NativeSharedCapacityAudit.java
++++ b/after/NativeSharedCapacityAudit.java
+@@ -53,15 +53,6 @@ public final class NativeSharedCapacityAudit {
+   for(int i=0;i<cells.size();i++){path.next=i;p.movementTick(new EntityTickEvent.Pre(v));if(v.isNoAi()||nav.getPath()!=path)throw new AssertionError("fenced model segment "+feet(v)+" -> "+cells.get(i));pose(v,cells.get(i));}
+   p.movementTick(new EntityTickEvent.Pre(v));check(v.isNoAi()&&feet(v).equals(dest),"full body stopped at actual model destination");nav.overrideNodes=null;
+  }
+- /** Drive the exact existing production Entity Pre callback across the door.
+-  * No path/pose assignment, no synthetic boarding receipt. */
+- static void guide(ServerFoundationRuntime rt,NativeStationPresence p,Villager v,CellKey dest){
+-  var start=v.getBoundingBox();int moves=v.motionCalls;boolean ok=false;
+-  for(int i=0;i<100;i++){rt.post();p.movementTick(new EntityTickEvent.Pre(v));var b=v.getBoundingBox();
+-   if(b.minX>=dest.x()&&b.maxX<=dest.x()+1&&b.minZ>=dest.z()&&b.maxZ<=dest.z()+1&&v.onGround()&&v.isNoAi()){ok=true;break;}}
+-  check(ok&&v.motionCalls>moves&&v.getNavigation().getPath()==null,"measured guided door to "+dest+" from "+start+" now "+v.getBoundingBox());
+-  p.movementTick(new EntityTickEvent.Pre(v)); // clear observed outward waypoint, if any
+- }
+  static Result step(ServerFoundationRuntime rt,LiftStepper.Ports ports)throws Exception{return NativePlayerCarrierAudit.step(rt,ports);}
+  static Car car(ServerFoundationRuntime rt){return NativePlayerCarrierAudit.car(rt);}
+  public static void main(String[] args)throws Exception{
+@@ -97,61 +88,19 @@ public final class NativeSharedCapacityAudit {
+     var async=new java.util.concurrent.atomic.AtomicBoolean(true);var otherThread=new Thread(()->async.set(NativeStationPresence.softPair(v0,v1)));otherThread.start();otherThread.join();check(!async.get(),"other thread hard");
+     v1.alive=false;check(!NativeStationPresence.softPair(v0,v1),"dead body hard");v1.alive=true;
+     rt.root.people.invalidateEntityObservation(v1.getUUID());check(!NativeStationPresence.softPair(v0,v1),"stale observation hard");var p1=rt.root.people.require(persons.get(1));run(rt,()->rt.root.people.planConfirmBody(p1.id(),p1.body().generation(),v1.getUUID(),BODY_FIXTURE));check(NativeStationPresence.softPair(v0,v1),"fresh modeled same binding");
+-    // Actual asynchronous append started and not installed by owner yet. Vanilla
+-    // Entity.push can occur at exactly this boundary (ZH server crash).
+-    var before=rt.root.people.require(persons.getFirst());long pairSequence=rt.root.sequence();
+-    var pending=rt.lane.submit(()->rt.root.people.planRename(before.id(),before.revision(),"Pending pair-push probe")).orElseThrow();
+-    check(rt.lane.startSubmitted(pending)&&rt.lane.metrics().inFlight()&&pending.state()==com.simblocktower.foundation.journal.AsyncCommandLane.State.PERSISTING,"real pending commit");
+-    check(rt.root.sequence()==pairSequence,"pending frame not installed");
+-    check(NativeStationPresence.softPair(v0,v1)&&NativeStationPresence.softPair(v1,v0),"PAIR_PUSH_DURING_ACK original pair remains soft without crashing");
+-    boolean blocked=false;try{rt.root.people.person(before.id());}catch(IllegalStateException ex){blocked=ex.getMessage().contains("commit pending");}check(blocked,"general person read still fenced");
+-    blocked=false;try{rt.root.people.authorizes(before.id(),v0.getUUID(),before.body().generation());}catch(IllegalStateException ex){blocked=ex.getMessage().contains("commit pending");}check(blocked,"movement authorization still fenced");
+-    var strictPair=NativeStationPresence.class.getDeclaredMethod("softOwnedPair",Entity.class,Entity.class);strictPair.setAccessible(true);
+-    blocked=false;try{strictPair.invoke(presence,v0,v1);}catch(java.lang.reflect.InvocationTargetException ex){blocked=ex.getCause() instanceof IllegalStateException&&ex.getCause().getMessage().contains("commit pending");}check(blocked,"explicit motion/occupancy pair policy still has strict journal guard");
+-    server.level.bodies.add(stranger);check(!NativeStationPresence.softPair(stranger,v0)&&!NativeStationPresence.softPair(v0,player)&&!NativeStationPresence.softPair(v0,cross),"pending foreign/player/copy remains hard");server.level.bodies.remove(stranger);
+-    rt.root.people.invalidateEntityObservation(v1.getUUID());check(!NativeStationPresence.softPair(v0,v1),"observation invalidation immediate while append pending");
+-    long deadline=System.nanoTime()+10_000_000_000L;while(!rt.lane.idle()){rt.post();if(System.nanoTime()>deadline)throw new AssertionError("pair ack drain");Thread.sleep(1);}
+-    check(pending.state()==com.simblocktower.foundation.journal.AsyncCommandLane.State.SUCCEEDED&&rt.root.sequence()==pairSequence+1,"actual ACK installed once");check(!NativeStationPresence.softPair(v0,v1),"ACK unrelated to observation must not resurrect stale pair");
+-    var pFresh=rt.root.people.require(persons.get(1));run(rt,()->rt.root.people.planConfirmBody(pFresh.id(),pFresh.body().generation(),v1.getUUID(),BODY_FIXTURE));check(NativeStationPresence.softPair(v0,v1),"fresh confirmation restores pair after ACK");
+-    System.out.println("PAIR_PUSH_PENDING_ACK_MODEL_PASS actual append, normal reads fenced, immediate invalidation and re-confirmation");
+     check(rt.root.lifts.queueHead(service.id(),a.id(),com.simblocktower.foundation.lift.LiftTypes.Direction.UP,24).size()==22,"22 actual tickets for 21 seats");
+     check(step(rt,ports).outcome()==Outcome.PROGRESSED,"dispatch actual queue");NativePlayerCarrierAudit.phase(rt,ports,Phase.BOARD,12,w);
+     check(step(rt,ports).outcome()==Outcome.PROGRESSED,"full FIFO offer");var offered=rt.root.lifts.manifest(id(5));check(offered.size()==21&&offered.getFirst().player()&&offered.stream().allMatch(t->t.state()==TicketState.OFFERED),"21 offered, player and 20 NPCs");
+     check(rt.root.lifts.ticket(persons.getLast()).orElseThrow().state()==TicketState.WAITING,"overflow remains original FIFO");
+     var playerSeat=cell(2002,64,2019);NativePlayerCarrierAudit.drive(rt,w,()->w.latest!=null&&w.latest.armed()&&NativePlayerCarrierAudit.centered(player,playerSeat),300);w.deliver();
+-    var seat=cell(2001,64,2019);var approach=cell(2001,64,2023);server.level.modelDoorCollision=true;
+-    if(args.length>1&&args[1].equals("return-only")){
+-     var v=bodies.getFirst();var q=feet(v);walk(rt,presence,v,cell(q.x(),64,2024),cell(2001,64,2024),approach);v.setPos(2001.475,64,2023.5);v.ground=true;
+-     // Stop while the BODY still overlaps the threshold, not when merely a
+-     // tile center reports it. Expire the original offer without relocation.
+-     for(int k=0;k<60&&v.getBoundingBox().minZ>=2022;k++){rt.post();presence.movementTick(new EntityTickEvent.Pre(v));}
+-     check(v.getBoundingBox().minZ<2022&&v.getBoundingBox().maxZ>2021&&v.getBoundingBox().maxZ>2022,"actual partial door passage before return");
+-     var person=persons.getFirst();var originalOrder=rt.root.lifts.ticket(person).orElseThrow().order();advance(rt,car(rt).due());
+-     check(run(rt,()->rt.root.lifts.planReturnOffers(rt.root.lifts.action(id(5)).orElseThrow(),List.of(person),ports.evidence())).outcome()==Outcome.BLOCKED,"cannot release a straddling offered NPC");
+-     guide(rt,presence,v,cell(2001,64,2024));walk(rt,presence,v,cell(2002,64,2024),a.anchor());
+-     check(run(rt,()->rt.root.lifts.planReturnOffers(rt.root.lifts.action(id(5)).orElseThrow(),List.of(person),ports.evidence())).outcome()==Outcome.PROGRESSED,"physical return permits original FIFO ticket");
+-     check(rt.root.lifts.ticket(person).filter(t->t.state()==TicketState.WAITING&&t.order()==originalOrder).isPresent(),"same age after actual return");
+-     System.out.println("GUIDED_DOOR_RETURN_MODEL_PASS checks="+checks+" setup_claims="+keys.size()+" original_order="+originalOrder);return;
+-    }
++    var seat=cell(2001,64,2019);var approach=cell(2001,64,2023);
+     for(int i=0;i<20;i++){
+      var v=bodies.get(i);var q=feet(v);walk(rt,presence,v,cell(q.x(),64,2024),cell(2001,64,2024),approach);
+-     // Model a measured offset of 0.025 from the block center, as in ZI.
+-     // Subsequent passage is ONLY actual production Entity.move, not pose.
+-     v.setPos(2001.475,64,2023.5);v.ground=true;
+      if(i==0){
+-      var obstruction=new Entity();obstruction.box=new AABB(2001.3,64,2022.4,2001.95,65.8,2022.9);server.level.bodies.add(obstruction);
+-      for(int k=0;k<30;k++){rt.post();presence.movementTick(new EntityTickEvent.Pre(v));}
+-      var stopped=v.getBoundingBox();int calls=v.motionCalls;long seq=rt.root.sequence();
+-      for(int k=0;k<8;k++){rt.post();presence.movementTick(new EntityTickEvent.Pre(v));}
+-      check(v.getBoundingBox()==stopped,"foreign body denies next guided sweep");check(v.isNoAi()&&v.getNavigation().getPath()==null&&v.motionCalls==calls&&rt.root.sequence()==seq,"blocked physical guide does not write or progress");
+-      check(rt.root.lifts.ticket(persons.getFirst()).filter(t->t.state()==TicketState.OFFERED).isPresent(),"foreign obstruction retains original offer");server.level.bodies.remove(obstruction);
+-      v.rejectMotion=true;calls=v.motionCalls;rt.post();presence.movementTick(new EntityTickEvent.Pre(v));check(v.motionCalls>calls&&v.getBoundingBox()==stopped,"collision-limited move refusal does not forge pose");v.rejectMotion=false;
+-      // Explicitly remove the existing loaded door support; old observed
+-      // path or offer cannot authorize a movement through a damaged dock.
+-      var floor=cell(2001,63,2021);var orig=server.level.getBlockState(pos(floor));server.level.setBlock(pos(floor),Blocks.AIR.defaultBlockState(),2);calls=v.motionCalls;
+-      rt.post();presence.movementTick(new EntityTickEvent.Pre(v));check(v.motionCalls==calls,"unverified door support blocks direct passage");server.level.setBlock(pos(floor),orig,2);
++      var obstruction=new Entity();obstruction.box=new AABB(2001.2,64,2022.2,2001.8,65.8,2022.8);server.level.bodies.add(obstruction);
++      var path=route(v,seat);v.getNavigation().overrideNodes=path.stream().map(c->new net.minecraft.world.level.pathfinder.Node(c.x(),c.y(),c.z())).toList();rt.post();presence.movementTick(new EntityTickEvent.Pre(v));check(v.isNoAi()&&v.getNavigation().getPath()==null,"foreign obstruction denies actual next sweep");server.level.bodies.remove(obstruction);for(int k=0;k<21;k++)rt.post();
+      }
+-     guide(rt,presence,v,seat);check(feet(v).equals(seat),"shared own-NPC deep goal");
++     walk(rt,presence,v,seat);check(feet(v).equals(seat),"shared own-NPC deep goal");
+     }
+     check(bodies.subList(0,20).stream().allMatch(v->feet(v).equals(seat)),"20 actual modeled bodies share same deep cell without reseating");
+     check(step(rt,ports).outcome()==Outcome.PROGRESSED&&rt.root.lifts.manifest(id(5)).stream().allMatch(t->t.state()==TicketState.RIDING),"all 21 physically observed boarding");
+@@ -159,13 +108,11 @@ public final class NativeSharedCapacityAudit {
+     var original=v0.box;v0.box=player.box;long writes=rt.port.writes(),seq=rt.root.sequence();step(rt,ports);check(rt.port.writes()==writes&&rt.root.sequence()==seq,"player/NPC intersection blocks same physical move even with valid ticket/ACK");v0.box=original;
+     var foreign=new Entity();foreign.box=new AABB(2001.1,64,2018.1,2001.9,65.9,2018.9);server.level.bodies.add(foreign);step(rt,ports);check(rt.port.writes()==writes&&rt.root.sequence()==seq,"unknown entity inside car blocks durable physical attempt");server.level.bodies.remove(foreign);
+     server.level.bodies.remove(v0);step(rt,ports);check(rt.port.writes()==writes&&rt.root.sequence()==seq&&rt.root.lifts.manifest(id(5)).size()==21,"missing body cannot release custody");server.level.bodies.add(v0);
+-    var moveCounts=bodies.subList(0,20).stream().map(v->v.motionCalls).toList();
+-    NativePlayerCarrierAudit.phase(rt,ports,Phase.OPENING,100,w);boolean allTranslated=true;for(int i=0;i<20;i++)allTranslated&=bodies.get(i).motionCalls-moveCounts.get(i)==21;
+-    check(allTranslated&&player.getBoundingBox().minY==69,"all original bodies translated over 21 actual model steps");
++    NativePlayerCarrierAudit.phase(rt,ports,Phase.OPENING,100,w);check(bodies.subList(0,20).stream().allMatch(v->v.motionCalls==21)&&player.getBoundingBox().minY==69,"all original bodies translated over 21 actual model steps");
+     NativePlayerCarrierAudit.phase(rt,ports,Phase.ALIGHT,12,w);rt.post();presence.movementTick(new EntityTickEvent.Pre(v0));check(v0.isNoAi(),"NPC waits in own lane until departing player exits");
+     NativePlayerCarrierAudit.drive(rt,w,()->NativePlayerCarrierAudit.centered(player,sb.egress().getFirst()),600);check(step(rt,ports).reason().equals("ALIGHT_PARTIAL"),"player independently exits, retains NPC custody");posts(rt);check(w.releases==1&&rt.root.lifts.ticket(player.getUUID()).isEmpty()&&rt.root.lifts.manifest(id(5)).size()==20,"player released exactly once");
+     // Reverse ticket order, distinct physical landing cells. No NPC movement while player crosses.
+-    for(int i=19;i>=0;i--){var v=bodies.get(i);var e=sb.egress().get(20-i);guide(rt,presence,v,cell(2001,69,2024));
++    for(int i=19;i>=0;i--){var v=bodies.get(i);var e=sb.egress().get(20-i);walk(rt,presence,v,cell(2001,69,2024));
+       if(e.z()==2025)walk(rt,presence,v,cell(e.x(),69,2024),e);
+       else walk(rt,presence,v,cell(2000,69,2024),cell(2000,69,2027),cell(e.x(),69,2027),e);
+       var r=step(rt,ports);check(r.reason().equals(i==0?"ALIGHT_COMPLETE":"ALIGHT_PARTIAL"),"one verified egress "+i+" "+r);check(rt.root.people.require(persons.get(i)).anchor().equals(b.id())&&rt.root.people.require(persons.get(i)).body().entity().equals(v.getUUID()),"same original body and arrival "+i);

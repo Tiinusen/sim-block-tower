@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 19:53:01
   - Authors: Forge (ChatGPT)
-  - Why: Restore exact inherited source details during semantic review; independent acceptance pending.
+  - Why: Recover standing architecture fitness and debt-handling rules from historical quality contract.
   - Summary: Module boundaries and dependency fitness
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Module boundaries and dependency fitness
 
 - One NeoForge mod in one server process; modular bounded contexts, not microservices, generic framework, one Gradle project per domain or a GodManager. Logical levels: typed API/domain rules and records, application use cases/sagas, budgeted execution, NeoForge/vanilla ports and read-only views. Keep bootstrap/composition, infrastructure/serialization, assets and tests separately accountable.
@@ -31,6 +31,8 @@ This records the inherited operative design, not a new game-design decision or a
 - Player command is intent with resource ID, arguments, actor, expected revision. Server authenticates, applies current owner rule, creates durable case and publishes result/view. Views can lag and display current/pending/blocked and reason; menus refresh revisions. No direct client authority. Domain event bus is not NeoForge event bus.
 - Fleet owns dispatch/boarding/stops/work access; motion adapter only physical execution. Trip owns outcome, Movement local navigation. Reuse shared queue and person/crew/guard systems; Operations can express 18 room families as data profiles with small special behaviors. Presentation/telemetry cannot affect economic or world outcomes; physical bearing scaffolds are not decoration.
 - Fitness controls: forbidden imports, dependency cycles, public APIs and inventory of actual Minecraft writes, documented bounded adapter exceptions with no business authority. Reject direct setBlock from rooms/crew/security/economy, teleport/setPos from employment/security/reception, item-event balance mutation, per-job path engines and unrevisioned mutating client commands.
+
+- Historical quality gate recipe (TEKNISK-KVALITET.md SHA-256 `0527b7f91bedb4d9d1aa55992cbd029dae25960a823e854d98816e8e6b714fdc`, lines 237, 249–250, 253): use JDK `jdeps` on compiled production classes, allow only explicitly registered DAG edges and Java platform dependencies, forbid test/adapter dependencies in domain modules. No wildcard admission of new domains. Compiled dependencies alone cannot detect dynamic/reflection edges. Before merge/delivery run affected existing regressions plus positive and negative cases, review new code and recovery/unload boundaries. Resolve newly introduced high structural debt in the same stage or block its dependants with an identified blocker. Report measured, closed and open debt with uncertainty; no global low-debt claim based solely on a local green suite.
 
 ## Basis
 
@@ -42,12 +44,12 @@ Check shared boundaries against actual source before changing classes. No new fr
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1078–1135.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1516–1555.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1078–1135.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1516–1555.
 
 ---
 
@@ -55,8 +57,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: X1k_5w5bz3P6IelC6_TIWvdo-mPDAGwSPAExg7nXnxo
+  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: rEhSZzwTVPsgG6LbX8PFa72eIwiDCvsdBDgFxn-JWqw
+  - Value: 4eNFdiUMs066r6VfFF-O0Jskf0uPJ-DyBWlmsCkaZVg

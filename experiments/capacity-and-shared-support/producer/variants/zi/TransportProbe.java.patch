@@ -1,0 +1,23 @@
+--- base
++++ variant
+@@ -41,7 +41,7 @@
+ import java.util.function.*;
+ 
+ /** Disposable setup only. Production Post owns all body, route, ticket, door and carrier effects.
+- * No fixture NPC, NPC pose, arrival/custody ACK or arbitrary clock jump. Capacity setup catches up through the ordinary observed-clock transition before dispatch. Exact external obstruction/clear stimuli are logged separately. */
++ * No fixture NPC, NPC pose, arrival/custody ACK or clock advance. One exact external FS4 obstruction/clear stimulus is logged separately. */
+ @Mod("sbtk3probe")
+ public final class TransportProbe {
+     private static final String DIM="minecraft:overworld";
+@@ -360,11 +360,6 @@
+             }
+             step("actual all 22 queue positions",()->{boolean ready=queued(player.getUUID(),player,0);for(int i=0;i<npcIds.size();i++){var v=npc(npcIds.get(i));ready=(v!=null&&queued(npcIds.get(i),v,i+1))&&ready;}return ready;});
+             action("introduce external future carrier obstruction",this::blockFutureStep);
+-            // The staged queue is prepared with ordinary dispatch disabled. Do not
+-            // start the first boarding window at the stale initial calendar cursor.
+-            // Catch up through the existing observed-world-clock transition before
+-            // enabling the driver; never inject arbitrary time or extend a deadline.
+-            command("align staged calendar to observed world clock",()->root.calendar.planAdvance(ServerFoundationRuntime.ordinaryDayTime(level),10000,false),cursor->{var state=root.calendar.state().orElseThrow();long observed=state.anchor().elapsedTicks(ServerFoundationRuntime.ordinaryDayTime(level));require(cursor==state.cursor()&&observed>=cursor&&observed-cursor<=40,"calendar not aligned before dispatch: "+cursor+" vs "+observed);log("CAPACITY_CLOCK_ALIGNED","cursor="+cursor+"; observed="+observed);});
+             action("start ordinary dispatch with full demand",()->{require(orders.size()==22&&root.lifts.queueHead(SERVICE,a.id(),Direction.UP,24).size()==22&&root.lifts.manifest(CAR).isEmpty(),"expected 22 original queued requests");log("CAPACITY_QUEUE","orders="+orders+"; originalBodies="+bodies);root.driver(new SimulationDriver.Ports(s->false,(o,p,t)->CashTypes.RevenueProof.UNKNOWN,motion,(p,t)->false,null,0,null,0,motion),Set.of(Mode.LIFT),64,null,0,null,null,ports);rt.enableDriverPosts(()->ServerFoundationRuntime.ordinaryDayTime(level),1000);});
+             step("actual full mixed ride and distinct arrivals",this::observeRide);
+             action("terminal capacity evidence",()->{verifyTerminal();finish("PASS_M12_SHARED_CAPACITY_SCOPED","full STANDARD one player and 20 NPCs, overflow retains original request; no full multi-player or general recovery acceptance");});

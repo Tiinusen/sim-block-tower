@@ -1,0 +1,9 @@
+Phase 1: DataVersion=5023; native marker matches journal sequence 431; 4/4 raw file hashes match; 2/2 scope manifest entries
+00000053-4254-4b33-0000-0000000000cd 252 raw blocks matched sealed digest {'air': 182, 'stone': 67, 'foreign:Block{minecraft:oak_door}[facing=west,half=lower,hinge=left,open=false,powered=false]': 1, 'foreign:Block{minecraft:oak_door}[facing=west,half=upper,hinge=left,open=false,powered=false]': 1, 'iron': 1}
+00000053-4254-4b33-0000-000000000069 252 raw blocks matched sealed digest {'air': 182, 'stone': 67, 'foreign:Block{minecraft:oak_door}[facing=west,half=lower,hinge=left,open=false,powered=false]': 1, 'foreign:Block{minecraft:oak_door}[facing=west,half=upper,hinge=left,open=false,powered=false]': 1, 'iron': 1}
+FULL chunks 4
+Phase 2: DataVersion=5023; native marker matches journal sequence 514; 4/4 raw file hashes match; 2/2 scope manifest entries
+00000053-4254-4b33-0000-0000000000cd 252 raw blocks matched sealed digest {'air': 182, 'stone': 67, 'foreign:Block{minecraft:oak_door}[facing=west,half=lower,hinge=left,open=false,powered=false]': 1, 'foreign:Block{minecraft:oak_door}[facing=west,half=upper,hinge=left,open=false,powered=false]': 1, 'iron': 1}
+00000053-4254-4b33-0000-000000000069 252 raw blocks matched sealed digest {'air': 182, 'stone': 67, 'foreign:Block{minecraft:oak_door}[facing=west,half=lower,hinge=left,open=false,powered=false]': 1, 'foreign:Block{minecraft:oak_door}[facing=west,half=upper,hinge=left,open=false,powered=false]': 1, 'iron': 1}
+FULL chunks 4
+RAW_NATIVE_SEAL_PASS; 8 saved file hashes; 2 native seal boundaries; 4 scope digests; 1008 actual saved block values; terminal scope only, no closure claim

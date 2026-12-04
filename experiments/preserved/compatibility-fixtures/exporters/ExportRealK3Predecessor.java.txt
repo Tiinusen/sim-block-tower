@@ -1,0 +1,5 @@
+import com.simblocktower.foundation.SimulationRoot;
+import com.simblocktower.foundation.journal.FileJournal;
+import java.nio.file.*;
+/** Run against I0.17g compiled classes, never against new manifest. */
+public class ExportRealK3Predecessor { public static void main(String[] args)throws Exception {try(var r=new SimulationRoot(new FileJournal(Path.of(args[0])))){r.exportCheckpoint(Path.of(args[1]));}} }

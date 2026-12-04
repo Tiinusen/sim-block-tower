@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:48:08
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Revise the local migration candidate for source consolidation, experiment preservation and Sigma archive-retirement policy.
   - Summary: Current physical transport ports and custody
   - Status: ready/local
 
@@ -27,26 +27,31 @@
 ## Provenance
 
 - Known Source: IMPLEMENTATION §5 and active source NativeLiftAccess, NativePlayerCarrier; ZJ/ZK scope documented separately.
-- Preservation Basis: Exact baseline retained; scoped extraction from the identified source ranges.
+- Preservation Basis: Scoped extraction from the identified historical source ranges; original inputs are retained temporarily during review.
 - Provenance Limits: Reported historical results or baseline code observations, not a new native execution. Numerical checks do not constitute product acceptance.
 
 ## Evidence Material
 
 - baseline-material
-  - Material: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip).
+  - Material: `I0.18zk` historical baseline (provenance only).
   - Material Kind: Source-bound technical evidence and limitations.
   - Description: Scope and observations follow.
     - LiftFleet owns direction/FIFO/manifest/permits/sweeps. Source dock retained until arrival; efficient undock open. STANDING_FEET deck Y−1 and roof Y+3; legacy replay distinct. CabinGeometry three profiles/four directions. Explicit opt-in NativeCabinReadback MATCH is observation, not receipt; StationDoor two iron halves and supports via common CellGroup. Current local 541 cabin/door and 512 passenger checks incl432 setup. Ready FIFO prefix, no head skipping; expired offer requires safe return; ARRIVE requires original receipt chain and closed doors. Partial exit preserves remaining custody and dock reservation.
-    - DOCK_LIFECYCLE binds car/action/revision; only empty demand PARKING/RESTORING, fresh door/body/BE/wall support checks, support removed last, verified readback and Fleet commit before release. Same ID revival, no foreign overwrite. U 59 local; Z/ZA native scoped parking/revival. NPC/PLAYER ticket discriminator; allowedPlayer default false; original player UUID/serial, no synthetic NPC or offscreen player ACK, additive replay, distinct PersonRegistry identities. X reverse-order exit candidates retain legitimate occupied slots; actual grounded full-body egress; 523 local incl432 fixture, full occupied egress unresolved.
-    - Current shared STANDARD path 21 total, one player, separate column, at least 21 distinct landings. D1 allows multiple players and in-korg overlap; current NativeLiftAccess.mixedOffer/knownCabin limitations are implementation gaps, not general policy. ZJ guidedNpcDoor separate axes max .18/tick, lane center .625 vs .5, 1/64 alignment before depth and 3/16 open leaf, measured Entity.move and whole body/grounding, same controller and grant. ZF–ZI failures and ZJ proof in verification branch.
+    - DOCK_LIFECYCLE binds car/action/revision; only empty demand PARKING/RESTORING, fresh door/body/BE/wall support checks, support removed last, verified readback and Fleet commit before release. Same ID revival, no foreign overwrite. U 59 local; Z/ZA native scoped parking/revival; exact historical observations and replay below. NPC/PLAYER ticket discriminator; allowedPlayer default false; original player UUID/serial, no synthetic NPC or offscreen player ACK, additive replay, distinct PersonRegistry identities. X reverse-order exit candidates retain legitimate occupied slots; actual grounded full-body egress; 523 local incl432 fixture, full occupied egress unresolved.
+    - Current shared STANDARD path 21 total, one player, separate column, at least 21 distinct landings. D1 allows multiple players and in-korg overlap; current NativeLiftAccess.mixedOffer/knownCabin limitations are implementation gaps, not general policy. ZJ guidedNpcDoor reuses the bounded physical doorway recipe with actual full-body grounding and current grant; implementation details and negative history belong to [native integration evidence](../verification/001-9-native-integration-lessons.evidence.trace.md), [capacity evidence](../verification/001-3-zj-capacity.evidence.trace.md) and [station queues](001-2-station-queues.decision.trace.md).
     - NativePlayerCarrier disposable 64 sessions; Post at most 16 online players. Explicit client module registration and network path. Session nonce/ticket/sequence with actual server and client pose; armed ACK before movement is not physical completion; retry same frame/operation. Rebind only from verified stationary safe body/support and current receipt cursor. Actual reconnect, death/dimension, menu/cancel, unrestricted WASD/jump/sprint and mixed state remain open. NoGravity lifecycle needs recovery. Client-only accessor clears both keyPresses and moveVector; local V45+432 and codec15, not general native stress.
     - ArrivalSources atomically qualifies/adopts person/trip/parking/metro; retain parking return obligation until verified return even after promotion, metro quota per period. Actual ramp/station geometry, provider commuters, alternative source selection and closure/reconfiguration absent.
 
+- parking-revival-scope
+  - Material: [Z exact witness](../../experiments/capacity-and-shared-support/evidence/z/source-manifest.json), [ZA exact witness](../../experiments/capacity-and-shared-support/evidence/za/source-manifest.json), [Z journal replay](../../experiments/capacity-and-shared-support/evidence/z/journal-replay.txt), [ZA journal replay](../../experiments/capacity-and-shared-support/evidence/za/journal-replay.txt), [ZA client ACK](../../experiments/capacity-and-shared-support/evidence/za/client-frame-ack.json).
+  - Material Kind: Historical scoped native timeouts independently replayed during archive migration using exact tested historical foundation code in scratch, not new runtime tests.
+  - Description: Z and ZA each have 131 matching source hashes, six saved hashes, 738 matching terminal cells, same original NPC identity, two rides and 34 movement receipts. Z: seal961,43 verified groups, PARK verified, second car DORMANT with released envelope; actual player remained outside original required cell, restore/player boarding/scaffold NOT_RUN. ZA: seal917,45 groups, same second car PARK/RESTORE verified, second car BOARD; 98 exact frame/ACK pairs and seven input masks observed. Actual player at (1033.5,-55,1035.5), iron deck and clear feet/head, ground=false, no flight; temporary gravity fence released at STOP but durable ticket remains OFFERED. No boarding receipt, completed player ride or scaffold. Z and ZA both remain INCOMPLETE_TIMEOUT, not integrated PASS. `make test EXPERIMENT=preserved-witnesses` rechecks the selected saved cells, entity and player flags and retained client ACK tuples without opening original ZIPs; does not replay the native session.
+
 ## Preservation And Fidelity
 
-- Preservation State: Original source, evidence and reference indexes retained in frozen baseline.
+- Preservation State: Inherited source observations, selected exact historical journals, compact physical witnesses and old auditors are preserved; original archives are temporary migration review inputs, not repository dependencies.
 - Fidelity Notes: Keep implementation, test scope, normative rules and open gaps separate. Original historical status is not rewritten.
-- Known Losses: Detailed trace, exact fixture setup and full code remain in the original material; no new native experiment here.
+- Known Losses: Only selected terminal saved scope and reduced trace are retained; main source transfer is separate. No new native experiment here.
 
 ## Interpretation Limits
 
@@ -56,7 +61,7 @@
 
 ## References
 
-- [IMPLEMENTATION.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 58–72.
+- `IMPLEMENTATION.md` (historical source locator) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 58–72.
 
 ---
 
@@ -64,8 +69,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-transport.trace.md](001-transport.trace.md)
-  - Value: iIEYQ3Qgv4pu-CEVvDGq6Yc21LvppQ4AGl3mVDxdXVU
+  - Value: 9_4Y-7RVl9KPFwPvE71_PyNpWHef25o6FLnKj-f5hi8
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: WTLSzhHV8trIvEv-Ni1YbDPlfrUwk7Zr2rEkMs83tt0
+  - Value: oeJ74R_LYKKP_EnLIPfybXeuWevsCrJwbODk7Zy6bjg

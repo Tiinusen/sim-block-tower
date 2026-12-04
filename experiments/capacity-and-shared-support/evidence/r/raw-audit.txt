@@ -1,0 +1,18 @@
+SOURCE_MATCH 120
+SAVED_HASHES 4
+TRACE Counter({'STEP': 42, 'STEP_DONE': 41, 'WAIT_SAMPLE': 35, 'SAVE': 1, 'START': 1, 'FIXTURE': 1, 'STOP': 1})
+LAST_STEP actual initial body and upward ride
+LAST_WAIT actual initial body and upward ride; append pending; post=3859; lane=Metrics[submitted=2370, rejected=0, completed=2369, failed=0, pumps=3859, queued=0, inFlight=true]; driver=Optional[Result[state=WORKING, reason=WAIT_DURABLE_ACK]]
+LAUNCHER K3 START 2026-12-02 21:47:59,79
+BUILD_EXIT=0
+CLIENT_EXIT=0
+CLIENT_OR_BUILD_EXIT=0; checking terminal evidence separately.
+PROCESS_EXIT_BEFORE_EXPORT=0
+EXPORT STATUS=INCOMPLETE_OR_FAIL
+REASON=Cannot find path 'C:\Minecraft\SimBlockTower-A3-World-NPC-Batch-v12\k3-work\run\k3-auto-exit.ready' because it does not exist.
+SAVED_COMPLETE=True
+SAVED_ERROR=
+PROCESS_EXIT=0
+ENTITY 12cc07e1-dbca-462c-8ff3-867d10d2f7cf position [1037.5, -57.0, 1038.5] NoAI 1 OnGround 0 marker 105ec38d-e863-4768-aea2-affc0db3c28f:00005342-544d-3132-0000-00000000000c:1 motion [0.0, 0.0, 0.0] records 1
+ACTUAL_SUPPORT stone; feet/head air; grounded flag false
+RAW_NATIVE_INCOMPLETE_VERIFIED; no body confirmation or transport acceptance

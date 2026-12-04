@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 19:53:00
   - Authors: Forge (ChatGPT)
-  - Why: Restore exact inherited source details during semantic review; independent acceptance pending.
+  - Why: Preserve exact historical batching constraints without promoting fixture bounds to final limits.
   - Summary: Bounded scheduling and fair server work
   - Status: ready/local
 
@@ -23,13 +23,15 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Bounded scheduling and fair server work
 
 - Work follows due occurrences, active trips, dirty regions and active jobs, not number of all named people, inactive rooms or floor cells. No global scans per tick or per-role parallel scheduler. Population registry identity distinct from active visitor/case and employment schedule; promote visitor in place when employment or open incident requires it, retire only after dependent queue/trip/economy/incident receipts.
 - Use dueByTime, activeTripsByRegion, dirtyCellsByChunk, activeWorkByTower, queueByServicePoint, managerLotsByOwner, incidentsByTower, entityBindingsByPerson, roomByFootprint, pendingEffectsByChunk or equivalent existing indexes. Rebuild under controlled startup; incremental updates. Bound server work, continue cursor fairly, safety and critical calendar ahead of decoration, independent small towers must not starve.
 - Distinguish normal server processing, game calendar and actual elapsed service ([clock domains](001-7-clock-domains.decision.trace.md)). Forward/backward time and sleep use durable occurrence identity and critical barriers, not free physical service.
 - Instrument mean/p95/p99 tick duration, due lag/events processed, backlog by domain and tower, active navigation/repath, pending/world writes, chunks, NPC entities, reservations, event retries, cash mismatches, duplicate prevention, reconciliation, heap/disk. Record source and correlation/operation IDs. Configurable budgets and explicit budget categories before the corresponding implementation; no invented acceptable TPS, density or delay before dedicated profiling. [Release-scale conditions](../verification/001-14-release-scale.condition.trace.md) own the five-tower/100-logical-floor/ten-player scenario and its fault controls. Geometry registration, dirty-cell processing, reporting and world effects remain separate from lightweight logical simulation; budgeted region-interest materialization may not create a second person or change a visit outcome.
+
+- Historical TD02 batching contract (TEKNISK-KVALITET.md SHA-256 `0527b7f91bedb4d9d1aa55992cbd029dae25960a823e854d98816e8e6b714fdc`, line 232): the verified JVM slice bounded independent logical batches at 64 jobs and 128 tower visits. No physical writes or safety fences in those batches. ACK batching applies only after prerequisite effects already have receipts; it cannot replace a business transaction or physical ACK. Preserve durable acknowledgment and failed-write fencing; verify actual runtime driver uses bounded batching before accepting scale. These historical limits are evidence of one implementation, not universal balance parameters.
 
 ## Basis
 
@@ -41,12 +43,12 @@ Use real load gate; faster local suite or fewer Posts is not product performance
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1410–1445.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1695–1706.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1410–1445.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1695–1706.
 
 ---
 
@@ -54,8 +56,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: X1k_5w5bz3P6IelC6_TIWvdo-mPDAGwSPAExg7nXnxo
+  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: usvzaoAWV9r979vzHqR6_klM8AOC1FMbbjKn6c6rWFI
+  - Value: kRfValNtdu4KUvKz4wfIKVyXkhnPXo4wBdxK_o30V4s

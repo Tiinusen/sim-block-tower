@@ -11,8 +11,8 @@
   - Current Schema: [tiinex.condition.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/knowledge/condition/tiinex.condition.v1.schema.md)
   - Created At: 2026-12-03 18:52:11
   - Authors: Forge (ChatGPT)
-  - Why: Refine inherited semantic coverage against exact D1 and baseline source; independent review pending.
-  - Summary: Release integration, scale and free play acceptance
+  - Why: Retain the distinct integrated construction/maintenance and forced vertical-interchange expectation from earlier D1.
+  - Summary: End-to-end integration, profiling and release acceptance
   - Status: ready/local
 
 ---
@@ -39,9 +39,11 @@
   - G3: same named person via real vanilla walk, queue, lift, outdoor leg; smooth no competing order or magic arrival. Only allowed unseen normal intertower correction, never pursuit/escort.
   - G4: actual dedicated JDK25/NeoForge 26.3 server, >=5 simultaneous towers ~100 logical floors each, >=10 players (equivalent logical data where height limits); active and absent chunks, Office/cinema traffic, repair backlog, save/reload; time-series mean/p95/p99 tick, due/queue lag, per-tower fairness, navigation/replan, visible entities/chunks/world-writes/pending, memory and reconciliation. Configure and calibrate actual budgets, include retention/late ACK/dirty input, no fabricated TPS.
   - D1 chains 25–26: prove fair local due-index progress for multiple towers and offscreen queues under contention without a global per-tick sweep; calendar supplies due occurrences, owners perform effects. For save/reload and incompatible schema or unknown effect, replay original operation/revision/outbox only after qualified source and safe comparison, fence affected resource with visible diagnosis, keep independent work live. Use [recovery conditions](001-13-recovery-conflicts.condition.trace.md) and [ordinary recovery](../architecture/001-13-ordinary-recovery.decision.trace.md). Hard process crash, schema errors, chunks and inventory remain verification boundaries, not claims of global atomicity.
+  - Earlier D1 construction-tower plus maintenance end-to-end expectation remains a release-scope test design: build from a clean real surface with concurrent crews, rooms, floors, stairs and shared shaft; unreachable work stays in explicit reachability/construction wait until actual topology permits a route, not spawn/teleport. The high-floor route must require repeated lift→stairs→lift→stairs transitions; real block/door/station access and each arrival, support/retreat and permanent floor takeover are verified. Ordinary NPC traffic continues with distinct destinations and returns during construction. Inject failure into an actually running lift, close it safely, create repair order, route maintenance worker to a lawful service position, verify repair and return; include blocked access, occupied shaft lease, interruption during service and resumed original tickets. Increase load to agreed budgets and exercise unload, restart, changed blocks, death/lost entity, paused order and interrupted service. Correlate actual positions, routes, car/door/support/work/floor/trip IDs, ownership and mutation, wait states and tick percentiles; report PASS/FAIL/INCONCLUSIVE separately. Sigma personally observes natural mixed routes. This is not a new milestone or a requirement to execute the whole integrated test before the scoped M1.2 work.
   - Final: normal rule-following deterministic small test actor, one or two towers grow from actual start, use normal authenticated commands/payments/materials and wait for actual receipts; fixed seed, policy, checkpoint, simticks, input log. Observer can be outsider; after normal run Sigma freely plays Chaos Monkey with no script of attacks. Bankruptcy/destruction legitimate, invariant violations not. No test protection, free funds, direct world/owner mutations or instant towers. Technical and visual/play acceptance before player tests. Competitive AI future optional, not requirement.
 - Inputs Needed: [Bounded scheduling](../architecture/001-12-budgeted-execution.decision.trace.md), [test discipline](001-1-test-discipline.decision.trace.md), [people/service gate](001-11-people-transport-service.condition.trace.md), [recovery gate](001-13-recovery-conflicts.condition.trace.md), exact actual dedicated-server profiles and run IDs; prior scope preserved.
 - Evaluation State: not-evaluated
+- Additional historical source: Older D1 HUVUDKRAV.md SHA-256 `0a88a3de18a8f0433d34635054ca3717d485bdc9641bb6ae68874ee015251a92`, historical Construction Tower End-to-End + Maintenance section before v33; preserve the intended final integration expectation independently of old G-number terminology.
 
 ## Branch Outcomes
 
@@ -54,13 +56,13 @@
 - Does Not Prove: Any complete game, release, actual autonomous test agent or measured scaling currently exists.
 - Must Not Be Inferred: Design coverage or validation of this artifact constitutes product acceptance. A previously accepted scoped result is not to be rerun without a material question.
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1168–1170.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1230–1233.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1410–1425.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1985–1992.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2025–2025.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2055–2063.
-- [UTVECKLINGSPLAN.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/UTVECKLINGSPLAN.md`, lines 48–62.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1168–1170.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1230–1233.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1410–1425.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1985–1992.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2025–2025.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 2055–2063.
+- `UTVECKLINGSPLAN.md` (historical source locator) — archive member `DOKUMENTATION/UTVECKLINGSPLAN.md`, lines 48–62.
 
 ---
 
@@ -68,8 +70,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: cwClRSRD98NaIczjl4vjzeZmNYfSB387AWoB9HTGGAo
+  - Value: ug6mHkp7zm3bySo0JdcmrewPdYwTpz35sxs7yL8-UNA

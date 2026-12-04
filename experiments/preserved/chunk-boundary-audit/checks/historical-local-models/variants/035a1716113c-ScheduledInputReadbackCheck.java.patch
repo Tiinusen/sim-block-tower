@@ -1,0 +1,13 @@
+diff --git a/before/ScheduledInputReadbackCheck.java b/after/ScheduledInputReadbackCheck.java
+index 1441c46..b4427c6 100644
+--- a/before/ScheduledInputReadbackCheck.java
++++ b/after/ScheduledInputReadbackCheck.java
+@@ -21,7 +21,7 @@ public final class ScheduledInputReadbackCheck {
+         cb.fluidCount=0;ok(read.sample(scope).status()==UNKNOWN&&read.sample(scope).unknown()==1,"absent is not empty");
+         ok(l.getChunkSource().getChunkNow(0,0)==null,"no load requested");
+         l.absent.clear();ok(read.sample(scope).status()==PENDING,"original queue remains, no draining");
+-        ca=l.getChunkSource().getChunkNow(0,0);ca.blockCount=-1;ok(read.sample(scope).status()==UNKNOWN,"overflow/invalid count not evidence");
++        ca.blockCount=-1;ok(read.sample(scope).status()==UNKNOWN,"overflow/invalid count not evidence");
+         ca.blockCount=0;ok(read.sample(scope).status()==EMPTY_QUEUES_AT_POST,"fresh observation only");
+         reject(()->read.sample(List.of()));reject(()->read.sample(List.of(a,c(1,100,2))));reject(()->read.sample(List.of(new CellKey("foreign",0,64,0))));
+         var over=new ArrayList<CellKey>();for(int i=0;i<65;i++)over.add(c(i*16,64,0));reject(()->read.sample(over));

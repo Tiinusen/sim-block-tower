@@ -2,12 +2,23 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Clean generated output (dist)",
+      "label": "Build and run main mod (source migration pending)",
       "type": "process",
-      "command": "python3",
-      "args": ["${workspaceFolder}/scripts/clean.py"],
-      "windows": { "command": "py", "args": ["-3", "${workspaceFolder}/scripts/clean.py"] },
+      "command": "make",
+      "args": ["build"],
+      "windows": { "command": "make", "args": ["build", "PYTHON=python"] },
       "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run selected experiment (headless migration check)",
+      "type": "process",
+      "command": "make",
+      "args": ["test"],
+      "windows": { "command": "make", "args": ["test", "PYTHON=python"] },
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
       "problemMatcher": []
     }
   ]

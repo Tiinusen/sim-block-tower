@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:00:35
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Revise the local migration candidate for source consolidation, experiment preservation and Sigma archive-retirement policy.
   - Summary: Foreman, visible work and safe builder motion
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Foreman, visible work and safe builder motion
 
 - Foreman builds first reception. Order-specific crews arrive through reception, travel to work, visibly perform and return/leave after last task including superseded jobs. Choose safe work position with headroom, real support or explicitly allowed workspace flight. Do not wall in workers or obstruct next step. Sequence nearby coherent sections, not repeated long trips per layer. Upper shaft work from safe floor below requires verified lift access and door state.
@@ -36,16 +36,16 @@ D1 §8. [Transport](../transport/001-6-safe-work-access.decision.trace.md) owns 
 
 ## Consequences
 
-Use historical A3 v29 and current physical evidence for scaffold access; preserve route and body safety on interruption.
+Use historical A3 v29 and current physical evidence for scaffold access; preserve route and body safety on interruption. Historical R7.79 CrewRecoveryClock and RecoveryNudgePolicy replay passed 14+14 assertions in `make test EXPERIMENT=poc-policies`. Reuse the distinction between active reachable worksite drought and elapsed travel/waiting (pause during travel, reset on actual installed piece), and the nontrivial cardinal two-block displacement example instead of diagonal jitter. Historical 300/600 tick nudges and 1200 tick last-resort threshold with at least 80 ticks after last nudge are fixture constants, not approved product timings or a permission for timer teleport/remote completion. The current safety and worksite authority above supersede old fallback behavior. [Exact source selection](../../experiments/preserved/poc-recipes/checks/standalone-policy-source-manifest.json).
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 291–305.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 311–319.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 291–305.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 311–319.
 
 ---
 
@@ -53,8 +53,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: diI2uFZHOwlWx8ta8OiL_SjkhsrEt4xLpaHdOuxifFM
+  - Value: M_xOzYEDlpepoV7G6oR7mcVkmz16vWVqmFLjZYyl0GE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: dPIpyzHtrDiHWoS7HFRHv8Gzw4I-M6vyrbzBPm14aWQ
+  - Value: G_x73V0t8xZyefIMMxEkwVyXaGxLFijsRA_YpuAD9xA

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 13:48:12
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate durable verification or repository semantics without beginning product implementation.
+  - Why: Consolidate the unaccepted migration candidate with exact historical source evidence; retain artifact identity and qualified Parent.
   - Summary: Build output and repository boundary
   - Status: ready/local
 
@@ -23,13 +23,13 @@ The operator explicitly requested VS Code compatibility, a Git-friendly source r
 
 ## Decision
 
-- State: accepted operator direction; implementation of build routing pending
+- State: accepted operator direction; experiment routing partially qualified, main source port deferred
 - Subject: One main source tree and disposable build output
 
 - Keep shared editor configuration in `.vscode/`; source, scripts, authored assets and current `.topics/` artifacts can be committed after review. Do not commit generated binaries, package exports, caches, local Minecraft run worlds or logs.
-- All supported build paths, including Java core, NeoForge/native adapters and test package creation, must direct generated files to repository-root `dist/`. Put ephemeral Gradle state, compilation outputs, package staging, logs and test-run work beneath that root where the relevant tool supports it. A clean action removes `dist/` without deleting source, accepted evidence or semantic artifacts. Build infrastructure must explicitly enforce routing; `.gitignore` alone does not enforce it.
-- Use one main project. A manual test package is a reproducible derived artifact for a specific question with exact source manifest and raw-result export, not a separate permanent source tree. Promote useful selected raw evidence to durable evidence storage with provenance after review; never clean its only copy.
-- During migration the exact I0.18zk baseline archive is a local preserved audit reference, not a generated build. It must remain recoverable, but should not be accidentally committed as a redundant complete legacy delivery. Before removal from the carrier or Git-excluded local path, verify external availability and durable reference closure. Original evidence and source snapshots are not automatically disposable just because their extension is ZIP.
+- Route all main builds, dependency caches and run outputs to `dist/main/`; route experiment builds, dependencies, logs and disposable worlds to `dist/test/`. `dist/` is entirely removable; `lib/` is reserved for indispensable non-downloadable compilation inputs. One default VS Code build task and one default test task delegate to `Makefile`. The current `make build` intentionally stops until the main source has been consolidated. `make test` runs the selected historical headless contract (currently guided-lift), not a native Minecraft test. `make clean` removes only `dist/`. Native and Windows build routing are not yet qualified. During candidate preparation, `make verify-migration` is a separate read-only check of local artifact seals, Parent identities, acyclic rooted graph and selected historical source reconstruction; run it before a handoff. It supplements Tiinex qualification and does not change the default build/test tasks or authorize product work.
+- Use one main project and minimal reusable experiments under `experiments/`; keep experiment-specific evidence beside its code and otherwise indispensable preservation under `experiments/preserved/`. Keep unique image and sound assets under `assets/` pending rights and integration review. Use `source-manifest.json` for machine-readable byte provenance, not another semantic authority. `.topics` owns all decisions, results, reusable lessons and limitations; root README is only an entry point.
+- ZIP archives, including `evidence.zip`, are transport or temporary migration inputs and are not committed. Extract and qualify all useful unique material before retiring the originals. Reduce telemetry against its producer and oracle; retain important failures, exact measurements, scope and non-reproducible witnesses, not every routine row. An exact historical source or a verified patch may be cheaper and more useful than full raw output. No future reliance on archived ZIPs to understand current knowledge. Main source migration and implementation remain deferred.
 
 ## Basis
 
@@ -45,8 +45,8 @@ Initial `.gitignore`, editor settings and a scoped clean action can be prepared 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-engineering.trace.md](001-engineering.trace.md)
-  - Value: oOHcW0JYvijZcNwgR2dRCg1BW9n9wjtej62tpxvrjOI
+  - Value: v-TACm-4ZTebv30SOgk-fyOz64HDJiuSNJ9LOOMOBP8
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: cTv1OZ7IBLY87UPzpcjyA6xV1sOVO4POKbynw34k2xM
+  - Value: WL6iny1GOuojTsC7lfepUz0VTnslyCt5sfjlq3pHeMk

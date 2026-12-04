@@ -1,0 +1,18 @@
+SOURCE_MATCH 121
+SAVED_HASHES 4
+TRACE Counter({'STEP': 42, 'STEP_DONE': 41, 'OBSERVE': 9, 'WAIT_SAMPLE': 5, 'SAVE': 1, 'START': 1, 'FIXTURE': 1, 'BODY': 1, 'WALK_ARRIVAL': 1, 'COMPLETE': 1, 'STOP': 1})
+LAST_STEP actual initial body and upward ride
+LAST_WAIT actual initial body and upward ride; post=859; driver=Optional[Result[state=WORKING, reason=ADVANCE]]; person=Optional[Person[id=00005342-544d-3132-0000-00000000000c, name=Native transport test, depth=PERSISTENT, anchor=00005342-544d-3132-0000-00000000000a, job=Job[type=UNEMPLOYED, tower=null, role=], body=Body[generation=1, entity=30c994f4-6b8e-49a1-993d-c130ed3a68c0, state=ACTIVE], revision=4, tripSerial=1, jobGeneration=0]]; trip=Optional[Trip[person=00005342-544d-3132-0000-00000000000c, serial=1, destination=00005342-544d-3132-0000-00000000000b, steps=[Step[edge=00005342-544d-3132-0000-00000000000d, revision=1, from=00005342-544d-3132-0000-000000000009, to=00005342-544d-3132-0000-00000000000a, mode=WALK, duration=1], Step[edge=00005342-544d-3132-0000-00000000000e, revision=1, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, mode=LIFT, duration=1]], index=1, due=150]]; ticket=Optional[Ticket[person=00005342-544d-3132-0000-00000000000c, trip=1, leg=1, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=1, state=WAITING, car=null, kind=NPC]]; car=Optional[Car[id=00005342-544d-3132-0000-000000000005, service=00005342-544d-3132-0000-000000000004, station=00005342-544d-3132-0000-00000000000a, target=null, direction=UP, phase=OPENING, revision=2, due=184, parkingFor=null]]; writes=0; lastRefusal=NONE; actualBody=30c994f4-6b8e-49a1-993d-c130ed3a68c0; box=1035.1772379445524,-57.0,1041.0427573839752,1035.7772379683943,-55.049999952316284,1041.642757407817; ground=true; noAI=true; brainFence=true; marker=Optional[099663cc-f542-41f3-9c2c-c2b28a42b8b6:00005342-544d-3132-0000-00000000000c:1]
+LAUNCHER K3 START 2026-12-02 22:05:26,81
+BUILD_EXIT=0
+CLIENT_EXIT=0
+CLIENT_OR_BUILD_EXIT=0; checking terminal evidence separately.
+PROCESS_EXIT_BEFORE_EXPORT=0
+EXPORT STATUS=INCOMPLETE_OR_FAIL
+REASON=Session or terminal mismatch
+SAVED_COMPLETE=True
+SAVED_ERROR=
+PROCESS_EXIT=0
+ENTITY 30c994f4-6b8e-49a1-993d-c130ed3a68c0 position [1035.4772379564733, -57.0, 1041.3427573958961] NoAI 1 OnGround 1 marker 099663cc-f542-41f3-9c2c-c2b28a42b8b6:00005342-544d-3132-0000-00000000000c:1 motion [0.010580463665280869, -0.0784000015258789, 0.0684338756560142] records 1
+ACTUAL_SUPPORT stone; feet/head air; grounded flag true
+RAW_NATIVE_INCOMPLETE_VERIFIED; body and initial walk witnessed; no boarding or carrier acceptance

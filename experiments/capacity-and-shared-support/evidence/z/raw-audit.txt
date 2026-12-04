@@ -1,0 +1,9 @@
+SOURCE_MATCH 131
+SAVED_HASHES 6
+TRACE {'SAVE': 1, 'START': 1, 'STEP': 61, 'STEP_DONE': 60, 'FIXTURE': 1, 'PLAYER_INITIAL': 1, 'WRITE_SCOPE': 1, 'BODY': 1, 'OBSERVE': 47, 'WALK_ARRIVAL': 1, 'WAIT_SAMPLE': 29, 'BOARDING': 2, 'PARK_INTENT': 1, 'PARK_VERIFIED': 1, 'CARRIER_RECEIPT': 34, 'RIDE': 2, 'COMPLETE': 1, 'STOP': 1}
+TERMINAL INCOMPLETE_TIMEOUT; NO_PROGRESS; actual player ready at original station; append pending; post=3440; lane=Metrics[submitted=1916, rejected=0, completed=1915, failed=0, pumps=3440, queued=0, inFlight=true]; driver=Optional[Result[state=WORKING, reason=WAIT_DURABLE_ACK]]
+NATIVE_SEAL 685b85a6-1542-403f-a5d5-78b40b340bf7;6c1806be-b578-4420-a306-94ac0af89214;961;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+RAW_WORLD_MATCH 738 /738; chunks [(64, 64), (64, 65), (65, 65)] data versions [5023]
+NPC_RAW a45d8686-943d-498a-b2a9-a4fe2bb6d9cc [1032.527566371828, -60.0, 1042.3508363317605] OnGround 1 NoAI 1 entity records 1
+PLAYER_RAW 380df991-f603-344c-a090-369bad2a924a [1034.5993834529788, -55.0, 1040.9336652838042] OnGround 1 flying 0 required cell=(1034,-55,1038)
+NATIVE_Z_PARTIAL_RAW_PASS; physical parking and NPC journey accepted within scope; player/scaffold NOT_RUN

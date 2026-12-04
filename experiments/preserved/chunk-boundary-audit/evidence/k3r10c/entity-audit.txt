@@ -1,0 +1,4 @@
+entity minecraft:item 1c7afe79-3a95-4c97-b1de-2d7e3018d3bd pos [3082.5, -60.0, 1036.5] item {'count': 1, 'id': 'minecraft:oak_planks'}
+entity minecraft:armor_stand 2bc30e76-cc3b-454b-b0d5-5c3902f49409 pos [3095.5, -55.0, 1036.5] item None
+entity minecraft:item 42545ab7-c12d-4576-abbb-6c977e90c217 pos [3095.5, -55.5, 1030.5] item {'count': 1, 'id': 'minecraft:oak_planks'}
+RAW_ENTITY_AND_TRACE_PASS; marker and both blocker UUIDs persisted, both plank items retained, no claim of historical location or universal body authority

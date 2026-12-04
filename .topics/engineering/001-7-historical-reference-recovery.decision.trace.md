@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 15:23:34
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Consolidate the unaccepted migration candidate with exact historical source evidence; retain artifact identity and qualified Parent.
   - Summary: Exact historical source recovery and evidence retention
   - Status: ready/local
 
@@ -23,30 +23,25 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
-- Subject: Exact historical source recovery and evidence retention
+- State: accepted operator direction; archival migration incomplete
+- Subject: Preserve technical meaning without permanent delivery archives
 
-- Use frozen baseline [source member manifest](../../sources/adoption/baseline-member-manifest.csv), original `DOKUMENTATION/SPARBARHET/historik-medlemsindex.csv` and `historik-originalindex.csv`, `raw-archive-index.csv`, `raw-register.csv`, and `REFERENSER/EXTERNT-BEVARADE-ARKIV.csv` as source navigation and provenance, not current work/requirements or new evidence. Old status headings are historical. Earlier K identifiers are provenance; current planning authority belongs to the project and accepted milestones.
-- Recover exact earlier source using `python REFERENSER/HAMTA-REFERENS.py <filename> --archive <version>` from extracted baseline; if different candidates choose `--sha`, then `--out <new file>` for verified bytes. Example A3ThreeLaneShaftSuite.java v52. Original member hashes must match; local provenance paths `legacy_*` / `original_path` are not necessarily existing filesystem paths. External reference means request/recover exact missing original from retained parts, not assert it is locally carried. No general historical re-audit or rerun unless concrete question.
-- Frozen inventory: 8256 member rows,7442 local,814 external; 1740 unique deduplicated source members,1885 verified local positions; 54 indexed historical raw ZIPs retained alongside direct later result/source packages. Earlier HISTORIK.zip and 41 replaced-file carriers were intentionally not retained inside current baseline; exact external indexes preserve identification. Package integrity via `KONTROLLERA-PAKET.py` from clean extraction, not runtime tests. Raw receipts, exact tested source and known negative outcomes are useful independent of completed work status. Keep evidence raw and hash-addressable; no archive nesting or repeated build binaries merely for convenience.
-- The current `sources/adoption` ZIP is a temporary migration input and original evidence retrieval source, not a second production project or an instruction to commit it permanently. Before retirement preserve required exact reference files and evidence in a maintainable structure and qualify provenance/coverage and reduction. Do not lose historical learning by deleting the only source of a counterexample. No premature reduction, publishing or product implementation.
+- The historical archive family is migration input, not a future knowledge store. Inventory nested members by content SHA-256, compare source versions, distinguish unique code/assets/non-reproducible witnesses from boilerplate, generated outputs and repeated delivery copies. Preserve applicable source as minimal experiments or exact source patches; do not make a second production tree. Preserve exact identity and member locators in machine-readable source manifests. [Source provenance](../../experiments/preserved/source-provenance/source-members.json) identifies the original baseline and referenced document member hashes. Clause locators are historical review citations, never instructions to routinely recover ZIPs. The source manifest is not a second semantic authority.
+- Reduce telemetry with knowledge of the producer and final acceptance oracle. Count distinct scenario identities rather than repeated result rows; distinguish provisional PASS before cleanup from final results, model from native execution, and one participant's repeated trips from simultaneous distinct participants. Preserve meaningful negative observations even where the experiment can be rerun. Rerunning source is not proof of an identical stochastic native result.
+- Active knowledge belongs in `.topics` with sufficient context, parameters, outcomes, rationale and limits to be understood without inspecting source. Code and reduced evidence are for reproduction and investigation. Use `experiments/<experiment>/evidence/`, or `experiments/preserved/<subject>/` only where there is no natural experiment owner. No extra permanent Markdown report or history bank.
+- While migration is unfinished, keep exact original archives and old source indices as temporary review material. The baseline source manifest covers 669 members; the older source index recorded 8256 positions (7442 local, 814 external), 1740 unique deduplicated source members and 1885 verified local positions. These are provenance counts, not acceptance. The temporary [archive-member triage](../../sources/adoption/archive-member-triage.json) records 400 byte-unique nested/input ZIPs, 30,944 non-ZIP member occurrences and 5,909 byte-unique non-ZIP members by actual hash and representative member; its classification is mechanical identity, scoped retention or explicit review queue, not a semantic acceptance receipt. In this candidate 757 exact retained and 57 verified reconstructable members are distinguished from 1,497 scoped evidence provenance records; 118 still-unmigrated baseline main-source/resource hashes are explicitly deferred to the separate source consolidation. 179 pure checksum lists have their digest references in the inventory, six earlier documents have ordered nonblank line containment in mapped baseline documents; these are retirement candidates, not deletion authority. Remaining code, test, API fixture, documentation, tooling and other member categories are open until useful-content disposition is independently reviewed. Remove the triage index after its audit function closes; it is not a permanent source of truth. Missing original material cannot be classified as examined. The final gate requires no remaining useful knowledge dependent on an archive, not merely a hash pointer to an ignored ZIP.
 
 ## Basis
 
-Frozen `REFERENSER/LAS-MIG.md`, `00-LAS-MIG.md`, source/member/raw indexes. [Test discipline](../verification/001-1-test-discipline.decision.trace.md) owns when to reuse evidence; this contract owns how to recover exact source.
+Sigma's archive retirement, low-bloat and single-semantic-authority requirements; inherited historical recovery contract. The original source reports and indexes remain available during this migration only.
 
 ## Consequences
 
-Preserve precise external availability limitations. The package can support source recovery but is not evidence that every external file has been independently inspected.
+Do not commit historical packages or require routine external archive recovery. Keep exact byte provenance and meaningful reproducible witnesses where useful. Do not delete the only copy of unexamined evidence or useful source before qualified review. Do not begin main mod implementation during migration.
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
-
-## References
-
-- [LAS-MIG.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/LAS-MIG.md`, lines 1–7.
-- [00-LAS-MIG.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `00-LAS-MIG.md`, lines 16–31.
+[Migration acceptance](../verification/001-2-migration-acceptance.condition.trace.md) owns the shared gate.
 
 ---
 
@@ -54,8 +49,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-engineering.trace.md](001-engineering.trace.md)
-  - Value: oOHcW0JYvijZcNwgR2dRCg1BW9n9wjtej62tpxvrjOI
+  - Value: v-TACm-4ZTebv30SOgk-fyOz64HDJiuSNJ9LOOMOBP8
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: T2j4_A4lFcKFhxTnDKpfde0nQFvNiEu0VuywMgDqhZM
+  - Value: psn1KnA9s5aOVjb38kyf0eDE4yPCou7nOXIg5XivyUs

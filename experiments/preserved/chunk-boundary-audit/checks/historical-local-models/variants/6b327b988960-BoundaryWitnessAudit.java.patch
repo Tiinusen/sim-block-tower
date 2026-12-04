@@ -1,0 +1,94 @@
+diff --git a/before/BoundaryWitnessAudit.java b/after/BoundaryWitnessAudit.java
+index e8baf49..c0f1cf4 100644
+--- a/before/BoundaryWitnessAudit.java
++++ b/after/BoundaryWitnessAudit.java
+@@ -42,7 +42,6 @@ public final class BoundaryWitnessAudit {
+  }
+  static MutationIntent intent(ServerFoundationRuntime rt,K3OfficeFixture room){var task=rt.root.builds.pending(room.layout.profile().section().id()).getFirst();var r=rt.root.logicalBuilds.unmaterializedReceipt(task).orElseThrow();return new MutationIntent(task.work().operation(),r.tower(),task.spec().cell(),r.baselineRevision(),r.before(),task.spec().target());}
+  static boolean allows(ServerFoundationRuntime rt,K3OfficeFixture room,MutationIntent intent)throws Exception{var g=RoomMaterializationBarrier.forLevel(room.level);var m=g.getClass().getDeclaredMethod("allowsProduct",MutationIntent.class);m.setAccessible(true);return (Boolean)m.invoke(g,intent);}
+- static net.minecraft.world.entity.Entity bodyAt(K3OfficeFixture room){var c=room.layout.corridor();var e=new net.minecraft.world.entity.Entity();e.box=new AABB(c.x()+.2,c.y(),c.z()+.2,c.x()+.8,c.y()+1.8,c.z()+.8);return e;}
+  static void savedChange(K3OfficeFixture room,String scenario){
+   var cell=room.layout.corridor();var p=new net.minecraft.world.level.ChunkPos(cell.x()>>4,cell.z()>>4);var tag=room.level.getChunkSource().chunkMap.answers.get(p).join().orElseThrow();var data=tag.decoded;
+   if(scenario.equals("stored-digest")){var section=data.sectionData().stream().filter(x->x.y()==cell.y()>>4).findFirst().orElseThrow().chunkSection();section.putDecoded(cell.x()&15,cell.y()&15,cell.z()&15,Blocks.OBSIDIAN.defaultBlockState());}
+@@ -54,22 +53,9 @@ public final class BoundaryWitnessAudit {
+   var f=probe.getClass().getDeclaredField("steps");f.setAccessible(true);int count=0;
+   for(var item:(List<?>)f.get(probe)){
+    var label=item.getClass().getDeclaredMethod("label");label.setAccessible(true);String name=(String)label.invoke(item);var task=item.getClass().getDeclaredMethod("run");task.setAccessible(true);var fn=(BooleanSupplier)task.invoke(item);long limit=System.nanoTime()+20_000_000_000L;boolean injected=false;
+-   for(;;){
+-    if(!injected&&scenario.equals("early-blocked")&&name.equals("fresh ordinary input after release")){
+-     ok(scope(batch).state()==RoomMaterializationBarrier.State.RELEASED,"real release before resumed fluid");
+-     ok(room.rt.root.roomInputs.lastFact(room.layout.profile().section().id()).isEmpty(),"no earlier B input");
+-     ok(room.level.setBlock(at(room,2,2,-1),Blocks.WATER.defaultBlockState(),3),"resumed fluid before first input");injected=true;
+-    }
+-    if(!injected&&scenario.equals("foreign-body")&&name.equals("prove stable body preflight then relocate only fixture items")){
+-     var c=at(room,5,1,2);var e=new net.minecraft.world.entity.item.ItemEntity(room.level,c.getX()+.5,c.getY()+.25,c.getZ()+.5,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_PLANKS),0,0,0);room.level.addFreshEntity(e);injected=true;
+-    }
+-    batch.beforePost();rt.post();if(!rt.lane.metrics().inFlight()){
+-    if(scenario.equals("foreign-body")&&name.equals("prove stable body preflight then relocate only fixture items")){
+-      try{if(fn.getAsBoolean())throw new AssertionError("foreign body admitted");}catch(IllegalStateException expected){ok(expected.getMessage().contains("unowned body")&&rt.port.writes()==0&&scope(batch).current()&&scope(batch).lastBlockingBodies().size()==3,"foreign body preserved with no write");System.out.println("BOUNDARY_NEGATIVE_PASS foreign-body "+expected.getMessage());return count;}
+-      if(System.nanoTime()>limit)throw new AssertionError("foreign body timeout");Thread.sleep(1);continue;
+-    }
++   for(;;){batch.beforePost();rt.post();if(!rt.lane.metrics().inFlight()){
+     if(!injected&&name.equals("capture unfinished physical baseline")&&(scenario.equals("loaded-body")||scenario.equals("loaded-be"))){
+-     var c=room.layout.corridor();var p=new BlockPos(c.x(),c.y(),c.z());if(scenario.equals("loaded-body"))room.level.bodies.add(bodyAt(room));else room.level.getChunkSource().getChunkNow(c.x()>>4,c.z()>>4).bePositions.add(p);
++     var c=room.layout.corridor();var p=new BlockPos(c.x(),c.y(),c.z());if(scenario.equals("loaded-body"))room.level.bodies.add(new net.minecraft.world.entity.Entity());else room.level.getChunkSource().getChunkNow(c.x()>>4,c.z()>>4).bePositions.add(p);
+      try{fn.getAsBoolean();throw new AssertionError("unsafe initial baseline admitted");}catch(IllegalStateException expected){ok(expected.getMessage().contains("complete loaded baseline"),"initial rejection: "+expected);}
+      ok(RoomMaterializationBarrier.forLevel(room.level).activeCells()==0&&rt.root.commissioning.operationalReceipt(room.layout.profile().section().id()).isEmpty()&&rt.port.writes()==0,"no guard leak or authority");
+      System.out.println("BOUNDARY_NEGATIVE_PASS "+scenario);return count;
+@@ -78,16 +64,16 @@ public final class BoundaryWitnessAudit {
+     }else if(name.equals("native projection sample")&&Set.of("stored-digest","stored-be","stored-be-malformed","embedded-entity","absent-aba").contains(scenario)){
+      try{if(fn.getAsBoolean())throw new AssertionError("unsafe detached proof admitted");}catch(IllegalStateException expected){ok(rt.root.commissioning.operationalReceipt(room.layout.profile().section().id()).isEmpty()&&rt.port.writes()==0,"no false commission or write");System.out.println("BOUNDARY_NEGATIVE_PASS "+scenario+" "+expected.getMessage());return count;}
+      if(System.nanoTime()>limit)throw new AssertionError("timeout "+scenario);Thread.sleep(1);continue;
+-    }else if(!injected&&name.equals("actual B loaded")&&Set.of("positive","early-blocked","foreign-body").contains(scenario)){
++    }else if(!injected&&name.equals("actual B loaded")&&scenario.equals("positive")){
+      var original=intent(rt,room);ok(room.readback.expected().keySet().stream().anyMatch(rt.port::actuallyAbsent),"one room chunk must still be absent");
+      ok(!allows(rt,room,original)&&scope(batch).current()&&!scope(batch).release(),"partial rejoin denied without method failure");
+      CombinedStorageBatchAudit.move(rt,room.level,room,room.origin.x());injected=true;System.out.println("BOUNDARY_PARTIAL_REJOIN_PASS");
+     }else if(!injected&&name.equals("native packet selection withheld before materialization")){
+      checkAdmission(rt,room,batch);
+-     if(Set.of("positive","early-blocked","foreign-body").contains(scenario)){
++     if(scenario.equals("positive")){
+       var original=intent(rt,room);var chunkKey=ServerLevel.key(original.cell().x()>>4,original.cell().z()>>4);
+       room.level.dataOnly.add(chunkKey);rt.port.post();rt.port.post();ok(!allows(rt,room,original)&&scope(batch).current(),"BLOCK_DATA_ONLY wait without false release");room.level.dataOnly.remove(chunkKey);rt.port.post();rt.port.post();
+-      room.level.bodies.add(bodyAt(room));ok(!allows(rt,room,original)&&scope(batch).current(),"live body waits before write");room.level.bodies.clear();ok(allows(rt,room,original),"body leaves, original operation available");
++      room.level.bodies.add(new net.minecraft.world.entity.Entity());ok(!allows(rt,room,original)&&scope(batch).current(),"live body waits before write");room.level.bodies.clear();ok(allows(rt,room,original),"body leaves, original operation available");
+       ok(!room.readback.current(room.readback.profile().section())&&room.readback.capturePhysical().status()==com.simblocktower.foundation.business.RoomVolumeReadback.Status.UNAVAILABLE,"exposure remains fenced");System.out.println("BOUNDARY_REJOIN_WAIT_PASS block-data-only; live body; exposure fence");
+      }else if(Set.of("rejoin-be","rejoin-aba","abort-permit").contains(scenario)){
+       var original=intent(rt,room);var c=room.layout.corridor();var p=new BlockPos(c.x(),c.y(),c.z());
+@@ -106,23 +92,19 @@ public final class BoundaryWitnessAudit {
+     }else if(!injected&&name.equals("natural falling fluid and piston reached guarded boundary")){physics(room,true);injected=true;}
+     else if(!injected&&name.equals("native sends resume after physical release")){send(room,challenge,false);injected=true;}
+     else if(!injected&&name.equals("deferred native sand fluid and piston have actual effects")){physics(room,false);injected=true;}
+-    if(fn.getAsBoolean()){
+-     if(name.equals("fresh ordinary input after release")&&scenario.equals("early-blocked")){
+-      ok(rt.root.roomInputs.lastFact(room.layout.profile().section().id()).orElseThrow().condition()==com.simblocktower.foundation.business.RoomInputBook.Condition.BLOCKED,"first committed actual B input is BLOCKED");System.out.println("EARLY_BLOCKED_INPUT_PASS");
+-     }break;
+-    }
++    if(fn.getAsBoolean())break;
+    }if(System.nanoTime()>limit)throw new AssertionError("timeout "+name);Thread.sleep(1);}count++;System.out.println("STEP_OK "+count+" "+name);
+   }
+   ok(scope(batch).state()==RoomMaterializationBarrier.State.RELEASED&&rt.port.writes()==2&&RoomMaterializationBarrier.forLevel(room.level).activeCells()==0,"final release");
+   System.out.println("K3_MATERIALIZATION_CHANNELS_MODEL_PASS steps="+count+"; API_DOUBLES_ONLY");return count;
+  }
+  public static void main(String[] args)throws Exception{
+-  for(var scenario:List.of("positive","early-blocked","foreign-body","raw","packet","loaded-body","loaded-be","stored-digest","stored-be","stored-be-malformed","embedded-entity","absent-aba","rejoin-be","rejoin-aba","abort-permit")){
++  for(var scenario:List.of("positive","raw","packet","loaded-body","loaded-be","stored-digest","stored-be","stored-be-malformed","embedded-entity","absent-aba","rejoin-be","rejoin-aba","abort-permit")){
+    var server=new MinecraftServer();server.path=Files.createTempDirectory("sbt-barrier-batch-");
+    try{var ref=new K3OperationalAuthorityBatch[1];var rt=ServerFoundationRuntime.openBound(server,i->ref[0]!=null&&ref[0].permits(i),real->real);try{
+     var a=new K3OfficeFixture(rt,server.level,1039,64,1033,100,K3FinalRoomBatch.INTERVAL);var b=new K3OfficeFixture(rt,server.level,3087,64,1033,200,K3FinalRoomBatch.INTERVAL);var probe=new K3RoomProbe(null,null);CombinedStorageBatchAudit.field(probe,"rt",rt);
+     K3RoomProbe.Move mover=(x,y,z)->{for(var room:List.of(a,b)){
+-     if(Set.of("positive","early-blocked","foreign-body").contains(scenario)&&room==b&&x==b.origin.x()-24){var c=b.readback.expected().keySet().iterator().next();var k=ServerLevel.key(c.x()>>4,c.z()>>4);if(server.level.absent.remove(k))rt.port.signal(server.level,c.x()>>4,c.z()>>4,true);}
++     if(scenario.equals("positive")&&room==b&&x==b.origin.x()-24){var c=b.readback.expected().keySet().iterator().next();var k=ServerLevel.key(c.x()>>4,c.z()>>4);if(server.level.absent.remove(k))rt.port.signal(server.level,c.x()>>4,c.z()>>4,true);}
+      else CombinedStorageBatchAudit.move(rt,server.level,room,room.origin.x()+(Math.abs(x-room.origin.x())<100?0:2000));}};
+     java.util.function.BiConsumer<String,String> log=(k,v)->System.out.println(scenario+"\t"+k+"\t"+v);
+     try(var batch=new K3OperationalAuthorityBatch(rt,server.level,a,b,mover,log)){ref[0]=batch;var challenge=new K3MaterializationChallenges(b,new ServerPlayer(server.level),log);batch.enqueueReference(probe,challenge);run(probe,rt,b,batch,challenge,scenario);}
+@@ -138,8 +120,7 @@ public final class BoundaryWitnessAudit {
+      System.out.println("BOUNDARY_REOPEN_FENCE_PASS");
+     }finally{reopened.stop();}
+    }
+-   if(scenario.equals("positive")&&args.length>=1)Files.copy(server.path.resolve("simblocktower/foundation-v1.journal"),Path.of(args[0]));
+-   if(scenario.equals("early-blocked")&&args.length>=2)Files.copy(server.path.resolve("simblocktower/foundation-v1.journal"),Path.of(args[1]));
++   if(scenario.equals("positive")&&args.length==1)Files.copy(server.path.resolve("simblocktower/foundation-v1.journal"),Path.of(args[0]));
+    }finally{try(var files=Files.walk(server.path)){for(var p:files.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}
+   }
+  }

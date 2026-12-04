@@ -1,0 +1,11 @@
+PASS_JVM_TRANSPORT_RECOVERY walking: no path, other tower, invalidated body, alternate route, old action fenced
+PASS_JVM_TRANSPORT_RECOVERY stale lift queue head withdrawal, same-shaft progress, replay/checkpoint, restored route
+PASS_JVM_TRANSPORT_RECOVERY stale route with offered custody and safe return
+PASS_JVM_TRANSPORT_RECOVERY stale route with riding custody and actual exit
+PASS_JVM_TRANSPORT_RECOVERY lost ACK durable=false replacement=false
+PASS_JVM_TRANSPORT_RECOVERY lost ACK durable=false replacement=true
+PASS_JVM_TRANSPORT_RECOVERY lost ACK durable=true replacement=false
+PASS_JVM_TRANSPORT_RECOVERY lost ACK durable=true replacement=true
+PASS_JVM_TRANSPORT_RECOVERY superseded worksite cancelled only with site and anchor clearance
+PASS_JVM_TRANSPORT_RECOVERY delegated current lift wakes: bounded scans, 40 original tickets, unrelated walk, later changed routes and unchanged worksite abandonment
+TRANSPORT_RECOVERY_JVM_PASS 130 explicit checks / 10 groups (plus 1689 shared fixture assertions)

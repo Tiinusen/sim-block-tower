@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:00:18
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Consolidate exact historical dock-handoff order and durable ticket lifecycle.
   - Summary: Exclusive docking and demand-driven visible parking
   - Status: ready/local
 
@@ -23,13 +23,15 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Exclusive docking and demand-driven visible parking
 
 - An empty safely closed car normally remains visibly parked at the serviced floor indefinitely and can serve another call from there. No timed despawn, deletion of car identity or automatic removal just because a ride completed. Test fixture teardown is not gameplay.
 - Only actual competing demand for the same exclusive dock may temporarily remove an empty parked car. Require verified empty manifest and body sweep, safe closed doors, known cell state, safe IDLE and checked world transaction. Keep stable car identity, configuration, tickets and saved state. Do not remove occupied cars or open/unsafe doors.
 - Release dock only after complete physical car clearance, not changed logical mode. If an evicted car later needs to revive at an occupied dock, safely retire and actually release the empty old owner first. An active/occupied owner means safe wait, not fake ACK. Avoid permanent DOCK_REVIVAL_WAIT and gratuitously empty shaft; give separate wake/retry and liveness path.
 - The user allowed noncolliding cars inside the shaft if real bodies and UI remain valid. V71 BlockDisplay spike was an unapproved method; no visual-only rider support. Shared shaft, exclusive safe dock and genuine body support remain required.
+
+- Explicit handoff order: verified safe retirement of old empty owner → actual lease release → new claim → physically verified revival of the same requested CabinId → door-open acknowledgement. Require original revision, empty manifest, no pending action/reservation and actual body clearance; preserve waiting ticket across the handoff. A pickup reposition never completes a passenger ticket. Commit delivery only after actual alighting and verified door closure/safe parking before allowing demand retirement. Each physical effect and receipt remains independently durable; an attempted same-tick handoff is not an atomic Minecraft save. See [historical dock failure](001-12-projection-and-client-failures.evidence.trace.md).
 
 ## Basis
 
@@ -41,14 +43,14 @@ Use [durable operation](../architecture/001-4-durable-operation.decision.trace.m
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 373–373.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 379–382.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 419–419.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 439–441.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 373–373.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 379–382.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 419–419.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 439–441.
 
 ---
 
@@ -56,8 +58,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-transport.trace.md](001-transport.trace.md)
-  - Value: iIEYQ3Qgv4pu-CEVvDGq6Yc21LvppQ4AGl3mVDxdXVU
+  - Value: 9_4Y-7RVl9KPFwPvE71_PyNpWHef25o6FLnKj-f5hi8
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: tpy_ilEEefigi5K1EhJzClaqoDhx2Z5WbGuM2F4rLTo
+  - Value: wSTSjOOtKA3XKD9psockVWWoTamQDXMGyRPOkdzIMkI

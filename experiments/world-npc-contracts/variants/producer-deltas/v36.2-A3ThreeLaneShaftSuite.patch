@@ -1,0 +1,151 @@
+diff --git a/before/A3ThreeLaneShaftSuite.java b/after/A3ThreeLaneShaftSuite.java
+index b9c9e1b..6c17f3b 100644
+--- a/before/A3ThreeLaneShaftSuite.java
++++ b/after/A3ThreeLaneShaftSuite.java
+@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.Blocks;
+ import net.minecraft.world.level.block.DoorBlock;
+ import net.minecraft.world.level.block.state.BlockState;
+ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
++import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+ import net.minecraft.world.level.levelgen.Heightmap;
+ import net.minecraft.world.level.pathfinder.Path;
+ import net.minecraft.world.phys.AABB;
+@@ -54,7 +55,7 @@ import java.util.UUID;
+  * pure profile tests; they are NOT claimed as real world travel tests.
+  */
+ final class A3ThreeLaneShaftSuite {
+-    static final String SUITE="A3_G2_SHARED_3LANE_SHAFT_V36_1";
++    static final String SUITE="A3_G2_SHARED_3LANE_SHAFT_V36_2";
+     static final String[] CASES={
+         "TL0_two_physical_cars_opposite_shared_shaft",
+         "TL1_common_midfloor_dock_serialize_and_retire",
+@@ -70,10 +71,14 @@ final class A3ThreeLaneShaftSuite {
+     /** The disposable fixture writes ONLY its own ledger cells. No indirect
+      * neighbor destruction/drops when cabin bricks move or doors change.
+      * Normal production block updates are a separate future design question. */
+-    private static final int FIXTURE_FLAGS=Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS;
++    private static final int FIXTURE_FLAGS=Block.UPDATE_CLIENTS | Block.UPDATE_SUPPRESS_DROPS |
++        Block.UPDATE_KNOWN_SHAPE; // All three: isolate owned shape writes from updateShape/drop cascades.
+     private static final BlockState FLOOR=Blocks.IRON_BLOCK.defaultBlockState();
+     private static final BlockState ROOF=Blocks.STONE_BRICKS.defaultBlockState();
+     private static final BlockState GLASS=Blocks.GLASS.defaultBlockState();
++    // Lift-owned doors must not be manipulated by Villager InteractWithDoor AI.
++    // Iron is a fixture choice, not a final art/material approval.
++    private static final Block DOOR_MATERIAL=Blocks.IRON_DOOR;
+     private final ServerPlayer player;
+     private final ServerLevel level;
+     private final BlockPos anchor;
+@@ -223,7 +228,7 @@ final class A3ThreeLaneShaftSuite {
+         if(v==null)return false;
+         AABB b=v.getBoundingBox();
+         return b.minX>at(9,0,0).getX()+.03&&b.maxX<at(11,0,0).getX()-.03&&
+-            b.minZ>at(0,0,2+c.z).getZ()+.03&&b.maxZ<at(0,0,4+c.z).getZ()-.03&&
++            b.minZ>at(0,0,1+c.z).getZ()+.03&&b.maxZ<at(0,0,4+c.z).getZ()-.03&&
+             Math.abs(v.getY()-(deck(0)+c.y+1))<.34;
+     }
+     private boolean fullCandidate(Car c,int nextY,int nextZ){
+@@ -301,9 +306,12 @@ final class A3ThreeLaneShaftSuite {
+         for(int col=0;col<2;col++){
+             BlockPos p=door(floor,col);
+             BlockState lo=level.getBlockState(p),hi=level.getBlockState(p.above());
+-            if(!lo.is(Blocks.OAK_DOOR)||!hi.is(Blocks.OAK_DOOR)||
++            DoorHingeSide hinge=col==0?DoorHingeSide.LEFT:DoorHingeSide.RIGHT;
++            if(!lo.is(DOOR_MATERIAL)||!hi.is(DOOR_MATERIAL)||
+                 lo.getValue(DoorBlock.HALF)!=DoubleBlockHalf.LOWER||
+                 hi.getValue(DoorBlock.HALF)!=DoubleBlockHalf.UPPER||
++                lo.getValue(DoorBlock.FACING)!=Direction.SOUTH||hi.getValue(DoorBlock.FACING)!=Direction.SOUTH||
++                lo.getValue(DoorBlock.HINGE)!=hinge||hi.getValue(DoorBlock.HINGE)!=hinge||
+                 lo.getValue(DoorBlock.OPEN)!=open||hi.getValue(DoorBlock.OPEN)!=open)return false;
+         }
+         return true;
+@@ -336,10 +344,10 @@ final class A3ThreeLaneShaftSuite {
+             BlockPos p=door(floor,col);BlockState low=level.getBlockState(p);
+             if(!write(p,low.setValue(DoorBlock.OPEN,open)))return false;
+             BlockState up=level.getBlockState(p.above());
+-            if(up.is(Blocks.OAK_DOOR)&&up.getValue(DoorBlock.OPEN)!=open&&
++            if(up.is(DOOR_MATERIAL)&&up.getValue(DoorBlock.OPEN)!=open&&
+                 !write(p.above(),up.setValue(DoorBlock.OPEN,open)))return false;
+             // Vanilla may synchronize the top half from the bottom write.
+-            if(level.getBlockState(p.above()).is(Blocks.OAK_DOOR))expected.put(p.above(),level.getBlockState(p.above()));
++            if(level.getBlockState(p.above()).is(DOOR_MATERIAL))expected.put(p.above(),level.getBlockState(p.above()));
+         }
+         boolean okay=doorMatch(floor,open);
+         log("station_access","floor",Integer.toString(floor),"open",Boolean.toString(open),
+@@ -349,7 +357,7 @@ final class A3ThreeLaneShaftSuite {
+     private void ticket(Car c,int count){
+         for(int i=0;i<count;i++){
+             Ticket t=new Ticket(passengers.size(),c.id,c.startFloor,c.endFloor,i);
+-            t.seat=at(9+i,deck(c.startFloor)+1,11); // DOCK: standing Z10..11; body clear of door Z13
++            t.seat=at(9+i,deck(c.startFloor)+1,10); // Whole hitbox must be inside deck, clear of door Z13
+             t.exitGoal=at(9+i,deck(c.endFloor)+1,16);
+             passengers.add(t);c.riders.add(t);
+         }
+@@ -627,13 +635,15 @@ final class A3ThreeLaneShaftSuite {
+             for(int col=0;col<2;col++){
+                 BlockPos p=door(floor,col);
+                 if(!level.getBlockState(p).isAir()||!level.getBlockState(p.above()).isAir())return setupFailed("door_clearance");
+-                BlockState lower=Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING,Direction.SOUTH)
+-                    .setValue(DoorBlock.HALF,DoubleBlockHalf.LOWER).setValue(DoorBlock.OPEN,false);
++                BlockState lower=DOOR_MATERIAL.defaultBlockState().setValue(DoorBlock.FACING,Direction.SOUTH)
++                    .setValue(DoorBlock.HALF,DoubleBlockHalf.LOWER)
++                    .setValue(DoorBlock.HINGE,col==0?DoorHingeSide.LEFT:DoorHingeSide.RIGHT)
++                    .setValue(DoorBlock.OPEN,false);
+                 BlockState upper=lower.setValue(DoorBlock.HALF,DoubleBlockHalf.UPPER);
+                 // Minecraft may create the upper half as a neighbor update.
+                 if(!write(p,lower))return setupFailed("door_lower");
+                 if(level.getBlockState(p.above()).isAir()&&!write(p.above(),upper))return setupFailed("door_upper");
+-                if(level.getBlockState(p.above()).is(Blocks.OAK_DOOR)){
++                if(level.getBlockState(p.above()).is(DOOR_MATERIAL)){
+                     prior.putIfAbsent(p.above(),Blocks.AIR.defaultBlockState());
+                     expected.put(p.above(),level.getBlockState(p.above()));
+                 }
+@@ -652,6 +662,7 @@ final class A3ThreeLaneShaftSuite {
+             "moving_width_x","2","cabin_depth_z","4","cabin_height_y","5",
+             "lane_offsets","UP=0,DOWN=4,DOCK=8","same_X_for_all_cars","9,10",
+             "floor_count",Integer.toString(maxFloor()+1),"door_face","Z13 at all floors",
++            "door_pair_hinges","LEFT|RIGHT","door_control","IRON_FIXTURE_ONLY","boarding_seat_local_z","10",
+             "real_world_blocks","true","strict_poc_three_lane","true",
+             "G2_final_approval","false","no_teleport_during_travel","true");
+         flush();say(CASES[test]+" klar, observera fore start.");return true;
+@@ -689,10 +700,21 @@ final class A3ThreeLaneShaftSuite {
+         log("provisional_result","test",CASES[test],"status",result);flush();rest=BETWEEN;
+         say(CASES[test]+": "+result);
+     }
++    private int remainingDoors(){
++        int n=0;
++        for(int floor=0;floor<=maxFloor();floor++)for(int col=0;col<2;col++){
++            BlockPos p=door(floor,col);
++            if(level.getBlockState(p).is(DOOR_MATERIAL))n++;
++            if(level.getBlockState(p.above()).is(DOOR_MATERIAL))n++;
++        }
++        return n;
++    }
+     private void cleanup(){
+         for(Ticket t:passengers){Villager v=rider(t);if(v!=null)v.discard();}
+-        // Remove doors before the blocks below, avoiding indirect vanilla
+-        // door neighbor removal and ownership-ledger false conflicts.
++        auditItems("before_door_restore",false);
++        // Remove both controlled door halves with UPDATE_KNOWN_SHAPE before support
++        // is removed: avoid updateShape->AIR breaking the other half and spawning items.
++        // The ownership ledger is still checked for every individual cell.
+         for(int floor=0;floor<=maxFloor();floor++)for(int col=0;col<2;col++){
+             BlockPos p=door(floor,col);
+             for(BlockPos q:List.of(p.above(),p)){
+@@ -702,6 +724,9 @@ final class A3ThreeLaneShaftSuite {
+                 }
+             }
+         }
++        auditItems("after_door_restore",false);
++        log("door_retire_audit","case",CASES[test],"new_items",Integer.toString(unexpectedItems),
++            "doors_remaining",Integer.toString(remainingDoors()));
+         List<BlockPos> keys=new ArrayList<>(prior.keySet());
+         keys.sort((a,b)->Integer.compare(b.getY(),a.getY()));
+         for(BlockPos p:keys){
+@@ -719,6 +744,7 @@ final class A3ThreeLaneShaftSuite {
+                 "pos",foreignAt.toShortString());
+             if(stays)level.setBlock(foreignAt,Blocks.AIR.defaultBlockState(),FIXTURE_FLAGS);
+         }
++        auditItems("after_support_restore",false);
+         auditItems("after_fixture_restore",true);
+         int left=0;for(BlockPos p:prior.keySet())if(!level.getBlockState(p).equals(prior.get(p)))left++;
+         if(unexpectedItems>0){

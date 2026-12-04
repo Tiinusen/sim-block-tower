@@ -1,0 +1,10 @@
+SOURCE_MATCH 133
+SAVED_HASHES 5
+TRACE {'SAVE': 1, 'START': 1, 'STEP': 160, 'STEP_DONE': 159, 'FIXTURE': 1, 'CAPACITY_PLAYER_INITIAL': 1, 'CAPACITY_READY': 1, 'CAPACITY_BODY': 18}
+LAST ['2026-12-03T02:54:22.389346400Z', 'a99a1da0-386d-4c91-82aa-c955c7db25f3', 'STEP', 'request lift trip 18']
+NATIVE_UNSEALED_MARKER 62e5a121-f57a-4189-9085-35c1aba25b66;;0;
+RAW_WORLD_MATCH 1673 /1673; chunks [(64, 64), (64, 65), (65, 64), (65, 65), (66, 64), (66, 65)] data versions [5023]
+RAW_BODY_MATCH 18 of 18 original UUID/marker/generation, all grounded in exported region; no clean session seal
+PLAYER_RAW 380df991-f603-344c-a090-369bad2a924a [1043.5, -60.0, 1041.5] OnGround 1 flying 0
+FRAME_ACK_MATCH 39 34 last ack ('0bd711d4-54a2-4128-93e0-a6ecaa6330b9', '1', '39', 'false')
+NATIVE_ZH_CRASH_RAW_AUDIT_PASS; capacity/ride/normal shutdown NOT_ACCEPTED

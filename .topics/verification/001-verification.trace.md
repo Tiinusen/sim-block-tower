@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
   - Created At: 2026-12-03 13:47:16
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate durable verification or repository semantics without beginning product implementation.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Verification
   - Status: ready/local
 
@@ -29,7 +29,7 @@ Locate the applicable requirement, architecture, existing owner, historical sour
 
 ## Maintenance Boundary
 
-This Topic owns shared verification discipline. Domain-specific behavior and accepted scope are not redefined here. The exact frozen [baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) carries raw archives, source snapshots, audit code and historical indexes, including positive and negative outcomes. A package integrity check alone is not a runtime test. Domain Evidence may be relocated to its natural subject when that branch has been migrated, with qualified references preserved.
+This Topic owns shared verification discipline. Domain-specific behavior and accepted scope are not redefined here. The exact frozen `I0.18zk` historical baseline (provenance only) carries raw archives, source snapshots, audit code and historical indexes, including positive and negative outcomes. A package integrity check alone is not a runtime test. Domain Evidence may be relocated to its natural subject when that branch has been migrated, with qualified references preserved.
 
 ---
 
@@ -37,8 +37,8 @@ This Topic owns shared verification discipline. Domain-specific behavior and acc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: BoH5NaZSPXlg5S971etqNr9-MosnDnG9_8cIQ1TaMuM
+  - Value: PHpLyJyVqOdgD198q3EzoJ2dRHEiO6QJpSwIBUpNVLY
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:30:46
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Recover distinct older D1 export failure modes and isolated test-client contract without copying obsolete launcher commands.
   - Summary: Native clock, test startup and bounded chunk method
   - Status: ready/local
 
@@ -33,23 +33,27 @@
 ## Evidence Material
 
 - clock
-  - Material: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip).
+  - Material: `I0.18zk` historical baseline (provenance only).
   - Material Kind: Prior native event evidence and exact source reference.
   - Description: A0B2Probe obtains WorldClocks.OVERWORLD from world.registryAccess().getOrThrow and world.clockManager().getInstance(clock).totalTicks(); raw B2_CLOCK_OCCURRENCE 65→48065→24065→65 preserves original occurrence. getGameTime is not normal calendar authority. B1.1.1 46 rows/44 unique keys = 36 PASS, 8 NOT_RUN; B2 43 rows/34 keys = 27 PASS, 7 NOT_RUN. Duplicate rows do not raise test count. A0-B1.1.1-RAW-38PASS-0FAIL-8NOTRUN-original.zip and A0-B2-20261125-REAL-27PASS-0FAIL-7NOTRUN-original.zip retained.
 - startup
-  - Material: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip).
-  - Material Kind: Earlier source and method reports.
-  - Description: A3ClientAutoShutdown.java Dist.CLIENT ClientTickEvent.Post, marker +20 ticks Minecraft.stop; Windows script success exit before failpause. Creative superflat isolated world, no name requirement, 200 Posts warmup, actual absent/ticking checks, STOP/drain/export even on timeout/failure. Check terminal and suite_complete rather than filename incomplete. K2r1 API compile fail, r2 world-name refusal, r3 unsafe committed read during in-flight ACK. Observe committed projection only after lane.metrics().inFlight() false, continue Posts and absence/no-write checks; never sleep on server.
+  - Material: [Exact baseline test launcher and verification recipes](../../experiments/preserved/native-launcher-recipes/source-manifest.json).
+  - Material Kind: Earlier source and method reports; 19 selected source/configuration files from the exact I0.18zk baseline, not an active launcher.
+  - Description: A3ClientAutoShutdown.java Dist.CLIENT ClientTickEvent.Post, marker +20 ticks Minecraft.stop; Windows script success exit before failpause. Creative superflat isolated world, no name requirement, 200 Posts warmup, actual absent/ticking checks, STOP/drain/export even on timeout/failure. Check terminal and suite_complete rather than filename incomplete. B1 missing TEST-CLIENT-OPTIONS.defaults.txt and K3r1 module-loading failure remain distinct startup failures (historical visual witnesses, not test oracles). K2r1 API compile fail, r2 world-name refusal, r3 unsafe committed read during in-flight ACK. Observe committed projection only after lane.metrics().inFlight() false, continue Posts and absence/no-write checks; never sleep on server. The preserved launcher scripts demonstrate preflight manifest and Mixin namespace checks; refuse existing saves/session markers; configure defaults before token creation; check process exit, claimed token, ready token and ordered result; export saved regions only after shutdown, refuse reparse points, compare source/copy hashes and keep negative logs. The restart recipe requires an explicitly validated stage-one export and the same disposable save before authorizing a second session. Capacity export includes watchdog/heartbeat and identity/terminal checks; do not treat a ready marker alone as proof. Historic MDK download targets mutable main; actual future launcher must pin compatible inputs and use disposable dist/test routing. These recipes were byte-verified, not run on Windows in this migration.
+- historical-export-oracle
+  - Material: Older D1 source revisions; selected v23 and v29 reduced native evidence.
+  - Material Kind: Reported historical exporter failures and subsequently recovered suite outcomes.
+  - Description: v23 initially compiled and closed normally but PowerShell GetFullPath rejected illegal path characters before export; this did not establish a movement failure or success. v23.1 recovery supplied the actual M41–M44 evidence. v29 initially refused automatic export when the selected latest event was fixture_cleanup; the original twelve JT results and separate suite_complete later established scoped 12/12 technical PASS. Preserve incomplete diagnostic exports, verify suite identity and terminal separately, and never convert cleanup or process exit into PASS. Historical D1 specified onboardAccessibility:false, narrator:0, narratorHotkey:false, soundCategory_music:0.0 and later fullscreen:true for the isolated test client only; no change to the user's normal Minecraft settings. Lock one shared fixture marker for an automatic suite; if its environment becomes unavailable report a conflict, not a silently relocated fixture.
 - chunk-method
-  - Material: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip).
+  - Material: `I0.18zk` historical baseline (provenance only).
   - Material Kind: Earlier native scoped PASS and raw audit references.
   - Description: K2r4 JDK25/NeoForge 26.3.0.103, 119 source hashes, build/client exit0, PASS_K2_SCOPED. 80 plan+172 external cells; actual falling sand obstructed walk; 80 absent +101 driver Posts absent, zero writes; rejoin actual office registration cursor709, exactly one create/commission, foreign edit preserved. K2r4-PASS-original.zip, K2r4-SOURCE-original.zip, K2r4-SLUTGRANSKNING.txt, K2-JOURNALGRANSKARE and negative r3 raw. Use actual negative sand witness, not synthetic proof of general room function.
 
 ## Preservation And Fidelity
 
-- Preservation State: Exact source and raw archives remain in baseline.
+- Preservation State: [Selected K2/K3/storage probe sources](../../experiments/preserved/chunk-boundary-audit/retained-test-source-manifest.json) and [visual incident witnesses](../../experiments/preserved/visual-observations/source-manifest.json) are preserved; probe sources are not a second production tree. The selected launchers are reference material and must not be used as the current default test route; preservation and retirement follow the shared policy.
 - Fidelity Notes: Actual observed method scope and explicit negative outcomes; no conflation with full product acceptance.
-- Known Losses: Detailed per-scenario logs remain in original archived materials.
+- Known Losses: Detailed intermediate logs are reduced by scope; historic native launchers depend on production and MDK inputs that have not yet been ported.
 
 ## Interpretation Limits
 
@@ -59,7 +63,7 @@
 
 ## References
 
-- [BEVIS-OCH-BESLUT.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/BEVIS-OCH-BESLUT.md`, lines 98–103.
+- `BEVIS-OCH-BESLUT.md` (historical source locator) — archive member `DOKUMENTATION/BEVIS-OCH-BESLUT.md`, lines 98–103.
 
 ---
 
@@ -67,8 +71,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: z8uBY-LvaSlpu6aOabFYrSflffXQfWQM61kf8s5LseU
+  - Value: 6ycgudORO7wX1n5E0_QFeHL4ea6KM9aAaI6Wt2NDgo8

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:48:10
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Consolidate the unaccepted migration candidate with exact historical source evidence; retain artifact identity and qualified Parent.
   - Summary: Current reception key transaction boundary
   - Status: ready/local
 
@@ -27,23 +27,28 @@
 ## Provenance
 
 - Known Source: IMPLEMENTATION §6 and active NativeOfficeKeyCustody source.
-- Preservation Basis: Exact baseline retained; scoped extraction from the identified source ranges.
+- Preservation Basis: Scoped extraction from the identified historical source ranges; original inputs are retained temporarily during review.
 - Provenance Limits: Reported historical results or baseline code observations, not a new native execution. Numerical checks do not constitute product acceptance.
 
 ## Evidence Material
 
 - baseline-material
-  - Material: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip).
+  - Material: `I0.18zk` historical baseline (provenance only).
   - Material Kind: Source-bound technical evidence and limitations.
   - Description: Scope and observations follow.
     - OfficeBook.KeyAction durable prepare→native effect→complete or explicit no-effect cancel. Binds room/revision/key generation/actor/recipient/terms/source and destination slots; unique reservations and applicant. Replay validates original transition and atomic employment; pending fence even without opt-in after restart; additive events, no downgrade. ReceptionBook v2 separate applicant node and shared rental handover; RoomCommissioning accepts versioned v1/v2. Old six-node fixture is not actual reception acceptance.
     - NativeOfficeKeyCustody opt-in, cap32 and bounded inventory scan 256, one round-robin per Post, real native transaction API modeled readback/rollback, 20 Posts no-effect backoff. Exact save/room/generation marker and item count, endpoint only, plank fixture. COMMITTED_CHANGED distinguishes later change; inspectPending is diagnostic, not replay permission. 48 local checks. Actual Minecraft item/UI/cross-save/restart and negotiation remain open. MOVING_IN not arrival or earned rent.
 
+- historical-key-custody-model
+  - Material: [Exact I0.18h NativeOfficeKeyCustodyAudit source](../../experiments/preserved/office-key-custody/checks/historical-local-models/source-manifest.json).
+  - Material Kind: Historical native-shaped API-double oracle; source identity verified, not rerun here.
+  - Description: A foreign inventory item blocks before journal prepare; duplicate checkout and duplicate endpoint token are denied; no effect before ACK; another tower can progress while the first waits. Native-shaped failed insertion preserves the original item and does not create another journal transaction. Post-effect inventory displacement and unresolved durable key action after restart require original pending custody, not replayed physical effect. The historical plank marker and test inventory are fixtures, not a final item or native transaction proof.
+
 ## Preservation And Fidelity
 
-- Preservation State: Original source, evidence and reference indexes retained in frozen baseline.
+- Preservation State: Inherited source observations are preserved in this artifact; original archives are temporary migration review inputs, not repository dependencies.
 - Fidelity Notes: Keep implementation, test scope, normative rules and open gaps separate. Original historical status is not rewritten.
-- Known Losses: Detailed trace, exact fixture setup and full code remain in the original material; no new native experiment here.
+- Known Losses: Selected exact model oracle is preserved; complete historical production implementation and full trace are not reconstructed. Main source consolidation is separate.
 
 ## Interpretation Limits
 
@@ -53,7 +58,7 @@
 
 ## References
 
-- [IMPLEMENTATION.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 78–78.
+- `IMPLEMENTATION.md` (historical source locator) — archive member `DOKUMENTATION/IMPLEMENTATION.md`, lines 78–78.
 
 ---
 
@@ -61,8 +66,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-reception.trace.md](001-reception.trace.md)
-  - Value: Fwrk95GzkOnF1SXrQcWFd8Ozr20IYO8J39HSKPKDTbk
+  - Value: PirEwRofDYUdI0d33_o5SsUecMHrlMKC1Z3ELee1DKc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: FdaZQp5smp--G-SBz7OB81HFb1YdpeepfBIdvxAw6rs
+  - Value: g-MyRxhOsn070KXlvsZQQo_30VZH8_-EdlgM6vOemWo

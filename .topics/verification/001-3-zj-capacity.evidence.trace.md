@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 13:48:07
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate durable verification or repository semantics without beginning product implementation.
+  - Why: Revise the local migration candidate for source consolidation, experiment preservation and Sigma archive-retirement policy.
   - Summary: ZJ mixed STANDARD capacity and same-operation resume
   - Status: ready/local
 
@@ -26,36 +26,29 @@
 
 ## Provenance
 
-- Known Source: I0.18zj actual Minecraft test; `EVIDENS/I0.18zj-NATIVE-CAPACITY-PASS-original.zip` and `EVIDENS/I0.18zj-NATIVE-CAPACITY-SOURCE.zip` in the [exact I0.18zk baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip); `EVIDENS/I0.18zk-M1.2-VERIFIERING.zip` contains prior independent raw/journal audit and reproduction instructions.
-- Preservation Basis: Exact raw and source archives retained in the frozen baseline; current artifact extracts the bounded observed result and proof limits, not a new test.
-- Provenance Limits: This migration rechecked archive CRC and SHA-256, not a fresh native run or a fresh journal replay. The accepted prior audit supplies the observed measurements.
+- Known Source: I0.18zj actual Minecraft test; raw archive SHA-256 `38390c6c57eaf626f332f7253fd1201fd8d606e830cc8528b9848a24c2e00eb9`, tested-source archive SHA-256 `24722af75f1e9188d283e90ad7226e1155bb79addce458417a893ae3403caa54`, I0.18zk verification archive SHA-256 `ba001fffb491e74ceeda3126ac83e6a515e03bbebf7e0a44e1af706beffa535d`. These are historical source identities, not repository dependencies.
+- Preservation Basis: Compact [native saved witness](../../experiments/capacity-and-shared-support/evidence/zj/saved-witness/saved-witness-manifest.json), [original journal](../../experiments/capacity-and-shared-support/evidence/zj/original.journal), [exact frame/ACK identities](../../experiments/capacity-and-shared-support/evidence/zj/client-frame-ack.json), [source selection](../../experiments/capacity-and-shared-support/producer/source-manifest.json). Original archives remain temporary review input only.
+- Provenance Limits: This migration re-ran the prior independent source/raw-world auditor and journal replay on a disposable copy using the frozen I0.18zk JDK21 core; not a new native run, not a byte-complete reconstruction of the old tested production source. Source audit 133/133 and regenerated expected cell/body tables match the archival tables exactly.
 
 ## Evidence Material
 
 - native-original
-  - Material: [Exact ZJ native raw archive](../../evidence/transport/I0.18zj-NATIVE-CAPACITY-PASS-original.zip), SHA-256 `38390c6c57eaf626f332f7253fd1201fd8d606e830cc8528b9848a24c2e00eb9`.
-  - Material Kind: Exact native raw archive with event trace, journal, saved chunks/entities/player and logs.
-  - Description: Build/client exit 0, `PASS_M12_SHARED_CAPACITY_SCOPED`, 182 steps plus terminal; 20 NPC riders plus one player and one additional waiting NPC. 21 verified carrier steps, 21 distinct exits, 21 original NPC bodies including overflow, 264/264 client frame/ACK pairs, 1,673/1,673 saved cells across six chunks, 26 verified group operations (702 changed cells), 6/6 saved hashes, seal 318. After nine steps, obstruction held the same operation `e459fe8b-e4d8-3b3f-9683-44ea25b025b2` for 20 Posts without writes; resume preserved tickets, overflow order 22 waiting, 20 NPC exits and one player exit, no cancels or pending group. The measured span was 441 Posts / 22.048 s including deliberate obstruction, median 27 Posts between steps; observed slow/uneven movement remains product feedback.
-  - Material Provenance: Original user-exported evidence, retained byte-identically.
+  - Material: [Raw-world audit](../../experiments/capacity-and-shared-support/evidence/zj/zj-raw.txt), [expected cells](../../experiments/capacity-and-shared-support/evidence/zj/expected-cells.tsv), [expected bodies](../../experiments/capacity-and-shared-support/evidence/zj/expected-bodies.tsv).
+  - Material Kind: Exact scoped compressed NBT chunk payloads and saved player/identity data; verified journal projection and reduced native trace.
+  - Description: Build/client exit 0, `PASS_M12_SHARED_CAPACITY_SCOPED`, 182 steps plus terminal; 20 NPC riders plus one player and one additional waiting NPC. 21 verified carrier steps, 21 distinct exits, 21 original NPC bodies including overflow, 264/264 client frame/ACK pairs matched by identity and sequence in order, 1673/1673 saved cells across six chunks, 26 verified group operations (702 changed cells), 6/6 original saved-file hashes, seal 318. After nine steps, obstruction held the same operation `e459fe8b-e4d8-3b3f-9683-44ea25b025b2` for 20 Posts without writes; resume preserved tickets, overflow order 22 waiting, 20 NPC exits and one player exit, no cancels or pending group. The measured span was 441 Posts / 22.048 s including deliberate obstruction, median 27 Posts between steps; observed slow/uneven movement remains product feedback.
+  - Material Provenance: Original scoped bytes extracted from the verified native export; [original tested-source hash list](../../experiments/capacity-and-shared-support/evidence/zj/tested-source-hashes.txt) and [original saved-file hash list](../../experiments/capacity-and-shared-support/evidence/zj/original-saved-hashes.txt) identify the source run.
   - Material Limits: Only the named native scope; no claim for multiple players, all profiles, actual rejoin, damage recovery or accepted speed.
-- exact-source
-  - Material: [Exact ZJ tested source](../../evidence/transport/I0.18zj-NATIVE-CAPACITY-SOURCE.zip), SHA-256 `24722af75f1e9188d283e90ad7226e1155bb79addce458417a893ae3403caa54`.
-  - Material Kind: Exact tested source package, prior 133/133 source hash match.
-  - Description: Reproduce against exact native candidate, not an arbitrary new source.
-  - Material Provenance: The source archive is byte-identical to the test package according to `RESULTAT/source-audit.txt` in the verification archive.
-  - Material Limits: Source integrity is not behavioral proof by itself.
 - independent-audit
-  - Material: [Exact independent verification archive](../../evidence/verification/I0.18zk-M1.2-VERIFIERING.zip), SHA-256 `ba001fffb491e74ceeda3126ac83e6a515e03bbebf7e0a44e1af706beffa535d`.
-  - Material Kind: Preserved independent journal/raw save verification and reproduction recipe.
-  - Description: Relevant members include CapacityJournalAudit.java, CapacitySavedAudit.java, AUDIT-RAW-ZJ.py, RESULTAT/native-journal.log, RESULTAT/native-raw.log and LAS-MIG.md. Replay the original journal only on separate copies (replay adds `job.boot`), compile audit classes against exact core, compare cell/body output with raw chunks and source. This preserves an oracle stronger than terminal PASS.
-  - Material Provenance: Prior ZK audit and prior-conversation grounding review; archive CRC/hash rechecked in this migration.
+  - Material: [Journal replay](../../experiments/capacity-and-shared-support/evidence/zj/zj-replay.txt), [saved projection audit](../../experiments/capacity-and-shared-support/evidence/zj/zj-saved.txt), [audit sources](../../experiments/capacity-and-shared-support/source-manifest.json).
+  - Material Kind: Re-executed independent journal/raw save verification and preserved reproduction method.
+  - Description: Replay original journal only on separate copies (replay adds `job.boot`), compile audit classes against compatible core, compare cell/body output with raw chunks and source. This oracle is stronger than terminal PASS. The [standalone preserved-witness checker](../../experiments/capacity-and-shared-support/checks/verify-preserved-witnesses.py) checks seven historical native saved-state scopes without opening any original ZIP: 57 manifest entries, 7981 cell comparisons (7980 matches plus the expected ZI mismatch), original ZJ body/exit identities and all 264 retained ACK pairs, plus the K3 uncorrelated entity. This is a saved-state witness check, not full source or journal replay. Original full archive not needed to interpret these observations; the historical full-source/ZIP-oriented audit script is retained as a recipe and not yet a standalone archive-free launcher.
   - Material Limits: Not a new native execution and not general clean rejoin or damage proof.
 
 ## Preservation And Fidelity
 
-- Preservation State: Exact original archives retained within the frozen source archive; key observations extracted into this English Evidence record.
-- Fidelity Notes: Keep native counts, blocked original ID, measured cadence, extra waiting NPC and acceptance scope together. Preserve actual test source and raw files for independent review.
-- Known Losses: No new native replay or live visual observation performed in this migration; no claim of unrecorded conditions. Exact detailed trace is in raw source, not duplicated in this artifact.
+- Preservation State: Exact original scoped journal, region chunk payloads, player/identity data, tested-source hashes and selected experiment producer are preserved. Whole world terrain, redundant routine logs and a duplicate production tree are not required for this bounded saved-state evidence.
+- Fidelity Notes: Keep native counts, blocked original ID, measured cadence, extra waiting NPC and acceptance scope together. Exact compressed chunk payloads are not complete region files. The manifest identifies original region hash and member, chunk coordinates and witness hash.
+- Known Losses: Complete historical regions, detailed trace outside retained scopes, and exact old full production tree are not reconstructed by this reduction. No new native replay or live visual observation was performed.
 
 ## Interpretation Limits
 
@@ -69,8 +62,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 6uGRjL2zxFx4Sh6Q26JTAHvW0tNVjCKrgmtItZbr5jU
+  - Value: bjliIHMzEe51MdcYBA6JYA-p6Mada5QMoFZckSmRFV0

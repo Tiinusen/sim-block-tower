@@ -1,0 +1,30 @@
+diff --git a/before/BoundaryWitnessAudit.java b/after/BoundaryWitnessAudit.java
+index e8baf49..353ad39 100644
+--- a/before/BoundaryWitnessAudit.java
++++ b/after/BoundaryWitnessAudit.java
+@@ -42,7 +42,6 @@ public final class BoundaryWitnessAudit {
+  }
+  static MutationIntent intent(ServerFoundationRuntime rt,K3OfficeFixture room){var task=rt.root.builds.pending(room.layout.profile().section().id()).getFirst();var r=rt.root.logicalBuilds.unmaterializedReceipt(task).orElseThrow();return new MutationIntent(task.work().operation(),r.tower(),task.spec().cell(),r.baselineRevision(),r.before(),task.spec().target());}
+  static boolean allows(ServerFoundationRuntime rt,K3OfficeFixture room,MutationIntent intent)throws Exception{var g=RoomMaterializationBarrier.forLevel(room.level);var m=g.getClass().getDeclaredMethod("allowsProduct",MutationIntent.class);m.setAccessible(true);return (Boolean)m.invoke(g,intent);}
+- static net.minecraft.world.entity.Entity bodyAt(K3OfficeFixture room){var c=room.layout.corridor();var e=new net.minecraft.world.entity.Entity();e.box=new AABB(c.x()+.2,c.y(),c.z()+.2,c.x()+.8,c.y()+1.8,c.z()+.8);return e;}
+  static void savedChange(K3OfficeFixture room,String scenario){
+   var cell=room.layout.corridor();var p=new net.minecraft.world.level.ChunkPos(cell.x()>>4,cell.z()>>4);var tag=room.level.getChunkSource().chunkMap.answers.get(p).join().orElseThrow();var data=tag.decoded;
+   if(scenario.equals("stored-digest")){var section=data.sectionData().stream().filter(x->x.y()==cell.y()>>4).findFirst().orElseThrow().chunkSection();section.putDecoded(cell.x()&15,cell.y()&15,cell.z()&15,Blocks.OBSIDIAN.defaultBlockState());}
+@@ -69,7 +68,7 @@ public final class BoundaryWitnessAudit {
+       if(System.nanoTime()>limit)throw new AssertionError("foreign body timeout");Thread.sleep(1);continue;
+     }
+     if(!injected&&name.equals("capture unfinished physical baseline")&&(scenario.equals("loaded-body")||scenario.equals("loaded-be"))){
+-     var c=room.layout.corridor();var p=new BlockPos(c.x(),c.y(),c.z());if(scenario.equals("loaded-body"))room.level.bodies.add(bodyAt(room));else room.level.getChunkSource().getChunkNow(c.x()>>4,c.z()>>4).bePositions.add(p);
++     var c=room.layout.corridor();var p=new BlockPos(c.x(),c.y(),c.z());if(scenario.equals("loaded-body"))room.level.bodies.add(new net.minecraft.world.entity.Entity());else room.level.getChunkSource().getChunkNow(c.x()>>4,c.z()>>4).bePositions.add(p);
+      try{fn.getAsBoolean();throw new AssertionError("unsafe initial baseline admitted");}catch(IllegalStateException expected){ok(expected.getMessage().contains("complete loaded baseline"),"initial rejection: "+expected);}
+      ok(RoomMaterializationBarrier.forLevel(room.level).activeCells()==0&&rt.root.commissioning.operationalReceipt(room.layout.profile().section().id()).isEmpty()&&rt.port.writes()==0,"no guard leak or authority");
+      System.out.println("BOUNDARY_NEGATIVE_PASS "+scenario);return count;
+@@ -87,7 +86,7 @@ public final class BoundaryWitnessAudit {
+      if(Set.of("positive","early-blocked","foreign-body").contains(scenario)){
+       var original=intent(rt,room);var chunkKey=ServerLevel.key(original.cell().x()>>4,original.cell().z()>>4);
+       room.level.dataOnly.add(chunkKey);rt.port.post();rt.port.post();ok(!allows(rt,room,original)&&scope(batch).current(),"BLOCK_DATA_ONLY wait without false release");room.level.dataOnly.remove(chunkKey);rt.port.post();rt.port.post();
+-      room.level.bodies.add(bodyAt(room));ok(!allows(rt,room,original)&&scope(batch).current(),"live body waits before write");room.level.bodies.clear();ok(allows(rt,room,original),"body leaves, original operation available");
++      room.level.bodies.add(new net.minecraft.world.entity.Entity());ok(!allows(rt,room,original)&&scope(batch).current(),"live body waits before write");room.level.bodies.clear();ok(allows(rt,room,original),"body leaves, original operation available");
+       ok(!room.readback.current(room.readback.profile().section())&&room.readback.capturePhysical().status()==com.simblocktower.foundation.business.RoomVolumeReadback.Status.UNAVAILABLE,"exposure remains fenced");System.out.println("BOUNDARY_REJOIN_WAIT_PASS block-data-only; live body; exposure fence");
+      }else if(Set.of("rejoin-be","rejoin-aba","abort-permit").contains(scenario)){
+       var original=intent(rt,room);var c=room.layout.corridor();var p=new BlockPos(c.x(),c.y(),c.z());

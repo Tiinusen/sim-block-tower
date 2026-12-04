@@ -1,0 +1,80 @@
+[
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/CoinMath.java",
+    "sha256": "ce11d4d8917e98a048d5654b3c390474317067e8bef0c3295d06d2a7175d79fb",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/CoinMath.java"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/CoinTender.java",
+    "sha256": "3744e237aa32c85f939e59a0397ad73cb3bf331a62aa3fd03fe53baf9b1f51dd",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/CoinTender.java"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/CrewRecoveryClock.java",
+    "sha256": "25337eabbfce26157aa64a6fd00547e1f8f8b4ce0fdf42912a870e91bfb80a98",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/CrewRecoveryClock.java"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/Geometry.java",
+    "sha256": "054882f58e5ab4f8b6e896bc437014fa38e7288ba575e8a35eb98983832d4c86",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/Geometry.java"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/MarkerSitePolicy.java",
+    "sha256": "97110af035931515076891d0c0eb973319076b4ffe096755e0dd98c80465d8df",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/MarkerSitePolicy.java"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/RecoveryNudgePolicy.java",
+    "sha256": "8d00fbb606eebb252de1a1ff6c3ec8817ba4eab2ea65c42c17c83f658ad85992",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/RecoveryNudgePolicy.java"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/src/main/java/com/simblocktower/core/RoomSitePolicy.java",
+    "sha256": "d6e8e09152f60494ffc0d07421222063de37c628f16ee0474a437bbe050f7365",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/src/main/java/com/simblocktower/core/RoomSitePolicy.java"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/tests/CoinMathTest.java",
+    "sha256": "7dbb4389f63fb396fd9fb05a178884791a2b98b5ccb1f09e2863045f33858565",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/CoinMathTest.java"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/tests/CoinTenderTest.java",
+    "sha256": "ab80e7553048b9350996de139484ba7abceeef912c5bd284699eac39585bbcde",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/CoinTenderTest.java"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/tests/CrewRecoveryClockTest.java",
+    "sha256": "49dd44a908bd6d3ebb7912550bc2cd3d3c70745d698642cb4c8bcdd312c521d7",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/CrewRecoveryClockTest.java"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/tests/MarkerSitePolicyTest.java",
+    "sha256": "3dd68bae1d1e5116a7d0bdec546337f2d69c5e0a74817a671621623e8d3486cb",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/MarkerSitePolicyTest.java"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/tests/RecoveryNudgePolicyTest.java",
+    "sha256": "247cd867e618a62d7cb50010d661327a7435f6531c9a101bac70a2a92838fff3",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/RecoveryNudgePolicyTest.java"
+  },
+  {
+    "path": "experiments/preserved/poc-recipes/tests/RoomSitePolicyTest.java",
+    "sha256": "6088c7d774fe3597b0cb3b9b5ea0e3186dbe745a9abe90897415c6d1991d10cf",
+    "archive_sha256": "bb669781a5b0b115e19922be0fadf5ca99ade27118139b7a30aa0590ceeec714",
+    "member": "SimBlockTower-DevKit/tests/RoomSitePolicyTest.java"
+  }
+]

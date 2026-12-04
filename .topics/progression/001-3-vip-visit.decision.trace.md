@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 16:46:04
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate and correct an unaccepted migration candidate against exact frozen D1 clauses; independent review remains pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: VIP visit and durable evaluation
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: VIP visit and durable evaluation
 
 - Eligible distinct VIP person scheduled in shared calendar, actual free suitable suite, credible arrival (parking where relevant), route, elevator, stay and departure. Announce arrival briefly to authorized players; allocated suite highlighted yellow during inspection.
@@ -40,11 +40,11 @@ Durable observable result and physical service chain are separate from animation
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1026–1041.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1026–1041.
 
 ---
 
@@ -52,8 +52,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-progression.trace.md](001-progression.trace.md)
-  - Value: Sd3NvIASjKf4BJYZC8-K6gElzTcY5yHbNrs08rFN1BI
+  - Value: YHCJ_OMvPi9GYFrkYRZaHqJ7oygvrw8UwJoatk8bz_A
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: W8SHCca7jc26y30I7-dhJ4L1m3cL7d15OuSWXETkrn4
+  - Value: zba4JFdpH4_F8ZqO3BtEb3yJ2vyNlPfgWxZpY_mQrik

@@ -1,0 +1,89 @@
+diff --git a/before/NativeCabinReadbackAudit.java b/after/NativeCabinReadbackAudit.java
+index 9dbfb64..a7894a8 100644
+--- a/before/NativeCabinReadbackAudit.java
++++ b/after/NativeCabinReadbackAudit.java
+@@ -19,10 +19,6 @@ import net.minecraft.server.MinecraftServer;
+ import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.world.level.block.Blocks;
+-import net.minecraft.world.level.block.DoorBlock;
+-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+-import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+-import net.minecraft.core.Direction;
+ import net.minecraft.world.entity.Entity;
+ import net.minecraft.world.entity.EntityTypes;
+ import net.minecraft.world.entity.npc.villager.Villager;
+@@ -43,9 +39,6 @@ public final class NativeCabinReadbackAudit {
+  static final BodyPort BODY_FIXTURE=new BodyPort(){public boolean safeToSpawn(Person p,Node n){return true;}public boolean safeToUnbind(Person p){return false;}public boolean uniqueBodyAt(Person p,UUID e,long g,Node n){return true;}public boolean uniqueCurrentBody(Person p,UUID e,long g){return true;}};
+  static BlockPos pos(CellKey c){return new BlockPos(c.x(),c.y(),c.z());}
+  static void paint(ServerLevel level,Map<CellKey,String> cells){for(var e:cells.entrySet())level.setBlock(pos(e.getKey()),switch(e.getValue()){case "air"->Blocks.AIR.defaultBlockState();case "iron"->Blocks.IRON_BLOCK.defaultBlockState();case "glass"->Blocks.GLASS.defaultBlockState();default->throw new AssertionError();},3);}
+- static net.minecraft.world.level.block.state.BlockState door(String value){
+-  var f=value.split(":");return Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.FACING,Direction.valueOf(f[1].toUpperCase(Locale.ROOT))).setValue(DoorBlock.HALF,f[3].equals("upper")?DoubleBlockHalf.UPPER:DoubleBlockHalf.LOWER).setValue(DoorBlock.HINGE,f[2].equals("left")?DoorHingeSide.LEFT:DoorHingeSide.RIGHT).setValue(DoorBlock.OPEN,f[4].equals("open")).setValue(DoorBlock.POWERED,false);
+- }
+  static void posts(ServerFoundationRuntime rt){for(int i=0;i<5;i++)rt.post();}
+  static Action action(ServerFoundationRuntime rt){return rt.root.lifts.action(id(5)).orElseThrow();}
+  static <T>T run(ServerFoundationRuntime rt,java.util.function.Supplier<com.simblocktower.foundation.journal.Transition<T>> cmd)throws Exception{return NativeStationPresenceAudit.run(rt,cmd);}
+@@ -70,12 +63,6 @@ public final class NativeCabinReadbackAudit {
+    try(var read=rt.openCabinReadback(service.id(),palette)){
+     ok(read.dock(action(rt)).status()==WAIT_LOADED,"unobserved chunks not assumed available");posts(rt);
+     ok(read.dock(action(rt)).status()==MATCH,"complete dock shape readback");
+-    // Fixture legitimately commissioned station leaves/support; new integration performs only the actual open/close effect.
+-    for(var station:service.stations()){
+-     var door=StationDoor.shape(service,layout,station.node(),false);
+-     for(var e:door.leaves().entrySet()){server.level.setBlock(pos(e.getKey()),door(e.getValue()),3);ok(run(rt,()->rt.root.world.planClaim(e.getKey(),tower,e.getValue(),rt.port)).code()==ACCEPTED,"exact door leaf claim");}
+-     for(var c:door.supports()){server.level.setBlock(pos(c),Blocks.STONE_BRICKS.defaultBlockState(),3);ok(run(rt,()->rt.root.world.planClaim(c,tower,"stone",rt.port)).code()==ACCEPTED,"door support claim");}
+-    }
+     var old=action(rt);progress(run(rt,()->rt.root.lifts.planReconcile(old,FIXTURE)));
+     var p=run(rt,()->rt.root.people.planCreate(id(12),"Rider",Depth.PERSISTENT,n0.id()));var v=new Villager(EntityTypes.VILLAGER,server.level);
+     var reserved=run(rt,()->rt.root.people.planReserveBody(p.id(),p.revision(),v.getUUID(),BODY_FIXTURE));
+@@ -85,36 +72,9 @@ public final class NativeCabinReadbackAudit {
+     var edge=new Edge(id(13),n0.id(),n1.id(),Mode.LIFT,1,1,true);run(rt,()->rt.root.routes.planEdge(edge));
+     var trip=run(rt,()->rt.root.trips.planStart(p.id(),rt.root.people.require(p.id()).revision(),n1.id(),Set.of(Mode.LIFT),32));
+     run(rt,()->rt.root.lifts.planQueue(p.id(),trip.serial(),trip.index(),service.id(),ACCESS,FIXTURE));
+-    // Model-only relocation for existing fixture boarding; not evidence of physical navigation.
+-    var initialBox=v.box;v.setPos(2002.5,64,2023.5);
+-    progress(run(rt,()->rt.root.lifts.planDispatch(action(rt),ACCESS,FIXTURE)));
+-    try(var doorMotion=rt.openCabinMotion(service.id(),palette)){
+-     var dp=new LiftStepper.Ports((person,t)->Optional.of(service.id()),ACCESS,FIXTURE,doorMotion);
+-     var opening=action(rt);var openId=StationDoor.id(opening);var closedShape=StationDoor.shape(service,layout,n0.id(),false);var openShape=StationDoor.shape(service,layout,n0.id(),true);
+-     var leaf=closedShape.leaves().keySet().stream().min(Comparator.comparingInt(CellKey::y)).orElseThrow();
+-     var doorBlocker=new Entity();doorBlocker.box=new AABB(leaf.x()+.1,leaf.y(),leaf.z()+.1,leaf.x()+.7,leaf.y()+1.8,leaf.z()+.7);server.level.bodies.add(doorBlocker);
+-     allow.set(true);long seq=rt.root.sequence();
+-     ok(run(rt,()->rt.root.liftStepper.planCar(id(5),dp)).reason().equals("GROUP_PREFLIGHT_WAIT"),"door sweep blocked before durable attempt");
+-     ok(rt.root.sequence()==seq&&rt.root.world.group(openId).isEmpty(),"no durable retry while door blocked");server.level.bodies.remove(doorBlocker);
+-     var support=closedShape.supports().iterator().next();server.level.setBlock(pos(support),Blocks.AIR.defaultBlockState(),3);
+-     ok(run(rt,()->rt.root.liftStepper.planCar(id(5),dp)).reason().equals("GROUP_PREFLIGHT_WAIT"),"missing support blocks opening");server.level.setBlock(pos(support),Blocks.STONE_BRICKS.defaultBlockState(),3);
+-     server.level.setBlock(pos(leaf),door(closedShape.leaves().get(leaf)).setValue(DoorBlock.POWERED,true),3);
+-     ok(run(rt,()->rt.root.liftStepper.planCar(id(5),dp)).reason().equals("GROUP_PREFLIGHT_WAIT"),"powered foreign state not overwritten");server.level.setBlock(pos(leaf),door(closedShape.leaves().get(leaf)),3);
+-     ok(run(rt,()->rt.root.liftStepper.planCar(id(5),dp)).reason().equals("GROUP_ATTEMPT_DURABLE"),"both halves reserved before write");
+-     server.level.bodies.add(doorBlocker);ok(run(rt,()->rt.root.liftStepper.planCar(id(5),dp)).reason().equals("GROUP_LATE_WAIT_NO_WRITE"),"late door body denied after ACK");server.level.bodies.remove(doorBlocker);
+-     ok(run(rt,()->rt.root.liftStepper.planCar(id(5),dp)).reason().equals("GROUP_ATTEMPT_DURABLE"),"same door original rearms");
+-     ok(run(rt,()->rt.root.liftStepper.planCar(id(5),dp)).reason().equals("GROUP_PHYSICAL_READBACK_CONFIRMED"),"both halves read back");
+-     ok(action(rt).equals(opening)&&rt.root.world.group(openId).orElseThrow().phase()==WorldMutationGateway.Phase.VERIFIED,"door receipt not logical OPEN by itself");
+-     ok(openShape.leaves().entrySet().stream().allMatch(e->e.getValue().equals(rt.port.observe(e.getKey()).fingerprint())),"all real adapter model door leaves open");
+-     server.level.setBlock(pos(leaf),door(closedShape.leaves().get(leaf)),3);ok(run(rt,()->rt.root.liftStepper.planCar(id(5),dp)).reason().equals("DOOR_FRESH_READBACK_WAIT"),"historical receipt does not prove current open door");server.level.setBlock(pos(leaf),door(openShape.leaves().get(leaf)),3);
+-     progress(run(rt,()->rt.root.liftStepper.planCar(id(5),dp)));progress(run(rt,()->rt.root.lifts.planExit(action(rt),FIXTURE)));
+-     var offers=run(rt,()->rt.root.lifts.planOffer(action(rt),ACCESS,FIXTURE));ok(offers.size()==1,"one durable offer");v.box=initialBox;v.ground=true;
+-     progress(run(rt,()->rt.root.lifts.planBoard(action(rt),List.of(p.id()),ACCESS,FIXTURE)));progress(run(rt,()->rt.root.lifts.planClose(action(rt))));
+-     var closing=action(rt);var closeResult=run(rt,()->rt.root.liftStepper.planCar(id(5),dp));ok(closeResult.reason().equals("GROUP_ATTEMPT_DURABLE"),"close exact original: "+closeResult);
+-     ok(run(rt,()->rt.root.liftStepper.planCar(id(5),dp)).reason().equals("GROUP_PHYSICAL_READBACK_CONFIRMED"),"close all actual leaves");
+-     ok(closedShape.leaves().entrySet().stream().allMatch(e->e.getValue().equals(rt.port.observe(e.getKey()).fingerprint())),"all leaves closed before dispatch");progress(run(rt,()->rt.root.liftStepper.planCar(id(5),dp)));
+-    }
+-    allow.set(false);writes=rt.port.writes();progress(run(rt,()->rt.root.lifts.planDispatch(action(rt),ACCESS,FIXTURE)));
++    progress(run(rt,()->rt.root.lifts.planDispatch(action(rt),ACCESS,FIXTURE)));progress(run(rt,()->rt.root.lifts.planOpened(action(rt),FIXTURE)));progress(run(rt,()->rt.root.lifts.planExit(action(rt),FIXTURE)));
++    var offers=run(rt,()->rt.root.lifts.planOffer(action(rt),ACCESS,FIXTURE));ok(offers.size()==1,"one durable offer");
++    progress(run(rt,()->rt.root.lifts.planBoard(action(rt),List.of(p.id()),ACCESS,FIXTURE)));progress(run(rt,()->rt.root.lifts.planClose(action(rt))));progress(run(rt,()->rt.root.lifts.planClosed(action(rt),FIXTURE)));progress(run(rt,()->rt.root.lifts.planDispatch(action(rt),ACCESS,FIXTURE)));
+     var moving=action(rt);ok(read.step(old,initial).status()==STALE_ACTION,"old action does not authorize next step");ok(read.dock(moving).status()==NOT_A_STEP,"moving car cannot assert dock");
+     var good=read.step(moving,initial);ok(good.status()==MATCH&&good.riders().size()==1&&good.riders().getFirst().entity().equals(v.getUUID())&&good.riders().getFirst().generation()==1,"exact manifest/body facts");
+     ok(good.cells().size()==50,"full overlap and entering column sampled");
+@@ -145,10 +105,6 @@ public final class NativeCabinReadbackAudit {
+      var first=rt.root.carrierGroup(moving,initial,palette).orElseThrow();long seq=rt.root.sequence();
+      ok(run(rt,()->motion.planStep(moving,initial)).reason().equals("GROUP_PREFLIGHT_WAIT"),"no native permission");
+      ok(rt.root.sequence()==seq&&rt.port.writes()==writes&&v.motionCalls==0,"denial is write-free");allow.set(true);
+-     var sourceDoor=StationDoor.shape(service,layout,n0.id(),false);var badLeaf=sourceDoor.leaves().entrySet().iterator().next();
+-     server.level.setBlock(pos(badLeaf.getKey()),door(badLeaf.getValue().replace(":closed",":open")),3);
+-     ok(run(rt,()->motion.planStep(moving,initial)).reason().equals("GROUP_PREFLIGHT_WAIT")&&rt.root.sequence()==seq,"carrier cannot move with changed source door");
+-     server.level.setBlock(pos(badLeaf.getKey()),door(badLeaf.getValue()),3);
+      server.level.bodies.add(blocker);
+      for(int i=0;i<3;i++)ok(run(rt,()->motion.planStep(moving,initial)).reason().equals("GROUP_PREFLIGHT_WAIT"),"stable foreign body waits");
+      ok(rt.root.sequence()==seq&&v.motionCalls==0,"known wait creates no attempts");server.level.bodies.remove(blocker);

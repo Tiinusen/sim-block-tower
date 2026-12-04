@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:00:51
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Room type, design, classification and custom rooms
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Room type, design, classification and custom rooms
 
 - Room type describes function; design describes geometry/furnishings. Classify both marker-purchased and hand-built rooms by size, item category/count, doors, stations, staff position, actual NPC access and queues. Type may permit free/partially locked/fully locked layout (e.g. Cinema animation). Imported designs obey normal protection rules. Allowed variant can be saved and selected from conditional menu; good variants may become defaults without changing type semantics. Custom Room is a separate freely furnished nonbusiness category, not custom Office design; Maintenance normally leaves its contents but may maintain registered shell/openings.
@@ -40,11 +40,11 @@ Room commission requires genuine function and access, not visual match alone. Us
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 321–351.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 321–351.
 
 ---
 
@@ -52,8 +52,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-rooms.trace.md](001-rooms.trace.md)
-  - Value: ZTudolu5eCBq-O9C-AlQtEz_SMuLOadbsFBo7JY6sSE
+  - Value: 4lzLYCnquB9SuwRkQd_9REvowxH9upT7FWAXcFy9164
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: P-baf_BxVmEk2at3RID2QwCr3CK9TvqeWalrOyyjJcY
+  - Value: w_4IfO-k2C8Q5MD1C329v1VOKqP5FawNmES1Xo5nQXw

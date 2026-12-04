@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:41:23
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Wait-for dependencies and safe progress
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Wait-for dependencies and safe progress
 
 - Distinguish permanent logical claims, short next-step leases and physical safety fences. See [physical resources](001-3-physical-resources.decision.trace.md). Never acquire short resources while awaiting another domain, client packet, disk or chunk I/O. Vanilla callbacks observe only; defer observations with source revision and origin operation to avoid reentry. All-or-none next-step acquisition, bounded retries, no synchronous cross-domain join.
@@ -41,23 +41,23 @@ No second scheduler or owner merely to represent wait graph. Read actual coordin
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [19-VANILLA-DEADLOCK-OCH-LIVENESSKONTRAKT.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/19-VANILLA-DEADLOCK-OCH-LIVENESSKONTRAKT.md`, lines 1–96.
-- [24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md`, lines 39–97.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1285–1306.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1648–1674.
+- `19-VANILLA-DEADLOCK-OCH-LIVENESSKONTRAKT.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/19-VANILLA-DEADLOCK-OCH-LIVENESSKONTRAKT.md`, lines 1–96.
+- `24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md`, lines 39–97.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1285–1306.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1648–1674.
 
 ---
 
 # Continuity Integrity
 
-- sha256-base64url-c14n-v2
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-13-ordinary-recovery.decision.trace.md](001-13-ordinary-recovery.decision.trace.md)
-  - Value: nzz1Pe-WvNJ9DRfOhqBY7zZlJ0PyORrb6z4o57aBpiA
+  - Value: JhiGY_py0Zf_hIHsortaT9d-64UN7VuMRwamsnMvYsA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 1NSvq4Yx8IdC0nNhjAfsayAYXEBluXxs3jAHNmi2_0g
+  - Value: CWFi_yNoSgsTkigdpSAWPdI0cLdVW6zYql4bbnlrG8M

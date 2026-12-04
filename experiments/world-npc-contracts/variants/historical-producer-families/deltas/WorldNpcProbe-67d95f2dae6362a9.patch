@@ -1,0 +1,26 @@
+diff --git a/before/A3ClientAutoShutdown.java b/after/A3ClientAutoShutdown.java
+index b80509e..9c2b515 100644
+--- a/before/A3ClientAutoShutdown.java
++++ b/after/A3ClientAutoShutdown.java
+@@ -26,7 +26,7 @@ public final class A3ClientAutoShutdown {
+             if(!Files.isRegularFile(READY))return;
+             try {
+                 String value=Files.readString(READY,StandardCharsets.UTF_8);
+-                if(!value.startsWith("A3_FS0_FS8_FLOOR_TAKEOVER\n"))return;
++                if(!value.startsWith("A3_G2_MILESTONE_GATE_V31\n"))return;
+                 delay=200; // 10 client seconds * 20 ticks
+             }catch(IOException e){return;}
+         }
+diff --git a/before/WorldNpcProbe.java b/after/WorldNpcProbe.java
+index b3c1ef3..216d671 100644
+--- a/before/WorldNpcProbe.java
++++ b/after/WorldNpcProbe.java
+@@ -434,7 +434,7 @@ public final class WorldNpcProbe {
+     private int latestAutomaticSuite(ServerPlayer p) {
+         return threeLaneShaftSuite(p);
+     }
+-    /** G2 TL0-TL9 + PX10-PX20: shared UP/DOWN/DOCK shaft, three PoC profiles. */
++    /** G2 TL0-TL9 + PX10-PX16: shared UP/DOWN/DOCK shaft, three PoC profiles. */
+     private int threeLaneShaftSuite(ServerPlayer p) {
+         if(threeLaneSuite != null || liftFleetPilotSuite != null || physicalLiftSuite != null ||
+            milestoneG2BatchSuite != null || floorTakeoverSuite != null ||

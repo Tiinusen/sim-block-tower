@@ -1,0 +1,193 @@
+diff --git a/before/A3PhysicalLiftSuite.java b/after/A3PhysicalLiftSuite.java
+index 305d3df..cebd79e 100644
+--- a/before/A3PhysicalLiftSuite.java
++++ b/after/A3PhysicalLiftSuite.java
+@@ -166,7 +166,7 @@ final class A3PhysicalLiftSuite {
+     private void msg(String s){observer.sendSystemMessage(Component.literal("A3 LIFT: "+s));}
+     private void log(String event,String...values){
+         if(runId==null)return;
+-        StringBuilder line=new StringBuilder("{\"schema\":19,\"suite\":\""+SUITE+"\",\"run_id\":\""+runId+
++        StringBuilder line=new StringBuilder("{\"schema\":18,\"suite\":\""+SUITE+"\",\"run_id\":\""+runId+
+             "\",\"event\":\""+event+"\",\"time\":\""+Instant.now()+"\"");
+         for(int i=0;i+1<values.length;i+=2){
+             line.append(",\"").append(values[i]).append("\":\"")
+@@ -234,76 +234,34 @@ final class A3PhysicalLiftSuite {
+             !level.getBlockState(e.getKey()).equals(e.getValue()))return false;
+         return true;
+     }
+-    /** One source of truth for the WEST-face station door on every floor. */
+-    private BlockPos stationDoorPos(int floor){return at(9,floor,5);}
+     private boolean placeDoor(int floor){
+-        BlockPos pos=stationDoorPos(floor),upper=pos.above(),support=pos.below();
+-        if(!level.hasChunkAt(pos)||!level.hasChunkAt(upper)||!level.hasChunkAt(support)){
+-            log("door_fixture_preflight_refused","floor",Integer.toString(floor),
+-                "reason","unloaded_door_or_support","door",pos.toShortString());return false;
+-        }
+-        // Door halves MUST be air before our own write. A floor below the lower
+-        // half is essential: placing an unsupported door is not a valid fixture.
+-        BlockState beforeLow=level.getBlockState(pos),beforeUpper=level.getBlockState(upper);
+-        BlockState floorBelow=level.getBlockState(support);
+-        if(!beforeLow.isAir()||!beforeUpper.isAir()||!floorBelow.isSolid()){
+-            log("door_fixture_preflight_refused","floor",Integer.toString(floor),
+-                "reason","occupied_halves_or_no_solid_support",
+-                "door",pos.toShortString(),"lower_before",beforeLow.toString(),
+-                "upper_before",beforeUpper.toString(),"support",support.toShortString(),
+-                "support_state",floorBelow.toString());return false;
+-        }
+-        // Snapshot BOTH halves before either write; Minecraft may synchronize the
+-        // other half via neighbor updates and we must restore original AIR safely.
+-        fixedBefore.putIfAbsent(pos,beforeLow);
+-        fixedBefore.putIfAbsent(upper,beforeUpper);
++        BlockPos pos=at(9,floor,5);
+         BlockState lower=Blocks.OAK_DOOR.defaultBlockState()
+             .setValue(DoorBlock.HALF,DoubleBlockHalf.LOWER)
+             .setValue(DoorBlock.FACING,Direction.EAST)
+             .setValue(DoorBlock.OPEN,false);
+-        BlockState expectedUpper=lower.setValue(DoorBlock.HALF,DoubleBlockHalf.UPPER);
+-        boolean lowerReturn=level.setBlockAndUpdate(pos,lower);
+-        BlockState afterLower=level.getBlockState(pos);
+-        BlockState afterUpper=level.getBlockState(upper);
+-        boolean upperAttempt=!afterUpper.equals(expectedUpper);
+-        boolean upperReturn=true;
+-        if(upperAttempt&&afterUpper.isAir())
+-            upperReturn=level.setBlockAndUpdate(upper,expectedUpper);
+-        BlockState actualLower=level.getBlockState(pos),actualUpper=level.getBlockState(upper);
+-        // Only record blocks that are ours. They were originally AIR and our
+-        // writes were the only operation here. Partially created fixtures stay
+-        // reclaimable even when validation fails (no overwrite of foreign edits).
+-        if(actualLower.is(Blocks.OAK_DOOR))fixedExpected.put(pos,actualLower);
+-        if(actualUpper.is(Blocks.OAK_DOOR))fixedExpected.put(upper,actualUpper);
+-        boolean verified=doorMatches(floor,false);
+-        if(verified){
+-            ownedWrites+=2;
+-        }
+-        log("door_fixture_verified","floor",Integer.toString(floor),
+-            "door",pos.toShortString(),"support",support.toShortString(),
+-            "support_solid",Boolean.toString(floorBelow.isSolid()),
+-            "lower_write_return",Boolean.toString(lowerReturn),
+-            "upper_write_attempted",Boolean.toString(upperAttempt),
+-            "upper_write_return",Boolean.toString(upperReturn),
+-            "after_lower",afterLower.toString(),"after_upper",afterUpper.toString(),
+-            "actual_lower",actualLower.toString(),"actual_upper",actualUpper.toString(),
+-            "verified_two_halves",Boolean.toString(verified));
+-        return verified;
++        if(!setFixed(pos,lower) ||
++           !setFixed(pos.above(),lower.setValue(DoorBlock.HALF,DoubleBlockHalf.UPPER)))return false;
++        // Minecraft may propagate a two-block door update to its other half.
++        // Record the actual, validated state rather than assuming each per-half
++        // state is still byte-for-byte the one we initially submitted.
++        if(!doorMatches(floor,false))return false;
++        fixedExpected.put(pos,level.getBlockState(pos));
++        fixedExpected.put(pos.above(),level.getBlockState(pos.above()));
++        return true;
+     }
+     private boolean doorMatches(int floor,boolean open){
+-        BlockPos p=stationDoorPos(floor);
++        BlockPos p=floor==0?at(9,0,5):at(12,5,5);
+         BlockState low=level.getBlockState(p),high=level.getBlockState(p.above());
+         return low.is(Blocks.OAK_DOOR)&&high.is(Blocks.OAK_DOOR)&&
+             low.getValue(DoorBlock.HALF)==DoubleBlockHalf.LOWER&&
+             high.getValue(DoorBlock.HALF)==DoubleBlockHalf.UPPER&&
+-            low.getValue(DoorBlock.FACING)==Direction.EAST&&
+-            high.getValue(DoorBlock.FACING)==Direction.EAST&&
+             low.getValue(DoorBlock.OPEN)==open&&high.getValue(DoorBlock.OPEN)==open;
+     }
+     private boolean doorAccess(int floor,boolean open,String reason){
+         boolean was=floor==0?lowerDoorOpen:upperDoorOpen;
+         if(!doorMatches(floor,was))return false;
+-        BlockPos pos=stationDoorPos(floor);
++        BlockPos pos=at(9,floor,5);
+         AABB threshold=stationDoorZone(floor);
+         if(!open){
+             for(LivingEntity e:level.getEntitiesOfClass(LivingEntity.class,threshold,
+@@ -387,11 +345,6 @@ final class A3PhysicalLiftSuite {
+         if(upperDock){
+             for(int x=4;x<=8;x++)for(int z=5;z<=6;z++)
+                 if(!setFixed(at(x,4,z),Blocks.STONE_BRICKS.defaultBlockState()))return setupFailure("F1_floor_write");
+-            // Same-side F1 door is at X=9. Unlike the old opposite-side design,
+-            // this cell needs its OWN support at Y=4. Do not rely on a floating
+-            // oak door or the cabin deck (X=10..11) to support it.
+-            if(!setFixed(stationDoorPos(5).below(),Blocks.STONE_BRICKS.defaultBlockState()))
+-                return setupFailure("F1_door_support_write");
+             if(!placeDoor(5))return setupFailure("F1_door_write");
+             for(int y=5;y<=6;y++){
+                 if(!setFixed(at(9,y,6),Blocks.GLASS.defaultBlockState()))return setupFailure("F1_side_glass");
+@@ -400,17 +353,6 @@ final class A3PhysicalLiftSuite {
+             }
+             if(!setFixed(at(9,7,5),Blocks.STONE_BRICKS.defaultBlockState()))return setupFailure("F1_lintel");
+         }
+-        if(!doorMatches(0,false)||!doorMatches(5,false)||
+-           !level.getBlockState(stationDoorPos(5).below()).isSolid()){
+-            log("station_fixture_integrity_failed","F0_door",Boolean.toString(doorMatches(0,false)),
+-                "F1_door",Boolean.toString(doorMatches(5,false)),
+-                "F1_support",level.getBlockState(stationDoorPos(5).below()).toString());
+-            return setupFailure("station_integrity_pre_cabin");
+-        }
+-        log("station_fixture_integrity_verified","F0_door",stationDoorPos(0).toShortString(),
+-            "F1_door",stationDoorPos(5).toShortString(),
+-            "same_x",Boolean.toString(stationDoorPos(0).getX()==stationDoorPos(5).getX()),
+-            "both_closed","true","F1_supported","true");
+         // A real, world-owned moving deck/side walls/roof, not BlockDisplay/NBT.
+         if(!createCabin(isDown()?5:0))return setupFailure("cabin_world_write");
+         // Every FC case is a physical passenger journey. No already-passed
+@@ -660,7 +602,7 @@ final class A3PhysicalLiftSuite {
+         return at(11,entryFloor(),onThisTrip==0?5:6);
+     }
+     private AABB stationDoorZone(int floor){
+-        BlockPos pos=stationDoorPos(floor);
++        BlockPos pos=at(9,floor,5);
+         return new AABB(pos.getX()-.04,pos.getY()-.02,pos.getZ()-.04,
+             pos.getX()+1.04,pos.getY()+2.05,pos.getZ()+1.04);
+     }
+@@ -1023,12 +965,6 @@ final class A3PhysicalLiftSuite {
+             cleanup();test++;closeSuite();
+         }else rest=BETWEEN;
+     }
+-    private int doorCleanupRank(BlockPos p){
+-        // A small dedicated ordering rule, not a blanket world-clear policy.
+-        if(p.equals(stationDoorPos(5))||p.equals(stationDoorPos(0)))return 0;
+-        if(p.equals(stationDoorPos(5).above())||p.equals(stationDoorPos(0).above()))return 1;
+-        return 2;
+-    }
+     private void cleanup(){
+         // Scoped cleanup. Never overwrite unknown player edits or delete unrelated mobs.
+         for(UUID id:passengers){Entity v=level.getEntity(id);if(v!=null&&v.entityTags().contains(tag))v.discard();}
+@@ -1052,35 +988,14 @@ final class A3PhysicalLiftSuite {
+                 cabinConflicts++;
+             }else if(expected!=null&&!actual.equals(e.getValue()))cabinConflicts++;
+         }
+-        // Remove owned door LOWER halves before their UPPER halves or support.
+-        // Restoring support first can cause a perfectly owned door to drop and
+-        // make the following ownership check incorrectly report foreign edits.
+-        List<Map.Entry<BlockPos,BlockState>> fixtureOrder=new ArrayList<>(fixedBefore.entrySet());
+-        fixtureOrder.sort((left,right)->Integer.compare(doorCleanupRank(left.getKey()),doorCleanupRank(right.getKey())));
+-        for(var e:fixtureOrder){
++        for(var e:fixedBefore.entrySet()){
+             BlockPos p=e.getKey();
+             if(!level.hasChunkAt(p)){fixedConflicts++;continue;}
+             BlockState actual=level.getBlockState(p);
+-            // A door's other half may have become AIR by legitimate vanilla
+-            // neighbor updates. Already matching original state is not a conflict.
+-            if(actual.equals(e.getValue()))continue;
+             BlockState expected=fixedExpected.get(p);
+             if(expected!=null&&actual.equals(expected)){
+-                boolean writeReturned=level.setBlockAndUpdate(p,e.getValue());
+-                if(level.getBlockState(p).equals(e.getValue()))fixedRestored++;
+-                else{
+-                    fixedConflicts++;
+-                    log("fixture_restore_failed","cell",p.toShortString(),
+-                        "write_returned",Boolean.toString(writeReturned),
+-                        "expected",e.getValue().toString(),
+-                        "actual",level.getBlockState(p).toString());
+-                }
+-            }else{
+-                fixedConflicts++;
+-                log("fixture_restore_owner_conflict","cell",p.toShortString(),
+-                    "expected_owned",expected==null?"NONE":expected.toString(),
+-                    "actual",actual.toString());
+-            }
++                if(level.setBlockAndUpdate(p,e.getValue()))fixedRestored++;else fixedConflicts++;
++            }else if(!actual.equals(e.getValue()))fixedConflicts++;
+         }
+         cabinBefore.clear();cabinLive.clear();fixedBefore.clear();fixedExpected.clear();
+         int dropped=0;

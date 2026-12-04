@@ -1,0 +1,27 @@
+diff --git a/before/NativeInitialBodyAudit.java b/after/NativeInitialBodyAudit.java
+index 94bc3b5..7b457f8 100644
+--- a/before/NativeInitialBodyAudit.java
++++ b/after/NativeInitialBodyAudit.java
+@@ -1,7 +1,6 @@
+ package com.simblocktower.k3;
+ import com.simblocktower.foundation.person.PersonRegistry.*;
+ import com.simblocktower.foundation.journal.*;
+-import com.simblocktower.foundation.navigation.RouteNetwork.Mode;
+ import com.simblocktower.neoforge.*;
+ import net.minecraft.server.MinecraftServer;
+ import net.minecraft.world.entity.EntityTypes;
+@@ -41,13 +40,7 @@ public final class NativeInitialBodyAudit {
+    long seq=rt.root.sequence();for(int i=0;i<100;i++)rt.post();ok(rt.root.sequence()==seq&&server.level.bodyAdds==adds+1&&request.state()==NativeStationPresence.SpawnState.WAIT_CLEAR,"no repeated effects while obstructed");server.level.bodies.remove(blocker);
+    until(rt,()->request.state()==NativeStationPresence.SpawnState.CREATED);var v=(Villager)server.level.getEntity(created);var reserved=rt.root.people.require(id);gen=reserved.body().generation();ok(v!=null&&reserved.body().state()==BodyState.RESERVED&&server.level.bodyAdds==adds+2&&!port.current(reserved,node1),"created once, not authorized before confirmation");
+    ok(v.getPersistentData().getString(NativeStationPresence.BINDING_KEY).orElseThrow().equals(NativeStationPresence.bindingMarker(rt.root.saveIdentity.identity().orElseThrow(),id,gen)),"native marker bound to original reservation");
+-   NativeStationPresenceAudit.reject(rt,()->rt.root.people.planConfirmBody(id,gen,created,port));
+-   ok(v.isNoAi(),"no autonomous AI before movement grant");
+-   var v2=(Villager)server.level.getEntity(second.entity());v2.ground=true;until(rt,()->second.state()==NativeStationPresence.SpawnState.ACTIVE);ok(port.current(rt.root.people.require(id2),node2)&&request.state()==NativeStationPresence.SpawnState.CREATED,"other tower independently confirms");
+-   long beforeConfirm=rt.root.sequence();v.ground=true;until(rt,()->request.state()==NativeStationPresence.SpawnState.ACTIVE);var active=rt.root.people.require(id);ok(port.current(active,node1)&&active.body().entity().equals(created)&&rt.root.sequence()>beforeConfirm,"fresh actual proof plus ACK automatically authorizes original identity");
+-   long afterConfirm=rt.root.sequence();for(int i=0;i<100;i++)rt.post();ok(rt.root.sequence()==afterConfirm&&server.level.bodyAdds==adds+2,"no repeated confirmation or spawn");
+-   var origin=a.layout.profile().nodes().getFirst().id();var visitor=NativeStationPresenceAudit.run(rt,()->rt.root.population.planVisitorArrival("Incoming",origin,node1,node1,Set.of(Mode.WALK),32));
+-   var incoming=port.requestInitialBody(visitor).orElseThrow();until(rt,()->incoming.state()==NativeStationPresence.SpawnState.CREATED);var vv=(Villager)server.level.getEntity(incoming.entity());vv.ground=true;until(rt,()->incoming.state()==NativeStationPresence.SpawnState.WAIT_CONFIRM_ACK);rt.post();ok(rt.lane.metrics().inFlight(),"confirmation ACK pending");rt.root.people.invalidateEntityObservation(incoming.entity());until(rt,()->incoming.state()==NativeStationPresence.SpawnState.ACTIVE);var vp=rt.root.people.require(visitor);ok(vp.body().entity().equals(incoming.entity())&&rt.root.people.authorizes(visitor,incoming.entity(),vp.body().generation())&&rt.root.trips.trip(visitor).orElseThrow().index()==0&&!port.current(vp,origin),"initial trip admission reobserves same body after ACK invalidation without false arrival or station authority");
++   NativeStationPresenceAudit.reject(rt,()->rt.root.people.planConfirmBody(id,gen,created,port));v.ground=true;var active=NativeStationPresenceAudit.run(rt,()->rt.root.people.planConfirmBody(id,gen,created,port));ok(port.current(active,node1),"fresh actual proof plus ACK authorizes");
+    // Model a native body moving away; no movement or deletion by the candidate adapter.
+    v.setPos(c.x()+10.5,c.y(),c.z()+.5);server.level.rejectNextBody=true;var failed=port.requestInitialBody(id3).orElseThrow();ambiguous=failed.entity();until(rt,()->failed.state()==NativeStationPresence.SpawnState.AMBIGUOUS);ok(rt.root.people.require(id3).body().state()==BodyState.RESERVED&&server.level.getEntity(ambiguous)==null&&port.requestInitialBody(id3).isEmpty(),"ambiguous add cannot retry with new UUID");
+    v.setPos(c.x()+.5,c.y(),c.z()+.5);v.ground=true;System.out.println("INITIAL_BODY_SESSION1_PASS setup="+setup+" checks="+checks);

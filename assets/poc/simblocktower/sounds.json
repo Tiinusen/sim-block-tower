@@ -1,0 +1,134 @@
+{
+  "reception.bell": {
+    "subtitle": "subtitles.simblocktower.reception_bell",
+    "sounds": [
+      {
+        "name": "simblocktower:reception/bell_ding",
+        "volume": 0.75,
+        "pitch": 1.0,
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "blueprint.deployed": {
+    "subtitle": "subtitles.simblocktower.blueprint.deployed",
+    "sounds": [
+      {
+        "name": "simblocktower:environment/blueprint-deployed",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "money.cash": {
+    "subtitle": "subtitles.simblocktower.money.cash",
+    "sounds": [
+      {
+        "name": "simblocktower:environment/cashing-sound",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "money.cash_double": {
+    "subtitle": "subtitles.simblocktower.money.cash_double",
+    "sounds": [
+      {
+        "name": "simblocktower:environment/double-cashing-sound",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "ambient.condo_vacuum": {
+    "subtitle": "subtitles.simblocktower.ambient.condo_vacuum",
+    "sounds": [
+      {
+        "name": "simblocktower:environment/condo-vacuum-cleaner-sound",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "lift.accelerating": {
+    "subtitle": "subtitles.simblocktower.lift.accelerating",
+    "sounds": [
+      {
+        "name": "simblocktower:environment/elevator-accelerating",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "lift.bell": {
+    "subtitle": "subtitles.simblocktower.lift.bell",
+    "sounds": [
+      {
+        "name": "simblocktower:environment/elevator-bell-sound",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "ambient.food_place": {
+    "subtitle": "subtitles.simblocktower.ambient.food_place",
+    "sounds": [
+      {
+        "name": "simblocktower:environment/food-place",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "ambient.morning_chimes": {
+    "subtitle": "subtitles.simblocktower.ambient.morning_chimes",
+    "sounds": [
+      {
+        "name": "simblocktower:environment/morning-big-ben",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "ambient.morning_rooster": {
+    "subtitle": "subtitles.simblocktower.ambient.morning_rooster",
+    "sounds": [
+      {
+        "name": "simblocktower:environment/morning-rooster",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "ambient.night": {
+    "subtitle": "subtitles.simblocktower.ambient.night",
+    "sounds": [
+      {
+        "name": "simblocktower:environment/night-time",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "ambient.subway": {
+    "subtitle": "subtitles.simblocktower.ambient.subway",
+    "sounds": [
+      {
+        "name": "simblocktower:environment/subway-sounds",
+        "volume": 1.0,
+        "pitch": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  }
+}

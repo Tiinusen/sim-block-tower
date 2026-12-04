@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.condition.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/knowledge/condition/tiinex.condition.v1.schema.md)
   - Created At: 2026-12-03 13:47:20
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate durable verification or repository semantics without beginning product implementation.
+  - Why: Consolidate the unaccepted migration candidate with exact historical source evidence; retain artifact identity and qualified Parent.
   - Summary: Semantic migration acceptance
   - Status: ready/local
 
@@ -28,22 +28,24 @@
 
 ## Condition Statement
 
-- Condition: The complete inherited requirement, technical design, implementation knowledge, evidence and other relevant documentation has been extracted into correctly related, current English Tiinex artifacts; common semantics are consolidated without losing detail, contradictions are explicitly resolved or retained as open, all source clauses are accounted for, and prior conversation reviewers have approved that nothing material is missing.
-- Plain-Language Meaning: The old documents cannot be retired as active authority, development Tasks cannot be created under `work`, and actual product implementation cannot begin until the operator's independent review boundary is satisfied. Historical source and raw evidence are retained according to qualified provenance/reduction; removal from the active model is not permission to discard unpreserved meaning.
+- Condition: The complete inherited requirement, technical design, implementation knowledge, evidence and other relevant documentation has been extracted into correctly related, current English Tiinex artifacts; common semantics are consolidated without losing detail, contradictions are explicitly resolved or retained as open, all source clauses are accounted for, and prior conversation reviewers have approved that nothing material is missing. All historical delivery archives must be dispensable: unique useful code, assets, reduced evidence and semantic lessons are preserved without routine archive lookup, and discardable output is excluded from Git.
+- Plain-Language Meaning: The old documents cannot be retired as active authority, development Tasks cannot be created under `work`, and actual product implementation cannot begin until the operator's independent review boundary is satisfied. Retain the original inputs until their useful content is independently accepted as preserved; archive retirement requires explicit closure of the useful-content disposition, not just external recoverability.
 
 ## Evaluation Boundary
 
 - Evaluation Scope: One complete SimBlockTower migration from I0.18zk; compare the exact frozen archive and subsequent explicit owner decisions with the current Tiinex semantic model.
-- Inputs Needed: [Frozen baseline](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip), exact source manifests, [candidate range map](../../sources/adoption/first-pass-source-map.csv), [source section inventory](../../sources/adoption/source-section-inventory.csv), explicit disposition for every material clause, review of shared definitions/relations and conflicts, qualified artifact and Parent integrity, previous-conversation review and applicable operator acceptance. Current incomplete candidate map is not sufficient coverage evidence.
+- Inputs Needed: Exact original I0.18zk and historical inputs held temporarily by migration reviewers (not tracked Git material), [source identities](../../experiments/preserved/source-provenance/source-members.json), exact source manifests, [temporary archive-member triage](../../sources/adoption/archive-member-triage.json), [candidate range map](../../sources/adoption/first-pass-source-map.csv), [source section inventory](../../sources/adoption/source-section-inventory.csv), explicit disposition for every material clause, review of shared definitions/relations and conflicts, qualified artifact and Parent integrity, including explicit rooted acyclicity and local-link verification (`make verify-migration` is a supplemental read-only check; portable namespace qualification alone does not establish this), previous-conversation review and applicable operator acceptance. Current incomplete candidate map is not sufficient coverage evidence. The archive-family inventory, source and asset manifests, producer-aware evidence reductions and negative observations require review. Main source consolidation and transfer are separate from this archival migration; no product implementation is authorized.
 - Evaluation State: not-evaluated
 
 ## Branch Outcomes
 
-- If Satisfied: Treat the reviewed artifacts as the active semantic representation, retire the superseded source documents from active maintenance using qualified reduction where applicable, establish Project-descended epics/milestones and bounded Tasks under `work`, then resume authorized product work.
+- If Satisfied: Treat the reviewed artifacts as the active semantic representation, retire the superseded source documents from active maintenance using qualified reduction where applicable, remove temporary migration maps and source links once review is closed, establish Project-descended epics/milestones and bounded Tasks under `work`, then resume authorized product work.
 - If Not Satisfied: Continue only documentation migration, source reconciliation and explicitly authorized repository preparation; preserve the legacy governing documents and no development Tasks or actual implementation.
 - If Unknown: Do not assume acceptance; preserve exact source and missing-review status. Ask for review only after complete material is prepared, not for routine technical steering.
 
 ## Interpretation Limits
+
+- Currentness: This condition records its evaluation at creation, not all future evaluations. Record a qualified successor with independent review and operator acceptance before treating this gate as satisfied. Resolve that evaluation lineage; do not rewrite all dependent Decisions or infer acceptance from the newest file.
 
 - Does Not Prove: Full migration, retirement eligibility, authorization to delete source bytes, a closed product milestone, or implementation permission merely because artifacts validate.
 - Must Not Be Inferred: Technical takeover approval from the earlier grounding audit is approval of the new semantic migration. They are separate gates.
@@ -54,8 +56,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: SR48KNNBNx5BmwFKfAwJ2KvXRqJ5vU27PbAAwLAJvJc
+  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Tqu8SwonzlMlX6jZBKa_59uB5cBnbNV5_rvB3qd8o-k
+  - Value: azBc9IOn6FNyaMz0LnGsS-ToOa_b0NKV2MKgvH6kYM0

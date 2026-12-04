@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 20:12:29
   - Authors: Forge (ChatGPT)
-  - Why: Restore exact inherited source details during semantic review; independent acceptance pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Port authority and receipt boundaries
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Port authority and receipt boundaries
 
 - Port names in D1 are design contracts, not actual Java names or requirement for new modules. Setup: authenticate actor/core/revision; unique registered tower/start, no client preview proof. Construction: accepted order and cell intents after payment, not actual block completion. CellObservation: read actual loaded block/BE/collision, return unknown/unloaded; does not decide what belongs there. CellMutation: valid expected revision, owner lease, original operation and before/after, freshly compare and read back. Recheck the permit, expected cell revision, owner, actual before-state and collision on the server thread immediately before the write. External divergence refuses write (EXTERNAL_DIVERGENCE); post-write mismatch (POST_WRITE_MISMATCH) is not Built. Requested/Validated is intent only; WaitingForChunk has no write or force-load; Reserved/Applying is a durable attempt whose actual before/after must be reconciled after restart; Verified is observed completion at the current revision; Conflict/Paused retains safe wait; Cancelled/Superseded loses write authority. SavedData#setDirty is not a multi-store transaction. Registration too needs physical readback, not caller assertion. AlreadyMatches may fulfill original verified target, no extra write/payment. Multi-cell operations resumable, not atomically saved across chunks.
@@ -43,17 +43,17 @@ One owner per transition, one observation/receipt boundary; no adapter may infer
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1612–1647.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1783–1794.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1379–1409.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1744–1766.
-- [HUVUDKRAV.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1834–1843.
-- [24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md`, lines 1–38.
-- [24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md`, lines 61–82.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1612–1647.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1783–1794.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1379–1409.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1744–1766.
+- `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 1834–1843.
+- `24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md`, lines 1–38.
+- `24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/ARKITEKTUR/24-A1.4-EFFEKTKEDJA-RESURSORDNING-OCH-RECOVERY.md`, lines 61–82.
 
 ---
 
@@ -61,8 +61,8 @@ The semantic migration remains a candidate until independently reviewed against 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-4-durable-operation.decision.trace.md](001-4-durable-operation.decision.trace.md)
-  - Value: 2azAz35YOkn39wxREVsCdT-uve0CzULRbH1mrxSpUZg
+  - Value: m5BV0C1lnhtCu97HrAnM3H2pjdBRAAuQnj39WmKirmc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: o1UGDbwRWUMmGYf8E44a7TQ6LPHHUBUZkMkHxkH9ehQ
+  - Value: OW8-2d89nyfcRajz6DR3FUcNuARNDbLm8vh6mtF1oFE

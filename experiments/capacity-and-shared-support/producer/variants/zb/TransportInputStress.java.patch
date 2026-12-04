@@ -1,0 +1,23 @@
+--- base
++++ variant
+@@ -19,18 +19,12 @@
+ public final class TransportInputStress {
+     private static final Path OUTPUT=Path.of("sbt-k3-evidence","player-input.tsv");
+     private static final Set<String> seen=new HashSet<>();
+-    private static boolean active,clientStarted;private static int ticks;
++    private static boolean active;private static int ticks;
+     private TransportInputStress(){}
+     private static KeyMapping[] keys(Minecraft mc){var o=mc.options;return new KeyMapping[]{o.keyUp,o.keyDown,o.keyLeft,o.keyRight,o.keyJump,o.keyShift,o.keySprint};}
+     private static void clear(Minecraft mc){for(var key:keys(mc))key.setDown(false);}
+     @SubscribeEvent public static void pre(ClientTickEvent.Pre e){
+-        var scenario=TransportScenario.current();
+-        if(!scenario.playerCarrier())return;
+-        // Install before any carrier frame in *both* carrier scenarios. Stress
+-        // is separate and already accepted in the historical transport suite.
+-        if(!clientStarted){PlayerCarrierClient.install();clientStarted=true;System.out.println("SBT_TEST_CLIENT_READY mode="+scenario);}
+-        if(!scenario.keyboardStress())return;
+-        var mc=Minecraft.getInstance();var p=mc.player;
++        PlayerCarrierClient.install();var mc=Minecraft.getInstance();var p=mc.player;
+         if(p==null||!p.isNoGravity()||!Files.isRegularFile(Path.of("k3-session.claimed"))){if(active){clear(mc);active=false;}return;}
+         if(!active){ticks=0;seen.clear();active=true;}
+         clear(mc);var k=keys(mc);int pattern=(ticks++/3)%7;k[pattern].setDown(true);if(pattern==6)k[0].setDown(true);

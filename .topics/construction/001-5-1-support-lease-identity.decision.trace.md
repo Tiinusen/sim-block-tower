@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 15:33:05
   - Authors: Forge (ChatGPT)
-  - Why: Extract current semantic content from the frozen baseline; independent migration review pending.
+  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
   - Summary: Temporary support lease identity and retirement
   - Status: ready/local
 
@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; migration candidate
+- State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Temporary support lease identity and retirement
 
 - The existing [temporary support contract](001-5-temporary-support.decision.trace.md) defines native material and physical safety. Reservation of the complete intended route creates zero world scaffold blocks before the actual need point. The actor obtains a support obligation identified by `(WorkOrderId, PersonId, Segment)`; every sharing crew has its own obligation on one physical support. Acquire requires current block/plan/owner revision, loaded server chunk, safe body and a valid route. Place only if no legitimate permanent floor or already-owned support is available; verify state before real movement. Do not prebuild the whole route.
@@ -40,21 +40,21 @@ Reuse [historical scaffold evidence](001-9-historical-scaffold.evidence.trace.md
 
 ## Review Conditions
 
-The semantic migration remains a candidate until independently reviewed against every source clause; no implementation or new product acceptance is implied.
+The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
-- [HISSSCHAKT-SCAFFOLD-KONTRAKT.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/RECEPTUNDERLAG/D1-BASLINJE/HISSSCHAKT-SCAFFOLD-KONTRAKT.md`, lines 5–31.
-- [HISSSCHAKT-SCAFFOLD-KONTRAKT.md](../../sources/adoption/SimBlockTower-I0.18zk-M1.2-KOMPLETT.zip) — archive member `REFERENSER/RECEPTUNDERLAG/D1-BASLINJE/HISSSCHAKT-SCAFFOLD-KONTRAKT.md`, lines 42–44.
+- `HISSSCHAKT-SCAFFOLD-KONTRAKT.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/D1-BASLINJE/HISSSCHAKT-SCAFFOLD-KONTRAKT.md`, lines 5–31.
+- `HISSSCHAKT-SCAFFOLD-KONTRAKT.md` (historical source locator) — archive member `REFERENSER/RECEPTUNDERLAG/D1-BASLINJE/HISSSCHAKT-SCAFFOLD-KONTRAKT.md`, lines 42–44.
 
 ---
 
 # Continuity Integrity
 
-- sha256-base64url-c14n-v2
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-5-temporary-support.decision.trace.md](001-5-temporary-support.decision.trace.md)
-  - Value: 22NOYS-xpv-IUm3TPXtO9WnhkQJkt5cMpo4L6kMXS8E
+  - Value: MZjFwg0tFVxuQrhKctkJS0rE8aS16zp8iwCruMH2gaA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: TSxV-EGJSlkEbfQUsVqqirYnqkK_eZP3dX6E2coy7gU
+  - Value: pDEGhGPO5abQTa3fPss1YvkyGNjCggpMX4XkveT_i9o
