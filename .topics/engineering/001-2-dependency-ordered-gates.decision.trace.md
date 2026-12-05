@@ -9,7 +9,7 @@
     - [relative](001-engineering.trace.md)
 - Current
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
-  - Created At: 2026-12-05 17:47:13
+  - Created At: 2026-12-03 14:26:28
   - Authors: Forge (ChatGPT)
   - Why: Consolidate exact historical delivery plans and clarify player-facing purpose, evidence and decision boundaries; no new implementation.
   - Summary: Dependency-ordered product acceptance boundaries
@@ -73,4 +73,4 @@ Technical planning principle, not a work backlog or permission to create work. S
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: fqfey-d87k4_yViKDDrj3b7aahN3KSHoIwD2k2Pah9c
+  - Value: xksCWHKj4OSrEXUYuhBqcdrfEXa5EcvugvRwZf1-fJk

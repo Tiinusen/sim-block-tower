@@ -1,0 +1,54 @@
+# Continuity Context
+
+- Envelope Schema: [tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)
+- Parent
+  - Parent Schema: [tiinex.task.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/task/tiinex.task.v1.schema.md)
+  - Created At: 2026-12-05 19:38:11
+  - Trace: [001-source-activation.task.trace.md](001-source-activation.task.trace.md)
+  - Origin:
+    - [relative](001-source-activation.task.trace.md)
+- Current
+  - Current Schema: [tiinex.task.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/task/tiinex.task.v1.schema.md)
+  - Created At: 2026-12-05 19:39:18
+  - Authors: Forge (ChatGPT)
+  - Why: Establish actual native lifecycle evidence after the exact local build; no product milestone implied
+  - Summary: Verify real NeoForge lifecycle on the activated build
+  - Status: ready/local
+
+---
+
+# Verify real NeoForge lifecycle on the activated build
+
+## Objective
+
+Run a bounded actual Minecraft/NeoForge lifecycle smoke against the exact product jar from the build-and-regression child. Prove the ordinary mod can load, bind one save-specific server runtime, stop cleanly and restart the same disposable world, without using a diagnostic fixture as an implementation substitute.
+
+## Done Criteria
+
+- Exact candidate jar, source/build receipt, Minecraft/NeoForge/JDK/Gradle identities and launch configuration are known. Test package, scripts and all required defaults are checked after clean extraction; no hidden previous work directory/classpath or probe mod is used.
+- In a disposable world under `dist`, start actual server/runtime, observe successful mod load and a single correctly bound runtime and journal/save identity. Where a client is required for actual runtime/mixin loading, use the matching client and document the host. Record genuine errors, timeouts, process exits and logs separately from compile results.
+- Stop through ordinary lifecycle and verify resource closure and persisted state; restart the same world, verify identity and compatible readback without duplicate registration or silent global reset. No tower setup bypass, automatic simulated arrival, fake build/receipt or unqualified native profile activation. No claim beyond observed startup/lifecycle and the explicitly checked save boundary.
+- Provide one compact reproducible receipt with the exact source/build/run identity, logs or decisive negative observation, commands and scope. If actual native execution is unavailable, state NOT_RUN and the exact missing dependency; do not substitute a JVM/model PASS or call the parent complete.
+
+## Scope
+
+- Planned and blocked until the governing adoption approval and the actual build-and-regression deliverable. This is native activation smoke only, not loaded mobility acceptance, actual paid construction, offscreen equivalence or final gameplay. No production transport fix or game-rule change.
+- Review [durable operation](../../architecture/001-4-durable-operation.decision.trace.md), [authority and liveness](../../architecture/001-1-authority-and-liveness.decision.trace.md), [ordinary recovery](../../architecture/001-13-ordinary-recovery.decision.trace.md), [native test lifecycle](../../verification/001-16-native-test-lifecycle.evidence.trace.md) and [build incidents](../../engineering/001-6-native-build-and-carrier-incidents.evidence.trace.md) against the actual candidate before executing.
+- Use the existing native test/launcher lessons, bounded deadline, reliable exit/export and negative reporting. Forge owns setup, evidence collection and analysis; request a single consolidated Sigma execution only if no qualified native environment is available to Forge. No routine operator debugging.
+
+## Dependencies
+
+- [Build and local regression](001-1-build-and-regression.task.trace.md) must supply an exact candidate and real target compiler result. No dependency on future transport-stability or unavailable historic part archives.
+- Parent source activation Task's adoption gate, [Engineering build boundary](../../engineering/001-1-build-output-boundary.decision.trace.md), [Foundation baseline replay](../../engineering/001-3-1-frozen-foundation-replay.evidence.trace.md), [test discipline](../../verification/001-1-test-discipline.decision.trace.md). Actual Minecraft/NeoForge run environment is an execution dependency, not assumed available.
+
+---
+
+# Continuity Integrity
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: [001-source-activation.task.trace.md](001-source-activation.task.trace.md)
+  - Value: NjfYm0NJxfb06Ze1hNAKkSd9YPYARm4JZG58aPCzmOs
+
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
+  - Towards: self
+  - Value: wzay1RlhTjs4FZWCFbxNHxKsoPHTlY3SPMuisdf2mgs

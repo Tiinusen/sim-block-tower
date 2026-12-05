@@ -9,7 +9,7 @@
     - [relative](001-rooms.trace.md)
 - Current
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
-  - Created At: 2026-12-05 17:46:28
+  - Created At: 2026-12-03 14:29:39
   - Authors: Forge (ChatGPT)
   - Why: Complete exact source-delta review and maintain one semantic owner; preserve historical limitations without implementation.
   - Summary: Room commissioning and materialization
@@ -75,4 +75,4 @@ Keep the shared materialization path and distinguish diagnostic certification fr
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Pb2JDHQR_v6QsOeV3OgjqrHikeja_OZqC1dl_T45dGs
+  - Value: DdbertgiBD7OefvaJCThLwuszBMan_goIu0EqCHb7r0

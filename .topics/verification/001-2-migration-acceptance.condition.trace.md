@@ -28,7 +28,7 @@
 
 ## Condition Statement
 
-- Condition: The Tiinex project contains one coherent current definition of the game, technical contracts, applicable implementation knowledge, meaningful positive and negative evidence, and explicit open questions. All material inherited rules, dependencies, contradictions and non-reproducible observations needed for development are accounted for. The candidate must be independently reviewed for material omissions and accepted by Sigma before product development starts.
+- Condition: The Tiinex project contains one coherent current definition of the game, technical contracts, applicable implementation knowledge, meaningful positive and negative evidence, and explicit open questions. Material inherited rules, dependencies, contradictions and non-reproducible observations required for the initial development frontier must be adequately accounted for; no known blocking material omission may be ignored. The candidate must be independently reviewed for material omissions and accepted by Sigma before product development starts. Sigma may explicitly accept bounded residual historical uncertainty with the original archive family retained externally; later concrete material gaps reopen only the affected scope. This is a material sufficiency gate, not a proof of exhaustive equivalence to every earlier delivery.
 - Plain-Language Meaning: The historical delivery archives are migration inputs and optional external historical backup, not part of the future routine working set. Migrate useful knowledge, not every historical document, delivery wrapper, generated output, superseded implementation or repeated log. No routine archive lookup may be required to understand an applicable rule, resume current work, interpret a claimed result or reproduce a retained experiment. External historical recovery may remain available for exceptional investigation. Retirement from active use does not mean destruction of the operator's backup.
 
 ## Evaluation Boundary
@@ -40,8 +40,8 @@
 ## Branch Outcomes
 
 - If Satisfied: Tiinex becomes the sole active semantic authority. Retire superseded source documents from routine use, remove temporary migration maps and source links once review is closed through qualified reduction where applicable, establish the bounded development Tasks and active source/build context, and resume authorized product work. The operator may retain the historical archive family externally.
-- If Not Satisfied: Resolve material omissions, conflicting rules, missing useful witnesses and specific readiness blockers. Continue permitted migration and repository preparation only. No product implementation or development Tasks under `work` until approval.
-- If Unknown: Do not assume acceptance; keep the exact unresolved scope and use external originals for targeted comparison where necessary. Request human review of the prepared candidate, not routine technical steering.
+- If Not Satisfied: Resolve material omissions, conflicting rules, missing useful witnesses and specific readiness blockers. Continue permitted migration and repository preparation only. No product implementation or execution of development Tasks until approval. Sigma explicitly requested the first bounded work area and its task decomposition for pre-execution review on 2026-12-05; planned Tasks may therefore be authored under `work/` with this gate as a blocking dependency. This does not constitute execution approval or an evaluation of this condition.
+- If Unknown: Do not assume acceptance; keep the exact unresolved scope and use external originals for targeted comparison where necessary. Request the one actual human adoption decision, not routine technical steering or a new general audit. A scoped pre-execution Task plan is permitted as above.
 
 ## Interpretation Limits
 
@@ -59,4 +59,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: jCmZ1NvPEOL-tLbUw99X17u4Q9KxrGJbEOVC5wims3Y
+  - Value: n33V6PmINhLUU_G8Xuy-Es244swlZa3W8jdfcJXCtl4

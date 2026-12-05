@@ -9,7 +9,7 @@
     - [relative](001-rooms.trace.md)
 - Current
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
-  - Created At: 2026-12-05 17:46:27
+  - Created At: 2026-12-03 15:36:14
   - Authors: Forge (ChatGPT)
   - Why: Consolidate the unaccepted migration candidate with exact historical source evidence; retain artifact identity and qualified Parent.
   - Summary: Commercial visit profiles and original-function comparisons
@@ -58,4 +58,4 @@ Acceptance of one service profile does not prove another. Select type-specific f
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: A38cA_jTBvqBGSoRzcX5uHMxDJdo4pHv2oZpqX8b74Y
+  - Value: 5LaSfJDG63DUkmShVW1JA2qI0P09aZAR132YTsGa-jc

@@ -9,7 +9,7 @@
     - [relative](../001-sim-block-tower.project.trace.md)
 - Current
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
-  - Created At: 2026-12-05 17:43:24
+  - Created At: 2026-12-05 17:08:51
   - Authors: Forge (ChatGPT)
   - Why: Establish a reviewable project-local convention from operator direction and actual Tiinex organization examples before development or reduction.
   - Summary: Directory-local navigation, causal work branches and qualified terminal reduction
@@ -56,4 +56,4 @@ Review if actual development reveals expensive grounding, misleading leaf projec
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: lL3NnRiRdMp7O2tzqYuYwSr3zcUB7MU2DoPZRVZ9tSQ
+  - Value: 7AILPCRpeAnKkeHAx6l4zyyG2VMMrPpYJMJeC-S2SL0

@@ -9,7 +9,7 @@
     - [relative](001-transport.trace.md)
 - Current
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
-  - Created At: 2026-12-05 18:32:10
+  - Created At: 2026-12-03 16:04:25
   - Authors: Forge (ChatGPT)
   - Why: Preserve the explicit inherited concurrent alighting UX and scoped independent collision interpretation; no new native claim.
   - Summary: Physical boarding, passenger custody and player safety
@@ -33,7 +33,7 @@
 
 ## Basis
 
-D1 §10, particularly the later owner decisions 2026-11-22 and observed WASD fall after v75.1. A1.12’s older collision restriction is a scoped historical recipe; the later explicit D1 design controls actual cabin passenger policy. The independent review of commit 9b99ac0 accepted the collision interpretation within its examined source scope; overall migration and actual multiplayer acceptance remain open. ZJ proved 20 NPC + one player within its scope; current one-player lane restriction does not satisfy this general rule.
+D1 §10, particularly the later owner decisions 2026-11-22 and observed WASD fall after v75.1. A1.12’s older collision restriction is a scoped historical recipe; the later explicit D1 design controls actual cabin passenger policy. The previous development architect’s independent migration audit 9 (9b99ac0209cc5dd224f4dc8356b46dad44f6b9f5) directly checked original A1.12 and D1 lines 403/410; the same reviewer’s Final independent migration audit of 02609e0dae727b11dfd527efffb565e9363be36e confirms the later in-cabin multiplayer overlap requirement and v53 concurrent-alighting obligation. This is scoped inherited-requirement reconciliation, not native multiplayer or migration acceptance. ZJ proved 20 NPC + one player within its scope; current one-player lane restriction does not satisfy this general rule.
 
 ## Consequences
 
@@ -64,4 +64,4 @@ Do not conflate visual interpolation with physical support or durable logical re
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: RKECOTUSGLFyJhm4rnmbBKQxLLxcP5DxiFOlbByk6K8
+  - Value: JPZe7RHD2ZLYSa7dgHkQlogJbw5NiAlhSPqfvKcN9R0
