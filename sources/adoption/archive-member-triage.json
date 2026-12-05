@@ -8457,8 +8457,8 @@
       4,
       309,
       "src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java",
-      24,
-      "sources/adoption/production-variant-review.json#20538aaa18bae0735154d652bf0de0883c105ef83753434f41fffa799064d0f5"
+      46,
+      "sources/adoption/production-variant-review.json#pass4-native-source-delta/NativeCabinMotion.java"
     ],
     [
       "2056c6316235711cb2f76690186aac1f306389756fe390eebabfa1014fb7891b",
@@ -13830,8 +13830,8 @@
       9,
       120,
       "src/main/java/com/simblocktower/neoforge/NativeMovementController.java",
-      24,
-      "sources/adoption/production-variant-review.json#390629c2725454771f6313a2c2cf6b874645e54a4bc24c515b03f94ca14a582f"
+      46,
+      "sources/adoption/production-variant-review.json#pass4-native-source-delta/NativeMovementController.java"
     ],
     [
       "390e8c29f860074354825cdc6d026905441e03f1731a472adc9dea2ed7344627",
@@ -13866,8 +13866,8 @@
       4,
       309,
       "src/main/java/com/simblocktower/neoforge/NativeCabinReadback.java",
-      24,
-      "sources/adoption/production-variant-review.json#392c7ac1af7367d1485ead18007d5b5fab6c0b933f91030f06aeecfc792b4dec"
+      46,
+      "sources/adoption/production-variant-review.json#pass4-native-source-delta/NativeCabinReadback.java"
     ],
     [
       "392f8a89e1137cc46f8a29be95d502617df57e2bab4b607dd801612be0fbb28d",
@@ -15243,8 +15243,8 @@
       1,
       152,
       "src/main/java/com/simblocktower/neoforge/NativeCabinReadback.java",
-      24,
-      "sources/adoption/production-variant-review.json#3fe136fbddf5ceb9b68c0aed57b16f5a0e2f35c1f689beca9cece9872e4c2068"
+      46,
+      "sources/adoption/production-variant-review.json#pass4-native-source-delta/NativeCabinReadback.java"
     ],
     [
       "3fe6680b1a76bb7444b51aa2dba38cf2c1ed8095782fb365adbedf04aee57afe",
@@ -26583,8 +26583,8 @@
       5,
       309,
       "src/main/java/com/simblocktower/neoforge/NativeMovementController.java",
-      24,
-      "sources/adoption/production-variant-review.json#76df9762abb729584a28bfb6813ab341841ee412a9c9db54dc4965991f03d7a9"
+      46,
+      "sources/adoption/production-variant-review.json#pass4-native-source-delta/NativeMovementController.java"
     ],
     [
       "76ef7f076664791a2e6a72136ca946a2ea68637992efa48f4ad3161eaaeb91f3",
@@ -40461,8 +40461,8 @@
       3,
       306,
       "D1-BASLINJE/OVERLAMNING.md",
-      7,
-      ""
+      37,
+      "sources/adoption/historical-document-group-review.json#final-v53-egress"
     ],
     [
       "bab35b4528c8eada0144372a9133690569d54cc9ba820186cd523abc9f52d795",
@@ -51009,8 +51009,8 @@
       1,
       335,
       "PRODUKTION-I0.9b/src/main/java/com/simblocktower/foundation/lift/LiftStepper.java",
-      24,
-      "sources/adoption/production-variant-review.json#ec1f7c4651663251c608b0c4aacb2f911d284ec93e7c447336269d9a107753dd"
+      46,
+      "sources/adoption/production-variant-review.json#pass4-native-source-delta/LiftStepper.java"
     ],
     [
       "ec2554bd99c87447eae567d57d4f38de0fb3f452292dc0afc62c38a2a3e4dbb5",
@@ -55014,8 +55014,8 @@
       1,
       152,
       "src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java",
-      24,
-      "sources/adoption/production-variant-review.json#ff018a83909d2ea42baf0b9ee67e7bc0af49bb095c8f0bf5c0199f72e6b0878a"
+      46,
+      "sources/adoption/production-variant-review.json#pass4-native-source-delta/NativeCabinMotion.java"
     ],
     [
       "ff06aa55f4bc757b5c3df3c124fc1ec99db73f741cf8a3662523cfe37015fa32",
@@ -55254,16 +55254,16 @@
   ],
   "summary": {
     "historical-document-group-reviewed-candidate": {
-      "byte_unique_members": 367,
-      "source_bytes": 6344632
+      "byte_unique_members": 368,
+      "source_bytes": 6357389
     },
     "exact-retained": {
       "byte_unique_members": 1088,
       "source_bytes": 11600325
     },
     "historical-document-review": {
-      "byte_unique_members": 602,
-      "source_bytes": 9284626
+      "byte_unique_members": 601,
+      "source_bytes": 9271869
     },
     "exact-reconstructable-api-double": {
       "byte_unique_members": 248,
@@ -55274,8 +55274,8 @@
       "source_bytes": 2690683
     },
     "historical-production-body-reviewed-candidate": {
-      "byte_unique_members": 128,
-      "source_bytes": 1577494
+      "byte_unique_members": 135,
+      "source_bytes": 1665380
     },
     "historical-launcher-wrapper-reviewed-candidate": {
       "byte_unique_members": 264,
@@ -55290,8 +55290,8 @@
       "source_bytes": 593708
     },
     "historical-production-counterpart-reviewed-candidate": {
-      "byte_unique_members": 216,
-      "source_bytes": 4065018
+      "byte_unique_members": 209,
+      "source_bytes": 3977132
     },
     "historical-d1-delta-reviewed-candidate": {
       "byte_unique_members": 40,

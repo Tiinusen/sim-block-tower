@@ -10828,5 +10828,22 @@
       "representative_member": "SPARBARHET/A1.7-TILLAGG-OCH-KALLINTEGRITET.json"
     },
     "basis": "Read exact JSON; historical base archive hash, three added file hashes, ARCHITECTURE_CANDIDATE_NOT_FROZEN. Historical integrity index, not operative technical or product authority; source stays in operator external reserve."
+  },
+  "final-v53-egress": {
+    "sha256": "baab769a07730d672618571f03c2493fd3a125f46661bdbe168039a3e0409008",
+    "member": "D1-BASLINJE/OVERLAMNING.md",
+    "archive_sha256": "c701d07c96ed034386c8c8e0b7d5cec71f40857e1a665a4af121e42e49b8fffe",
+    "source_locator": "part-1.zip!/SimBlockTower-v53-TVA-RUNTIME-PASS-CHUNKGATE-KOMPLETT-KALLKOD.zip",
+    "owners": [
+      ".topics/transport/001-3-passenger-custody.decision.trace.md",
+      ".topics/transport/001-2-station-queues.decision.trace.md",
+      ".topics/transport/001-9-historical-queue-and-fleet.evidence.trace.md",
+      ".topics/transport/001-11-physical-approach-counterexamples.evidence.trace.md",
+      ".topics/verification/001-5-chunk-method-gates.condition.trace.md",
+      ".topics/engineering/001-2-dependency-ordered-gates.decision.trace.md",
+      ".topics/roles/001-2-forge.role.trace.md",
+      ".topics/roles/001-1-sigma.role.trace.md"
+    ],
+    "basis": "Exact source reviewed: v53 scoped results and limitations, queue geometry and same-window alighting, serial WAIT_EXIT until destination parking, chunk parity, scaffold and role/verification boundaries. Concurrent egress requirement explicitly restored in custody owner; source manifest identifies lines 31 and 37. Old test schedule, source ZIP delivery method and G2/I0 progress statements superseded; no new native claim. Remaining dependency chain material comparison not independently accepted."
   }
 }

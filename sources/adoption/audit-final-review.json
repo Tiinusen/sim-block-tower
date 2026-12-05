@@ -390,7 +390,6 @@
   ],
   "currentness": "Earlier official operative-state projection verified hypothetical qualified successor and conflicting facts. No actual product acceptance.",
   "production_variants": "365 variants compared by Java parser against 116 baseline classes; matching class identity and removed declaration review are not proof of semantic equivalence. Main source consolidation deferred.",
-  "remaining": "Historical semantic disposition ({'historical-document-review': 646, 'historical-production-counterpart-reviewed-candidate': 216, 'baseline-document-mapped-review-pending': 0, 'baseline-text-contained-review-pending': 0, 'other-member-review': 1}); 38 K-plan wrappers grouped as candidate with explicit 314 plan-only line review frontier and 174 exact cross-source locators, 48 implementation-family members and 224 distinct lines still open, 37 PoC aggregate variants, unresolved A1.6 original container identity, independent candidate-level review, independent cold task-shaped grounding (Forge self-probe complete), qualified final retirement and Sigma acceptance (disposable link-retirement projection passed Core and local guard). All baseline mapped reports now have candidate coverage, not clause-complete approval. Original inputs remain held.",
   "historical_document_group_review": {
     "path": "sources/adoption/historical-document-group-review.json",
     "reviewed_candidate_members": 164,
@@ -3645,5 +3644,286 @@
     "remaining_historical_document_review": 602,
     "remaining_other_member_review": 0,
     "review_boundary": "Targeted technical review against actual sources, not exhaustive clause acceptance. Historical reserve remains available externally. Pending items are explicit audit scope, not a mandatory permanent document model."
+  },
+  "historical_pre_pass2_remaining_receipt": "Historical semantic disposition ({'historical-document-review': 646, 'historical-production-counterpart-reviewed-candidate': 216, 'baseline-document-mapped-review-pending': 0, 'baseline-text-contained-review-pending': 0, 'other-member-review': 1}); 38 K-plan wrappers grouped as candidate with explicit 314 plan-only line review frontier and 174 exact cross-source locators, 48 implementation-family members and 224 distinct lines still open, 37 PoC aggregate variants, unresolved A1.6 original container identity, independent candidate-level review, independent cold task-shaped grounding (Forge self-probe complete), qualified final retirement and Sigma acceptance (disposable link-retirement projection passed Core and local guard). All baseline mapped reports now have candidate coverage, not clause-complete approval. Original inputs remain held.",
+  "remaining": "Derive current member counts directly from archive-member-triage.json members/statuses; historical summaries in this report are pass-scoped observations, not the current frontier. Representative and source-body dispositions remain candidate-level; independent material review, independent receiver-only grounding, final retirement and Sigma acceptance remain open. A1.6 original outer-container identity is not verified; recovered index metadata is non-operative unless a material claim depends on it.",
+  "final_candidate_execution_and_material_comparison": {
+    "boundary": "Forge candidate-level source comparison and actual bounded local execution; not independent material review, acceptance, or destructive eligibility.",
+    "baseline_document_rows": {
+      "total": 2854,
+      "substantive_covered_by_existing_semantic_review": 2758,
+      "uncovered_substantive_under_blank_heading_separator_filter": 0,
+      "review_rows": 237,
+      "documents": 5,
+      "limit": "Range coverage is not semantic completeness or independent review."
+    },
+    "exact_recovered_pending_identities": {
+      "historical_documents": 602,
+      "production_counterpart_candidates": 209,
+      "poc_aggregate_candidates": 37,
+      "total": 848,
+      "failed": 0,
+      "limit": "Exact bytes compared to register hashes. No status changed merely because bytes recovered."
+    },
+    "historical_production_delta_comparison": {
+      "variants": 209,
+      "families": {
+        "BuildPayments.java": 1,
+        "BuildPlanRegistry.java": 5,
+        "CellWorkDriver.java": 2,
+        "CondoBook.java": 2,
+        "CrewDispatch.java": 3,
+        "CrewOrders.java": 3,
+        "DurableScheduler.java": 3,
+        "FileJournal.java": 2,
+        "HotelBook.java": 6,
+        "JournalEngine.java": 4,
+        "LiftFleet.java": 4,
+        "ManagerCash.java": 4,
+        "NativeLiftAccess.java": 3,
+        "NativeScaffoldAccess.java": 1,
+        "NativeStationPresence.java": 4,
+        "NeoForgeCellPort.java": 10,
+        "OfficeBook.java": 7,
+        "PersonRegistry.java": 8,
+        "PopulationLifecycle.java": 1,
+        "RepairBook.java": 2,
+        "RoomCommissioning.java": 6,
+        "RoomInputBook.java": 8,
+        "RoomInputProducer.java": 8,
+        "RoomVolumeReadback.java": 11,
+        "ScaffoldSupportRegistry.java": 2,
+        "ScheduleBook.java": 4,
+        "ServerFoundationRuntime.java": 14,
+        "ServiceVisits.java": 3,
+        "SimulationDriver.java": 22,
+        "SimulationRoot.java": 35,
+        "TowerRegistry.java": 1,
+        "TripCoordinator.java": 5,
+        "WorksiteBook.java": 4,
+        "WorldMutationGateway.java": 11
+      },
+      "method": "Exact older member and exact frozen counterpart, line-level SequenceMatcher with autojunk disabled. Selected changed bodies inspected. No assertion of behavioral equivalence or complete semantic closure. Older implementation constraints do not override normative owners."
+    },
+    "representative_graph": {
+      "edges": 166,
+      "terminal_identities": 44,
+      "pending_terminal_identities": 36,
+      "limit": "Terminal review candidates still pending; no transitive acceptance inferred."
+    },
+    "new_executed_evidence": {
+      "owner": ".topics/engineering/001-3-1-frozen-foundation-replay.evidence.trace.md",
+      "foundation_receipt": "experiments/preserved/foundation-regression/evidence/frozen-foundation-replay-20261205.json",
+      "foundation_receipt_sha256": "85da37a1847ad94f4f70297a9f93e822f78a3be6da26afdb7cec0c4b5ad67690",
+      "zk_receipt": "experiments/capacity-and-shared-support/evidence/migration-zk-local-replay/frozen-source-recheck.json",
+      "zk_receipt_sha256": "dd15cafbe9bd5b9e0dfa9d2be74d9073dfe1f6cdad11bfec036ad9b1f4df9801",
+      "limits": "54/54 local JVM invocations exit 0. ZK local recheck PASS; old intermittent underfilled departure remains open. No native run."
+    },
+    "remaining_decision": "Review meaningful obligations and distinguishing negative witnesses, not every historic wrapper. Independent reviewer must assess material sufficiency and the current task-shaped grounding; Sigma must accept. Do not equate group membership or external recoverability with coverage. Preserve open representatives in the temporary register until disposition; do not make those counts a new permanent backlog."
+  },
+  "retirement_projection_final_candidate": {
+    "boundary": "Disposable local receiver projection only; not destructive eligibility, independent grounding or migration approval. Main candidate retains all review registers.",
+    "runtime": {
+      "core": "0.60.0",
+      "composition_sha256": "e5dc8bdb712db01f3266e50e8dd5edbc81100fa3f28fd839eb922dab79e9d584"
+    },
+    "source_comparison": {
+      "terminal_pending_recovered_exact": 36,
+      "terminal_pending_after_one_candidate_disposition": 35,
+      "source_change": "v53 explicit concurrent alighting requirement restored at passenger custody, source identity registered; old serial WAIT_EXIT-to-exitGoal not promoted to rule. Other representatives remain pending; no claim complete material review.",
+      "current_member_counts_derived_at_receipt": {
+        "historical-document-review": 601,
+        "historical-production-counterpart-reviewed-candidate": 209,
+        "historical-poc-aggregate-review-candidate": 37,
+        "other-member-review": 0
+      }
+    },
+    "manifest_method": "SHA-256 of UTF-8 compact sorted-key JSON map of workspace-relative path to SHA-256 file bytes, excluding dist, .tiinex, __pycache__; this is local snapshot identity, not Git or Tiinex semantic integrity.",
+    "intact_candidate_pre_receipt_manifest_sha256": "6e5baf3642210970676e2f753713ed95145728716dbff47b775c38fbd1c64778",
+    "projection_manifest_sha256": "051fc7ce84d153363af2a9807e183f183a18390a8b7dca38d81c8fa4a07c7fc3",
+    "projection_file_count": 2006,
+    "removed_only_in_projection": [
+      "sources/adoption/archive-member-triage.json",
+      "sources/adoption/audit-final-review.json",
+      "sources/adoption/audit-leaf-navigation.csv",
+      "sources/adoption/baseline-member-manifest.csv",
+      "sources/adoption/first-pass-source-map.csv",
+      "sources/adoption/historical-document-group-review.json",
+      "sources/adoption/historical-matrix-comparison.json",
+      "sources/adoption/legacy-matrix-review-index.csv",
+      "sources/adoption/lineage-review.csv",
+      "sources/adoption/production-variant-review.json",
+      "sources/adoption/semantic-review.csv",
+      "sources/adoption/source-family-review.json",
+      "sources/adoption/source-section-inventory.csv",
+      "sources/adoption/tooling-and-metadata-review.json",
+      "sources/adoption/unreferenced-source-ranges.csv"
+    ],
+    "projection_modified_files": {
+      ".topics/engineering/001-7-historical-reference-recovery.decision.trace.md": {
+        "before": "49a8f087cf7af1025f1b01d19b0f1c880b4cc30c5d6747cd3138b7bcbe712fa6",
+        "after": "c43321cb59d87b268b5acf0cb1fcab1a58e6fcdc02f308c6e5d569810976a018"
+      },
+      ".topics/verification/001-2-migration-acceptance.condition.trace.md": {
+        "before": "84bd40891cfcbed80ab380a43fe2055e81408c70586027ea056b2e05e8abbf4b",
+        "after": "5997d59800c586a74e33cc2b7c75b5fb761aba4c4d5d7307f4a4883d5157936e"
+      }
+    },
+    "projection_changes": "In the two listed owners only, replace active links to temporary review registers with explicit held-separately references; leave migration gate unevaluated. No source, test, experiment, or retained witness changes.",
+    "verify_migration": "exit 0 on projection, before experiment runs",
+    "experiment_runs": [
+      {
+        "experiment": "frozen-source",
+        "exit": 0,
+        "elapsed_seconds": 11.02,
+        "stdout_sha256": "3a9840b5be7bafa3e35ffa811d836a58643c142328627610029677dacbfca12b",
+        "stderr_sha256": "026b29162ff4e947680ce44b817ca84a4c878493eb7958d04c1b800d6f6c6041",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "preserved-witnesses",
+        "exit": 0,
+        "elapsed_seconds": 11.27,
+        "stdout_sha256": "f4aa07b91dfb42d090082fc5eb14124f9485516c10796d14c753e38eab8e0afc",
+        "stderr_sha256": "026b29162ff4e947680ce44b817ca84a4c878493eb7958d04c1b800d6f6c6041",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "transport-history",
+        "exit": 0,
+        "elapsed_seconds": 100.71,
+        "stdout_sha256": "b99aee1b6b806dbd9613b16e3f759ee76736b76cd3073ebdaaf47c977e45a88e",
+        "stderr_sha256": "4ebbb363634cdf056b8ad69263dc4cbc97f5a0de282a46472e709ba58aec8de1",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "design-counterexamples",
+        "exit": 0,
+        "elapsed_seconds": 49.81,
+        "stdout_sha256": "ccf435653368e48d6a8ce4183cb4fc372fa779d50d18aa684f0a1b71c7749f95",
+        "stderr_sha256": "235205d5df1d19983e0ea7bfcd9cd4070baeb362f219753e0b9874587c1bd470",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "preserved-resources",
+        "exit": 0,
+        "elapsed_seconds": 12.98,
+        "stdout_sha256": "cda4b30683ffed3a7104768fb04f28d4e401e99c3d8b13772f192d55fcf820d9",
+        "stderr_sha256": "026b29162ff4e947680ce44b817ca84a4c878493eb7958d04c1b800d6f6c6041",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "adapter-fixtures",
+        "exit": 0,
+        "elapsed_seconds": 13.05,
+        "stdout_sha256": "c75cb2a2265a77d9da30826576507e2b62ddd9820a41aa270a2d31fd3cd0a238",
+        "stderr_sha256": "026b29162ff4e947680ce44b817ca84a4c878493eb7958d04c1b800d6f6c6041",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "guided-lift",
+        "exit": 0,
+        "elapsed_seconds": 15.76,
+        "stdout_sha256": "be249ac7cb36995f25ac9a61a19abbee2c1146fde328525ecc1ad7966a70d6df",
+        "stderr_sha256": "0858511e5820c11277b4e59e0671df4cdd9fe516812ef658845d63c8649e1dbf",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "chunk-treasury-method",
+        "exit": 0,
+        "elapsed_seconds": 7.52,
+        "stdout_sha256": "b3d9f9050feb7805238f8115f27d74343200521aef13ea38a0f4bc5706ca3c3f",
+        "stderr_sha256": "0858511e5820c11277b4e59e0671df4cdd9fe516812ef658845d63c8649e1dbf",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "cross-domain-b2",
+        "exit": 0,
+        "elapsed_seconds": 10.58,
+        "stdout_sha256": "80201a35d4f2879dbd596a282c1f23bcdcef34c04601eeda1445b880db4b7605",
+        "stderr_sha256": "0858511e5820c11277b4e59e0671df4cdd9fe516812ef658845d63c8649e1dbf",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "poc-policies",
+        "exit": 0,
+        "elapsed_seconds": 13.56,
+        "stdout_sha256": "8879e87a72cbabf743758b6d459b4352098c4d5b27e7bc7d16456e78867b127e",
+        "stderr_sha256": "0858511e5820c11277b4e59e0671df4cdd9fe516812ef658845d63c8649e1dbf",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "poc-physical-policies",
+        "exit": 0,
+        "elapsed_seconds": 9.48,
+        "stdout_sha256": "622110156ad7da340e31e1d6149b9fe7ef111e45d0ccbc9976bf33afbab43b71",
+        "stderr_sha256": "0858511e5820c11277b4e59e0671df4cdd9fe516812ef658845d63c8649e1dbf",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "dispatch-model",
+        "exit": 0,
+        "elapsed_seconds": 8.25,
+        "stdout_sha256": "ae8bd51b23d2fd6695195f3d28a66bdedf85a335ee9f2c572d6a46480d3a79eb",
+        "stderr_sha256": "0858511e5820c11277b4e59e0671df4cdd9fe516812ef658845d63c8649e1dbf",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "zk-models",
+        "exit": 0,
+        "elapsed_seconds": 45.39,
+        "stdout_sha256": "3abd30cd87203ef82934cb169c78e2eea0dcceab0a677c4f7084ddc578bff6e1",
+        "stderr_sha256": "279dae90e59fd325b1cc1a7fa3c114efbf382ccd7d91a7a72b72913784c2537c",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "zk-negative-controls",
+        "exit": 2,
+        "elapsed_seconds": 51.65,
+        "stdout_sha256": "3d5d6169225e33a9ec513aad82f5cc965008b22ccc9ab4f3bdbc9bf47f88e62e",
+        "stderr_sha256": "c6d745035e445a4b069754cbdaecee49c8dde5bbb4a74e6e9871b63605b9479e",
+        "terminal_stdout": "SBT_PLAYER_ACK player=673a6af2-c988-4136-b068-bb216f920b18 session=da2d6adc-2e49-4d0b-b004-46195838679c ticket=1 seq=8"
+      },
+      {
+        "experiment": "zj-independent",
+        "exit": 0,
+        "elapsed_seconds": 20.31,
+        "stdout_sha256": "3ac6743c89fc4e57912ebf9c145be5a0c0e172532ecd4a064a8c6f831b8cb692",
+        "stderr_sha256": "026b29162ff4e947680ce44b817ca84a4c878493eb7958d04c1b800d6f6c6041",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      },
+      {
+        "experiment": "k3r10d-independent",
+        "exit": 0,
+        "elapsed_seconds": 26.78,
+        "stdout_sha256": "1f07771f288cebca30a0290992a25e9b5711374bea568f52c7a54bd793fb8f88",
+        "stderr_sha256": "026b29162ff4e947680ce44b817ca84a4c878493eb7958d04c1b800d6f6c6041",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      }
+    ],
+    "rerun": {
+      "reason": "First zk-negative-controls invocation aborted with BlockingIOError [Errno 11] at Python print(p.stdout.strip(),flush=True), not a completed test verdict; repeat with stdout/stderr redirected to regular files, same input manifest.",
+      "receipt": {
+        "experiment": "zk-negative-controls",
+        "exit": 0,
+        "elapsed_seconds": 102.64,
+        "stdout_sha256": "e1e09e9683f0d19c4ac360aa991cb568dbfc0c51db85c71424e198a2a1d1f536",
+        "stderr_sha256": "fc5a8dd1a47acfb9742239020a15ea8107338952cb8e7c77e8efb058793349da",
+        "terminal_stdout": "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+      }
+    },
+    "negative_checks": [
+      {
+        "removed": ".topics/architecture/001-4-durable-operation.decision.trace.md",
+        "exit": 1,
+        "expected": "unresolved Parent from boundary-receipts, guard refused"
+      },
+      {
+        "removed": "experiments/capacity-and-shared-support/evidence/zb/saved-witness/entity-chunk-64-65.zlib",
+        "exit": 2,
+        "expected": "missing preserved witness, experiment refused"
+      }
+    ],
+    "interpretation": "All 16 individually named experiment targets exited 0 at least once; 15 first try, one completed after output-stream retry. Historical ZK intermittent failure remains open. Missing Parent and required witness fail closed. No archive access in test commands, no OS isolation/tracing proof. No native Minecraft execution, no full independent material acceptance. Do not equate this feasibility projection with qualified reduction."
   }
 }

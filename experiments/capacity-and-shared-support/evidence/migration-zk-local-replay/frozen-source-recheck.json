@@ -1,0 +1,26 @@
+{
+  "format": "sbt-local-model-recheck-v1",
+  "boundary": "Single exact local replay; no new native run, no negative control, no stability conclusion. Only terminal and scope-relevant lines retained; full repeated success log and generated traces/journals disposable; earlier failed witness retained unchanged.",
+  "command": "make test EXPERIMENT=zk-models",
+  "exit": 0,
+  "java": {
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)",
+    "javac": "javac 21.0.12.1"
+  },
+  "input_manifest_sha256": "1eba8bf38beac7afc15644e4855e01ed0b88325af860703b1a35e4104eef4058",
+  "fixture_source_pool_sha256": "e06b1633928360ddb3725576c28a4f2f77b28221725b74d494087ab3618c3148",
+  "frozen_source_manifest_sha256": "81d9f0df586880863c66032c4cb741ca8a8e1cb6d81883f1003fe2af72b564a8",
+  "runner_sha256": "954d1f5d1eb1c909a0c9350e4a0315db5b195b5925ed099429bf9bf64b5cb3da",
+  "observations": [
+    "SHARED_FLOOR_COMPOSITION_MODEL_PASS checks=393 originalBodies={00000000-0000-14b4-0000-000000000259=214ffc20-00e2-42a1-86c4-7a3074051323, 00000000-0000-14b4-0000-00000000025a=836e541d-194f-48e5-9df7-9ec6106b510b, 00000000-0000-14b4-0000-00000000025b=8dd3a3ba-5f6d-4093-911d-e096667dacc9} writes=10 native=NOT_RUN",
+    "SHARED_FLOOR_JOURNAL_REPLAY_PASS sequence=159 supports=5 effects=10 permanentOriginal=692f4d7c-bf2d-4382-a8eb-c172e26740ad bothOriginalUsesAtHandoff=true finalBodies=3 pendingSupports=0 pendingMandates=0",
+    "CAPACITY_PAIR_CALLBACK_MODEL_PASS pending=489 idle=815",
+    "CAPACITY_CLIENT_WIRE_MODEL_PASS frames=263 acks=263 unique=263 releases=1; armedAckDelay=2; native=NOT_RUN",
+    "MODEL_DOOR_LIP_COLLISION_COUNT 0",
+    "M12_CAPACITY_COMPOSITION_MODEL_PASS steps=182 writes=742 bodies=21 passenger=21 overflow=1 steps=21 native=NOT_RUN",
+    "CAPACITY_JOURNAL_REPLAY_PASS sequence=531 bodies=21 arrivals=21 unique_landings=21 originals=21 overflow=1 resumed=OperationId[value=8b1ab806-c316-3226-a05f-c667817f0f68] total_groups=26 other_pending=[] posts=[1021, 1025, 1030, 1035, 1040, 1045, 1051, 1056, 1061, 1087, 1092, 1097, 1102, 1107, 1112, 1117, 1122, 1127, 1132, 1138, 1143]",
+    "API_DOUBLE_FIDELITY_PASS 248 exact sources, 160106 bytes, 1765 archived path bindings, 3 exact overlay profiles; NOT_NATIVE_PROOF",
+    "ZK_POSITIVE_MODEL_REPLAY_PASS; exact historical source, local API model only; not a new native run or negative-control comparison",
+    "HEADLESS_MIGRATION_CHECK_PASS; NO_NATIVE_MINECRAFT_PROOF"
+  ]
+}

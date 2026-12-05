@@ -2525,6 +2525,18 @@
       "source_groups": [
         "implementation-room-and-transport-lessons"
       ]
+    },
+    {
+      "member": "D1-BASLINJE/OVERLAMNING.md",
+      "sha256": "baab769a07730d672618571f03c2493fd3a125f46661bdbe168039a3e0409008",
+      "bytes": 12757,
+      "archive_sha256": "c701d07c96ed034386c8c8e0b7d5cec71f40857e1a665a4af121e42e49b8fffe",
+      "original_archive_locator": "part-1.zip!/SimBlockTower-v53-TVA-RUNTIME-PASS-CHUNKGATE-KOMPLETT-KALLKOD.zip",
+      "source_lines": [
+        31,
+        37
+      ],
+      "identity_basis": "Exact recovered historical v53 handoff; explicit concurrent alighting UX and serial fixture limitation, not new native evidence."
     }
   ]
 }
