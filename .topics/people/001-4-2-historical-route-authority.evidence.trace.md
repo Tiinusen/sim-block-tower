@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-04 02:18:09
   - Authors: Forge (ChatGPT)
-  - Why: Keep route diagnostics provenance independent of temporary review indexes.
+  - Why: Preserve material source-delta observations at their existing evidence owner without adding tasks or duplicating operative rules.
   - Summary: Historical physical route authority and queue handoff
   - Status: ready/local
 
@@ -55,6 +55,12 @@
   - Material Kind: Source-reported v9 observations and proposed v10–v15 oracles, not independently recovered early raw exports.
   - Description: G2 (opening the owned gate without new navigation request) reported PASS but 78 stationary ticks; G3 (same opening with one new WALK_TARGET) reported PASS without that long pause. Do not equate eventual arrival with acceptable progress. H0/H1 introduce the same two-block-high obstacle only after movement begins, differing by one fresh vanilla route request; record actual successful insertion and alternative X/Z route. A body overlap must refuse insertion and mark the differential inconclusive rather than attribute the missing stimulus to pathfinding. v10's 100 active-server-tick observation pause starts after fixture/entity materialization, only the test NPC AI is paused; start motion timing after release. M7–M11 distinguish immediate route probe from the later active path; M12–M16 compare one owned PathNavigation order and one Brain request, with at most two additional reacquire attempts and separate door-half receipts. These are historical fixture controls, not generic gameplay path ownership or retry thresholds. The original v11 visual-only scaffold proposal was superseded by the actual physical-support requirement; its roof/stair navigation tests did not establish safe paid builder integration.
 
+- frozen-route-replacement-source-boundary
+  - Material: [Original compact source-delta review identities](../../experiments/preserved/source-provenance/source-members.json), group `compact-source-delta-review`, TripCoordinator; exact frozen counterpart in the [source transfer](../../experiments/preserved/frozen-baseline/source-manifest.json).
+  - Material Kind: Exact historical source comparison.
+  - Description: The frozen coordinator has distinct start and replacement guards. A new managed visitor and initial trip are composed in one planned frame only for a new identity; topology validation is not physical clearance. Automatic route replacement can return `ROUTE_OWNER_REAPPROVAL_REQUIRED`; explicit recovery also rechecks the replacement guard. An invalid route cannot silently acquire a new service purpose, worksite, lease or source reservation. The active-trip frame query is read-only and does not complete movement. See [route handoff](001-4-1-route-and-service-handoff.decision.trace.md) for actual recovery and custody rules.
+  - Material Limits: No new movement, liveness or admission experiment.
+
 ## Preservation And Fidelity
 
 - Preservation State: Relevant terminal result and stage metrics for v14–23 are in the linked reduced reports with source-row identity. The historical prose supplies diagnostic and human observations where it remains the only available source; it is not normative status or fabricated raw evidence.
@@ -77,4 +83,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: T-2lInYWd4V7R4VW4Fy1tW2hSMFbGT6HEgm2GcNnJ9M
+  - Value: UMw78D92h5Dwb69MInAg7MCthCTe_PIK5kn11Ex27to

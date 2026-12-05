@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 20:08:13
   - Authors: Forge (ChatGPT)
-  - Why: Revise the local migration candidate for source consolidation, experiment preservation and Sigma archive-retirement policy.
+  - Why: Preserve original operator test-budget and risk-based verification contract without multiplying experiments.
   - Summary: Test discipline and reuse of evidence
   - Status: ready/local
 
@@ -32,7 +32,7 @@ Inherited development practice, refined by the current operator's instruction to
 - Forge prepares consolidated, self-contained Windows test packages only for material unanswered questions or relevant regressions. Multiple scenarios need not share one Minecraft session. Reuse earlier working multi-client recipes; test infrastructure must not become a separate development project. Sigma normally runs the package and returns one `K3-evidence.zip` or `evidence.zip`, including on failure or timeout.
 - Steps have absolute monotonic deadlines, meaningful progress watches, STOP/drain and terminal export. The earlier 180 s limit was not reached before the user's stop (~177 s including pause); I0.18s used 60 s step / 120 s ride, 25 s no-progress and 40 s client heartbeat watchdog. These are historical test settings, not universal gameplay timings. Reuse `TransportDeadline` and client watchdog recipes. Timeout never grants a product receipt. A fully frozen JVM/OS may require manual close; S's timeout/STOP/export was native PASS, separate pause watchdog not physically proven.
 - Export source/build/client status, terminal/STOP, relevant journal, saved blocks/entities, trace including entity/action/owner/revision/position/occupancy/recovery IDs, and missing-data status. Improve exporter if information is missing; do not order another run just for irrelevant historical status.
-- Report closed or reopened gates with exact evidence, blockers and next falsifying question, not line counts or arbitrary turn promises. Aim for 1–2 manual batches per main milestone where possible, not a binding count. Two batches without measurable blocker reduction or new decisive evidence trigger root-cause/method review; three fixes to the same mechanism trigger root-cause analysis. These are internal steering principles, not automatic product termination.
+- Report closed or reopened gates with exact evidence, blockers and next falsifying question, not line counts or arbitrary turn promises. For a normal scoped work gate, prefer one human run and at most two planned batches (main and consolidated follow-up), not a guarantee or permission to accept a failed result. Continue safe independent cases after a local failure; stop affected dependent cases on global integrity failure and record NOT_RUN with the cause. Measure actual human intervention, not test-group totals. Select full JVM regression for shared core changes, integration/release or concrete regression risk; use justified targeted checks for isolated changes and do not rerun a whole runtime suite for documentation/packaging-only changes. Two batches without measurable blocker reduction or new decisive evidence trigger root-cause/method review; three fixes to the same mechanism trigger root-cause analysis. These are internal steering principles, not automatic product termination.
 - Keep current findings where the affected subject owns them. Preserve useful producer-aware reduced evidence, exact selected historical source, non-reproducible witnesses and failed approaches. Raw transport bundles are temporary unless a concrete unresolved question requires their preservation. Consolidate finished work before qualified reduction; do not carry completed Tasks indefinitely or duplicate the original requirement in several active records.
 
 - Give version-bound, reproducible instructions with one clear tool/command entry point and necessary test item provision; automate suites, request human actions only when essential. A first verified physical arrival remains an arrival even if a later endpoint/oracle fails; record subsequent failure separately. External environment interference or rejected setup is not automatically a navigation failure.
@@ -59,4 +59,4 @@ Test packages are bounded projections/candidates derived from the one main sourc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Ogm-pKfa8kky-lMeEewfeJoCYTByXS8IrYOQloQtU_w
+  - Value: idu6nH5sv5Kixs7RKfJRsgfyXsYDpWvXjDDMX3DZYaY

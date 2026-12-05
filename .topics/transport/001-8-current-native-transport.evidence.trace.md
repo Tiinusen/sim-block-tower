@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:48:08
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical delivery plans and clarify player-facing purpose, evidence and decision boundaries; no new implementation.
+  - Why: Preserve material source-delta observations at their existing evidence owner without adding tasks or duplicating operative rules.
   - Summary: Current physical transport ports and custody
   - Status: ready/local
 
@@ -53,6 +53,12 @@
   - Material Kind: Historical scoped native timeouts independently replayed during archive migration using exact tested historical foundation code in scratch, not new runtime tests.
   - Description: Z and ZA each have 131 matching source hashes, six saved hashes, 738 matching terminal cells, same original NPC identity, two rides and 34 movement receipts. Z: seal961,43 verified groups, PARK verified, second car DORMANT with released envelope; actual player remained outside original required cell, restore/player boarding/scaffold NOT_RUN. ZA: seal917,45 groups, same second car PARK/RESTORE verified, second car BOARD; 98 exact frame/ACK pairs and seven input masks observed. Actual player at (1033.5,-55,1035.5), iron deck and clear feet/head, ground=false, no flight; temporary gravity fence released at STOP but durable ticket remains OFFERED. No boarding receipt, completed player ride or scaffold. Z and ZA both remain INCOMPLETE_TIMEOUT, not integrated PASS. The historical ZA plan records the Z saved player pose (1034.599,-55,1040.934) outside initial cell (1034,-55,1038), with no established cause of displacement. The corrected setup stages the player outside NPC traffic and performs a single checked placement before issuing the player ticket, never after ticket issuance to fake progress; PLAYER_INITIAL → PLAYER_READY → RESTORE → BOARD are distinct observations. ZA then exposed false ground status during armed capture despite actual iron deck and free body. The ZB source-reported support check uses actual foot-plane/full AABB and collision support at -0.01; missing floor or a body .02 above support is rejected even with ACK/flag. These are historical source-specific checks, not universal motion constants or a permission to write body flags. The historical ZJ plan additionally records staged fixture calendar catch-up via the ordinary `planAdvance` before dispatch, not a shortened boarding deadline or forced arrival. Preserve this distinction when investigating the [ZK capacity failure](../verification/001-4-zk-local-candidates.evidence.trace.md). Exact report identities: [historical development plans](../../experiments/preserved/source-provenance/source-members.json). `make test EXPERIMENT=preserved-witnesses` rechecks the selected saved cells, entity and player flags and retained client ACK tuples without opening original ZIPs; does not replay the native session.
 
+- frozen-cabin-readback-and-runtime-boundary
+  - Material: [Original compact source-delta review identities](../../experiments/preserved/source-provenance/source-members.json), group `compact-source-delta-review`, especially NativeCabinReadback and ServerFoundationRuntime; exact frozen counterparts in the [source transfer](../../experiments/preserved/frozen-baseline/source-manifest.json).
+  - Material Kind: Exact source comparison, not a new run.
+  - Description: The frozen `hardPairsClear` checks actual bounding-box intersections before and after carriage; any pair containing a player is rejected even if each individual ticket is authorized. This is a known narrower candidate, not the adopted in-cabin overlap policy in [passenger custody](001-3-passenger-custody.decision.trace.md). Do not carry that hard-pair rejection forward as a general product rule. Earlier readback required vanilla `onGround` for everyone; frozen player support checks actual feet plane and collision support without changing that flag (the ZA/ZB evidence above explains why). The existing runtime installs the carrier only while station movement is idle before driver installation, advances guided players after observation when healthy and no journal command is in flight, and closes the disposable carrier before station teardown and lane shutdown. Shutdown does not cancel durable tickets. Existing dock-lifecycle group/currentness and cadence mechanisms remain under the same Fleet/Gateway owners.
+  - Material Limits: No new native multi-player, reconnection, unrestricted input, ordinary bootstrap or performance acceptance; this identifies exact source constraints for subsequent scoped M1.2 work.
+
 ## Preservation And Fidelity
 
 - Preservation State: Inherited source observations, selected exact historical journals, compact physical witnesses and old auditors are preserved; original archives are temporary migration review inputs, not repository dependencies.
@@ -81,4 +87,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: GHQOsHeaVk2pS9gxCU2pA8AY8dwRepYDcBOO32kD7FU
+  - Value: CofwOazerMPz9EL_MSbTntXsuQhlhTqWsoBG8X8DEM4

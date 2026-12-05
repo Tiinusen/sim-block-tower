@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 20:14:12
   - Authors: Forge (ChatGPT)
-  - Why: Retain scoped historical fixture preflight and pose proposal, without granting product excavation or migration of main code.
+  - Why: Reconcile exact inherited transport reference material and scope without adding implementation or new product requirements.
   - Summary: Historical projection, dock and player synchronization failures
   - Status: ready/local
 
@@ -49,6 +49,12 @@
   - Material Kind: Source-reported failure diagnosis and scoped unverified historical revision, not a production patch.
   - Description: v75 actually built but failed before traffic at DOCK_DECK_FOREIGN_BLOCK (X+1/Z+8,Y=-61); block type not logged, suspected natural superflat surface. The 16/16 station layout result did not cover the floor inside the shaft. v75.1 fixture requires preflight of all 24 floor offsets X1/2,Z0–11 before constructing initial deck, only AIR/natural GRASS_BLOCK/DIRT or unchanged journal-owned AIR; preserve walls X0/3, door Z12 and hall Z13+, bedrock/foreign or revised cells denied. Restore exact original ground through the existing journal. This is not permission for product excavation; actual worksite mutation authority and proper anchor height still govern. Historical v75 pose-reconciliation proposal allowed only vertical correction with entire same-car X/Z AABB, ≤2.25 Y deviation, measured ≤.16 Y/tick collision move, same identity/ACK and wait until normal inside envelope; wrong X/Z, death or obstruction deny. It did not qualify free input or authorize teleport. Use current physical safety contracts, not these fixture thresholds. v75.1 second-run action407 failure was reported as attempting rematerializeEmptyCar before yieldDockFor; [dock lifecycle](001-5-dock-lifecycle.decision.trace.md) owns the required release/claim/verified revival order. Observed stuck owner/action is stronger evidence than proof of every internal causal step.
 
+- deeper-player-boarding-counterexample
+  - Material: `G2-NPC-VISUALISERING-OCH-SPELARE-I-HISS.md`, exact baseline identity `0e384332f6fcd661c96634a49b83d12fb5c36874b0b6a96534fecda41b6396fd` in [source provenance](../../experiments/preserved/source-provenance/source-members.json), and [retained v75.3.2 producer](../../experiments/guided-lift/source-manifest.json).
+  - Material Kind: Historical source report and recipe, not newly executed test.
+  - Description: The v75.3.1 `groupComplete` accepted a player as soon as `inside(actor,car)` returned true, before the intended deep boarding target. v75.3.2's source recipe requires measured AABB plus the inner X+1.5/2.5, Z+2.30 ±0.12 target in that particular STANDARD fixture, using ordinary collision-tested Entity.move and client acknowledgement. The recipe adds secure-boarding and carrier-step observations including actual bounds/lane/Y/client sequence. The later scoped success has its own Evidence, and does not prove that the exact preceding horizontal displacement was caused by the shallow predicate, nor generalize the fixture coordinates to all profiles or simultaneous players. Reuse the physical proof and separate timing/identity observations, not the numerical fixture threshold as a product constant.
+  - Material Limits: No new native execution, final carrier safety or player-input acceptance.
+
 ## Preservation And Fidelity
 
 - Preservation State: [v75.2 reduced observations](../../experiments/guided-lift/evidence/v75.2-observations.json) and [v75.3.1 reduced observations](../../experiments/guided-lift/evidence/v75.3.1-observations.json) preserve exact outcome, failure and action 364/365/366 rows when present, with counts and boundary samples for repeated events. This is not a full trace or proof of the underlying horizontal shift mechanism. The earlier v71.1–v75.1 observations are now also reduced, with result, progress, failure and identity evidence. Exact earlier producing source is not established by the related v75.3.2 code. Originals remain temporary review input.
@@ -79,4 +85,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: WKAOWDAg6XVhIOaWIh15HMuWOp23WTwcnLXw8BZiQHE
+  - Value: jfTk6tBLVdBzkDppUMZX1uRMUEjigvcpMJDKdnJ7KFI

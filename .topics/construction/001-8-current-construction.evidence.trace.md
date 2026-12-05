@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:48:07
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical domain contracts at their existing owner, preserving source and evidence scope; explain player-facing meaning before implementation details.
+  - Why: Consolidate exact historical source family lessons under existing owner; no new product or test claim.
   - Summary: Current construction integration boundary
   - Status: ready/local
 
@@ -55,6 +55,19 @@
     - I0.16a CONSUMED quote compacts duplicated specifications only after durable install, preserving identity, reservation, amount/pricing and digests, with canonical immutable section for exact reconstruction. Original legacy snapshot had ten quote-spec rows (eight consumed, two cancelled), new snapshot two plus compact headers; old snapshot verified against actual order, altered retry refused. Nonconsumed/cancelled full quotes and tombstones remain; no general TTL or downgrade guarantee. The section must remain until coordinated retention.
   - Material Limits: No actual inventory debit, native order-to-build chain or global journal compaction acceptance follows from these local reported cases.
 
+- frozen-assignment-and-recovery-source-boundary
+  - Material: [Original compact source-delta review identities](../../experiments/preserved/source-provenance/source-members.json), group `compact-source-delta-review`; exact frozen counterparts in the [source transfer](../../experiments/preserved/frozen-baseline/source-manifest.json).
+  - Material Kind: Exact earlier-to-frozen source comparison, not a new execution.
+  - Description: `BuildAssignments.assignFresh` rejects borrowing an existing valid assignment even for the same cell; the installed lease guard also applies on validation. `BuildPlanRegistry.commissionPending` reads the exact pending tasks at frame validation and refuses skipped/superseded plans; exact verified ownership separately checks current task, owner/target, fence, quarantine and active operation. It is not physical readback. `CrewWork` rechecks body authority after worksite proof; guarded recovery additionally requires a current assignment and body at the restored baseline. `CellWorkDriver` permits a nonzero attempt only for construction and requires explicit restored proof, fresh ENTITY_TICKING observation and guard recheck, not generic ALLOW. Shared guarded ports forward advisory preflight without removing final domain permission. `ScaffoldSupportRegistry` permits a native floor write only within the exact executing original operation/cell/fence/handoff epoch, tower, before and after target. This is no standing permission to overlap or remove support. Protected shaft-work handling precedes ordinary worksite release; actual clearance still required. Preserve the existing work and payment owners.
+  - Material Limits: No additional native floor-handoff, work-access, legitimate payment or general recovery proof. The broader M1.4 chain remains separate.
+
+- original-paid-work-and-projection-recovery
+  - Material: [Original source and implementation-report identities](../../experiments/preserved/source-provenance/source-members.json), group `room-and-projection-source-review`, especially LogicalBuildBook and RoomMaterializationBarrier; exact frozen counterparts in the [source transfer](../../experiments/preserved/frozen-baseline/source-manifest.json).
+  - Material Kind: Exact source and historical report comparison.
+  - Description: The frozen v2 receipt validates a fresh original pending task, unused baseline, completed exact builder/worksite/job-generation mandate and required/through ticks against the same consumed section/tower payment. v1 remains readable without being promoted to paid/timed evidence. `unmaterializedReceipt` requires no original or active physical operation, not merely a logical work record. Projection inspection uses each other pending task's canonical baseline, not its desired unbuilt target; dynamic groups must already be physically complete. Recovery-only inspection may read another already actually restored conflict's canonical baseline to avoid circular waiting, without acquiring write authority. The selected conflict still requires restored/rejoin proof, current ENTITY_TICKING fingerprint and stable observation, ownership, no active op or conflicting site, and current physical prerequisites. Renew the original task attempt and rebase while preserving receipt serial, builder/job/worksite and exact paid-work provenance. No fresh payment or fictitious physical completion. A commission query for all original pending receipt serials establishes durable identity only.
+    - The frozen materialization barrier arms while the complete declared volume is actually loaded, binds exact original pending intents and baseline, retains the lease and refuses earlier active operations or quarantine. Accept detached sample only after matching actual logical receipts and current absence. Rejoin distinguishes WAIT_BODY and WAIT_BOUNDARY from READY for the original unobserved write. Exposure release requires all specified cells verified, no original pending receipt, complete fresh rejoin and diagnostic room readback. An observed partial/negative witness or last blocker list is not release permission. Fence release must come from the physical safety owner with fresh actual absence at plan execution, not from lease expiry or a queued stale observation.
+  - Material Limits: This is not a new product commission, actual legitimate paid construction or general offscreen-parity proof. The [commissioning decision](../rooms/001-5-commissioning-readback.decision.trace.md) owns the operating conditions.
+
 ## Preservation And Fidelity
 
 - Preservation State: Inherited source observations are preserved in this artifact; original archives are temporary migration review inputs, not repository dependencies.
@@ -84,4 +97,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: MGz1NKNxZRR4g9DiFzVDQoPS61sabQZJp7X09KDvQSI
+  - Value: KmrSTfpF1AnqMIF4AHNXXiaoPCa6FOJDivS_gPdNQBg

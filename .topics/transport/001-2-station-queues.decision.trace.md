@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 16:04:23
   - Authors: Forge (ChatGPT)
-  - Why: Make egress rank, reserved route and shared landing allocation explicit without importing experimental coordinates.
+  - Why: Reconcile exact inherited transport reference material and scope without adding implementation or new product requirements.
   - Summary: Station geometry and physical queue order
   - Status: ready/local
 
@@ -26,7 +26,7 @@ This records the inherited operative design, not a new game-design decision or a
 - State: inherited rule; applicability governed by the shared migration acceptance lineage
 - Subject: Station geometry and physical queue order
 
-- A station is part of a coherent visible floor: two standard door columns, one yellow button directly beside them, physical walls, facade, floors, rooms and support. Nominal free corridor width is three blocks, with an uninterrupted through-line never claimed by queues. Make a larger entrance/landing niche if exit needs space; no noClip or stealth reduction of intended shaft/room space. PoC 17-block depth and 12-block three-lane shaft are comparison dimensions, not final template values.
+- A station is part of a coherent visible floor: two standard door columns, one yellow button directly beside them, physical walls, facade, floors, rooms and support. Nominal free corridor width is three blocks, with an uninterrupted through-line never claimed by queues. Make a larger entrance/landing niche if exit needs space; no noClip or stealth reduction of intended shaft/room space. The PoC 17-block overall tower depth is a reference, not a fixed final template. Preserve the [shared three-lane shaft and approved car geometry](001-1-service-profiles.decision.trace.md); widening the corridor cannot silently take cells from that scope.
 - Side queue is a single visible line or simple connected serpentine, rank0 nearest a safe entrance, later ranks behind it. At a turn it must not become a cluster. Stable server-owned order, one safe waiting place per visible body, real forward walking as places free. No leapfrogging just because someone is closer. Separate service queues may not block each other or stairs. Overflow remains ordered logically; no clumped spawns.
 - Validate left/right queues, serpentine turns, simultaneous arriving cars, real players and through traffic in actual 3D geometry; three blocks alone do not prove absence of congestion. Queue ranks must remain visibly distinct even when scoped NPC soft push applies. Exit traffic leaves toward the opposite side from boarding; whole bodies must clear door sweep before the next boarding phase. Full STANDARD presentation must allow at least 21 distinct possible exit positions (explicit D1 §10 line 358, not inferred from ZJ’s 21 observed landings). This layout requirement is not a universal capacity parameter or proof that an arbitrary station works.
 - Logical direction-compatible selection must appear as an orderly physical queue transition, preserve priority of incompatible waiters and avoid crossing solid geometry or unsafely passing other bodies. Apply the scoped own-NPC soft-push decision in [passenger custody](001-3-passenger-custody.decision.trace.md), not a blanket collision exception.
@@ -65,4 +65,4 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: HTsXNU_0uDR7dBrKh7SmnzS_FA3e4THHEMhOnSL7yow
+  - Value: ChylWHMUkD9HVzwDlU06_Kh8wJASPh-y7UWq7BYyRD4

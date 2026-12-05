@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:48:10
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate the unaccepted migration candidate with exact historical source evidence; retain artifact identity and qualified Parent.
+  - Why: Preserve material source-delta observations at their existing evidence owner without adding tasks or duplicating operative rules.
   - Summary: Current reception key transaction boundary
   - Status: ready/local
 
@@ -44,6 +44,12 @@
   - Material Kind: Historical native-shaped API-double oracle; source identity verified, not rerun here.
   - Description: A foreign inventory item blocks before journal prepare; duplicate checkout and duplicate endpoint token are denied; no effect before ACK; another tower can progress while the first waits. Native-shaped failed insertion preserves the original item and does not create another journal transaction. Post-effect inventory displacement and unresolved durable key action after restart require original pending custody, not replayed physical effect. The historical plank marker and test inventory are fixtures, not a final item or native transaction proof.
 
+- frozen-rental-handover-source-boundary
+  - Material: [Original compact source-delta review identities](../../experiments/preserved/source-provenance/source-members.json), group `compact-source-delta-review`, CondoBook and RoomCommissioning; exact frozen counterparts in the [source transfer](../../experiments/preserved/frozen-baseline/source-manifest.json).
+  - Material Kind: Exact earlier-to-frozen source comparison.
+  - Description: CondoBook now separately verifies rental staff at the station and the household holder at `rentalHandover`, not the same station node. Reception commissioning accepts the versioned six-node or seven-node intent, and the registration event must match exact section and ordered nodes rather than just the room identifier. Legacy layout decoding is compatibility, not authority to put two bodies in one unsafe space. The actual key, lease, payment and body receipts remain distinct.
+  - Material Limits: No new native rental, key transfer or inventory acceptance.
+
 ## Preservation And Fidelity
 
 - Preservation State: Inherited source observations are preserved in this artifact; original archives are temporary migration review inputs, not repository dependencies.
@@ -70,4 +76,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: g-MyRxhOsn070KXlvsZQQo_30VZH8_-EdlgM6vOemWo
+  - Value: bhrGpz71I1PXIbq6_aq2Um0eoqIltt6NPJx_33_9Ng8

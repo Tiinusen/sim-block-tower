@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-03 14:13:05
   - Authors: Forge (ChatGPT)
-  - Why: Restore exact executable negative controls with bounded before/after evidence.
+  - Why: Consolidate exact historical source family lessons under existing owner; no new product or test claim.
   - Summary: Loaded integration evidence and falsified transport oracles
   - Status: ready/local
 
@@ -57,6 +57,12 @@
   - Description: ZI-profile control compiles older NativeStationPresence plus PersonRegistry in a separate classpath prefix: reproduces `journal unavailable or commit pending` from confirmedPairBody; corrected profile passes 488 checks in NativeSharedCapacityAudit. Old TransportInputStress reproduces absence of first frame at the configured client endpoint; corrected four-switch bootstrap cases pass. ZJ-profile control compiles original ZI NativeLiftAccess and NativeMovementController into a separate classpath prefix: original door-lip obstruction and `departure without full mixed occupancy` reproduced, corrected comparator passes 182 steps/742 model writes and 21 arrivals. Before/after SimulationDriver comparison belongs to [ZK local candidates](001-4-zk-local-candidates.evidence.trace.md). Run `make test EXPERIMENT=zk-negative-controls` or select one control in the runner. Exact tested native source profiles and historical model overlays use frozen compatible support code; the unrelated newer TransportRecoverySuite is excluded from older builds because its delegatedLiftWakes API did not exist then.
   - Material Limits: Selected local controls, not exact full historical distribution builds or native rerun. Failure of an old variant must show the expected diagnostic and comparable scope. A new positive failure must be retained, not retried until green.
 
+- earlier-capacity-model-scope-and-test-bootstrap
+  - Material: [Original implementation-report identities](../../experiments/preserved/source-provenance/source-members.json), group `implementation-room-and-transport-lessons`, ZF–ZJ reports.
+  - Material Kind: Historical reported API-model and actual failure context; no new execution.
+  - Description: ZF's earlier 181-step local candidate reported 477 directed checks plus 1404 fixture claims, 750 setters including started empty return, and 28 groups without pending in that model. One player in its own depth lane and shared NPC lanes, actual full capacity still NOT_RUN at that point. Do not equate these counts or the layout with the later ZJ native result. ZG's missing client initialization came from distinct server/client scenario defaults; explicit ServerLevel/ServerPlayer imports fixed the prior ambiguous Ticket compile, not the ACK timeout. The later common immutable TransportScenario installed client control before the first frame in both transport modes, retained earlier input stress and left scaffold without carrier. Its four local configuration cases and separate modeled client body through registered PlayerCarrierClient/packet callbacks address the negative rather than fabricating ACK from server pose. The exact negative controls above remain the reproducible comparisons. Actual ZH/ZI failure and ZJ success are separately scoped.
+  - Material Limits: Earlier model counts are version-specific reported observations, not the counts of the later independent replay or a new test result.
+
 ## Preservation And Fidelity
 
 - Preservation State: ZB/ZC/ZG/ZH/ZI exact selected journals and chunk payloads, provenance, source-hash lists and independent audit results retained under the capacity experiment; [selected producer sources and verified deltas](../../experiments/capacity-and-shared-support/producer/source-manifest.json). R/S/T have their own compact physical witnesses under [loaded body/walk evidence](001-15-body-and-walk.evidence.trace.md); parking/revival evidence for Z/ZA belongs to [native transport](../transport/001-8-current-native-transport.evidence.trace.md). Other source families still need final archival disposition. Historical exact ZIP identities remain temporary review inputs.
@@ -84,4 +90,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 5xwx29OfPTxdw9dDlLfAuBMV7Zw6_mkP4K53bwmNfFY
+  - Value: otYJ885RF_wADsb8MrUKOrP3ve6RXnP64vWqCZIv02U
