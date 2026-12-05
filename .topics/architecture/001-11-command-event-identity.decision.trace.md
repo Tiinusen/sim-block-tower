@@ -55,8 +55,8 @@ Keep stable IDs across retry, recovery and migration. Explicit event/version/ide
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
+  - Value: aiJaJtnik662vnlpZ8_3k798jL7YCMkL4gnPqSiz6uY
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: dEoJdj88aZRAFiYHPvdSFl_44DuJ5WF4wlekIQpgFj0
+  - Value: yBrtBM7VmAcScBJW3n3VZ4ya6pcS12Iq06IplreNC0g

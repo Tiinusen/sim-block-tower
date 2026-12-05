@@ -56,8 +56,8 @@ Every queue change has identity, order, reservation and physical movement conseq
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-transport.trace.md](001-transport.trace.md)
-  - Value: -_0Bs2dnppFUwRALKZlCPsF5bQ0Y6E80CFYd6AQOEqU
+  - Value: nYdPFw5xHjd-WGDDRn4T2HdrrXBA3Q3p8F-xP1LC1H4
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: UnAwc4QwYIYI0akOIuoxp_Sv_7nU0a4e6Ggu39a_SFs
+  - Value: T_B5g141ISOPHu9v5VAaarFSOVUtxi-Pj660937ueOo

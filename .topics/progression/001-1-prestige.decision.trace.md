@@ -49,8 +49,8 @@ Keep dimension probe and real operational criteria. Do not silently add PC1.0 >1
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-progression.trace.md](001-progression.trace.md)
-  - Value: wvULQkZBNom7qqCGVW0njTqbJ7uFILahAjezp_Q36cQ
+  - Value: bcwGhsZ85Tm4UMgB0eQQhWNb-E7M_Z10yPPLVtwrCwk
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 2SfHNnagg3onhCUu7rgzTpzn88nJAGLA9urEgVP8UD4
+  - Value: jga2Gy5LDQTX5J4E59p2r4FvcdhPYbDLf-_GySwKogE

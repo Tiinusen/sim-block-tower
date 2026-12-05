@@ -49,8 +49,8 @@ Security owns arrest and release; Economy owns debt. Preserve evidence and unres
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-economy.trace.md](001-economy.trace.md)
-  - Value: j-JjXXYZlQ7awEHfjvM0-om_XAZSM1eFVwWbD10fS1g
+  - Value: xQeBul7HFeY_xVeL1ZgBgRxvOjrFCqE_l5b3sDT5SEM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: CEpZOY3A0AQwu7YaKo8rVrROlXxah5obfHfxSK5hlnE
+  - Value: 0a8p-NOmAQ7c0U7taiKWRoaMxPP6ca0SN7yVSAELTuE

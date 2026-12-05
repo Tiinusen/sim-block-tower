@@ -50,8 +50,8 @@ No extra ledger or physical inventory authority; journal and treasury owner must
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-3-currency-transfer.decision.trace.md](001-3-currency-transfer.decision.trace.md)
-  - Value: 8rBHP5Kiy1D4kNFfXg9ac-nfw4vYZjGSSYZPsCSD7Js
+  - Value: gvAdhsVt8b9NU0UxIYjc4ObV_RbT-ZkixTuW3bVPRzY
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: p3OrPEiZqz2pdrKThM2FCwkvfFf54dg8z9OecVmJeao
+  - Value: yblKOo2Ikejdu_qZ9d_38Egqj9_iDgnS5q7mnJJwNlc

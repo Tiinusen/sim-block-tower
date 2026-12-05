@@ -48,8 +48,8 @@ Do not create a special independent guard simulation; use the common person, tra
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-reception.trace.md](001-reception.trace.md)
-  - Value: 5FyFp3wxNeVeRznEnSqp8epQZF92oZpCnkh3wGSe22A
+  - Value: quzceadZ4Vo2fciKY8n54V6hR13UZfsLpAK3uT7AkGs
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: P5tPnpkVAIkweTx_8CApN19qE_pE6SfV8BlRL4x4KRk
+  - Value: g_ygUG3fYQRRb5gzB2SRHW1lUKmxZO9EYNahLBnVfZA

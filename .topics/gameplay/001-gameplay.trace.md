@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)
   - Created At: 2026-12-03 13:42:57
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Align current governing scope with actual adoption; retain existing substantive obligations
   - Summary: Gameplay
   - Status: ready/local
 
@@ -29,7 +29,7 @@ The game-rule subjects belong under the Project: tower establishment and form, r
 
 ## Maintenance Boundary
 
-The shared Project migration condition controls adoption of the Tiinex candidate. After acceptance, the domain rules are the operative product definition; historical D1 is provenance, not a second specification. The original manual, historical FAQ, PC 1.0 reference and PoC are comparison sources, not automatic new rules. Preserve actual consequences from Minecraft; do not make test fixtures or reference numbers normative.
+The shared Project migration condition is satisfied. The domain rules are the operative product definition; historical D1 is provenance, not a second specification. The original manual, historical FAQ, PC 1.0 reference and PoC are comparison sources, not automatic new rules. Preserve actual consequences from Minecraft; do not make test fixtures or reference numbers normative.
 
 ## References
 
@@ -41,8 +41,8 @@ The shared Project migration condition controls adoption of the Tiinex candidate
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: yp1n1zS95EpgsthqUaiMeERgAGqN6HEQxdh2yTJPcBQ
+  - Value: ZONxRvxRywNA8oWbUeIxsVK1N2dMbYnsLnrK7KI-aLo
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: qW96plsjxjjSy08cxpq1arSZYtwo0zlv5wY1bTIb_pM
+  - Value: A_WON6HEDGBq1toYYqzAupjr2qxwVz204FcT2bPKBjY

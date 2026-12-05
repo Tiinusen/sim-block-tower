@@ -1,0 +1,379 @@
+# **Forge – Utredning av underfylld hissavgång**
+
+**Bedömning: Vi har ett konkret, bevarat och ännu oförklarat felutfall i ZK:s lokala transportmodell. Vi bör utgå från det utfallet, inte konstruera en ny hisslösning eller ändra avgångsvillkoren på antagande.**
+
+Projektet innehåller både relevanta produktkrav, tidigare fungerande implementationer, verifieringsmetoder och ett bevarat negativt utfall. Det ger oss goda förutsättningar att avgränsa problemet.
+
+Däremot är den semantiska migreringen ännu inte accepterad. Jag skiljer därför mellan den undersökning som är lämplig nu och den produktutveckling som bör genomföras efter godkänd migrering och aktivering av produktionskällkoden.
+
+## **1. Vad vet vi om felet?**
+
+Jag tolkar din frågeställning som den dokumenterade intermittenta underfyllda hissavgången i I0.18zk.
+
+Bevarat negativt ZK-utfall
+
+Förväntad beläggning
+
+## **21**
+
+20 NPC + 1 spelare
+
+Observerad beläggning
+
+## **20**
+
+Vid sista observerade carrier-steget
+
+Förväntat
+
+21/21
+
+Observerat
+
+20/21
+
+departure without full mixed occupancy
+
+Felet registrerades efter steg 181. Orsaken är fortfarande öppen.
+
+Den konsulterade ZK-evidensen anger följande:
+
+- Det misslyckade försöket innehöll faktisk `RETURN`-rörelse före `CLOSING` och avgång.
+- Två efterföljande körningar med samma kompilerade källkod och testunderlag lyckades.
+- En senare körning från den återställbara, frysta källkoden lyckades också.
+- Det negativa utfallet har bevarats med journal och trace och har inte avskrivits.
+
+Detta visar intermittent instabilitet i den lokala modellen. Det visar ännu inte om grundorsaken ligger i produktionslogiken, den fysiska adaptermodellen, tidsstyrningen, asynkron exekvering eller verifieringens oracle.
+
+Det finns heller inget belägg för hur ofta problemet skulle uppstå i verklig Minecraft-miljö.
+
+## **2. Fördjupad undersökning av det negativa utfallet**
+
+Genom att läsa den faktiskt bevarade journalen, trace-filen, loggutdraget och relevanta delar av den frysta Java-källkoden har jag kunnat avgränsa problemet ytterligare.
+
+**Det är NPC:n med person-ID som slutar på&#x20;**`006f`**, med köordning 13, som saknas vid avgången.** Det är alltså inte den avsedda överskjutande passageraren med köordning 22.
+
+Jag kontrollerade journalens 320 transaktionsramar och deras respektive SHA-256-kontrollsummor. De innehåller sammanlagt 2 011 händelser.
+
+### **Rekonstruerat händelseförlopp**
+
+Journalens sekvensnummer
+
+1. **181 – BOARD**
+
+   Ombordstigningsfasen börjar. Deadline sätts till kalenderposition 1097.
+2. **182 – OFFERED**
+
+   NPC `006f` får erbjudande om plats i hissen.
+3. **213–288 – Ombordstigning**
+
+   Övriga avsedda passagerare bekräftas successivt.
+4. **290 – Deadline passerad**
+
+   Journalens kalenderposition är 1101. Ombordstigningsfönstret har löpt ut.
+5. **312 – WAITING**
+
+   NPC `006f` har återvänt och övergår från `OFFERED` till `WAITING`. Ursprunglig köordning 13 behålls.
+6. **313–316 – CLOSING → IDLE**
+
+   Dörrstängning genomförs.
+7. **317 – MOVING**
+
+   Hissen övergår till färd med revision 29.
+8. Verifieringen underkänner avgången
+
+   Carrier-loggen visar 19 NPC och en spelare. Testets krav på 21 åkande uppfylls inte.
+
+Den saknade NPC:n har alltså inte bara försvunnit ur en räknare. Den bevarade rörelseloggen visar att kroppen faktiskt återvänder genom dörren och når stationsankaret.
+
+### **Vad källkoden säger**
+
+Jag har också identifierat den mekanism som tillåter det observerade förloppet.
+
+| Klass              | Relevant beteende                                                                                                                        |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `NativeLiftAccess` | Tilldelar ett `RETURN`-mål när en ännu inte fullständigt ombordstigen NPC:s erbjudande löper ut eller rutten förändras.                  |
+| `LiftStepper`      | Försöker bekräfta ombordstigning. Efter deadline tillåts verifierad återgång. När inga erbjudanden återstår kan dörrstängning initieras. |
+| `LiftFleet`        | Förvaltar biljettstatus, kapacitet och hissens fasövergångar.                                                                            |
+| `SimulationDriver` | Styr bland annat schemaläggningen av redan delegerade hissrelaterade arbetsmoment.                                                       |
+| `AsyncCommandLane` | Hanterar asynkron journalbekräftelse och fortsatt exekvering.                                                                            |
+| `TransportProbe`   | Underkänner uttryckligen en avgång som inte har 21 `RIDING`-biljetter, varav exakt en spelare.                                           |
+
+Det finns en viktig skillnad mellan de två stängningsvägarna i `LiftStepper`:
+
+- Före deadline används bland annat `planCloseIfSettled`, som tar hänsyn till återstående kompatibel efterfrågan.
+- Efter deadline kan `planClose` användas även om hissen inte är full, förutsatt att inga olösta `OFFERED`-biljetter återstår.
+
+**Min slutsats är att vi har identifierat den direkta avgångsmekanismen, men inte den bakomliggande orsaken till att just NPC&#x20;**`006f`**&#x20;inte hann genomföra ombordstigningen.**
+
+Det är den senare frågan vi bör prioritera.
+
+## **3. Vilket beteende ska vi egentligen åtgärda?**
+
+En underfylld hiss är inte automatiskt en felaktig hiss.
+
+Enligt projektets ärvda transportbeslut måste en hiss kunna avgå även när efterfrågan är mindre än kapaciteten. Den måste också kunna hantera en blockerad passagerare utan att skapa ett permanent dödläge eller åsidosätta fysisk säkerhet.
+
+Det aktuella testet har däremot 22 ursprungliga köande, med avsikt att transportera de första 21.
+
+| Situation                                                 | Avsett beteende                                                             |
+| --------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Full kompatibel efterfrågan och fungerande ombordstigning | Utnyttja kapaciteten.                                                       |
+| Färre resenärer än tillgängliga platser                   | Tillåt underfylld avgång.                                                   |
+| Passagerare under pågående fysisk ombordstigning          | Bevara fysisk säkerhet och korrekt biljettstatus.                           |
+| Varaktigt blockerad ombordstigning                        | Diagnostiserbar, säker och återhämtningsbar hantering.                      |
+| Utgången tid                                              | Får inte ensam utgöra bevis för fysisk ombordstigning eller säker återgång. |
+
+Jag avråder därför från att direkt införa ett krav på full beläggning före varje avgång, förlänga alla tidsgränser godtyckligt eller ta bort återgångsmekanismen.
+
+Sådana förändringar skulle kunna dölja det aktuella problemet samtidigt som de skapar nya.
+
+## **4. Rekommenderad arbetsmetod**
+
+Efter migrationsacceptans och aktivering av den kanoniska produktionskällkoden bör arbetet bedrivas som en avgränsad undersökning inom `transport-stability`, enligt den befintliga utvecklingsordningen.
+
+### **A. Reproducera och isolera**
+
+Projektet har redan en arkivoberoende reproduktionsmetod:
+
+```
+make test EXPERIMENT=zk-models
+```
+
+Den använder den frysta källkoden, verifierade källidentiteter, historiskt korrekta API-modeller och befintliga verifieringsprogram.
+
+Jag skulle återanvända denna metod framför att konstruera en ny testmiljö.
+
+Följande undersökningsfrågor bör prioriteras:
+
+| Undersökningsområde  | Fråga att besvara                                                                 |
+| -------------------- | --------------------------------------------------------------------------------- |
+| Fysisk rörelse       | Varför hann inte NPC:n nå en giltig position i korgen?                            |
+| Ombordstigningsbevis | Var kroppen fysiskt tillräckligt långt inne, men saknade bekräftelse?             |
+| Tidsgränser          | Förbrukades ombordstigningsfönstret under legitimt arbete eller faktisk väntan?   |
+| Schemaläggning       | Fick NPC:n tillräckliga möjligheter att genomföra rörelsen?                       |
+| Asynkronitet         | Fördröjde journalbekräftelser rörelse eller ombordstigning?                       |
+| Testmodell           | Återger API-modellen verkliga rörelse- och tidsförhållanden tillräckligt korrekt? |
+
+Min föreslagna prioritering är att först undersöka **relationen mellan fysisk ombordstigningsprogression, schemaläggning och ombordstigningsfönstrets deadline**.
+
+Det är en arbetshypotes, inte en fastställd grundorsak.
+
+### **B. Skapa ett reproducerbart negativt kontrollfall**
+
+Innan vi förändrar produktionskoden bör vi kunna återskapa den relevanta mekanismen under kontrollerade förhållanden.
+
+Vi bör kunna redovisa när ett erbjudande utfärdas, kroppens faktiska rörelseprogression, vilka möjligheter den får att röra sig, eventuella blockeringsorsaker, journalens väntetider och tidpunkten då ombordstigningen avbryts.
+
+Målet är inte nödvändigtvis att återskapa exakt samma operativsystemsschemaläggning som den 4 december, utan att reproducera det kausala förhållande som leder till felet.
+
+### **C. Åtgärda den påvisade orsaken**
+
+Åtgärden ska placeras hos den befintliga ansvariga komponenten. `LiftFleet` ska även fortsättningsvis vara auktoritativ för biljetter, platser och hissens tillstånd.
+
+Vi ska inte införa en parallell hissmotor, en alternativ biljettägare eller en särskild genväg som endast får kapacitetstestet att lyckas.
+
+## **5. Hur resultatet bör verifieras**
+
+Projektet har redan en uttrycklig verifieringsdisciplin. Den föreskriver jämförelse mellan oförändrad och korrigerad kod, bevarande av negativa utfall och åtskillnad mellan lokal modellverifiering och verklig Minecraft-verifiering.
+
+Jag föreslår följande verifieringsmatris.
+
+| Testfall                         | Förväntat resultat                                            |
+| -------------------------------- | ------------------------------------------------------------- |
+| Reproducerat ursprungligt fel    | Oförändrad kod uppvisar det påvisade problemet.               |
+| Samma fall efter korrigering     | Problemet uteblir av förklarad anledning.                     |
+| Full blandad kapacitet           | 20 NPC + 1 spelare genomför resan.                            |
+| Överskjutande passagerare        | Ursprunglig biljett och köordning 22 bevaras.                 |
+| Begränsad efterfrågan            | Hissen kan fortfarande avgå underfylld.                       |
+| Fördröjd ombordstigning          | Ingen felaktig förlust av biljett eller plats.                |
+| Fysiskt blockerad ombordstigning | Säker väntan eller verifierad återgång.                       |
+| Blockering under färd            | Samma ursprungliga operation återupptas säkert.               |
+| Varierande asynkron exekvering   | Ingen återkomst av den identifierade felmekanismen.           |
+| Dörrar och fysisk säkerhet       | Inga klippningar, falska kvittenser eller osäkra stängningar. |
+
+### **Befintliga verifieringsresurser**
+
+| Resurs                     | Användning                                                            |
+| -------------------------- | --------------------------------------------------------------------- |
+| `CapacityCompositionAudit` | Lokal sammansatt transportverifiering.                                |
+| `CapacityJournalAudit`     | Kontroll av varaktiga tillstånd och originalidentiteter.              |
+| `TransportProbe`           | Befintligt scenario och kapacitets-oracle.                            |
+| `LiftFleetSuite`           | Kandidat för riktad kontroll av Fleet-regler.                         |
+| `LiftAutomationSuite`      | Kandidat för kontroll av hissens automatiserade tillståndsövergångar. |
+| `TransportRecoverySuite`   | Relevant vid förändringar av schemaläggning och återhämtning.         |
+
+De tre sistnämnda är identifierade som relevanta resurser, men deras fullständiga testimplementationer har inte granskats i denna undersökning.
+
+### **Verklig Minecraft-verifiering**
+
+Projektet har redan en accepterad, avgränsad ZJ-verifiering i verklig Minecraft-miljö.
+
+Tidigare native-resultat ZJ
+
+Avgränsad PASS
+
+Passagerare
+
+# **21/21**
+
+Klientramar / ACK
+
+# **264/264**
+
+Verifierade sparade celler
+
+# **1673/1673**
+
+Verifierade gruppoperationer
+
+# **26**
+
+Denna evidens ska återanvändas, inte ogiltigförklaras.
+
+Efter en relevant produktionsändring bör vi emellertid verifiera den korrigerade integrationen i verklig miljö. Testet ska vara versionsbundet, automatiserat och exportera tillräcklig evidens även vid misslyckande.
+
+Jag bedömer att det är lämpligt att samordna en sådan körning med kommande relevant M1.2-verifiering, om den lokala undersökningen inte visar ett behov av en tidigare separat native-körning.
+
+Det finns inget skäl att be Sigma utföra ett manuellt test redan nu.
+
+## **6. Källor som jag faktiskt har konsulterat**
+
+Samtliga projektkällor nedan kommer från det bifogade `sim-block-tower-003.handoff-package.zip`.
+
+Jag har läst källorna på nytt under denna undersökning, inte enbart utgått från föregående sessionssammanfattning.
+
+### **Styrande projektmaterial**
+
+Sökvägarna är relativa till Workspace-katalogen `.topics/`.
+
+verification/001-2-migration-acceptance.condition.trace.md
+
+Styr vad som får genomföras före migrationsacceptans.
+
+engineering/001-2-dependency-ordered-gates.decision.trace.md
+
+Fastställer arbetsordningen och det redan definierade området transport-stability.
+
+verification/001-1-test-discipline.decision.trace.md
+
+Styr reproduktion, negativa kontroller, regression och manuella testinsatser.
+
+transport/001-2-station-queues.decision.trace.md
+
+Regler för fysisk köordning, prioritet och passage.
+
+transport/001-3-passenger-custody.decision.trace.md
+
+Regler för fysisk ombordstigning, originalidentitet och säkerhet.
+
+transport/001-4-collective-dispatch.decision.trace.md
+
+Fastställer Fleet-ansvaret och riktad kollektiv trafik.
+
+### **Evidensmaterial**
+
+verification/001-4-zk-local-candidates.evidence.trace.md
+
+Huvudkälla för det intermittenta felet, tidigare jämförelser och reproduktionsmetod.
+
+verification/001-3-zj-capacity.evidence.trace.md
+
+Tidigare verifierad faktisk blandad kapacitet och återupptagen blockerad operation.
+
+transport/001-10-native-cadence-history.evidence.trace.md
+
+Tidigare prestandaförändringar och efterfrågestyrd dörrstängning.
+
+transport/001-8-current-native-transport.evidence.trace.md
+
+Befintliga fysiska adapterfunktioner och deras begränsningar.
+
+engineering/001-3-current-quality.evidence.trace.md
+
+Accepterad teknisk baslinje och öppna tekniska frågor.
+
+engineering/001-3-1-frozen-foundation-replay.evidence.trace.md
+
+Återställningsbar källkod, 54 lyckade Foundation-anrop och senare lyckad ZK-modellkörning.
+
+### **Primärt negativt bevismaterial**
+
+Jag har läst följande faktiska filer från:
+
+`experiments/capacity-and-shared-support/evidence/migration-zk-local-replay/`
+
+| Fil                       | Faktisk undersökning                                                                          |
+| ------------------------- | --------------------------------------------------------------------------------------------- |
+| `failed-capacity.journal` | Avkodade händelser och kontrollerade samtliga transaktionsramars kontrollsummor.              |
+| `failed-capacity.tsv`     | Läste den ursprungliga körningens 48 trace-rader.                                             |
+| `observations.json`       | Läste bevarade loggutdrag, felmeddelande, passageraridentiteter och senare lyckade körningar. |
+
+Kontrollerade filidentiteter
+
+De beräknade filidentiteterna överensstämmer med de bevarade observationerna.
+
+### **Källkod och reproduktionsmetod**
+
+Jag har även konsulterat `experiments/preserved/frozen-baseline/source-manifest.json`, `experiments/preserved/adapter-model-fixtures/run_zk_models.py` och relevanta kodavsnitt i följande exakta, manifestverifierade Java-källor.
+
+| Java-källa              | Undersökt område                                                        |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `LiftStepper.java`      | Rader 52–70: ombordstigning, deadline, återgång och stängning.          |
+| `LiftFleet.java`        | Bland annat rader 434–465: återgång och stängningsvillkor.              |
+| `NativeLiftAccess.java` | Bland annat rader 181–234: rörelsemål, deadline och fysisk dörrpassage. |
+| `SimulationDriver.java` | Delegerade hissrelaterade arbetsmoment.                                 |
+| `AsyncCommandLane.java` | Asynkron exekvering och bekräftelser.                                   |
+| `TransportProbe.java`   | Bland annat rader 408–409: det faktiska kapacitetsvillkoret.            |
+| `FileJournal.java`      | Journalformat, händelseavkodning och integritetskontroll.               |
+
+Detta var riktade källkodsläsningar, inte en fullständig granskning av respektive klass eller hela källkodsträdet.
+
+Jag konsulterade även Start och bootstrapbeskrivningen för korrekt åtkomst till Workspace-materialet.
+
+## **7. Vad är lämpligt att utföra i projektets nuvarande tillstånd?**
+
+**Lämpligt nu**
+
+Skrivskyddad undersökning av bevarad evidens, relevanta krav, källkod och reproduktionsmöjligheter. Kontroll av att migrationsmaterialet verkligen räcker för framtida arbete.
+
+**Efter migrationsacceptans och utvecklingsgodkännande**
+
+Aktivera produktionskällkoden, reproducera felmekanismen, utveckla riktad verifiering, korrigera den ansvariga komponenten och genomföra relevanta regressionstester.
+
+**Inte motiverat nu**
+
+Ändra hissalgoritmen, omstrukturera arkitekturen, skapa konkurrerande implementationer, upprätta formella utvecklings-Tasks eller beställa omfattande manuella omtester.
+
+### **Migrationsmässig slutsats**
+
+Undersökningen ger också ett konkret positivt resultat för den pågående migreringen.
+
+Jag har kunnat gå från ett beskrivet fel till styrande krav, primärt negativt bevismaterial, faktisk journalinformation, relevant produktionskällkod och en bevarad reproduktionsmetod — utan tillgång till de historiska leveransarkiven.
+
+Detta är precis den typ av praktisk användbarhet som migrationsvillkoret efterfrågar.
+
+Det bevisar däremot inte att hela migreringen är komplett eller accepterad.
+
+## **8. Slutlig rekommendation**
+
+Jag bedömer att vi ska behålla det redan identifierade arbetsområdet `transport-stability` i befintlig utvecklingsordning.
+
+Den första konkreta tekniska frågan där bör vara:
+
+**Varför misslyckas en redan erbjuden, kompatibel och ursprungligen korrekt köad NPC med att fullfölja ombordstigningen inom det gemensamma ombordstigningsfönstret, trots att övriga avsedda passagerare lyckas?**
+
+Vi har nu kunnat precisera den frågan med faktisk passageraridentitet, biljettövergångar, deadline och avgångsmekanism. Det är en betydligt bättre utgångspunkt än att enbart konstatera att hissen avgick underfylld.
+
+### **Begränsningar och genomförandebesked**
+
+- Jag har inte fastställt grundorsaken eller valt en slutlig kodändring.
+- Jag har inte genomfört någon ny simulering, Java-kompilering eller Minecraft-körning.
+- Journalen har undersökts skrivskyddat genom egen avkodning, inte genom en ny körning av projektets fullständiga journalreplay.
+- Tiinex exakta läsoperation kunde inte adressera den råa TSV-filen. Jag använde därför den kvalificerade Workspace-arkivbindningen, verifierade arkivets SHA-256 och läste de specifikt refererade filerna direkt i minnet. Ingen bred extraktion av projektet genomfördes.
+- Jag har inte konsulterat externa webbkällor eller historiska leveransarkiv.
+- Valet av undersökningsprioritet och föreslagen verifieringsmatris är mina tekniska bedömningar, inte nya accepterade projektbeslut.
+
+**Inga projektfiler, produktionskällor, testfiler, beslut, Tasks eller Handoff-paket har ändrats eller skapats.** Endast temporära lokala läs- och analysresurser har använts.
+
+Migrationsvillkoret förblir öppet, liksom det intermittenta transportfelet.

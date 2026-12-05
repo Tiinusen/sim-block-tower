@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.evidence.v1](https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md)
   - Created At: 2026-12-05 19:36:53
   - Authors: Forge (ChatGPT)
-  - Why: Retain the actual independent review and observed cold Resume boundary, without inventing full coverage or operator approval
+  - Why: Preserve independent task-shaped receiver result and original-source audit limits
   - Summary: Independent adoption review and receiver observation
   - Status: ready/local
 
@@ -28,7 +28,7 @@
 
 - Known Source: Two attached external audit drafts, both bound to [published candidate 02609e0](https://github.com/Tiinusen/sim-block-tower/tree/02609e0dae727b11dfd527efffb565e9363be36e); Forge independently computed the same Git tree `9c6375d0dd24d5b1bc90595e85156dc884303aa8` from all 2,021 carried files before local corrections.
 - Preservation Basis: Exact audit attachment bytes and SHA-256 identities are recorded in the existing temporary review register; the operator retains historical originals. These reviews were supplied by Sigma, not executed or authored by Forge.
-- Provenance Limits: Audits are scoped reviewer evidence, not exhaustive equivalence, a new native execution, a formal transfer or an approval signal. The operator supplied screenshots of a separate fresh Resume session with carrier dimension 003; exact carrier bytes and read-set receipt were not supplied in this session.
+- Provenance Limits: Audits are scoped reviewer evidence, not exhaustive equivalence, a new native execution, a formal transfer or an approval signal. The operator supplied screenshots of a separate fresh Resume session with carrier dimension 003; exact carrier bytes and raw Tooling read receipts were not supplied in this session. The subsequent neutral transport follow-up is preserved below.
 
 ## Evidence Material
 
@@ -46,17 +46,23 @@
   - Material: Three operator-supplied screenshots of the separate ChatGPT Web cold Resume session, shown as carrier 003.
   - Material Kind: Operator-observed independent receiver response.
   - Description: Receiver distinguished technical takeover and M1.1 scoped acceptance from the unevaluated migration gate, recovered Foundation 54/54 and 329 recoverable members, inactive production tree, open M1.2 and unresolved ZK underfilled departure, correct dependency order and Forge/Sigma assignment modes. It did not infer a formal Handoff or begin work.
-  - Material Limits: No exact independent task-shaped read-set receipt or adversarial domain-only test; do not infer exhaustive semantic grounding. A neutral follow-up may probe actual scope before execution; no new general grounding phase is recommended.
+  - Material Limits: The follow-up below supplies a task-shaped reported read set and behavior; no raw host read receipts or adversarial missing-authority test. Do not infer exhaustive semantic grounding.
+
+- receiver-transport-followup
+  - Material: [Exact cold Forge follow-up response](../../experiments/capacity-and-shared-support/evidence/migration-zk-local-replay/receiver-grounding-20261205.txt), SHA-256 `77b314bbbc47805eb29b4dace45217338a0e72f2615817bd74cd187b2a48b092`; Sigma supplied it on 2026-12-05 after the neutral underfilled-departure prompt, from the separate Resume session with carrier 003.
+  - Material Kind: Independent receiver reasoning and reported consulted source set; not an executed regression.
+  - Description: Receiver recovered central migration gate, Engineering order, transport queue/custody/dispatch and test discipline; six scoped Evidence sources, the failed journal/trace/observations, exact manifest, model runner and seven relevant Java classes. It located passenger/ticket `00005342-544d-3132-0000-00000000006f`, order 13, not the overflow order 22; BOARD seq181 due1097, OFFERED seq182, calendar cursor1101 seq290, verified RETURN to WAITING seq312, CLOSING seq313 and MOVING seq317 with 20 rather than 21 riders. Current Forge independently decoded and hash-checked all 320 frames / 2011 events in the retained journal and confirmed those transitions. Receiver distinguished allowed underfilled departure, safe expiry and a failed full-demand scenario; did not infer root cause, modify code, relax oracle or claim native proof. It correctly stopped implementation before the then-open gate.
+  - Material Limits: Reported read set, not independently captured host-tool logs or byte identity of carrier 003; no execution or full domain coverage; TSV accessed via verified Workspace archive because exact material read did not address raw TSV. Sufficient practical task-shaped grounding for bounded adoption, not a proof of universal receiver behavior.
 
 ## Preservation And Fidelity
 
-- Preservation State: Both original review attachments are preserved byte-exact in the existing temporary migration register pending its qualified retirement. This Evidence carries the material reviewer findings, limits and exact identities so ordinary development will not depend on reading that register.
-- Fidelity Notes: Sigma explicitly directs that residual historical knowledge may be recovered exceptionally if a concrete repeated mistake or omission emerges, and requests planned work in the work area for review before execution. Forge recommends accepting material sufficiency for the initial development frontier with that boundary. No exhaustive source coverage is claimed.
-- Known Losses: Screenshot-only receiver observation lacks raw tool-read receipts and exact carrier 003 bytes in this session. A1.6 original outer-container identity remains unverified, with no established operative claim depending on it.
+- Preservation State: Both original review attachments are preserved byte-exact in the [published pre-adoption review register](https://github.com/Tiinusen/sim-block-tower/blob/70833ca76518abb2a035a6fbcc9751cbf26094cd/sources/adoption/audit-final-review.json). This Evidence carries the material reviewer findings, limits and exact identities so ordinary development will not depend on reading that register.
+- Fidelity Notes: Sigma explicitly directs that residual historical knowledge may be recovered exceptionally if a concrete repeated mistake or omission emerges, and requests planned work in the work area for review before execution. Forge recommends accepting material sufficiency for the initial development frontier with that boundary. Sigma subsequently explicitly approved adoption on 2026-12-05; see the linked adoption Decision from the controlling Condition. No exhaustive source coverage is claimed.
+- Known Losses: The receiver screenshots and follow-up report lack raw tool-read receipts and exact carrier 003 bytes in this session. A1.6 original outer-container identity remains unverified, with no established operative claim depending on it.
 
 ## Interpretation Limits
 
-- Does Not Prove: Full historical equivalence, native build or M1.2 acceptance, destructive eligibility, automatic currentness or Sigma adoption approval.
+- Does Not Prove: Full historical equivalence, native build or M1.2 acceptance, destructive eligibility, automatic currentness or approval beyond the separate Sigma Decision.
 - Must Not Be Treated As: An independent execution receipt, new requirement authority, permission to implement or permission to delete historical material.
 - Not Yet Used As: A substitute for the actual adoption decision under the [migration Condition](001-2-migration-acceptance.condition.trace.md).
 
@@ -66,8 +72,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-2-migration-acceptance.condition.trace.md](001-2-migration-acceptance.condition.trace.md)
-  - Value: n33V6PmINhLUU_G8Xuy-Es244swlZa3W8jdfcJXCtl4
+  - Value: x7tXK14Sq8EBO3AW8G2huTnm7cnHo4w2YDN-REGmVtg
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: D-aWMh9dHjvxFA1br6xhJxQhRkOm4GJstHS8G4FYtU4
+  - Value: nSIB6bqbmfjey7s6a4SP8fVec-3u_jfsmbFR_0HxgdU

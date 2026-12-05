@@ -75,8 +75,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: pma3jixJ9HJaUhVTwuhn4CfqMuBFLzPsnpH61_YLPpA
+  - Value: RcaHOUiH910an_TVjAzM0eoW-NZoWu8dt9HidjCYwro
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: vc_F5gtQjfcNBffuUS9Q42Gn4NVWS3ohj6ZeXXisJhk
+  - Value: gXXb00pHph9rSAlGvH83aWW3ZYuVHwZQlN3Op8HkLhY

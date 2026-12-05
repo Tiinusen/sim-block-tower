@@ -53,8 +53,8 @@ No second scheduler or owner merely to represent wait graph. Read actual coordin
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-13-ordinary-recovery.decision.trace.md](001-13-ordinary-recovery.decision.trace.md)
-  - Value: kfgN4gAEl_EVgyHovFPbZqCnz9_af3Pvq18G7eHP1c0
+  - Value: DLuu2m8kqD7GA4Ns16cZOxaw0DULlXflZvct708WX40
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: k__gVQC63vf_sVN9OhMcnPZ22v_wEyE75wjVqwlmuy4
+  - Value: KtJO1rfPd4UCki9QG-Mah-ALfq0urIUcyEeUIQ3zaYo

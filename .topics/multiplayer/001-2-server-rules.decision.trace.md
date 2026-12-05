@@ -47,8 +47,8 @@ Separate membership, real permitted damage, incident adjudication and logical pe
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-multiplayer.trace.md](001-multiplayer.trace.md)
-  - Value: ft7JpyKzSXImwDLielhlrxPVwppRRKFV6nlJ7Gtd6LU
+  - Value: NVvzBRXu2kuZks0-jG2xXOQKh4rzQV-sts3hl2SqtbE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: mK1VaOJWsrMTv00m9yrUI_nrzL1xjr2_7g7XugbXVrU
+  - Value: ytQskfdmsjtmG5fySUaqQkmj6ZQnhVYfvLGRi1hQ_Ac

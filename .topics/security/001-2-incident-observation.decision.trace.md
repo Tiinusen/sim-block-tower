@@ -64,8 +64,8 @@ Maintain one durable security decision owner and explicit observation. A prior i
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-security.trace.md](001-security.trace.md)
-  - Value: P-PGCqc2TMaHAjSkOUeobXcXyhcl4p2RpPharWQIOEc
+  - Value: SXDNqNbA652MSWizxJRaoGydyK5Y0NIVa2WrZmTBAUI
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 3I7ftaZnKhfGxapKK8R0_WgIPFbJ5eAR-YdGJHIf8S4
+  - Value: 5bz6lbjiRFkw_ly1JEtVOWj2wDiec8icYjHGg2P4Mrs

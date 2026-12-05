@@ -59,8 +59,8 @@ Use cases request trip or service point, never raw movement. Distinguish legitim
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-4-body-and-movement.decision.trace.md](001-4-body-and-movement.decision.trace.md)
-  - Value: 7XUgKy1OmxIUy62R7ynvwFCRN44z1x48JTBYi1jfUo0
+  - Value: OcZxfVy2wXgMAMi6nWrOilhvO4g1DTV859j1YT5IiCo
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 7kCnT2fl6JlMgDwB06UioKpYF-EO1_00dbCFM6hLVEc
+  - Value: 1-1hN6j4JOPriEVl-2o-C3R8E-dDHBGraPaVlImdU2Y

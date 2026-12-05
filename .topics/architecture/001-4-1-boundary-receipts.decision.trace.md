@@ -64,8 +64,8 @@ One owner per transition, one observation/receipt boundary; no adapter may infer
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-4-durable-operation.decision.trace.md](001-4-durable-operation.decision.trace.md)
-  - Value: 9HgJG91KNZUf7rNdjCr2PBsEOQQ2QvcJuM4sEKVCPx0
+  - Value: 8lHUMI0b-duZPahvizNW0uu5hTnM4uILwuvVkyhJhXQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: DUmCNiKp2EQ5tSMEUdWUWcvDYLlAeo8RbVjGq154rpY
+  - Value: yOdo9j79BzZXmJAp4vAUEhxJm5-O8IN7HaylGrCjoRE

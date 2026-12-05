@@ -53,8 +53,8 @@ PersonRegistry owns identity, not the entity adapter. Departure, visit completio
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-people.trace.md](001-people.trace.md)
-  - Value: xLSucg--kli1w6EN1qrpi_65A8NtIkM97rgsWAOsKXQ
+  - Value: T6OLs4wxfUcRqLsnORoqkv2e7KKCOR0oOVKywGKyIP0
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: AAsNy94XACj0rR-klFUBSpJ8FOc9P8MkOcTi6-lxtYY
+  - Value: vUkif6vZIx3vutqrAEpLxjmvE_MyRE5YRpE9GHrXuIY

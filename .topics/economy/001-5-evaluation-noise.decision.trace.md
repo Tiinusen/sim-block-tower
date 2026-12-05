@@ -49,8 +49,8 @@ Keep evaluation tied to actual events, not synthetic revenue forecasts or indisc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-economy.trace.md](001-economy.trace.md)
-  - Value: j-JjXXYZlQ7awEHfjvM0-om_XAZSM1eFVwWbD10fS1g
+  - Value: xQeBul7HFeY_xVeL1ZgBgRxvOjrFCqE_l5b3sDT5SEM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 2W6GTzeu2J39AKbmfqWSS2pk6wo4nlMm_vMprzgELjo
+  - Value: wGnQEUoFpba7FzDUGeFp9IWGIKLFnjACoBi87DFp7zs

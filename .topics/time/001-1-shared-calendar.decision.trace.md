@@ -50,8 +50,8 @@ Time adjustments are not permission to bypass ordered event processing. The tech
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-time.trace.md](001-time.trace.md)
-  - Value: NvOaqK0ZXL_mWhxzuRrSBrZRDCTwpL0f_RBTYnJE7AE
+  - Value: KNYnI8eG_FPXPjRoEUX7IcGfcJSF_edZ8SJuLQNSXnA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: wXLvCkBkG1YAlH_al5j3beV5CPQBuJlWOhVgQhjSea8
+  - Value: GNtpWhCjTrc6Zfy21vOUzjnTG72S0Soq8JTLgdu_m_Q

@@ -48,8 +48,8 @@ Keep atomic server registration, durable membership and explicit authority revoc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-multiplayer.trace.md](001-multiplayer.trace.md)
-  - Value: ft7JpyKzSXImwDLielhlrxPVwppRRKFV6nlJ7Gtd6LU
+  - Value: NVvzBRXu2kuZks0-jG2xXOQKh4rzQV-sts3hl2SqtbE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: O-6k7JV-KDCft61oumH5dhWEEnp69kuQ2AcUyMSUta0
+  - Value: B7L0CzYfpzb5aZdNczQMbx4CS152nxwSsSlQ8ywY4vY

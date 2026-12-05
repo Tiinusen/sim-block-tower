@@ -47,8 +47,8 @@ Shared trip/queue owner, no duplicate pursuit movement. Actual handover and boun
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-security.trace.md](001-security.trace.md)
-  - Value: P-PGCqc2TMaHAjSkOUeobXcXyhcl4p2RpPharWQIOEc
+  - Value: SXDNqNbA652MSWizxJRaoGydyK5Y0NIVa2WrZmTBAUI
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: DycyqOBK6X4yQIqDO3gmpFfu17RjQrJB0IU3zdykJ6E
+  - Value: q5Iefn1mJ2z2I3AJY3c1GJX7VtMZoAyJXSgTNPbLr-Y

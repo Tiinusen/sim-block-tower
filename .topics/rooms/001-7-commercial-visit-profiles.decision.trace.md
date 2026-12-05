@@ -54,8 +54,8 @@ Acceptance of one service profile does not prove another. Select type-specific f
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-rooms.trace.md](001-rooms.trace.md)
-  - Value: pHdgrFuihDoUFwM9iyZwDcnootIP2fI32ITdPwEZbUE
+  - Value: 6p_Rm_0nShSnnc37Uw47_IF-mEHYuVWBEwANI1HvmZo
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 5LaSfJDG63DUkmShVW1JA2qI0P09aZAR132YTsGa-jc
+  - Value: MZZa5it28AUMncBjb1n02Ma4UoqeLqmqeWFKtbQ8Ao4

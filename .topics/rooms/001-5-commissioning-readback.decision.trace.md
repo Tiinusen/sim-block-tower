@@ -71,8 +71,8 @@ Keep the shared materialization path and distinguish diagnostic certification fr
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-rooms.trace.md](001-rooms.trace.md)
-  - Value: pHdgrFuihDoUFwM9iyZwDcnootIP2fI32ITdPwEZbUE
+  - Value: 6p_Rm_0nShSnnc37Uw47_IF-mEHYuVWBEwANI1HvmZo
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: DdbertgiBD7OefvaJCThLwuszBMan_goIu0EqCHb7r0
+  - Value: P8QsBcYpbRzWVKB8OC7ze6i5g64trcwxHCON-EG32WE

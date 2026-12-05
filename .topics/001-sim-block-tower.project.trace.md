@@ -5,7 +5,7 @@
   - Current Schema: [tiinex.project.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/coordination/project/tiinex.project.v1.schema.md)
   - Created At: 2026-12-03 13:38:29
   - Authors: Forge (ChatGPT)
-  - Why: Correct unintended Parent cycle in unaccepted migration candidate; preserve project identity and body.
+  - Why: Record actual adoption of the current semantic model while preserving Project identity
   - Summary: SimBlockTower
   - Status: ready/local
 
@@ -21,7 +21,7 @@
 ## Project Purpose And Scope
 
 - Description: Deliver a playable, cohesive and maintainable product in which building, people, travel, businesses, access, time, economy and progression interact. Real bodies and Minecraft interactions coexist with durable logical state. The goal is legitimate gameplay and observable cause and effect, not merely isolated technical passes.
-- Boundary: The qualified domain artifacts in `.topics` are the intended sole semantic model; the [migration acceptance condition](verification/001-2-migration-acceptance.condition.trace.md) governs its adoption and permission to begin product work. Inherited Decisions specify the candidate operative rules, not independent evidence of acceptance. Topics own stable subject boundaries; Decisions own actual rules and technical contracts; Conditions own gates; Evidence owns observations and their limits. Historical documents provide provenance and comparison, not a second operative specification after adoption. No generic date, status, filename or leaf ranking establishes currentness. The Project identity and purpose do not change with milestone progress.
+- Boundary: The qualified domain artifacts in `.topics` are the sole active semantic model within the [satisfied migration acceptance condition](verification/001-2-migration-acceptance.condition.trace.md) and [Sigma adoption Decision](verification/001-2-1-1-sigma-adoption.decision.trace.md). Inherited Decisions specify operative rules, not independent evidence of implementation or milestone acceptance. Topics own stable subject boundaries; Decisions own actual rules and technical contracts; Conditions own gates; Evidence owns observations and their limits. Historical documents provide provenance and comparison, not a second operative specification after adoption. No generic date, status, filename or leaf ranking establishes currentness. The Project identity and purpose do not change with milestone progress.
 
 ## Parties And Resources
 
@@ -32,13 +32,13 @@
 
 ## Coordination State
 
-- Description: Establish the applicable gate from the migration acceptance condition and the actual implementation/acceptance frontier from the [engineering baseline and subsequent state lineage](engineering/001-3-current-quality.evidence.trace.md). Their exact bounded claims, together with relevant domain Evidence, control continuation; do not infer acceptance from a later PASS in another scope. Record actual acceptance or supersession explicitly in qualified continuity, rather than updating this Project on every milestone change.
-- Boundary: Product work is subject to the applicable acceptance gate and operator authorization. Role, Task lifecycle, currentness, publication and transport are separate axes. Record bounded progress in work artifacts after migration approval, without creating an alternate product authority.
+- Description: Establish the applicable gate from the migration acceptance condition and the actual implementation/acceptance frontier from the [engineering baseline and subsequent state lineage](engineering/001-3-current-quality.evidence.trace.md). Their exact bounded claims, together with relevant domain Evidence, control continuation; do not infer acceptance from a later PASS in another scope. Follow the [project-local lineage convention](decisions/001-project-lineage-structure.decision.trace.md) and qualified current `work/` frontier. Record actual acceptance or supersession explicitly in qualified continuity, rather than updating this Project on every milestone change.
+- Boundary: Product work is subject to the applicable acceptance gate and operator authorization. Role, Task lifecycle, currentness, publication and transport are separate axes. Record bounded progress in work artifacts, without creating an alternate product authority.
 
 ## Milestones And Outcomes
 
 - Description: The [dependency-ordered product acceptance Decision](engineering/001-2-dependency-ordered-gates.decision.trace.md) owns milestone scope, order and exit boundaries. The intended outcome is first a real playable foundation, then equivalent chunk-independent operation, complete gameplay and final robustness.
-- Boundary: Milestone order is not a relaxation of product rules or itself a backlog. Subject to the migration gate, organize current epics/milestones and their bounded Tasks under `work/` with direct or transitive Project ancestry. Consolidate finished work through qualified reduction; do not make a directory for every Task.
+- Boundary: Milestone order is not a relaxation of product rules or itself a backlog. Within the accepted project boundary, organize current epics/milestones and their bounded Tasks under `work/` with direct or transitive Project ancestry. Consolidate finished work through qualified reduction; do not make a directory for every Task.
 
 ## Interpretation Limits
 
@@ -51,4 +51,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: yp1n1zS95EpgsthqUaiMeERgAGqN6HEQxdh2yTJPcBQ
+  - Value: ZONxRvxRywNA8oWbUeIxsVK1N2dMbYnsLnrK7KI-aLo

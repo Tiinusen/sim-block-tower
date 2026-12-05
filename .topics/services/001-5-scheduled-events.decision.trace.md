@@ -47,8 +47,8 @@ Same visit and reservation contracts; burst traffic rather than an alternate sim
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-services.trace.md](001-services.trace.md)
-  - Value: Zgq2X5w1mGfwkubVQyOfcH4FG9adcSnpV6Z3R2SRx08
+  - Value: _RKuCT1ZHqBpGqTrmAmA8-amrMTwZa890BTkXaUv22w
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: QLc7W0z9MHUX8xS6CIW8L8edT2bkBt9_w-u6L9kmW9c
+  - Value: ufPC67HUd9BjKyCc5ELrfljCy9unIXlGo80XKI09Yos

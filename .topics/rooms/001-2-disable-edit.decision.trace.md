@@ -51,8 +51,8 @@ No duplicated ownership, keys or refunds; economics will own the accounting tran
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-rooms.trace.md](001-rooms.trace.md)
-  - Value: pHdgrFuihDoUFwM9iyZwDcnootIP2fI32ITdPwEZbUE
+  - Value: 6p_Rm_0nShSnnc37Uw47_IF-mEHYuVWBEwANI1HvmZo
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: w4-8m_4PBOGl1I8v5ECT3SF9tzoyoVFpmtbqZI7FFhA
+  - Value: kFmL_whUbNlobw4d0xbWHo_Lk4YbzU9R4NSjc3aoaP4

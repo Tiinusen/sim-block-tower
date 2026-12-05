@@ -52,8 +52,8 @@ No extra owners. Document composition boundaries and preserve exact caller/recei
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-2-domain-ownership.decision.trace.md](001-2-domain-ownership.decision.trace.md)
-  - Value: XXlOAX0opP88nKzQUwMXEMQlhEneCnelQ-s4Yrk9I-4
+  - Value: wQZjUgKEzzit-KzMCCwMnvtGpsyTCzxQXL_ZkrgkCHE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 7-1j4axsL64NoeX8kPi_MEMCOMI5PIILsz9hsAsKCB4
+  - Value: TWl9XJ7QgctRQLMdrATEVUC1_P04LxIfWKoKRkbr9Dw

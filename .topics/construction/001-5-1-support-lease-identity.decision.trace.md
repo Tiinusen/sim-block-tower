@@ -52,8 +52,8 @@ Reuse [historical scaffold evidence](001-9-historical-scaffold.evidence.trace.md
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-5-temporary-support.decision.trace.md](001-5-temporary-support.decision.trace.md)
-  - Value: V-AZ82XUZPZhEMd_4b0VzmGtuTquCg8WepKztMywV24
+  - Value: vEUTruNKhkiPHlRXGXpXv5VvgFVasJw9VfXF329-SSI
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: hbgMTLQWd1jwjkA43q4aPkgUGwJVwb2anreCJncdcTE
+  - Value: 24z5Xbx_A7mSpeh8VUS7XlR1J3O5rHX1TYW9J2FD69Q

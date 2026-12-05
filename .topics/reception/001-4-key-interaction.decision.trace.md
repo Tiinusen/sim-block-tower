@@ -50,8 +50,8 @@ Physical key presence and server contract authority must be reconciled, not trea
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-reception.trace.md](001-reception.trace.md)
-  - Value: 5FyFp3wxNeVeRznEnSqp8epQZF92oZpCnkh3wGSe22A
+  - Value: quzceadZ4Vo2fciKY8n54V6hR13UZfsLpAK3uT7AkGs
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: N8DtBfmuQm-w3wSXVRCkT7nPi_0HwHzoIUXCePd14Xw
+  - Value: TlkZut66q0s8brxfW2eiP2ZZu0kT1aJ9pd8jSaDJHCE

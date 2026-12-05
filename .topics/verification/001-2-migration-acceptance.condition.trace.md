@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.condition.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/knowledge/condition/tiinex.condition.v1.schema.md)
   - Created At: 2026-12-03 13:47:20
   - Authors: Forge (ChatGPT)
-  - Why: Clarify distinct inactive source transfer, semantic acceptance and retirement boundaries.
+  - Why: Record evaluated adoption gate after independent material and receiver review plus Sigma explicit acceptance
   - Summary: Semantic migration acceptance
   - Status: ready/local
 
@@ -23,7 +23,7 @@
 
 - Condition Name: Semantic migration review gate
 - Condition Kind: prerequisite
-- Condition State: not-evaluated
+- Condition State: true
 - Canonical Identifier: simblocktower.continuity.semantic-migration-acceptance.v1
 
 ## Condition Statement
@@ -34,18 +34,18 @@
 ## Evaluation Boundary
 
 - Evaluation Scope: One complete SimBlockTower migration from I0.18zk and subsequent explicit owner directions. Assess the current Tiinex candidate and the retained source/evidence by their actual semantic roles, not by document count or mere hash coverage.
-- Inputs Needed: Exact original I0.18zk and historical inputs as necessary for material comparisons (external, not tracked Git material), [source identities](../../experiments/preserved/source-provenance/source-members.json), [temporary member triage](../../sources/adoption/archive-member-triage.json), [candidate range map](../../sources/adoption/first-pass-source-map.csv) and [section inventory](../../sources/adoption/source-section-inventory.csv), and the [semantic review](../../sources/adoption/semantic-review.csv). Establish material coverage by current owner, including justified redundant/superseded/out-of-scope dispositions; do not require a separate permanent artifact per historical file or repeated clause. Resolve or explicitly bound material conflicts and open questions. Check artifact/Parent integrity, rooted acyclicity and local links (`make verify-migration` supplements Core qualification). Verify the [frozen source transfer](../../experiments/preserved/frozen-baseline/source-manifest.json) and retained assets and evidence; the transfer reconstructs all 329 original KALLKOD members but is not a product build. Probe receiver-only grounding and practical use without access to the eight part archives. Obtain independent review of material coverage and Sigma acceptance; neither this condition nor a validator pass establishes acceptance.
-- Evaluation State: not-evaluated
+- Inputs Needed: Bounded independent material review against the governing original and candidate, receiver-only grounding, verified source/evidence preservation, and actual Sigma acceptance. The [independent review and receiver observation](001-2-1-independent-adoption-review.evidence.trace.md) records the evaluated inputs and limitations; the [Sigma adoption Decision](001-2-1-1-sigma-adoption.decision.trace.md) records the actual operator approval and accepted residual uncertainty. The immutable [published pre-adoption candidate and its temporary review material](https://github.com/Tiinusen/sim-block-tower/tree/70833ca76518abb2a035a6fbcc9751cbf26094cd/sources/adoption) remain available for exceptional review. No historical archive or temporary register is required for routine development.
+- Evaluation State: true
 
 ## Branch Outcomes
 
-- If Satisfied: Tiinex becomes the sole active semantic authority. Retire superseded source documents from routine use, remove temporary migration maps and source links once review is closed through qualified reduction where applicable, establish the bounded development Tasks and active source/build context, and resume authorized product work. The operator may retain the historical archive family externally.
-- If Not Satisfied: Resolve material omissions, conflicting rules, missing useful witnesses and specific readiness blockers. Continue permitted migration and repository preparation only. No product implementation or execution of development Tasks until approval. Sigma explicitly requested the first bounded work area and its task decomposition for pre-execution review on 2026-12-05; planned Tasks may therefore be authored under `work/` with this gate as a blocking dependency. This does not constitute execution approval or an evaluation of this condition.
-- If Unknown: Do not assume acceptance; keep the exact unresolved scope and use external originals for targeted comparison where necessary. Request the one actual human adoption decision, not routine technical steering or a new general audit. A scoped pre-execution Task plan is permitted as above.
+- If Satisfied: Tiinex is the sole active semantic authority. Retire temporary review administration with exact published recovery and reference closure; preserve the external archive reserve. Proceed with qualified bounded work, including source activation, under Forge responsibility and explicit operator scope.
+- If Not Satisfied: Resolve the specific material omission, contradiction or missing witness and stop only the affected work. Do not silently relax the product rule or reopen unrelated accepted scopes.
+- If Unknown: Identify the affected claim, exact unresolved evidence or authority and bounded recovery path. Do not infer proof or approval from a hash, PASS or later timestamp.
 
 ## Interpretation Limits
 
-- Currentness: This is an unevaluated migration condition, not an acceptance receipt. Record actual independent review and Sigma acceptance in qualified continuity before treating it as satisfied.
+- Currentness: Evaluated true for material sufficiency and adoption on 2026-12-05, with explicit Sigma approval and residual historical uncertainty. The linked Decision records approval; neither the condition nor a validator pass grants unlimited implementation or destructive authority.
 - Does Not Prove: Full migration, permission to destroy the only copy of historical material, active product build, any milestone acceptance or native execution.
 - Must Not Be Inferred: Technical takeover approval from the earlier grounding audit is approval of the new semantic migration. A missing historical file is not proof of material coverage, and an external backup does not substitute for active knowledge.
 
@@ -55,8 +55,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: pma3jixJ9HJaUhVTwuhn4CfqMuBFLzPsnpH61_YLPpA
+  - Value: RcaHOUiH910an_TVjAzM0eoW-NZoWu8dt9HidjCYwro
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: n33V6PmINhLUU_G8Xuy-Es244swlZa3W8jdfcJXCtl4
+  - Value: x7tXK14Sq8EBO3AW8G2huTnm7cnHo4w2YDN-REGmVtg

@@ -51,8 +51,8 @@ BuildPlanRegistry governs cell plan; gateway governs physical effect; finance ow
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: O09fZVDPNRd4VKwz-v4wxxsNHxZJoOudu1ePy6k3ASA
+  - Value: tXCnC8Gz76HPbRmQJIo1caLtIYZiQ2JPJBPKhqtg-L8
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 52fekt0ZYn5KKjeThQNqxXNG3-6w9g5FUK4FvnVvx_M
+  - Value: u0cjosCSiLsf3UUT_QpJWw-2zMqtvB1LxIo6bBcS7yQ

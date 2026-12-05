@@ -49,8 +49,8 @@ Keep physical safety and economic job responsibility independent. Native shared 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: O09fZVDPNRd4VKwz-v4wxxsNHxZJoOudu1ePy6k3ASA
+  - Value: tXCnC8Gz76HPbRmQJIo1caLtIYZiQ2JPJBPKhqtg-L8
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: AqDYRH7wxvzWYFT5Xgfa-ka5E5T4NGGbkbpEBYHaDXs
+  - Value: mMsVFqbVoSN95huvpoD5JoKdmEe8hIAkXBt8FRb2rts

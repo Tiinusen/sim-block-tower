@@ -48,8 +48,8 @@ Arrest, custody, debt, timer and release remain distinct effects, not one opaque
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-security.trace.md](001-security.trace.md)
-  - Value: P-PGCqc2TMaHAjSkOUeobXcXyhcl4p2RpPharWQIOEc
+  - Value: SXDNqNbA652MSWizxJRaoGydyK5Y0NIVa2WrZmTBAUI
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Phjkz2KZyRC16KW4TOZZ0GZsE2jnLrBsYv8zkpoLIC4
+  - Value: U6s1A6DvdanAacEq-4vKnqDWX58ZXHJLlY1-qhxxr_0

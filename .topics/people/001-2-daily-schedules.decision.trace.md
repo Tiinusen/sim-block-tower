@@ -57,8 +57,8 @@ Use actual arrival and service events, never scheduled start alone as proof. Exa
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-people.trace.md](001-people.trace.md)
-  - Value: xLSucg--kli1w6EN1qrpi_65A8NtIkM97rgsWAOsKXQ
+  - Value: T6OLs4wxfUcRqLsnORoqkv2e7KKCOR0oOVKywGKyIP0
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: zGRimKtMcUiBeomSHXcj8DNz3VOUNxwyn8IL6fYKSu0
+  - Value: S148o9zp_pVHwVFLc0keKMpS8snV0eMFcQMgriVOI1M

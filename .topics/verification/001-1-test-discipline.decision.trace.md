@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 20:08:13
   - Authors: Forge (ChatGPT)
-  - Why: Preserve original operator test-budget and risk-based verification contract without multiplying experiments.
+  - Why: Align current governing scope with actual adoption; retain existing substantive obligations
   - Summary: Test discipline and reuse of evidence
   - Status: ready/local
 
@@ -23,7 +23,7 @@ Inherited development practice, refined by the current operator's instruction to
 
 ## Decision
 
-- State: inherited decision; migration candidate
+- State: inherited decision
 - Subject: Evidence-led verification and bounded manual runs
 
 - Before implementation or a test question, ground in the relevant current Tiinex contracts, scoped positive and negative evidence and reusable recipes. Inspect production code and preserved experiment/witness material when needed for implementation or to resolve a specific falsifying question. D1/A1.12 and original archives remain migration-review inputs, not routine development prerequisites after acceptance. Use the existing owner and relevant verified method. State the unanswered question, prior scope/limit, changed integration and exit condition. Do not rerun accepted tests solely because the conversation changes.
@@ -55,8 +55,8 @@ Test packages are bounded projections/candidates derived from the one main sourc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: pma3jixJ9HJaUhVTwuhn4CfqMuBFLzPsnpH61_YLPpA
+  - Value: RcaHOUiH910an_TVjAzM0eoW-NZoWu8dt9HidjCYwro
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: cAJjuPVeJyZ4ZQLSetkM62GsaWOqj1j2aOGkyZheEvg
+  - Value: lGuFTpEI4zmj9JA3Sa6MX5QN2xeSP8j6XDjw5pjg-Fg

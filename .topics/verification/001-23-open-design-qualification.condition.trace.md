@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.condition.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/knowledge/condition/tiinex.condition.v1.schema.md)
   - Created At: 2026-12-03 15:03:16
   - Authors: Forge (ChatGPT)
-  - Why: Requalify the unaccepted migration candidate under stable Project ancestry and consolidate historical evidence; prior audit snapshot remains separate.
+  - Why: Align current governing scope with actual adoption; retain existing substantive obligations
   - Summary: Remaining design qualification
   - Status: ready/local
 
@@ -28,7 +28,7 @@
 
 ## Condition Statement
 
-- Condition: Resolve or explicitly retain the genuine detail-design and source-verification boundaries per domain before its applicable acceptance gate, without treating D1 §23 as a mandate to renegotiate existing product rules or to block all development. This record is a migration candidate, not a Task.
+- Condition: Resolve or explicitly retain the genuine detail-design and source-verification boundaries per domain before its applicable acceptance gate, without treating D1 §23 as a mandate to renegotiate existing product rules or to block all development. This remains an open detail-design condition, not a Task or a reopened migration gate.
 - Plain-Language Meaning: Keep unresolved values, adapter risks and decisions visible in their affected domain; prefer local technical choices, take only genuine game-rule tradeoffs to Sigma.
 
 ## Evaluation Boundary
@@ -56,8 +56,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: pma3jixJ9HJaUhVTwuhn4CfqMuBFLzPsnpH61_YLPpA
+  - Value: RcaHOUiH910an_TVjAzM0eoW-NZoWu8dt9HidjCYwro
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: KKjiaApbjI3zmeQCspAgh6te3wkuzDcaYDAPXhvOFIg
+  - Value: 0l64izMrwEMFOg6sA35CAeTCsZmHVQoRDlzpwWXlvrM

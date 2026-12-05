@@ -49,8 +49,8 @@ Keep numeric reference distinct from product Decision to adopt any particular pr
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-economy.trace.md](001-economy.trace.md)
-  - Value: j-JjXXYZlQ7awEHfjvM0-om_XAZSM1eFVwWbD10fS1g
+  - Value: xQeBul7HFeY_xVeL1ZgBgRxvOjrFCqE_l5b3sDT5SEM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: LMmkqpBVqEvX5DoG2jXHT7K4dsON0lovGx8-MqYdEjc
+  - Value: WKnQmZhdJ4f7USw9-yjdD-zSAtLdjOyTBTPP9NXGE6s

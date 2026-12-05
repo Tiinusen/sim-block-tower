@@ -57,8 +57,8 @@ Use real load gate; faster local suite or fewer Posts is not product performance
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
+  - Value: aiJaJtnik662vnlpZ8_3k798jL7YCMkL4gnPqSiz6uY
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 6pnvtZYLIUcOgbtcrNDR_zkag8lg4bi93HsKPxf_GE0
+  - Value: ooVjOLTbMWlaB2Y_weCg7xMo1ZZ1R1bSQocv_7uD9d0

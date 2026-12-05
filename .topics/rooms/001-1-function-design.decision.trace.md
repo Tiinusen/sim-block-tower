@@ -47,8 +47,8 @@ Room commission requires genuine function and access, not visual match alone. Us
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-rooms.trace.md](001-rooms.trace.md)
-  - Value: pHdgrFuihDoUFwM9iyZwDcnootIP2fI32ITdPwEZbUE
+  - Value: 6p_Rm_0nShSnnc37Uw47_IF-mEHYuVWBEwANI1HvmZo
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: jpA3Bphx7cNiOWHyT7HRB1kDKV0IJzMNP7oEtdXU_C4
+  - Value: mlpC1tQuhmBfE8inKJC66NgSIvIBuhmubVAQNbpW-kU

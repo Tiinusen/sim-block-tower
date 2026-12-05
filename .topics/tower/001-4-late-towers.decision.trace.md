@@ -49,8 +49,8 @@ The [global Start and issued Core lifecycle](001-3-global-start.decision.trace.m
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-tower.trace.md](001-tower.trace.md)
-  - Value: LLoZUbYucMD6w8CT1HuKSI3D2hPBI3oVhrl-rfh3P5Q
+  - Value: AAM5BeZsNoO2JmO0Q4LmtVPc9pFH_RL_j8x1VHViNgw
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: IUtgSvgAHH9tOskSpYY4q5nhyQc1rQp_Az-iK-sgymE
+  - Value: Ho7KdWX72oyAzeVBJp3Iff0Hak2zuPte2UhbsxwdujI

@@ -11,7 +11,7 @@
   - Current Schema: [tiinex.decision.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/decision/tiinex.decision.v1.schema.md)
   - Created At: 2026-12-03 14:26:28
   - Authors: Forge (ChatGPT)
-  - Why: Consolidate exact historical delivery plans and clarify player-facing purpose, evidence and decision boundaries; no new implementation.
+  - Why: Align near-term dependency graph with accepted adoption and independently bounded local/native work
   - Summary: Dependency-ordered product acceptance boundaries
   - Status: ready/local
 
@@ -35,12 +35,12 @@ The first goal is a real working tower, then the same tower working when chunks 
 
 ## Execution Order At The Next Development Frontier
 
-After actual migration acceptance and operator authorization, use the following outcome-driven work order. These are planning boundaries, not authored/assigned Tasks or acceptance claims; materialize only the next executable work area. Estimates below count focused local build/change/check iterations, excluding operator waiting, and are deliberately conditional on the active source/build baseline. Do not schedule the entire backlog in advance.
+Migration is accepted under the [Sigma adoption Decision](../verification/001-2-1-1-sigma-adoption.decision.trace.md). The first two bounded work areas are prepared for a new explicitly assigned Forge: [source activation](../work/source-activation/001-source-activation.task.trace.md) and [transport stability](../work/transport-stability/001-transport-stability.task.trace.md). Remaining rows are planning boundaries, not authored/assigned Tasks or acceptance claims; materialize them only when their actual prerequisites and scope qualify. Estimates below count focused local build/change/check iterations, excluding operator waiting, and are deliberately conditional on the active source/build baseline. Do not schedule the entire backlog in advance.
 
 | Work area | Dependency and observable exit | Initial sizing |
 | - | - | - |
 | `source-activation` | Restore exact frozen baseline, select one canonical production tree (foundation plus adapter, no second production copy), qualify target build and test routing under `dist`, separate test-only producers, run a clean local regression and one bounded native boot/stop smoke. No product behavior change. | 1–3 local iterations; native host/build environment is the main uncertainty. |
-| `transport-stability` | Reproduce and explain the intermittent ZK underfilled departure using original input/identity and a bounded repeatable negative oracle. Preserve ZJ native scope; fix only the demonstrated cause and run targeted old/new controls with actual durable offer/board/exit accounting. | 1–3 after source activation; if the failing schedule cannot be reproduced, retain it as open and isolate the cause before broad changes. |
+| `transport-stability` | Reproduce and explain the intermittent ZK underfilled departure using original input/identity and a bounded repeatable negative oracle. Preserve ZJ native scope; fix only the demonstrated cause and run targeted old/new controls with actual durable offer/board/exit accounting. | 1–3 after active build/regression; native lifecycle required for native integration only. If the causal failure cannot be established, retain it as open and allow independent work; no speculative fix. |
 | `mixed-passenger-exchange` | Same authoritative fleet and carrier contracts; simultaneous distinct real players and managed NPCs, exact ticket/queue and independent acknowledgement/egress, intermediate-floor exchanges in both directions, no unintended unload, full AABB/foreign blocker checks; local model plus actual native two-client witness. | 2–5; actual second-client availability and native motion are the main uncertainties. |
 | `shared-work-access` | Real multi-worker floor/support acquisition, shared lease, one builder retreats while other remains, exact clearance and original operation resumes; check no support dismantling beneath a body. Compose with representative service-car/shaft safe access, no full paid construction claim yet. | 2–4; isolate common support mechanics before full shaft commissioning. |
 | `loaded-mobility-acceptance` | Integrate the preceding mobility cases with reconnect/local recovery, representative standard/service/express or equivalent geometry coverage, measured native cadence and human observation. Local FAIL remains FAIL; new test only when it can resolve a real open claim. Finish M1.2 on evidence, not completion of a checklist of old test scripts. | 1–3 integration iterations after the component exits; actual native cycles determine re-estimate. |
@@ -55,7 +55,7 @@ UTVECKLINGSPLAN §§1–7 and approved prior technical takeover (scope recorded 
 
 ## Consequences
 
-Technical planning principle, not a work backlog or permission to create work. Subject to the shared migration gate, instantiate only relevant open epics and tasks with Project ancestry and consolidate closed results.
+Technical planning principle, not a complete backlog or automatic assignment. Instantiate only relevant open work with Project ancestry and consolidate closed results. Qualified execution scope and actual prerequisite evidence govern each Task.
 
 
 ## References
@@ -69,8 +69,8 @@ Technical planning principle, not a work backlog or permission to create work. S
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-engineering.trace.md](001-engineering.trace.md)
-  - Value: iMFbzJ9-s4ndKbZGO2q0QxqRGITWEoHGrtyXRdt-7Hk
+  - Value: tOJyS-w1_NFmiRxht8nlU1e-ueqH4fzyZbhOSw6Fixs
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: xksCWHKj4OSrEXUYuhBqcdrfEXa5EcvugvRwZf1-fJk
+  - Value: QEJymyFearVDgjiSzc0wh79BtnddgQtb-kbbIFP5LQY

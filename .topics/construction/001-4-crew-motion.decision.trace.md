@@ -59,8 +59,8 @@ Use historical A3 v29 and current physical evidence for scaffold access; preserv
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: O09fZVDPNRd4VKwz-v4wxxsNHxZJoOudu1ePy6k3ASA
+  - Value: tXCnC8Gz76HPbRmQJIo1caLtIYZiQ2JPJBPKhqtg-L8
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: pjSBs7SGRx2nC49I4kVKaBjpKxxtDT3kXbJ-GB6LsgQ
+  - Value: dFTG62rz2ZKMT3rF43cD3J9g24UnkWv7n2gmlhKuBHo

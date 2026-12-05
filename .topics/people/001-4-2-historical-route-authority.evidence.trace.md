@@ -79,8 +79,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-4-body-and-movement.decision.trace.md](001-4-body-and-movement.decision.trace.md)
-  - Value: 7XUgKy1OmxIUy62R7ynvwFCRN44z1x48JTBYi1jfUo0
+  - Value: OcZxfVy2wXgMAMi6nWrOilhvO4g1DTV859j1YT5IiCo
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: ZqA-QcZWtmOzvCr4U_pbswNuezfmtznXPEcvQpcSUBc
+  - Value: 8RbSWIULz40DMiZyg4oYiOXdJTkD6X5qbnzghESXZsQ
