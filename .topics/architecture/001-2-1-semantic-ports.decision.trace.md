@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Authority at cross-domain command and receipt boundaries
 
 - Lifecycle issues/places/starts Core; Membership approves/resigns/claims abandoned; Geometry owns F0/dimension/land; Construction owns plan/revision; Crew owns assignment and verified work. World Gateway alone performs ordinary mod cell writes; external changes are observations, not illegal by default. Room read-only inspection owns room validity; Lease owns contract/key and moving case. Population owns identity/employment/schedule obligations; Trip owns outcome, Movement actual motion; Fleet owns admission, capacity and work permit.
@@ -39,9 +39,6 @@ D1 §§21.0,21.10 and the last cross-domain matrix entries. Existing class names
 
 No extra owners. Document composition boundaries and preserve exact caller/receipt facts when porting.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -55,8 +52,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-2-domain-ownership.decision.trace.md](001-2-domain-ownership.decision.trace.md)
-  - Value: ZlTH03l1wMjnBH6wflAwog3XSLBD70JKPTTjkU1OihE
+  - Value: XXlOAX0opP88nKzQUwMXEMQlhEneCnelQ-s4Yrk9I-4
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 8KKKIbsep9kmQhEvcuNh1qxCYDAr0vrZCxDJKTDFr1I
+  - Value: 7-1j4axsL64NoeX8kPi_MEMCOMI5PIILsz9hsAsKCB4

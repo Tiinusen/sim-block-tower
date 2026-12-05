@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Reference assets and porting boundaries
 
 - Preserve actual PoC art, sound events, textures and useful UX; no wholesale copy of legacy global construction, lift, render, world-write or cleanup ownership. BlockDisplay is presentation only, never sole collision/support or economic receipt. Reuse tested mechanism in its current owner with named negative regression, local control and targeted native probe for changed adapter; verify foreign cell/inventory untouched and original IDs retained. Do not retest unaffected long historical suites.
@@ -42,9 +42,6 @@ Historical A1/11 and A1.1/16 source audit; D1 §21.5. Exact original is retained
 
 Use preserved recipe source and asset review at actual porting time. No main-mod source port or gameplay implementation during this migration.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -57,8 +54,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-engineering.trace.md](001-engineering.trace.md)
-  - Value: v-TACm-4ZTebv30SOgk-fyOz64HDJiuSNJ9LOOMOBP8
+  - Value: iMFbzJ9-s4ndKbZGO2q0QxqRGITWEoHGrtyXRdt-7Hk
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: GTUhi4t3cTIv1JjOtE4J3g1TpiJ5v_Al-Y5D67qMFvI
+  - Value: B5gbhC5fmenIsTrABlhSRbbVVGsmZx5R95paj-nvbgA

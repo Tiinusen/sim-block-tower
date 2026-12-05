@@ -19,11 +19,9 @@
 
 # Manager CashLot transport and serialized cashier service
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Manager CashLot transport and serialized cashier service
 
 - CashLot binds unique lot/revenue IDs, tower, room/contract, exact currency value, due, carrier PersonId, transport/service ID, revision and durable state. Earned/Due → AssignedToManager → Carried → ReceptionQueue → CashierProcessing → Deposited, or DroppedOnDeath → RecoveredOrLost/reconcile. One authorized representation/custodian at a time; original amount equals received + outstanding/lost disposition. Uncollected lot remains local pending, not drop from manager who never collected it. Active authorized living manager travels using common Trip/Movement/Lift and real queue, not cash AI. Arrival at F0 is not cashier arrival.
@@ -46,9 +44,6 @@ D1 §§18,18.4–18.5, §11; A1.12 §§4,5D,10.3,10.6. `ManagerCash`, `OfficeCol
 
 Physical transport/actual service cannot be optimized away. [Treasury](001-4-treasury-rebind.decision.trace.md) controls loaded and qualified offscreen receipt. Manager death and key loss preserve separate asset lifecycles.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -70,8 +65,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-economy.trace.md](001-economy.trace.md)
-  - Value: _-4sUlTScGSw5LO_LeBWtVVtX3ToKj7IKScNRUG872w
+  - Value: j-JjXXYZlQ7awEHfjvM0-om_XAZSM1eFVwWbD10fS1g
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: zm0K-qrg46y2_jFikKD9PMGh8DdYmNUy7aYo5Z0MsSY
+  - Value: 4Q8GCkQ39ZrXhpHrx2E8NLv_DwXG6dIraqbAVsRJg0U

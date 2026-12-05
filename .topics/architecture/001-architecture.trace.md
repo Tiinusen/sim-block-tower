@@ -25,11 +25,11 @@ One durable server simulation owns decisions and logical state; the physical Min
 
 ## Design Direction
 
-The shared contracts below are reused by every gameplay domain. Domain-specific rules and exceptions remain in their corresponding gameplay branch; reference them rather than duplicating authority. The frozen A1.12 defines the inherited technical contract, and the current I0.18zk implementation document identifies actual class names and limits. Older design names are not automatically new classes. The [physical tower gameplay decision](../gameplay/001-1-physical-tower-simulation.decision.trace.md) is the governing product context.
+The shared contracts below are reused by every gameplay domain. Domain-specific rules and exceptions remain in their corresponding gameplay branch; reference them rather than duplicating authority. The Decisions in this branch express the inherited technical contracts. A1.12 and the I0.18zk source are provenance and implementation references; old design names are not automatically new classes. Use Engineering and affected domain Evidence for actual implementation limits. The [physical tower gameplay decision](../gameplay/001-1-physical-tower-simulation.decision.trace.md) is the governing product context.
 
 ## Maintenance Boundary
 
-No redesign or production implementation until semantic coverage review. No design, local model or status label proves native product acceptance.
+Architecture owns reusable cross-domain contracts, not individual gameplay policy or implementation acceptance. No design, local model or status label proves native product acceptance.
 
 ## References
 
@@ -42,8 +42,8 @@ No redesign or production implementation until semantic coverage review. No desi
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: PHpLyJyVqOdgD198q3EzoJ2dRHEiO6QJpSwIBUpNVLY
+  - Value: yp1n1zS95EpgsthqUaiMeERgAGqN6HEQxdh2yTJPcBQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
+  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc

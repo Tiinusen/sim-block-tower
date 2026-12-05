@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Simulation authority, safety and liveness
 
 - Authoritative simulation state owns intent, rules, identity and capacity. Physical vanilla blocks, NPC/player bodies, inventories, doors and protections remain actual conditions. Adapters may refuse or delay, not autonomously issue `ARRIVED`, `BUILT`, `DEPOSITED` or currency. GUI, BlockDisplay and sound never count as physical receipts.
@@ -39,9 +39,6 @@ A1.12 §1 establishes this boundary; D1 §1 defines the product-level physical/l
 
 Recovery must be original-operation aware, scoped and safe. Never use global resets, blind writes or false acknowledgments to claim progress.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -54,8 +51,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
+  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: I8UVkpkUZ-3opXW18qlB7fGjRJ-LDZGAnj7TVZZk6a0
+  - Value: CR85neHk8reBTMEqvsTafmdLhpzMMlonL3FuLcW20kg

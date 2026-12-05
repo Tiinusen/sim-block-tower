@@ -19,11 +19,9 @@
 
 # Visible transport quality and acceptance
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Visible transport quality and acceptance
 
 - The user should see real coherent station/floor geometry, directional queue and NPC rotations, the car moving, actual boarding and physical arrival. Render, perceived speed, smoothness and button placement are separate explicit player judgments; headless PASS, geometry audits and logged steps cannot substitute.
@@ -38,9 +36,6 @@ D1 §10: v72 layout FAIL, v75.1 guided acceptance with safety exception; [ZK evi
 
 Separate visual acceptance from technical evidence. Record player observations and measured native cadence in qualified Evidence, not an automatic new rule.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -54,8 +49,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-transport.trace.md](001-transport.trace.md)
-  - Value: 9_4Y-7RVl9KPFwPvE71_PyNpWHef25o6FLnKj-f5hi8
+  - Value: -_0Bs2dnppFUwRALKZlCPsF5bQ0Y6E80CFYd6AQOEqU
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: sJx2nd4UoR1UKshuHyq6DWmRjEDGC935yKBomXyHzC4
+  - Value: JYfVzQGNoRpGoyt7RJWO2KIovi3P4p8Mp29hDsCwIEY

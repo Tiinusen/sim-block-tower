@@ -19,11 +19,9 @@
 
 # Order-independent spatial plan composition
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Order-independent spatial plan composition
 
 - SpatialClaimRegistry owns canonical 3D intended material, explicit required AIR, transit/door/sweep/egress/service volumes and support edges. Workspot is temporary; actual ScaffoldSupport has own revision and users; structural dependencies are neither cosmetic nor satisfied merely by a planned floor. Include dimension, TowerId, plan/revision, claim kind, bounds/cells, material/AIR, expected revision, policy and protection. Global overlap checks across towers; no TowerId trick to create two claims on one cell.
@@ -39,9 +37,6 @@ A1.1/12 and D1 §§6–10,21.3/21.14. [Order ownership](001-3-order-cell-ownersh
 
 Treat planned volume, authorized order and actually built cell as distinct facts. Avoid latest-order-wins global policy; never overwrite unfamiliar inventory or active cabin.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -55,8 +50,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: M_xOzYEDlpepoV7G6oR7mcVkmz16vWVqmFLjZYyl0GE
+  - Value: O09fZVDPNRd4VKwz-v4wxxsNHxZJoOudu1ePy6k3ASA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: WJ51-z-Q08X5pAxnqVtG1aMYliDfm7nS1uHGj66vcFU
+  - Value: oHtPSGQ1b6g0nsvHYrPVq-Y1HTlPxmc284yKADyBhwY

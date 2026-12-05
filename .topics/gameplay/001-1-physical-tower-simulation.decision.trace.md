@@ -19,14 +19,12 @@
 
 # Physical tower simulation
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Physical tower simulation
 
-- Show the tower through a glass facade opposite the fixed corridor so the player can see elevators, stairs and active businesses in a SimTower-like cross-section.
+- Present a real three-dimensional Minecraft tower with a glass facade opposite the fixed corridor, so players can see elevators, stairs and active businesses in a SimTower-like cross-section. Players can enter it, build by hand, change premises, meet residents and influence the same simulation.
 - Floors may be extended and remodeled indefinitely. No floor needs a global finished state; individual rooms and construction orders do have lifecycles.
 - Every tower has its own economy, staff, properties and membership; several towers can coexist in one Minecraft world.
 - Real Minecraft actions have consequences in the same simulated world: NPC death, changed doors, lost keys and other legitimate world changes must matter.
@@ -38,16 +36,13 @@ D1 §1 adopts SimTower's experience in a real 3D Minecraft building. Its histori
 
 ## Consequences
 
-Make the reasons for room failure, waiting, lower revenue and idle crews understandable. Use believable consequences, not hidden special penalties. Loaded/offscreen physical guarantees and exceptions are owned by the architecture branch, not by a duplicate game engine.
+The management loop is physical construction and access → people’s actual journeys, work and service visits → satisfaction/evaluation and realized economic outcomes → the player’s next development decisions. Transport design is a strategic choice, not just navigation: queueing, capacity and travel time can change whether people complete their plans, receive services or remain satisfied. Complementary businesses and scheduled visitor peaks change demand. Show the causes of room failure, waiting, lower income and idle crews; use believable consequences, not hidden special penalties. Preserve the qualitative SimTower feedback loop without treating the original manual’s illustrative calculations as adopted mod constants. Loaded/offscreen physical guarantees and exceptions are owned by the architecture branch, not by a duplicate game engine.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
 - `HUVUDKRAV.md` (historical source locator) — archive member `DOKUMENTATION/HUVUDKRAV.md`, lines 65–82 and 2088–2100.
-- [SimTower user manual](https://manuals.plus/m/a433f22aaf4c1fedd7d2cd5fdcf38572160626e08c2d600f073e684e3869ca5f.pdf) — primary historical experience reference (Tutorial, Reference, Strategy, Inside the Simulation).
+- [SimTower user manual](https://manuals.plus/m/a433f22aaf4c1fedd7d2cd5fdcf38572160626e08c2d600f073e684e3869ca5f.pdf) — primary historical experience reference (printed pp. 38, 46, 54, 60–65 explain traffic design, visitor waves, facility evaluation and illustrative stress models; numbers are not adopted mod constants).
 - [Patrick Coston FAQ](https://patcoston.com/st/faq.aspx) and [PC 1.0 reference](https://relentlessoptimizer.com/gaming/2021/03/13/simtower-reference/) — version-qualified comparison sources, not universal constants.
 - [NeoForge documentation](https://docs.neoforged.net/), [26.3 migration primer](https://docs.neoforged.net/primer/docs/26.3/), [Saved Data](https://docs.neoforged.net/docs/datastorage/saveddata/) — technical references; actual locked version and behavior must be checked before implementation.
 
@@ -57,8 +52,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-gameplay.trace.md](001-gameplay.trace.md)
-  - Value: VZ3v-khRjbrn7SSmeKk0Ff_SU8O_GF1GxABq8T2j6qI
+  - Value: qW96plsjxjjSy08cxpq1arSZYtwo0zlv5wY1bTIb_pM
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: RHz6whV0e_ErP3nSO590zT7jeBvvCgiSGcrx_R7ka6s
+  - Value: VemBQ5qiOezwU1_rSjNfNtJpjbA1MnP3cc9gJoDmA2o

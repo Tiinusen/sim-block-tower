@@ -21,11 +21,9 @@
 
 Security acts on what people actually observed. A search must track which places were genuinely inspected, where information changed, and what still remains unresolved.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Yellow and Red alerts, witnessed damage and search
 
 - Blue reception button starts Yellow floor-by-floor search when no specific target; nonmembers are potential threats, not automatic lethal targets. Known report prioritizes location. Actual unauthorized registered treasury withdrawal is unique Economy receipt with player, amount and chest position; targeted Yellow without witness, dedupe repeated transfers. Dropped manager coins alone not this alert. Respond using last actual observation.
@@ -46,9 +44,6 @@ D1 §§17.2,17.5,17.8. [Maintenance](../services/001-1-maintenance.decision.trac
 
 Maintain one durable security decision owner and explicit observation. A prior incident is not standing license to use force.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -69,8 +64,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-security.trace.md](001-security.trace.md)
-  - Value: 0vBXp1rf7McHNa0R90wSuuBoCJF2_xp4_-DiILbK2lc
+  - Value: P-PGCqc2TMaHAjSkOUeobXcXyhcl4p2RpPharWQIOEc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: NKPHRb4gg6Ja9TGyzLVPDr1nQRO1zvIAGaQGKsp_rbU
+  - Value: 3I7ftaZnKhfGxapKK8R0_WgIPFbJ5eAR-YdGJHIf8S4

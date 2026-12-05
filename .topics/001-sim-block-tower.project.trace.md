@@ -21,22 +21,24 @@
 ## Project Purpose And Scope
 
 - Description: Deliver a playable, cohesive and maintainable product in which building, people, travel, businesses, access, time, economy and progression interact. Real bodies and Minecraft interactions coexist with durable logical state. The goal is legitimate gameplay and observable cause and effect, not merely isolated technical passes.
-- Boundary: Preserve all normative rules, technical contracts and applicable historical learning while extracting their current meaning into linked, English Tiinex artifacts. The [migration acceptance lineage](verification/001-2-migration-acceptance.condition.trace.md) governs adoption of this semantic representation, retirement of inherited documents and permission to begin product work. Do not maintain parallel semantic authorities. The Project identity and purpose do not change with milestone progress.
+- Boundary: The qualified domain artifacts in `.topics` are the intended sole semantic model; the [migration acceptance condition](verification/001-2-migration-acceptance.condition.trace.md) governs its adoption and permission to begin product work. Inherited Decisions specify the candidate operative rules, not independent evidence of acceptance. Topics own stable subject boundaries; Decisions own actual rules and technical contracts; Conditions own gates; Evidence owns observations and their limits. Historical documents provide provenance and comparison, not a second operative specification after adoption. No generic date, status, filename or leaf ranking establishes currentness. The Project identity and purpose do not change with milestone progress.
 
 ## Parties And Resources
 
 - Relevant Parties: [Sigma](roles/001-1-sigma.role.trace.md) supplies product vision, priorities, balance, real play observations and human acceptance; [Forge](roles/001-2-forge.role.trace.md) owns technical architecture, development, verification, integration, planning and continuity within the approved boundary. Role identity is separate from holder assignment.
-- Relevant Resources: [Historical source and preservation policy](engineering/001-7-historical-reference-recovery.decision.trace.md) owns provenance and archive retirement. [Engineering baseline and subsequent state lineage](engineering/001-3-current-quality.evidence.trace.md) records bounded implementation and acceptance observations. [Tower Havoc](https://github.com/Tiinusen/boardgame-tower-havoc) is an orientation reference, not normative or a Parent.
+- Relevant Resources: Begin with [Gameplay](gameplay/001-gameplay.trace.md), including the physical tower simulation Decision and its original SimTower manual reference; [Architecture](architecture/001-architecture.trace.md) supplies the common runtime contracts. [Engineering](engineering/001-engineering.trace.md) owns delivery and implementation boundaries; [Verification](verification/001-verification.trace.md) owns evidence discipline and acceptance conditions.
+- Product domains: [Tower establishment](tower/001-tower.trace.md), [multiplayer](multiplayer/001-multiplayer.trace.md), [reception](reception/001-reception.trace.md), [calendar](time/001-time.trace.md), [construction](construction/001-construction.trace.md), [transport](transport/001-transport.trace.md), [people](people/001-people.trace.md), [rooms](rooms/001-rooms.trace.md), [services](services/001-services.trace.md), [economy](economy/001-economy.trace.md), [security](security/001-security.trace.md), [progression](progression/001-progression.trace.md). Read the relevant domain contracts and scoped Evidence for the actual work, rather than reconstructing chronological delivery history.
+- Historical resources: [Historical source and preservation policy](engineering/001-7-historical-reference-recovery.decision.trace.md) owns provenance and archive retirement. Tower Havoc supplies structural inspiration only.
 
 ## Coordination State
 
-- Description: Use the qualified current state in the migration-acceptance and engineering evidence lineages, not the creation date, textual status or mere leaf topology. Record actual acceptance or supersession explicitly in qualified continuation; do not rewrite this Project when a milestone changes.
+- Description: Establish the applicable gate from the migration acceptance condition and the actual implementation/acceptance frontier from the [engineering baseline and subsequent state lineage](engineering/001-3-current-quality.evidence.trace.md). Their exact bounded claims, together with relevant domain Evidence, control continuation; do not infer acceptance from a later PASS in another scope. Record actual acceptance or supersession explicitly in qualified continuity, rather than updating this Project on every milestone change.
 - Boundary: Product work is subject to the applicable acceptance gate and operator authorization. Role, Task lifecycle, currentness, publication and transport are separate axes. Record bounded progress in work artifacts after migration approval, without creating an alternate product authority.
 
 ## Milestones And Outcomes
 
-- Description: Retain the accepted planning order as project context, not active Tasks: M1 playable foundation chain (M1.1 runtime/physical base; M1.2 body, movement, transport and builder access; M1.3 physical economy and keys; M1.4 legitimate construction; M1.5 coherent business operation), M2 general chunk continuity, M3 breadth of gameplay, M4 robustness and final acceptance.
-- Boundary: M1.2 covers common physical transport mechanics, multiple players and NPCs, representative intermediate-floor exchange, ordinary local recovery, representative profile compatibility, scaffold and cadence. Full construction belongs to M1.4, general chunk parity to M2, full variant catalogue to M3, extreme robustness to M4. This is the approved technical planning distinction, not a relaxation of rules. Subject to the migration gate, organize current epics/milestones and their bounded Tasks under `work/` with direct or transitive Project ancestry. Consolidate finished work through qualified reduction; do not make a directory for every Task.
+- Description: The [dependency-ordered product acceptance Decision](engineering/001-2-dependency-ordered-gates.decision.trace.md) owns milestone scope, order and exit boundaries. The intended outcome is first a real playable foundation, then equivalent chunk-independent operation, complete gameplay and final robustness.
+- Boundary: Milestone order is not a relaxation of product rules or itself a backlog. Subject to the migration gate, organize current epics/milestones and their bounded Tasks under `work/` with direct or transitive Project ancestry. Consolidate finished work through qualified reduction; do not make a directory for every Task.
 
 ## Interpretation Limits
 
@@ -49,4 +51,4 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: PHpLyJyVqOdgD198q3EzoJ2dRHEiO6QJpSwIBUpNVLY
+  - Value: yp1n1zS95EpgsthqUaiMeERgAGqN6HEQxdh2yTJPcBQ

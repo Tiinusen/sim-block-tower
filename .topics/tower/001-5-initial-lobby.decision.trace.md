@@ -19,11 +19,9 @@
 
 # Initial lobby and retained experience
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Initial lobby and retained experience
 
 - Give each tower an initial lobby/ground area and have the Foreman visibly build the reception. Preserve useful existing sounds, special models, projections and menu flows as experience/assets, not unreviewed PoC architecture.
@@ -40,9 +38,6 @@ D1 §2 step 10 and the preservation/remaining-design paragraphs; A1.12 §9.1 def
 
 Physical entrance and reception usability determine the new template. Do not convert a reference footprint, a PoC asset or an old budget into an approved product rule.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -55,8 +50,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-tower.trace.md](001-tower.trace.md)
-  - Value: XsMxtbfxxulFhxl4kWyqbLnB-P7tp8MTDhbjxzG4j5c
+  - Value: LLoZUbYucMD6w8CT1HuKSI3D2hPBI3oVhrl-rfh3P5Q
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 8bqNSIDcIB8xuyBBlcol93gijOutsWTfzSfHHz3HEYs
+  - Value: vucC_YTppvnn7HwPm_EQ3s81DzpHfCT5CFaH1wOix5s

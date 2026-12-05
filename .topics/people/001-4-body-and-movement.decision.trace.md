@@ -19,11 +19,9 @@
 
 # Body binding and physical movement
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Body binding and physical movement
 
 - PersonId persists independently of entity UUID; binding generation is monotonic. An unloaded saved body is not absent merely because no live entity is returned. Fence older generations before issuing another body; reject stale joins before AI. One current movement authority; no force-load as normal recovery, duplicate spawn or invented arrival.
@@ -40,9 +38,6 @@ D1 §§21.20,21.21; IMPLEMENTATION §5. Related [chunk lifecycle](../architectur
 
 Keep physical recipe and actual implementation limits visible together. Never generalize the local body contact to arbitrary repositioning. Future modifications must inspect original paths and prior R/S/T evidence.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -55,8 +50,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-people.trace.md](001-people.trace.md)
-  - Value: Dn_ysj7fsJT7naaUatKo9SGLrVHb_WvhGOB41QeLbeM
+  - Value: xLSucg--kli1w6EN1qrpi_65A8NtIkM97rgsWAOsKXQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: GmIykIDyH7A2U1__2lzUKfOVeERWg_wxH3msCOMWS5s
+  - Value: 7XUgKy1OmxIUy62R7ynvwFCRN44z1x48JTBYi1jfUo0

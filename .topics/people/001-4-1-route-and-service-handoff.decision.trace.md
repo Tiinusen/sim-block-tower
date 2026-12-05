@@ -21,11 +21,9 @@
 
 A journey is a commitment to get the same person to a destination. It can pause or change route without turning into a second person, an automatic arrival or a lost business obligation.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Route legs, service reservations and movement handoff
 
 - Interior graph plans commissioned corridor/stair/escalator/lift/entry legs and actually reachable destinations. Outdoor leg uses vanilla PathNavigation/MoveControl over real terrain from A exit to B entrance, including different F0 elevations; no world-scale custom A* or terrain scans. Replan on goal, relevant geometry, transport revision or real no-progress, not every tick. Use bounded regional cache invalidation. Logical travel under unobserved/unloaded conditions is allowed only with same capacity/known obstacles and safe reappearance; never materialize inside wall/car or cancel identity on unload.
@@ -45,9 +43,6 @@ D1 §§21.2–21.2b,21.13; [transport](../transport/001-transport.trace.md) owns
 
 Use cases request trip or service point, never raw movement. Distinguish legitimate logical arrival where permitted from loaded physical observation. The representative verification follows the same named person through corridor, lift, outdoor terrain and a second tower with a different F0 while other players load/unload chunks. Check one identity, ordered legs, one lift slot, one job and at most one economic outcome; include blocked entrance, full lift, interrupted builder flight, pursuit and the permitted unseen correction.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -64,8 +59,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-4-body-and-movement.decision.trace.md](001-4-body-and-movement.decision.trace.md)
-  - Value: GmIykIDyH7A2U1__2lzUKfOVeERWg_wxH3msCOMWS5s
+  - Value: 7XUgKy1OmxIUy62R7ynvwFCRN44z1x48JTBYi1jfUo0
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 3K6jrnmpKz-l4AfiYSsYvZ0VR06BUKBlG6xBWNjhmWw
+  - Value: 7kCnT2fl6JlMgDwB06UioKpYF-EO1_00dbCFM6hLVEc

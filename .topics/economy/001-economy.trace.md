@@ -33,8 +33,8 @@ The game preserves physical money, inventory and a shared treasury per tower, wi
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: PHpLyJyVqOdgD198q3EzoJ2dRHEiO6QJpSwIBUpNVLY
+  - Value: yp1n1zS95EpgsthqUaiMeERgAGqN6HEQxdh2yTJPcBQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: _-4sUlTScGSw5LO_LeBWtVVtX3ToKj7IKScNRUG872w
+  - Value: j-JjXXYZlQ7awEHfjvM0-om_XAZSM1eFVwWbD10fS1g

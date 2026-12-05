@@ -33,8 +33,8 @@ Facilities and special services have real availability, capacity, work, calendar
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: PHpLyJyVqOdgD198q3EzoJ2dRHEiO6QJpSwIBUpNVLY
+  - Value: yp1n1zS95EpgsthqUaiMeERgAGqN6HEQxdh2yTJPcBQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: dv6myrygsm9Ahl3nobOQWIAfPvxdQ3Padtkaqc7m-6o
+  - Value: Zgq2X5w1mGfwkubVQyOfcH4FG9adcSnpV6Z3R2SRx08

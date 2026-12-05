@@ -65,10 +65,10 @@
 
 # Continuity Integrity
 
-- sha256-base64url-c14n-v2
+- [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-1-prestige.decision.trace.md](001-1-prestige.decision.trace.md)
-  - Value: vvUv83vx74UQrnQfBw5e1A2xJ5-RuMfJK6I54FAXH8Q
+  - Value: 2SfHNnagg3onhCUu7rgzTpzn88nJAGLA9urEgVP8UD4
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: s4Fmm830qMoF_4wvazsmTNTXTcVucWelqPib4OVn5oY
+  - Value: sYge1neUvH_V_WzIXrlWsTl06BdPKIHUxP2Gc3X2iQk

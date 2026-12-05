@@ -19,11 +19,9 @@
 
 # Cashier and maintenance funding
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Cashier and maintenance funding
 
 - The cashier trades Minecraft resources for tower currency and offers materials used by rooms; prices and possible vanilla-trade server settings belong to economy. The same cashier also accepts physical business cash under [manager cash transport and serialized cashier service](../economy/001-2-manager-cash.decision.trace.md); no extra reception service capacity.
@@ -38,9 +36,6 @@ D1 §3.1 specifies cash trade, physical withdrawal consequences and maintenance 
 
 Keep physical item custody, legal tower membership and economic accounting distinct. The [exclusive treasury backend](../economy/001-4-treasury-rebind.decision.trace.md) and linked maintenance/manager contracts control those effects; the reception interface must not introduce another owner.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -52,8 +47,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-reception.trace.md](001-reception.trace.md)
-  - Value: PirEwRofDYUdI0d33_o5SsUecMHrlMKC1Z3ELee1DKc
+  - Value: 5FyFp3wxNeVeRznEnSqp8epQZF92oZpCnkh3wGSe22A
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 98Pg5PCn4Nnky9Xc75Y5-nfZfiDIBNwcMD7s_2xqtiw
+  - Value: D4gfjSn2pr7or0t4EDTYjcUQzWXdoIychRwcxd7_Zk8

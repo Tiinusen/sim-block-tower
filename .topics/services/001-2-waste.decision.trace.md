@@ -21,11 +21,9 @@
 
 A working tower creates waste. A recycling centre reduces it only when the tower can actually use that service; a missing centre leaves the waste behind.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Recycling service and waste flow
 
 - Self-activating Recycling/Garbage requires built functional room, genuine service access including service lift and capacity; businesses/residents generate waste from real shared events. Insufficient capacity creates actual service deficiency and evaluation/progression effects. Adjacent centers may combine under original-inspired data-driven rules; exact geometry open.
@@ -41,9 +39,6 @@ D1 §§15–16.1, original manual. No independently added balance.
 
 Use actual service flow, not animation as authority or decorative unlocked-star token.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -56,8 +51,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-services.trace.md](001-services.trace.md)
-  - Value: dv6myrygsm9Ahl3nobOQWIAfPvxdQ3Padtkaqc7m-6o
+  - Value: Zgq2X5w1mGfwkubVQyOfcH4FG9adcSnpV6Z3R2SRx08
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: vEebWBBlLSYuTrVd4LvNVqbEovuH_gk31WzCL6GPmiY
+  - Value: DWNJs783aVV-erNJ_lDDW8ZoMgHLED7_vuRCVZ0BXdA

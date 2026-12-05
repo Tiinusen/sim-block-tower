@@ -19,11 +19,9 @@
 
 # Towers founded after Start
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Towers founded after Start
 
 - The host may issue valid new shovels/Core allocations at any time using the same Admin Tool.
@@ -40,9 +38,6 @@ D1 §2 step 9 is an explicit product decision, not a provisional technical sugge
 
 The [global Start and issued Core lifecycle](001-3-global-start.decision.trace.md) owns the one-time first-Start cleanup; it cannot invalidate later allocations. The late-tower lifecycle is a distinct post-Start activation branch, not another global Start. Tower-specific lifecycle must not create another global simulation.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -54,8 +49,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-tower.trace.md](001-tower.trace.md)
-  - Value: XsMxtbfxxulFhxl4kWyqbLnB-P7tp8MTDhbjxzG4j5c
+  - Value: LLoZUbYucMD6w8CT1HuKSI3D2hPBI3oVhrl-rfh3P5Q
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: ygtMW4jSgwHFE8D0xg-jxRY5xWAUpSHIA17DRymgZyM
+  - Value: IUtgSvgAHH9tOskSpYY4q5nhyQc1rQp_Az-iK-sgymE

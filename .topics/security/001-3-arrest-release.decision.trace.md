@@ -19,11 +19,9 @@
 
 # Visible arrest, imprisonment and release
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Visible arrest, imprisonment and release
 
 - Nonmember suspect during Yellow/Red; actually identified ongoing violence/sabotage is distinct confirmed threat. Close actual encounter of nonresisting suspect → server-owned arrested/escort → guard transports via ordinary capacity and safe routes → actual cell lock. No remote teleport or duplicate arrest for two guards. Compensation created once at actual arrest per [economy debt contract](../economy/001-6-arrest-compensation.decision.trace.md).
@@ -39,9 +37,6 @@ D1 §§17.3–17.3b. [Phone exchange](../reception/001-3-telephone-exchange.deci
 
 Arrest, custody, debt, timer and release remain distinct effects, not one opaque flag. Admin emergency release is recoverable not normal route.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -53,8 +48,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-security.trace.md](001-security.trace.md)
-  - Value: 0vBXp1rf7McHNa0R90wSuuBoCJF2_xp4_-DiILbK2lc
+  - Value: P-PGCqc2TMaHAjSkOUeobXcXyhcl4p2RpPharWQIOEc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: ZXpQ2OpNPC9EoTFz9VSH-1ujm_mRYbAVAAlaSRGMhxk
+  - Value: Phjkz2KZyRC16KW4TOZZ0GZsE2jnLrBsYv8zkpoLIC4

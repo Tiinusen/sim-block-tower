@@ -21,11 +21,9 @@
 
 The person is the continuing character in the tower. A visible Minecraft entity is that person’s current physical representation; unloading the entity does not mean the person died, left or lost a job.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Person identity, households and recruitment
 
 - Stable PersonId distinct from editable display name. Players can rename/follow relevant people and reception computer shows actual location/activity. Name library (e.g. 10,000 combinations) is a pool, not active population or absence probability denominator. Long-lived residents, staff, managers, special recurring persons have households, relationships, address, jobs, habits and relevant history. Condo household may have adult man, adult woman and child, with persistent relations offscreen; not final household distribution.
@@ -42,9 +40,6 @@ D1 §§11,14. [Transport](../transport/001-3-passenger-custody.decision.trace.md
 
 PersonRegistry owns identity, not the entity adapter. Departure, visit completion, unload and death must remain distinguishable. Use event-based work rather than traversing a name pool.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -58,8 +53,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-people.trace.md](001-people.trace.md)
-  - Value: Dn_ysj7fsJT7naaUatKo9SGLrVHb_WvhGOB41QeLbeM
+  - Value: xLSucg--kli1w6EN1qrpi_65A8NtIkM97rgsWAOsKXQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: cGXUlHLQ-awb4WVW6NuiAQkn1TN5n0t1IB1KsSoJ-AA
+  - Value: AAsNy94XACj0rR-klFUBSpJ8FOc9P8MkOcTi6-lxtYY

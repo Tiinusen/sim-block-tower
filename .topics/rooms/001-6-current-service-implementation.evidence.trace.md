@@ -80,8 +80,8 @@ The game rules describe what a working business should do. This evidence describ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-rooms.trace.md](001-rooms.trace.md)
-  - Value: 4lzLYCnquB9SuwRkQd_9REvowxH9upT7FWAXcFy9164
+  - Value: pHdgrFuihDoUFwM9iyZwDcnootIP2fI32ITdPwEZbUE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: RhHrncxwUW47pA5nIdNbZ6gtIkCJoxy9WVuh6ffNlho
+  - Value: wg5V6b73ltcePbsA-sjgZ6etrq8xGmJenA5k85Qz1q0

@@ -19,11 +19,9 @@
 
 # Disable, vacancy and controlled room editing
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Disable, vacancy and controlled room editing
 
 - Authorized explicit Disable of leased business/Condo ends old tenure immediately, cancels new visits/staffing for that operation, permits existing visitors to leave, starts responsible key holder return and actual household move-out. Not a pause with retained contract; not lift Disable. Person/household jobs and identity persist, travel may block and return is not fake. Preserve room ID, type and last approved design; old contract never reappears automatically.
@@ -39,9 +37,6 @@ D1 §§6.2,9,14. Room Disable does not exist in PoC; new normative product behav
 
 No duplicated ownership, keys or refunds; economics will own the accounting transaction. Explicit termination is different from direct relocation.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -56,8 +51,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-rooms.trace.md](001-rooms.trace.md)
-  - Value: 4lzLYCnquB9SuwRkQd_9REvowxH9upT7FWAXcFy9164
+  - Value: pHdgrFuihDoUFwM9iyZwDcnootIP2fI32ITdPwEZbUE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: z_IHu6r5lrNEGTzcqmvJYNMrwyLdBCVtR5s8BDQ7m70
+  - Value: w4-8m_4PBOGl1I8v5ECT3SF9tzoyoVFpmtbqZI7FFhA

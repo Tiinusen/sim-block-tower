@@ -21,11 +21,9 @@
 
 The schedule describes when a person should do something, not whether they managed to do it. Travel, delays and the available staff determine the actual result.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Schedules, staffing and actual lateness
 
 - One schedule system combines room opening hours, staffing and stations with individual duties, preferences and trips. Fixed work/critical shifts take precedence; meals, rest, shopping use stable personal windows; optional cinema and other leisure fill available time. No random leisure overlapping work except rare explicitly modeled absences causing real short staffing.
@@ -45,9 +43,6 @@ D1 §12; [calendar](../time/001-time.trace.md) owns time rules.
 
 Use actual arrival and service events, never scheduled start alone as proof. Exact staffing values belong to versioned balance rather than hidden constants.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -62,8 +57,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-people.trace.md](001-people.trace.md)
-  - Value: Dn_ysj7fsJT7naaUatKo9SGLrVHb_WvhGOB41QeLbeM
+  - Value: xLSucg--kli1w6EN1qrpi_65A8NtIkM97rgsWAOsKXQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: vMA4fTNBJqgkSqqzbJWvLQ1A3p7evJT11e2p6MBflBc
+  - Value: zGRimKtMcUiBeomSHXcj8DNz3VOUNxwyn8IL6fYKSu0

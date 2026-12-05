@@ -19,11 +19,9 @@
 
 # Versioned economic profile and historical comparison
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Versioned economic profile and historical comparison
 
 - Original quarter is 2 WD +1 WE, not Gregorian three months. Normalize relative revenue and cost to Minecraft 20-minute day and seven-day Gregorian calendar, opening hours/services and weekday/weekend. No parallel calendar. Test full-staff low-stress tower on comparable availability, actual visits/services cause divergence. No automatic $→Coin conversion.
@@ -39,9 +37,6 @@ D1 §§18.3–18.4. Historical [PC1.0 reference](https://relentlessoptimizer.com
 
 Keep numeric reference distinct from product Decision to adopt any particular profile. No silent constant inherited from PoC or model.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -54,8 +49,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-economy.trace.md](001-economy.trace.md)
-  - Value: _-4sUlTScGSw5LO_LeBWtVVtX3ToKj7IKScNRUG872w
+  - Value: j-JjXXYZlQ7awEHfjvM0-om_XAZSM1eFVwWbD10fS1g
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Ovr4rtUKngTqKkuhQlnzx1AkzMuxMT5C4z_hVnqBo_8
+  - Value: LMmkqpBVqEvX5DoG2jXHT7K4dsON0lovGx8-MqYdEjc

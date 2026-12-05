@@ -19,11 +19,9 @@
 
 # Context-sensitive design tools and previews
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Context-sensitive design tools and previews
 
 - Room/construction tool places a valid marker/tripod. Show only actually applicable options; auto-select single valid design, right-click menu for multiple, explain none. Moving marker tries last design only after server revalidation. Preview alternates glasslike/blinking indication and target material. Manual block-by-block or purchased crew order using intended payment at marker. Marker, selected design, preview/quote, purchase and completion are distinct; no hidden purchase on invalid selection.
@@ -39,9 +37,6 @@ D1 §§6.1–6.3; [transport work access](../transport/001-6-safe-work-access.de
 
 Server must revalidate every acquisition/command. Room edit, transfer and disable contracts are in room lifecycle rules, not tool UI authority.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -53,8 +48,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: M_xOzYEDlpepoV7G6oR7mcVkmz16vWVqmFLjZYyl0GE
+  - Value: O09fZVDPNRd4VKwz-v4wxxsNHxZJoOudu1ePy6k3ASA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 4n34wfchDPDNJ5k5L3xzSHcbEDcGNxksfCmgUCEbOgY
+  - Value: X1fgELMhNmg4GjtoeGgreR6-oT8H_PFniJdUp7VfjTw

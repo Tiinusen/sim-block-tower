@@ -23,7 +23,7 @@ The first goal is a real working tower, then the same tower working when chunks 
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Dependency-ordered product acceptance boundaries
 
 - Preserve governing Project and M1→M2→M3→M4 order. M1.1 covers the runtime/physical base; M1.2 covers common physical transport, body/walk/player carrier/scaffold, original-operation recovery, simultaneous real players, representative exchange and profiles, native cadence and shared supports. No routine rerun of closed scopes. [Engineering baseline/state lineage](001-3-current-quality.evidence.trace.md) owns progress and observed scope; this plan owns stable dependencies.
@@ -35,15 +35,12 @@ The first goal is a real working tower, then the same tower working when chunks 
 
 ## Basis
 
-UTVECKLINGSPLAN §§1–7 and approved prior technical takeover (scope recorded in engineering baseline/state lineage), particularly M1.2/M3 distinction. A1.12 §16 legacy order superseded as planning, not architecture. Original source remains authoritative during review.
+UTVECKLINGSPLAN §§1–7 and approved prior technical takeover (scope recorded in engineering baseline/state lineage), particularly M1.2/M3 distinction. A1.12 §16 legacy order superseded as planning, not architecture. The inherited plan is represented here as a candidate operative Decision; historical source comparison remains part of migration review.
 
 ## Consequences
 
 Technical planning principle, not a work backlog or permission to create work. Subject to the shared migration gate, instantiate only relevant open epics and tasks with Project ancestry and consolidate closed results.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -56,8 +53,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-engineering.trace.md](001-engineering.trace.md)
-  - Value: v-TACm-4ZTebv30SOgk-fyOz64HDJiuSNJ9LOOMOBP8
+  - Value: iMFbzJ9-s4ndKbZGO2q0QxqRGITWEoHGrtyXRdt-7Hk
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: ZSqCfmKWw325WpAGWU8Er5wFQN8oxTE7QtsfPW6r9eo
+  - Value: JePFpV-1YUYnqG_RG9s-p7ohg9grlG5uAuAwptP-bYs

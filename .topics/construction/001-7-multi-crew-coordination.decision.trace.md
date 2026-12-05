@@ -19,11 +19,9 @@
 
 # Multiple crews and safe retreat coordination
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Multiple crews and safe retreat coordination
 
 - WorkTeamId, TaskId, TowerId, PlanRevision and worker generation identify every crew mandate. Separate paid jobs share one spatial/workstep/route/scaffold coordinator; no second AI, cross-tower reassignment from proximity or worker cleanup of someone else's support. Keep actual world/dimension/owner bound from purchase through physical receipt; F0 from verified ground/Core, not player Y.
@@ -39,9 +37,6 @@ A1.1/13–14; D1 §§7–8,10,20–22. [Crew motion](001-4-crew-motion.decision.
 
 Keep physical safety and economic job responsibility independent. Native shared floor takeover, actual paid chain and general chunk continuity are distinct gates.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -54,8 +49,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: M_xOzYEDlpepoV7G6oR7mcVkmz16vWVqmFLjZYyl0GE
+  - Value: O09fZVDPNRd4VKwz-v4wxxsNHxZJoOudu1ePy6k3ASA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: _eVhtvZ1aNiq41tSH_LfuP35c3JZcTsCOcaG8qeFufQ
+  - Value: AqDYRH7wxvzWYFT5Xgfa-ka5E5T4NGGbkbpEBYHaDXs

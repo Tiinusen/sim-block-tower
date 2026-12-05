@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Bounded scheduling and fair server work
 
 - Work follows due occurrences, active trips, dirty regions and active jobs, not number of all named people, inactive rooms or floor cells. No global scans per tick or per-role parallel scheduler. Population registry identity distinct from active visitor/case and employment schedule; promote visitor in place when employment or open incident requires it, retire only after dependent queue/trip/economy/incident receipts.
@@ -43,9 +43,6 @@ D1 §§21.4–21.4b,21.15; PoC PopulationSystem.Registry.tick full registry scan
 
 Use real load gate; faster local suite or fewer Posts is not product performance claim.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -60,8 +57,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
+  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: GcZBA-rx70syz1NceLP4LZ7akYfmGF5dbLxSZNqhX2g
+  - Value: 6pnvtZYLIUcOgbtcrNDR_zkag8lg4bi93HsKPxf_GE0

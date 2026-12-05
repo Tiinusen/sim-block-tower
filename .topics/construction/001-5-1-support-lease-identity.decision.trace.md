@@ -19,11 +19,9 @@
 
 # Temporary support lease identity and retirement
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Temporary support lease identity and retirement
 
 - The existing [temporary support contract](001-5-temporary-support.decision.trace.md) defines native material and physical safety. Reservation of the complete intended route creates zero world scaffold blocks before the actual need point. The actor obtains a support obligation identified by `(WorkOrderId, PersonId, Segment)`; every sharing crew has its own obligation on one physical support. Acquire requires current block/plan/owner revision, loaded server chunk, safe body and a valid route. Place only if no legitimate permanent floor or already-owned support is available; verify state before real movement. Do not prebuild the whole route.
@@ -40,9 +38,6 @@ Historical canonical G1/G2 support contract; current owner remains ScaffoldSuppo
 
 Reuse [historical scaffold evidence](001-9-historical-scaffold.evidence.trace.md). Native ZC FS4 and ZK local shared takeover are distinct scopes, neither establishes all legitimate paid construction or full active shaft-work integration.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -57,8 +52,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-5-temporary-support.decision.trace.md](001-5-temporary-support.decision.trace.md)
-  - Value: MZjFwg0tFVxuQrhKctkJS0rE8aS16zp8iwCruMH2gaA
+  - Value: V-AZ82XUZPZhEMd_4b0VzmGtuTquCg8WepKztMywV24
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: r8bTxUuBe5M4_KfEgWE3O0D0TKHh8O7fNpp-P5y-vOw
+  - Value: hbgMTLQWd1jwjkA43q4aPkgUGwJVwb2anreCJncdcTE

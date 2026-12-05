@@ -27,7 +27,7 @@
 ## Provenance
 
 - Known Source: `I0.18zk` historical baseline (provenance only), `exact verification archive` (historical source locator), SHA-256 `ba001fffb491e74ceeda3126ac83e6a515e03bbebf7e0a44e1af706beffa535d`, `LAS-MIG.md`, `RESULTAT/clean.log`, `RESULTAT/shared-floor-clean.log`, `RESULTAT/shared-floor-model-gap.log`, `RESULTAT/full-jvm.log`, `NEGATIVE/SimulationDriver.java`, `REPRODUCERA.py` and fixture patches.
-- Preservation Basis: Original archive identity and preserved reproduction report identify the historical results. Exact selected source, failed journal and trace are retained locally; the original archive remains a temporary migration input, not a permanent dependency.
+- Preservation Basis: Original archive identity and preserved reproduction report identify the historical results. Exact selected source, failed journal and trace are retained locally; the original archive is available as external historical reserve, not a routine dependency.
 - Provenance Limits: Historical ZK and earlier migration local runs are distinct from the later archive-independent driver comparison described below. No JDK25/NeoForge run, PowerShell qualification or visual speed acceptance is claimed for any of the local replays.
 
 ## Evidence Material
@@ -81,8 +81,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
+  - Value: pma3jixJ9HJaUhVTwuhn4CfqMuBFLzPsnpH61_YLPpA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: C5vDnRz_bJsS02MHHBcUp8bseDVCuu9jYBB4ja7auW8
+  - Value: 2_zf9tAcCgoAb2uxyAVOPKCeVB0glWBU75hzAZ0Wg04

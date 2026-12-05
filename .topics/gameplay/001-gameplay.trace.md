@@ -21,7 +21,7 @@
 
 ## Current Read
 
-The game is a coherent, physically accessible 3D tower-management simulation. The player develops real Minecraft towers, not a separate abstract economy. The desired causal loop links construction and accessibility to people, activity, satisfaction, income and progression.
+The game is a coherent, physically accessible 3D tower-management simulation. [Physical tower simulation](001-1-physical-tower-simulation.decision.trace.md) establishes the intended experience and its SimTower source reference. The player develops real Minecraft towers, not a separate abstract economy. The desired causal loop links construction and accessibility to people, activity, satisfaction, income and progression.
 
 ## Design Direction
 
@@ -29,7 +29,7 @@ The game-rule subjects belong under the Project: tower establishment and form, r
 
 ## Maintenance Boundary
 
-D1 remains the source of inherited product authority until migration review. The original manual, historical FAQ, PC 1.0 reference and PoC are comparison sources, not automatic new rules. Preserve actual consequences from Minecraft; do not make test fixtures or reference numbers normative.
+The shared Project migration condition controls adoption of the Tiinex candidate. After acceptance, the domain rules are the operative product definition; historical D1 is provenance, not a second specification. The original manual, historical FAQ, PC 1.0 reference and PoC are comparison sources, not automatic new rules. Preserve actual consequences from Minecraft; do not make test fixtures or reference numbers normative.
 
 ## References
 
@@ -41,8 +41,8 @@ D1 remains the source of inherited product authority until migration review. The
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: PHpLyJyVqOdgD198q3EzoJ2dRHEiO6QJpSwIBUpNVLY
+  - Value: yp1n1zS95EpgsthqUaiMeERgAGqN6HEQxdh2yTJPcBQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: VZ3v-khRjbrn7SSmeKk0Ff_SU8O_GF1GxABq8T2j6qI
+  - Value: qW96plsjxjjSy08cxpq1arSZYtwo0zlv5wY1bTIb_pM

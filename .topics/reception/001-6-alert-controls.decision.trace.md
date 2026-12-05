@@ -19,11 +19,9 @@
 
 # Reception alert controls
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Reception alert controls
 
 - Blue requests Yellow Alert search. Security may activate Red Alert for reported active violence, bomb planting or arson, with response to last known position. Red reception button means evacuation, never Red Alert.
@@ -38,9 +36,6 @@ D1 §3.4. The elevator evacuation rule is fictional gameplay, not real evacuatio
 
 Keep distinct commands and effects. Security owns response and incident lifecycle; reception is an authorized command/notification entry point.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -52,8 +47,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-reception.trace.md](001-reception.trace.md)
-  - Value: PirEwRofDYUdI0d33_o5SsUecMHrlMKC1Z3ELee1DKc
+  - Value: 5FyFp3wxNeVeRznEnSqp8epQZF92oZpCnkh3wGSe22A
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: ASPSYM5J7voSrp78UglLDb2DR2S3zJptTQVke5UQ_Yc
+  - Value: 5si6_ImEF4pBf6WMVqikP9bkouXh62cXfIF6y833u7k

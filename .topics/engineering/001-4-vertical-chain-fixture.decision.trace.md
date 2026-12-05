@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Vertical product chain and reproducible fixture
 
 - First integrated demonstration: real Admin Tool/Core/F0 and Foreman, built reception with staffed cashier and lobby guard, paid physical construction of Office, commissioned room and issued physical key, manager arrival by actual trip, earned revenue carried by manager, cashier queue and 3–4 real seconds of service, verified treasury deposit, actual outsider withdrawal and one alert, save/reload and two real player interactions. Do not mistake a standalone adapter or prebuilt room for the paid chain. A separate mandatory physical F0/F1 lift fixture may establish transport mechanics.
@@ -41,9 +41,6 @@ D1 §§21.5–21.7,21.21–21.22. The actual current delivery plan refines, not 
 
 Link existing acceptance Conditions for domain-specific oracles. Keep fixture values out of the game rules. No test order or implementation authorization before migration acceptance.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -56,8 +53,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-engineering.trace.md](001-engineering.trace.md)
-  - Value: v-TACm-4ZTebv30SOgk-fyOz64HDJiuSNJ9LOOMOBP8
+  - Value: iMFbzJ9-s4ndKbZGO2q0QxqRGITWEoHGrtyXRdt-7Hk
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: HpJOEjA3dFb0C24vmI2Hx9InadUXXiQcRwchigYeFos
+  - Value: NRHzQaF9KZmutw4pQVNr1_w8rBUUNPYrMn2O_v42q34

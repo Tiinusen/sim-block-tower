@@ -19,11 +19,9 @@
 
 # Exclusive treasury record and physical rebind protocol
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Exclusive treasury record and physical rebind protocol
 
 - A1.12 chose TreasuryContainerRecord as sole valid inventory backend across loaded/unloaded; identity/presentation marker BE must not serialize a second spendable inventory. EconomyLedger owns unique claims, RevenueEvent/CashLot/deposit and reconciliation; inventory adapter owns current physical transfer, Security consumes actual outsider event. ContainerId global (serverWorld,dimension,registeredPhysicalPos,registrationEpoch), tower is ownership metadata, not distinct key for same physical position. Monotonic record revision separate from materialization generation. One active TransferId per relevant lot/container revision; short leases released when safe, uncertain physical treasury fence retained locally.
@@ -41,9 +39,6 @@ A1.12 §§5D,10.1–10.7,13.4,15.2; supersedes earlier blanket physical-only dep
 
 No duplicate storage authority. [Currency transfer](001-3-currency-transfer.decision.trace.md) defines product semantics. No final production activation claim from session probe.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -59,8 +54,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-economy.trace.md](001-economy.trace.md)
-  - Value: _-4sUlTScGSw5LO_LeBWtVVtX3ToKj7IKScNRUG872w
+  - Value: j-JjXXYZlQ7awEHfjvM0-om_XAZSM1eFVwWbD10fS1g
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Z_9PfHIN-KzQnzr4mImLVxVdbE4j9Fu_k-xS0Z3nlSk
+  - Value: w1KNUdSBcbsEmZZ5BGWPtx8bO4IHKjFz-6xjnkybgSg

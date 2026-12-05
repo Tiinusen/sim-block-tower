@@ -19,11 +19,9 @@
 
 # Transport profiles and commissioned connections
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Transport profiles and commissioned connections
 
 - The fleet and route network recognize only actual commissioned and activated stations and stairs: unpaid, planned, half-built or unsafe connections are not routes. Stairs have physical steps and clear landings; escalators have their own direction and service rules, not an elevator without a car.
@@ -43,9 +41,6 @@ D1 §§10–10.1 distinguish product policy from manual values and prototypes. P
 
 RouteNetwork and LiftFleet govern available service. Geometry and actual physical access must agree with the tower template; see [tower](../tower/001-tower.trace.md). Later complete catalog belongs to M3, subject to independently reviewed migration and plan.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -69,8 +64,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-transport.trace.md](001-transport.trace.md)
-  - Value: 9_4Y-7RVl9KPFwPvE71_PyNpWHef25o6FLnKj-f5hi8
+  - Value: -_0Bs2dnppFUwRALKZlCPsF5bQ0Y6E80CFYd6AQOEqU
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 9n7J5zOWuWtUh2ss3DJIbSsr9KQbsuECcAv4w04Jmrc
+  - Value: 9p4hTQ1Sp0Bod9JRKmeUaRSxmjIcOyFCH1z4kIOfSwE

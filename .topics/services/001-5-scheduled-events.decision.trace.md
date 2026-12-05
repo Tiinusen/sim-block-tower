@@ -19,11 +19,9 @@
 
 # Cinema, ballroom and visible service animation
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Cinema, ballroom and visible service animation
 
 - Cinema choices of newer expensive films vs classics affect cost/attraction. Timed performance, actual admission/tickets/capacity, upper-floor entry and lower-floor exit; ensuing visits to food/retail within bounded range (original five floors each way, balance reference). No fake revenue before completed performance. Ordered demolition permitted even if original forbade it.
@@ -38,9 +36,6 @@ D1 §§15.1,16.4; original event profiles.
 
 Same visit and reservation contracts; burst traffic rather than an alternate simulation.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -52,8 +47,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-services.trace.md](001-services.trace.md)
-  - Value: dv6myrygsm9Ahl3nobOQWIAfPvxdQ3Padtkaqc7m-6o
+  - Value: Zgq2X5w1mGfwkubVQyOfcH4FG9adcSnpV6Z3R2SRx08
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: aBsm8DbNmo1wuU-buYIEGJngZgW4XPQNI7CpjBuXq8E
+  - Value: QLc7W0z9MHUX8xS6CIW8L8edT2bkBt9_w-u6L9kmW9c

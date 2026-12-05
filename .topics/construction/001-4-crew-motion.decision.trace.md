@@ -21,11 +21,9 @@
 
 A paid order tells the crew what the player wants built. The crew must still reach a safe worksite, perform the required work and leave safely. Paying, arriving and completing the work are separate milestones.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Foreman, visible work and safe builder motion
 
 - Foreman builds first reception. Order-specific crews arrive through reception, travel to work, visibly perform and return/leave after last task including superseded jobs. Choose safe work position with headroom, real support or explicitly allowed workspace flight. Do not wall in workers or obstruct next step. Sequence nearby coherent sections, not repeated long trips per layer. Upper shaft work from safe floor below requires verified lift access and door state.
@@ -46,9 +44,6 @@ D1 §8. [Transport](../transport/001-6-safe-work-access.decision.trace.md) owns 
 
 Use historical A3 v29 and current physical evidence for scaffold access; preserve route and body safety on interruption. Historical R7.79 CrewRecoveryClock and RecoveryNudgePolicy replay passed 14+14 assertions in `make test EXPERIMENT=poc-policies`. Reuse the distinction between active reachable worksite drought and elapsed travel/waiting (pause during travel, reset on actual installed piece), and the nontrivial cardinal two-block displacement example instead of diagonal jitter. Historical 300/600 tick nudges and 1200 tick last-resort threshold with at least 80 ticks after last nudge are fixture constants, not approved product timings or a permission for timer teleport/remote completion. The current safety and worksite authority above supersede old fallback behavior. [Exact source selection](../../experiments/preserved/poc-recipes/checks/standalone-policy-source-manifest.json).
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -64,8 +59,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: M_xOzYEDlpepoV7G6oR7mcVkmz16vWVqmFLjZYyl0GE
+  - Value: O09fZVDPNRd4VKwz-v4wxxsNHxZJoOudu1ePy6k3ASA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: xljOZ6DxfmLXIe_OsUgI7MfQH6mel-uv7Pu3rY-bd8E
+  - Value: pjSBs7SGRx2nC49I4kVKaBjpKxxtDT3kXbJ-GB6LsgQ

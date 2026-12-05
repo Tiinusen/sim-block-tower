@@ -19,11 +19,9 @@
 
 # Causal evaluation, pricing and geometric noise
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Causal evaluation, pricing and geometric noise
 
 - Well-run businesses under optimal conditions should align with original relative economic balance; real delays, short staff, queue abandonment, damage/service failure explain lower income, not arbitrary percent penalty. Evaluation includes transport/stress, cleanliness/service, actual damage/functional defects, price and visits. Maintenance debt alone not global score penalty. Prices can change, not magically reset stress. Persistent negative result may cause move-out or reduced patronage, positive result return visitors. Direct service failure affects that business; repeated unmet relevant needs can indirectly affect household/workplace, no automatic multi-category penalty for missed lunch.
@@ -38,9 +36,6 @@ D1 §§13,18,18.1. Source compass and PC1.0 reference explain inspiration not fi
 
 Keep evaluation tied to actual events, not synthetic revenue forecasts or indiscriminate punishment.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -54,8 +49,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-economy.trace.md](001-economy.trace.md)
-  - Value: _-4sUlTScGSw5LO_LeBWtVVtX3ToKj7IKScNRUG872w
+  - Value: j-JjXXYZlQ7awEHfjvM0-om_XAZSM1eFVwWbD10fS1g
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: alLnuxMtF4MmhnyXFSBDMO2bkAfQdu8uih0aW7abV7g
+  - Value: 2W6GTzeu2J39AKbmfqWSS2pk6wo4nlMm_vMprzgELjo

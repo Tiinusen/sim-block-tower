@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Port authority and receipt boundaries
 
 - Port names in D1 are design contracts, not actual Java names or requirement for new modules. Setup: authenticate actor/core/revision; unique registered tower/start, no client preview proof. Construction: accepted order and cell intents after payment, not actual block completion. CellObservation: read actual loaded block/BE/collision, return unknown/unloaded; does not decide what belongs there. CellMutation: valid expected revision, owner lease, original operation and before/after, freshly compare and read back. Recheck the permit, expected cell revision, owner, actual before-state and collision on the server thread immediately before the write. External divergence refuses write (EXTERNAL_DIVERGENCE); post-write mismatch (POST_WRITE_MISMATCH) is not Built. Requested/Validated is intent only; WaitingForChunk has no write or force-load; Reserved/Applying is a durable attempt whose actual before/after must be reconciled after restart; Verified is observed completion at the current revision; Conflict/Paused retains safe wait; Cancelled/Superseded loses write authority. SavedData#setDirty is not a multi-store transaction. Registration too needs physical readback, not caller assertion. AlreadyMatches may fulfill original verified target, no extra write/payment. Multi-cell operations resumable, not atomically saved across chunks.
@@ -45,9 +45,6 @@ D1 §§21.3,21.3a,21.18,21.24; A1.4/24 sections A/B/E. See [layering](001-10-lay
 
 One owner per transition, one observation/receipt boundary; no adapter may infer business success or make hidden direct effects.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -67,8 +64,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-4-durable-operation.decision.trace.md](001-4-durable-operation.decision.trace.md)
-  - Value: m5BV0C1lnhtCu97HrAnM3H2pjdBRAAuQnj39WmKirmc
+  - Value: 9HgJG91KNZUf7rNdjCr2PBsEOQQ2QvcJuM4sEKVCPx0
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 1v8wRpK6V_syM-5TSLzXwlM5XawkBZqqyPw3VhpDndE
+  - Value: DUmCNiKp2EQ5tSMEUdWUWcvDYLlAeo8RbVjGq154rpY

@@ -28,27 +28,26 @@
 
 ## Condition Statement
 
-- Condition: The complete inherited requirement, technical design, implementation knowledge, evidence and other relevant documentation has been extracted into correctly related, current English Tiinex artifacts; common semantics are consolidated without losing detail, contradictions are explicitly resolved or retained as open, all source clauses are accounted for, and prior conversation reviewers have approved that nothing material is missing. All historical delivery archives must be dispensable: unique useful code, assets, reduced evidence and semantic lessons are preserved without routine archive lookup, and discardable output is excluded from Git.
-- Plain-Language Meaning: The old documents cannot be retired as active authority, development Tasks cannot be created under `work`, and actual product implementation cannot begin until the operator's independent review boundary is satisfied. Retain the original inputs until their useful content is independently accepted as preserved; archive retirement requires explicit closure of the useful-content disposition, not just external recoverability.
+- Condition: The Tiinex project contains one coherent current definition of the game, technical contracts, applicable implementation knowledge, meaningful positive and negative evidence, and explicit open questions. All material inherited rules, dependencies, contradictions and non-reproducible observations needed for development are accounted for. The candidate must be independently reviewed for material omissions and accepted by Sigma before product development starts.
+- Plain-Language Meaning: The historical delivery archives are migration inputs and optional external historical backup, not part of the future routine working set. Migrate useful knowledge, not every historical document, delivery wrapper, generated output, superseded implementation or repeated log. No routine archive lookup may be required to understand an applicable rule, resume current work, interpret a claimed result or reproduce a retained experiment. External historical recovery may remain available for exceptional investigation. Retirement from active use does not mean destruction of the operator's backup.
 
 ## Evaluation Boundary
 
-- Evaluation Scope: One complete SimBlockTower migration from I0.18zk; compare the exact frozen archive and subsequent explicit owner decisions with the current Tiinex semantic model.
-- Inputs Needed: Exact original I0.18zk and historical inputs held temporarily by migration reviewers (not tracked Git material), [source identities](../../experiments/preserved/source-provenance/source-members.json), exact source manifests, [temporary archive-member triage](../../sources/adoption/archive-member-triage.json), [candidate range map](../../sources/adoption/first-pass-source-map.csv), [source section inventory](../../sources/adoption/source-section-inventory.csv), explicit disposition for every material clause, review of shared definitions/relations and conflicts, qualified artifact and Parent integrity, including explicit rooted acyclicity and local-link verification (`make verify-migration` is a supplemental read-only check; portable namespace qualification alone does not establish this), previous-conversation review and applicable operator acceptance. Current incomplete candidate map is not sufficient coverage evidence. The archive-family inventory, source and asset manifests, producer-aware evidence reductions and negative observations require review. The inactive [frozen source transfer](../../experiments/preserved/frozen-baseline/source-manifest.json) reconstructs all 329 original KALLKOD members and their source/resource identities without enabling a product build. Verified transfer is not new gameplay implementation, semantic acceptance or permission to delete the original material. Active source consolidation, target build/resource closure and destructive retirement remain distinct from the semantic review gate; no product implementation is authorized.
+- Evaluation Scope: One complete SimBlockTower migration from I0.18zk and subsequent explicit owner directions. Assess the current Tiinex candidate and the retained source/evidence by their actual semantic roles, not by document count or mere hash coverage.
+- Inputs Needed: Exact original I0.18zk and historical inputs as necessary for material comparisons (external, not tracked Git material), [source identities](../../experiments/preserved/source-provenance/source-members.json), [temporary member triage](../../sources/adoption/archive-member-triage.json), [candidate range map](../../sources/adoption/first-pass-source-map.csv) and [section inventory](../../sources/adoption/source-section-inventory.csv), and the [semantic review](../../sources/adoption/semantic-review.csv). Establish material coverage by current owner, including justified redundant/superseded/out-of-scope dispositions; do not require a separate permanent artifact per historical file or repeated clause. Resolve or explicitly bound material conflicts and open questions. Check artifact/Parent integrity, rooted acyclicity and local links (`make verify-migration` supplements Core qualification). Verify the [frozen source transfer](../../experiments/preserved/frozen-baseline/source-manifest.json) and retained assets and evidence; the transfer reconstructs all 329 original KALLKOD members but is not a product build. Probe receiver-only grounding and practical use without access to the eight part archives. Obtain independent review of material coverage and Sigma acceptance; neither this condition nor a validator pass establishes acceptance.
 - Evaluation State: not-evaluated
 
 ## Branch Outcomes
 
-- If Satisfied: Treat the reviewed artifacts as the active semantic representation, retire the superseded source documents from active maintenance using qualified reduction where applicable, remove temporary migration maps and source links once review is closed, establish Project-descended epics/milestones and bounded Tasks under `work`, then resume authorized product work.
-- If Not Satisfied: Continue only documentation migration, source reconciliation and explicitly authorized repository preparation; preserve the legacy governing documents and no development Tasks or actual implementation.
-- If Unknown: Do not assume acceptance; preserve exact source and missing-review status. Ask for review only after complete material is prepared, not for routine technical steering.
+- If Satisfied: Tiinex becomes the sole active semantic authority. Retire superseded source documents from routine use, remove temporary migration maps and source links once review is closed through qualified reduction where applicable, establish the bounded development Tasks and active source/build context, and resume authorized product work. The operator may retain the historical archive family externally.
+- If Not Satisfied: Resolve material omissions, conflicting rules, missing useful witnesses and specific readiness blockers. Continue permitted migration and repository preparation only. No product implementation or development Tasks under `work` until approval.
+- If Unknown: Do not assume acceptance; keep the exact unresolved scope and use external originals for targeted comparison where necessary. Request human review of the prepared candidate, not routine technical steering.
 
 ## Interpretation Limits
 
-- Currentness: This condition records its evaluation at creation, not all future evaluations. Record a qualified successor with independent review and operator acceptance before treating this gate as satisfied. Resolve that evaluation lineage; do not rewrite all dependent Decisions or infer acceptance from the newest file.
-
-- Does Not Prove: Full migration, retirement eligibility, authorization to delete source bytes, a closed product milestone, or implementation permission merely because artifacts validate.
-- Must Not Be Inferred: Technical takeover approval from the earlier grounding audit is approval of the new semantic migration. They are separate gates.
+- Currentness: This is an unevaluated migration condition, not an acceptance receipt. Record actual independent review and Sigma acceptance in qualified continuity before treating it as satisfied.
+- Does Not Prove: Full migration, permission to destroy the only copy of historical material, active product build, any milestone acceptance or native execution.
+- Must Not Be Inferred: Technical takeover approval from the earlier grounding audit is approval of the new semantic migration. A missing historical file is not proof of material coverage, and an external backup does not substitute for active knowledge.
 
 ---
 
@@ -56,8 +55,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
+  - Value: pma3jixJ9HJaUhVTwuhn4CfqMuBFLzPsnpH61_YLPpA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: zU3NuHRrKrvJrt3A1LYDi0RxWnDga81uaro-Ud72j8o
+  - Value: jCmZ1NvPEOL-tLbUw99X17u4Q9KxrGJbEOVC5wims3Y

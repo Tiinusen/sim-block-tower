@@ -19,11 +19,9 @@
 
 # Directional collective dispatch and intermediate exchange
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Directional collective dispatch and intermediate exchange
 
 - Fleet alone owns ticket/seat, stop plan, capacity, routing direction and service lifecycle; physical adapter reports idempotent ACK/BLOCKED for a unique action, never reorders or issues alternate routes. Building, Security and Movement request services without competing for the rider.
@@ -43,9 +41,6 @@ D1 §10–10.1. Older A3 LiftKernel/FleetDispatcher names express logical owners
 
 M1.2 needs representative intermediate exchange and common physical profile compatibility. Full optimized dispatch and configuration breadth are not inferred from this requirement or one test run.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -65,8 +60,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-transport.trace.md](001-transport.trace.md)
-  - Value: 9_4Y-7RVl9KPFwPvE71_PyNpWHef25o6FLnKj-f5hi8
+  - Value: -_0Bs2dnppFUwRALKZlCPsF5bQ0Y6E80CFYd6AQOEqU
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: ZK1rJLqcq_Mte0sViqKaAX58NKYDdreFTqVlq-YbvW8
+  - Value: noAjEMSDVPdOAOtNRGYXBuZ5N1hq4qQodq7-Srhad_g

@@ -25,7 +25,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Core placement technical contract
 
 - `TowerRegistry` remains the sole CoreIssueId/activation authority and retains all-issued Autostart. Authenticate right-click operation with CoreIssueId, expected revision, actor and canonical global target cell. Verify site, claim and permission; save exact restorable prior blockstate and necessary data before the WorldMutationGateway attempt. No separate vanilla break/drop.
@@ -44,9 +44,6 @@ A1.12 §3's specific foundation-shovel contract applies D1 §2. [Provisional pla
 
 Reuse the existing journal, claims, world mutation and TowerRegistry owners. Exact end-to-end verification is still open; do not create an alternate Core identity model.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -60,8 +57,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
+  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 5via51gpNvbS55wHeZcp4-v3JU52rE8dGOWvLbjFP9Q
+  - Value: QeM0-0eM6tg8Y6dSDuVfxtrI7TqzrYc-7AjcFUyKgwU

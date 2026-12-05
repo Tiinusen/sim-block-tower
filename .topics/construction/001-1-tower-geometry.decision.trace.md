@@ -19,11 +19,9 @@
 
 # Tower geometry, floor bounds and land preparation
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Tower geometry, floor bounds and land preparation
 
 - Fixed corridor orientation and opposite observation facade; floor shapes/heights may vary. Each tower has own origin, Core, F0 Minecraft Y and actual reachable external entrance. Different towers need not share Y/orientation or flat terrain. Logical geometry owns inside/outside, boundaries, corridor, support and connections; not a scan of unfinished blocks. Build zone governs ownership and known links, not invisible physical walls. Multiple anchored tower bodies with skybridges allowed; no blanket equal floor length. No free-floating ordinary rooms, but stairs/bridges may be laterally anchored. All blocks must lie in authorized zone. Rooms, corridor, facade, floors/roofs and openings remain separate logical components even with shared cells; floor survives partial damage/remodel.
@@ -40,9 +38,6 @@ D1 §§5–5.1 and tower startup rules; [tower establishment](../tower/001-tower
 
 Use template-derived geometry and world mutation authority. Treasure rules belong to service/treasure subject; do not implicitly normalize the full world height.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -55,8 +50,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: M_xOzYEDlpepoV7G6oR7mcVkmz16vWVqmFLjZYyl0GE
+  - Value: O09fZVDPNRd4VKwz-v4wxxsNHxZJoOudu1ePy6k3ASA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: nw7vvNrgLLlP_ceVgYllUaV55XlGdLnKEDSjUGAZVsM
+  - Value: 6dhO536lbrsEeNUMcbdpIM5w0hKytAI3Qm9BZm2rDcg

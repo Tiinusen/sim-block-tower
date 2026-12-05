@@ -19,11 +19,9 @@
 
 # Base lobby security
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Base lobby security
 
 - Once reception is complete and operating, each tower has at least one active, visible lobby guard even without a separate Security Office.
@@ -39,9 +37,6 @@ D1 §3.1 explicit architectural gameplay decision.
 
 Do not create a special independent guard simulation; use the common person, travel and security contracts.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -53,8 +48,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-reception.trace.md](001-reception.trace.md)
-  - Value: PirEwRofDYUdI0d33_o5SsUecMHrlMKC1Z3ELee1DKc
+  - Value: 5FyFp3wxNeVeRznEnSqp8epQZF92oZpCnkh3wGSe22A
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: iGdj1cHvKRkPtbZy-BiITtu2XRk8leIn80-U02siOk0
+  - Value: P5tPnpkVAIkweTx_8CApN19qE_pE6SfV8BlRL4x4KRk

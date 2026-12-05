@@ -21,11 +21,9 @@
 
 A hotel room earns money by hosting a real guest. Between guests it must become usable again through actual housekeeping. A booking, a clean room and a completed stay are different facts.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Hotel occupancy, cleaning and infestation
 
 - Real booking/arrival → occupied → checkout/dirty → active cleaning → clean available. Dirty room remains unavailable to next guest. Hotel owns dirt independent of structure validity, not Classifier deleting reservations. Hotel single, double and suite distinct profiles; same calendar and financial journal.
@@ -42,9 +40,6 @@ D1 §§15.1,16.2. [Room definition](../rooms/001-4-room-definition.decision.trac
 
 Separate booking, cleaning, actual functional room state and revenue. No free offscreen housekeeping.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -58,8 +53,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-services.trace.md](001-services.trace.md)
-  - Value: dv6myrygsm9Ahl3nobOQWIAfPvxdQ3Padtkaqc7m-6o
+  - Value: Zgq2X5w1mGfwkubVQyOfcH4FG9adcSnpV6Z3R2SRx08
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 4fZQOIo0ZxYIfSqe0yhAOaDyWio53kC5oYZV2QPlA5s
+  - Value: bn2UYu4-U4Jk6_v7HE-OWKalEcipIkvh-TYYrDdBxsk

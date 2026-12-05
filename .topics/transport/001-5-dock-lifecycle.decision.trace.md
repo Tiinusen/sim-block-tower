@@ -19,11 +19,9 @@
 
 # Exclusive docking and demand-driven visible parking
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Exclusive docking and demand-driven visible parking
 
 - An empty safely closed car normally remains visibly parked at the serviced floor indefinitely and can serve another call from there. No timed despawn, deletion of car identity or automatic removal just because a ride completed. Test fixture teardown is not gameplay.
@@ -43,9 +41,6 @@ D1 §§10, 10.1. Historical v68 Q188/Q190 were FAIL because oracle required all 
 
 Use [durable operation](../architecture/001-4-durable-operation.decision.trace.md) and physical fences; no new persistent car owner. Historical evidence must retain both failures and passes.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -60,8 +55,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-transport.trace.md](001-transport.trace.md)
-  - Value: 9_4Y-7RVl9KPFwPvE71_PyNpWHef25o6FLnKj-f5hi8
+  - Value: -_0Bs2dnppFUwRALKZlCPsF5bQ0Y6E80CFYd6AQOEqU
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: MtLz0S9UL-QB48yzCscPhAOYBDsbl8kbi_DbMrnAJdo
+  - Value: D9ACOy_M51xz7ErD9rRh5dm6OHRMqzvAjM6wQNkhqc4

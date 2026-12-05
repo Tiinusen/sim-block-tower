@@ -19,11 +19,9 @@
 
 # Physical boarding, passenger custody and player safety
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Physical boarding, passenger custody and player safety
 
 - A ticket is not a body. Full AABB physical crossing through safe open doors, original identity and logical seat are required at boarding and exit. During a normal loaded ride the same visible attackable NPC body retains UUID, health, inventory, profession, ticket and individual destination. No despawn/replacement, ghost, timer teleport or fake arrival. Actual carrier moves with the car and releases onto a reachable landing.
@@ -40,9 +38,6 @@ D1 §10, particularly the later owner decisions 2026-11-22 and observed WASD fal
 
 Do not conflate visual interpolation with physical support or durable logical receipt. [Architecture](../architecture/001-architecture.trace.md) governs common durable operation mechanics; [ZJ evidence](../verification/001-3-zj-capacity.evidence.trace.md) is narrower than the product rule.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -62,8 +57,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-transport.trace.md](001-transport.trace.md)
-  - Value: 9_4Y-7RVl9KPFwPvE71_PyNpWHef25o6FLnKj-f5hi8
+  - Value: -_0Bs2dnppFUwRALKZlCPsF5bQ0Y6E80CFYd6AQOEqU
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: qBZ6435JdEq3LmsTQMJW65Ph2BzDYNrT7cOiu5vIShc
+  - Value: MKC_NaN5aprlHOwVAqLgc-DfBKzLnPZWbbkEVzSCtaA

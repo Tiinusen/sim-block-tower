@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Durable sagas and fair scheduling
 
 Every long-lived saga identifies owner, operation/step ID, world/dimension/tower, expected revision/payload hash, allowed predecessor phases, one safe next microstep, durable intent boundary, physical receipt source, BLOCKED/UNLOADED/NO_ACK/UNKNOWN transitions, released short leases versus retained physical fences, event/revision wakeup, retry age/fairness, retry/ACK generation, partial commit/compensation and restart diagnostics. A process case persists NextStep, PendingEffect and CompensationEligibility rather than copies of another domain’s authoritative data. A completed real player effect cannot be magically undone (for example a theft notification cannot recover already transferred coins). Distinguish reservation expiry from completion and retain real safety fences. Do not hide these in a local `isStuck` rule.
@@ -40,9 +40,6 @@ D1 §21.0g; A1.12 §§3.1–3.2; IMPLEMENTATION §2 records current implementati
 
 An apparent safe stop must have a real route back to normal activity once legitimate prerequisites return. Local wait cannot starve independent towers. Full retention, profiling and remaining recovery are not proven by this contract.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -56,8 +53,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
+  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: FZT-RpwL3B6hXchhrPCT-cjGZ7c7iipmM5svexob9UA
+  - Value: WBO5nUYW4MZ_GJrfv1sE3M6td2TjkrbGc3BChEuRzWo

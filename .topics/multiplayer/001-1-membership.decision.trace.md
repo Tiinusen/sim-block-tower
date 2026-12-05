@@ -19,11 +19,9 @@
 
 # Persistent membership and administrator succession
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Persistent membership and administrator succession
 
 - Host preparation/Start distinct from tower administrator (actual registering player). Administrator approves applications and excludes members through computer; approved member has ordinary full access except member administration. No further normal role tiers. Each player at most one tower, persists across offline/unload until explicit leave or exclusion. Remove authority, not person/world state.
@@ -38,9 +36,6 @@ D1 §20 and §§2–3. Existing roles Sigma/Forge are project roles, unrelated t
 
 Keep atomic server registration, durable membership and explicit authority revocation separate from physical NPC/player presence.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -53,8 +48,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-multiplayer.trace.md](001-multiplayer.trace.md)
-  - Value: 0W_n3UuFfExgbbjnFJFA4XInZhaMAvVDVybwCYISFJo
+  - Value: ft7JpyKzSXImwDLielhlrxPVwppRRKFV6nlJ7Gtd6LU
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: MiJF8f7PUfqtClpeKM48d5E1GRB_V5ezJLCSwRU2O5w
+  - Value: O-6k7JV-KDCft61oumH5dhWEEnp69kuQ2AcUyMSUta0

@@ -19,11 +19,9 @@
 
 # Station geometry and physical queue order
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Station geometry and physical queue order
 
 - A station is part of a coherent visible floor: two standard door columns, one yellow button directly beside them, physical walls, facade, floors, rooms and support. Nominal free corridor width is three blocks, with an uninterrupted through-line never claimed by queues. Make a larger entrance/landing niche if exit needs space; no noClip or stealth reduction of intended shaft/room space. The PoC 17-block overall tower depth is a reference, not a fixed final template. Preserve the [shared three-lane shaft and approved car geometry](001-1-service-profiles.decision.trace.md); widening the corridor cannot silently take cells from that scope.
@@ -42,9 +40,6 @@ D1 §§10, 13; explicit layout rejection v72 and subsequent V73 NOT_RUN. Station
 
 Every queue change has identity, order, reservation and physical movement consequences. Reserve a place and queue order per trip; cancellation releases that trip’s reservation without permitting duplicate boarding or overbooking. This does not release actual body custody or a safety reservation before physical clearance. The generic business queue stress and admission rules belong to [people](../people/001-people.trace.md).
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -61,8 +56,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-transport.trace.md](001-transport.trace.md)
-  - Value: 9_4Y-7RVl9KPFwPvE71_PyNpWHef25o6FLnKj-f5hi8
+  - Value: -_0Bs2dnppFUwRALKZlCPsF5bQ0Y6E80CFYd6AQOEqU
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: ChylWHMUkD9HVzwDlU06_Kh8wJASPh-y7UWq7BYyRD4
+  - Value: UnAwc4QwYIYI0akOIuoxp_Sv_7nU0a4e6Ggu39a_SFs

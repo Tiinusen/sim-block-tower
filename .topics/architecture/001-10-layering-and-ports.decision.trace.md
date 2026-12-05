@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Module boundaries and dependency fitness
 
 - One NeoForge mod in one server process; modular bounded contexts, not microservices, generic framework, one Gradle project per domain or a GodManager. Logical levels: typed API/domain rules and records, application use cases/sagas, budgeted execution, NeoForge/vanilla ports and read-only views. Keep bootstrap/composition, infrastructure/serialization, assets and tests separately accountable.
@@ -42,9 +42,6 @@ D1 §§21.0a–b,21.9; [single ownership](001-2-domain-ownership.decision.trace.
 
 Check shared boundaries against actual source before changing classes. No new framework, owner or build-module reorganization authorized. Before cross-domain change, update the affected scenario, authoritative owners, bilateral contracts, recovery outcome and relevant acceptance probes. A new forbidden dependency needs architecture review rather than a local hotfix. Existing supported balance/UI changes do not require domain redesign.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -57,8 +54,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
+  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 4eNFdiUMs066r6VfFF-O0Jskf0uPJ-DyBWlmsCkaZVg
+  - Value: --IXqmjwSnReTx9VUEufg1FWg6_0bV4FLV_51tzWh68

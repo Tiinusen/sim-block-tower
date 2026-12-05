@@ -19,11 +19,9 @@
 
 # World permission, competitive options and external interference
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: World permission, competitive options and external interference
 
 - Ordinary block destruction follows actual server protection, gamemode, claims/mods; mod does not make all tower blocks invulnerable or bypass denial. Only actual changed block damage; tower protection against automated mod writes is not blanket ban on player block change. Normal communication and witnessed damage/maintenance/security function even when competitive incidents disabled.
@@ -38,9 +36,6 @@ D1 §20. Preserve explicit separation of actual permission and tower legitimacy.
 
 Separate membership, real permitted damage, incident adjudication and logical persistence. No alternate PvP authority.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -52,8 +47,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-multiplayer.trace.md](001-multiplayer.trace.md)
-  - Value: 0W_n3UuFfExgbbjnFJFA4XInZhaMAvVDVybwCYISFJo
+  - Value: ft7JpyKzSXImwDLielhlrxPVwppRRKFV6nlJ7Gtd6LU
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: zjhZSgjSFT4vWSWZnqOeF803yedoNf0XadAMfhyEEyo
+  - Value: mK1VaOJWsrMTv00m9yrUI_nrzL1xjr2_7g7XugbXVrU

@@ -21,11 +21,9 @@
 
 A VIP visit checks whether the tower provides a good hotel experience. The player should be able to understand the result after the visit, including the actual reasons a guest was dissatisfied.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: VIP visit and durable evaluation
 
 - Eligible distinct VIP person scheduled in shared calendar, actual free suitable suite, credible arrival (parking where relevant), route, elevator, stay and departure. Announce arrival briefly to authorized players; allocated suite highlighted yellow during inspection.
@@ -42,9 +40,6 @@ D1 §19 VIP. [Hotel housekeeping](../services/001-3-hotel-housekeeping.decision.
 
 Durable observable result and physical service chain are separate from animation and historic reference.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -57,8 +52,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-1-prestige.decision.trace.md](001-1-prestige.decision.trace.md)
-  - Value: vvUv83vx74UQrnQfBw5e1A2xJ5-RuMfJK6I54FAXH8Q
+  - Value: 2SfHNnagg3onhCUu7rgzTpzn88nJAGLA9urEgVP8UD4
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 3sEbmsR5Pm8yECBa57SlNrQuC34xV_rC6p-yDstNTqQ
+  - Value: GkrlmKGHgoL7r8AFxj6RlBK3YjRZux-6vvunDDJFwHw

@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Durable operation and physical receipt
 
 Use one durable effect chain for each operation:
@@ -48,9 +48,6 @@ A1.12 §3 and IMPLEMENTATION §§2–3. The later implementation facts refine, b
 
 No false atomicity across storage surfaces, no reentrant state changes from vanilla callbacks, no synthetic receipt or parallel effect engine. For transport group steps, building composition and recovery, use the linked [boundary receipts](001-4-1-boundary-receipts.decision.trace.md), [spatial composition](../construction/001-6-spatial-plan-composition.decision.trace.md) and [ordinary recovery](001-13-ordinary-recovery.decision.trace.md); coverage and independent acceptance remain open. No implication of a second effect chain.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -63,8 +60,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
+  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: m5BV0C1lnhtCu97HrAnM3H2pjdBRAAuQnj39WmKirmc
+  - Value: 9HgJG91KNZUf7rNdjCr2PBsEOQQ2QvcJuM4sEKVCPx0

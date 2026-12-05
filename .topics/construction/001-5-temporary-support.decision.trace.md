@@ -19,11 +19,9 @@
 
 # Temporary shared scaffold support and permanent takeover
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Temporary shared scaffold support and permanent takeover
 
 - B-model from A3 v27–v29: actual grid-aligned temporary Minecraft support blocks, not floating BlockDisplay. Passable/no-collision where explicit support and route controls keep builder safe. Build progressively one at a time at need point, up/down/across missing floors. Retire progressively on safe return only when no builder or planned retreat needs them. Separate shared leases across crews; one completion never strands another.
@@ -38,9 +36,6 @@ D1 §8; historical HISSSCHAKT-SCAFFOLD-KONTRAKT and JT0–JT11; [ZK local eviden
 
 ScaffoldSupportRegistry retains users and retreat constraints; use actual occupancy readback before release. Local regression and native evidence are separate.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -52,8 +47,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: M_xOzYEDlpepoV7G6oR7mcVkmz16vWVqmFLjZYyl0GE
+  - Value: O09fZVDPNRd4VKwz-v4wxxsNHxZJoOudu1ePy6k3ASA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: MZjFwg0tFVxuQrhKctkJS0rE8aS16zp8iwCruMH2gaA
+  - Value: V-AZ82XUZPZhEMd_4b0VzmGtuTquCg8WepKztMywV24

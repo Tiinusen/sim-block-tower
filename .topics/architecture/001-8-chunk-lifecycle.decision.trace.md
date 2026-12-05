@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: One simulation and a guarded physical chunk lifecycle
 
 - Distinguish rendering, safe server block-data presence, actual block/entity ticking, player visibility/participation, forced tickets and readiness of all neighboring cells. HAS_CHUNK, ChunkEvent.Load and EntityJoin are observations, not readiness or receipts. Callbacks enqueue chunkKey/eventType/loadGeneration/serverTick/body identity; no synchronous world reads/moves/loads or reentrant aggregate writes. Later verified server tick reconciles, without stopping the common reducer.
@@ -44,9 +44,6 @@ A1.12 §§5,11,15.3 and D1 §10. Current `ChunkObservationGate`/`NeoForgeCellPor
 
 Separate [person](../people/001-1-identity-and-employment.decision.trace.md) and [passenger custody](../transport/001-3-passenger-custody.decision.trace.md) rules from physical rejoin. Normal loaded recovery belongs to M1.2; full G-U2/G-U3 and parity are M2. No native test repeated merely for new grounding.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -62,8 +59,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
+  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: uNjOSYDhRDAdbSqZYgf51fMebb2GTrTLF1KKKhWr5n0
+  - Value: 4EANFKyAFMHVLdgHBcc4PP6tSHk_1nzFdrgy55mfsCM

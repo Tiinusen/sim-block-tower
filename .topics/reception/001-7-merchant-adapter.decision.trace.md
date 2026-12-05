@@ -19,11 +19,9 @@
 
 # Vanilla merchant interaction recipe
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Vanilla merchant interaction recipe
 
 - Preserve real MerchantScreen, no fake GUI/credit. At right-click suppress duplicate hand interaction and record short-lived player/Villager UUID/tower/role intent. PoC delayed open by two server ticks, not inside interaction event.
@@ -39,9 +37,6 @@ A1.12 §§9.1–9.4 and BEVIS §6. Historical PoC ReceptionTrades.prepareMerchan
 
 Future integration shows actual stable MerchantScreen for a Villager without previous offers, single valid trade with no duplicate credit across logout/rejoin, exact tender and real inventory/transfer. Cashier/merchant activation follows actual [reception commissioning](../tower/001-5-initial-lobby.decision.trace.md); a player exchange is distinct from a [manager service visit](../economy/001-2-manager-cash.decision.trace.md). Reuse main owner and [test discipline](../verification/001-1-test-discipline.decision.trace.md).
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -55,8 +50,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-reception.trace.md](001-reception.trace.md)
-  - Value: PirEwRofDYUdI0d33_o5SsUecMHrlMKC1Z3ELee1DKc
+  - Value: 5FyFp3wxNeVeRznEnSqp8epQZF92oZpCnkh3wGSe22A
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Sq5QnOvlLS2r0i26s4kwRpUnGBE8KYHer9yo-inXbtk
+  - Value: DDXKCxBTAwv28fhKG8axrDwA6m03Vg4d2STvbGl36BU

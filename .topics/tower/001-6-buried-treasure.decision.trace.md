@@ -19,11 +19,9 @@
 
 # Physical buried treasure on new land purchase
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Physical buried treasure on new land purchase
 
 - Each genuinely newly owned ground purchase may yield one durable chance outcome based on new area/standard parcels, not number of clicks. Save result/finding ID once; never reroll old purchase or create on unowned land. Original dialogue-only automatic cash bonus is explicitly rejected.
@@ -38,9 +36,6 @@ D1 §16.5 and historical manual/FAQ references.
 
 Apply durable purchase event and [world effect contract](../architecture/001-4-durable-operation.decision.trace.md); preserve legitimate conflict.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -52,8 +47,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-tower.trace.md](001-tower.trace.md)
-  - Value: XsMxtbfxxulFhxl4kWyqbLnB-P7tp8MTDhbjxzG4j5c
+  - Value: LLoZUbYucMD6w8CT1HuKSI3D2hPBI3oVhrl-rfh3P5Q
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Gy7ZwLiHeG4VDYEvCGAZchlSDYD9OWriRRjWinhYOIM
+  - Value: 347vYkdpbJqdrYXB1RDH2O9SuhJg9YKeHGweUmk574c

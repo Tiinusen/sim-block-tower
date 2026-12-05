@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Global physical resources and occupancy
 
 - Physical exclusivity uses canonical global keys within a world/dimension: `PhysicalCellKey=(serverWorld, dimension, absoluteBlockPos)`, `PhysicalWorkspotKey=(dimension, absolute occupancy volume/sweep time slice)`, `DockVolumeKey=(dimension, canonical shaft/dock/volume identity)`. Do not include TowerId to make one location two resources. TowerId is owner/permission/billing metadata; it may order private data or reports.
@@ -39,9 +39,6 @@ A1.12 §§2.1–2.2, D1 §10 line 403, prior grounding-review (scope clarificati
 
 When bodies or geometry disagree, preserve actual safety fences and relevant blockers. The architecture owns physical exclusivity, not a second passenger-collision policy. The shared policy interpretation remains subject to independent review.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -54,8 +51,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
+  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Wzgbe3HesAbLucq32ovXtLEK4w2oil5Fr1IL6JkTspU
+  - Value: VUiCpTxTeDBUsD-f3xjNV7Y9OeJNmsEoJABmI-6YnJY

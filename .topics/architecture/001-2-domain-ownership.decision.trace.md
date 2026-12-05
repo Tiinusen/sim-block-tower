@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Single domain ownership
 
 One authoritative owner per concept; named design components below describe responsibility rather than an instruction to create another class.
@@ -53,9 +53,6 @@ A1.12 §2 and IMPLEMENTATION §§1–2. The former gives authority design; the l
 
 Keep coordination in existing owners. Domain-specific implementation mapping needs further migration and code checks; no duplicate conceptual owner is authorized. Read affected owner and resource contracts before changes.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -68,8 +65,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
+  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: ZlTH03l1wMjnBH6wflAwog3XSLBD70JKPTTjkU1OihE
+  - Value: XXlOAX0opP88nKzQUwMXEMQlhEneCnelQ-s4Yrk9I-4

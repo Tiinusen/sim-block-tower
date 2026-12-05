@@ -19,11 +19,9 @@
 
 # Cash transfer intent and independent save epochs
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Cash transfer intent and independent save epochs
 
 - Before transfer, reserve exact value and source/destination revisions under a durable CashTransferIntent: transferId, optional lotId, container identities, denomination and amount, actor, ledgerClaimId, phase and evidence chain. A competing operation cannot spend the reserved claim. Same ID and payload replay recorded result; changed payload CONFLICT. Verify source and destination against expected actual change and legal entitlement before spendable balance changes.
@@ -39,9 +37,6 @@ D1 §§21.19,21.23 and A1.12 §§10,12,13.4. Later exclusive rebind decision con
 
 No extra ledger or physical inventory authority; journal and treasury owner must compose with actual carrier observations. Do not claim crash-safe payment from local handler transactions or normal save/reload.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -55,8 +50,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-3-currency-transfer.decision.trace.md](001-3-currency-transfer.decision.trace.md)
-  - Value: Nqss-tS8Dds9sBcL2qxX_ZxTe0Iy9c7aSSd02HWsLxo
+  - Value: 8rBHP5Kiy1D4kNFfXg9ac-nfw4vYZjGSSYZPsCSD7Js
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: AJ_SD-2nRMoWMaP8nrQ-7yRxeKKcODBp1wXtBN4R6Nw
+  - Value: p3OrPEiZqz2pdrKThM2FCwkvfFf54dg8z9OecVmJeao

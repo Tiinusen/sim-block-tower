@@ -19,11 +19,9 @@
 
 # Physical pursuit and intertower handover
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Physical pursuit and intertower handover
 
 - Follow observed fleeing player on actual paths, stairs, lifts, outdoors normal terrain/elevation with vanilla local path, last known target and bounded replan. No omniscient target or intertower teleport shortcut. Same queue and boarding, capacity and stops; may share cabin with target, but lift domain owns safe motion and security cannot arrest or fire during queue/boarding/fare/exit; resume after safe exit. Full cabin can lose trail. This intentionally differs from original exterior emergency-stairs-only guards.
@@ -38,9 +36,6 @@ D1 §17.3c, §20; [transport custody](../transport/001-3-passenger-custody.decis
 
 Shared trip/queue owner, no duplicate pursuit movement. Actual handover and bounded fallback required.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -52,8 +47,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-security.trace.md](001-security.trace.md)
-  - Value: 0vBXp1rf7McHNa0R90wSuuBoCJF2_xp4_-DiILbK2lc
+  - Value: P-PGCqc2TMaHAjSkOUeobXcXyhcl4p2RpPharWQIOEc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: d_ApIn5FST0fcxPjE2ma2qmbPziOnSm0fabSJchJtSk
+  - Value: DycyqOBK6X4yQIqDO3gmpFfu17RjQrJB0IU3zdykJ6E

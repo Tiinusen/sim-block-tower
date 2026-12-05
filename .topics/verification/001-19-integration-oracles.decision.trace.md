@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Integration and fault-injection oracles
 
 - Three distinct layers per domain: pure rules/state machine with deterministic random walks/replay; contract tests for each actual adapter; end-to-end client/dedicated-server scenarios. Include world, inventory, entity, scheduler and concurrent actors. Preserve provenance labels S (owner rule), P (PoC finding), N (API documentation), M (model), R (actual runtime PASS/FAIL/BLOCKED/NOT_RUN).
@@ -41,9 +41,6 @@ D1 §§21.16–21.17,21.22; [test discipline](001-1-test-discipline.decision.tra
 
 Avoid full retest without material change, and do not invent acceptance from schema or test-model validation. Preserve model limitations and native results separately.
 
-## Review Conditions
-
-The [migration acceptance lineage](001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -58,8 +55,8 @@ The [migration acceptance lineage](001-2-migration-acceptance.condition.trace.md
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
+  - Value: pma3jixJ9HJaUhVTwuhn4CfqMuBFLzPsnpH61_YLPpA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: JxWup3jY3ijtdSx_1OTOWSgIhW15f305ztGg_ibYx1k
+  - Value: 4K1Hsg3XKM6tHbXxBP3VXn14cQlXU9OUDizjeL5yecY

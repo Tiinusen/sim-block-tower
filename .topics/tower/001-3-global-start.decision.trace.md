@@ -19,11 +19,9 @@
 
 # Global Start and issued Core lifecycle
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Global Start and issued Core lifecycle
 
 - Autostart On starts the shared simulation when at least one Core allocation exists and **all** issued allocations are validly placed and registered. Issue all planned shovels before confirming the last registration, or use Off while preparing. With Off, registered towers wait for the host's Start action, and their provisional locations remain movable. Consume a shovel only at activation.
@@ -39,9 +37,6 @@ D1 §2 steps 5–8. The technical contract keeps a single allocation and activat
 
 Invalidate old IDs independently of reachability of stale physical items. Do not conflate first Start with later tower activation or create duplicated world effects.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -53,8 +48,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-tower.trace.md](001-tower.trace.md)
-  - Value: XsMxtbfxxulFhxl4kWyqbLnB-P7tp8MTDhbjxzG4j5c
+  - Value: LLoZUbYucMD6w8CT1HuKSI3D2hPBI3oVhrl-rfh3P5Q
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: xHczl9qytArU1UAjYouF95V_4Lt1M4h3HTKoz13qhwM
+  - Value: nRY9QMQcctJAZDNHB7tHd53cbkxKCum9-jx1Qkbu7fI

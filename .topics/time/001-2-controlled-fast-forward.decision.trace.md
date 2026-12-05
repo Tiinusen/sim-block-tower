@@ -19,11 +19,9 @@
 
 # Controlled sleep fast-forward
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Controlled sleep fast-forward
 
 - Beds can request acceleration of the shared Minecraft clock toward morning, even when vanilla would not allow sleep. SimBlockTower's server simulation decides if/how to accelerate, not vanilla `playersSleepingPercentage` or an immediate jump.
@@ -40,9 +38,6 @@ D1 §4 distinguishes confirmed multiplayer and gameplay rules from proposed tech
 
 The [fast-forward eligibility condition](001-2-1-fast-forward-eligibility.condition.trace.md) expresses the actual gate. One tower cannot independently advance the global calendar.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -54,8 +49,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-time.trace.md](001-time.trace.md)
-  - Value: ojB7YiGO2Q7kw62rgslDe0CAxyiYiYEZXlYuh9VXpnU
+  - Value: NvOaqK0ZXL_mWhxzuRrSBrZRDCTwpL0f_RBTYnJE7AE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: AnpwelVWxTnPFnJIGLbH34khL8LrIennwuhAciaLD7w
+  - Value: Aij5ts1x_pvy6WBRIP0vttxYXZwZQ8XeShXYrHtYGuE

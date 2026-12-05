@@ -19,11 +19,9 @@
 
 # Shared Minecraft calendar
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Shared Minecraft calendar
 
 - Follow the ordinary Minecraft day: 24,000 ticks (about 20 real minutes at normal server speed); one game hour is 1,000 ticks (about 50 real seconds). No independent accelerated SimTower clock.
@@ -40,9 +38,6 @@ D1 §4 fixes the gameplay calendar and normal timing assumptions.
 
 Time adjustments are not permission to bypass ordered event processing. The technical clock contract is separately maintained in Architecture.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -55,8 +50,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-time.trace.md](001-time.trace.md)
-  - Value: ojB7YiGO2Q7kw62rgslDe0CAxyiYiYEZXlYuh9VXpnU
+  - Value: NvOaqK0ZXL_mWhxzuRrSBrZRDCTwpL0f_RBTYnJE7AE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 7dxF6LPMr4EVSZZzix0JDpisrHYwM3IaIlnTTdre1Kk
+  - Value: wXLvCkBkG1YAlH_al5j3beV5CPQBuJlWOhVgQhjSea8

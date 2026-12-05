@@ -27,7 +27,7 @@
 ## Provenance
 
 - Known Source: IMPLEMENTATION §§4–5.
-- Preservation Basis: Scoped extraction from the identified historical source ranges; original inputs are retained temporarily during review.
+- Preservation Basis: Scoped extraction from the identified historical source ranges; original inputs remain available in the external historical reserve.
 - Provenance Limits: Reported historical results or baseline code observations, not a new native execution. Numerical checks do not constitute product acceptance.
 
 ## Evidence Material
@@ -45,7 +45,7 @@
 - composed-runtime-scaffold-starvation-counterexample
   - Material: Frozen `DOKUMENTATION/BEVIS-OCH-BESLUT.md`, line 77; original I0.18z historical local verification.
   - Material Kind: Reported historical integration against local API doubles, not a new native run.
-  - Description: The first scaffold support starved when Entity Pre observed a queued driver plan even with inFlight=false; lane.idle was never true at actual need. Earlier manually drained component tests masked that distinction. Preserve the existing FIFO admission with one pending need per builder (max 128), fresh pre-journal reevaluation and no write on stale need; do not add another owner or queue. FS4 must retire at least one support while safeOrigin=false under the controlled external return-platform obstruction, with actual body safe outside, then remove the stimulus. No manufactured body/receipt. Reported composed model: 79 steps, 1722 write calls, 10 original supports, 47 verified carrier steps, zero policy denials. This is separate from the ZC native result, and does not establish full native vertical abort, shared supports or paid construction.
+  - Description: The first scaffold support starved when Entity Pre observed a queued driver plan even with inFlight=false; lane.idle was never true at actual need. Earlier manually drained component tests masked that distinction. Preserve the existing FIFO admission with one pending need per builder (max 128), fresh pre-journal reevaluation and no write on stale need; do not add another owner or queue. FS4 must retire at least one support while safeOrigin=false under the controlled external return-platform obstruction, with actual body safe outside, then remove the stimulus. The earlier I0.18q model's unrestricted retreat reached the fixed endpoint before the first retirement completed; its assertion was not a demonstrated failure of the production mechanism. The later explicit obstruction makes the intended ordering observable, not a rule that every retreat must retire a support before reaching the origin. No manufactured body/receipt. Reported composed model: 79 steps, 1722 write calls, 10 original supports, 47 verified carrier steps, zero policy denials. This is separate from the ZC native result, and does not establish full native vertical abort, shared supports or paid construction.
 
 - historical-payment-and-restoration-oracles
   - Material: [I0.11a/b and I0.16a domain-contract source identities](../../experiments/preserved/source-provenance/source-members.json).
@@ -70,7 +70,7 @@
 
 ## Preservation And Fidelity
 
-- Preservation State: Inherited source observations are preserved in this artifact; original archives are temporary migration review inputs, not repository dependencies.
+- Preservation State: Inherited source observations are preserved in this artifact; original archives are external historical reserve, not repository dependencies.
 - Fidelity Notes: Keep implementation, test scope, normative rules and open gaps separate. Original historical status is not rewritten.
 - Known Losses: Detailed trace, exact fixture setup and full code remain in the original material; no new native experiment here.
 
@@ -93,8 +93,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-construction.trace.md](001-construction.trace.md)
-  - Value: M_xOzYEDlpepoV7G6oR7mcVkmz16vWVqmFLjZYyl0GE
+  - Value: O09fZVDPNRd4VKwz-v4wxxsNHxZJoOudu1ePy6k3ASA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: KmrSTfpF1AnqMIF4AHNXXiaoPCa6FOJDivS_gPdNQBg
+  - Value: tvG2GoGl8pFIg__AC8K1Bf3-x83XEaPP61ZGm-q_ju4

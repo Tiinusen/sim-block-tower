@@ -21,11 +21,9 @@
 
 A parking space or metro station changes how people can actually reach the tower. It is not a decorative unlock token: the entrance, route, capacity and return must work.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Medical, parking, ramps and metro
 
 - Medical Center is actual registered accessible capacity-limited support service for relevant demand (notably offices) and progression, not decorative star key or advanced invented disease engine. Exact need, staff and visible visit profile open.
@@ -46,9 +44,6 @@ D1 §§15.1,16.3; original manual as reference.
 
 Only accepted real connectivity enables relevant capacity and progression. Reuse shared arrival events.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -64,8 +59,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-services.trace.md](001-services.trace.md)
-  - Value: dv6myrygsm9Ahl3nobOQWIAfPvxdQ3Padtkaqc7m-6o
+  - Value: Zgq2X5w1mGfwkubVQyOfcH4FG9adcSnpV6Z3R2SRx08
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: rOCaf2Fhv2wTiXifvdgWLZlhO6p3EUcHt_PVWIW_ky4
+  - Value: PajBco1m_1cZU2rI8CU7n1J5IwJz5aXtcNPrI_xeXAs

@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Bounded native adapter experiment protocol
 
 - Use one disposable instrumented test project when investigating an uncertain API boundary, never a competing production engine. Name the uncertainty, hypothesis, positive/negative oracles, smallest required evidence and stop condition before authoring; prefer a small consolidated batch of independent cases over a new platform. Record exact Minecraft/NeoForge, Java, OS, server/client, other mods, test source and fixture revision. Production must not import diagnostic blocks, Probe Tablet or experiment packages. Use current product source for later real integration rather than porting test-only authority.
@@ -43,9 +43,6 @@ D1 §§21.24,21.27–21.28. Historical approved disposable spike is superseded a
 
 Classify each older R:NOT_RUN against later exact evidence rather than treating the old T1–T5 progression as a new project. Reuse scoped PASS and raw negatives; real unresolved gameplay tradeoffs go to Sigma, not a concealed patch.
 
-## Review Conditions
-
-The [migration acceptance lineage](001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -62,8 +59,8 @@ The [migration acceptance lineage](001-2-migration-acceptance.condition.trace.md
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-verification.trace.md](001-verification.trace.md)
-  - Value: 2_ENtpWXnuzu0lGYQ5BBnHvFxYDSSnj-lq_M0RynLVM
+  - Value: pma3jixJ9HJaUhVTwuhn4CfqMuBFLzPsnpH61_YLPpA
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Die87W3YJFkdOs75XUtj0Yxd9Yusi2twbx7nx0hkpzs
+  - Value: c73rfJxWj0R8tfz9iBTx7AhgnjByZHjkSxBDiG9qwJ8

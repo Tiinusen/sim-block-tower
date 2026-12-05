@@ -25,11 +25,11 @@ One main production source tree and bounded reproducible test package projection
 
 ## Design Direction
 
-Use a clean repository root, `.topics/` for maintained Tiinex semantics, `.vscode/` for shared editor configuration, and `dist/` as the sole disposable generated-output root for builds, test packages and generated working products. The [build boundary](001-1-build-output-boundary.decision.trace.md) records the invariant. The code port and native/JVM build adaptation must be completed and verified after the [migration review gate](../verification/001-2-migration-acceptance.condition.trace.md), without silently changing game behavior.
+Use a clean repository root, `.topics/` for maintained Tiinex semantics, `.vscode/` for shared editor configuration, and `dist/` as the sole disposable generated-output root for builds, test packages and generated working products. The [build boundary](001-1-build-output-boundary.decision.trace.md) owns the repository/build layout; the [delivery order](001-2-dependency-ordered-gates.decision.trace.md) owns milestone scope; the [technical baseline and state lineage](001-3-current-quality.evidence.trace.md) owns observed implementation and acceptance state. Source recovery and retention belong to the [preservation policy](001-7-historical-reference-recovery.decision.trace.md). Read the relevant owner for the question, not every engineering artifact.
 
 ## Maintenance Boundary
 
-Do not create a second source of production truth in a test package. The frozen adoption archive is a local audit source, not an active source tree or committed release build. Preserve evidence selected for durable retention separately from generated output. No automatic remote mutation or publication.
+Do not create a second source of production truth in a test package. The inactive frozen source transfer is an exact recoverable historical baseline, not an active source tree or release build. Historical archives are optional external reserve, not routine development inputs. Preserve evidence selected for durable retention separately from generated output. No automatic remote mutation or publication.
 
 ---
 
@@ -37,8 +37,8 @@ Do not create a second source of production truth in a test package. The frozen 
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: PHpLyJyVqOdgD198q3EzoJ2dRHEiO6QJpSwIBUpNVLY
+  - Value: yp1n1zS95EpgsthqUaiMeERgAGqN6HEQxdh2yTJPcBQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: v-TACm-4ZTebv30SOgk-fyOz64HDJiuSNJ9LOOMOBP8
+  - Value: iMFbzJ9-s4ndKbZGO2q0QxqRGITWEoHGrtyXRdt-7Hk

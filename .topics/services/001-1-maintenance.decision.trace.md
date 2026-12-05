@@ -21,11 +21,9 @@
 
 The maintenance desk funds repairs to the tower’s registered structure and access paths. Repairing a real obstruction is different from changing the player’s approved design.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Budgeted maintenance and damage ownership
 
 - Trade physical gold coins with reception Maintenance villager into separate durable maintenance balance. Ordinary repair and corridor clearing require sufficient funds, safe actual access and visible work when loaded. Among feasible work, corridor passage/valid openings are highest priority, not free. Waiting cause visible. Only registered reception and its entrance arches may be repaired at zero balance by creating negative maintenance debt; subsequent coin deposits offset debt first. One cost per actual action, save/reload persists; price and credit cap open.
@@ -47,9 +45,6 @@ D1 §16. [Resource ownership](../architecture/001-3-physical-resources.decision.
 
 Maintenance and Hotel housekeeping are separate jobs; use actual damage receipts and shared work protocol, no second world writer.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -64,8 +59,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-services.trace.md](001-services.trace.md)
-  - Value: dv6myrygsm9Ahl3nobOQWIAfPvxdQ3Padtkaqc7m-6o
+  - Value: Zgq2X5w1mGfwkubVQyOfcH4FG9adcSnpV6Z3R2SRx08
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: pPl1UBWPu4f5DP5zH56cRa8pCm-PsA7jSIZ3-Q2xFLs
+  - Value: DHCcXYm5k9LdFx1tH3s9VIzaKhQe2n27aLnWcjv3syo

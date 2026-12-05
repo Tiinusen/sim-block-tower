@@ -19,11 +19,9 @@
 
 # Reception stations and administration
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Reception stations and administration
 
 - Provide three staffed stations: leasing/keys, cashier/trade, and maintenance/service. PoC job labels are not binding.
@@ -40,9 +38,6 @@ D1 §3.1 fixes the station responsibilities and explicitly limits the printer re
 
 Avoid creating extra authorities or rights from UI affordances. The [telephony rules](001-3-telephone-exchange.decision.trace.md), [key rules](001-4-key-interaction.decision.trace.md) and later security/economy artifacts own their behavior.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -54,8 +49,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-reception.trace.md](001-reception.trace.md)
-  - Value: PirEwRofDYUdI0d33_o5SsUecMHrlMKC1Z3ELee1DKc
+  - Value: 5FyFp3wxNeVeRznEnSqp8epQZF92oZpCnkh3wGSe22A
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: GYlv6Ji2gX7wU7k2gq3QXns60N7ABs0LVlOTA81iMgw
+  - Value: -i15NgSWnGsU1X4iEp3UKWjUy5ALIZF-d2LhpneaDL0

@@ -21,11 +21,9 @@
 
 A key and a contract belong to a person and room, even while that person is travelling. Moving a household or business must preserve its identity and settle the old agreement before the new room becomes active.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: New tenure, direct relocation and actual operation
 
 - A completed income room may remain vacant. Reception key issue registers contract, but opens only when responsible individual actually arrives, including manually built room. Explicit self-activating service exceptions such as security and waste; no general self-activation. Manager arrival starts ordinary business schedule; each employee has own shift; understaffing reduces capacity. Manager death immediately stops operation, others become unemployed, visitors leave; legitimate new manager/key/arrival needed.
@@ -45,9 +43,6 @@ D1 §14. [Reception key interaction](../reception/001-4-key-interaction.decision
 
 Durable case and economic business keys prevent duplicate effects. Distinguish responsibility transfer from physical arrival and separate full Condo refund on Disable from price difference on voluntary direct move.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -60,8 +55,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-rooms.trace.md](001-rooms.trace.md)
-  - Value: 4lzLYCnquB9SuwRkQd_9REvowxH9upT7FWAXcFy9164
+  - Value: pHdgrFuihDoUFwM9iyZwDcnootIP2fI32ITdPwEZbUE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: FPn92xWTb0QyuI4qgTGGWbfIAB9uLRRGlhhU_5ghOVM
+  - Value: _2axyJ2FFk4EyPVQEkDbNkehHIC5jVHJT75vU1vcChA

@@ -21,11 +21,9 @@
 
 A room is not operational simply because its planned blocks exist. Commissioning verifies that the room can actually perform its function, including access and external dependencies.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Room commissioning and materialization
 
 - The [versioned room definition](001-4-room-definition.decision.trace.md) supplies the required functional shape and service/route dependencies, not a physical receipt. RoomVolumeReadback.Profile describes section, actual support, air, service, door and route observations and state groups. Require fresh complete observations and canonical bindings; one proof cell or plan fingerprint insufficient. RoomInputBook owns reviewed profiles and latest input/guard. Recipe/Bindings/Digest preserve generation, review/bind/suspend and same-session baseline. Trusted office composition with explicit installation has no legacy fallback; atomic create/commission/bind, no invented facts. Inbox orders original due work, no retroactive income.
@@ -56,9 +54,6 @@ IMPLEMENTATION §4; [offscreen certification](../architecture/001-9-offscreen-ce
 
 Keep the shared materialization path and distinguish diagnostic certification from product activation; no new room owner or speculative income.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -76,8 +71,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-rooms.trace.md](001-rooms.trace.md)
-  - Value: 4lzLYCnquB9SuwRkQd_9REvowxH9upT7FWAXcFy9164
+  - Value: pHdgrFuihDoUFwM9iyZwDcnootIP2fI32ITdPwEZbUE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: sWt6NJPZBOF99DPVMBgXpHVYHf_hvBpSA0asU7KYJAo
+  - Value: IID8WyQPf6pTbF8dbeKimYhLdPbzGg_FPT0eBTIV-7k

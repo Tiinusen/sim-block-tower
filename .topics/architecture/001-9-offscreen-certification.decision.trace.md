@@ -23,7 +23,7 @@ A tower should keep developing while nobody is nearby. That does not mean an abs
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Logical completion certificates and distinct physical receipts
 
 - Selected static method separates ManagedRegionCertificate (revocable revision-bound domain mandate), OperationalCommissionReceipt and WorldEffectReceipt for same underlying Plan/OperationId. A certificate is not an observed block or body. Must specify global owner/cells including protected AIR, blockentities/service points, routes/support, prior actual snapshot/known inputs, correct plan/claim, legitimate purchase/material/work schedule, control of permitted mutation paths, rejoin boundary, body/dynamic vanilla/visibility policy. Unknown or partially loaded dependencies → ineligible, not guessed permission.
@@ -43,9 +43,6 @@ A1.12 §§11.9,13.2–13.3,15.1. Static A1.11 method PASS_SCOPED; newer K3 evide
 
 M2 owns representative closure proof. M1 must not activate unsupported offscreen effects or design a second logic path. Existing proof must be reused and negative observations remain applicable.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -60,8 +57,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
+  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: lT-S5Mp8q6CMwM-TCPV56i9TalERqttqqSXyiDycZTE
+  - Value: GzydzsGLPERwy9cAy4rEeAPRUZYAcpRxzt6llR0-aa4

@@ -21,11 +21,9 @@
 
 An alert tells the tower that something needs attention. A response remains unfinished until the actual danger or its consequence is resolved; sending a worker is not the same as solving the incident.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Incident response, force and evacuation boundaries
 
 - Arrest first for passive suspects and unauthorized release attempts, trespass or cash theft. No weapons solely because of alert, missed evacuation or old damage. In-game lethal response restricted to current violence or active sabotage, including attacks on NPC/guard, active registered destruction or violent escape from cell. Actual server/world rules apply. Cash theft gives normal physical currency, no automatic seizure or gunfire. No cell → warning/physical removal and persistent case. Recovery of physical currency requires a legitimate item transfer or actual drop, not confiscation by modifying inventory. Distinctive guard equipment is presentation; vanilla bow is an approved fallback if a custom in-game weapon is disproportionate. Use Minecraft’s actual line-of-sight and collision rules; no attacks through cover or omniscient targeting. Suspect expiry, stamina and any consequences after death remain open.
@@ -45,9 +43,6 @@ D1 §§17.2,17.4,17.6–17.8. [Reception alerts](../reception/001-6-alert-contro
 
 No fictional payment or blocked evacuation. Keep rescue and arrest/case outcomes distinct.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -63,8 +58,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-security.trace.md](001-security.trace.md)
-  - Value: 0vBXp1rf7McHNa0R90wSuuBoCJF2_xp4_-DiILbK2lc
+  - Value: P-PGCqc2TMaHAjSkOUeobXcXyhcl4p2RpPharWQIOEc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 1WbXqfak6-2DwXqKpetEptRAx4aDCex44sWwzY2w5vk
+  - Value: fcZmQi6OmT5jzHaAOgdQPxLz2LrqKrNaeuDzJdWRojs

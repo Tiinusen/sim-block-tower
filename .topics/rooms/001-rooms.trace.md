@@ -25,7 +25,7 @@ A room has stable identity, type and approved design revision independent of con
 
 ## Design Direction
 
-Room function and design lifecycle own validation. Lease/key and money domains own contractual transitions and settlements. Room catalog, per-type service functions and maintenance will extend this branch or their own natural subjects; do not infer them from these shared rules alone.
+Room function and design lifecycle own validation. Lease/key and money domains own contractual transitions and settlements. [Room definitions](001-4-room-definition.decision.trace.md) own the shared catalogue and rule profile; [commercial visit profiles](001-7-commercial-visit-profiles.decision.trace.md) own their distinct demand and visit consequences. [Services](../services/001-services.trace.md) owns service-specific mechanisms; do not infer them from shared room eligibility alone.
 
 ---
 
@@ -33,8 +33,8 @@ Room function and design lifecycle own validation. Lease/key and money domains o
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: PHpLyJyVqOdgD198q3EzoJ2dRHEiO6QJpSwIBUpNVLY
+  - Value: yp1n1zS95EpgsthqUaiMeERgAGqN6HEQxdh2yTJPcBQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 4lzLYCnquB9SuwRkQd_9REvowxH9upT7FWAXcFy9164
+  - Value: pHdgrFuihDoUFwM9iyZwDcnootIP2fI32ITdPwEZbUE

@@ -19,11 +19,9 @@
 
 # Admin Tool and foundation probe
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Admin Tool and foundation probe
 
 - Server preparation and game start use one physical, server-wide Admin Tool, distinct from the tower administration menu in the reception computer. The host should normally need only this item, not memorize mod commands.
@@ -39,9 +37,6 @@ D1 §2, including the owner clarification dated 2026-12-01, defines this setup a
 
 Do not make the shovel or client GUI an authority for Start, placement, membership or creation. Exact UI, server-permission handling and final naming remain design details.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -53,8 +48,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-tower.trace.md](001-tower.trace.md)
-  - Value: XsMxtbfxxulFhxl4kWyqbLnB-P7tp8MTDhbjxzG4j5c
+  - Value: LLoZUbYucMD6w8CT1HuKSI3D2hPBI3oVhrl-rfh3P5Q
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: xaJxFbiEOfXR4LBdpiQpt5jTo8Oq45u2LrlLd75bBow
+  - Value: wa40xPgeEwJfinDE_8YVab0aCfunZusBPQdUuxc7qb8

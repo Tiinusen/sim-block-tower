@@ -19,11 +19,9 @@
 
 # Shared telephone exchange
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Shared telephone exchange
 
 - Right-click a free phone to choose the recipient tower and type a private message, independent of competitive/PvP mode. Ordinary messages ring for one Minecraft game hour from sending, even if the sender leaves. Unanswered messages disappear without automatic missed-call notices.
@@ -40,9 +38,6 @@ D1 §3.2 distinguishes player messaging, incident notifications and arrest calls
 
 The calendar defines time; incident state and custody remain independent of phone delivery or answering. Exact non-final ring times remain explicitly open.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -54,8 +49,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-reception.trace.md](001-reception.trace.md)
-  - Value: PirEwRofDYUdI0d33_o5SsUecMHrlMKC1Z3ELee1DKc
+  - Value: 5FyFp3wxNeVeRznEnSqp8epQZF92oZpCnkh3wGSe22A
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: RLcQCyD3WH8mkbrVzLm3BLJ3xSFstV6DSafR8kZ2aEQ
+  - Value: 5GP9xLYunrdH0AJBdVI4f48kUxKMbivbbb5nGlG046g

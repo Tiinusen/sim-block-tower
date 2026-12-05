@@ -19,11 +19,9 @@
 
 # Room type, design, classification and custom rooms
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Room type, design, classification and custom rooms
 
 - Room type describes function; design describes geometry/furnishings. Classify both marker-purchased and hand-built rooms by size, item category/count, doors, stations, staff position, actual NPC access and queues. Type may permit free/partially locked/fully locked layout (e.g. Cinema animation). Imported designs obey normal protection rules. Allowed variant can be saved and selected from conditional menu; good variants may become defaults without changing type semantics. Custom Room is a separate freely furnished nonbusiness category, not custom Office design; Maintenance normally leaves its contents but may maintain registered shell/openings.
@@ -38,9 +36,6 @@ D1 §9; [design tools](../construction/001-2-design-tools.decision.trace.md).
 
 Room commission requires genuine function and access, not visual match alone. Use [offscreen certification](../architecture/001-9-offscreen-certification.decision.trace.md) only within qualified profile acceptance.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -52,8 +47,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-rooms.trace.md](001-rooms.trace.md)
-  - Value: 4lzLYCnquB9SuwRkQd_9REvowxH9upT7FWAXcFy9164
+  - Value: pHdgrFuihDoUFwM9iyZwDcnootIP2fI32ITdPwEZbUE
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: w_4IfO-k2C8Q5MD1C329v1VOKqP5FawNmES1Xo5nQXw
+  - Value: jpA3Bphx7cNiOWHyT7HRB1kDKV0IJzMNP7oEtdXU_C4

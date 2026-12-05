@@ -19,11 +19,9 @@
 
 # Arrest-based compensation and durable debt
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Arrest-based compensation and durable debt
 
 - Compensation claim arises ONLY at completed actual arrest, not act, suspicion or witness alert. Undetected never-arrested offender has no compensation claim. Calculate once actual verified attributable loss to affected tower from identified acts; no flat fine or double charge. Add new unpaid amount to prior debt to same tower, zero proven loss adds zero. Cell HUD shows total; zero-debt bail UX open.
@@ -38,9 +36,6 @@ D1 §§18.2,18.4. Physical transfer follows same currency and treasury protocol,
 
 Security owns arrest and release; Economy owns debt. Preserve evidence and unresolved causal attribution rather than manufacture compensation.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -54,8 +49,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-economy.trace.md](001-economy.trace.md)
-  - Value: _-4sUlTScGSw5LO_LeBWtVVtX3ToKj7IKScNRUG872w
+  - Value: j-JjXXYZlQ7awEHfjvM0-om_XAZSM1eFVwWbD10fS1g
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 9SNe11iNqHQe3IN1z2E-05exFFOVcQ7gOizLbdcmUgc
+  - Value: CEpZOY3A0AQwu7YaKo8rVrROlXxah5obfHfxSK5hlnE

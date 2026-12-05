@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Durable commands, facts and lifecycle identity
 
 - Commands return Accepted, Rejected(reason), Pending(reason), or already recorded terminal result. Authenticate actor/tower/authority, rule-profile/schema version, causal ID and time domain before each irreversible decision; stale quotes/menus reject or reprice. Check monotonically increasing resource revision at commit, not just at menu opening; concurrent accepted commands must be equivalent to a clear serialization. Repeating the same operation ID with the same canonical payload returns the recorded outcome; reuse with a different payload is a conflict and must be rejected. Distinct subcases have distinct idempotent IDs; correlationId connects the chain. Accepted or committed domain decision is not a physical receipt; effects have distinct outbox IDs.
@@ -42,9 +42,6 @@ D1 §§21.0g,21.1a,21.11; common identifiers and state names preserve cross-doma
 
 Keep stable IDs across retry, recovery and migration. Explicit event/version/identity boundaries remain relevant even if current source uses different class or field names.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -58,8 +55,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-architecture.trace.md](001-architecture.trace.md)
-  - Value: jOedJA1ULkhtiMMiYooDUTIRtLeOu242d1VdwOMChtE
+  - Value: yYLE6U4VlLMniWItWPEqV_OI6qQGHjwZkFR8M4A1WDc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: bXv2t3zsly2o9s0AUtNtsvIuRBmc6ZxQoDhTc9EzGuY
+  - Value: dEoJdj88aZRAFiYHPvdSFl_44DuJ5WF4wlekIQpgFj0

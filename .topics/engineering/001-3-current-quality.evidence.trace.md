@@ -27,7 +27,7 @@
 ## Provenance
 
 - Known Source: IMPLEMENTATION §7 and performance section.
-- Preservation Basis: Scoped extraction from the identified historical source ranges; original inputs are retained temporarily during review.
+- Preservation Basis: Scoped extraction from the identified historical source ranges; original inputs remain available in the external historical reserve.
 - Provenance Limits: Reported historical results or baseline code observations, not a new native execution. Numerical checks do not constitute product acceptance.
 
 ## Evidence Material
@@ -36,11 +36,11 @@
   - Material: `I0.18zk` historical baseline (provenance only).
   - Material Kind: Source-bound technical evidence and limitations.
   - Description: Scope and observations follow.
+    - Adoption baseline: I0.18zk last delivered complete source, approved technical takeover (not migration acceptance), M1.1 accepted within its verified scope; M1.2 open. ZJ native mixed STANDARD 20 NPC + one player and original blocked operation resumed; ZK scheduler and shared-floor takeover local-only. No pending manual test or later production code change reported. Open M1.2 includes simultaneous distinct players, representative between-floor exchange, ordinary recovery/reconnect, profile compatibility and native ZK cadence/shared supports. Subsequent qualified status belongs in a successor in this engineering lineage, not edits to stable Project and unrelated Decisions. Structural qualification and migration audit are separate from implementation evidence. No actual implementation is authorized by this historical state.
     - MaintenanceBudget, RepairBook, HazardBook, SecurityIncidents, SearchPassBook bounded active indices and current discovery/removal/repair/search/custody proof. No retroactive removal after actual vanilla deadline. Actual maintenance travel/mandate, incident producers, alarm/evacuation/arrest/escort/cell/bail and full coverage still open. ProgressionBook has a versioned rule profile and logical VIP inputs; shared evaluation is absent, and no final balance, unlock or finale is inferred. See [progression](../progression/001-progression.trace.md) for product rules.
     - TD01/02 bounded JVM selectors/index; real load and dirty-input/fairness profiling open. TD03a–c pending index/idempotence/headless checkpoint; full semantic retention/live recovery, disk faults and pruning open. TD04 explicit manifest-prefix migration/checkpoint/lost ACK, no downgrade. X gates report 93 core classes, 9940 dependency rows, 11819 lines and 2909 bodies, heuristic max16; hotspots LiftFleet433, HotelBook392, SimulationDriver334, ServiceVisits287, OfficeBook280. Metrics not quality proof, full suite not rerun at X. TD06 one current codebase and consolidated docs/indexes; I0.18k consolidation retained; scoped T, ZB and ZC native evidence and X local verification archived. TESTER was empty with no outstanding manual run. Migration preserves technical knowledge and test-only sources separately from the deferred main-mod consolidation.
     - TD08–11 actual build/payment/blueprint/crew/restore and room/chunk parity open; TD12/13 transport/body/arrival/death/FIFO/dockrelease/parking/metro; TD14 physical cash/custody/debit/trade and service evaluation; TD15–17 physical incident/work producers/recovery/evaluation/autonomy; TD18 unrestricted autonomous gameplay/Chaos Monkey open. Current scoped PASS must not erase these boundaries. [Current native transport](../transport/001-8-current-native-transport.evidence.trace.md), [current construction](../construction/001-8-current-construction.evidence.trace.md), [key custody](../reception/001-8-current-key-custody.evidence.trace.md), [service implementation](../rooms/001-6-current-service-implementation.evidence.trace.md), and [ZK candidates](../verification/001-4-zk-local-candidates.evidence.trace.md) delimit actual implementation evidence. These are not competing normative owners.
     - Transport cadence and mechanisms are maintained in [loaded native cadence history](../transport/001-10-native-cadence-history.evidence.trace.md); preserve the human jitter observation and distinguish native from model evidence. Do not optimize by removing durability or physical guarantees.
-    - Adoption baseline: I0.18zk last delivered complete source, approved technical takeover (not migration acceptance), M1.1 accepted within its verified scope; M1.2 open. ZJ native mixed STANDARD 20 NPC + one player and original blocked operation resumed; ZK scheduler and shared-floor takeover local-only. No pending manual test or later production code change reported. Open M1.2 includes simultaneous distinct players, representative between-floor exchange, ordinary recovery/reconnect, profile compatibility and native ZK cadence/shared supports. Subsequent qualified status belongs in a successor in this engineering lineage, not edits to stable Project and unrelated Decisions. Migration checked hypothetical successor authoring in a disposable copy using Tiinex Tooling, preserving all 146 prior artifact bytes. After repairing a carried Project→Construction→Project Parent cycle, the independent local guard verified all 146 seals, 144 relations and exactly two roots (Project and Workspace); no product body changed during the ancestry repair. The official `project-lineage-operative-state` projection was exercised on the disposable 147-record tree: without supplied qualified currentness facts all 147 remain unresolved; two explicitly hypothetical facts project only the previous status as superseded and the successor as current (145 unrelated records unresolved); contradictory qualified fixture facts make the previous status unresolved again. Topology does not imply currentness. The fixture and its invented facts are not part of the production tree or authority. This demonstrates projection and structural feasibility, not actual independent approval, milestone transition, lifecycle closure, or destructive eligibility. No actual implementation is authorized by this historical state.
 
 - historical-regression-transcripts
   - Material: [42 exact historical Foundation reports](../../experiments/preserved/foundation-regression/evidence/regression-transcripts.json).
@@ -82,7 +82,7 @@
 
 ## Preservation And Fidelity
 
-- Preservation State: Inherited source observations and exact selected test sources are preserved: [56 I0.18zk foundation regression files](../../experiments/preserved/foundation-regression/retained-test-source-manifest.json) and [three native FND probe files](../../experiments/preserved/foundation-native-probe/retained-test-source-manifest.json). They depend on production contracts not yet migrated; no full foundation or native build claim. Original archives are temporary migration review inputs, not repository dependencies.
+- Preservation State: Inherited source observations and exact selected test sources are preserved: [56 I0.18zk foundation regression files](../../experiments/preserved/foundation-regression/retained-test-source-manifest.json) and [three native FND probe files](../../experiments/preserved/foundation-native-probe/retained-test-source-manifest.json). They depend on production contracts not yet migrated; no full foundation or native build claim. Original archives are external historical reserve, not repository dependencies.
 - Fidelity Notes: Keep implementation, test scope, normative rules and open gaps separate. Original historical status is not rewritten.
 - Known Losses: Detailed trace, exact fixture setup and full code remain in the original material; no new native experiment here.
 
@@ -103,8 +103,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-engineering.trace.md](001-engineering.trace.md)
-  - Value: v-TACm-4ZTebv30SOgk-fyOz64HDJiuSNJ9LOOMOBP8
+  - Value: iMFbzJ9-s4ndKbZGO2q0QxqRGITWEoHGrtyXRdt-7Hk
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: vzBvQDzrfb3KlqNeJZu6WqxkXqkR4-C7Jf3kpRXwGUk
+  - Value: H2qb5oysKPj0zI-9aJZlbcNf_wm94vTIbuMgOAhQz8c

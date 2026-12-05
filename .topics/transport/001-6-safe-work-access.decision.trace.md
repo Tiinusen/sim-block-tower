@@ -21,11 +21,9 @@
 
 When a shaft needs repairs, passengers need a safe way out and builders need a safe place to work. A shaft cannot be available for traffic just because one block has been repaired.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Safe transport maintenance and builder access
 
 - Registered moving bearing car blocks can be protected while system-owned. Real station buttons, doors, fixed shaft walls remain destructible. Missing button stops its call, missing door stops station, damaged shaft blocks dependent traffic. Never send occupied cars into unsafe volume or leave riders unsupported. No general auto-respawn; maintenance has budget, actual repairer and revision/lease proof. Real player/world edits are primary damage source; random wear not implicitly included.
@@ -47,9 +45,6 @@ D1 §§8,10–10.1 and §6.3. A1.12 defines general resource and operation disci
 
 Safety fences and lease ownership must survive missing body or timeout until actual release can be proven; related [architecture](../architecture/001-3-physical-resources.decision.trace.md).
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -65,8 +60,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-transport.trace.md](001-transport.trace.md)
-  - Value: 9_4Y-7RVl9KPFwPvE71_PyNpWHef25o6FLnKj-f5hi8
+  - Value: -_0Bs2dnppFUwRALKZlCPsF5bQ0Y6E80CFYd6AQOEqU
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 5H8NzbqpJvrSsa5t4jndjBsHX-tE-eHM7iBPpFWMvVg
+  - Value: lvP5_sDQmnbFVcjQ2XG_14LcaqcEldBrOdRWVpDscgA

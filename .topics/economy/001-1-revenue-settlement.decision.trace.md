@@ -19,11 +19,9 @@
 
 # Revenue events, ownership and contract settlement
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Revenue events, ownership and contract settlement
 
 - Every tower has own finances/currency, inspectable reception computer statement. Stable event ID, category, owner, due time, source/cause, exact value, paid/unpaid part and materialization state. Expectation, completed service, contractual due, physical settlement and debt distinct; no generic tick-income. Building material/labor/demolition/start fee and reuse transparent, no double debit/refund or free order switching.
@@ -42,9 +40,6 @@ D1 §§18,18.4–18.5; D1 §14 supplies tenure. Historical PoC PAPER rent envelo
 
 Use Economy owner and actual qualified receipts; [cash transport](001-2-manager-cash.decision.trace.md) defines liquidity. Exact balance/prices and collection profiles remain open.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -60,8 +55,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-economy.trace.md](001-economy.trace.md)
-  - Value: _-4sUlTScGSw5LO_LeBWtVVtX3ToKj7IKScNRUG872w
+  - Value: j-JjXXYZlQ7awEHfjvM0-om_XAZSM1eFVwWbD10fS1g
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 8WQa23s-cE5CC9VI1AtSH2fNCK3ByWUoyGwHxJjiQ_M
+  - Value: 78mraxVHUeHDoBLrMmszFF5JrASpCV5Ydge-KX8QBTQ

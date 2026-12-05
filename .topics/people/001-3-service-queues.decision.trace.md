@@ -21,11 +21,9 @@
 
 A visitor comes to the tower to do something, not to occupy a decorative queue. The service must actually have enough staff and time to help that visitor. A failed visit is a real outcome, even when it produces no income.
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Visits, queues, staffing capacity and stress
 
 - Generate natural demand waves from opening hours, attractiveness, show schedules and arrival routes; not prewritten queue events. Each planned visit has traceable person and outcome. Arrival/service not guaranteed; may wait, be late, meet full room, choose to leave. Log revenue only for completed service, not anonymous demand.
@@ -44,9 +42,6 @@ D1 §13. The room-specific opening/station rules and economics are separate from
 
 Offscreen visits may complete logically under the same time and capacity rules, subject to [qualified room certification](../architecture/001-9-offscreen-certification.decision.trace.md). In loaded, observed space the visible person must continue an actual journey without conspicuous disappearance or teleportation. Do not infer physical arrival from demand generation. The exact older PoC serpentine algorithm was not source-qualified by D1.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -60,8 +55,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-people.trace.md](001-people.trace.md)
-  - Value: Dn_ysj7fsJT7naaUatKo9SGLrVHb_WvhGOB41QeLbeM
+  - Value: xLSucg--kli1w6EN1qrpi_65A8NtIkM97rgsWAOsKXQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: hTOtbKoW4D5gonOUlaRJQ9oNC1zndk7yfMoWEzLqx6g
+  - Value: n3koZLhKgi3DP4PusWYIvTmXzO-VrSNuVFrpf3wdVDk

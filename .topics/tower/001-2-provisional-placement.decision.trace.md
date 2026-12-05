@@ -19,11 +19,9 @@
 
 # Provisional Core placement
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Provisional Core placement
 
 - Right-click a valid block cell using the shovel. Replace the hit block at exactly that coordinate with the Core marker and open deployment/name confirmation immediately; no separate place-and-click sequence.
@@ -39,9 +37,6 @@ D1 §2 steps 3–4. A1.12 §3 further specifies the server-authenticated placeme
 
 The related [technical Core placement contract](../architecture/001-5-core-placement.decision.trace.md) owns exact world-cell and revision mechanics. Open details include naming/handling simultaneous provisional moves by multiple players and administrative recovery after activation.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -53,8 +48,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-tower.trace.md](001-tower.trace.md)
-  - Value: XsMxtbfxxulFhxl4kWyqbLnB-P7tp8MTDhbjxzG4j5c
+  - Value: LLoZUbYucMD6w8CT1HuKSI3D2hPBI3oVhrl-rfh3P5Q
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 930Ofa5U6sWbCXc_XsFQ-BhT0pgoeo1v_PBhZbXQZ9M
+  - Value: Zsrm0ofsMNMWoGMYfrx3p27KQpKDIKzcdN8GVXUH0Iw

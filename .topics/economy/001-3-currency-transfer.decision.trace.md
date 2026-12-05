@@ -19,11 +19,9 @@
 
 # Physical currency, free possession and registered chest transfers
 
-This records the inherited operative design, not a new game-design decision or a claim that the behavior is implemented.
-
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Physical currency, free possession and registered chest transfers
 
 - Preserve actual PoC physical gold coin 1,000 and note 100,000, common chest, ordinary player inventory and cash exchange. No new exchange rate, no duplicate ledger/item spendability. Remainder 1–999 is marked NONSPENDABLE local claim until legitimately aggregated into representable denomination; no rounding/free credit or fabricated small coin. Test 999+1, 1999+1, 100000 note, full chest/empty inventory, double click and reload during exchange. Historical 200000 starter amount not new final budget. PoC CoinTender/physical assets and cash sounds may be reused with current authority, not a second balance.
@@ -39,9 +37,6 @@ D1 §§18,18.5–18.6; A1.12 §§5E,9.3,10.1–10.7. Older chest adapter hypothe
 
 Cash event, transfer and incident IDs remain distinct. Existing historical source is UX/reuse evidence, not proof of actual production currency. Private chests and buried treasure are outside this automatic alarm boundary. No general inventory surveillance or global block immunity.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -57,8 +52,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-economy.trace.md](001-economy.trace.md)
-  - Value: _-4sUlTScGSw5LO_LeBWtVVtX3ToKj7IKScNRUG872w
+  - Value: j-JjXXYZlQ7awEHfjvM0-om_XAZSM1eFVwWbD10fS1g
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Nqss-tS8Dds9sBcL2qxX_ZxTe0Iy9c7aSSd02HWsLxo
+  - Value: 8rBHP5Kiy1D4kNFfXg9ac-nfw4vYZjGSSYZPsCSD7Js

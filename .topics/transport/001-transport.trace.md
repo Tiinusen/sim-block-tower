@@ -29,7 +29,7 @@ Transport is a shared physical service for people, players, workers and security
 
 ## Maintenance Boundary
 
-D1 §10 governs the inherited product behavior. A3 and PoC versions are historical recipes and scoped observations, not the current production owner or universal evidence. Preserve the unresolved distinction between the older prototype player collision exclusion and the explicit later multiplayer requirement. Do not equate complete profile catalog with the M1.2 common-port gate.
+The transport Decisions own the candidate product behavior. In particular, Passenger custody owns the phase-aware body policy; older prototype collision restrictions are not a competing rule. A3 and PoC versions are historical recipes and scoped observations, not universal evidence. Implementation limitations and unresolved physical questions belong to transport Evidence and the applicable acceptance Conditions.
 
 ---
 
@@ -37,8 +37,8 @@ D1 §10 governs the inherited product behavior. A3 and PoC versions are historic
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-sim-block-tower.project.trace.md](../001-sim-block-tower.project.trace.md)
-  - Value: PHpLyJyVqOdgD198q3EzoJ2dRHEiO6QJpSwIBUpNVLY
+  - Value: yp1n1zS95EpgsthqUaiMeERgAGqN6HEQxdh2yTJPcBQ
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 9_4Y-7RVl9KPFwPvE71_PyNpWHef25o6FLnKj-f5hi8
+  - Value: -_0Bs2dnppFUwRALKZlCPsF5bQ0Y6E80CFYd6AQOEqU

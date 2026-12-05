@@ -23,7 +23,7 @@ This records the inherited operative design, not a new game-design decision or a
 
 ## Decision
 
-- State: inherited rule; applicability governed by the shared migration acceptance lineage
+- State: inherited rule
 - Subject: Wait-for dependencies and safe progress
 
 - Distinguish permanent logical claims, short next-step leases and physical safety fences. See [physical resources](001-3-physical-resources.decision.trace.md). Never acquire short resources while awaiting another domain, client packet, disk or chunk I/O. Vanilla callbacks observe only; defer observations with source revision and origin operation to avoid reentry. All-or-none next-step acquisition, bounded retries, no synchronous cross-domain join.
@@ -39,9 +39,6 @@ A1.3/19 and A1.4/24, D1 §§21.1,21.13–14. [Recovery](001-13-ordinary-recovery
 
 No second scheduler or owner merely to represent wait graph. Read actual coordinator indexes and observable progress before closing recovery gate.
 
-## Review Conditions
-
-The [migration acceptance lineage](../verification/001-2-migration-acceptance.condition.trace.md) governs adoption; implementation and product acceptance require separate evidence.
 
 ## References
 
@@ -56,8 +53,8 @@ The [migration acceptance lineage](../verification/001-2-migration-acceptance.co
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-13-ordinary-recovery.decision.trace.md](001-13-ordinary-recovery.decision.trace.md)
-  - Value: JhiGY_py0Zf_hIHsortaT9d-64UN7VuMRwamsnMvYsA
+  - Value: kfgN4gAEl_EVgyHovFPbZqCnz9_af3Pvq18G7eHP1c0
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: CWFi_yNoSgsTkigdpSAWPdI0cLdVW6zYql4bbnlrG8M
+  - Value: k__gVQC63vf_sVN9OhMcnPZ22v_wEyE75wjVqwlmuy4
