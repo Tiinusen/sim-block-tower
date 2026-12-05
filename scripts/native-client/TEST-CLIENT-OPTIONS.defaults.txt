@@ -1,0 +1,7 @@
+# Applied only in this disposable NeoForge test client's k3-work/run/options.txt.
+# Do not copy to your normal .minecraft folder.
+onboardAccessibility:false
+narrator:0
+narratorHotkey:false
+soundCategory_music:0.0
+fullscreen:true

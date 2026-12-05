@@ -1,9 +1,17 @@
 {
   "files.encoding": "utf8",
   "files.insertFinalNewline": true,
-  "files.exclude": { "**/.tiinex": true, "**/dist": true },
-  "search.exclude": { "**/dist": true, "**/.tiinex": true, "**/build": true, "**/.gradle": true },
+  "files.exclude": {
+    "**/.tiinex": true
+  },
+  "search.exclude": {
+    "**/dist": true,
+    "**/.tiinex": true,
+    "**/build": true,
+    "**/.gradle": true
+  },
   "java.autobuild.enabled": false,
   "java.project.outputPath": "dist/main/ide/classes",
-  "java.import.gradle.enabled": false
+  "java.import.gradle.enabled": false,
+  "explorer.excludeGitIgnore": false
 }

@@ -1,0 +1,31 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+group = 'com.simblocktower'
+version = '0.0.1-activation'
+base { archivesName = 'simblocktower' }
+layout.buildDirectory.set(layout.projectDirectory.dir('dist/main/build'))
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+neoForge {
+    version = '26.3.0.103'
+    mods {
+        simblocktower { sourceSet sourceSets.main }
+    }
+}
+// Foundation's separate historical invocation list is run by the Python gate.
+// This native build must not compile or package the test/support source set.
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(Jar).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+tasks.register('activationClasspath') {
+    dependsOn tasks.named('jar')
+    doLast {
+        def output = layout.buildDirectory.file('activation-classpath.txt').get().asFile
+        output.text = sourceSets.main.compileClasspath.files.collect { it.absolutePath }.sort().join('\n') + '\n'
+        def graph = layout.buildDirectory.file('activation-dependencies.txt').get().asFile
+        graph.text = configurations.compileClasspath.incoming.resolutionResult.allComponents.collect { it.id.displayName }.sort().join('\n') + '\n'
+    }
+}

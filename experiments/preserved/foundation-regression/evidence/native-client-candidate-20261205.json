@@ -1,0 +1,1292 @@
+{
+  "scope": "Local JVM, marker-codec compilation, synthetic launcher controls and actual preflight failure; no Minecraft or NeoForge compile/run.",
+  "predecessor_carrier": "sim-block-tower-004-1-1.handoff-package.zip",
+  "predecessor_sha256": "42077c47e9077e5cc0fce763b76d083609f5c296aa16ca752cdb20ee5f5dc06f",
+  "production_members_unchanged": 121,
+  "production_hashes": {
+    "src/main/java/com/simblocktower/foundation/application/EffectInbox.java": "284cafc8135425b43dd9a0049852aca572fcf419555823bdc7fc430c27e9ab25",
+    "src/main/java/com/simblocktower/foundation/application/EffectOutbox.java": "c15eabb42fbad46843cf1f8e6db3fd60e2e375aab17698e1b941ee5828b4150f",
+    "src/main/java/com/simblocktower/foundation/business/ArrivalSources.java": "149dbe7e69c750864c8ad889395bcf140cd75cfb0421c1126c7df40beacc7f31",
+    "src/main/java/com/simblocktower/foundation/business/CashCodec.java": "605b6fdf250b24d7f222b65e7036d966e5b4a1ce962bd6a5fe227705bf44aca4",
+    "src/main/java/com/simblocktower/foundation/business/CashTypes.java": "2f953bc894a603c3cc368c0d906a0a3bc5248fba904826add7e637371f3fca29",
+    "src/main/java/com/simblocktower/foundation/business/CondoBook.java": "bbcb3263c6ba4fa46f539e01831d0053247f6e349921105130ea3ddd8cbc5552",
+    "src/main/java/com/simblocktower/foundation/business/HotelBook.java": "04a3313fb98db7c5e280fd1a4ad7e60a7fff6ddf47cb16f5b4c04c6a39d0344f",
+    "src/main/java/com/simblocktower/foundation/business/HotelVip.java": "92d1c6d6ef57742df2cadd6c962f534d1566438a87427f3cacfcc7e3ef8018a0",
+    "src/main/java/com/simblocktower/foundation/business/ManagerCash.java": "0d171fe6a7d2b7c907c04e04f2a913898e494098fdf70d31403ff66e76a26166",
+    "src/main/java/com/simblocktower/foundation/business/OfficeBook.java": "aa2896223392e76e9be9d955a8348ce9e6b2d7e0ff41e0eb122b26f420aded17",
+    "src/main/java/com/simblocktower/foundation/business/OfficeCollector.java": "f472ed9196f2cd4cf32b4d4bcc3671fb8b3cf59b495d70aa626705b6e67d707d",
+    "src/main/java/com/simblocktower/foundation/business/ReceptionBook.java": "f4fa7ad883741a63a5289f64d5899aaeee15e3b6c49f6e57577ea95d898445a7",
+    "src/main/java/com/simblocktower/foundation/business/RoomCommissioning.java": "9ade695fb515dc2515af203351b62f5d63151887727b4dff508be643df965e28",
+    "src/main/java/com/simblocktower/foundation/business/RoomInputBook.java": "3c07f1044634e687daaea45a865dc9f8c70f49a0a3e2d02602d3e27cc2ada9df",
+    "src/main/java/com/simblocktower/foundation/business/RoomInputInbox.java": "1e44e99fd13cdedb7b93d56bf6148343209fa603837326cc50d7ca54f60b872f",
+    "src/main/java/com/simblocktower/foundation/business/RoomProfileBindings.java": "746e46ed4362ac89192d0c08036092b1a3696dafdfebb738b3c92a83f38094e3",
+    "src/main/java/com/simblocktower/foundation/business/RoomProfileDigest.java": "8313ecce78a627eac57cd33f4ed194f0c75437dd86e6d21d48da34f6757dc901",
+    "src/main/java/com/simblocktower/foundation/business/RoomProfileRecipe.java": "e64114459577c4aaa61b881a6ebe077e7930c3df9afa052ec723d3444f503041",
+    "src/main/java/com/simblocktower/foundation/business/RoomVolumeReadback.java": "12e76c0daa2f6ab3fa6529d2e900fe602539cd17c2a4b37438499f9da2591a1b",
+    "src/main/java/com/simblocktower/foundation/business/ServiceBook.java": "74349a3b31e6283df5f33f122f3c1508bd78c2241bea2fff15b9fab13e6e2af5",
+    "src/main/java/com/simblocktower/foundation/business/ServiceDemand.java": "2d65bebbe75d2520843973d997772554c5012c69384ff433abb242e851745435",
+    "src/main/java/com/simblocktower/foundation/business/ServiceVisits.java": "d381c1ba2d3eee85d75c8ed00a6ae5630ca5830b16dc9d47603c776aebbf5720",
+    "src/main/java/com/simblocktower/foundation/business/TreasuryAccess.java": "69e0577bce2b039b7837d3c3e7aecbbb1ca9fec256ef846029b046b4e95bab79",
+    "src/main/java/com/simblocktower/foundation/business/WasteBook.java": "05d10ce3c383f6d122b3d1271fc6cab46c1057c8ebe249e030369bdd292ce6a7",
+    "src/main/java/com/simblocktower/foundation/calendar/CalendarTimeline.java": "94e03efe43f96d7d44baa320dbad55a355e72e3030a9869c80db4dcedd9c5459",
+    "src/main/java/com/simblocktower/foundation/calendar/GameCalendar.java": "6ab265f791a3584a6bea017eb4140679296bb47abe1fbc01bd10a7e3b8f8325f",
+    "src/main/java/com/simblocktower/foundation/construction/BuildAssignments.java": "b233be4c11522e3bc5e04c37e625f1bbfc14a9c02b738d93451b2c01a3ef3683",
+    "src/main/java/com/simblocktower/foundation/construction/BuildExecutor.java": "2bd2404c1d3705d4a787ebccef12312125c72bf5fe82f6b302edc310a0110d48",
+    "src/main/java/com/simblocktower/foundation/construction/BuildPayments.java": "8a717d994e638378d7edf247d82fa8ce5f63fa751296abb03405bc5b127f60b2",
+    "src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java": "8a02c3c75c4c7464c58d2fc6602aa7ecca3c0f3cac0dacb68c405f82403faaab",
+    "src/main/java/com/simblocktower/foundation/construction/CellWorkDriver.java": "8e1eedb09ee900c41e286c74fb910e737dcccbec48c43e616f9dd30054c7f19d",
+    "src/main/java/com/simblocktower/foundation/construction/CrewDispatch.java": "e9557a2118c3ef6118c3a38d2f0560ad503fff8ad38cbd0969bea6ee61176b5d",
+    "src/main/java/com/simblocktower/foundation/construction/CrewOrders.java": "47bd86f64a67546f1a4cc37c11470033a27d0150f17ee601a81120beab200197",
+    "src/main/java/com/simblocktower/foundation/construction/CrewWork.java": "b7525b2bd675a61f1f4b075c0b89e39ac30234778be7a89403d2825f4fbb265f",
+    "src/main/java/com/simblocktower/foundation/construction/LandPreparation.java": "578d0981305e03c3c1770d4ed0e2daa81df197f5a70059988d55d03e9195555e",
+    "src/main/java/com/simblocktower/foundation/construction/LogicalBuildBook.java": "c5fd2ec5bc4b6d495c004c4cc366910a5c2c75c5d7e549a138ec403e1f89a431",
+    "src/main/java/com/simblocktower/foundation/construction/PreparationBandDelta.java": "62ecf149ca252c6ceab722d81269c3e9776c950f71169dbf58a62c2690857a78",
+    "src/main/java/com/simblocktower/foundation/construction/ScaffoldLifecycle.java": "036311b2b649af61698f9ecf0c459094ee4f278ecd0f3b4d6e0f9422e5c72365",
+    "src/main/java/com/simblocktower/foundation/construction/ScaffoldSupportRegistry.java": "869998c40b0f0c4dc9580d03e95d3f3e7b5b0893681220f7d09e14fa61687a6c",
+    "src/main/java/com/simblocktower/foundation/construction/WorksiteBook.java": "cf861f1a0cbde6e5054a47d7a4946d8b9516ea6e5c22370d8ec865059bb396e2",
+    "src/main/java/com/simblocktower/foundation/core/Ids.java": "7237315f847a387f1244a0fc902770263547676030247055a11c5d443bf74cd0",
+    "src/main/java/com/simblocktower/foundation/economy/HousingLedger.java": "e8346cc35433c43d1de0e3d544f0807c40ac4ab3462843f454eb23ecde15e4ab",
+    "src/main/java/com/simblocktower/foundation/economy/MaintenanceBudget.java": "de151602d2a21e662ca1ff5d7f764ebe9b7ff750c01d0c02de08624ffc0a5468",
+    "src/main/java/com/simblocktower/foundation/economy/TreasuryRecord.java": "8318a496050a218ac8ba30752067cdd651ce45bad4a8120550c788d1ddf11532",
+    "src/main/java/com/simblocktower/foundation/HeadlessSave.java": "3b29c89a180a9b76fbb87afd95a8441081bfc321ee5bd094e450d7371393704c",
+    "src/main/java/com/simblocktower/foundation/journal/AsyncCommandLane.java": "fa69518276f6ec6ba6e65520c0a9961b575b889913af22829433034f52d0f7d3",
+    "src/main/java/com/simblocktower/foundation/journal/CheckpointModule.java": "319f3593a2c160c7469cb4677ff700cc9d596b42eb8cd80218b04ad1372faa15",
+    "src/main/java/com/simblocktower/foundation/journal/Event.java": "b373c185d8bb00b7c299d7f0fa6ca54291bbca99e5a9870474bc5fca48b1cbf8",
+    "src/main/java/com/simblocktower/foundation/journal/FileJournal.java": "1b32c95a5d99eea9ab3c644f76b7c61c28841a0c7d6aba5309220c13f6cabe82",
+    "src/main/java/com/simblocktower/foundation/journal/JournalEngine.java": "a14e0d83c7c8cce2f3ca470973d63d8ea1c0fc8411657e1f8b9d614b469f672c",
+    "src/main/java/com/simblocktower/foundation/journal/JournalStore.java": "f4de1dab466c4d3fc385a616f94f49fc11e1694b863ed0f3c78f435b1feacea1",
+    "src/main/java/com/simblocktower/foundation/journal/SaveIdentity.java": "32abc15917599dbdbb298888546940093f7efd5064cc22c53b018e6bb96d8f03",
+    "src/main/java/com/simblocktower/foundation/journal/Transition.java": "1877b52bc17591f44128ffa8805bfcf586378e86b655543401e773ace69b76f4",
+    "src/main/java/com/simblocktower/foundation/lift/CabinGeometry.java": "ecf3e6ef5d359247cd573fbe5c988c660de2f6edc64773dc7711ffcff3d0cffb",
+    "src/main/java/com/simblocktower/foundation/lift/DirectionalStopPlanner.java": "b838110b611f26ab1b7e380810ecec5407dad22d2add4f3dfb060f2aebda1098",
+    "src/main/java/com/simblocktower/foundation/lift/LiftCodec.java": "8d55b7e2d72d63e7c30570e096823003f77359dd16bb0785ec9b97f7202f13e0",
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": "f9cf0fa6d6552f1b26bed1b1ad7313c734ea3f31c0131cddf062d5465758fe0c",
+    "src/main/java/com/simblocktower/foundation/lift/LiftHealth.java": "fabf904196c36b4e06344fbfd472342cd3b9eca8c31525ceb4da2fc1c4c1c959",
+    "src/main/java/com/simblocktower/foundation/lift/LiftQueueIndex.java": "3fe6680b1a76bb7444b51aa2dba38cf2c1ed8095782fb365adbedf04aee57afe",
+    "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java": "9fde4d002552e59dae0401fe6726b1b648ecc2c56b7c21750bd18b5158f22737",
+    "src/main/java/com/simblocktower/foundation/lift/LiftTypes.java": "413fc8dedb90b5ceb7dad00e86515f853c454f6088f073c1d5dbb55745a9d7f1",
+    "src/main/java/com/simblocktower/foundation/lift/ShaftSpaceIndex.java": "bfc34a48d713bb4c5ebf7168969a95085dda49b3a2e46956683f979edd266f70",
+    "src/main/java/com/simblocktower/foundation/lift/StationDoor.java": "33d11d5cfae1439fa398a41ecd402fa98bf83479c718c23f1d449ba7015ad5a7",
+    "src/main/java/com/simblocktower/foundation/maintenance/RepairBook.java": "f3b1c9caac9d2f6c0f726b5c2ebaf34282535754128758f5842dd2d0aebd6f2d",
+    "src/main/java/com/simblocktower/foundation/navigation/RouteNetwork.java": "beff8825e78c642ca00145719d9ca8512ce064d51fe748ca231d7c4c12624378",
+    "src/main/java/com/simblocktower/foundation/navigation/RoutePlanner.java": "543900cdef93578be4b4a4d8c03ea07c0d5da6f34ce8848b63be46a8ae82d29b",
+    "src/main/java/com/simblocktower/foundation/person/ApplicantArrivals.java": "45b321d09e946c932023e8a928a5eba308541776c571c8003a460a2cd79eca6b",
+    "src/main/java/com/simblocktower/foundation/person/PersonRegistry.java": "2109328a26b2871bc9a96a59d2c8f65b8af2beca0c355977d050cb12bb70834c",
+    "src/main/java/com/simblocktower/foundation/person/PopulationLifecycle.java": "db355b4d7aa239699badb8dd64df8820b3654c6d4cd38c19340481ed468eee0f",
+    "src/main/java/com/simblocktower/foundation/person/ScheduleBook.java": "786f074a0326d56fad962c48898d81f06ea60d699d1135d9f79e3d53a33aed7f",
+    "src/main/java/com/simblocktower/foundation/person/TripCoordinator.java": "fe4753b413e2332672c575a4fba0390c17c240fc043bb878c70a602680f09e6d",
+    "src/main/java/com/simblocktower/foundation/progression/ProgressionBook.java": "75c35ba1d8c73e2b2ab6bfd0cd694bfe2661f7a022583bad405aba2a2964ff30",
+    "src/main/java/com/simblocktower/foundation/resources/ResourceCoordinator.java": "577a087f5e561ba4becf2380f0b3c02f28572fe08cbf4d6717c7d2491e0d107d",
+    "src/main/java/com/simblocktower/foundation/scheduler/DurableScheduler.java": "93f1a99d29ed6602a85903d004fc93f4dce1c94c21d52b588306bd1368004006",
+    "src/main/java/com/simblocktower/foundation/scheduler/OccurrenceRegistry.java": "4ac07bcdb80aaf6250a6d52200df7aa19152d78e51abe41a02aa8916f7e1cb7a",
+    "src/main/java/com/simblocktower/foundation/security/HazardBook.java": "27423ceedb76f9f7be21a1e3e37c166f011bea45c8ff9dee856cfed43947e24a",
+    "src/main/java/com/simblocktower/foundation/security/SearchPassBook.java": "4a35370bbaeb7b065d88d530729da56ef7cb25b0b7a082e96447c7371396a8fe",
+    "src/main/java/com/simblocktower/foundation/security/SecurityIncidents.java": "b680d6aa8bc20351f27282cbf10b1ef3b950a95635ed6928ff38727633c7f5b3",
+    "src/main/java/com/simblocktower/foundation/ShaftWorkCoordination.java": "0f3366ffee45adf75f776f1fa520075506dd608177a32e4651a63eddc6932c6e",
+    "src/main/java/com/simblocktower/foundation/SimulationDriver.java": "f442a5325effe8514117d0ddcc960311ba8f4c973df3e7222681a873843b464d",
+    "src/main/java/com/simblocktower/foundation/SimulationManifest.java": "81a33d7a3f134776c62e24b03010b7e15aa9219d98b4bf8a816cddf03b5dbdff",
+    "src/main/java/com/simblocktower/foundation/SimulationRoot.java": "641c392766cd8ed1bf60b85033115d9d968680cbd01a6cab0200f4d03051f7eb",
+    "src/main/java/com/simblocktower/foundation/tower/EstateIndex.java": "5e1de186abd766b4a905dc5ce0938b061d95b23d929acc584a05777655311ecc",
+    "src/main/java/com/simblocktower/foundation/tower/FloorRegistry.java": "a9cb9cf18fbe285ffded4048e40e69d2afdc3706a9fdb23967a8238e0e3a7cbc",
+    "src/main/java/com/simblocktower/foundation/tower/LandPurchases.java": "ef2862c4454a6a5612d331d90926fa66c43ddf29138bc9397bd1e954543d1677",
+    "src/main/java/com/simblocktower/foundation/tower/TowerGeometry.java": "1e8757dc7f461bf609eaf7cc11ad84ba17b92ae510f4a71994f179e04b02d24e",
+    "src/main/java/com/simblocktower/foundation/tower/TowerRegistry.java": "0401538f1e4da9663188e3b9caff145ea226302faefc7317ab04e831f9a5f2d6",
+    "src/main/java/com/simblocktower/foundation/WorkRound.java": "d401b6dbc565475a1b70fa830a183c98f8ddd7de9ee22e16033bab8a6935d292",
+    "src/main/java/com/simblocktower/foundation/world/CellGroup.java": "c997c5d8e24698b750f984a067409fd4d0e3e04757915e038947b1c73ada183a",
+    "src/main/java/com/simblocktower/foundation/world/CellInputWatch.java": "e9e0b0edd9a060bdb4b325f685221c82301c4233b75659f3d11229bb89a35210",
+    "src/main/java/com/simblocktower/foundation/world/ChunkObservationGate.java": "0951da71f5d4f771cf84a87f5a02329ee2ea80922c51d5ff07256dbe4ad3d65a",
+    "src/main/java/com/simblocktower/foundation/world/MutationIntent.java": "804d506da541baf0ab14dd0a95cb4bf0ccc32ada6234a381ae4abf94e7ad1534",
+    "src/main/java/com/simblocktower/foundation/world/WorldCellsPort.java": "e17b87cee70bd5f0bf2d0918cecd625f04db219c599aba8d7582d28d999e6998",
+    "src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java": "8fd39a8f3eaf8e806893fdacd0f54ee0ecaacdf61f9a13d3761c7bce291a4011",
+    "src/main/java/com/simblocktower/neoforge/mixin/CarrierInputAccessor.java": "2a1ce05ace4c334bdec67ef0ac2f5c64b7f935beb7c4b1ffc14c190dbae36296",
+    "src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerBrainMixin.java": "6b0d768991b652e446e4a0f30f70a09f7f54b8e54b6e8c924af7a6afe400f27d",
+    "src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerPushMixin.java": "5279e09ff1ee3c04dcf57b469203d63a490fc334447666180e28ea172b64e833",
+    "src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java": "38bff41350de2024f4bad24f83376c43f3e8b05971f6136470d75312dc3f22e2",
+    "src/main/java/com/simblocktower/neoforge/NativeCabinReadback.java": "02c4759361b4f1e9ceb7f168e6f88fc533a66e7a14f7c266c3579cf3907160ae",
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": "0b3392a5f784fb6e07929970da53d9063e765db2e25676c286d43de773044a26",
+    "src/main/java/com/simblocktower/neoforge/NativeMovementController.java": "9163df8c43d7063f20c2ac52c2e48f5292658175ebf39bfabae2a37efc28328e",
+    "src/main/java/com/simblocktower/neoforge/NativeOfficeKeyCustody.java": "70b5195dfd83543955c2e0a7c52a4839f5a45f1a1177bc8c9e15ccd0c06f1942",
+    "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java": "af44f5bbe71f4cf9aa3d081dcabf762e2d2521cad59a6be8a51aef3b7ff8ee04",
+    "src/main/java/com/simblocktower/neoforge/NativeScaffoldAccess.java": "95893395c9cb0237634a4d3a583c10137015f78b3bdf78d8da12b23aa40dbe79",
+    "src/main/java/com/simblocktower/neoforge/NativeScaffoldBlock.java": "a4b9d067e9b4fc849cd23a292632cfc332303ab8d6bac01f1029741525afae92",
+    "src/main/java/com/simblocktower/neoforge/NativeShaftWorkAccess.java": "affa5336ec31adb6757a7b4226cad76ae96cb011612825f42a12cb9fa5f04f0a",
+    "src/main/java/com/simblocktower/neoforge/NativeStationPresence.java": "51e7f953b3af6a9d193e854936751ab27693ae8a48adf79e9ccd6a0a061bcca9",
+    "src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java": "4a461123105b8228e985b054726119cde1158f3f7d8c3ef8fc97acd8af8e2c87",
+    "src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java": "c55e9daf276385f6ed9dc51c6ddebd1f6601227405816dba62ee2b683956d5ce",
+    "src/main/java/com/simblocktower/neoforge/PlayerCarrierNetwork.java": "5c28faac5707308f3a8c9f5d944ac3aa3a75cfa5e760a44193a2f9276ecf7fb3",
+    "src/main/java/com/simblocktower/neoforge/RoomBoundaryWitness.java": "2c093e62f7834c232ebb6cedd3a1cc4686d3ae72fa390e9db25aed8f281a7617",
+    "src/main/java/com/simblocktower/neoforge/RoomInputProducer.java": "2de2be7b0b167a435242c79ea6b82c9898aceb125aef652d28fa64c31d451530",
+    "src/main/java/com/simblocktower/neoforge/RoomMaterializationBarrier.java": "26e57440205cb4b6925e9ad9641ef9a52164d6d3ba257ff3b6cde2390e094905",
+    "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java": "0c4a7b66b78782e31d9c56c313c59f53661e8a4ae887d6aff1ff162c7ad29ed9",
+    "src/main/java/com/simblocktower/neoforge/SimBlockTower.java": "217589abd19c0960a97a43abdb4ba523fe45aabf2f5888931696aadf0360e5d1",
+    "src/main/java/com/simblocktower/neoforge/StoredRoomReader.java": "e71d5d66cbfe0055bf71ef21c02c37784bcc9c6874099f53d33f381689cf8960",
+    "src/main/java/com/simblocktower/neoforge/WorldSaveMarker.java": "442280221bc4ebc42ba2873925921b2e2fbab1419ee27a75b071f50041f8b2f0",
+    "src/main/resources/assets/simblocktower/blockstates/temporary_scaffold.json": "2fc8a26bc3b0a329a03d9fc9efdc728a7dcc4540eb54517593f78b78ca29a6f6",
+    "src/main/resources/assets/simblocktower/models/block/temporary_scaffold.json": "047c5c106d5efdb87b9e0a23bc5cea8b8f4795084741b3e70ac6616832884f5a",
+    "src/main/resources/META-INF/neoforge.mods.toml": "f0c0bb7a5bb21056e6db4d8713000ee4992cab261e8d387301fff05a6ab51247",
+    "src/main/resources/sbt-native-movement.mixins.json": "afa0fcd68f3016f2445cee98b0e882d82ac1492e6dc84d0704cddb2d17fcb51d"
+  },
+  "changes_before_receipt_and_evidence": {
+    "README.md": {
+      "before": "eb0fcd91133162872d9085c9f6fb43245897b5cbe6df8e677e6899361ba796c4",
+      "after": "cd8926b6fea0196939297d9edadc78d4039a408942f6574abe9235021092d251"
+    },
+    "scripts/activation_checks.py": {
+      "before": "acf7ac85a86e82ec09ce36b873c4fe11427983cf35c74064cf4d3d96cd898942",
+      "after": "670c84369fa50ee145e3bbe8bdada4e0dfcf55b2c77a60fbdae2839599dd3cf5"
+    },
+    "scripts/native_activation.py": {
+      "before": "7441e8379737bef11effdcf7328748f168c7586c602af9632886d66fa65ff154",
+      "after": "e656e852df658a7e3ecf1646ba3ec7cb60f276ce7445566cc4696bb881e7b498"
+    },
+    ".vscode/settings.json": {
+      "before": "4d73966a59070017f87a3d4394a002a15b87962acf1b453aaf0bbeae041c0f92",
+      "after": "9a8a7f73211e92f6da6868fd78904814926b24b118c12ef1cdc210d6d2ab304b"
+    },
+    ".topics/engineering/001-1-1-1-client-test-workflow.decision.trace.md": {
+      "before": null,
+      "after": "76e74d27cc25b7cd1b4c10c51b88e299e6e5d157e56c85708082c1dc99da1f3b"
+    },
+    "scripts/native-client/settings.gradle": {
+      "before": null,
+      "after": "fb5192b78e65f897b634342a5f7ec154372c16fb68ee2081fa6e4e18cb228a30"
+    },
+    "scripts/native-client/TEST-CLIENT-OPTIONS.defaults.txt": {
+      "before": null,
+      "after": "281e655b1f264a511fad1c1afa620a46c52b5cde9e7bdf5a8194938013a38f44"
+    },
+    "scripts/native-client/build.gradle": {
+      "before": null,
+      "after": "0fbe8dbf50844072c7fa396ca7db2e99886377760563b12f512a36131e447a5b"
+    },
+    "scripts/native-client/src/main/resources/META-INF/neoforge.mods.toml": {
+      "before": null,
+      "after": "9b37688962b3623c3eacd2e10bcc3b1b16b657cb7f5b7bdbfd2a1d89df781176"
+    },
+    "scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationSignals.java": {
+      "before": null,
+      "after": "4d93cea3696a022ce5541a7e0617d9b761279184232dbd79bb0869764c27c2cc"
+    },
+    "scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationTest.java": {
+      "before": null,
+      "after": "a482d4a544a4013a559689763df255f690d23c9b3b6b3c8170d19c2e13a1a533"
+    },
+    "scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationClient.java": {
+      "before": null,
+      "after": "ab923079b67616c1047ceeb34a2649659ec71894acf4fcfd6424c6577f6ad9ee"
+    }
+  },
+  "removed": [],
+  "foundation": {
+    "receipt_sha256": "d72c29b6eb24495af7854dd04b52dff7f84f92f93f2b99484a599f35b503a14c",
+    "runtime": {
+      "command": [
+        "java",
+        "-version"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\n"
+    },
+    "javac": {
+      "command": [
+        "javac",
+        "-version"
+      ],
+      "exit": 0,
+      "out": "javac 21.0.12.1\n",
+      "err": ""
+    },
+    "input_identity": [
+      {
+        "path": "src/main/java/com/simblocktower/foundation/HeadlessSave.java",
+        "sha256": "3b29c89a180a9b76fbb87afd95a8441081bfc321ee5bd094e450d7371393704c"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/ShaftWorkCoordination.java",
+        "sha256": "0f3366ffee45adf75f776f1fa520075506dd608177a32e4651a63eddc6932c6e"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/SimulationDriver.java",
+        "sha256": "f442a5325effe8514117d0ddcc960311ba8f4c973df3e7222681a873843b464d"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/SimulationManifest.java",
+        "sha256": "81a33d7a3f134776c62e24b03010b7e15aa9219d98b4bf8a816cddf03b5dbdff"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/SimulationRoot.java",
+        "sha256": "641c392766cd8ed1bf60b85033115d9d968680cbd01a6cab0200f4d03051f7eb"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/WorkRound.java",
+        "sha256": "d401b6dbc565475a1b70fa830a183c98f8ddd7de9ee22e16033bab8a6935d292"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/application/EffectInbox.java",
+        "sha256": "284cafc8135425b43dd9a0049852aca572fcf419555823bdc7fc430c27e9ab25"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/application/EffectOutbox.java",
+        "sha256": "c15eabb42fbad46843cf1f8e6db3fd60e2e375aab17698e1b941ee5828b4150f"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/ArrivalSources.java",
+        "sha256": "149dbe7e69c750864c8ad889395bcf140cd75cfb0421c1126c7df40beacc7f31"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/CashCodec.java",
+        "sha256": "605b6fdf250b24d7f222b65e7036d966e5b4a1ce962bd6a5fe227705bf44aca4"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/CashTypes.java",
+        "sha256": "2f953bc894a603c3cc368c0d906a0a3bc5248fba904826add7e637371f3fca29"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/CondoBook.java",
+        "sha256": "bbcb3263c6ba4fa46f539e01831d0053247f6e349921105130ea3ddd8cbc5552"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/HotelBook.java",
+        "sha256": "04a3313fb98db7c5e280fd1a4ad7e60a7fff6ddf47cb16f5b4c04c6a39d0344f"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/HotelVip.java",
+        "sha256": "92d1c6d6ef57742df2cadd6c962f534d1566438a87427f3cacfcc7e3ef8018a0"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/ManagerCash.java",
+        "sha256": "0d171fe6a7d2b7c907c04e04f2a913898e494098fdf70d31403ff66e76a26166"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/OfficeBook.java",
+        "sha256": "aa2896223392e76e9be9d955a8348ce9e6b2d7e0ff41e0eb122b26f420aded17"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/OfficeCollector.java",
+        "sha256": "f472ed9196f2cd4cf32b4d4bcc3671fb8b3cf59b495d70aa626705b6e67d707d"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/ReceptionBook.java",
+        "sha256": "f4fa7ad883741a63a5289f64d5899aaeee15e3b6c49f6e57577ea95d898445a7"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/RoomCommissioning.java",
+        "sha256": "9ade695fb515dc2515af203351b62f5d63151887727b4dff508be643df965e28"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/RoomInputBook.java",
+        "sha256": "3c07f1044634e687daaea45a865dc9f8c70f49a0a3e2d02602d3e27cc2ada9df"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/RoomInputInbox.java",
+        "sha256": "1e44e99fd13cdedb7b93d56bf6148343209fa603837326cc50d7ca54f60b872f"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/RoomProfileBindings.java",
+        "sha256": "746e46ed4362ac89192d0c08036092b1a3696dafdfebb738b3c92a83f38094e3"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/RoomProfileDigest.java",
+        "sha256": "8313ecce78a627eac57cd33f4ed194f0c75437dd86e6d21d48da34f6757dc901"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/RoomProfileRecipe.java",
+        "sha256": "e64114459577c4aaa61b881a6ebe077e7930c3df9afa052ec723d3444f503041"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/RoomVolumeReadback.java",
+        "sha256": "12e76c0daa2f6ab3fa6529d2e900fe602539cd17c2a4b37438499f9da2591a1b"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/ServiceBook.java",
+        "sha256": "74349a3b31e6283df5f33f122f3c1508bd78c2241bea2fff15b9fab13e6e2af5"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/ServiceDemand.java",
+        "sha256": "2d65bebbe75d2520843973d997772554c5012c69384ff433abb242e851745435"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/ServiceVisits.java",
+        "sha256": "d381c1ba2d3eee85d75c8ed00a6ae5630ca5830b16dc9d47603c776aebbf5720"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/TreasuryAccess.java",
+        "sha256": "69e0577bce2b039b7837d3c3e7aecbbb1ca9fec256ef846029b046b4e95bab79"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/business/WasteBook.java",
+        "sha256": "05d10ce3c383f6d122b3d1271fc6cab46c1057c8ebe249e030369bdd292ce6a7"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/calendar/CalendarTimeline.java",
+        "sha256": "94e03efe43f96d7d44baa320dbad55a355e72e3030a9869c80db4dcedd9c5459"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/calendar/GameCalendar.java",
+        "sha256": "6ab265f791a3584a6bea017eb4140679296bb47abe1fbc01bd10a7e3b8f8325f"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/BuildAssignments.java",
+        "sha256": "b233be4c11522e3bc5e04c37e625f1bbfc14a9c02b738d93451b2c01a3ef3683"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/BuildExecutor.java",
+        "sha256": "2bd2404c1d3705d4a787ebccef12312125c72bf5fe82f6b302edc310a0110d48"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/BuildPayments.java",
+        "sha256": "8a717d994e638378d7edf247d82fa8ce5f63fa751296abb03405bc5b127f60b2"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java",
+        "sha256": "8a02c3c75c4c7464c58d2fc6602aa7ecca3c0f3cac0dacb68c405f82403faaab"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/CellWorkDriver.java",
+        "sha256": "8e1eedb09ee900c41e286c74fb910e737dcccbec48c43e616f9dd30054c7f19d"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/CrewDispatch.java",
+        "sha256": "e9557a2118c3ef6118c3a38d2f0560ad503fff8ad38cbd0969bea6ee61176b5d"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/CrewOrders.java",
+        "sha256": "47bd86f64a67546f1a4cc37c11470033a27d0150f17ee601a81120beab200197"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/CrewWork.java",
+        "sha256": "b7525b2bd675a61f1f4b075c0b89e39ac30234778be7a89403d2825f4fbb265f"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/LandPreparation.java",
+        "sha256": "578d0981305e03c3c1770d4ed0e2daa81df197f5a70059988d55d03e9195555e"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/LogicalBuildBook.java",
+        "sha256": "c5fd2ec5bc4b6d495c004c4cc366910a5c2c75c5d7e549a138ec403e1f89a431"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/PreparationBandDelta.java",
+        "sha256": "62ecf149ca252c6ceab722d81269c3e9776c950f71169dbf58a62c2690857a78"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/ScaffoldLifecycle.java",
+        "sha256": "036311b2b649af61698f9ecf0c459094ee4f278ecd0f3b4d6e0f9422e5c72365"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/ScaffoldSupportRegistry.java",
+        "sha256": "869998c40b0f0c4dc9580d03e95d3f3e7b5b0893681220f7d09e14fa61687a6c"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/construction/WorksiteBook.java",
+        "sha256": "cf861f1a0cbde6e5054a47d7a4946d8b9516ea6e5c22370d8ec865059bb396e2"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/core/Ids.java",
+        "sha256": "7237315f847a387f1244a0fc902770263547676030247055a11c5d443bf74cd0"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/economy/HousingLedger.java",
+        "sha256": "e8346cc35433c43d1de0e3d544f0807c40ac4ab3462843f454eb23ecde15e4ab"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/economy/MaintenanceBudget.java",
+        "sha256": "de151602d2a21e662ca1ff5d7f764ebe9b7ff750c01d0c02de08624ffc0a5468"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/economy/TreasuryRecord.java",
+        "sha256": "8318a496050a218ac8ba30752067cdd651ce45bad4a8120550c788d1ddf11532"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/journal/AsyncCommandLane.java",
+        "sha256": "fa69518276f6ec6ba6e65520c0a9961b575b889913af22829433034f52d0f7d3"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/journal/CheckpointModule.java",
+        "sha256": "319f3593a2c160c7469cb4677ff700cc9d596b42eb8cd80218b04ad1372faa15"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/journal/Event.java",
+        "sha256": "b373c185d8bb00b7c299d7f0fa6ca54291bbca99e5a9870474bc5fca48b1cbf8"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/journal/FileJournal.java",
+        "sha256": "1b32c95a5d99eea9ab3c644f76b7c61c28841a0c7d6aba5309220c13f6cabe82"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/journal/JournalEngine.java",
+        "sha256": "a14e0d83c7c8cce2f3ca470973d63d8ea1c0fc8411657e1f8b9d614b469f672c"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/journal/JournalStore.java",
+        "sha256": "f4de1dab466c4d3fc385a616f94f49fc11e1694b863ed0f3c78f435b1feacea1"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/journal/SaveIdentity.java",
+        "sha256": "32abc15917599dbdbb298888546940093f7efd5064cc22c53b018e6bb96d8f03"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/journal/Transition.java",
+        "sha256": "1877b52bc17591f44128ffa8805bfcf586378e86b655543401e773ace69b76f4"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/lift/CabinGeometry.java",
+        "sha256": "ecf3e6ef5d359247cd573fbe5c988c660de2f6edc64773dc7711ffcff3d0cffb"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/lift/DirectionalStopPlanner.java",
+        "sha256": "b838110b611f26ab1b7e380810ecec5407dad22d2add4f3dfb060f2aebda1098"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/lift/LiftCodec.java",
+        "sha256": "8d55b7e2d72d63e7c30570e096823003f77359dd16bb0785ec9b97f7202f13e0"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java",
+        "sha256": "f9cf0fa6d6552f1b26bed1b1ad7313c734ea3f31c0131cddf062d5465758fe0c"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/lift/LiftHealth.java",
+        "sha256": "fabf904196c36b4e06344fbfd472342cd3b9eca8c31525ceb4da2fc1c4c1c959"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/lift/LiftQueueIndex.java",
+        "sha256": "3fe6680b1a76bb7444b51aa2dba38cf2c1ed8095782fb365adbedf04aee57afe"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java",
+        "sha256": "9fde4d002552e59dae0401fe6726b1b648ecc2c56b7c21750bd18b5158f22737"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/lift/LiftTypes.java",
+        "sha256": "413fc8dedb90b5ceb7dad00e86515f853c454f6088f073c1d5dbb55745a9d7f1"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/lift/ShaftSpaceIndex.java",
+        "sha256": "bfc34a48d713bb4c5ebf7168969a95085dda49b3a2e46956683f979edd266f70"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/lift/StationDoor.java",
+        "sha256": "33d11d5cfae1439fa398a41ecd402fa98bf83479c718c23f1d449ba7015ad5a7"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/maintenance/RepairBook.java",
+        "sha256": "f3b1c9caac9d2f6c0f726b5c2ebaf34282535754128758f5842dd2d0aebd6f2d"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/navigation/RouteNetwork.java",
+        "sha256": "beff8825e78c642ca00145719d9ca8512ce064d51fe748ca231d7c4c12624378"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/navigation/RoutePlanner.java",
+        "sha256": "543900cdef93578be4b4a4d8c03ea07c0d5da6f34ce8848b63be46a8ae82d29b"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/person/ApplicantArrivals.java",
+        "sha256": "45b321d09e946c932023e8a928a5eba308541776c571c8003a460a2cd79eca6b"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/person/PersonRegistry.java",
+        "sha256": "2109328a26b2871bc9a96a59d2c8f65b8af2beca0c355977d050cb12bb70834c"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/person/PopulationLifecycle.java",
+        "sha256": "db355b4d7aa239699badb8dd64df8820b3654c6d4cd38c19340481ed468eee0f"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/person/ScheduleBook.java",
+        "sha256": "786f074a0326d56fad962c48898d81f06ea60d699d1135d9f79e3d53a33aed7f"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/person/TripCoordinator.java",
+        "sha256": "fe4753b413e2332672c575a4fba0390c17c240fc043bb878c70a602680f09e6d"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/progression/ProgressionBook.java",
+        "sha256": "75c35ba1d8c73e2b2ab6bfd0cd694bfe2661f7a022583bad405aba2a2964ff30"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/resources/ResourceCoordinator.java",
+        "sha256": "577a087f5e561ba4becf2380f0b3c02f28572fe08cbf4d6717c7d2491e0d107d"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/scheduler/DurableScheduler.java",
+        "sha256": "93f1a99d29ed6602a85903d004fc93f4dce1c94c21d52b588306bd1368004006"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/scheduler/OccurrenceRegistry.java",
+        "sha256": "4ac07bcdb80aaf6250a6d52200df7aa19152d78e51abe41a02aa8916f7e1cb7a"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/security/HazardBook.java",
+        "sha256": "27423ceedb76f9f7be21a1e3e37c166f011bea45c8ff9dee856cfed43947e24a"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/security/SearchPassBook.java",
+        "sha256": "4a35370bbaeb7b065d88d530729da56ef7cb25b0b7a082e96447c7371396a8fe"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/security/SecurityIncidents.java",
+        "sha256": "b680d6aa8bc20351f27282cbf10b1ef3b950a95635ed6928ff38727633c7f5b3"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/tower/EstateIndex.java",
+        "sha256": "5e1de186abd766b4a905dc5ce0938b061d95b23d929acc584a05777655311ecc"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/tower/FloorRegistry.java",
+        "sha256": "a9cb9cf18fbe285ffded4048e40e69d2afdc3706a9fdb23967a8238e0e3a7cbc"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/tower/LandPurchases.java",
+        "sha256": "ef2862c4454a6a5612d331d90926fa66c43ddf29138bc9397bd1e954543d1677"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/tower/TowerGeometry.java",
+        "sha256": "1e8757dc7f461bf609eaf7cc11ad84ba17b92ae510f4a71994f179e04b02d24e"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/tower/TowerRegistry.java",
+        "sha256": "0401538f1e4da9663188e3b9caff145ea226302faefc7317ab04e831f9a5f2d6"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/world/CellGroup.java",
+        "sha256": "c997c5d8e24698b750f984a067409fd4d0e3e04757915e038947b1c73ada183a"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/world/CellInputWatch.java",
+        "sha256": "e9e0b0edd9a060bdb4b325f685221c82301c4233b75659f3d11229bb89a35210"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/world/ChunkObservationGate.java",
+        "sha256": "0951da71f5d4f771cf84a87f5a02329ee2ea80922c51d5ff07256dbe4ad3d65a"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/world/MutationIntent.java",
+        "sha256": "804d506da541baf0ab14dd0a95cb4bf0ccc32ada6234a381ae4abf94e7ad1534"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/world/WorldCellsPort.java",
+        "sha256": "e17b87cee70bd5f0bf2d0918cecd625f04db219c599aba8d7582d28d999e6998"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java",
+        "sha256": "8fd39a8f3eaf8e806893fdacd0f54ee0ecaacdf61f9a13d3761c7bce291a4011"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/ApplicantArrivalSuite.java",
+        "sha256": "6622221d3fa6a4156e86d5ceec90061577ad56e2e377bbd332e2cef5a0a22da0"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/ArchitectureGate.java",
+        "sha256": "5cf66049c1fa94952d72f5398dfe6d54429ce9149f3595b7ed4a7e43fcdd14be"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/ArrivalSourceSuite.java",
+        "sha256": "7404a1cdd6227cadf9342ae18b457f7c04a0989c14fbb54631d06aa914cba812"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/AsyncFoundationSuite.java",
+        "sha256": "ace021d60d813ae2c3866c13b7edd16a046bb8a5094ccbb034a4a93e11f38469"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/AutonomousCrewSuite.java",
+        "sha256": "85f72027fc752cf63e5676c9928a7eb6a4127764e2f13e4299ee3fc8a9d42808"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/AutonomousOfficeSuite.java",
+        "sha256": "c4b4c6fa92e41088d92f596796da73da43c7d7a829c76271419e3c3306ccf937"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/BuildPaymentSuite.java",
+        "sha256": "c8b4fbc3a7a5801ea717e296b02bb13d52dba0defeb356aab2a32122fe539988"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/BusinessEconomySuite.java",
+        "sha256": "d52c7f5e991067b90c9d2a1169afd4000c352f255d015f6a736eac0ae36db8df"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/CalendarTimelineSuite.java",
+        "sha256": "e7f56af753cbab07fa8556b5fd1d9afa4ea8e03e56ed6161ceb87040f0fb1c0c"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/CheckpointRetentionSuite.java",
+        "sha256": "2c10bb306dd554b5140ccf4090b24e45ed331d42386c214090a0bdd96f7d6077"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/CommissioningBoundaryDiagnostic.java",
+        "sha256": "59fb02129c2c6a6dba48a8a87ee34a288e810d1a90637d72483d1dc94f222825"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/CommissioningSuite.java",
+        "sha256": "d5f3a956d538a4a01c25154659b5225f6ec1377be0438e5a69bea00f7f806f4e"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/CondoSuite.java",
+        "sha256": "8020a3a9eac4630008764e588f71fd332379b00e79a5eac5bbe62dcbe2e5bd1e"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/ConstructionRecoverySuite.java",
+        "sha256": "89af2a980dc661ed1e2c9f05e71e57c80b88456b9f5030d587e8aa31f610b376"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/ConstructionSuite.java",
+        "sha256": "e6b1a108b5d5b842afbf62e134171006c809398858f27834624cfc25326ea4d1"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/CrewOrderSuite.java",
+        "sha256": "94088ae050b3344f22f2bc087b0c115d77902c4f556dee2b4039b86b9cc122ea"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/DebtRegressionSuite.java",
+        "sha256": "6212aed7392b8cbcc3deaf6172a4c15b793095b451e9bc526950e137dd26b5d7"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/DriverRecoverySuite.java",
+        "sha256": "2af6142752550b7ae66b5a0933e83e1b0cc513579c6788ddac478d36b3ec1b9e"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/FoundationStressSuite.java",
+        "sha256": "deba4621317b952cd90d66a9c3eb3fa66715a609093f4dd096dffcd42090f556"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/FoundationSuite.java",
+        "sha256": "d5b4a2ad470a9db7cc04cbd1a6b12777d8d6649bfdb609c9aed9b4b3b8e53840"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/HazardSuite.java",
+        "sha256": "9781907f59aea48a3179ff607a6a9361d59fdc74c3445d9553e3aacbb7024e9b"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/HeadlessIntegrationSuite.java",
+        "sha256": "116412ec3313e4e38629a324927d923fff6ba9a772928aa42d301c3ef9de0f9b"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/HeadlessSaveSuite.java",
+        "sha256": "0b0bce69d91a3fde870ef2becfd6daecd8e6a2ad101731508543939dcbdf3b12"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/HeadlessScaleSuite.java",
+        "sha256": "58e2a7a03d59fd79a5a8cd758a9131f5028c638223a6597c29336f693d7cd236"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/HotelDemandSuite.java",
+        "sha256": "b51f4c10eae88fade230f2617a456873b2334ce82a5bfbbe6306a89d30b51cca"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/HotelSuite.java",
+        "sha256": "34882859026c77b2a8e9e54d82a2a5f4c7d0bf3680634b49ada6ef1cf236ade8"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/HotelVipSuite.java",
+        "sha256": "354f4f95d80240cf0cf0cd312161ce9406a41fb7176c5c48e07938815994b96f"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/HousingDriverSuite.java",
+        "sha256": "73799ff1c3297c4ec9c27f111b5416ac94b6a6e15e216dc807a6211b1045364e"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/IncidentDriverSuite.java",
+        "sha256": "a3d0b1064f10b2135f1840d2fa329a75002a9c3acb1197b859fffbc7e602fe66"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/LandEconomySuite.java",
+        "sha256": "a587697f2351892c521b8f27e6a54aa9cbf09cb76959993a1c4f4ab74ee28e28"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/LiftAutomationSuite.java",
+        "sha256": "f1a0a908684b71ddb97d57b6ceab7977c631c687282a4ad59364b7b0ef22a6ed"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/LiftFleetSuite.java",
+        "sha256": "49c64598ed064dae24f5c860e8eb783bd092eb6896b88b2c0df03f822a3c45cc"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/LogicalBuildSuite.java",
+        "sha256": "49d71ef237d9bafa16acdced09a900476ab25d473546329adf6fa21666695ec7"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/MaintenanceSecuritySuite.java",
+        "sha256": "7ffb79cc348d60ee827910a047c1180e161647b47d82efce68ce10a5d2573667"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/OfficeLifecycleSuite.java",
+        "sha256": "f0246c7a9702be347b40b6dc9d605fedc88f15d14c3c56af065f584d87d88803"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/OfficeProbeLayout.java",
+        "sha256": "6a8f1a0bee5b09de025ecb4d216c3fd02d13d3d2afe30aca9ed35b3a8c97bf21"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/PersonTravelSuite.java",
+        "sha256": "b44f972306f93000011fc6517280dbb1c7d98f9638d6b1fb427b715002b1f19e"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/ProgressionDriverSuite.java",
+        "sha256": "c7376c647593dbc6a6e0bd11e713f581493129360db1742a3afe4b7e53613c00"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/ProgressionSuite.java",
+        "sha256": "58314f70775fe06c0a5ffb691a14ac0cd2ee26f8df3b8513b00b4a50fdd57382"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/QuoteRetentionSuite.java",
+        "sha256": "30803981bafc4dff982f675526fa0caaf2b79a831ab1599b9d896af4001bf7a8"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/ReceptionBootstrapSuite.java",
+        "sha256": "c6b1f2531d6194e7f656c9b1d1c6f53a0958273556c1bb64cf26f2fc61e992c2"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/RoomInputSuite.java",
+        "sha256": "dde3981fbb9065cfebd22ae5971f36219065dd36eb23ee5bafbcb4f4f426437c"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/RoomProfileBindingSuite.java",
+        "sha256": "8ea004aebe7b66389a78326008fd17e58b70358724d4ce12e6be5e4b9f5d7273"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/RoomProfileLifecycleSuite.java",
+        "sha256": "bacaee6f94173bd10955e3fa883f6268bc721cee4165341a3e67c81697c2c41c"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/RoomVolumeSuite.java",
+        "sha256": "ce0da2d0975462999fdef1d47f082f5e78c19b91f16a47cca2858fa6b073b305"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/RuntimePostSuite.java",
+        "sha256": "f1e8be42ff1a8ebf11defe9eb1dfad93f51bf7775c1928ec2aa0a7ca36247730"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/ScheduledServiceSuite.java",
+        "sha256": "811570941f44ed3b2009126021791d9cced08143c291f8735eb6cc7afe978129"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/SearchRecoverySuite.java",
+        "sha256": "24ebcde3a0ed989d9ffc9411cead0c7b022c9048a4ca774ce86426039804905e"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/ServiceDemandSuite.java",
+        "sha256": "ca46899f4ee01a9dfd454349353c0dc0d2324a2cf946ebb84158154d1d77d366"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/ServiceVisitSuite.java",
+        "sha256": "58b7403b7beb50e49ddfd9515de06711bfae2a0690135811c5bb185622c1d313"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/SharedShaftSuite.java",
+        "sha256": "6948fbcf69485df18e68efee9506811ee36afbfb1764999b822470bc72ab6053"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/SourceMetrics.java",
+        "sha256": "a377dbb1af08fa97cd4b50737275d035df0ae27d5379a09215eae7c5c0f0de92"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/TowerRegistrySuite.java",
+        "sha256": "63fb18bf11473721fa7305cecf7c68c402661a1b0d52da27f83e2b0622f2b02e"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/TransportRecoverySuite.java",
+        "sha256": "b29215baf98192d4a8d5fab8112b5e268ad57170a2cb0a1c5b7a125b1002b8f5"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/WasteSuite.java",
+        "sha256": "1070b0860c79dbb18947c03759b3d61b5558261c7324fdaa5c9be43681274888"
+      },
+      {
+        "path": "src/test/java/com/simblocktower/foundation/WorksiteSuite.java",
+        "sha256": "83b4055add4fe62c0bcdf01f9d7a96af2df62d6d882cf9efdf15fb8834831f84"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java",
+        "sha256": "38bff41350de2024f4bad24f83376c43f3e8b05971f6136470d75312dc3f22e2"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/NativeCabinReadback.java",
+        "sha256": "02c4759361b4f1e9ceb7f168e6f88fc533a66e7a14f7c266c3579cf3907160ae"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java",
+        "sha256": "0b3392a5f784fb6e07929970da53d9063e765db2e25676c286d43de773044a26"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/NativeMovementController.java",
+        "sha256": "9163df8c43d7063f20c2ac52c2e48f5292658175ebf39bfabae2a37efc28328e"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/NativeOfficeKeyCustody.java",
+        "sha256": "70b5195dfd83543955c2e0a7c52a4839f5a45f1a1177bc8c9e15ccd0c06f1942"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java",
+        "sha256": "af44f5bbe71f4cf9aa3d081dcabf762e2d2521cad59a6be8a51aef3b7ff8ee04"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/NativeScaffoldAccess.java",
+        "sha256": "95893395c9cb0237634a4d3a583c10137015f78b3bdf78d8da12b23aa40dbe79"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/NativeScaffoldBlock.java",
+        "sha256": "a4b9d067e9b4fc849cd23a292632cfc332303ab8d6bac01f1029741525afae92"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/NativeShaftWorkAccess.java",
+        "sha256": "affa5336ec31adb6757a7b4226cad76ae96cb011612825f42a12cb9fa5f04f0a"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/NativeStationPresence.java",
+        "sha256": "51e7f953b3af6a9d193e854936751ab27693ae8a48adf79e9ccd6a0a061bcca9"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java",
+        "sha256": "4a461123105b8228e985b054726119cde1158f3f7d8c3ef8fc97acd8af8e2c87"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java",
+        "sha256": "c55e9daf276385f6ed9dc51c6ddebd1f6601227405816dba62ee2b683956d5ce"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/PlayerCarrierNetwork.java",
+        "sha256": "5c28faac5707308f3a8c9f5d944ac3aa3a75cfa5e760a44193a2f9276ecf7fb3"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/RoomBoundaryWitness.java",
+        "sha256": "2c093e62f7834c232ebb6cedd3a1cc4686d3ae72fa390e9db25aed8f281a7617"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/RoomInputProducer.java",
+        "sha256": "2de2be7b0b167a435242c79ea6b82c9898aceb125aef652d28fa64c31d451530"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/RoomMaterializationBarrier.java",
+        "sha256": "26e57440205cb4b6925e9ad9641ef9a52164d6d3ba257ff3b6cde2390e094905"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java",
+        "sha256": "0c4a7b66b78782e31d9c56c313c59f53661e8a4ae887d6aff1ff162c7ad29ed9"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/SimBlockTower.java",
+        "sha256": "217589abd19c0960a97a43abdb4ba523fe45aabf2f5888931696aadf0360e5d1"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/StoredRoomReader.java",
+        "sha256": "e71d5d66cbfe0055bf71ef21c02c37784bcc9c6874099f53d33f381689cf8960"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/WorldSaveMarker.java",
+        "sha256": "442280221bc4ebc42ba2873925921b2e2fbab1419ee27a75b071f50041f8b2f0"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/mixin/CarrierInputAccessor.java",
+        "sha256": "2a1ce05ace4c334bdec67ef0ac2f5c64b7f935beb7c4b1ffc14c190dbae36296"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerBrainMixin.java",
+        "sha256": "6b0d768991b652e446e4a0f30f70a09f7f54b8e54b6e8c924af7a6afe400f27d"
+      },
+      {
+        "path": "src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerPushMixin.java",
+        "sha256": "5279e09ff1ee3c04dcf57b469203d63a490fc334447666180e28ea172b64e833"
+      },
+      {
+        "path": "src/main/resources/META-INF/neoforge.mods.toml",
+        "sha256": "f0c0bb7a5bb21056e6db4d8713000ee4992cab261e8d387301fff05a6ab51247"
+      },
+      {
+        "path": "src/main/resources/assets/simblocktower/blockstates/temporary_scaffold.json",
+        "sha256": "2fc8a26bc3b0a329a03d9fc9efdc728a7dcc4540eb54517593f78b78ca29a6f6"
+      },
+      {
+        "path": "src/main/resources/assets/simblocktower/models/block/temporary_scaffold.json",
+        "sha256": "047c5c106d5efdb87b9e0a23bc5cea8b8f4795084741b3e70ac6616832884f5a"
+      },
+      {
+        "path": "src/main/resources/sbt-native-movement.mixins.json",
+        "sha256": "afa0fcd68f3016f2445cee98b0e882d82ac1492e6dc84d0704cddb2d17fcb51d"
+      }
+    ],
+    "results": [
+      {
+        "suite": "com.simblocktower.foundation.FoundationSuite",
+        "exit": 0,
+        "stdout_sha256": "7d4d633dd29cb1e9afa45c9f0cacde09e1f7edf1b8e6801dfd237f3fba06dfe5",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.FoundationStressSuite",
+        "exit": 0,
+        "stdout_sha256": "e7a1691fa04951b2dfb6861be202b0f3827828173666a2dedd35fe55fa9e4e12",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.AsyncFoundationSuite",
+        "exit": 0,
+        "stdout_sha256": "282ea7a0a57847be0fff2fcde5f61f223828f6037dcda6138676c7611d3ca81f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.DebtRegressionSuite",
+        "exit": 0,
+        "stdout_sha256": "d18c7e744455634a055216442ea32f06ca1bf15a2b391ec9f762a39cb36bb796",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.CheckpointRetentionSuite",
+        "exit": 0,
+        "stdout_sha256": "e5bddbb41d71919ccee1d8b333ce4fb54b58975f0cb9daf9fbe4318988b9be32",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.TowerRegistrySuite",
+        "exit": 0,
+        "stdout_sha256": "a4e14a3e5610447e051fc0afd5729f3cb2ab372a25e70d2e5483dab6e59519d7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.LandEconomySuite",
+        "exit": 0,
+        "stdout_sha256": "a0d846d48f24934c9e062a5a2cf47e29e9bfe042c88579ad22e77b681d43e8b8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.CalendarTimelineSuite",
+        "exit": 0,
+        "stdout_sha256": "38b790aaf12c8e568660787389e89df3170e744b87d9fc27dfadb66f78c7eb67",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.ConstructionSuite",
+        "exit": 0,
+        "stdout_sha256": "125f0f20c606ff19d3b02b073189eaa1b2256ffd63cd006f50ca45b12fa9e5d7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.PersonTravelSuite",
+        "exit": 0,
+        "stdout_sha256": "74b322ab28f4731fa463399e772ae0d60c4824c4cb8e67c3a9d2474787caffbf",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.LiftFleetSuite",
+        "exit": 0,
+        "stdout_sha256": "47ac914ac01018b826a6224348e5c0a5fcdf2bc649349d487d4d5b9fc03263e6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.BusinessEconomySuite",
+        "exit": 0,
+        "stdout_sha256": "fd9c027b2b132e014aa2baef7b0faf9a153a6c881848f2ab80c915e08c13bfa7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.ServiceVisitSuite",
+        "exit": 0,
+        "stdout_sha256": "83502f0d337386032c3d584a4428465bc07e95c5e6aaec5a24eb0a7a7a87f3fe",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.HotelSuite",
+        "exit": 0,
+        "stdout_sha256": "15864c6e1cfe82065ea31d74b79c1840647a2a567f0927ed0498a0b1e5d40268",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.CondoSuite",
+        "exit": 0,
+        "stdout_sha256": "d8d10219f7ce4a9514ecad8803c5bbb859e4e74a880f825cb0ab1b0a79d15365",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.MaintenanceSecuritySuite",
+        "exit": 0,
+        "stdout_sha256": "10b03dc82a8b2d9f198a1266d5c1c06a1698840095c9ab676f27fae2872bfe5a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.SearchRecoverySuite",
+        "exit": 0,
+        "stdout_sha256": "4fd824c9d616d80bd95f020cf51d477819025bfe3d3b793cff818db183433a3d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.HazardSuite",
+        "exit": 0,
+        "stdout_sha256": "0c2b19917cce5db84ecc201fd8fab8c8874bd3bc4deff0f6e29c9825701e8e5e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.ProgressionSuite",
+        "exit": 0,
+        "stdout_sha256": "f59b9442942c4af04c87ef44b968d64cc07b7197e59fa5557929deb919e779fe",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.DriverRecoverySuite",
+        "exit": 0,
+        "stdout_sha256": "b4f4e77eb8959bfe47b5d89a778ae95384a119342a30ed1b193d8522414255bd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.HeadlessScaleSuite",
+        "exit": 0,
+        "stdout_sha256": "06c02ed612a604efa2da1c1d5ed989523aacf97205544c475358f2a5c519a68e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.HeadlessIntegrationSuite",
+        "exit": 0,
+        "stdout_sha256": "eb75ed153ff607ffa9b7953c00f926611f564bf097112c9b02dc326ff4d24c83",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.HeadlessSaveSuite",
+        "exit": 0,
+        "stdout_sha256": "36c2937859750e4e19fb30ca226b0f9a84a9ca701b958e88edbc773d70fe998f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.AutonomousOfficeSuite",
+        "exit": 0,
+        "stdout_sha256": "9246f17e8a320d65a2e159a116b6a3402ce3bdf1601ed450dade983e7d151625",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.AutonomousCrewSuite",
+        "exit": 0,
+        "stdout_sha256": "b532eff54158f3b20a4ed9be5fa3b2291ce109f2b1254bc9cd796d9e363cae40",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.WorksiteSuite",
+        "exit": 0,
+        "stdout_sha256": "6ae589e306cd6d89525d03abceea26a02bf3ab4a18708214ff2275fab50f4bca",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.LiftAutomationSuite",
+        "exit": 0,
+        "stdout_sha256": "4ad73cbddbe7efbea476e1e0704f09998509ff01c299f17a3008fb798613efe3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.SharedShaftSuite",
+        "exit": 0,
+        "stdout_sha256": "ae1fc78b236ac3cae78c4bf77b238744d2d24ae2bb33857090e7c2ea6e19fb61",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.CrewOrderSuite",
+        "exit": 0,
+        "stdout_sha256": "307601cc4ab84ea5b429236a70010b5e188285087ece6e17dc77f80e81fc1b85",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.LogicalBuildSuite",
+        "exit": 0,
+        "stdout_sha256": "ce3cc60461255267ba82733eeb7e82933b5f5900a33a8e4b6291a1cebdcc2e77",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.CommissioningSuite",
+        "exit": 0,
+        "stdout_sha256": "c0a3eee85376c2da40ba05909d726c5fe08468ce0c4d3817998213cfea1b14da",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.BuildPaymentSuite",
+        "exit": 0,
+        "stdout_sha256": "84de042a850e8c1e95330e9e1d8f1af0ea9e5ae880b90be3fe46f936a3e4dec5",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.ReceptionBootstrapSuite",
+        "exit": 0,
+        "stdout_sha256": "567f01040dd7d4a4426134028e0b0f7131757c994bf5725b6bb0dc7f9db4c974",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.TransportRecoverySuite",
+        "exit": 0,
+        "stdout_sha256": "a691a3e3a876a481e0478ca963240fd01dc174de5322c0f3c8f0cae89221c9d3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.ConstructionRecoverySuite",
+        "exit": 0,
+        "stdout_sha256": "aaa18e95ffffd527813b9281a7a47fd5557dab838559cd9ef31486ec09335463",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.ApplicantArrivalSuite",
+        "exit": 0,
+        "stdout_sha256": "9aa15642f5815a0452469d854034a7894b21c66b1d977edc214c41e425243ba7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.ServiceDemandSuite",
+        "exit": 0,
+        "stdout_sha256": "ddc5610b0aa6a8095d184b49315058453e48774a75c9329422e51a436e41a114",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.IncidentDriverSuite",
+        "exit": 0,
+        "stdout_sha256": "121adc6e90b04dad62526c91b27f97e61c1532454cbf597465c8629e8754f947",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.HousingDriverSuite",
+        "exit": 0,
+        "stdout_sha256": "64b55fd89e065566b955c863d188f3fad29e1ca10ebdd9360ec992be18b0229b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.OfficeLifecycleSuite",
+        "exit": 0,
+        "stdout_sha256": "e15b07091582e4e2617fa6f3a86042b53dc9f7dde9f4ba072f3dbb3af8303f63",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.HotelDemandSuite",
+        "exit": 0,
+        "stdout_sha256": "b781c527002e4fd7c2278f7574ec5aeb1c88b2ebe51c1ab6e936ed4687d03ed1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.HotelVipSuite",
+        "exit": 0,
+        "stdout_sha256": "e73abf6b824a441f1f504bd11563faab6d5d73533a56c4d10005067973c9d809",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.ProgressionDriverSuite",
+        "exit": 0,
+        "stdout_sha256": "7fcbe0b86c6a243776619c70fbbbfef1e2dbb8e441d4eb6d4da5230613c9a034",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.ScheduledServiceSuite",
+        "exit": 0,
+        "stdout_sha256": "7d568aaba339d1dd86d5940e7aa1fd3e083415f3fd2427434e52541412006b9f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.WasteSuite",
+        "exit": 0,
+        "stdout_sha256": "f3b21741531e433fd8253ff0717db96f4f74ecc3aa78659c8799348532251960",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.QuoteRetentionSuite",
+        "exit": 0,
+        "stdout_sha256": "4eaa2f0bfc39d707889d99176718b0dbc3ace0458bef243232998da9c941201b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.ArrivalSourceSuite",
+        "exit": 0,
+        "stdout_sha256": "b75573ca80e295952042a80def7e46c2d345a46e4a6be90abf707d2b5e72baab",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.RuntimePostSuite",
+        "exit": 0,
+        "stdout_sha256": "56de7b320846a3e05d1ba08526c05ad354c5fb2a4a895fb7a398ef2262e0b52b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.RoomVolumeSuite",
+        "exit": 0,
+        "stdout_sha256": "80dc1ef6bd14c1e5177d99a14b3b7d4ff5bfe92949a0fc6b64fab6b5960861c0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.RoomInputSuite",
+        "exit": 0,
+        "stdout_sha256": "7c99ac3ea4a8cd4d87f491de0c76c519f6cafe5e8f4f1b08d1105a5ad1da6473",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.RoomProfileBindingSuite",
+        "exit": 0,
+        "stdout_sha256": "76ba06fb439ebea28a33b6e57b91410f3b652d039373fb82749f9538bdf153df",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.RoomProfileLifecycleSuite",
+        "exit": 0,
+        "stdout_sha256": "d907ac215caa8a749aa6a91f21e904f1b882bcd99c0a74acbd70395f406b568a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.ArchitectureGate",
+        "exit": 0,
+        "stdout_sha256": "bc68233f59d025afcaeace293e9463a160313601db598d4e1ca1afd9e4dd3dc3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "suite": "com.simblocktower.foundation.SourceMetrics",
+        "exit": 0,
+        "stdout_sha256": "fd4122d69634c222e2223ecd8b0fe497aa8cdf3581cf92a7090f16cab9bf31ed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "negative_control_pass": true,
+    "negative_control_error": "Exception in thread \"main\" java.lang.AssertionError: external/test dependency com.simblocktower.foundation.SimulationManifest -> com.simblocktower.foundation.ArchitectureGate\n\tat com.simblocktower.foundation.ArchitectureGate.main(ArchitectureGate.java:75)\n"
+  },
+  "control_checks": {
+    "command": "/usr/bin/python3 -B scripts/activation_checks.py",
+    "exit": 0,
+    "stderr": "test_archive_traversal (__main__.Checks.test_archive_traversal) ... ok\ntest_candidate_members (__main__.Checks.test_candidate_members) ... ok\ntest_client_exit_zero_before_terminal_rejected (__main__.Checks.test_client_exit_zero_before_terminal_rejected) ... ok\ntest_client_protocol_two_sessions (__main__.Checks.test_client_protocol_two_sessions) ... ok\ntest_client_timeout_requests_graceful_stop (__main__.Checks.test_client_timeout_requests_graceful_stop) ... ok\ntest_corrupt_or_truncated_journal (__main__.Checks.test_corrupt_or_truncated_journal) ... ok\ntest_dependency_gate (__main__.Checks.test_dependency_gate) ... ok\ntest_duplicate_or_failed_lifecycle (__main__.Checks.test_duplicate_or_failed_lifecycle) ... ok\ntest_failed_stage_and_evidence (__main__.Checks.test_failed_stage_and_evidence) ... ok\ntest_good_restart_and_stale_marker (__main__.Checks.test_good_restart_and_stale_marker) ... ok\ntest_latest_result_atomic_and_replaced (__main__.Checks.test_latest_result_atomic_and_replaced) ... ok\ntest_observer_source_boundary (__main__.Checks.test_observer_source_boundary) ... ok\ntest_restart_requires_qualified_prior_markers (__main__.Checks.test_restart_requires_qualified_prior_markers) ... ok\ntest_sole_disposable_world (__main__.Checks.test_sole_disposable_world) ... ok\ntest_wrong_restart_and_failed_observer (__main__.Checks.test_wrong_restart_and_failed_observer) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.484s\n\nOK\n"
+  },
+  "marker_codec": {
+    "command": "javac -d <disposable-local-dir> scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationSignals.java",
+    "exit": 0,
+    "jdk": "21.0.12.1",
+    "stderr": ""
+  },
+  "preservation": {
+    "command": "make verify-migration PYTHON=/usr/bin/python3",
+    "exit": 0,
+    "stdout": "/usr/bin/python3 -c \"import sys; sys.exit(0 if __debug__ else 'Refusing optimized Python: verification requires assertions')\"\n/usr/bin/python3 -B scripts/check_local_lineage.py\nLOCAL_LINEAGE_GUARD_PASS [SBT local migration profile] 161 self seals, 159 Parent relations, 2 roots, max depth 4, 1299 local links, no cycles; NOT semantic acceptance\n/usr/bin/python3 -B scripts/check_preserved_source.py\nPRESERVED_SOURCE_FIDELITY_PASS 93 exact historical source identities, 16 reconstructed deltas; no native build or replay\nHISTORICAL_TEST_VARIANTS_PASS 314 exact source identities, 171 direct deltas; no standalone/native build claim\nHISTORICAL_METADATA_PASS 543 source records across eight manifests; exact byte reconstruction, not runtime acceptance\n/usr/bin/python3 -B experiments/preserved/adapter-model-fixtures/check_fixture_pool.py\nAPI_DOUBLE_FIDELITY_PASS 248 exact sources, 160106 bytes, 1765 archived path bindings, 3 exact overlay profiles; NOT_NATIVE_PROOF\n/usr/bin/python3 -B scripts/check_frozen_transfer.py\nEXACT_SOURCE_IDENTITY_PASS 329 members: source-manifest.json\nFROZEN_I0.18zk_SOURCE_TRANSFER_PASS; 328 original checksum entries; no product build\nEXACT_SOURCE_IDENTITY_PASS 6 members: source-manifest.json\nEXACT_SOURCE_IDENTITY_PASS 133 members: zi-source-manifest.json\nEXACT_SOURCE_IDENTITY_PASS 133 members: tested-source-manifest.json\nEXACT_SOURCE_IDENTITY_PASS 148 members: tested-source-manifest.json\nFROZEN_TRANSFER_AND_INDEPENDENT_REPLAY_INPUTS_PASS; source identities only, no native run\n"
+  },
+  "actual_preflight": {
+    "command": "/usr/bin/python3 -B scripts/native_activation.py --mode test --preflight-only",
+    "exit": 1,
+    "state": "BLOCKED_OR_FAILED",
+    "error": "RuntimeError: No actual JDK 25 found. Set SBT_JDK25_HOME to the existing JDK 25 directory (not bin); no system changes were made.",
+    "native": "NOT_RUN",
+    "client": "NOT_RUN",
+    "observer_inputs": {
+      "scripts/native-client/TEST-CLIENT-OPTIONS.defaults.txt": "281e655b1f264a511fad1c1afa620a46c52b5cde9e7bdf5a8194938013a38f44",
+      "scripts/native-client/build.gradle": "0fbe8dbf50844072c7fa396ca7db2e99886377760563b12f512a36131e447a5b",
+      "scripts/native-client/settings.gradle": "fb5192b78e65f897b634342a5f7ec154372c16fb68ee2081fa6e4e18cb228a30",
+      "scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationClient.java": "ab923079b67616c1047ceeb34a2649659ec71894acf4fcfd6424c6577f6ad9ee",
+      "scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationSignals.java": "4d93cea3696a022ce5541a7e0617d9b761279184232dbd79bb0869764c27c2cc",
+      "scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationTest.java": "a482d4a544a4013a559689763df255f690d23c9b3b6b3c8170d19c2e13a1a533",
+      "scripts/native-client/src/main/resources/META-INF/neoforge.mods.toml": "9b37688962b3623c3eacd2e10bcc3b1b16b657cb7f5b7bdbfd2a1d89df781176"
+    },
+    "build_inputs": {
+      "build.gradle": "bee238b9254f794ad1a012f55599c4f392dc65d914f0a4a473452ceb82de009f",
+      "settings.gradle": "dc35da6d368c892ca1abab1d400d2cb90b0a10bc0d6ed3dc269c94243a3a9048",
+      "gradle.properties": "7cea59baa4c4b106d70db276d3662ef54bbcaea314d468d0025e326997e435ed",
+      "scripts/native_activation.py": "e656e852df658a7e3ecf1646ba3ec7cb60f276ce7445566cc4696bb881e7b498",
+      "scripts/ActivationDependencies.java": "7c2a6229ad461d28fb932b1ae0d77d3bfbe38fd463731c10b19dcb620c48f7f3",
+      "scripts/run_active_foundation.py": "3037a99ba89acb1f3fa05ce7e342825a40da7e76e69698dab9a3410d708ebf8c",
+      "Makefile": "3dea7a33146fafa9dbbcaa57786531344c358d9829932d398de136b1607ce3aa",
+      ".vscode/tasks.json": "9cae7b3d75a250f5a99c5dc50e7ee23e7db1955e777423d90260bdcf524afab6",
+      "scripts/activation_checks.py": "670c84369fa50ee145e3bbe8bdada4e0dfcf55b2c77a60fbdae2839599dd3cf5",
+      "scripts/operator-keybindings.json": "e4b7880b505571cfcb0c91eac87d0e99a4b4adf1c5f89d66f39a465f52a95bdd",
+      ".vscode/settings.json": "9a8a7f73211e92f6da6868fd78904814926b24b118c12ef1cdc210d6d2ab304b"
+    },
+    "verified_zip_sha256": "c3f8f3c3cd8dadc2bcd72e9f2441811a088a75e0d736d2368dcfeb2657da606b"
+  },
+  "operator_report": {
+    "source": "Sigma screenshots of prior Ctrl+V execution, carrier 004-1-1",
+    "result": "EULA declined or not supplied; no native test; result path printed but file bytes not supplied. IDE configuration hid dist."
+  },
+  "native": "NOT_RUN",
+  "dedicated": "NOT_RUN"
+}

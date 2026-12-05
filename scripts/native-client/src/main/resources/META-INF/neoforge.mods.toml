@@ -1,0 +1,24 @@
+license="Apache-2.0"
+[[mods]]
+modId="sbtactivationtest"
+version="1"
+displayName="SBT Activation Test Observer"
+description="Isolated test-only lifecycle observer."
+[[dependencies.sbtactivationtest]]
+modId="simblocktower"
+type="required"
+versionRange="[0.0.1-activation]"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.sbtactivationtest]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.103]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.sbtactivationtest]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,4 @@
+[
+  { "key": "ctrl+b", "command": "workbench.action.tasks.build" },
+  { "key": "ctrl+v", "command": "workbench.action.tasks.test" }
+]

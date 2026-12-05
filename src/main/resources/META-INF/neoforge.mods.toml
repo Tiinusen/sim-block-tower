@@ -1,0 +1,20 @@
+license="Apache-2.0"
+[[mods]]
+modId="simblocktower"
+version="0.0.1-activation"
+displayName="SimBlockTower"
+description='''Minimal ordinary runtime activation; gameplay profiles are not enabled.'''
+[[dependencies.simblocktower]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.103]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.simblocktower]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="BOTH"
+[[mixins]]
+config="sbt-native-movement.mixins.json"

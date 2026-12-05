@@ -1,0 +1,13 @@
+{
+  "boundary": "New ordinary composition files, candidate only; frozen originals unchanged. Native build NOT_RUN.",
+  "additions": [
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/SimBlockTower.java",
+      "sha256": "217589abd19c0960a97a43abdb4ba523fe45aabf2f5888931696aadf0360e5d1"
+    },
+    {
+      "path": "src/main/resources/META-INF/neoforge.mods.toml",
+      "sha256": "f0c0bb7a5bb21056e6db4d8713000ee4992cab261e8d387301fff05a6ab51247"
+    }
+  ]
+}

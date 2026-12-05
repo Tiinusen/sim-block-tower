@@ -2,24 +2,26 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Build and run main mod (source migration pending)",
+      "label": "Build main mod",
       "type": "process",
-      "command": "make",
-      "args": ["build"],
-      "windows": { "command": "make", "args": ["build", "PYTHON=python"] },
+      "command": "python3",
+      "args": ["-B", "scripts/native_activation.py", "--mode", "build"],
+      "windows": { "command": "python" },
       "options": { "cwd": "${workspaceFolder}" },
       "group": { "kind": "build", "isDefault": true },
-      "problemMatcher": []
+      "problemMatcher": [],
+      "runOptions": { "instanceLimit": 1 }
     },
     {
-      "label": "Run selected experiment (headless migration check)",
+      "label": "Run selected test",
       "type": "process",
-      "command": "make",
-      "args": ["test"],
-      "windows": { "command": "make", "args": ["test", "PYTHON=python"] },
+      "command": "python3",
+      "args": ["-B", "scripts/native_activation.py", "--mode", "test"],
+      "windows": { "command": "python" },
       "options": { "cwd": "${workspaceFolder}" },
       "group": { "kind": "test", "isDefault": true },
-      "problemMatcher": []
+      "problemMatcher": [],
+      "runOptions": { "instanceLimit": 1 }
     }
   ]
 }

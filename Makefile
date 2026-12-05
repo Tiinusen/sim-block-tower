@@ -1,13 +1,19 @@
 PYTHON ?= python3
 EXPERIMENT ?= guided-lift
-.PHONY: build test clean verify-migration
+.PHONY: build test test-historical test-active-foundation clean verify-migration
 
-# Inactive frozen source is recoverable; no product build is enabled.
+# Candidate native build; real toolchain required, evidence exported on failure.
 build:
-	@$(PYTHON) -c "raise SystemExit('Main mod source consolidation is pending; frozen-source recovery is available; no product build is configured.')"
+	$(PYTHON) -B scripts/native_activation.py --mode build
 
 test:
-	$(PYTHON) scripts/run_experiment.py $(EXPERIMENT)
+	$(PYTHON) -B scripts/native_activation.py --mode test
+
+test-historical:
+	$(PYTHON) -B scripts/run_experiment.py $(EXPERIMENT)
+
+test-active-foundation:
+	$(PYTHON) -B scripts/run_active_foundation.py
 
 # Supplemental read-only migration guard; not the default selected experiment.
 verify-migration:
@@ -18,4 +24,4 @@ verify-migration:
 	$(PYTHON) -B scripts/check_frozen_transfer.py
 
 clean:
-	$(PYTHON) scripts/clean.py
+	$(PYTHON) -B scripts/clean.py
