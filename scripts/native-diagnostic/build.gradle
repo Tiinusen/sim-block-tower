@@ -17,6 +17,8 @@ neoForge {
             gameDirectory = project.file('../diag-' + arm)
             disableIdeRun()
             systemProperty 'sbt.diagnostic.arm', arm
+            systemProperty 'sbt.diagnostic.ordinal', providers.gradleProperty('sbtDiagnosticOrdinal').getOrElse('1')
+            systemProperty 'sbt.diagnostic.total', providers.gradleProperty('sbtDiagnosticTotal').getOrElse('1')
             systemProperty 'sbt.test.transport', (arm == 'transport').toString()
             systemProperty 'sbt.test.capacity', arm.startsWith('capacity').toString()
             systemProperty 'sbt.diagnostic.diskHoldPosts', arm == 'capacity-held' ? '120' : '0'

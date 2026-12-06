@@ -1,0 +1,84 @@
+{
+  "modified_existing": {
+    ".vscode/tasks.json": {
+      "before": "440afe8cb5abff3a86f5aae7956c841433efd8f55c5fc3e713d41b91589946da",
+      "after": "209237737ab13b44947720f79783e97f68ee44f28b4ddb997754aadde2db645d"
+    },
+    "README.md": {
+      "before": "aa1bae0d8e2d89570ab9d05fb217585bea20b5bffac317e87740514d826a7999",
+      "after": "6ed76dbec465820eafea56bf902c414f6b61a88a3c6ca44411a0990cb3b8d04c"
+    },
+    "scripts/activation_checks.py": {
+      "before": "e0fb8fb06fa65007ccfb31b5a5fc78c3dd71c07e23acec55876d942451561da6",
+      "after": "8a6f6953306d6af0e86cede1c08dbe05c60b6d69547831a497a7519e43d57fa1"
+    },
+    "scripts/native-diagnostic/build.gradle": {
+      "before": "1b006718978bccf00de2d19022e3fbb804514983d7fa50dec13b7ebafa8459e5",
+      "after": "ae59b0115f1c702e93c817e8bbbe5fd4064dd76be092df6d7ec1387defda044c"
+    },
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java": {
+      "before": "84e429fffc45442aeeb09b2d0b68f8414fd90bdfae199393f6daaee5eb67897d",
+      "after": "1a6bb777f24508f3b2b2fad4b4c6691d2f5eadcd7539b7ac2c73f11982163e94"
+    },
+    "scripts/native_activation.py": {
+      "before": "64faa243228ac02dc7c07402e27c1f059a8513fbcc18e657175d472f5e960d01",
+      "after": "9a94e947e2acc0a5a1ab3e1926306b68fe1648f2ea6fa486c478ad82654cb821"
+    },
+    "scripts/native_scenarios/mobility_diagnostics.py": {
+      "before": "359c354cf68c2f3fd43c1895e59e14d54fa96e3ff24eff84f4e79fa1dd93ce5f",
+      "after": "c229ebb95555b8bf7847767d2e826973976c1f70930ba2fdccaac73b88336048"
+    },
+    "scripts/selected-native-test.json": {
+      "before": "2b06d38e0255b5e39619e975840dbff1b208873958501337fd40a35ab2055ed2",
+      "after": "4c84a341ce5a525ffc20c3bce6f88d6f45684383ec5576dfae05aa198a278680"
+    }
+  },
+  "production_unchanged": 121,
+  "runner_controls": 46,
+  "selected": "transport-integration",
+  "maximum_boots": 1,
+  "full_profile_boots": 5,
+  "actual_negative_replay": {
+    "state": "NEGATIVE_DURABLE_FIRST_STEP_CONFIRMED",
+    "journal_sha256": "a06eddd4c4f19a5b13a9b934d55d99635f6594ac30c08474a7425ef9175f06fd",
+    "sequence": 325,
+    "departure_seq": 317,
+    "attempt_seq": 318,
+    "verified_seq": 319,
+    "first_operation": "2e8a6c88-4538-3086-a2e9-e9f523f20b70",
+    "riding_orders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "waiting_orders": [
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      22
+    ],
+    "original_offered": 21,
+    "adapter_applied_post": 1503,
+    "later_live_readback": false,
+    "later_readback_post": 1511,
+    "scope": "Underfilled first step, not completed ride or live later readback success"
+  },
+  "missing_manifest_control": "rejected",
+  "native_v12_compile_or_run": "NOT_RUN",
+  "strict_regression": "NOT_RUN_NO_PRODUCT_CHANGE"
+}

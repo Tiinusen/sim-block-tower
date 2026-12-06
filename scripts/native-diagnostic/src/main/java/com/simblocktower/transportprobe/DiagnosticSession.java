@@ -1,6 +1,7 @@
 package com.simblocktower.transportprobe;
 
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
@@ -15,7 +16,21 @@ public final class DiagnosticSession {
     private ActivationSignals.Request request;
     private MinecraftServer server;
     private int posts;
-    private boolean done;
+    private boolean done, announced;
+    private static String progress(){
+        String arm=System.getProperty("sbt.diagnostic.arm");
+        String label=switch(arm){
+            case "seed" -> "Clean world template (no gameplay test)";
+            case "capacity-control" -> "Mixed capacity control (no disk hold)";
+            case "capacity-held" -> "Mixed capacity: deliberate journal hold";
+            case "transport" -> "Transport integration + scaffold";
+            case "scaffold" -> "Independent scaffold";
+            default -> throw new IllegalStateException("Unknown diagnostic arm");
+        };
+        int ordinal=Integer.getInteger("sbt.diagnostic.ordinal",1), total=Integer.getInteger("sbt.diagnostic.total",1);
+        if(ordinal<1||ordinal>total||total>5)throw new IllegalStateException("Invalid finite boot count");
+        return "SBT boot "+ordinal+"/"+total+": "+label+(ordinal==total?" (final boot)":"");
+    }
     static boolean seed(){return "seed".equals(System.getProperty("sbt.diagnostic.arm"));}
     @SubscribeEvent public void start(ServerStartedEvent e){
         try {
@@ -34,6 +49,7 @@ public final class DiagnosticSession {
             var ps=server.getPlayerList().getPlayers();
             if(ps.isEmpty())return;
             if(ps.size()!=1||!ps.getFirst().isCreative()||ps.getFirst().level()!=server.overworld())throw new IllegalStateException("One Creative overworld player required");
+            if(!announced){ps.getFirst().sendSystemMessage(Component.literal(progress()));announced=true;}
             if(seed()){
                 if(++posts<20)return;
                 if(Files.exists(server.getWorldPath(LevelResource.ROOT).resolve("simblocktower")))throw new IllegalStateException("Seed unexpectedly has runtime journal");

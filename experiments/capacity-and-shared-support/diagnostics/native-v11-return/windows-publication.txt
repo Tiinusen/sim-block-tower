@@ -1,0 +1,11 @@
+java=25.0.5+8-LTS
+vendor=Eclipse Adoptium
+os=Windows 11 10.0
+filesystem=NTFS
+file-force=PASS
+directory-force-before=FAIL java.nio.file.AccessDeniedException: C:\Users\micro\Documents\Repos\Tiinusen\sim-block-tower\dist\test\activation\07b9c26f\publication-probe\publication-7453262050404724886
+atomic-replace-existing=PASS
+directory-force-after=FAIL java.nio.file.AccessDeniedException: C:\Users\micro\Documents\Repos\Tiinusen\sim-block-tower\dist\test\activation\07b9c26f\publication-probe\publication-7453262050404724886
+reopen-and-retain=PASS
+all-current-primitives=false
+scope=primitive availability and normal readback only; not power-loss durability

@@ -7,7 +7,7 @@ import subprocess, sys, time, uuid, zipfile, signal, codecs, stat, importlib
 from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNNER_FORMAT = 'sbt-native-activation-client-v11'
+RUNNER_FORMAT = 'sbt-native-activation-client-v12'
 # Standard Gradle user home is reused, as in the verified historical MDK runs.
 # Old project-owned cache is preserved but not used or repaired by this candidate.
 CACHE_POLICY = 'standard-gradle-home'
@@ -378,9 +378,9 @@ def inspect_dependencies(text, classes):
     return {'checked_classes':len(seen),'rows':count,'unique_edges':len(edges)}
 
 
-def raw_boundaries(path):
+def raw_boundaries(path, event_kinds=()):
     # A NEW disposable smoke save cannot have a checkpoint. Verify every frame hash and ordinal.
-    raw=path.read_bytes(); stream=io.BytesIO(raw); sequence=0; events=[]
+    raw=path.read_bytes(); stream=io.BytesIO(raw); sequence=0; events=[]; selected=[]
     def take(n):
         data=stream.read(n); require(len(data)==n,'Truncated journal'); return data
     while stream.tell()<len(raw):
@@ -399,9 +399,13 @@ def raw_boundaries(path):
             if kind in ('save.bind.v1','save.world.open.v1','save.world.seal.v1'):
                 require(n==1,'Save boundary must be isolated transaction')
                 events.append({'seq':seq,'kind':kind,'fields':[v.decode('ascii') for v in fields]})
+            if kind in event_kinds:
+                selected.append({'seq':seq,'kind':kind,'fields':[v.decode('ascii') for v in fields]})
         require(b.tell()==len(body),'Extra journal event bytes')
     require(sequence>0,'Empty journal')
-    return {'sha256':sha(path),'sequence':sequence,'events':events}
+    result={'sha256':sha(path),'sequence':sequence,'events':events}
+    if event_kinds: result['selected_events']=selected
+    return result
 
 
 def parse_lifecycle(text):
@@ -436,7 +440,10 @@ def verify_boundary(life, journal, prior=None):
 # fixed module and own its specific source tree and oracle. No arbitrary path or
 # all-scenarios fallback is accepted.
 SCENARIO_SELECTION = 'scripts/selected-native-test.json'
-SCENARIO_REGISTRY = {'lifecycle-smoke': 'native_scenarios.lifecycle_smoke', 'mobility-diagnostics': 'native_scenarios.mobility_diagnostics'}
+SCENARIO_REGISTRY = {'lifecycle-smoke': 'native_scenarios.lifecycle_smoke',
+                     'mobility-diagnostics': 'native_scenarios.mobility_diagnostics',
+                     'transport-integration': 'native_scenarios.mobility_diagnostics',
+                     'scaffold-only': 'native_scenarios.mobility_diagnostics'}
 MANUAL_ROOT = 'scripts/native-manual'
 MANUAL_FILES = ('build.gradle', 'settings.gradle', 'CLIENT-OPTIONS.defaults.txt')
 
@@ -459,7 +466,7 @@ def load_scenario(explicit=None):
     digest=sha(module_path)
     module=importlib.import_module(name)
     require(Path(module.__file__).resolve()==module_path.resolve() and
-            sha(module_path)==digest and module.SCENARIO_ID==selected and callable(module.run) and
+            sha(module_path)==digest and selected in getattr(module,'SCENARIO_IDS',(module.SCENARIO_ID,)) and callable(module.run) and
             isinstance(module.PASS_STATE,str) and 'PASS' in module.PASS_STATE,
             'Native scenario module identity or contract mismatch')
     info={'id':selected,'configured':selection['scenario'],
@@ -957,10 +964,19 @@ class Execution:
             if p.is_file() and not (self.evidence/'foundation-receipt.json').exists(): shutil.copy2(p,self.evidence/'foundation-receipt.json')
         self.save()
         output=self.run/f'SBT-ACTIVATION-RESULT-{self.run_id}.zip'
-        with zipfile.ZipFile(output,'x',zipfile.ZIP_DEFLATED) as z:
-            for p in sorted(self.evidence.rglob('*')):
-                if p.is_file(): z.write(p,p.relative_to(self.evidence).as_posix())
-        with zipfile.ZipFile(output) as z: require(z.testzip() is None and 'receipt.json' in z.namelist(),'Evidence ZIP verification failed')
+        pending=output.with_suffix('.zip.partial')
+        require(not output.exists() and not pending.exists() and not redirect(output) and not redirect(pending),
+                'Unsafe per-run evidence destination')
+        try:
+            with zipfile.ZipFile(pending,'x',zipfile.ZIP_DEFLATED) as z:
+                for p in sorted(self.evidence.rglob('*')):
+                    if p.is_file(): z.write(p,p.relative_to(self.evidence).as_posix())
+            with zipfile.ZipFile(pending) as z:
+                require(z.testzip() is None and 'receipt.json' in z.namelist(),'Evidence ZIP verification failed')
+            pending.replace(output)
+        except BaseException:
+            pending.unlink(missing_ok=True)
+            raise
         # Latest is a verified byte-identical copy; every run retains its own original.
         if self.mode=='test' and self.receipt['state']!='SYNTHETIC_NEGATIVE_CONTROL':
             latest=ROOT/'dist/test/SBT-ACTIVATION-LATEST.zip'

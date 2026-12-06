@@ -1,0 +1,215 @@
+{
+  "archive": {
+    "name": "allt.zip",
+    "size": 208670032,
+    "sha256": "fbdc3d234560dc18af02095963bd205bc98f74e266a60303799ca721dc7ae0d2",
+    "crc": "PASS",
+    "nested_partial": {
+      "name": "SBT-ACTIVATION-RESULT-20261206T140537Z-07b9c26f.zip",
+      "sha256": "d7fce68d2d2501b9d65b0c663435f83621070143d235d70943421dc00d70bb04",
+      "crc": "PASS",
+      "receipt_present": false,
+      "shared_byte_identical_members": 50
+    }
+  },
+  "raw_sources": {
+    "evidence/receipt.json": "77784f0653226a7e30320a5ee78b77cca68cc3b9991731a81a83ff2a49419b78",
+    "evidence/windows-publication-probe.log": "e9ca39a40866fc90a4f9598e632102be4b09f47f8aded2a6df13fe64d736c3ad",
+    "evidence/diagnostic-HeadlessIntegrationSuite.log": "b751d8f1cc03f78ed4e96a71e6d997e4425912aec664f421a7892992b5119670",
+    "evidence/diagnostic-HeadlessSaveSuite.log": "13ece431d6a848a36454548e433f8d95cdc7b28fb3920e10c841703f12f1a735",
+    "evidence/capacity-control-independent-oracle.log": "c93856c6bb157451630a220e87bc9b477db8a20ec698be6607074c8945878260",
+    "evidence/capacity-held-independent-oracle.log": "b7f1f3aaf542c3d986296892b14a98eb9846398afffec85fc009b59655877813",
+    "evidence/native-capacity-control/console.log": "6caeedc6d4d0f7c3cfb19d0a2870c18b6c1462793d903d0736909077bb2be677",
+    "evidence/native-capacity-control/foundation-v1.journal": "1dec25c95d4f6bb029c1ef8a18a55b9783611a78122d37e154fffa1f23de34a8",
+    "evidence/native-capacity-control/sbt-k3-evidence/boarding-schedule.tsv": "39865e5ab8369070030de8f523b51ba9d216ca475b290fbd911792a820e88cf0",
+    "evidence/native-capacity-control/sbt-k3-evidence/events-12e8fc41-971a-4c41-93cb-ca0125ce719d.tsv": "15015ee9827a0750712d79bb5c0523877fa5043b2e8dd2daef90e6ed52a21755",
+    "evidence/native-capacity-held/console.log": "f34548369bcec353114f435411470a4eed2533e73f46f50e550d979cd737524d",
+    "evidence/native-capacity-held/foundation-v1.journal": "a06eddd4c4f19a5b13a9b934d55d99635f6594ac30c08474a7425ef9175f06fd",
+    "evidence/native-capacity-held/sbt-k3-evidence/boarding-schedule.tsv": "bc900ae7e4cd243f7256c3c9cb0e6a0290f18fd4df75c2a9f87301046e3941fa",
+    "evidence/native-capacity-held/sbt-k3-evidence/events-1ad99838-973c-4dde-b3d1-a4c394372108.tsv": "2e1e9ba5a7ff1192dba063a3057457d9ba49490290cbd9ab6ad9094db28daffa"
+  },
+  "run_id": "20261206T140537Z-07b9c26f",
+  "runner_sha256": "64faa243228ac02dc7c07402e27c1f059a8513fbcc18e657175d472f5e960d01",
+  "verified_input_counts": {
+    "inputs": 121,
+    "build_inputs": 16,
+    "observer_inputs": 14
+  },
+  "diagnostic_composition": {
+    "ordinary_candidate_sha256": "41bb46c7498bec5b676629190a16c82453394de5029a7855c3f9c00189e7e601",
+    "diagnostic_jar_sha256": "049c9674e7e58b812e42bd74c991bc41a06488c7fb2986f9418d5deb92fd0c2c",
+    "matching_product_classes": 664,
+    "excluded_entry": "com/simblocktower/neoforge/SimBlockTower.class",
+    "ordinary_mod_loaded": false
+  },
+  "arms": [
+    {
+      "name": "seed",
+      "state": "COLLECTED",
+      "timings": {
+        "client_ready_s": 14.167,
+        "world_claimed_s": 24.753,
+        "terminal_s": 26.819,
+        "exit_s": 29.876
+      }
+    },
+    {
+      "name": "capacity-control",
+      "state": "COLLECTED",
+      "timings": {
+        "client_ready_s": 14.196,
+        "world_claimed_s": 15.229,
+        "terminal_s": 120.478,
+        "exit_s": 123.538
+      },
+      "question_disposition": "SCOPED_PROBE_PASS",
+      "terminal_detail": "PASS_M12_SHARED_CAPACITY_SCOPED; full STANDARD one player and 20 NPCs, overflow retains original request; no full multi-player or general recovery acceptance",
+      "trace_sha256": "15015ee9827a0750712d79bb5c0523877fa5043b2e8dd2daef90e6ed52a21755",
+      "boarding": {
+        "samples": 632,
+        "requested_posts": 0,
+        "start_post": -1,
+        "timed_out": false,
+        "order13_gate_samples": 0,
+        "order13_pending_samples": 0,
+        "order13_distinct_poses_while_gate": 0,
+        "schedule_sha256": "39865e5ab8369070030de8f523b51ba9d216ca475b290fbd911792a820e88cf0"
+      },
+      "independent_oracle_exit": 0
+    },
+    {
+      "name": "capacity-held",
+      "state": "COLLECTED",
+      "timings": {
+        "client_ready_s": 14.192,
+        "world_claimed_s": 15.222,
+        "terminal_s": 92.405,
+        "exit_s": 94.966
+      },
+      "question_disposition": "UNDERFILL_OBSERVED",
+      "terminal_detail": "FAIL; step=181; java.lang.IllegalStateException: departure without full mixed occupancy; first physical step readback=false",
+      "trace_sha256": "2e1e9ba5a7ff1192dba063a3057457d9ba49490290cbd9ab6ad9094db28daffa",
+      "boarding": {
+        "samples": 948,
+        "requested_posts": 120,
+        "start_post": 1115,
+        "timed_out": false,
+        "order13_gate_samples": 120,
+        "order13_pending_samples": 119,
+        "order13_distinct_poses_while_gate": 1,
+        "schedule_sha256": "bc900ae7e4cd243f7256c3c9cb0e6a0290f18fd4df75c2a9f87301046e3941fa"
+      },
+      "independent_oracle_exit": 1
+    },
+    {
+      "name": "transport",
+      "state": "RUNNING"
+    }
+  ],
+  "windows_publication": {
+    "exit": 0,
+    "all_primitives": false,
+    "scope": "API capability and readback only, not power-loss durability"
+  },
+  "headless_results": [
+    {
+      "suite": "HeadlessIntegrationSuite",
+      "exit": 1
+    },
+    {
+      "suite": "HeadlessSaveSuite",
+      "exit": 1
+    }
+  ],
+  "independent_negative_audit": {
+    "state": "NEGATIVE_DURABLE_FIRST_STEP_CONFIRMED",
+    "journal_sha256": "a06eddd4c4f19a5b13a9b934d55d99635f6594ac30c08474a7425ef9175f06fd",
+    "sequence": 325,
+    "departure_seq": 317,
+    "attempt_seq": 318,
+    "verified_seq": 319,
+    "first_operation": "2e8a6c88-4538-3086-a2e9-e9f523f20b70",
+    "riding_orders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "waiting_orders": [
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      22
+    ],
+    "original_offered": 21,
+    "adapter_applied_post": 1503,
+    "later_live_readback": false,
+    "later_readback_post": 1511,
+    "scope": "Underfilled first step, not completed ride or live later readback success"
+  },
+  "positive_oracle": "CAPACITY_JOURNAL_REPLAY_PASS sequence=604 bodies=21 arrivals=21 unique_landings=21 originals=21 overflow=1 resumed=OperationId[value=0e7bd179-4e3c-30c8-b490-5b6e658ec0da] total_groups=28 other_pending=[] posts=[1347, 1353, 1353, 1359, 1359, 1365, 1365, 1371, 1371, 1401, 1401, 1407, 1407, 1411, 1437, 1463, 1489, 1515, 1541, 1567, 1593]",
+  "negative_original_positive_oracle_exit": 1,
+  "negative_original_positive_oracle_detail": "AssertionError: trace scope",
+  "cadence": {
+    "control_outgoing_horizontal_posts": [
+      1345,
+      1349,
+      1351,
+      1355,
+      1357,
+      1361,
+      1363,
+      1367
+    ],
+    "control_vertical_posts": [
+      1369,
+      1397,
+      1399,
+      1403,
+      1405
+    ],
+    "control_arrival_horizontal_posts": [
+      1409,
+      1435,
+      1461,
+      1487,
+      1513,
+      1539,
+      1565,
+      1591
+    ],
+    "control_arrival_horizontal_interval_posts": 26,
+    "observed_approx_seconds_per_block": 1.3,
+    "mspt_measured": false
+  },
+  "sigma_observations": {
+    "general_movement": "OK; boarding queue good",
+    "cabin": "lateral slow/stiff; vertical feels OK; overall slow",
+    "boarding": "NPC and player twice as fast, preferably Minecraft sprint speed",
+    "alighting": "release after safe corridor reached, not corridor-edge column staging",
+    "perceived_game_lag": "none; stiffness of movement logic",
+    "operator": "interrupted apparent repeated tests; asks explicit finite plan and no needless restarts"
+  },
+  "limits": [
+    "Archive original retained in conversation, not embedded in workspace",
+    "Transport interrupted, scaffold not run",
+    "Native diagnostic composition only, not ordinary product",
+    "Later live readback false, first step durable and applied",
+    "No original historical exact cause or observer overhead proof",
+    "Windows directory force denied, no power-loss proof"
+  ]
+}

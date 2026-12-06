@@ -395,6 +395,19 @@ raise SystemExit(9)
         self.assertEqual(a.one_world(client),'New World')
         (world.parent/'Other').mkdir()
         with self.assertRaises(RuntimeError): a.one_world(client)
+    def test_interrupted_export_does_not_publish_partial_zip(self):
+        from unittest.mock import patch
+        with patch.object(a,'ROOT',self.p):
+            e=a.Execution('test'); e.receipt['state']='BLOCKED_OR_FAILED'
+            with patch.object(zipfile.ZipFile,'write',side_effect=KeyboardInterrupt):
+                with self.assertRaises(KeyboardInterrupt): e.export()
+            self.assertFalse(list(e.run.glob('SBT-ACTIVATION-RESULT-*.zip')))
+            self.assertFalse(list(e.run.glob('*.partial')))
+            self.assertFalse((self.p/'dist/test/SBT-ACTIVATION-LATEST.zip').exists())
+            self.assertTrue((e.evidence/'receipt.json').is_file())
+            path=e.export()
+            with zipfile.ZipFile(path) as result:self.assertIsNone(result.testzip())
+
     def test_latest_result_atomic_and_replaced(self):
         from unittest.mock import patch
         with patch.object(a,'ROOT',self.p):
@@ -549,11 +562,44 @@ raise SystemExit(9)
 
     def test_selected_mobility_batch_and_unchanged_lifecycle(self):
         module,identity=a.load_scenario()
-        self.assertEqual(identity['id'],'mobility-diagnostics')
+        self.assertEqual(identity['id'],'transport-integration')
+        self.assertEqual(module.plan_for(identity['id']),('transport',))
+        self.assertEqual(a.load_scenario('scaffold-only')[0].plan_for('scaffold-only'),('scaffold',))
+        self.assertEqual(a.load_scenario('mobility-diagnostics')[0].plan_for('mobility-diagnostics'),('seed',*module.ARMS))
         self.assertEqual(module.ARMS,('capacity-control','capacity-held','transport','scaffold'))
         self.assertEqual(len(a.observer_members(module)),14)
         self.assertEqual(len(a.observer_members(a.load_scenario('lifecycle-smoke')[0])),7)
         self.assertEqual(len(a.source_members()),121)
+
+    def test_focused_diagnostic_fresh_world_no_restart(self):
+        from native_scenarios import mobility_diagnostics as m
+        from unittest.mock import patch, Mock
+        import types
+        e=types.SimpleNamespace(save=Mock(),run=self.p,evidence=self.p)
+        direct=self.p/'direct';direct.mkdir()
+        token=m.prepare_arm_control(direct,None,a)
+        self.assertEqual((direct/'sbt-activation-control/request').read_text().splitlines(),[token,'1','-'])
+        row={'state':'COLLECTED','name':'transport'}
+        with patch.object(m,'run_boot',return_value=(row,direct,self.p)) as boot,patch.object(m,'classify_arm') as classify:
+            m.collect_arms(e,a,self.p,'wrapper',m.plan_for('transport-integration'),None)
+            boot.assert_called_once_with(e,a,self.p,'wrapper','transport',None,None)
+            classify.assert_called_once_with(row,self.p,a)
+
+    def test_incomplete_boot_stops_remaining_plan(self):
+        from native_scenarios import mobility_diagnostics as m
+        from unittest.mock import patch, Mock
+        import types
+        e=types.SimpleNamespace(save=Mock(),run=self.p,evidence=self.p)
+        client=self.p/'seed-client'; seed=client/'saves/World';seed.mkdir(parents=True)
+        (seed/'level.dat').write_bytes(b'seed')
+        rows=[({'state':'COLLECTED','world':'World'},client,self.p),
+              ({'state':'FAILED_OR_INCOMPLETE','name':'capacity-control'},self.p,self.p)]
+        with patch.object(m,'run_boot',side_effect=rows) as boot,patch.object(m,'classify_arm') as classify:
+            with self.assertRaisesRegex(RuntimeError,'no further client starts'):
+                m.collect_arms(e,a,self.p,'wrapper',m.plan_for('mobility-diagnostics'),None)
+            self.assertEqual(boot.call_count,2)
+            self.assertEqual(boot.call_args.args[-2:],('World',seed))
+            classify.assert_not_called()
 
     def test_diagnostic_seed_and_independent_control(self):
         from native_scenarios import mobility_diagnostics as m

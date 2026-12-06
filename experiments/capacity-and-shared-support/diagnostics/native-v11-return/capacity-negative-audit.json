@@ -1,0 +1,40 @@
+{
+  "state": "NEGATIVE_DURABLE_FIRST_STEP_CONFIRMED",
+  "journal_sha256": "a06eddd4c4f19a5b13a9b934d55d99635f6594ac30c08474a7425ef9175f06fd",
+  "sequence": 325,
+  "departure_seq": 317,
+  "attempt_seq": 318,
+  "verified_seq": 319,
+  "first_operation": "2e8a6c88-4538-3086-a2e9-e9f523f20b70",
+  "riding_orders": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "waiting_orders": [
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    22
+  ],
+  "original_offered": 21,
+  "adapter_applied_post": 1503,
+  "later_live_readback": false,
+  "later_readback_post": 1511,
+  "scope": "Underfilled first step, not completed ride or live later readback success"
+}
