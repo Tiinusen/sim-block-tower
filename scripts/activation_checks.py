@@ -141,7 +141,7 @@ class Checks(unittest.TestCase):
 
     def test_fresh_preflight_failure_replaces_stale_latest(self):
         from unittest.mock import patch
-        with patch.object(a,'ROOT',self.p), patch.object(a.Execution,'preflight',side_effect=RuntimeError('synthetic preflight blocked')):
+        with patch.object(a,'ROOT',self.p), patch.object(a,'load_scenario',return_value=(None,{'id':'fixture'})), patch.object(a.Execution,'preflight',side_effect=RuntimeError('synthetic preflight blocked')):
             latest=self.p/'dist/test/SBT-ACTIVATION-LATEST.zip'; latest.parent.mkdir(parents=True); latest.write_bytes(b'stale')
             self.assertEqual(a.execute_fresh('test'),1)
             with zipfile.ZipFile(latest) as z:
@@ -267,7 +267,7 @@ class Checks(unittest.TestCase):
             self.assertEqual(list((self.p/'dist').iterdir()),[cache])
             old.mkdir()
             with patch.object(a.shutil,'rmtree',side_effect=OSError(145,'still busy')) as remove, \
-                 patch.object(a.time,'sleep'), patch.object(a,'Execution') as execution:
+                 patch.object(a.time,'sleep'), patch.object(a,'load_scenario',return_value=(None,{})), patch.object(a,'Execution') as execution:
                 with self.assertRaises(OSError): a.execute_fresh('test')
                 self.assertEqual(remove.call_count,5)
                 execution.assert_not_called()
@@ -408,5 +408,143 @@ raise SystemExit(9)
             with zipfile.ZipFile(latest) as z:
                 self.assertIsNone(z.testzip())
                 self.assertEqual(json.loads(z.read('receipt.json'))['error'],'second')
+
+
+    def manual_log(self,jar,extra='',window=True):
+        return ('[main/INFO] Mod List:\n\t\tName Version (Mod Id)\n\n'
+                '\t\tMinecraft 26.3 (minecraft)\n\t\tNeoForge 26.3.0.103 (neoforge)\n'
+                '\t\tSimBlockTower 0.0.1-activation (simblocktower)\n'+extra+
+                '[main/INFO] Building game content classloader:\n - simblocktower (jar('+
+                str(jar).replace('\\','/')+'))\n[main/INFO] SBT_ACTIVATION mod_loaded\n'+
+                ('[Render thread/INFO] Created window using SDL video driver: windows\n' if window else ''))
+
+    def test_selected_profile_identity_and_exact_scope(self):
+        module,identity=a.load_scenario()
+        self.assertEqual(identity['id'],'lifecycle-smoke')
+        self.assertEqual(identity['module_sha256'],a.sha(a.ROOT/identity['module']))
+        self.assertEqual(identity['selection_sha256'],a.sha(a.ROOT/a.SCENARIO_SELECTION))
+        self.assertEqual(len(a.observer_members(module)),7)
+        self.assertEqual(module.PASS_STATE,'NATIVE_SMOKE_PASS_FOUNDATION_NOT_RUN')
+        self.assertEqual(a.load_scenario('lifecycle-smoke')[1]['explicit_override'],True)
+        with self.assertRaisesRegex(RuntimeError,'Unknown native scenario'):
+            a.load_scenario('../unknown')
+
+    def test_bad_selection_leaves_previous_output(self):
+        from unittest.mock import patch
+        project=self.p/'project'; project.mkdir()
+        (project/'scripts').mkdir()
+        old=project/'dist/test/previous.zip'; old.parent.mkdir(parents=True)
+        old.write_bytes(b'old')
+        selected=project/a.SCENARIO_SELECTION
+        with patch.object(a,'ROOT',project):
+            for bad in (b'{',b'{"scenario":"all"}',b'{"scenario":"lifecycle-smoke","extra":true}'):
+                selected.write_bytes(bad)
+                with patch.object(a,'clean_output') as clean:
+                    with self.assertRaisesRegex(RuntimeError,'Invalid'):
+                        a.execute_fresh('test')
+                    clean.assert_not_called()
+                self.assertEqual(old.read_bytes(),b'old')
+
+    def test_only_selected_module_loaded_and_dispatched(self):
+        from unittest.mock import patch, Mock
+        import types
+        project=self.p/'fixture'; (project/'scripts/native_scenarios').mkdir(parents=True)
+        (project/a.SCENARIO_SELECTION).write_text('{"scenario":"second"}')
+        for key in ('first','second'):
+            (project/'scripts/native_scenarios'/f'{key}.py').write_text('# fixture')
+        fn=Mock(return_value='SECOND_PASS')
+        selected=types.SimpleNamespace(__file__=str(project/'scripts/native_scenarios/second.py'),
+                                      SCENARIO_ID='second',PASS_STATE='SECOND_PASS',run=fn)
+        with patch.object(a,'ROOT',project), patch.object(a,'SCENARIO_REGISTRY',
+             {'first':'native_scenarios.first','second':'native_scenarios.second'}), \
+             patch.object(a.importlib,'import_module',return_value=selected) as load:
+            module,identity=a.load_scenario()
+            load.assert_called_once_with('native_scenarios.second')
+            e=a.Execution('test'); e.scenario=module; e.scenario_identity=identity
+            self.assertEqual(e.smoke(),'SECOND_PASS')
+            fn.assert_called_once()
+            self.assertIs(fn.call_args.args[0],e)
+
+    def test_manual_profile_has_no_test_mod(self):
+        manual=a.manual_members()
+        self.assertEqual(len(manual),3)
+        self.assertFalse(any('native-client/' in path or '.java' in path for path in manual))
+        build=(a.ROOT/a.MANUAL_ROOT/'build.gradle').read_text()
+        self.assertIn("runtimeOnly files('product/simblocktower.jar')",build)
+        self.assertNotIn('sbtactivationtest',build)
+        self.assertNotIn('sourceSet',build)
+        self.assertNotIn('quickPlay',build)
+        self.assertEqual(a.client_options((a.ROOT/a.MANUAL_ROOT/'CLIENT-OPTIONS.defaults.txt').read_text()),
+                         a.client_options((a.ROOT/'scripts/native-client/TEST-CLIENT-OPTIONS.defaults.txt').read_text()))
+
+    def test_manual_observation_rejects_extra_mod_wrong_jar_and_early_window(self):
+        jar=self.p/'candidate.jar'
+        good=self.manual_log(jar)
+        self.assertEqual(a.manual_observation(good,jar)['mods'],['minecraft','neoforge','simblocktower'])
+        self.assertIsNone(a.manual_observation(self.manual_log(jar,window=False),jar))
+        with self.assertRaisesRegex(RuntimeError,'Unexpected manual-client mods'):
+            a.manual_observation(self.manual_log(jar,'\t\tObserver 1 (sbtactivationtest)\n'),jar)
+        with self.assertRaisesRegex(RuntimeError,'different product JAR'):
+            a.manual_observation(good,self.p/'other.jar')
+        with self.assertRaisesRegex(RuntimeError,'Duplicate product mod load'):
+            a.manual_observation(good+'SBT_ACTIVATION mod_loaded\n',jar)
+
+    def test_manual_unbounded_after_window_and_early_exit(self):
+        jar=self.p/'candidate.jar'; game=self.p/'game.log'; game.write_text(self.manual_log(jar))
+        path=self.p/'console'; path.write_text('')
+        child=self.fake_client('import time;time.sleep(.4)')
+        result=a.watch_manual(child,game,jar,a.LiveLog(path),startup=.12,poll=.01)
+        self.assertGreater(result['elapsed_s'],.12)
+        self.assertFalse(result['manual_gameplay_verified'])
+        game.unlink()
+        child=self.fake_client('raise SystemExit(0)')
+        with self.assertRaisesRegex(RuntimeError,'before qualified product window'):
+            a.watch_manual(child,game,jar,a.LiveLog(path),startup=2,poll=.01)
+        child=self.fake_client('import time;time.sleep(20)')
+        with self.assertRaises(__import__('subprocess').TimeoutExpired):
+            a.watch_manual(child,game,jar,a.LiveLog(path),startup=.1,poll=.01)
+        a.terminate_tree(child)
+
+    def test_manual_stages_only_exact_product_and_launcher(self):
+        from unittest.mock import patch, Mock
+        e=a.Execution('manual')
+        jar=self.p/'product.jar'; jar.write_bytes(b'isolated product fixture')
+        e.product_jar=jar
+        e.receipt.update(build='PASS_COMPILE_AND_INSPECTION',jar={'sha256':a.sha(jar)},
+                         manual_inputs=a.manual_members(),build_inputs=dict(a.WRAPPER_SHA256))
+        child=Mock(returncode=0); child.poll.return_value=0
+        with patch.object(e,'log_command') as command, \
+             patch.object(a.subprocess,'Popen',return_value=child) as launch, \
+             patch.object(a,'watch_manual',return_value={'startup_s':0.1,'elapsed_s':0.2}):
+            e.manual()
+        installed=e.client_project/'product/simblocktower.jar'
+        self.assertEqual(installed.read_bytes(),jar.read_bytes())
+        self.assertFalse((e.client_project/'src').exists())
+        self.assertFalse((e.client/'sbt-activation-control').exists())
+        self.assertFalse((e.client/'saves').exists())
+        self.assertFalse((e.client/'mods').exists())
+        self.assertEqual(command.call_args.args[1][-1],'prepareClientRun')
+        self.assertEqual(launch.call_args.args[0][-1],'runClient')
+        self.assertEqual(e.receipt['native'],'MANUAL_OBSERVATION_ONLY')
+        self.assertEqual(e.receipt['client'],'MANUAL_CLOSED_NORMALLY')
+        self.assertNotIn('observer_inputs',e.receipt)
+
+    def test_manual_export_and_no_test_selection(self):
+        from unittest.mock import patch
+        with patch.object(a,'ROOT',self.p):
+            e=a.Execution('manual'); e.receipt['state']='BLOCKED_OR_FAILED'
+            original=e.export(); latest=self.p/'dist/main/SBT-MANUAL-LATEST.zip'
+            self.assertEqual(a.sha(original),a.sha(latest))
+            with zipfile.ZipFile(latest) as result:
+                self.assertEqual(json.loads(result.read('receipt.json'))['mode'],'manual')
+            self.assertFalse((self.p/'dist/test').exists())
+            with patch.object(a,'clean_output'),patch.object(a,'load_scenario') as load,\
+                 patch.object(a,'Execution') as execution:
+                f=execution.return_value; f.receipt={'state':'INCOMPLETE'}
+                f.run_id='test'; f.run=self.p
+                self.assertEqual(a.execute_fresh('manual'),0)
+                load.assert_not_called()
+                f.manual.assert_called_once()
+                f.smoke.assert_not_called()
 
 if __name__=='__main__': unittest.main(verbosity=2)

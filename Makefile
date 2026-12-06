@@ -1,9 +1,13 @@
 PYTHON ?= python3
 EXPERIMENT ?= guided-lift
-.PHONY: build test test-historical test-active-foundation clean verify-migration
+.PHONY: build verify-product test test-historical test-active-foundation clean verify-migration
 
-# Candidate native build; real toolchain required, evidence exported on failure.
+# Ordinary manual product client; exact inspected JAR, scoped development only.
 build:
+	$(PYTHON) -B scripts/native_activation.py --mode manual
+
+# Strict product/activation verification (all previous JVM and preservation checks).
+verify-product:
 	$(PYTHON) -B scripts/native_activation.py --mode build
 
 test:

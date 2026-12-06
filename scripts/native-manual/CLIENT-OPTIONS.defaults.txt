@@ -1,0 +1,6 @@
+# Isolated disposable manual client; never apply to normal .minecraft.
+onboardAccessibility:false
+narrator:0
+narratorHotkey:false
+soundCategory_music:0.0
+fullscreen:true

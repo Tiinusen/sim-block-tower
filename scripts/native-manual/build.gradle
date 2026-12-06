@@ -1,0 +1,21 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+group = 'com.simblocktower.manual'
+version = '1'
+layout.buildDirectory.set(layout.projectDirectory.dir('dist/main/build'))
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+neoForge {
+    version = '26.3.0.103'
+    // No development mod sources: only the independently built ordinary product JAR.
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('../client')
+            disableIdeRun()
+        }
+    }
+}
+dependencies { runtimeOnly files('product/simblocktower.jar') }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
