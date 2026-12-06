@@ -1,0 +1,20 @@
+license="Apache-2.0"
+[[mods]]
+modId="sbtk3probe"
+version="1"
+displayName="SimBlockTower native diagnostic composition"
+description="Disposable native diagnostic; not the ordinary product composition."
+[[dependencies.sbtk3probe]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.103]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.sbtk3probe]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="BOTH"
+[[mixins]]
+config="sbt-native-movement.mixins.json"

@@ -1,0 +1,5 @@
+Scope: Java 21 model API doubles, NOT real NeoForge or JDK25 compile.
+Note: /tmp/sbt-next-bfx7s7pd/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+exit=0

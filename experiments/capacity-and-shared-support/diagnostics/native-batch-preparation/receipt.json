@@ -1,0 +1,72 @@
+{
+  "scope": "local typecheck and host-runner controls, not NeoForge native compile or execution",
+  "runner_format": "sbt-native-activation-client-v11",
+  "native_scenario": "mobility-diagnostics",
+  "production_inputs_unchanged": 121,
+  "runner_controls": {
+    "exit": 0,
+    "count": 43
+  },
+  "model_typecheck": {
+    "exit": 0,
+    "command": [
+      "javac",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-proc:none",
+      "-cp",
+      "/tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/boarding-schedule/core:/tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/boarding-schedule/adapter",
+      "-d",
+      "/tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/native-diagnostic-typecheck",
+      "/tmp/sbt-next-bfx7s7pd/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationClient.java",
+      "/tmp/sbt-next-bfx7s7pd/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationSignals.java",
+      "/tmp/sbt-next-bfx7s7pd/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java",
+      "/tmp/sbt-next-bfx7s7pd/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java",
+      "/tmp/sbt-next-bfx7s7pd/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportDeadline.java",
+      "/tmp/sbt-next-bfx7s7pd/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportInputStress.java",
+      "/tmp/sbt-next-bfx7s7pd/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportProbe.java",
+      "/tmp/sbt-next-bfx7s7pd/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportScenario.java"
+    ],
+    "runtime": "JDK 21; retained ZK compiled API-double classes"
+  },
+  "inputs": {
+    ".vscode/tasks.json": "440afe8cb5abff3a86f5aae7956c841433efd8f55c5fc3e713d41b91589946da",
+    "README.md": "aa1bae0d8e2d89570ab9d05fb217585bea20b5bffac317e87740514d826a7999",
+    "scripts/activation_checks.py": "e0fb8fb06fa65007ccfb31b5a5fc78c3dd71c07e23acec55876d942451561da6",
+    "scripts/native-diagnostic/TEST-CLIENT-OPTIONS.defaults.txt": "281e655b1f264a511fad1c1afa620a46c52b5cde9e7bdf5a8194938013a38f44",
+    "scripts/native-diagnostic/build.gradle": "1b006718978bccf00de2d19022e3fbb804514983d7fa50dec13b7ebafa8459e5",
+    "scripts/native-diagnostic/checks/CapacityJournalAudit.java": "5b7c3cbcbe6023603102c7ffb2c3d94dad96f8166f820f491e1ba9b59d6ef43b",
+    "scripts/native-diagnostic/checks/DirectoryPublicationProbe.java": "600c70f98d17f0111996bcff37c2eb3abc39e9d95beff93f3ba420de4dab63c5",
+    "scripts/native-diagnostic/settings.gradle": "db28aea8b201ce654c5fb2dfe12d7314d4470efbb25127dc75e7da496894d5eb",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationClient.java": "78ce244388364c201944757d0e9e3fe2baae703cbcdb02913fa259110cadb2ad",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationSignals.java": "6aaa6ffa3a4de5a9aef7e7cb311991fa2b8ca12bce96a1737cad732a759ef883",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java": "b594a519d842f4cb147d7edddc1bea2d691635a5f2d17b2fc70f9ffdb11f7a37",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java": "84e429fffc45442aeeb09b2d0b68f8414fd90bdfae199393f6daaee5eb67897d",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportDeadline.java": "02c4cb60ee3d694317986ded69c31ccd46195b021ef60f793b0622ea4d641d0e",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportInputStress.java": "e1f584a10f782f6266ccb12b68ce1377e429f3de511c6ab1dfce6bfea0bebf75",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportProbe.java": "aadaeb8e9bfbc789cc7147ebf988d31675094649570f0aabf49b46da1c9a9fee",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportScenario.java": "efd9b1643be18731d5ccf0bb1934093764811145a3a5208ef82e01249f86de55",
+    "scripts/native-diagnostic/src/main/resources/META-INF/neoforge.mods.toml": "d41e01173657a471e4c9fad636434ee2fd0e5fbf792ee72d4c322e4582e977ad",
+    "scripts/native_activation.py": "64faa243228ac02dc7c07402e27c1f059a8513fbcc18e657175d472f5e960d01",
+    "scripts/native_scenarios/mobility_diagnostics.py": "359c354cf68c2f3fd43c1895e59e14d54fa96e3ff24eff84f4e79fa1dd93ce5f",
+    "scripts/selected-native-test.json": "2b06d38e0255b5e39619e975840dbff1b208873958501337fd40a35ab2055ed2"
+  },
+  "historical_inputs": {
+    "experiments/capacity-and-shared-support/probes/transportprobe/java/com/simblocktower/transportprobe/TransportProbe.java": "d5ef3efbe8c3bd2315c9c7ebbf4a729a2a47317d6b8b53c0de442cf4d70fde01",
+    "experiments/capacity-and-shared-support/probes/transportprobe/java/com/simblocktower/transportprobe/TransportScenario.java": "efd9b1643be18731d5ccf0bb1934093764811145a3a5208ef82e01249f86de55",
+    "experiments/capacity-and-shared-support/probes/transportprobe/java/com/simblocktower/transportprobe/TransportDeadline.java": "02c4cb60ee3d694317986ded69c31ccd46195b021ef60f793b0622ea4d641d0e",
+    "experiments/capacity-and-shared-support/probes/transportprobe/java/com/simblocktower/transportprobe/TransportInputStress.java": "e1f584a10f782f6266ccb12b68ce1377e429f3de511c6ab1dfce6bfea0bebf75",
+    "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/BoardingScheduleObservation.java": "0131ef6fcd6cdba4a7477e96a036de218e403da65a5d20ee200d6a07a36e7a74",
+    "experiments/capacity-and-shared-support/checks/CapacityJournalAudit.java": "5b7c3cbcbe6023603102c7ffb2c3d94dad96f8166f820f491e1ba9b59d6ef43b",
+    "experiments/windows-durability/DirectoryPublicationProbe.java": "600c70f98d17f0111996bcff37c2eb3abc39e9d95beff93f3ba420de4dab63c5"
+  },
+  "ordinary_lifecycle_and_manual_unchanged": true,
+  "not_run": [
+    "JDK25 NeoForge native compilation",
+    "Windows execution",
+    "full native suite",
+    "full strict product acceptance"
+  ]
+}

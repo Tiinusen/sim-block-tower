@@ -1,0 +1,104 @@
+Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Cleanup retry 1/4: test
+Fresh output: previous builds/tests/evidence removed.
+Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Cleanup retry 1/4: test
+Cleanup retry 2/4: test
+Cleanup retry 3/4: test
+Cleanup retry 4/4: test
+Client ready. Waiting for the isolated world.
+Client ready. Waiting for the isolated world.
+World claimed. Waiting for automatic observer completion.
+Observer complete; waiting for normal game shutdown and journal seal.
+Test incomplete; requested ordinary client shutdown.
+Stage: negative-exit (limit 10s)
+Stage finished: negative-exit, exit 7, 0.3s
+Stage: negative-timeout (limit 0.2s)
+
+RETURN THIS FILE (also on failure):
+/tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/activation/885e71d0/SBT-ACTIVATION-RESULT-20261206T135850Z-885e71d0.zip
+Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+Selected native scenario: fixture
+Run 20261206T135850Z-0aa5c851: test; disposable output /tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/activation-checks-o97fwaug/dist/test/activation/0aa5c851
+RuntimeError: synthetic preflight blocked
+
+RETURN THIS FILE (also on failure):
+/tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/activation-checks-o97fwaug/dist/test/SBT-ACTIVATION-LATEST.zip
+
+RETURN THIS FILE (also on failure):
+/tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/activation-checks-ofdw59w_/dist/test/SBT-ACTIVATION-LATEST.zip
+
+RETURN THIS FILE (also on failure):
+/tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/activation-checks-ofdw59w_/dist/test/SBT-ACTIVATION-LATEST.zip
+
+RETURN THIS FILE (also on failure):
+/tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/activation-checks-av1euvhi/dist/main/SBT-MANUAL-LATEST.zip
+Run test: manual; disposable output /tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/activation-checks-av1euvhi
+Manual production client: play freely and close Minecraft normally when done. No automatic exit or restart.
+Product-only Minecraft window observed; manual play has no time limit.
+Scoped development action: full Foundation regression and historical replay NOT RUN; explicit strict verification unchanged.
+Foundation disposition: NOT_RUN_SCOPED_NATIVE_ONLY
+SBT runner: sbt-native-activation-client-v11 | SHA-256 64faa243228ac02dc7c07402e27c1f059a8513fbcc18e657175d472f5e960d01
+Runner identity mismatch: task expects wrong; no output removed.
+Stage: gradle-build (limit 10s)
+The contents of the immutable workspace '/tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/activation-checks-ho6_r1q6/gradle-home/caches/9.2.1/transforms/0f4e31ccbd961e2ad76ed498d2b6bf0c/workspace' have been modified.
+Stage finished: gradle-build, exit 1, 0.3s
+Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+Test incomplete; requested ordinary client shutdown.
+Test incomplete; requested ordinary client shutdown.
+test_bad_selection_leaves_previous_output (__main__.Checks.test_bad_selection_leaves_previous_output) ... ok
+test_candidate_members (__main__.Checks.test_candidate_members) ... ok
+test_classpath_roots_and_diagnostics (__main__.Checks.test_classpath_roots_and_diagnostics) ... ok
+test_cleanup_deep_legacy_tree (__main__.Checks.test_cleanup_deep_legacy_tree) ... ok
+test_cleanup_refuses_configured_user_home_before_removal (__main__.Checks.test_cleanup_refuses_configured_user_home_before_removal) ... ok
+test_cleanup_refuses_redirect_and_file (__main__.Checks.test_cleanup_refuses_redirect_and_file) ... ok
+test_cleanup_refuses_unowned_cache (__main__.Checks.test_cleanup_refuses_unowned_cache) ... ok
+test_cleanup_retries_then_fails_closed (__main__.Checks.test_cleanup_retries_then_fails_closed) ... ok
+test_client_exit_zero_before_terminal_rejected (__main__.Checks.test_client_exit_zero_before_terminal_rejected) ... ok
+test_client_options_and_compressed_marker (__main__.Checks.test_client_options_and_compressed_marker) ... ok
+test_client_protocol_two_sessions (__main__.Checks.test_client_protocol_two_sessions) ... ok
+test_client_timeout_requests_graceful_stop (__main__.Checks.test_client_timeout_requests_graceful_stop) ... ok
+test_corrupt_or_truncated_journal (__main__.Checks.test_corrupt_or_truncated_journal) ... ok
+test_dependency_gate (__main__.Checks.test_dependency_gate) ... ok
+test_diagnostic_dev_output_and_loader_scope (__main__.Checks.test_diagnostic_dev_output_and_loader_scope) ... ok
+test_diagnostic_requires_exact_product_classes (__main__.Checks.test_diagnostic_requires_exact_product_classes) ... ok
+test_diagnostic_seed_and_independent_control (__main__.Checks.test_diagnostic_seed_and_independent_control) ... ok
+test_duplicate_or_failed_lifecycle (__main__.Checks.test_duplicate_or_failed_lifecycle) ... ok
+test_failed_stage_and_evidence (__main__.Checks.test_failed_stage_and_evidence) ... ok
+test_fresh_output_and_exclusive_lock (__main__.Checks.test_fresh_output_and_exclusive_lock) ... ok
+test_fresh_preflight_failure_replaces_stale_latest (__main__.Checks.test_fresh_preflight_failure_replaces_stale_latest) ... ok
+test_full_foundation_gate_is_strict (__main__.Checks.test_full_foundation_gate_is_strict) ... ok
+test_good_restart_and_stale_marker (__main__.Checks.test_good_restart_and_stale_marker) ... ok
+test_latest_result_atomic_and_replaced (__main__.Checks.test_latest_result_atomic_and_replaced) ... ok
+test_live_output_and_silent_heartbeat (__main__.Checks.test_live_output_and_silent_heartbeat) ... ok
+test_long_classpath_artifact (__main__.Checks.test_long_classpath_artifact) ... ok
+test_manual_export_and_no_test_selection (__main__.Checks.test_manual_export_and_no_test_selection) ... ok
+test_manual_observation_rejects_extra_mod_wrong_jar_and_early_window (__main__.Checks.test_manual_observation_rejects_extra_mod_wrong_jar_and_early_window) ... ok
+test_manual_profile_has_no_test_mod (__main__.Checks.test_manual_profile_has_no_test_mod) ... ok
+test_manual_stages_only_exact_product_and_launcher (__main__.Checks.test_manual_stages_only_exact_product_and_launcher) ... ok
+test_manual_unbounded_after_window_and_early_exit (__main__.Checks.test_manual_unbounded_after_window_and_early_exit) ... ok
+test_observer_source_boundary (__main__.Checks.test_observer_source_boundary) ... ok
+test_only_selected_module_loaded_and_dispatched (__main__.Checks.test_only_selected_module_loaded_and_dispatched) ... ok
+test_restart_requires_qualified_prior_markers (__main__.Checks.test_restart_requires_qualified_prior_markers) ... ok
+test_selected_mobility_batch_and_unchanged_lifecycle (__main__.Checks.test_selected_mobility_batch_and_unchanged_lifecycle) ... ok
+test_selected_profile_identity_and_exact_scope (__main__.Checks.test_selected_profile_identity_and_exact_scope) ... ok
+test_selected_scope_does_not_run_foundation (__main__.Checks.test_selected_scope_does_not_run_foundation) ... ok
+test_sole_disposable_world (__main__.Checks.test_sole_disposable_world) ... ok
+test_stale_task_refuses_execution (__main__.Checks.test_stale_task_refuses_execution) ... ok
+test_standard_cache_never_repaired_by_runner (__main__.Checks.test_standard_cache_never_repaired_by_runner) ... ok
+test_standard_home_and_output_boundary (__main__.Checks.test_standard_home_and_output_boundary) ... ok
+test_wrapper_staging_exact_and_checksum (__main__.Checks.test_wrapper_staging_exact_and_checksum) ... ok
+test_wrong_restart_and_failed_observer (__main__.Checks.test_wrong_restart_and_failed_observer) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 2.071s
+
+OK

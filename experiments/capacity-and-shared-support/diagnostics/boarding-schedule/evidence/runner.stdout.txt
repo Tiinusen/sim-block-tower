@@ -1,0 +1,15 @@
+API_DOUBLE_FIDELITY_PASS 248 exact sources, 160106 bytes, 1765 archived path bindings, 3 exact overlay profiles; NOT_NATIVE_PROOF
+STAGE core-compile
+DONE core-compile 0
+STAGE adapter-compile
+DONE adapter-compile 0
+STAGE journal-audit-compile
+DONE journal-audit-compile 0
+STAGE control
+DONE control 0
+STAGE control-journal-audit
+DONE control-journal-audit 0
+STAGE held
+DONE held 1
+STAGE held-journal-audit
+DONE held-journal-audit 1

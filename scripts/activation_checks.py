@@ -330,7 +330,7 @@ class Checks(unittest.TestCase):
         self.addCleanup(lambda: a.terminate_tree(child) if child.poll() is None else None)
         return child
     def test_observer_source_boundary(self):
-        members=a.observer_members()
+        members=a.observer_members(a.load_scenario("lifecycle-smoke")[0])
         self.assertEqual(len(members),7)
         self.assertFalse(any('activationtest' in n for n in a.source_members()))
         self.assertIn("runtimeOnly files('../evidence/candidate.jar')",
@@ -419,7 +419,7 @@ raise SystemExit(9)
                 ('[Render thread/INFO] Created window using SDL video driver: windows\n' if window else ''))
 
     def test_selected_profile_identity_and_exact_scope(self):
-        module,identity=a.load_scenario()
+        module,identity=a.load_scenario("lifecycle-smoke")
         self.assertEqual(identity['id'],'lifecycle-smoke')
         self.assertEqual(identity['module_sha256'],a.sha(a.ROOT/identity['module']))
         self.assertEqual(identity['selection_sha256'],a.sha(a.ROOT/a.SCENARIO_SELECTION))
@@ -546,5 +546,67 @@ raise SystemExit(9)
                 load.assert_not_called()
                 f.manual.assert_called_once()
                 f.smoke.assert_not_called()
+
+    def test_selected_mobility_batch_and_unchanged_lifecycle(self):
+        module,identity=a.load_scenario()
+        self.assertEqual(identity['id'],'mobility-diagnostics')
+        self.assertEqual(module.ARMS,('capacity-control','capacity-held','transport','scaffold'))
+        self.assertEqual(len(a.observer_members(module)),14)
+        self.assertEqual(len(a.observer_members(a.load_scenario('lifecycle-smoke')[0])),7)
+        self.assertEqual(len(a.source_members()),121)
+
+    def test_diagnostic_seed_and_independent_control(self):
+        from native_scenarios import mobility_diagnostics as m
+        source=self.p/'seed';source.mkdir()
+        (source/'level.dat').write_bytes(b'seed')
+        (source/'region').mkdir();(source/'region/r.0.0.mca').write_bytes(b'region')
+        client=self.p/'clone';client.mkdir()
+        m.copy_tree(source,client/'saves'/'World',a)
+        self.assertEqual((client/'saves/World/region/r.0.0.mca').read_bytes(),b'region')
+        token=m.prepare_arm_control(client,'World',a)
+        self.assertEqual((client/'sbt-activation-control/request').read_text().splitlines(),[token,'2','World'])
+        self.assertEqual((client/'k3-session.token').read_text().strip(),token)
+        with self.assertRaises(RuntimeError):m.prepare_arm_control(client,'World',a)
+        (source/'simblocktower').mkdir()
+        with self.assertRaises(RuntimeError):m.copy_tree(source,self.p/'bad',a)
+        self.assertFalse((self.p/'bad').exists())
+
+    def test_diagnostic_requires_exact_product_classes(self):
+        from native_scenarios import mobility_diagnostics as m
+        entry='com/simblocktower/neoforge/SimBlockTower.class'
+        cls='com/simblocktower/foundation/Owner.class'
+        prod=self.p/'p.jar';diag=self.p/'d.jar'
+        with zipfile.ZipFile(prod,'w') as z:
+            z.writestr(entry,b'entry');z.writestr(cls,b'owner');z.writestr('resource',b'v')
+        def write(value):
+            with zipfile.ZipFile(diag,'w') as z:
+                z.writestr(cls,value);z.writestr('resource',b'v')
+                z.writestr('com/simblocktower/transportprobe/Observer.class',b'test')
+        write(b'owner')
+        self.assertEqual(m.verify_composition_classes(prod,diag,a)['matching_product_classes'],1)
+        write(b'changed')
+        with self.assertRaisesRegex(RuntimeError,'compiled production classes differ'):
+            m.verify_composition_classes(prod,diag,a)
+
+
+    def test_diagnostic_dev_output_and_loader_scope(self):
+        from native_scenarios import mobility_diagnostics as m
+        proj=self.p/'project'; folder=self.p/'logs';folder.mkdir()
+        cls='com/simblocktower/foundation/Owner.class'
+        path=proj/'dist/test/build/classes/java/main'/cls
+        path.parent.mkdir(parents=True);path.write_bytes(b'owner')
+        jar=self.p/'diag.jar'
+        with zipfile.ZipFile(jar,'w') as z:z.writestr(cls,b'owner')
+        good=('[main/INFO] Mod List:\n\t\tName Version (Mod Id)\n\n'
+              '\t\tMinecraft 26.3 (minecraft)\n\t\tNeoForge 26.3.0.103 (neoforge)\n'
+              '\t\tProbe 1 (sbtk3probe)\n[main/INFO] done\n')
+        log=folder/'latest.log';log.write_text(good)
+        self.assertEqual(m.verify_loaded_output(proj,jar,folder,a)['mods'],['minecraft','neoforge','sbtk3probe'])
+        log.write_text(good.replace('(sbtk3probe)','(simblocktower)'))
+        with self.assertRaisesRegex(RuntimeError,'Unexpected diagnostic loaded mods'):
+            m.verify_loaded_output(proj,jar,folder,a)
+        log.write_text(good);path.write_bytes(b'changed')
+        with self.assertRaisesRegex(RuntimeError,'class bytes changed'):
+            m.verify_loaded_output(proj,jar,folder,a)
 
 if __name__=='__main__': unittest.main(verbosity=2)

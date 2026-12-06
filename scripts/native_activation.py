@@ -7,7 +7,7 @@ import subprocess, sys, time, uuid, zipfile, signal, codecs, stat, importlib
 from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNNER_FORMAT = 'sbt-native-activation-client-v10'
+RUNNER_FORMAT = 'sbt-native-activation-client-v11'
 # Standard Gradle user home is reused, as in the verified historical MDK runs.
 # Old project-owned cache is preserved but not used or repaired by this candidate.
 CACHE_POLICY = 'standard-gradle-home'
@@ -436,7 +436,7 @@ def verify_boundary(life, journal, prior=None):
 # fixed module and own its specific source tree and oracle. No arbitrary path or
 # all-scenarios fallback is accepted.
 SCENARIO_SELECTION = 'scripts/selected-native-test.json'
-SCENARIO_REGISTRY = {'lifecycle-smoke': 'native_scenarios.lifecycle_smoke'}
+SCENARIO_REGISTRY = {'lifecycle-smoke': 'native_scenarios.lifecycle_smoke', 'mobility-diagnostics': 'native_scenarios.mobility_diagnostics'}
 MANUAL_ROOT = 'scripts/native-manual'
 MANUAL_FILES = ('build.gradle', 'settings.gradle', 'CLIENT-OPTIONS.defaults.txt')
 

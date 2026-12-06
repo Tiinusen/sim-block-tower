@@ -1,0 +1,78 @@
+"""Bounded two-run ZK capacity diagnostic; no product mutation.
+Uses the original exact API overlays and original capacity acceptance oracle.
+Run only with the current frozen-baseline-compatible active sources.
+"""
+if not __debug__: raise SystemExit("assertions required")
+from pathlib import Path
+import sys, os, subprocess, hashlib, json, shutil, argparse, time
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[3]
+sys.path.insert(0,str(ROOT/'experiments/preserved/adapter-model-fixtures'))
+from check_fixture_pool import HERE as FIX, materialize, read, safe, sha
+def replace_once(text,old,new):
+    assert text.count(old)==1,old
+    return text.replace(old,new,1)
+def main(out):
+    out=out.resolve()
+    assert out.is_relative_to((ROOT/'dist/test').resolve())
+    assert not (ROOT/'dist').is_symlink() and not (ROOT/'dist/test').is_symlink()
+    out.mkdir(parents=True,exist_ok=False)
+    m=read(FIX/'zk-java-inputs.json')
+    k=out/'KALLKOD';k.mkdir()
+    records=[]
+    for row in m['inputs']:
+        if row['role']=='deferred-main':
+            path=row['path'].removeprefix('adapter/')
+            src=safe(ROOT,path)
+        else:
+            src=safe(ROOT,row['retained_path'])
+        raw=src.read_bytes()
+        assert sha(raw)==row['sha256'] and len(raw)==row['bytes'],src
+        dst=safe(k,row['path']);dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(raw)
+        records.append(dict(path=row['path'],source=str(src.relative_to(ROOT)),sha256=sha(raw)))
+    f=out/'fixture';profile=materialize('I0.18zk',f)
+    a=f/'audits/CapacityCompositionAudit.java'
+    original=a.read_text()
+    modified=replace_once(original,
+        '   var presence=(NativeStationPresence)field(rt,"stationPresence");',
+        '   BoardingScheduleObservation.before(s,rt,probe);\n   var presence=(NativeStationPresence)field(rt,"stationPresence");')
+    modified=replace_once(modified,'   link.deliver(player);\n   player.ground=',
+        '   BoardingScheduleObservation.afterMovement(s,rt,probe,clock.get());\n   link.deliver(player);\n   player.ground=')
+    modified=replace_once(modified,'  }finally{if(args.length>0&&Files.exists',
+        '  }finally{BoardingScheduleObservation.finish(Path.of(args[0]+".schedule.tsv"));if(args.length>0&&Files.exists')
+    a.write_text(modified)
+    shutil.copyfile(HERE/'BoardingScheduleObservation.java',f/'audits/BoardingScheduleObservation.java')
+    core=out/'core';ad=out/'adapter';core.mkdir();ad.mkdir()
+    receipt={'inputs':records,'fixture_profile':'I0.18zk','original_audit':sha(original.encode()),'instrumented_audit':sha(modified.encode()),'observer':sha((HERE/'BoardingScheduleObservation.java').read_bytes()),'runner':sha(Path(__file__).read_bytes()),'runs':[]}
+    def run(name,args,timeout):
+        start=time.monotonic();log=out/(name+'.log')
+        cmd=list(map(str,args));print('STAGE',name,flush=True)
+        try:
+            with log.open('wb') as stream:
+                code=subprocess.run(cmd,cwd=k,stdout=stream,stderr=subprocess.STDOUT,timeout=timeout).returncode
+        except subprocess.TimeoutExpired:code='TIMEOUT'
+        receipt['runs'].append({'name':name,'cmd':cmd,'exit':code,'seconds':round(time.monotonic()-start,3),'log_sha256':sha(log.read_bytes())})
+        (out/'receipt.json').write_text(json.dumps(receipt,indent=2))
+        print('DONE',name,code,flush=True);return code
+    if run('core-compile',['javac','--release','21','-d',core,*sorted((k/'src').rglob('*.java'))],180)!=0:return 1
+    paths=[k/n for n in profile['adapter_source_paths']]
+    paths+=sorted((k/'adapter/src/main/java').rglob('*.java'))+sorted((f/'stubs').rglob('*.java'))+sorted((f/'audits').glob('*Audit.java'))+[f/'audits/BoardingScheduleObservation.java']
+    paths.append(k/'adapter/src/continuityprobe/test/com/simblocktower/foundation/OperationalAuthorityJournalAudit.java')
+    if run('adapter-compile',['javac','--release','21','-cp',core,'-d',ad,*dict.fromkeys(paths),*sorted((k/'adapter/src/transportprobe/java').rglob('*.java'))],180)!=0:return 1
+    audit=safe(ROOT,next(x['retained_path'] for x in m['audit_inputs'] if x['path']=='CapacityJournalAudit.java'))
+    assert sha(audit.read_bytes())==next(x['sha256'] for x in m['audit_inputs'] if x['path']=='CapacityJournalAudit.java')
+    if run('journal-audit-compile',['javac','--release','21','-cp',core,'-d',core,audit],60)!=0:return 1
+    cp=os.pathsep.join(map(str,(core,ad)))
+    for label,hold in [('control',0),('held',120)]:
+        trace=out/(label+'.tsv')
+        run(label,['java','-Dsbt.model.armedAckDelay=2',f'-Dsbt.diagnostic.diskHoldPosts={hold}','-cp',cp,'com.simblocktower.transportprobe.CapacityCompositionAudit',trace],180)
+        journal=Path(str(trace)+'.journal')
+        if journal.exists() and trace.exists():
+            copy=out/(label+'-audit.journal');shutil.copyfile(journal,copy)
+            run(label+'-journal-audit',['java','-cp',core,'CapacityJournalAudit',copy,trace],60)
+        # Keep all output, including failed oracle and raw original journal.
+    return 0
+if __name__=='__main__':
+    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True)
+    raise SystemExit(main(ap.parse_args().output))

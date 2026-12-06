@@ -1,0 +1,2030 @@
+{
+  "scope": "One actual local ZK API-model run against 116 byte-identical mapped active production members; no native run; same historical fixture/oracle, no instrumentation or production changes.",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "experiments/preserved/adapter-model-fixtures/run_zk_models.py",
+    "--main-source-root",
+    "/tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/active-zk-inputs",
+    "--output",
+    "/tmp/sbt-next-bfx7s7pd/sim-block-tower/dist/test/zk-active-replay"
+  ],
+  "exit": 0,
+  "java": {
+    "command": [
+      "java",
+      "-version"
+    ],
+    "exit": 0,
+    "out": "",
+    "err": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\n"
+  },
+  "javac": {
+    "command": [
+      "javac",
+      "-version"
+    ],
+    "exit": 0,
+    "out": "javac 21.0.12.1\n",
+    "err": ""
+  },
+  "active_mapping": [
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java",
+      "sha256": "38bff41350de2024f4bad24f83376c43f3e8b05971f6136470d75312dc3f22e2",
+      "bytes": 17879
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/NativeCabinReadback.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/NativeCabinReadback.java",
+      "sha256": "02c4759361b4f1e9ceb7f168e6f88fc533a66e7a14f7c266c3579cf3907160ae",
+      "bytes": 18958
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java",
+      "sha256": "0b3392a5f784fb6e07929970da53d9063e765db2e25676c286d43de773044a26",
+      "bytes": 34011
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/NativeMovementController.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/NativeMovementController.java",
+      "sha256": "9163df8c43d7063f20c2ac52c2e48f5292658175ebf39bfabae2a37efc28328e",
+      "bytes": 16449
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/NativeOfficeKeyCustody.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/NativeOfficeKeyCustody.java",
+      "sha256": "70b5195dfd83543955c2e0a7c52a4839f5a45f1a1177bc8c9e15ccd0c06f1942",
+      "bytes": 12262
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java",
+      "sha256": "af44f5bbe71f4cf9aa3d081dcabf762e2d2521cad59a6be8a51aef3b7ff8ee04",
+      "bytes": 9413
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/NativeScaffoldAccess.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/NativeScaffoldAccess.java",
+      "sha256": "95893395c9cb0237634a4d3a583c10137015f78b3bdf78d8da12b23aa40dbe79",
+      "bytes": 31812
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/NativeScaffoldBlock.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/NativeScaffoldBlock.java",
+      "sha256": "a4b9d067e9b4fc849cd23a292632cfc332303ab8d6bac01f1029741525afae92",
+      "bytes": 1118
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/NativeShaftWorkAccess.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/NativeShaftWorkAccess.java",
+      "sha256": "affa5336ec31adb6757a7b4226cad76ae96cb011612825f42a12cb9fa5f04f0a",
+      "bytes": 8860
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/NativeStationPresence.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/NativeStationPresence.java",
+      "sha256": "51e7f953b3af6a9d193e854936751ab27693ae8a48adf79e9ccd6a0a061bcca9",
+      "bytes": 26348
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java",
+      "sha256": "4a461123105b8228e985b054726119cde1158f3f7d8c3ef8fc97acd8af8e2c87",
+      "bytes": 24422
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java",
+      "sha256": "c55e9daf276385f6ed9dc51c6ddebd1f6601227405816dba62ee2b683956d5ce",
+      "bytes": 3710
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/PlayerCarrierNetwork.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/PlayerCarrierNetwork.java",
+      "sha256": "5c28faac5707308f3a8c9f5d944ac3aa3a75cfa5e760a44193a2f9276ecf7fb3",
+      "bytes": 4235
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/RoomBoundaryWitness.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/RoomBoundaryWitness.java",
+      "sha256": "2c093e62f7834c232ebb6cedd3a1cc4686d3ae72fa390e9db25aed8f281a7617",
+      "bytes": 5658
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/RoomInputProducer.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/RoomInputProducer.java",
+      "sha256": "2de2be7b0b167a435242c79ea6b82c9898aceb125aef652d28fa64c31d451530",
+      "bytes": 19246
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/RoomMaterializationBarrier.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/RoomMaterializationBarrier.java",
+      "sha256": "26e57440205cb4b6925e9ad9641ef9a52164d6d3ba257ff3b6cde2390e094905",
+      "bytes": 16535
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java",
+      "sha256": "0c4a7b66b78782e31d9c56c313c59f53661e8a4ae887d6aff1ff162c7ad29ed9",
+      "bytes": 16337
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/StoredRoomReader.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/StoredRoomReader.java",
+      "sha256": "e71d5d66cbfe0055bf71ef21c02c37784bcc9c6874099f53d33f381689cf8960",
+      "bytes": 12010
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/WorldSaveMarker.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/WorldSaveMarker.java",
+      "sha256": "442280221bc4ebc42ba2873925921b2e2fbab1419ee27a75b071f50041f8b2f0",
+      "bytes": 4804
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/mixin/CarrierInputAccessor.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/mixin/CarrierInputAccessor.java",
+      "sha256": "2a1ce05ace4c334bdec67ef0ac2f5c64b7f935beb7c4b1ffc14c190dbae36296",
+      "bytes": 522
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerBrainMixin.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerBrainMixin.java",
+      "sha256": "6b0d768991b652e446e4a0f30f70a09f7f54b8e54b6e8c924af7a6afe400f27d",
+      "bytes": 1305
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerPushMixin.java",
+      "legacy_path": "adapter/src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerPushMixin.java",
+      "sha256": "5279e09ff1ee3c04dcf57b469203d63a490fc334447666180e28ea172b64e833",
+      "bytes": 842
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/HeadlessSave.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/HeadlessSave.java",
+      "sha256": "3b29c89a180a9b76fbb87afd95a8441081bfc321ee5bd094e450d7371393704c",
+      "bytes": 6518
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/ShaftWorkCoordination.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/ShaftWorkCoordination.java",
+      "sha256": "0f3366ffee45adf75f776f1fa520075506dd608177a32e4651a63eddc6932c6e",
+      "bytes": 3362
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/SimulationDriver.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/SimulationDriver.java",
+      "sha256": "f442a5325effe8514117d0ddcc960311ba8f4c973df3e7222681a873843b464d",
+      "bytes": 63691
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/SimulationManifest.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/SimulationManifest.java",
+      "sha256": "81a33d7a3f134776c62e24b03010b7e15aa9219d98b4bf8a816cddf03b5dbdff",
+      "bytes": 1749
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/SimulationRoot.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/SimulationRoot.java",
+      "sha256": "641c392766cd8ed1bf60b85033115d9d968680cbd01a6cab0200f4d03051f7eb",
+      "bytes": 35034
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/WorkRound.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/WorkRound.java",
+      "sha256": "d401b6dbc565475a1b70fa830a183c98f8ddd7de9ee22e16033bab8a6935d292",
+      "bytes": 1175
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/application/EffectInbox.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/application/EffectInbox.java",
+      "sha256": "284cafc8135425b43dd9a0049852aca572fcf419555823bdc7fc430c27e9ab25",
+      "bytes": 1994
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/application/EffectOutbox.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/application/EffectOutbox.java",
+      "sha256": "c15eabb42fbad46843cf1f8e6db3fd60e2e375aab17698e1b941ee5828b4150f",
+      "bytes": 3895
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/ArrivalSources.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/ArrivalSources.java",
+      "sha256": "149dbe7e69c750864c8ad889395bcf140cd75cfb0421c1126c7df40beacc7f31",
+      "bytes": 17115
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/CashCodec.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/CashCodec.java",
+      "sha256": "605b6fdf250b24d7f222b65e7036d966e5b4a1ce962bd6a5fe227705bf44aca4",
+      "bytes": 2619
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/CashTypes.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/CashTypes.java",
+      "sha256": "2f953bc894a603c3cc368c0d906a0a3bc5248fba904826add7e637371f3fca29",
+      "bytes": 3621
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/CondoBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/CondoBook.java",
+      "sha256": "bbcb3263c6ba4fa46f539e01831d0053247f6e349921105130ea3ddd8cbc5552",
+      "bytes": 30760
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/HotelBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/HotelBook.java",
+      "sha256": "04a3313fb98db7c5e280fd1a4ad7e60a7fff6ddf47cb16f5b4c04c6a39d0344f",
+      "bytes": 50963
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/HotelVip.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/HotelVip.java",
+      "sha256": "92d1c6d6ef57742df2cadd6c962f534d1566438a87427f3cacfcc7e3ef8018a0",
+      "bytes": 8340
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/ManagerCash.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/ManagerCash.java",
+      "sha256": "0d171fe6a7d2b7c907c04e04f2a913898e494098fdf70d31403ff66e76a26166",
+      "bytes": 34595
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/OfficeBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/OfficeBook.java",
+      "sha256": "aa2896223392e76e9be9d955a8348ce9e6b2d7e0ff41e0eb122b26f420aded17",
+      "bytes": 41733
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/OfficeCollector.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/OfficeCollector.java",
+      "sha256": "f472ed9196f2cd4cf32b4d4bcc3671fb8b3cf59b495d70aa626705b6e67d707d",
+      "bytes": 8621
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/ReceptionBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/ReceptionBook.java",
+      "sha256": "f4fa7ad883741a63a5289f64d5899aaeee15e3b6c49f6e57577ea95d898445a7",
+      "bytes": 10150
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/RoomCommissioning.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/RoomCommissioning.java",
+      "sha256": "9ade695fb515dc2515af203351b62f5d63151887727b4dff508be643df965e28",
+      "bytes": 25590
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/RoomInputBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/RoomInputBook.java",
+      "sha256": "3c07f1044634e687daaea45a865dc9f8c70f49a0a3e2d02602d3e27cc2ada9df",
+      "bytes": 28979
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/RoomInputInbox.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/RoomInputInbox.java",
+      "sha256": "1e44e99fd13cdedb7b93d56bf6148343209fa603837326cc50d7ca54f60b872f",
+      "bytes": 22191
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/RoomProfileBindings.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/RoomProfileBindings.java",
+      "sha256": "746e46ed4362ac89192d0c08036092b1a3696dafdfebb738b3c92a83f38094e3",
+      "bytes": 6903
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/RoomProfileDigest.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/RoomProfileDigest.java",
+      "sha256": "8313ecce78a627eac57cd33f4ed194f0c75437dd86e6d21d48da34f6757dc901",
+      "bytes": 2226
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/RoomProfileRecipe.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/RoomProfileRecipe.java",
+      "sha256": "e64114459577c4aaa61b881a6ebe077e7930c3df9afa052ec723d3444f503041",
+      "bytes": 7393
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/RoomVolumeReadback.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/RoomVolumeReadback.java",
+      "sha256": "12e76c0daa2f6ab3fa6529d2e900fe602539cd17c2a4b37438499f9da2591a1b",
+      "bytes": 28495
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/ServiceBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/ServiceBook.java",
+      "sha256": "74349a3b31e6283df5f33f122f3c1508bd78c2241bea2fff15b9fab13e6e2af5",
+      "bytes": 16279
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/ServiceDemand.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/ServiceDemand.java",
+      "sha256": "2d65bebbe75d2520843973d997772554c5012c69384ff433abb242e851745435",
+      "bytes": 10310
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/ServiceVisits.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/ServiceVisits.java",
+      "sha256": "d381c1ba2d3eee85d75c8ed00a6ae5630ca5830b16dc9d47603c776aebbf5720",
+      "bytes": 39864
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/TreasuryAccess.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/TreasuryAccess.java",
+      "sha256": "69e0577bce2b039b7837d3c3e7aecbbb1ca9fec256ef846029b046b4e95bab79",
+      "bytes": 12611
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/business/WasteBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/business/WasteBook.java",
+      "sha256": "05d10ce3c383f6d122b3d1271fc6cab46c1057c8ebe249e030369bdd292ce6a7",
+      "bytes": 17068
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/calendar/CalendarTimeline.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/calendar/CalendarTimeline.java",
+      "sha256": "94e03efe43f96d7d44baa320dbad55a355e72e3030a9869c80db4dcedd9c5459",
+      "bytes": 11130
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/calendar/GameCalendar.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/calendar/GameCalendar.java",
+      "sha256": "6ab265f791a3584a6bea017eb4140679296bb47abe1fbc01bd10a7e3b8f8325f",
+      "bytes": 1849
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/BuildAssignments.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/BuildAssignments.java",
+      "sha256": "b233be4c11522e3bc5e04c37e625f1bbfc14a9c02b738d93451b2c01a3ef3683",
+      "bytes": 4477
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/BuildExecutor.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/BuildExecutor.java",
+      "sha256": "2bd2404c1d3705d4a787ebccef12312125c72bf5fe82f6b302edc310a0110d48",
+      "bytes": 3235
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/BuildPayments.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/BuildPayments.java",
+      "sha256": "8a717d994e638378d7edf247d82fa8ce5f63fa751296abb03405bc5b127f60b2",
+      "bytes": 17709
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java",
+      "sha256": "8a02c3c75c4c7464c58d2fc6602aa7ecca3c0f3cac0dacb68c405f82403faaab",
+      "bytes": 23894
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/CellWorkDriver.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/CellWorkDriver.java",
+      "sha256": "8e1eedb09ee900c41e286c74fb910e737dcccbec48c43e616f9dd30054c7f19d",
+      "bytes": 8110
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/CrewDispatch.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/CrewDispatch.java",
+      "sha256": "e9557a2118c3ef6118c3a38d2f0560ad503fff8ad38cbd0969bea6ee61176b5d",
+      "bytes": 11544
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/CrewOrders.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/CrewOrders.java",
+      "sha256": "47bd86f64a67546f1a4cc37c11470033a27d0150f17ee601a81120beab200197",
+      "bytes": 23054
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/CrewWork.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/CrewWork.java",
+      "sha256": "b7525b2bd675a61f1f4b075c0b89e39ac30234778be7a89403d2825f4fbb265f",
+      "bytes": 4352
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/LandPreparation.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/LandPreparation.java",
+      "sha256": "578d0981305e03c3c1770d4ed0e2daa81df197f5a70059988d55d03e9195555e",
+      "bytes": 12151
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/LogicalBuildBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/LogicalBuildBook.java",
+      "sha256": "c5fd2ec5bc4b6d495c004c4cc366910a5c2c75c5d7e549a138ec403e1f89a431",
+      "bytes": 23352
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/PreparationBandDelta.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/PreparationBandDelta.java",
+      "sha256": "62ecf149ca252c6ceab722d81269c3e9776c950f71169dbf58a62c2690857a78",
+      "bytes": 1898
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/ScaffoldLifecycle.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/ScaffoldLifecycle.java",
+      "sha256": "036311b2b649af61698f9ecf0c459094ee4f278ecd0f3b4d6e0f9422e5c72365",
+      "bytes": 4633
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/ScaffoldSupportRegistry.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/ScaffoldSupportRegistry.java",
+      "sha256": "869998c40b0f0c4dc9580d03e95d3f3e7b5b0893681220f7d09e14fa61687a6c",
+      "bytes": 31407
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/construction/WorksiteBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/construction/WorksiteBook.java",
+      "sha256": "cf861f1a0cbde6e5054a47d7a4946d8b9516ea6e5c22370d8ec865059bb396e2",
+      "bytes": 18854
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/core/Ids.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/core/Ids.java",
+      "sha256": "7237315f847a387f1244a0fc902770263547676030247055a11c5d443bf74cd0",
+      "bytes": 716
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/economy/HousingLedger.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/economy/HousingLedger.java",
+      "sha256": "e8346cc35433c43d1de0e3d544f0807c40ac4ab3462843f454eb23ecde15e4ab",
+      "bytes": 6071
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/economy/MaintenanceBudget.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/economy/MaintenanceBudget.java",
+      "sha256": "de151602d2a21e662ca1ff5d7f764ebe9b7ff750c01d0c02de08624ffc0a5468",
+      "bytes": 5711
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/economy/TreasuryRecord.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/economy/TreasuryRecord.java",
+      "sha256": "8318a496050a218ac8ba30752067cdd651ce45bad4a8120550c788d1ddf11532",
+      "bytes": 18664
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/journal/AsyncCommandLane.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/journal/AsyncCommandLane.java",
+      "sha256": "fa69518276f6ec6ba6e65520c0a9961b575b889913af22829433034f52d0f7d3",
+      "bytes": 7431
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/journal/CheckpointModule.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/journal/CheckpointModule.java",
+      "sha256": "319f3593a2c160c7469cb4677ff700cc9d596b42eb8cd80218b04ad1372faa15",
+      "bytes": 865
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/journal/Event.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/journal/Event.java",
+      "sha256": "b373c185d8bb00b7c299d7f0fa6ca54291bbca99e5a9870474bc5fca48b1cbf8",
+      "bytes": 717
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/journal/FileJournal.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/journal/FileJournal.java",
+      "sha256": "1b32c95a5d99eea9ab3c644f76b7c61c28841a0c7d6aba5309220c13f6cabe82",
+      "bytes": 11566
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/journal/JournalEngine.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/journal/JournalEngine.java",
+      "sha256": "a14e0d83c7c8cce2f3ca470973d63d8ea1c0fc8411657e1f8b9d614b469f672c",
+      "bytes": 11091
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/journal/JournalStore.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/journal/JournalStore.java",
+      "sha256": "f4de1dab466c4d3fc385a616f94f49fc11e1694b863ed0f3c78f435b1feacea1",
+      "bytes": 1159
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/journal/SaveIdentity.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/journal/SaveIdentity.java",
+      "sha256": "32abc15917599dbdbb298888546940093f7efd5064cc22c53b018e6bb96d8f03",
+      "bytes": 6500
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/journal/Transition.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/journal/Transition.java",
+      "sha256": "1877b52bc17591f44128ffa8805bfcf586378e86b655543401e773ace69b76f4",
+      "bytes": 800
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/lift/CabinGeometry.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/lift/CabinGeometry.java",
+      "sha256": "ecf3e6ef5d359247cd573fbe5c988c660de2f6edc64773dc7711ffcff3d0cffb",
+      "bytes": 7999
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/lift/DirectionalStopPlanner.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/lift/DirectionalStopPlanner.java",
+      "sha256": "b838110b611f26ab1b7e380810ecec5407dad22d2add4f3dfb060f2aebda1098",
+      "bytes": 1539
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/lift/LiftCodec.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/lift/LiftCodec.java",
+      "sha256": "8d55b7e2d72d63e7c30570e096823003f77359dd16bb0785ec9b97f7202f13e0",
+      "bytes": 2300
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java",
+      "sha256": "f9cf0fa6d6552f1b26bed1b1ad7313c734ea3f31c0131cddf062d5465758fe0c",
+      "bytes": 62785
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/lift/LiftHealth.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/lift/LiftHealth.java",
+      "sha256": "fabf904196c36b4e06344fbfd472342cd3b9eca8c31525ceb4da2fc1c4c1c959",
+      "bytes": 3922
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/lift/LiftQueueIndex.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/lift/LiftQueueIndex.java",
+      "sha256": "3fe6680b1a76bb7444b51aa2dba38cf2c1ed8095782fb365adbedf04aee57afe",
+      "bytes": 2319
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java",
+      "sha256": "9fde4d002552e59dae0401fe6726b1b648ecc2c56b7c21750bd18b5158f22737",
+      "bytes": 6114
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/lift/LiftTypes.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/lift/LiftTypes.java",
+      "sha256": "413fc8dedb90b5ceb7dad00e86515f853c454f6088f073c1d5dbb55745a9d7f1",
+      "bytes": 4232
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/lift/ShaftSpaceIndex.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/lift/ShaftSpaceIndex.java",
+      "sha256": "bfc34a48d713bb4c5ebf7168969a95085dda49b3a2e46956683f979edd266f70",
+      "bytes": 6612
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/lift/StationDoor.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/lift/StationDoor.java",
+      "sha256": "33d11d5cfae1439fa398a41ecd402fa98bf83479c718c23f1d449ba7015ad5a7",
+      "bytes": 2053
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/maintenance/RepairBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/maintenance/RepairBook.java",
+      "sha256": "f3b1c9caac9d2f6c0f726b5c2ebaf34282535754128758f5842dd2d0aebd6f2d",
+      "bytes": 17751
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/navigation/RouteNetwork.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/navigation/RouteNetwork.java",
+      "sha256": "beff8825e78c642ca00145719d9ca8512ce064d51fe748ca231d7c4c12624378",
+      "bytes": 7560
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/navigation/RoutePlanner.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/navigation/RoutePlanner.java",
+      "sha256": "543900cdef93578be4b4a4d8c03ea07c0d5da6f34ce8848b63be46a8ae82d29b",
+      "bytes": 2467
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/person/ApplicantArrivals.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/person/ApplicantArrivals.java",
+      "sha256": "45b321d09e946c932023e8a928a5eba308541776c571c8003a460a2cd79eca6b",
+      "bytes": 12879
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/person/PersonRegistry.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/person/PersonRegistry.java",
+      "sha256": "2109328a26b2871bc9a96a59d2c8f65b8af2beca0c355977d050cb12bb70834c",
+      "bytes": 21597
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/person/PopulationLifecycle.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/person/PopulationLifecycle.java",
+      "sha256": "db355b4d7aa239699badb8dd64df8820b3654c6d4cd38c19340481ed468eee0f",
+      "bytes": 5319
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/person/ScheduleBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/person/ScheduleBook.java",
+      "sha256": "786f074a0326d56fad962c48898d81f06ea60d699d1135d9f79e3d53a33aed7f",
+      "bytes": 15710
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/person/TripCoordinator.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/person/TripCoordinator.java",
+      "sha256": "fe4753b413e2332672c575a4fba0390c17c240fc043bb878c70a602680f09e6d",
+      "bytes": 23172
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/progression/ProgressionBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/progression/ProgressionBook.java",
+      "sha256": "75c35ba1d8c73e2b2ab6bfd0cd694bfe2661f7a022583bad405aba2a2964ff30",
+      "bytes": 15926
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/resources/ResourceCoordinator.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/resources/ResourceCoordinator.java",
+      "sha256": "577a087f5e561ba4becf2380f0b3c02f28572fe08cbf4d6717c7d2491e0d107d",
+      "bytes": 6516
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/scheduler/DurableScheduler.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/scheduler/DurableScheduler.java",
+      "sha256": "93f1a99d29ed6602a85903d004fc93f4dce1c94c21d52b588306bd1368004006",
+      "bytes": 18572
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/scheduler/OccurrenceRegistry.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/scheduler/OccurrenceRegistry.java",
+      "sha256": "4ac07bcdb80aaf6250a6d52200df7aa19152d78e51abe41a02aa8916f7e1cb7a",
+      "bytes": 2425
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/security/HazardBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/security/HazardBook.java",
+      "sha256": "27423ceedb76f9f7be21a1e3e37c166f011bea45c8ff9dee856cfed43947e24a",
+      "bytes": 10482
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/security/SearchPassBook.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/security/SearchPassBook.java",
+      "sha256": "4a35370bbaeb7b065d88d530729da56ef7cb25b0b7a082e96447c7371396a8fe",
+      "bytes": 15929
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/security/SecurityIncidents.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/security/SecurityIncidents.java",
+      "sha256": "b680d6aa8bc20351f27282cbf10b1ef3b950a95635ed6928ff38727633c7f5b3",
+      "bytes": 5958
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/tower/EstateIndex.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/tower/EstateIndex.java",
+      "sha256": "5e1de186abd766b4a905dc5ce0938b061d95b23d929acc584a05777655311ecc",
+      "bytes": 1726
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/tower/FloorRegistry.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/tower/FloorRegistry.java",
+      "sha256": "a9cb9cf18fbe285ffded4048e40e69d2afdc3706a9fdb23967a8238e0e3a7cbc",
+      "bytes": 3531
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/tower/LandPurchases.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/tower/LandPurchases.java",
+      "sha256": "ef2862c4454a6a5612d331d90926fa66c43ddf29138bc9397bd1e954543d1677",
+      "bytes": 9455
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/tower/TowerGeometry.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/tower/TowerGeometry.java",
+      "sha256": "1e8757dc7f461bf609eaf7cc11ad84ba17b92ae510f4a71994f179e04b02d24e",
+      "bytes": 4866
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/tower/TowerRegistry.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/tower/TowerRegistry.java",
+      "sha256": "0401538f1e4da9663188e3b9caff145ea226302faefc7317ab04e831f9a5f2d6",
+      "bytes": 20255
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/world/CellGroup.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/world/CellGroup.java",
+      "sha256": "c997c5d8e24698b750f984a067409fd4d0e3e04757915e038947b1c73ada183a",
+      "bytes": 2606
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/world/CellInputWatch.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/world/CellInputWatch.java",
+      "sha256": "e9e0b0edd9a060bdb4b325f685221c82301c4233b75659f3d11229bb89a35210",
+      "bytes": 2143
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/world/ChunkObservationGate.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/world/ChunkObservationGate.java",
+      "sha256": "0951da71f5d4f771cf84a87f5a02329ee2ea80922c51d5ff07256dbe4ad3d65a",
+      "bytes": 2719
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/world/MutationIntent.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/world/MutationIntent.java",
+      "sha256": "804d506da541baf0ab14dd0a95cb4bf0ccc32ada6234a381ae4abf94e7ad1534",
+      "bytes": 528
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/world/WorldCellsPort.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/world/WorldCellsPort.java",
+      "sha256": "e17b87cee70bd5f0bf2d0918cecd625f04db219c599aba8d7582d28d999e6998",
+      "bytes": 2872
+    },
+    {
+      "active_path": "src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java",
+      "legacy_path": "src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java",
+      "sha256": "8fd39a8f3eaf8e806893fdacd0f54ee0ecaacdf61f9a13d3761c7bce291a4011",
+      "bytes": 40155
+    }
+  ],
+  "input_manifest": {
+    "name": "zk-java-inputs.json",
+    "sha256": "1eba8bf38beac7afc15644e4855e01ed0b88325af860703b1a35e4104eef4058",
+    "bytes": 67925
+  },
+  "fixture_pool": {
+    "name": "source-pool.json",
+    "sha256": "e06b1633928360ddb3725576c28a4f2f77b28221725b74d494087ab3618c3148",
+    "bytes": 250740
+  },
+  "runner": {
+    "name": "run_zk_models.py",
+    "sha256": "954d1f5d1eb1c909a0c9350e4a0315db5b195b5925ed099429bf9bf64b5cb3da",
+    "bytes": 3622
+  },
+  "raw_log": {
+    "name": "zk-active.log",
+    "sha256": "343aa232bdadebd5a3e933ac9ba436837e813a5ce705270781cfa160efb27cd8",
+    "bytes": 304974,
+    "lines": 1189,
+    "retention": "selected complete lines below; full disposable log not carried"
+  },
+  "outputs": [
+    {
+      "name": "capacity.tsv",
+      "sha256": "a027543443eaf7daf8589fcace6bf557005926e5b22d76701a2dc41643b13675",
+      "bytes": 34990
+    },
+    {
+      "name": "capacity.tsv.journal",
+      "sha256": "bb30f6e37d2c2cce1126bd963effa4d104d4ce15b9f31e7aecb961a8ee16e594",
+      "bytes": 321892
+    },
+    {
+      "name": "shared-floor.journal",
+      "sha256": "e324b95ebe00407fca140b827088beed1a589dbf5a4f328d493a07c0996b5217",
+      "bytes": 37029
+    },
+    {
+      "name": "capacity-audit.journal",
+      "sha256": "790282deae8ab6cb979023bf9f59706595f20b301862c2714b7e02d26833a5ed",
+      "bytes": 321968
+    },
+    {
+      "name": "floor-audit.journal",
+      "sha256": "af18dc6df07ba65108c7d153cab6931cb8ca76ce56abe0b36b17f258c250652f",
+      "bytes": 37105
+    }
+  ],
+  "selected_output": [
+    {
+      "line": 52,
+      "text": "SHARED_FLOOR_COMPOSITION_MODEL_PASS checks=417 originalBodies={00000000-0000-14b4-0000-000000000259=9edacb89-a079-4278-a3fe-dbdc7d760835, 00000000-0000-14b4-0000-00000000025a=f4b4e8f3-ac74-4d50-872d-e67503d7a5a0, 00000000-0000-14b4-0000-00000000025b=99bd6143-aba8-4fa6-8b2b-dc83e9e4f8bc} writes=10 native=NOT_RUN"
+    },
+    {
+      "line": 53,
+      "text": "SHARED_FLOOR_JOURNAL_REPLAY_PASS sequence=160 supports=5 effects=10 permanentOriginal=0d6e9f42-494c-4eb4-8bcf-096b8f20568d bothOriginalUsesAtHandoff=true finalBodies=3 pendingSupports=0 pendingMandates=0"
+    },
+    {
+      "line": 55,
+      "text": "CAPACITY_MODEL_STEP_OK 1 fresh arena loaded ticks=2"
+    },
+    {
+      "line": 56,
+      "text": "CAPACITY_MODEL_STEP_OK 2 paint initial capacity fixture only ticks=1"
+    },
+    {
+      "line": 57,
+      "text": "CAPACITY_MODEL_STEP_OK 3 exact fixture readback ticks=1"
+    },
+    {
+      "line": 58,
+      "text": "CAPACITY_MODEL_STEP_OK 4 fixture issue ticks=4"
+    },
+    {
+      "line": 59,
+      "text": "CAPACITY_MODEL_STEP_OK 5 fixture place ticks=3"
+    },
+    {
+      "line": 60,
+      "text": "CAPACITY_MODEL_STEP_OK 6 start ordinary clock ticks=5"
+    },
+    {
+      "line": 61,
+      "text": "CAPACITY_MODEL_STEP_OK 7 register fixture upper floor ticks=3"
+    },
+    {
+      "line": 62,
+      "text": "CAPACITY_MODEL_STEP_OK 8 route node 00005342-544d-3132-0000-000000000009 ticks=3"
+    },
+    {
+      "line": 63,
+      "text": "CAPACITY_MODEL_STEP_OK 9 route node 00005342-544d-3132-0000-00000000000a ticks=3"
+    },
+    {
+      "line": 64,
+      "text": "CAPACITY_MODEL_STEP_OK 10 route node 00005342-544d-3132-0000-00000000000b ticks=5"
+    },
+    {
+      "line": 65,
+      "text": "CAPACITY_MODEL_STEP_OK 11 route edge 00005342-544d-3132-0000-00000000000d ticks=3"
+    },
+    {
+      "line": 66,
+      "text": "CAPACITY_MODEL_STEP_OK 12 route edge 00005342-544d-3132-0000-00000000000e ticks=3"
+    },
+    {
+      "line": 67,
+      "text": "CAPACITY_MODEL_STEP_OK 13 register initial capacity shaft ticks=4"
+    },
+    {
+      "line": 68,
+      "text": "CAPACITY_MODEL_STEP_OK 14 declare spawn-support section ticks=3"
+    },
+    {
+      "line": 69,
+      "text": "CAPACITY_MODEL_STEP_OK 15 verify existing support CellKey[dimension=minecraft:overworld, x=1042, y=60, z=1038] ticks=6"
+    },
+    {
+      "line": 70,
+      "text": "CAPACITY_MODEL_STEP_OK 16 claim exact initial cells 0 ticks=3"
+    },
+    {
+      "line": 71,
+      "text": "CAPACITY_MODEL_STEP_OK 17 claim exact initial cells 32 ticks=4"
+    },
+    {
+      "line": 72,
+      "text": "CAPACITY_MODEL_STEP_OK 18 claim exact initial cells 64 ticks=3"
+    },
+    {
+      "line": 73,
+      "text": "CAPACITY_MODEL_STEP_OK 19 claim exact initial cells 96 ticks=3"
+    },
+    {
+      "line": 74,
+      "text": "CAPACITY_MODEL_STEP_OK 20 claim exact initial cells 128 ticks=3"
+    },
+    {
+      "line": 75,
+      "text": "CAPACITY_MODEL_STEP_OK 21 claim exact initial cells 160 ticks=3"
+    },
+    {
+      "line": 76,
+      "text": "CAPACITY_MODEL_STEP_OK 22 claim exact initial cells 192 ticks=3"
+    },
+    {
+      "line": 77,
+      "text": "CAPACITY_MODEL_STEP_OK 23 claim exact initial cells 224 ticks=3"
+    },
+    {
+      "line": 78,
+      "text": "CAPACITY_MODEL_STEP_OK 24 claim exact initial cells 256 ticks=3"
+    },
+    {
+      "line": 79,
+      "text": "CAPACITY_MODEL_STEP_OK 25 claim exact initial cells 288 ticks=3"
+    },
+    {
+      "line": 80,
+      "text": "CAPACITY_MODEL_STEP_OK 26 claim exact initial cells 320 ticks=4"
+    },
+    {
+      "line": 81,
+      "text": "CAPACITY_MODEL_STEP_OK 27 claim exact initial cells 352 ticks=3"
+    },
+    {
+      "line": 82,
+      "text": "CAPACITY_MODEL_STEP_OK 28 claim exact initial cells 384 ticks=3"
+    },
+    {
+      "line": 83,
+      "text": "CAPACITY_MODEL_STEP_OK 29 claim exact initial cells 416 ticks=3"
+    },
+    {
+      "line": 84,
+      "text": "CAPACITY_MODEL_STEP_OK 30 claim exact initial cells 448 ticks=3"
+    },
+    {
+      "line": 85,
+      "text": "CAPACITY_MODEL_STEP_OK 31 claim exact initial cells 480 ticks=3"
+    },
+    {
+      "line": 86,
+      "text": "CAPACITY_MODEL_STEP_OK 32 claim exact initial cells 512 ticks=4"
+    },
+    {
+      "line": 87,
+      "text": "CAPACITY_MODEL_STEP_OK 33 claim exact initial cells 544 ticks=3"
+    },
+    {
+      "line": 88,
+      "text": "CAPACITY_MODEL_STEP_OK 34 claim exact initial cells 576 ticks=3"
+    },
+    {
+      "line": 89,
+      "text": "CAPACITY_MODEL_STEP_OK 35 claim exact initial cells 608 ticks=3"
+    },
+    {
+      "line": 90,
+      "text": "CAPACITY_MODEL_STEP_OK 36 claim exact initial cells 640 ticks=5"
+    },
+    {
+      "line": 91,
+      "text": "CAPACITY_MODEL_STEP_OK 37 claim exact initial cells 672 ticks=3"
+    },
+    {
+      "line": 92,
+      "text": "CAPACITY_MODEL_STEP_OK 38 claim exact initial cells 704 ticks=3"
+    },
+    {
+      "line": 93,
+      "text": "CAPACITY_MODEL_STEP_OK 39 claim exact initial cells 736 ticks=4"
+    },
+    {
+      "line": 94,
+      "text": "CAPACITY_MODEL_STEP_OK 40 claim exact initial cells 768 ticks=3"
+    },
+    {
+      "line": 95,
+      "text": "CAPACITY_MODEL_STEP_OK 41 claim exact initial cells 800 ticks=3"
+    },
+    {
+      "line": 96,
+      "text": "CAPACITY_MODEL_STEP_OK 42 claim exact initial cells 832 ticks=4"
+    },
+    {
+      "line": 97,
+      "text": "CAPACITY_MODEL_STEP_OK 43 claim exact initial cells 864 ticks=3"
+    },
+    {
+      "line": 98,
+      "text": "CAPACITY_MODEL_STEP_OK 44 claim exact initial cells 896 ticks=3"
+    },
+    {
+      "line": 99,
+      "text": "CAPACITY_MODEL_STEP_OK 45 claim exact initial cells 928 ticks=3"
+    },
+    {
+      "line": 100,
+      "text": "CAPACITY_MODEL_STEP_OK 46 claim exact initial cells 960 ticks=3"
+    },
+    {
+      "line": 101,
+      "text": "CAPACITY_MODEL_STEP_OK 47 claim exact initial cells 992 ticks=3"
+    },
+    {
+      "line": 102,
+      "text": "CAPACITY_MODEL_STEP_OK 48 claim exact initial cells 1024 ticks=3"
+    },
+    {
+      "line": 103,
+      "text": "CAPACITY_MODEL_STEP_OK 49 claim exact initial cells 1056 ticks=3"
+    },
+    {
+      "line": 104,
+      "text": "CAPACITY_MODEL_STEP_OK 50 claim exact initial cells 1088 ticks=3"
+    },
+    {
+      "line": 105,
+      "text": "CAPACITY_MODEL_STEP_OK 51 claim exact initial cells 1120 ticks=3"
+    },
+    {
+      "line": 106,
+      "text": "CAPACITY_MODEL_STEP_OK 52 claim exact initial cells 1152 ticks=3"
+    },
+    {
+      "line": 107,
+      "text": "CAPACITY_MODEL_STEP_OK 53 claim exact initial cells 1184 ticks=3"
+    },
+    {
+      "line": 108,
+      "text": "CAPACITY_MODEL_STEP_OK 54 claim exact initial cells 1216 ticks=3"
+    },
+    {
+      "line": 109,
+      "text": "CAPACITY_MODEL_STEP_OK 55 claim exact initial cells 1248 ticks=3"
+    },
+    {
+      "line": 110,
+      "text": "CAPACITY_MODEL_STEP_OK 56 claim exact initial cells 1280 ticks=3"
+    },
+    {
+      "line": 111,
+      "text": "CAPACITY_MODEL_STEP_OK 57 claim exact initial cells 1312 ticks=3"
+    },
+    {
+      "line": 112,
+      "text": "CAPACITY_MODEL_STEP_OK 58 claim exact initial cells 1344 ticks=3"
+    },
+    {
+      "line": 113,
+      "text": "CAPACITY_MODEL_STEP_OK 59 claim exact initial cells 1376 ticks=3"
+    },
+    {
+      "line": 114,
+      "text": "CAPACITY_MODEL_STEP_OK 60 claim exact initial cells 1408 ticks=3"
+    },
+    {
+      "line": 115,
+      "text": "CAPACITY_MODEL_STEP_OK 61 claim exact initial cells 1440 ticks=3"
+    },
+    {
+      "line": 116,
+      "text": "CAPACITY_MODEL_STEP_OK 62 claim exact initial cells 1472 ticks=3"
+    },
+    {
+      "line": 117,
+      "text": "CAPACITY_MODEL_STEP_OK 63 claim exact initial cells 1504 ticks=3"
+    },
+    {
+      "line": 118,
+      "text": "CAPACITY_MODEL_STEP_OK 64 claim exact initial cells 1536 ticks=5"
+    },
+    {
+      "line": 119,
+      "text": "CAPACITY_MODEL_STEP_OK 65 claim exact initial cells 1568 ticks=3"
+    },
+    {
+      "line": 120,
+      "text": "CAPACITY_MODEL_STEP_OK 66 claim exact initial cells 1600 ticks=3"
+    },
+    {
+      "line": 121,
+      "text": "CAPACITY_MODEL_STEP_OK 67 claim exact initial cells 1632 ticks=3"
+    },
+    {
+      "line": 122,
+      "text": "CAPACITY_MODEL_STEP_OK 68 claim exact initial cells 1664 ticks=3"
+    },
+    {
+      "line": 123,
+      "text": "CAPACITY_MODEL_STEP_OK 69 compose actual capacity station/movement ticks=1"
+    },
+    {
+      "line": 124,
+      "text": "CAPACITY_MODEL_STEP_OK 70 actual player ready at origin ticks=1"
+    },
+    {
+      "line": 125,
+      "text": "CAPACITY_MODEL_STEP_OK 71 request real leading player ticks=4"
+    },
+    {
+      "line": 189,
+      "text": "CAPACITY_MODEL_STEP_OK 72 actual player at first queue cell ticks=32"
+    },
+    {
+      "line": 193,
+      "text": "CAPACITY_MODEL_STEP_OK 73 create logical capacity NPC 1 ticks=3"
+    },
+    {
+      "line": 198,
+      "text": "CAPACITY_MODEL_STEP_OK 74 actual initial NPC body 1 ticks=9"
+    },
+    {
+      "line": 199,
+      "text": "CAPACITY_MODEL_STEP_OK 75 request lift trip 1 ticks=3"
+    },
+    {
+      "line": 200,
+      "text": "CAPACITY_MODEL_STEP_OK 76 admit actual capacity ticket 1 ticks=3"
+    },
+    {
+      "line": 202,
+      "text": "CAPACITY_MODEL_STEP_OK 77 actual spawn cleared for next NPC 1 ticks=5"
+    },
+    {
+      "line": 203,
+      "text": "CAPACITY_MODEL_STEP_OK 78 create logical capacity NPC 2 ticks=3"
+    },
+    {
+      "line": 208,
+      "text": "CAPACITY_MODEL_STEP_OK 79 actual initial NPC body 2 ticks=5"
+    },
+    {
+      "line": 209,
+      "text": "CAPACITY_MODEL_STEP_OK 80 request lift trip 2 ticks=3"
+    },
+    {
+      "line": 210,
+      "text": "CAPACITY_MODEL_STEP_OK 81 admit actual capacity ticket 2 ticks=3"
+    },
+    {
+      "line": 212,
+      "text": "CAPACITY_MODEL_STEP_OK 82 actual spawn cleared for next NPC 2 ticks=5"
+    },
+    {
+      "line": 213,
+      "text": "CAPACITY_MODEL_STEP_OK 83 create logical capacity NPC 3 ticks=3"
+    },
+    {
+      "line": 220,
+      "text": "CAPACITY_MODEL_STEP_OK 84 actual initial NPC body 3 ticks=5"
+    },
+    {
+      "line": 222,
+      "text": "CAPACITY_MODEL_STEP_OK 85 request lift trip 3 ticks=3"
+    },
+    {
+      "line": 224,
+      "text": "CAPACITY_MODEL_STEP_OK 86 admit actual capacity ticket 3 ticks=3"
+    },
+    {
+      "line": 227,
+      "text": "CAPACITY_MODEL_STEP_OK 87 actual spawn cleared for next NPC 3 ticks=5"
+    },
+    {
+      "line": 228,
+      "text": "CAPACITY_MODEL_STEP_OK 88 create logical capacity NPC 4 ticks=3"
+    },
+    {
+      "line": 233,
+      "text": "CAPACITY_MODEL_STEP_OK 89 actual initial NPC body 4 ticks=5"
+    },
+    {
+      "line": 234,
+      "text": "CAPACITY_MODEL_STEP_OK 90 request lift trip 4 ticks=3"
+    },
+    {
+      "line": 236,
+      "text": "CAPACITY_MODEL_STEP_OK 91 admit actual capacity ticket 4 ticks=3"
+    },
+    {
+      "line": 240,
+      "text": "CAPACITY_MODEL_STEP_OK 92 actual spawn cleared for next NPC 4 ticks=5"
+    },
+    {
+      "line": 242,
+      "text": "CAPACITY_MODEL_STEP_OK 93 create logical capacity NPC 5 ticks=3"
+    },
+    {
+      "line": 248,
+      "text": "CAPACITY_MODEL_STEP_OK 94 actual initial NPC body 5 ticks=5"
+    },
+    {
+      "line": 249,
+      "text": "CAPACITY_MODEL_STEP_OK 95 request lift trip 5 ticks=3"
+    },
+    {
+      "line": 250,
+      "text": "CAPACITY_MODEL_STEP_OK 96 admit actual capacity ticket 5 ticks=3"
+    },
+    {
+      "line": 252,
+      "text": "CAPACITY_MODEL_STEP_OK 97 actual spawn cleared for next NPC 5 ticks=5"
+    },
+    {
+      "line": 254,
+      "text": "CAPACITY_MODEL_STEP_OK 98 create logical capacity NPC 6 ticks=3"
+    },
+    {
+      "line": 261,
+      "text": "CAPACITY_MODEL_STEP_OK 99 actual initial NPC body 6 ticks=5"
+    },
+    {
+      "line": 263,
+      "text": "CAPACITY_MODEL_STEP_OK 100 request lift trip 6 ticks=3"
+    },
+    {
+      "line": 265,
+      "text": "CAPACITY_MODEL_STEP_OK 101 admit actual capacity ticket 6 ticks=3"
+    },
+    {
+      "line": 267,
+      "text": "CAPACITY_MODEL_STEP_OK 102 actual spawn cleared for next NPC 6 ticks=5"
+    },
+    {
+      "line": 268,
+      "text": "CAPACITY_MODEL_STEP_OK 103 create logical capacity NPC 7 ticks=3"
+    },
+    {
+      "line": 273,
+      "text": "CAPACITY_MODEL_STEP_OK 104 actual initial NPC body 7 ticks=5"
+    },
+    {
+      "line": 275,
+      "text": "CAPACITY_MODEL_STEP_OK 105 request lift trip 7 ticks=3"
+    },
+    {
+      "line": 277,
+      "text": "CAPACITY_MODEL_STEP_OK 106 admit actual capacity ticket 7 ticks=3"
+    },
+    {
+      "line": 281,
+      "text": "CAPACITY_MODEL_STEP_OK 107 actual spawn cleared for next NPC 7 ticks=5"
+    },
+    {
+      "line": 283,
+      "text": "CAPACITY_MODEL_STEP_OK 108 create logical capacity NPC 8 ticks=3"
+    },
+    {
+      "line": 288,
+      "text": "CAPACITY_MODEL_STEP_OK 109 actual initial NPC body 8 ticks=5"
+    },
+    {
+      "line": 289,
+      "text": "CAPACITY_MODEL_STEP_OK 110 request lift trip 8 ticks=3"
+    },
+    {
+      "line": 290,
+      "text": "CAPACITY_MODEL_STEP_OK 111 admit actual capacity ticket 8 ticks=3"
+    },
+    {
+      "line": 293,
+      "text": "CAPACITY_MODEL_STEP_OK 112 actual spawn cleared for next NPC 8 ticks=5"
+    },
+    {
+      "line": 296,
+      "text": "CAPACITY_MODEL_STEP_OK 113 create logical capacity NPC 9 ticks=7"
+    },
+    {
+      "line": 302,
+      "text": "CAPACITY_MODEL_STEP_OK 114 actual initial NPC body 9 ticks=5"
+    },
+    {
+      "line": 304,
+      "text": "CAPACITY_MODEL_STEP_OK 115 request lift trip 9 ticks=3"
+    },
+    {
+      "line": 305,
+      "text": "CAPACITY_MODEL_STEP_OK 116 admit actual capacity ticket 9 ticks=3"
+    },
+    {
+      "line": 307,
+      "text": "CAPACITY_MODEL_STEP_OK 117 actual spawn cleared for next NPC 9 ticks=5"
+    },
+    {
+      "line": 308,
+      "text": "CAPACITY_MODEL_STEP_OK 118 create logical capacity NPC 10 ticks=3"
+    },
+    {
+      "line": 314,
+      "text": "CAPACITY_MODEL_STEP_OK 119 actual initial NPC body 10 ticks=6"
+    },
+    {
+      "line": 316,
+      "text": "CAPACITY_MODEL_STEP_OK 120 request lift trip 10 ticks=3"
+    },
+    {
+      "line": 318,
+      "text": "CAPACITY_MODEL_STEP_OK 121 admit actual capacity ticket 10 ticks=3"
+    },
+    {
+      "line": 322,
+      "text": "CAPACITY_MODEL_STEP_OK 122 actual spawn cleared for next NPC 10 ticks=5"
+    },
+    {
+      "line": 323,
+      "text": "CAPACITY_MODEL_STEP_OK 123 create logical capacity NPC 11 ticks=3"
+    },
+    {
+      "line": 328,
+      "text": "CAPACITY_MODEL_STEP_OK 124 actual initial NPC body 11 ticks=5"
+    },
+    {
+      "line": 329,
+      "text": "CAPACITY_MODEL_STEP_OK 125 request lift trip 11 ticks=3"
+    },
+    {
+      "line": 330,
+      "text": "CAPACITY_MODEL_STEP_OK 126 admit actual capacity ticket 11 ticks=3"
+    },
+    {
+      "line": 335,
+      "text": "CAPACITY_MODEL_STEP_OK 127 actual spawn cleared for next NPC 11 ticks=5"
+    },
+    {
+      "line": 336,
+      "text": "CAPACITY_MODEL_STEP_OK 128 create logical capacity NPC 12 ticks=4"
+    },
+    {
+      "line": 343,
+      "text": "CAPACITY_MODEL_STEP_OK 129 actual initial NPC body 12 ticks=5"
+    },
+    {
+      "line": 344,
+      "text": "CAPACITY_MODEL_STEP_OK 130 request lift trip 12 ticks=3"
+    },
+    {
+      "line": 345,
+      "text": "CAPACITY_MODEL_STEP_OK 131 admit actual capacity ticket 12 ticks=3"
+    },
+    {
+      "line": 346,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1054, y=61, z=1042] pathTarget=CellKey[dimension=minecraft:overworld, x=1054, y=61, z=1040] lift=QUEUE recovery=false status=WALKING post=488 box=1042.2,61.0,1038.2,1042.8,62.95,1038.8"
+    },
+    {
+      "line": 347,
+      "text": "CAPACITY_MODEL_STEP_OK 132 actual spawn cleared for next NPC 12 ticks=5"
+    },
+    {
+      "line": 348,
+      "text": "CAPACITY_MODEL_STEP_OK 133 create logical capacity NPC 13 ticks=3"
+    },
+    {
+      "line": 355,
+      "text": "CAPACITY_MODEL_STEP_OK 134 actual initial NPC body 13 ticks=7"
+    },
+    {
+      "line": 357,
+      "text": "CAPACITY_MODEL_STEP_OK 135 request lift trip 13 ticks=3"
+    },
+    {
+      "line": 359,
+      "text": "CAPACITY_MODEL_STEP_OK 136 admit actual capacity ticket 13 ticks=3"
+    },
+    {
+      "line": 362,
+      "text": "CAPACITY_MODEL_STEP_OK 137 actual spawn cleared for next NPC 13 ticks=5"
+    },
+    {
+      "line": 363,
+      "text": "CAPACITY_MODEL_STEP_OK 138 create logical capacity NPC 14 ticks=3"
+    },
+    {
+      "line": 368,
+      "text": "CAPACITY_MODEL_STEP_OK 139 actual initial NPC body 14 ticks=5"
+    },
+    {
+      "line": 369,
+      "text": "CAPACITY_MODEL_STEP_OK 140 request lift trip 14 ticks=3"
+    },
+    {
+      "line": 371,
+      "text": "CAPACITY_MODEL_STEP_OK 141 admit actual capacity ticket 14 ticks=3"
+    },
+    {
+      "line": 375,
+      "text": "CAPACITY_MODEL_STEP_OK 142 actual spawn cleared for next NPC 14 ticks=5"
+    },
+    {
+      "line": 377,
+      "text": "CAPACITY_MODEL_STEP_OK 143 create logical capacity NPC 15 ticks=3"
+    },
+    {
+      "line": 383,
+      "text": "CAPACITY_MODEL_STEP_OK 144 actual initial NPC body 15 ticks=5"
+    },
+    {
+      "line": 384,
+      "text": "CAPACITY_MODEL_STEP_OK 145 request lift trip 15 ticks=3"
+    },
+    {
+      "line": 385,
+      "text": "CAPACITY_MODEL_STEP_OK 146 admit actual capacity ticket 15 ticks=3"
+    },
+    {
+      "line": 387,
+      "text": "CAPACITY_MODEL_STEP_OK 147 actual spawn cleared for next NPC 15 ticks=5"
+    },
+    {
+      "line": 389,
+      "text": "CAPACITY_MODEL_STEP_OK 148 create logical capacity NPC 16 ticks=3"
+    },
+    {
+      "line": 396,
+      "text": "CAPACITY_MODEL_STEP_OK 149 actual initial NPC body 16 ticks=5"
+    },
+    {
+      "line": 398,
+      "text": "CAPACITY_MODEL_STEP_OK 150 request lift trip 16 ticks=3"
+    },
+    {
+      "line": 400,
+      "text": "CAPACITY_MODEL_STEP_OK 151 admit actual capacity ticket 16 ticks=3"
+    },
+    {
+      "line": 402,
+      "text": "CAPACITY_MODEL_STEP_OK 152 actual spawn cleared for next NPC 16 ticks=5"
+    },
+    {
+      "line": 403,
+      "text": "CAPACITY_MODEL_STEP_OK 153 create logical capacity NPC 17 ticks=3"
+    },
+    {
+      "line": 408,
+      "text": "CAPACITY_MODEL_STEP_OK 154 actual initial NPC body 17 ticks=5"
+    },
+    {
+      "line": 410,
+      "text": "CAPACITY_MODEL_STEP_OK 155 request lift trip 17 ticks=3"
+    },
+    {
+      "line": 412,
+      "text": "CAPACITY_MODEL_STEP_OK 156 admit actual capacity ticket 17 ticks=3"
+    },
+    {
+      "line": 416,
+      "text": "CAPACITY_MODEL_STEP_OK 157 actual spawn cleared for next NPC 17 ticks=5"
+    },
+    {
+      "line": 418,
+      "text": "CAPACITY_MODEL_STEP_OK 158 create logical capacity NPC 18 ticks=3"
+    },
+    {
+      "line": 423,
+      "text": "CAPACITY_MODEL_STEP_OK 159 actual initial NPC body 18 ticks=5"
+    },
+    {
+      "line": 424,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1054, y=61, z=1042] pathTarget=CellKey[dimension=minecraft:overworld, x=1054, y=61, z=1040] lift=QUEUE recovery=false status=ALIGNING post=599 box=1053.7400000000002,61.0,1040.2,1054.3400000000001,62.95,1040.8"
+    },
+    {
+      "line": 425,
+      "text": "CAPACITY_MODEL_STEP_OK 160 request lift trip 18 ticks=3"
+    },
+    {
+      "line": 426,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1054, y=61, z=1042] pathTarget=CellKey[dimension=minecraft:overworld, x=1054, y=61, z=1040] lift=QUEUE recovery=false status=APPROACH_CONFIRMED post=602 box=1054.1000000000004,61.0,1040.2,1054.7000000000003,62.95,1040.8"
+    },
+    {
+      "line": 427,
+      "text": "CAPACITY_MODEL_STEP_OK 161 admit actual capacity ticket 18 ticks=3"
+    },
+    {
+      "line": 428,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1054, y=61, z=1042] pathTarget=CellKey[dimension=minecraft:overworld, x=1054, y=61, z=1042] lift=QUEUE recovery=false status=WALKING post=604 box=1054.1000000000004,61.0,1040.2,1054.7000000000003,62.95,1040.8"
+    },
+    {
+      "line": 430,
+      "text": "CAPACITY_MODEL_STEP_OK 162 actual spawn cleared for next NPC 18 ticks=5"
+    },
+    {
+      "line": 432,
+      "text": "CAPACITY_MODEL_STEP_OK 163 create logical capacity NPC 19 ticks=3"
+    },
+    {
+      "line": 438,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1054, y=61, z=1042] pathTarget=CellKey[dimension=minecraft:overworld, x=1054, y=61, z=1042] lift=QUEUE recovery=false status=ALIGNING post=615 box=1054.2,61.0,1041.7400000000002,1054.8,62.95,1042.3400000000001"
+    },
+    {
+      "line": 440,
+      "text": "CAPACITY_MODEL_STEP_OK 164 actual initial NPC body 19 ticks=5"
+    },
+    {
+      "line": 441,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1054, y=61, z=1042] pathTarget=CellKey[dimension=minecraft:overworld, x=1054, y=61, z=1042] lift=QUEUE recovery=false status=AT_TARGET post=618 box=1054.2,61.0,1042.1000000000004,1054.8,62.95,1042.7000000000003"
+    },
+    {
+      "line": 442,
+      "text": "CAPACITY_MODEL_STEP_OK 165 request lift trip 19 ticks=3"
+    },
+    {
+      "line": 444,
+      "text": "CAPACITY_MODEL_STEP_OK 166 admit actual capacity ticket 19 ticks=3"
+    },
+    {
+      "line": 449,
+      "text": "CAPACITY_MODEL_STEP_OK 167 actual spawn cleared for next NPC 19 ticks=5"
+    },
+    {
+      "line": 451,
+      "text": "CAPACITY_MODEL_STEP_OK 168 create logical capacity NPC 20 ticks=3"
+    },
+    {
+      "line": 458,
+      "text": "CAPACITY_MODEL_STEP_OK 169 actual initial NPC body 20 ticks=5"
+    },
+    {
+      "line": 461,
+      "text": "CAPACITY_MODEL_STEP_OK 170 request lift trip 20 ticks=3"
+    },
+    {
+      "line": 463,
+      "text": "CAPACITY_MODEL_STEP_OK 171 admit actual capacity ticket 20 ticks=3"
+    },
+    {
+      "line": 468,
+      "text": "CAPACITY_MODEL_STEP_OK 172 actual spawn cleared for next NPC 20 ticks=5"
+    },
+    {
+      "line": 470,
+      "text": "CAPACITY_MODEL_STEP_OK 173 create logical capacity NPC 21 ticks=3"
+    },
+    {
+      "line": 477,
+      "text": "CAPACITY_MODEL_STEP_OK 174 actual initial NPC body 21 ticks=5"
+    },
+    {
+      "line": 479,
+      "text": "CAPACITY_MODEL_STEP_OK 175 request lift trip 21 ticks=3"
+    },
+    {
+      "line": 482,
+      "text": "CAPACITY_MODEL_STEP_OK 176 admit actual capacity ticket 21 ticks=3"
+    },
+    {
+      "line": 486,
+      "text": "CAPACITY_MODEL_STEP_OK 177 actual spawn cleared for next NPC 21 ticks=5"
+    },
+    {
+      "line": 508,
+      "text": "CAPACITY_MODEL_STEP_OK 178 actual all 22 queue positions ticks=37"
+    },
+    {
+      "line": 509,
+      "text": "CAPACITY_MODEL_STEP_OK 179 introduce external future carrier obstruction ticks=1"
+    },
+    {
+      "line": 510,
+      "text": "CAPACITY_MODEL_STEP_OK 180 align staged calendar to observed world clock ticks=3"
+    },
+    {
+      "line": 511,
+      "text": "CAPACITY_MODEL_STEP_OK 181 start ordinary dispatch with full demand ticks=1"
+    },
+    {
+      "line": 643,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1041, y=61, z=1035] pathTarget=CellKey[dimension=minecraft:overworld, x=1041, y=61, z=1039] lift=BOARD recovery=false status=WALKING post=813 box=1054.2,61.0,1042.1000000000004,1054.8,62.95,1042.7000000000003"
+    },
+    {
+      "line": 710,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1041, y=61, z=1035] pathTarget=CellKey[dimension=minecraft:overworld, x=1041, y=61, z=1039] lift=BOARD recovery=false status=ALIGNING post=975 box=1041.6599999999999,61.0,1039.2,1042.2599999999998,62.95,1039.8"
+    },
+    {
+      "line": 711,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1041, y=61, z=1035] pathTarget=CellKey[dimension=minecraft:overworld, x=1041, y=61, z=1039] lift=BOARD recovery=false status=APPROACH_CONFIRMED post=980 box=1041.2999999999997,61.0,1039.2,1041.8999999999996,62.95,1039.8"
+    },
+    {
+      "line": 712,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1041, y=61, z=1035] pathTarget=CellKey[dimension=minecraft:overworld, x=1041, y=61, z=1035] lift=BOARD recovery=false status=GUIDED_DOOR post=981 box=1041.325,61.0,1039.2,1041.925,62.95,1039.8"
+    },
+    {
+      "line": 1093,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000b feet=CellKey[dimension=minecraft:overworld, x=1038, y=66, z=1041] pathTarget=CellKey[dimension=minecraft:overworld, x=1041, y=66, z=1040] lift=EXIT recovery=false status=GUIDED_DOOR post=1400 box=1041.325,66.0,1035.4199999999987,1041.925,67.95,1036.0199999999986"
+    },
+    {
+      "line": 1113,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000b feet=CellKey[dimension=minecraft:overworld, x=1038, y=66, z=1041] pathTarget=CellKey[dimension=minecraft:overworld, x=1041, y=66, z=1040] lift=EXIT recovery=false status=APPROACH_CONFIRMED post=1440 box=1041.325,66.0,1040.1000000000004,1041.925,67.95,1040.7000000000003"
+    },
+    {
+      "line": 1133,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000b feet=CellKey[dimension=minecraft:overworld, x=1038, y=66, z=1041] pathTarget=CellKey[dimension=minecraft:overworld, x=1038, y=66, z=1041] lift=EXIT recovery=false status=WALKING post=1445 box=1041.325,66.0,1040.1000000000004,1041.925,67.95,1040.7000000000003"
+    },
+    {
+      "line": 1144,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000b feet=CellKey[dimension=minecraft:overworld, x=1038, y=66, z=1041] pathTarget=CellKey[dimension=minecraft:overworld, x=1038, y=66, z=1041] lift=EXIT recovery=false status=ALIGNING post=1478 box=1038.6599999999999,66.0,1041.2,1039.2599999999998,67.95,1041.8"
+    },
+    {
+      "line": 1145,
+      "text": "SBT_MOVEMENT person=00005342-544d-3132-0000-00000000006f entity=72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000b feet=CellKey[dimension=minecraft:overworld, x=1038, y=66, z=1041] pathTarget=CellKey[dimension=minecraft:overworld, x=1038, y=66, z=1041] lift=EXIT recovery=false status=AT_TARGET post=1481 box=1038.2999999999997,66.0,1041.2,1038.8999999999996,67.95,1041.8"
+    },
+    {
+      "line": 1182,
+      "text": "CAPACITY_MODEL_STEP_OK 182 actual full mixed ride and distinct arrivals ticks=890"
+    },
+    {
+      "line": 1183,
+      "text": "CAPACITY_PAIR_CALLBACK_MODEL_PASS pending=497 idle=815"
+    },
+    {
+      "line": 1184,
+      "text": "CAPACITY_CLIENT_WIRE_MODEL_PASS frames=263 acks=263 unique=263 releases=1; armedAckDelay=2; native=NOT_RUN"
+    },
+    {
+      "line": 1185,
+      "text": "MODEL_DOOR_LIP_COLLISION_COUNT 0"
+    },
+    {
+      "line": 1186,
+      "text": "M12_CAPACITY_COMPOSITION_MODEL_PASS steps=182 writes=742 bodies=21 passenger=21 overflow=1 steps=21 native=NOT_RUN"
+    },
+    {
+      "line": 1187,
+      "text": "CAPACITY_JOURNAL_REPLAY_PASS sequence=531 bodies=21 arrivals=21 unique_landings=21 originals=21 overflow=1 resumed=OperationId[value=8b1ab806-c316-3226-a05f-c667817f0f68] total_groups=26 other_pending=[] posts=[1037, 1041, 1046, 1051, 1057, 1062, 1067, 1072, 1077, 1103, 1108, 1113, 1118, 1125, 1130, 1135, 1140, 1145, 1150, 1155, 1160]"
+    },
+    {
+      "line": 1188,
+      "text": "API_DOUBLE_FIDELITY_PASS 248 exact sources, 160106 bytes, 1765 archived path bindings, 3 exact overlay profiles; NOT_NATIVE_PROOF"
+    },
+    {
+      "line": 1189,
+      "text": "ZK_POSITIVE_MODEL_REPLAY_PASS; exact historical source, local API model only; not a new native run or negative-control comparison"
+    }
+  ],
+  "first_carrier_step_with_target": {
+    "line": 715,
+    "text": "SBT_CARRIER_STEP operation=f5b2437c-4de0-3e7b-9351-63f57c5e05f8 car=00005342-544d-3132-0000-000000000005 revision=29 session=8e54eaa1-48bc-48bf-bade-c619fdf5b162 epoch=0 from=Pose[feetY=61, offset=8] to=Pose[feetY=61, offset=7] cells=50 riders=[34be6e1f-7f43-4223-ad1e-78a78ddcd5dd:34be6e1f-7f43-4223-ad1e-78a78ddcd5dd:1:0, 00005342-544d-3132-0000-000000000064:5a79400e-6d7c-442e-ba52-f99efa87c86a:1:0, 00005342-544d-3132-0000-000000000065:c3522102-c252-4265-bfab-90be6f80da4f:1:0, 00005342-544d-3132-0000-000000000066:b7cd52de-d158-4106-93cb-6cb4c6690b0a:1:0, 00005342-544d-3132-0000-000000000067:6a19b7fa-a975-459f-bbdd-eca8cddd5ff3:1:0, 00005342-544d-3132-0000-000000000068:d9ac113c-7c62-40b1-975d-01d099c8dfb6:1:0, 00005342-544d-3132-0000-000000000069:c39a9abf-c910-4cb1-b7a3-313f1c07461c:1:0, 00005342-544d-3132-0000-00000000006a:12f37caf-a15b-4c26-aa93-0d8c190febee:1:0, 00005342-544d-3132-0000-00000000006b:3761cbe8-ab45-49be-ab93-7092e9fec5f1:1:0, 00005342-544d-3132-0000-00000000006c:1c7fc693-7877-4fb5-982c-5d18b281de63:1:0, 00005342-544d-3132-0000-00000000006d:11ad79e9-30ff-4289-b509-40cec26ac998:1:0, 00005342-544d-3132-0000-00000000006e:9ef8ee9c-7282-47dc-9e4d-f8c02ada2ecd:1:0, 00005342-544d-3132-0000-00000000006f:72d6a5d6-5b1a-4bbd-9ae8-0265c2fd57dd:1:0, 00005342-544d-3132-0000-000000000070:15f0f2be-9a4c-4f03-b250-50c9cd98a49a:1:0, 00005342-544d-3132-0000-000000000071:e333d1b5-3a7e-4526-bef7-c9ca9b53d732:1:0, 00005342-544d-3132-0000-000000000072:32e318ae-8d31-4e19-a732-1da84748da75:1:0, 00005342-544d-3132-0000-000000000073:0ff78a9f-8261-4868-9700-1d3e38546025:1:0, 00005342-544d-3132-0000-000000000074:70efd216-775c-4cab-b324-114c0146c3b6:1:0, 00005342-544d-3132-0000-000000000075:0d5def93-9d49-4b08-bf15-77ac947b28bb:1:0, 00005342-544d-3132-0000-000000000076:79a0dd30-0023-4690-8d93-9b112451e89b:1:0, 00005342-544d-3132-0000-000000000077:4296358d-b3de-45af-b66e-0d8db385a8e3:1:0] result=APPLIED post=1035"
+  },
+  "retained_negative": {
+    "journal": {
+      "name": "failed-capacity.journal",
+      "sha256": "75eacb3a164fdfe516a1d866d73ba929336a2d97f05dc4a85d5c39659c883acc",
+      "bytes": 235141
+    },
+    "trace": {
+      "name": "failed-capacity.tsv",
+      "sha256": "d2359418829b15cdead309f5d7e2eee81eccd95dd28f7d834e1a6d4f405166fb",
+      "bytes": 15482
+    },
+    "observations": {
+      "name": "observations.json",
+      "sha256": "bc89ef30d769c625b651be83d13e0febd9c856870f1b734b88ec1b527ed84649",
+      "bytes": 14961
+    },
+    "frames": 320,
+    "target_sequence": [
+      [
+        130,
+        null,
+        "lift.ticket.queue.v1",
+        [
+          "00005342-544d-3132-0000-00000000006f",
+          "1",
+          "0",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "13",
+          "WAITING",
+          ""
+        ]
+      ],
+      [
+        177,
+        697,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "OPENING",
+          "2",
+          "697",
+          ""
+        ]
+      ],
+      [
+        180,
+        697,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "ALIGHT",
+          "3",
+          "697",
+          ""
+        ]
+      ],
+      [
+        181,
+        697,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "BOARD",
+          "4",
+          "1097",
+          ""
+        ]
+      ],
+      [
+        182,
+        697,
+        "lift.ticket.state.v1",
+        [
+          "00005342-544d-3132-0000-00000000006f",
+          "1",
+          "0",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "13",
+          "OFFERED",
+          "00005342-544d-3132-0000-000000000005"
+        ]
+      ],
+      [
+        312,
+        1180,
+        "lift.ticket.state.v1",
+        [
+          "00005342-544d-3132-0000-00000000006f",
+          "1",
+          "0",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "13",
+          "WAITING",
+          ""
+        ]
+      ],
+      [
+        313,
+        1180,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "CLOSING",
+          "27",
+          "1180",
+          ""
+        ]
+      ],
+      [
+        316,
+        1180,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "IDLE",
+          "28",
+          "1180",
+          ""
+        ]
+      ],
+      [
+        317,
+        1180,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "UP",
+          "MOVING",
+          "29",
+          "1185",
+          ""
+        ]
+      ]
+    ]
+  },
+  "new_positive": {
+    "frames": 531,
+    "target_sequence": [
+      [
+        130,
+        null,
+        "lift.ticket.queue.v1",
+        [
+          "00005342-544d-3132-0000-00000000006f",
+          "1",
+          "0",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "13",
+          "WAITING",
+          ""
+        ]
+      ],
+      [
+        177,
+        693,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "OPENING",
+          "2",
+          "693",
+          ""
+        ]
+      ],
+      [
+        180,
+        693,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "ALIGHT",
+          "3",
+          "693",
+          ""
+        ]
+      ],
+      [
+        181,
+        693,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "BOARD",
+          "4",
+          "1093",
+          ""
+        ]
+      ],
+      [
+        182,
+        693,
+        "lift.ticket.state.v1",
+        [
+          "00005342-544d-3132-0000-00000000006f",
+          "1",
+          "0",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "13",
+          "OFFERED",
+          "00005342-544d-3132-0000-000000000005"
+        ]
+      ],
+      [
+        291,
+        1012,
+        "lift.ticket.state.v1",
+        [
+          "00005342-544d-3132-0000-00000000006f",
+          "1",
+          "0",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "13",
+          "RIDING",
+          "00005342-544d-3132-0000-000000000005"
+        ]
+      ],
+      [
+        292,
+        1012,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "CLOSING",
+          "27",
+          "1012",
+          ""
+        ]
+      ],
+      [
+        295,
+        1012,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "IDLE",
+          "28",
+          "1012",
+          ""
+        ]
+      ],
+      [
+        296,
+        1012,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "UP",
+          "MOVING",
+          "29",
+          "1017",
+          ""
+        ]
+      ],
+      [
+        367,
+        1148,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000b",
+          "",
+          "UP",
+          "OPENING",
+          "30",
+          "1148",
+          ""
+        ]
+      ],
+      [
+        370,
+        1148,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000b",
+          "",
+          "UP",
+          "ALIGHT",
+          "31",
+          "1148",
+          ""
+        ]
+      ],
+      [
+        480,
+        1479,
+        "lift.ticket.exit.v1",
+        [
+          "00005342-544d-3132-0000-00000000006f",
+          "1",
+          "0",
+          "00005342-544d-3132-0000-00000000000b"
+        ]
+      ],
+      [
+        523,
+        1575,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000b",
+          "",
+          "UP",
+          "BOARD",
+          "51",
+          "1975",
+          ""
+        ]
+      ],
+      [
+        524,
+        1575,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000b",
+          "",
+          "UP",
+          "CLOSING",
+          "52",
+          "1575",
+          ""
+        ]
+      ],
+      [
+        527,
+        1575,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000b",
+          "",
+          "UP",
+          "IDLE",
+          "53",
+          "1575",
+          ""
+        ]
+      ],
+      [
+        528,
+        1575,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000b",
+          "00005342-544d-3132-0000-00000000000a",
+          "UP",
+          "MOVING",
+          "54",
+          "1580",
+          ""
+        ]
+      ]
+    ]
+  },
+  "interpretation": "Both raw journals decoded with exact transaction magic, version, byte lengths and SHA-256 per frame, sequence continuity. Cursor reflects last calendar.cursor.v1 event in journal order, not Post or wall time. This is a reduced observation; full raw new journal stays disposable. Failed primary journal remains retained unchanged.",
+  "limits": "No deterministic negative-control replay yet. Actual failure pre-RETURN per-offer progress not preserved. One PASS not proof reliability. Historical frozen reference is already preserved and exact active byte match was verified; no second redundant frozen-only execution."
+}

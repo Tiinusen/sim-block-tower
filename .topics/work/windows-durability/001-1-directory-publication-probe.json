@@ -1,0 +1,61 @@
+{
+  "scope": "Disposable local Linux primitive capability probe, not process abort or power loss test",
+  "parent_task": ".topics/work/windows-durability/001-1-qualify-platform-capability.task.trace.md",
+  "inputs": [
+    {
+      "path": "src/main/java/com/simblocktower/foundation/HeadlessSave.java",
+      "sha256": "3b29c89a180a9b76fbb87afd95a8441081bfc321ee5bd094e450d7371393704c"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/journal/FileJournal.java",
+      "sha256": "1b32c95a5d99eea9ab3c644f76b7c61c28841a0c7d6aba5309220c13f6cabe82"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/HeadlessSaveSuite.java",
+      "sha256": "0b0bce69d91a3fde870ef2becfd6daecd8e6a2ad101731508543939dcbdf3b12"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/HeadlessIntegrationSuite.java",
+      "sha256": "116412ec3313e4e38629a324927d923fff6ba9a772928aa42d301c3ef9de0f9b"
+    }
+  ],
+  "probe": {
+    "path": "experiments/windows-durability/DirectoryPublicationProbe.java",
+    "sha256": "600c70f98d17f0111996bcff37c2eb3abc39e9d95beff93f3ba420de4dab63c5"
+  },
+  "first_attempt": {
+    "exit": 0,
+    "stdout": "java=21.0.12.1+1-1-deb13u1-Debian\nvendor=Debian\nos=Linux 6.18.64\nfilesystem=overlay\nfile-force=PASS\ndirectory-force-before=PASS\natomic-replace-existing=PASS\ndirectory-force-after=PASS\nreopen-and-retain=PASS\nall-current-primitives=true\nscope=primitive availability and normal readback only; not power-loss durability\n",
+    "stderr": "",
+    "limitation": "file force used a new channel after writing; corrected before retaining probe; not relied on for same-channel file force"
+  },
+  "retained_attempt": {
+    "exit": 0,
+    "stdout": "java=21.0.12.1+1-1-deb13u1-Debian\nvendor=Debian\nos=Linux 6.18.64\nfilesystem=overlay\nfile-force=PASS\ndirectory-force-before=PASS\natomic-replace-existing=PASS\ndirectory-force-after=PASS\nreopen-and-retain=PASS\nall-current-primitives=true\nscope=primitive availability and normal readback only; not power-loss durability\n",
+    "stderr": "",
+    "elapsed_seconds": 0.76,
+    "timeout_seconds": 20
+  },
+  "baseline": {
+    "original_receipt": "experiments/preserved/foundation-regression/evidence/active-foundation-composition-20261205.json",
+    "original_receipt_sha256": "733047451f8077e108146b102826b0af257c536cf16daeba10158509ffcfd8e7",
+    "input_match": 176,
+    "input_count": 177,
+    "mismatch": [
+      "src/test/java/com/simblocktower/foundation/CheckpointRetentionSuite.java"
+    ],
+    "later_compact_receipt": ".topics/work/source-activation/001-2-1-1-1-1-1-1-native-diagnostic-candidate.json",
+    "later_compact_receipt_sha256": "85c7e1927c766894e8f35f36d93691c9c9874ec6e7f7efb92c48dc8d8b3d627f",
+    "later_production_matches": 121,
+    "corrected_checkpoint_matches": true,
+    "later_linux_pass": 54,
+    "later_windows_report": "52/54; directory force AccessDenied in two headless suites; not rerun here"
+  },
+  "windows_probe": "NOT_RUN",
+  "product_change": false,
+  "limits": [
+    "Normal readback is not a power-loss proof",
+    "No alternative publication primitive qualified",
+    "Exit zero means diagnostic completed, not all capabilities passed; inspect all-current-primitives"
+  ]
+}

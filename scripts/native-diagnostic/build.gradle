@@ -1,0 +1,35 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+group = 'com.simblocktower.transportprobe'
+version = '1'
+layout.buildDirectory.set(layout.projectDirectory.dir('dist/test/build'))
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+def arm = providers.gradleProperty('sbtDiagnosticArm').getOrElse('seed')
+if (!(arm in ['seed','capacity-control','capacity-held','transport','scaffold'])) throw new GradleException('Unknown diagnostic arm')
+neoForge {
+    version = '26.3.0.103'
+    mods { sbtk3probe { sourceSet sourceSets.main } }
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('../diag-' + arm)
+            disableIdeRun()
+            systemProperty 'sbt.diagnostic.arm', arm
+            systemProperty 'sbt.test.transport', (arm == 'transport').toString()
+            systemProperty 'sbt.test.capacity', arm.startsWith('capacity').toString()
+            systemProperty 'sbt.diagnostic.diskHoldPosts', arm == 'capacity-held' ? '120' : '0'
+            def request = project.file('../diag-' + arm + '/sbt-activation-control/request')
+            if (request.isFile()) {
+                def lines = request.readLines('UTF-8')
+                if (lines.size() == 3 && lines[1] == '2') programArguments.addAll('--quickPlaySingleplayer', lines[2])
+            }
+        }
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(Jar).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
