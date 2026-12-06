@@ -4,9 +4,9 @@
 - Parent
   - Parent Schema: [tiinex.task.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/core/task/tiinex.task.v1.schema.md)
   - Created At: 2026-12-06 01:26:05
-  - Trace: [001-operator-workflow-correction.task.trace.md](../../work/operator-workflow/001-operator-workflow-correction.task.trace.md)
+  - Trace: [001-operator-workflow-correction.task.trace.md](../../work/tasks/operator-workflow/001-operator-workflow-correction.task.trace.md)
   - Origin:
-    - [relative](../../work/operator-workflow/001-operator-workflow-correction.task.trace.md)
+    - [relative](../../work/tasks/operator-workflow/001-operator-workflow-correction.task.trace.md)
 - Current
   - Current Schema: [tiinex.process.v1](https://github.com/Tiinex/docs/blob/2262a1c4b35e887d116d0d01a864074a9f1641c2/.topics/.schemas/process/tiinex.process.v1.schema.md)
   - Created At: 2026-12-06 01:26:06
@@ -54,17 +54,17 @@
 
 ## Related Artifacts
 
-- [Prior Process revision](../../.processes/001-forge-sigma-operator-evidence-process.trace.md) retains the original readable workflow and its historical limitations.
-- [Correction Task](../../work/operator-workflow/001-operator-workflow-correction.task.trace.md).
+- [Prior Process revision](../retired/operator-evidence-v1/001-forge-sigma-operator-evidence-process.trace.md) retains the original readable workflow and its historical limitations.
+- [Correction Task](../../work/tasks/operator-workflow/001-operator-workflow-correction.task.trace.md).
 
 ---
 
 # Continuity Integrity
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
-  - Towards: [001-operator-workflow-correction.task.trace.md](../../work/operator-workflow/001-operator-workflow-correction.task.trace.md)
-  - Value: gH2Nm5SEvpLluaFaQP9lD6Hdry-nq146_Il_Cfhz1FQ
+  - Towards: [001-operator-workflow-correction.task.trace.md](../../work/tasks/operator-workflow/001-operator-workflow-correction.task.trace.md)
+  - Value: u7PC5-uOW1wQayUEFCflVUWxpLm5XdtRyZJJrViWALc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: hcfK0LLn72I_Xm72ARbBApfxxVXPjlPqXk8T-U2uiMI
+  - Value: EgEO1i5R9NSr8vI6uBh2FzKamox_xGbOlRvSqxMFzj8

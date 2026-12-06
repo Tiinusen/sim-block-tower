@@ -112,8 +112,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-operator-evidence-process.trace.md](001-operator-evidence-process.trace.md)
-  - Value: hcfK0LLn72I_Xm72ARbBApfxxVXPjlPqXk8T-U2uiMI
+  - Value: EgEO1i5R9NSr8vI6uBh2FzKamox_xGbOlRvSqxMFzj8
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: NfPAdYOMTytjj6BNYGZSJu0cnhRH8QKYnd6Jvs3tCKI
+  - Value: 6r_uDgDOnMeuzbzMn3XDFN_bwoKh7eZevFLE02YaIzw

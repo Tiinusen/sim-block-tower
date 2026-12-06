@@ -1,0 +1,688 @@
+{
+  "archive": {
+    "name": "SBT-ACTIVATION-LATEST(8).zip",
+    "sha256": "15124fc044e757dbc3e3749e0727f39f954fbff55444372ae976573735039caa",
+    "bytes": 3202218,
+    "crc": "PASS"
+  },
+  "prior_carrier": {
+    "name": "sim-block-tower-004-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma.handoff-package.zip",
+    "sha256": "9da01f01a3a66e8cbdc9d7e1c1c09767a915b6c7292e134afce3bfa31b380b74"
+  },
+  "run_id": "20261206T164921Z-84435430",
+  "format": "sbt-native-activation-client-v13",
+  "runner_sha256": "3a52f2e7665889ad1a3543e90f88604e525315a4984a8efe524160bcf662f6c5",
+  "source_candidate": {
+    "id": "boarding-opportunity",
+    "recipe": "experiments/capacity-and-shared-support/diagnostics/boarding-opportunity/candidate.json",
+    "recipe_sha256": "e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c",
+    "scope": "DISPOSABLE_TEST_ONLY_NOT_ACTIVE_PRODUCT",
+    "changes": {
+      "src/main/java/com/simblocktower/foundation/SimulationRoot.java": {
+        "before_sha256": "641c392766cd8ed1bf60b85033115d9d968680cbd01a6cab0200f4d03051f7eb",
+        "after_sha256": "c9303737a7e5f8e2ca41d2f228b1619df5f050afd9b896e1dad6c860c9397c3e"
+      },
+      "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+        "before_sha256": "f9cf0fa6d6552f1b26bed1b1ad7313c734ea3f31c0131cddf062d5465758fe0c",
+        "after_sha256": "c963baa1f40bb83b54603b4d110a8dd0cf38dea5290fc0da6b2ebdfb76fbe398"
+      },
+      "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java": {
+        "before_sha256": "9fde4d002552e59dae0401fe6726b1b648ecc2c56b7c21750bd18b5158f22737",
+        "after_sha256": "fad0863937080ff3647b7e283b1e8dd30719ddac8a4347c1569bccaa2f7eb2be"
+      },
+      "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": {
+        "before_sha256": "0b3392a5f784fb6e07929970da53d9063e765db2e25676c286d43de773044a26",
+        "after_sha256": "63287c422007c435c77fa809b3d102acadaa87be377354d3e6957885833d528d"
+      }
+    }
+  },
+  "selected_scenario": {
+    "id": "capacity-held",
+    "configured": "transport-integration",
+    "explicit_override": true,
+    "selection_sha256": "4c84a341ce5a525ffc20c3bce6f88d6f45684383ec5576dfae05aa198a278680",
+    "module": "scripts/native_scenarios/mobility_diagnostics.py",
+    "module_sha256": "e7cc4e9f8e0e465d39e3251f9649976bb5b925807f994081b4ed43e2ede2a6f6"
+  },
+  "inputs": {
+    "src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java": "38bff41350de2024f4bad24f83376c43f3e8b05971f6136470d75312dc3f22e2",
+    "src/main/java/com/simblocktower/neoforge/NativeCabinReadback.java": "02c4759361b4f1e9ceb7f168e6f88fc533a66e7a14f7c266c3579cf3907160ae",
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": "63287c422007c435c77fa809b3d102acadaa87be377354d3e6957885833d528d",
+    "src/main/java/com/simblocktower/neoforge/NativeMovementController.java": "9163df8c43d7063f20c2ac52c2e48f5292658175ebf39bfabae2a37efc28328e",
+    "src/main/java/com/simblocktower/neoforge/NativeOfficeKeyCustody.java": "70b5195dfd83543955c2e0a7c52a4839f5a45f1a1177bc8c9e15ccd0c06f1942",
+    "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java": "af44f5bbe71f4cf9aa3d081dcabf762e2d2521cad59a6be8a51aef3b7ff8ee04",
+    "src/main/java/com/simblocktower/neoforge/NativeScaffoldAccess.java": "95893395c9cb0237634a4d3a583c10137015f78b3bdf78d8da12b23aa40dbe79",
+    "src/main/java/com/simblocktower/neoforge/NativeScaffoldBlock.java": "a4b9d067e9b4fc849cd23a292632cfc332303ab8d6bac01f1029741525afae92",
+    "src/main/java/com/simblocktower/neoforge/NativeShaftWorkAccess.java": "affa5336ec31adb6757a7b4226cad76ae96cb011612825f42a12cb9fa5f04f0a",
+    "src/main/java/com/simblocktower/neoforge/NativeStationPresence.java": "51e7f953b3af6a9d193e854936751ab27693ae8a48adf79e9ccd6a0a061bcca9",
+    "src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java": "4a461123105b8228e985b054726119cde1158f3f7d8c3ef8fc97acd8af8e2c87",
+    "src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java": "c55e9daf276385f6ed9dc51c6ddebd1f6601227405816dba62ee2b683956d5ce",
+    "src/main/java/com/simblocktower/neoforge/PlayerCarrierNetwork.java": "5c28faac5707308f3a8c9f5d944ac3aa3a75cfa5e760a44193a2f9276ecf7fb3",
+    "src/main/java/com/simblocktower/neoforge/RoomBoundaryWitness.java": "2c093e62f7834c232ebb6cedd3a1cc4686d3ae72fa390e9db25aed8f281a7617",
+    "src/main/java/com/simblocktower/neoforge/RoomInputProducer.java": "2de2be7b0b167a435242c79ea6b82c9898aceb125aef652d28fa64c31d451530",
+    "src/main/java/com/simblocktower/neoforge/RoomMaterializationBarrier.java": "26e57440205cb4b6925e9ad9641ef9a52164d6d3ba257ff3b6cde2390e094905",
+    "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java": "0c4a7b66b78782e31d9c56c313c59f53661e8a4ae887d6aff1ff162c7ad29ed9",
+    "src/main/java/com/simblocktower/neoforge/StoredRoomReader.java": "e71d5d66cbfe0055bf71ef21c02c37784bcc9c6874099f53d33f381689cf8960",
+    "src/main/java/com/simblocktower/neoforge/WorldSaveMarker.java": "442280221bc4ebc42ba2873925921b2e2fbab1419ee27a75b071f50041f8b2f0",
+    "src/main/java/com/simblocktower/neoforge/mixin/CarrierInputAccessor.java": "2a1ce05ace4c334bdec67ef0ac2f5c64b7f935beb7c4b1ffc14c190dbae36296",
+    "src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerBrainMixin.java": "6b0d768991b652e446e4a0f30f70a09f7f54b8e54b6e8c924af7a6afe400f27d",
+    "src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerPushMixin.java": "5279e09ff1ee3c04dcf57b469203d63a490fc334447666180e28ea172b64e833",
+    "src/main/resources/assets/simblocktower/blockstates/temporary_scaffold.json": "2fc8a26bc3b0a329a03d9fc9efdc728a7dcc4540eb54517593f78b78ca29a6f6",
+    "src/main/resources/assets/simblocktower/models/block/temporary_scaffold.json": "047c5c106d5efdb87b9e0a23bc5cea8b8f4795084741b3e70ac6616832884f5a",
+    "src/main/resources/sbt-native-movement.mixins.json": "afa0fcd68f3016f2445cee98b0e882d82ac1492e6dc84d0704cddb2d17fcb51d",
+    "src/main/java/com/simblocktower/foundation/HeadlessSave.java": "3b29c89a180a9b76fbb87afd95a8441081bfc321ee5bd094e450d7371393704c",
+    "src/main/java/com/simblocktower/foundation/ShaftWorkCoordination.java": "0f3366ffee45adf75f776f1fa520075506dd608177a32e4651a63eddc6932c6e",
+    "src/main/java/com/simblocktower/foundation/SimulationDriver.java": "f442a5325effe8514117d0ddcc960311ba8f4c973df3e7222681a873843b464d",
+    "src/main/java/com/simblocktower/foundation/SimulationManifest.java": "81a33d7a3f134776c62e24b03010b7e15aa9219d98b4bf8a816cddf03b5dbdff",
+    "src/main/java/com/simblocktower/foundation/SimulationRoot.java": "c9303737a7e5f8e2ca41d2f228b1619df5f050afd9b896e1dad6c860c9397c3e",
+    "src/main/java/com/simblocktower/foundation/WorkRound.java": "d401b6dbc565475a1b70fa830a183c98f8ddd7de9ee22e16033bab8a6935d292",
+    "src/main/java/com/simblocktower/foundation/application/EffectInbox.java": "284cafc8135425b43dd9a0049852aca572fcf419555823bdc7fc430c27e9ab25",
+    "src/main/java/com/simblocktower/foundation/application/EffectOutbox.java": "c15eabb42fbad46843cf1f8e6db3fd60e2e375aab17698e1b941ee5828b4150f",
+    "src/main/java/com/simblocktower/foundation/business/ArrivalSources.java": "149dbe7e69c750864c8ad889395bcf140cd75cfb0421c1126c7df40beacc7f31",
+    "src/main/java/com/simblocktower/foundation/business/CashCodec.java": "605b6fdf250b24d7f222b65e7036d966e5b4a1ce962bd6a5fe227705bf44aca4",
+    "src/main/java/com/simblocktower/foundation/business/CashTypes.java": "2f953bc894a603c3cc368c0d906a0a3bc5248fba904826add7e637371f3fca29",
+    "src/main/java/com/simblocktower/foundation/business/CondoBook.java": "bbcb3263c6ba4fa46f539e01831d0053247f6e349921105130ea3ddd8cbc5552",
+    "src/main/java/com/simblocktower/foundation/business/HotelBook.java": "04a3313fb98db7c5e280fd1a4ad7e60a7fff6ddf47cb16f5b4c04c6a39d0344f",
+    "src/main/java/com/simblocktower/foundation/business/HotelVip.java": "92d1c6d6ef57742df2cadd6c962f534d1566438a87427f3cacfcc7e3ef8018a0",
+    "src/main/java/com/simblocktower/foundation/business/ManagerCash.java": "0d171fe6a7d2b7c907c04e04f2a913898e494098fdf70d31403ff66e76a26166",
+    "src/main/java/com/simblocktower/foundation/business/OfficeBook.java": "aa2896223392e76e9be9d955a8348ce9e6b2d7e0ff41e0eb122b26f420aded17",
+    "src/main/java/com/simblocktower/foundation/business/OfficeCollector.java": "f472ed9196f2cd4cf32b4d4bcc3671fb8b3cf59b495d70aa626705b6e67d707d",
+    "src/main/java/com/simblocktower/foundation/business/ReceptionBook.java": "f4fa7ad883741a63a5289f64d5899aaeee15e3b6c49f6e57577ea95d898445a7",
+    "src/main/java/com/simblocktower/foundation/business/RoomCommissioning.java": "9ade695fb515dc2515af203351b62f5d63151887727b4dff508be643df965e28",
+    "src/main/java/com/simblocktower/foundation/business/RoomInputBook.java": "3c07f1044634e687daaea45a865dc9f8c70f49a0a3e2d02602d3e27cc2ada9df",
+    "src/main/java/com/simblocktower/foundation/business/RoomInputInbox.java": "1e44e99fd13cdedb7b93d56bf6148343209fa603837326cc50d7ca54f60b872f",
+    "src/main/java/com/simblocktower/foundation/business/RoomProfileBindings.java": "746e46ed4362ac89192d0c08036092b1a3696dafdfebb738b3c92a83f38094e3",
+    "src/main/java/com/simblocktower/foundation/business/RoomProfileDigest.java": "8313ecce78a627eac57cd33f4ed194f0c75437dd86e6d21d48da34f6757dc901",
+    "src/main/java/com/simblocktower/foundation/business/RoomProfileRecipe.java": "e64114459577c4aaa61b881a6ebe077e7930c3df9afa052ec723d3444f503041",
+    "src/main/java/com/simblocktower/foundation/business/RoomVolumeReadback.java": "12e76c0daa2f6ab3fa6529d2e900fe602539cd17c2a4b37438499f9da2591a1b",
+    "src/main/java/com/simblocktower/foundation/business/ServiceBook.java": "74349a3b31e6283df5f33f122f3c1508bd78c2241bea2fff15b9fab13e6e2af5",
+    "src/main/java/com/simblocktower/foundation/business/ServiceDemand.java": "2d65bebbe75d2520843973d997772554c5012c69384ff433abb242e851745435",
+    "src/main/java/com/simblocktower/foundation/business/ServiceVisits.java": "d381c1ba2d3eee85d75c8ed00a6ae5630ca5830b16dc9d47603c776aebbf5720",
+    "src/main/java/com/simblocktower/foundation/business/TreasuryAccess.java": "69e0577bce2b039b7837d3c3e7aecbbb1ca9fec256ef846029b046b4e95bab79",
+    "src/main/java/com/simblocktower/foundation/business/WasteBook.java": "05d10ce3c383f6d122b3d1271fc6cab46c1057c8ebe249e030369bdd292ce6a7",
+    "src/main/java/com/simblocktower/foundation/calendar/CalendarTimeline.java": "94e03efe43f96d7d44baa320dbad55a355e72e3030a9869c80db4dcedd9c5459",
+    "src/main/java/com/simblocktower/foundation/calendar/GameCalendar.java": "6ab265f791a3584a6bea017eb4140679296bb47abe1fbc01bd10a7e3b8f8325f",
+    "src/main/java/com/simblocktower/foundation/construction/BuildAssignments.java": "b233be4c11522e3bc5e04c37e625f1bbfc14a9c02b738d93451b2c01a3ef3683",
+    "src/main/java/com/simblocktower/foundation/construction/BuildExecutor.java": "2bd2404c1d3705d4a787ebccef12312125c72bf5fe82f6b302edc310a0110d48",
+    "src/main/java/com/simblocktower/foundation/construction/BuildPayments.java": "8a717d994e638378d7edf247d82fa8ce5f63fa751296abb03405bc5b127f60b2",
+    "src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java": "8a02c3c75c4c7464c58d2fc6602aa7ecca3c0f3cac0dacb68c405f82403faaab",
+    "src/main/java/com/simblocktower/foundation/construction/CellWorkDriver.java": "8e1eedb09ee900c41e286c74fb910e737dcccbec48c43e616f9dd30054c7f19d",
+    "src/main/java/com/simblocktower/foundation/construction/CrewDispatch.java": "e9557a2118c3ef6118c3a38d2f0560ad503fff8ad38cbd0969bea6ee61176b5d",
+    "src/main/java/com/simblocktower/foundation/construction/CrewOrders.java": "47bd86f64a67546f1a4cc37c11470033a27d0150f17ee601a81120beab200197",
+    "src/main/java/com/simblocktower/foundation/construction/CrewWork.java": "b7525b2bd675a61f1f4b075c0b89e39ac30234778be7a89403d2825f4fbb265f",
+    "src/main/java/com/simblocktower/foundation/construction/LandPreparation.java": "578d0981305e03c3c1770d4ed0e2daa81df197f5a70059988d55d03e9195555e",
+    "src/main/java/com/simblocktower/foundation/construction/LogicalBuildBook.java": "c5fd2ec5bc4b6d495c004c4cc366910a5c2c75c5d7e549a138ec403e1f89a431",
+    "src/main/java/com/simblocktower/foundation/construction/PreparationBandDelta.java": "62ecf149ca252c6ceab722d81269c3e9776c950f71169dbf58a62c2690857a78",
+    "src/main/java/com/simblocktower/foundation/construction/ScaffoldLifecycle.java": "036311b2b649af61698f9ecf0c459094ee4f278ecd0f3b4d6e0f9422e5c72365",
+    "src/main/java/com/simblocktower/foundation/construction/ScaffoldSupportRegistry.java": "869998c40b0f0c4dc9580d03e95d3f3e7b5b0893681220f7d09e14fa61687a6c",
+    "src/main/java/com/simblocktower/foundation/construction/WorksiteBook.java": "cf861f1a0cbde6e5054a47d7a4946d8b9516ea6e5c22370d8ec865059bb396e2",
+    "src/main/java/com/simblocktower/foundation/core/Ids.java": "7237315f847a387f1244a0fc902770263547676030247055a11c5d443bf74cd0",
+    "src/main/java/com/simblocktower/foundation/economy/HousingLedger.java": "e8346cc35433c43d1de0e3d544f0807c40ac4ab3462843f454eb23ecde15e4ab",
+    "src/main/java/com/simblocktower/foundation/economy/MaintenanceBudget.java": "de151602d2a21e662ca1ff5d7f764ebe9b7ff750c01d0c02de08624ffc0a5468",
+    "src/main/java/com/simblocktower/foundation/economy/TreasuryRecord.java": "8318a496050a218ac8ba30752067cdd651ce45bad4a8120550c788d1ddf11532",
+    "src/main/java/com/simblocktower/foundation/journal/AsyncCommandLane.java": "fa69518276f6ec6ba6e65520c0a9961b575b889913af22829433034f52d0f7d3",
+    "src/main/java/com/simblocktower/foundation/journal/CheckpointModule.java": "319f3593a2c160c7469cb4677ff700cc9d596b42eb8cd80218b04ad1372faa15",
+    "src/main/java/com/simblocktower/foundation/journal/Event.java": "b373c185d8bb00b7c299d7f0fa6ca54291bbca99e5a9870474bc5fca48b1cbf8",
+    "src/main/java/com/simblocktower/foundation/journal/FileJournal.java": "1b32c95a5d99eea9ab3c644f76b7c61c28841a0c7d6aba5309220c13f6cabe82",
+    "src/main/java/com/simblocktower/foundation/journal/JournalEngine.java": "a14e0d83c7c8cce2f3ca470973d63d8ea1c0fc8411657e1f8b9d614b469f672c",
+    "src/main/java/com/simblocktower/foundation/journal/JournalStore.java": "f4de1dab466c4d3fc385a616f94f49fc11e1694b863ed0f3c78f435b1feacea1",
+    "src/main/java/com/simblocktower/foundation/journal/SaveIdentity.java": "32abc15917599dbdbb298888546940093f7efd5064cc22c53b018e6bb96d8f03",
+    "src/main/java/com/simblocktower/foundation/journal/Transition.java": "1877b52bc17591f44128ffa8805bfcf586378e86b655543401e773ace69b76f4",
+    "src/main/java/com/simblocktower/foundation/lift/CabinGeometry.java": "ecf3e6ef5d359247cd573fbe5c988c660de2f6edc64773dc7711ffcff3d0cffb",
+    "src/main/java/com/simblocktower/foundation/lift/DirectionalStopPlanner.java": "b838110b611f26ab1b7e380810ecec5407dad22d2add4f3dfb060f2aebda1098",
+    "src/main/java/com/simblocktower/foundation/lift/LiftCodec.java": "8d55b7e2d72d63e7c30570e096823003f77359dd16bb0785ec9b97f7202f13e0",
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": "c963baa1f40bb83b54603b4d110a8dd0cf38dea5290fc0da6b2ebdfb76fbe398",
+    "src/main/java/com/simblocktower/foundation/lift/LiftHealth.java": "fabf904196c36b4e06344fbfd472342cd3b9eca8c31525ceb4da2fc1c4c1c959",
+    "src/main/java/com/simblocktower/foundation/lift/LiftQueueIndex.java": "3fe6680b1a76bb7444b51aa2dba38cf2c1ed8095782fb365adbedf04aee57afe",
+    "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java": "fad0863937080ff3647b7e283b1e8dd30719ddac8a4347c1569bccaa2f7eb2be",
+    "src/main/java/com/simblocktower/foundation/lift/LiftTypes.java": "413fc8dedb90b5ceb7dad00e86515f853c454f6088f073c1d5dbb55745a9d7f1",
+    "src/main/java/com/simblocktower/foundation/lift/ShaftSpaceIndex.java": "bfc34a48d713bb4c5ebf7168969a95085dda49b3a2e46956683f979edd266f70",
+    "src/main/java/com/simblocktower/foundation/lift/StationDoor.java": "33d11d5cfae1439fa398a41ecd402fa98bf83479c718c23f1d449ba7015ad5a7",
+    "src/main/java/com/simblocktower/foundation/maintenance/RepairBook.java": "f3b1c9caac9d2f6c0f726b5c2ebaf34282535754128758f5842dd2d0aebd6f2d",
+    "src/main/java/com/simblocktower/foundation/navigation/RouteNetwork.java": "beff8825e78c642ca00145719d9ca8512ce064d51fe748ca231d7c4c12624378",
+    "src/main/java/com/simblocktower/foundation/navigation/RoutePlanner.java": "543900cdef93578be4b4a4d8c03ea07c0d5da6f34ce8848b63be46a8ae82d29b",
+    "src/main/java/com/simblocktower/foundation/person/ApplicantArrivals.java": "45b321d09e946c932023e8a928a5eba308541776c571c8003a460a2cd79eca6b",
+    "src/main/java/com/simblocktower/foundation/person/PersonRegistry.java": "2109328a26b2871bc9a96a59d2c8f65b8af2beca0c355977d050cb12bb70834c",
+    "src/main/java/com/simblocktower/foundation/person/PopulationLifecycle.java": "db355b4d7aa239699badb8dd64df8820b3654c6d4cd38c19340481ed468eee0f",
+    "src/main/java/com/simblocktower/foundation/person/ScheduleBook.java": "786f074a0326d56fad962c48898d81f06ea60d699d1135d9f79e3d53a33aed7f",
+    "src/main/java/com/simblocktower/foundation/person/TripCoordinator.java": "fe4753b413e2332672c575a4fba0390c17c240fc043bb878c70a602680f09e6d",
+    "src/main/java/com/simblocktower/foundation/progression/ProgressionBook.java": "75c35ba1d8c73e2b2ab6bfd0cd694bfe2661f7a022583bad405aba2a2964ff30",
+    "src/main/java/com/simblocktower/foundation/resources/ResourceCoordinator.java": "577a087f5e561ba4becf2380f0b3c02f28572fe08cbf4d6717c7d2491e0d107d",
+    "src/main/java/com/simblocktower/foundation/scheduler/DurableScheduler.java": "93f1a99d29ed6602a85903d004fc93f4dce1c94c21d52b588306bd1368004006",
+    "src/main/java/com/simblocktower/foundation/scheduler/OccurrenceRegistry.java": "4ac07bcdb80aaf6250a6d52200df7aa19152d78e51abe41a02aa8916f7e1cb7a",
+    "src/main/java/com/simblocktower/foundation/security/HazardBook.java": "27423ceedb76f9f7be21a1e3e37c166f011bea45c8ff9dee856cfed43947e24a",
+    "src/main/java/com/simblocktower/foundation/security/SearchPassBook.java": "4a35370bbaeb7b065d88d530729da56ef7cb25b0b7a082e96447c7371396a8fe",
+    "src/main/java/com/simblocktower/foundation/security/SecurityIncidents.java": "b680d6aa8bc20351f27282cbf10b1ef3b950a95635ed6928ff38727633c7f5b3",
+    "src/main/java/com/simblocktower/foundation/tower/EstateIndex.java": "5e1de186abd766b4a905dc5ce0938b061d95b23d929acc584a05777655311ecc",
+    "src/main/java/com/simblocktower/foundation/tower/FloorRegistry.java": "a9cb9cf18fbe285ffded4048e40e69d2afdc3706a9fdb23967a8238e0e3a7cbc",
+    "src/main/java/com/simblocktower/foundation/tower/LandPurchases.java": "ef2862c4454a6a5612d331d90926fa66c43ddf29138bc9397bd1e954543d1677",
+    "src/main/java/com/simblocktower/foundation/tower/TowerGeometry.java": "1e8757dc7f461bf609eaf7cc11ad84ba17b92ae510f4a71994f179e04b02d24e",
+    "src/main/java/com/simblocktower/foundation/tower/TowerRegistry.java": "0401538f1e4da9663188e3b9caff145ea226302faefc7317ab04e831f9a5f2d6",
+    "src/main/java/com/simblocktower/foundation/world/CellGroup.java": "c997c5d8e24698b750f984a067409fd4d0e3e04757915e038947b1c73ada183a",
+    "src/main/java/com/simblocktower/foundation/world/CellInputWatch.java": "e9e0b0edd9a060bdb4b325f685221c82301c4233b75659f3d11229bb89a35210",
+    "src/main/java/com/simblocktower/foundation/world/ChunkObservationGate.java": "0951da71f5d4f771cf84a87f5a02329ee2ea80922c51d5ff07256dbe4ad3d65a",
+    "src/main/java/com/simblocktower/foundation/world/MutationIntent.java": "804d506da541baf0ab14dd0a95cb4bf0ccc32ada6234a381ae4abf94e7ad1534",
+    "src/main/java/com/simblocktower/foundation/world/WorldCellsPort.java": "e17b87cee70bd5f0bf2d0918cecd625f04db219c599aba8d7582d28d999e6998",
+    "src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java": "8fd39a8f3eaf8e806893fdacd0f54ee0ecaacdf61f9a13d3761c7bce291a4011",
+    "src/main/java/com/simblocktower/neoforge/SimBlockTower.java": "217589abd19c0960a97a43abdb4ba523fe45aabf2f5888931696aadf0360e5d1",
+    "src/main/resources/META-INF/neoforge.mods.toml": "f0c0bb7a5bb21056e6db4d8713000ee4992cab261e8d387301fff05a6ab51247"
+  },
+  "build_inputs": {
+    "gradlew": "fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92",
+    "gradlew.bat": "fedad02c18e266ec094995a5751b7fe1eb6e74f66bf75db64fae2e50eb22c234",
+    "gradle/wrapper/gradle-wrapper.jar": "423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9",
+    "gradle/wrapper/gradle-wrapper.properties": "ae9287ed83e55d3a7e1fc1475faaf03fe6cb6e216a976d64852b1c4312ae3559",
+    "build.gradle": "bee238b9254f794ad1a012f55599c4f392dc65d914f0a4a473452ceb82de009f",
+    "settings.gradle": "fa86b5ef97b3263af2c84cf49956dab69715a7dff156b517388078c25222bd5d",
+    "gradle.properties": "0986b6784a0ff5449c752febc0ad48684b468d8bbd0ae9be5361374d74aa673b",
+    "scripts/native_activation.py": "3a52f2e7665889ad1a3543e90f88604e525315a4984a8efe524160bcf662f6c5",
+    "scripts/ActivationDependencies.java": "7c2a6229ad461d28fb932b1ae0d77d3bfbe38fd463731c10b19dcb620c48f7f3",
+    "scripts/run_active_foundation.py": "3037a99ba89acb1f3fa05ce7e342825a40da7e76e69698dab9a3410d708ebf8c",
+    "Makefile": "3d7f2cf67f8b375364034b755039697de48013cff2bab71cebb8f59f0a544e16",
+    ".vscode/tasks.json": "28add4f4736fb872335e16e18e18df07429825f3109d4042c86c1cd062961532",
+    "scripts/activation_checks.py": "485761ebe7b5e6bbbd267cfec7f8f89fb6ae2c3a90b4e48769a3751497f45a77",
+    "scripts/operator-keybindings.json": "e4b7880b505571cfcb0c91eac87d0e99a4b4adf1c5f89d66f39a465f52a95bdd",
+    ".vscode/settings.json": "9a8a7f73211e92f6da6868fd78904814926b24b118c12ef1cdc210d6d2ab304b",
+    "scripts/clean.py": "95ac31e322a1d1d2e251b9d2fab15793be6e45f5bac65696c51a0552d3aaf22b"
+  },
+  "observer_inputs": {
+    "scripts/native-diagnostic/TEST-CLIENT-OPTIONS.defaults.txt": "281e655b1f264a511fad1c1afa620a46c52b5cde9e7bdf5a8194938013a38f44",
+    "scripts/native-diagnostic/build.gradle": "ae59b0115f1c702e93c817e8bbbe5fd4064dd76be092df6d7ec1387defda044c",
+    "scripts/native-diagnostic/checks/CapacityJournalAudit.java": "5b7c3cbcbe6023603102c7ffb2c3d94dad96f8166f820f491e1ba9b59d6ef43b",
+    "scripts/native-diagnostic/checks/DirectoryPublicationProbe.java": "600c70f98d17f0111996bcff37c2eb3abc39e9d95beff93f3ba420de4dab63c5",
+    "scripts/native-diagnostic/settings.gradle": "db28aea8b201ce654c5fb2dfe12d7314d4470efbb25127dc75e7da496894d5eb",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationClient.java": "78ce244388364c201944757d0e9e3fe2baae703cbcdb02913fa259110cadb2ad",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationSignals.java": "6aaa6ffa3a4de5a9aef7e7cb311991fa2b8ca12bce96a1737cad732a759ef883",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java": "b594a519d842f4cb147d7edddc1bea2d691635a5f2d17b2fc70f9ffdb11f7a37",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java": "1a6bb777f24508f3b2b2fad4b4c6691d2f5eadcd7539b7ac2c73f11982163e94",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportDeadline.java": "02c4cb60ee3d694317986ded69c31ccd46195b021ef60f793b0622ea4d641d0e",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportInputStress.java": "e1f584a10f782f6266ccb12b68ce1377e429f3de511c6ab1dfce6bfea0bebf75",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportProbe.java": "c8123168b11e2ce5132bd7bf4ce0f8d744fcd000fb7eb3dd6e866a9f3a4a112d",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportScenario.java": "efd9b1643be18731d5ccf0bb1934093764811145a3a5208ef82e01249f86de55",
+    "scripts/native-diagnostic/src/main/resources/META-INF/neoforge.mods.toml": "d41e01173657a471e4c9fad636434ee2fd0e5fbf792ee72d4c322e4582e977ad"
+  },
+  "identity_audit": {
+    "exact_recipe_reapplied_in_memory": true,
+    "canonical_product_files": 121,
+    "unchanged_members": 117,
+    "changed_members": 4,
+    "build_members": 16,
+    "observer_members": 14,
+    "compiled_jar_equivalence": 664,
+    "excluded_entry": "com/simblocktower/neoforge/SimBlockTower.class"
+  },
+  "member_hashes": {
+    "candidate.jar": "0ed71730db98bdbfd6544c4f5250cb6238e7918c549f91ca38f4480d3ec6c004",
+    "capacity-held-independent-oracle.log": "f13cbdc6280c81f6d4c223f57b84027c4a7ba9c90d65c4b3f453abbf6d74fe37",
+    "capacity-oracle-compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-native-architecture-gate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiled-dependencies.log": "04b801e2c3053c48f46b1166251baf2332f1c7b402c6b689c7f431357a29c848",
+    "dependency-graph.txt": "73177856a41ece7187b26f678fc573d36886bc94081dccd01bab502021be3867",
+    "diagnostic-composition.jar": "b7972158d2cc7a3851f3496388d21b0addb640e07dd4db33cc95af57e7427fc8",
+    "gradle-build.log": "bcd1e0fa190b50e4a4e69e7b5e8dd2850ac3a87bec5d80cb1799a80ac153c28b",
+    "gradle-version.log": "61078745a7710af65af824c685d4f3d2f2cb9f5a333b1eb2eb49ced0031ffc58",
+    "native-capacity-held/console.log": "c0103758bfa68b79bebcb529b310cc35f07fa095ede63bc2d9e946a92c5e5fca",
+    "native-capacity-held/debug.log": "9750a9358a306d392e242608d63ac26a967f6bc81a6d7cafc58f6d2bc4c40f01",
+    "native-capacity-held/foundation-v1.journal": "0355abfcfd267ff5877f1acc7a8fa8317d8dfe9ee495b4d4ff531763854d9b22",
+    "native-capacity-held/k3-auto-exit.ready": "4719825f1db57482d695b9e795ec0e53e449a52453e78485910cefcc334e2fb3",
+    "native-capacity-held/k3-heartbeat.txt": "99801d78206c000e7ff66f384bfa5972cebb40c677549f762e66cf89ce340e40",
+    "native-capacity-held/k3-session.claimed": "1daa5c709a86249df5a45aa3cc2955bde60bfad1a1a85d076fbae7d29da5eff9",
+    "native-capacity-held/k3-session.token": "47305958e00559f2084173f274c4a67f5673278c4813f43c033b86983d5ea245",
+    "native-capacity-held/latest.log": "9750a9358a306d392e242608d63ac26a967f6bc81a6d7cafc58f6d2bc4c40f01",
+    "native-capacity-held/level.dat": "df0093f2dd5657b8fcda98671486938a22bf020c4454dfecb880489261cd4c7d",
+    "native-capacity-held/native-marker/dimensions/minecraft/overworld/data/simblocktower/world_identity.dat": "6ad3af951c56ad4d5cbb7d27347cdfb45b265e2b8ff878b09ada64dc416b19fb",
+    "native-capacity-held/options.txt": "c0d81a288e9c32b1773187e91113837a6df9675b50005b5f44596da739dfd223",
+    "native-capacity-held/sbt-activation-control/client-ready": "2d5d30a3d61a6b0316b9bb38b7470a894a596b9ce7cd182040452fdae78c070b",
+    "native-capacity-held/sbt-activation-control/request": "f18a1ac81c03fd4bdb02e11b6ea0d2a767700cfa638b2c6008724b68592e64fb",
+    "native-capacity-held/sbt-activation-control/terminal": "43ced5550bfbaa8da061c57cd8e49dab8363968b7520446b05b752f3cbb5e27a",
+    "native-capacity-held/sbt-activation-control/world-claimed": "6cb15acbdcc582a7bcab327e6ea9271ec11704ed48e198c1244d832e2e516c42",
+    "native-capacity-held/sbt-k3-evidence/boarding-schedule.tsv": "a2e7327a34886aea3ca7c9564a7caa5be3ebf917950177256fd2bf0455a48731",
+    "native-capacity-held/sbt-k3-evidence/events-e54936f6-44fc-4b60-8b89-9ac00355c1d4.tsv": "0e258252a136a517d4cd893445f69ec7e2ad6abae11569acff7cfd0e48f6fda0",
+    "native-diagnostic-build.log": "d2318662a019f72aab5875509c28c468da19b0f165b08c2b4d53abecd6acb5c8",
+    "native-foundation-dag.log": "5ee646c360c70d9600a70345e59f431d91886319df5b7ebb85f5870a6cd9554a",
+    "receipt.json": "2549d98e621250f6772b2e7b6dc6c10229e891180cd63de609cf70393cfe510d"
+  },
+  "stages": [
+    {
+      "name": "compile-native-architecture-gate",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.5.8-hotspot\\bin\\javac.exe",
+        "--release",
+        "21",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-classpath",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\architecture-empty-classpath",
+        "-d",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\architecture-gate-classes",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\src\\test\\java\\com\\simblocktower\\foundation\\ArchitectureGate.java"
+      ],
+      "cwd": "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower",
+      "exit": 0,
+      "state": "EXITED",
+      "elapsed_s": 0.757
+    },
+    {
+      "name": "gradle-version",
+      "command": [
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\project\\gradlew.bat",
+        "--no-daemon",
+        "--no-build-cache",
+        "--console=plain",
+        "--project-cache-dir",
+        "dist/main/project-cache",
+        "-Porg.gradle.java.installations.fromEnv=JAVA_HOME",
+        "--version"
+      ],
+      "cwd": "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\project",
+      "exit": 0,
+      "state": "EXITED",
+      "elapsed_s": 0.764
+    },
+    {
+      "name": "gradle-build",
+      "command": [
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\project\\gradlew.bat",
+        "--no-daemon",
+        "--no-build-cache",
+        "--console=plain",
+        "--project-cache-dir",
+        "dist/main/project-cache",
+        "-Porg.gradle.java.installations.fromEnv=JAVA_HOME",
+        "--stacktrace",
+        "jar",
+        "activationClasspath"
+      ],
+      "cwd": "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\project",
+      "exit": 0,
+      "state": "EXITED",
+      "elapsed_s": 11.869
+    },
+    {
+      "name": "compiled-dependencies",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.5.8-hotspot\\bin\\java.exe",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\scripts\\ActivationDependencies.java",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\project\\dist\\main\\build\\libs\\simblocktower-0.0.1-activation.jar",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\project\\dist\\main\\build\\activation-classpath.txt"
+      ],
+      "cwd": "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\project",
+      "exit": 0,
+      "state": "EXITED",
+      "elapsed_s": 0.957
+    },
+    {
+      "name": "native-foundation-dag",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.5.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\native-foundation-classes;C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\architecture-gate-classes",
+        "com.simblocktower.foundation.ArchitectureGate",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\project\\src\\main\\java",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\native-foundation-classes"
+      ],
+      "cwd": "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\project",
+      "exit": 0,
+      "state": "EXITED",
+      "elapsed_s": 0.771
+    },
+    {
+      "name": "native-diagnostic-build",
+      "command": [
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\diag-project\\gradlew.bat",
+        "--no-daemon",
+        "--no-build-cache",
+        "--console=plain",
+        "--project-cache-dir",
+        "dist/test/project-cache",
+        "-Porg.gradle.java.installations.fromEnv=JAVA_HOME",
+        "--stacktrace",
+        "jar",
+        "downloadAssets"
+      ],
+      "cwd": "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\diag-project",
+      "exit": 0,
+      "state": "EXITED",
+      "elapsed_s": 13.096
+    },
+    {
+      "name": "capacity-oracle-compile",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.5.8-hotspot\\bin\\javac.exe",
+        "--release",
+        "21",
+        "-cp",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\evidence\\candidate.jar",
+        "-d",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\capacity-audit",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\diag-project\\checks\\CapacityJournalAudit.java"
+      ],
+      "cwd": "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\diag-project",
+      "exit": 0,
+      "state": "EXITED",
+      "elapsed_s": 0.757
+    },
+    {
+      "name": "capacity-held-independent-oracle",
+      "command": [
+        "C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.5.8-hotspot\\bin\\java.exe",
+        "-cp",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\evidence\\candidate.jar;C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\capacity-audit",
+        "CapacityJournalAudit",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\audit-capacity-held.journal",
+        "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\evidence\\native-capacity-held\\sbt-k3-evidence\\events-e54936f6-44fc-4b60-8b89-9ac00355c1d4.tsv"
+      ],
+      "cwd": "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\diag-project",
+      "exit": 0,
+      "state": "EXITED",
+      "elapsed_s": 0.521
+    }
+  ],
+  "state": "DIAGNOSTIC_COLLECTION_PASS_NOT_PRODUCT_ACCEPTANCE",
+  "arm": {
+    "name": "capacity-held",
+    "ordinal": 1,
+    "total": 1,
+    "command": [
+      "C:\\Users\\micro\\Documents\\Repos\\Tiinusen\\sim-block-tower\\dist\\test\\activation\\84435430\\diag-project\\gradlew.bat",
+      "--no-daemon",
+      "--no-build-cache",
+      "--console=plain",
+      "--project-cache-dir",
+      "dist/test/project-cache",
+      "-Porg.gradle.java.installations.fromEnv=JAVA_HOME",
+      "-PsbtDiagnosticArm=capacity-held",
+      "-PsbtDiagnosticOrdinal=1",
+      "-PsbtDiagnosticTotal=1",
+      "--stacktrace",
+      "runClient"
+    ],
+    "token": "e54936f6-44fc-4b60-8b89-9ac00355c1d4",
+    "world": "New World",
+    "state": "COLLECTED",
+    "timings": {
+      "client_ready_s": 14.189,
+      "world_claimed_s": 22.287,
+      "terminal_s": 182.029,
+      "exit_s": 185.102
+    },
+    "terminal": "READY_TO_STOP",
+    "exit": 0,
+    "loader": {
+      "mods": [
+        "minecraft",
+        "neoforge",
+        "sbtk3probe"
+      ],
+      "compiled_classes": 684,
+      "jar_sha256": "b7972158d2cc7a3851f3496388d21b0addb640e07dd4db33cc95af57e7427fc8"
+    },
+    "transport_terminal": "PASS_M12_SHARED_CAPACITY_SCOPED",
+    "terminal_detail": "PASS_M12_SHARED_CAPACITY_SCOPED; full STANDARD one player and 20 NPCs, overflow retains original request; no full multi-player or general recovery acceptance",
+    "trace_sha256": "0e258252a136a517d4cd893445f69ec7e2ad6abae11569acff7cfd0e48f6fda0",
+    "journal": {
+      "sha256": "0355abfcfd267ff5877f1acc7a8fa8317d8dfe9ee495b4d4ff531763854d9b22",
+      "sequence": 604,
+      "events": [
+        {
+          "seq": 1,
+          "kind": "save.bind.v1",
+          "fields": [
+            "1d3a5c26-7fa1-4fc3-81b6-625c75352cbe"
+          ]
+        },
+        {
+          "seq": 2,
+          "kind": "save.world.open.v1",
+          "fields": [
+            "1d3a5c26-7fa1-4fc3-81b6-625c75352cbe",
+            "348e0ed6-d903-42b0-a14a-0cf3d492f8b5"
+          ]
+        },
+        {
+          "seq": 604,
+          "kind": "save.world.seal.v1",
+          "fields": [
+            "1d3a5c26-7fa1-4fc3-81b6-625c75352cbe",
+            "348e0ed6-d903-42b0-a14a-0cf3d492f8b5",
+            "604",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        }
+      ]
+    },
+    "marker_sha256": "6ad3af951c56ad4d5cbb7d27347cdfb45b265e2b8ff878b09ada64dc416b19fb",
+    "departure_manifest": [
+      "car=00005342-544d-3132-0000-000000000005; revision=29; manifest=[Ticket[person=380df991-f603-344c-a090-369bad2a924a, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=1, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=PLAYER], Ticket[person=00005342-544d-3132-0000-000000000064, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=2, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000065, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=3, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000066, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=4, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000067, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=5, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000068, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=6, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000069, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=7, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-00000000006a, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=8, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-00000000006b, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=9, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-00000000006c, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=10, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-00000000006d, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=11, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-00000000006e, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=12, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-00000000006f, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=13, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000070, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=14, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000071, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=15, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000072, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=16, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000073, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=17, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000074, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=18, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000075, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=19, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000076, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=20, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000077, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=21, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC]]"
+    ],
+    "failed_departure_physical_step": [],
+    "boarding": {
+      "samples": 870,
+      "requested_posts": 120,
+      "start_post": 2099,
+      "timed_out": false,
+      "order13_gate_samples": 120,
+      "order13_pending_samples": 119,
+      "order13_distinct_poses_while_gate": 1,
+      "schedule_sha256": "a2e7327a34886aea3ca7c9564a7caa5be3ebf917950177256fd2bf0455a48731"
+    },
+    "grounded_setup": {
+      "player": "380df991-f603-344c-a090-369bad2a924a",
+      "was_flying": false,
+      "setup_row": 7,
+      "ready_row": 154,
+      "actual_ground_ready": true
+    },
+    "question_disposition": "SCOPED_PROBE_PASS",
+    "independent_oracle_exit": 0
+  },
+  "independent_oracle_output": "CAPACITY_JOURNAL_REPLAY_PASS sequence=604 bodies=21 arrivals=21 unique_landings=21 originals=21 overflow=1 resumed=OperationId[value=0e7bd179-4e3c-30c8-b490-5b6e658ec0da] total_groups=28 other_pending=[] posts=[2450, 2456, 2456, 2462, 2462, 2468, 2468, 2474, 2474, 2504, 2504, 2510, 2510, 2514, 2540, 2566, 2592, 2618, 2644, 2670, 2696]\r\n",
+  "raw_journal_audit": {
+    "frame_count": 604,
+    "frame_checksums_and_sequences": "PASS",
+    "save_events": [
+      [
+        1,
+        "save.bind.v1",
+        [
+          "1d3a5c26-7fa1-4fc3-81b6-625c75352cbe"
+        ]
+      ],
+      [
+        2,
+        "save.world.open.v1",
+        [
+          "1d3a5c26-7fa1-4fc3-81b6-625c75352cbe",
+          "348e0ed6-d903-42b0-a14a-0cf3d492f8b5"
+        ]
+      ],
+      [
+        604,
+        "save.world.seal.v1",
+        [
+          "1d3a5c26-7fa1-4fc3-81b6-625c75352cbe",
+          "348e0ed6-d903-42b0-a14a-0cf3d492f8b5",
+          "604",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ]
+    ],
+    "departure_orders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "first_adapter_applied": "SBT_CARRIER_STEP operation=2e8a6c88-4538-3086-a2e9-e9f523f20b70 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-60, offset=8] to=Pose[feetY=-60, offset=7] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2448",
+    "physical_rider_count": 21,
+    "observed_exit_events": 21
+  },
+  "actual_hold": {
+    "start_post": 2099,
+    "release_post": 2219,
+    "sample_count": 120,
+    "pending_count": 119,
+    "pose_count": 1,
+    "first_sample": {
+      "post": "2100",
+      "raw": "2100",
+      "seq": "210",
+      "pending": "false",
+      "queued": "1",
+      "completed": "237",
+      "fresh": "true",
+      "cursor": "1845",
+      "due": "2153",
+      "phase": "BOARD",
+      "leadDeep": "true",
+      "riders": "0",
+      "order": "13",
+      "state": "OFFERED",
+      "deep": "false",
+      "posX": "1054.5093791171992",
+      "posZ": "1042.3776355640653",
+      "ground": "true",
+      "noAI": "true",
+      "grantKind": "BOARD",
+      "grantStatus": "NEW",
+      "waypoint": "CellKey[dimension=minecraft:overworld, x=1041, y=-60, z=1039]",
+      "pathIndex": "-",
+      "pathNodes": "-",
+      "driver": "Result[state=WORKING, reason=ADVANCE]",
+      "gate": "true"
+    },
+    "last_sample": {
+      "post": "2219",
+      "raw": "2219",
+      "seq": "210",
+      "pending": "true",
+      "queued": "0",
+      "completed": "237",
+      "fresh": "false",
+      "cursor": "1845",
+      "due": "2153",
+      "phase": "BOARD",
+      "leadDeep": "true",
+      "riders": "0",
+      "order": "13",
+      "state": "OFFERED",
+      "deep": "false",
+      "posX": "1054.5093791171992",
+      "posZ": "1042.3776355640653",
+      "ground": "true",
+      "noAI": "true",
+      "grantKind": "BOARD",
+      "grantStatus": "NEW",
+      "waypoint": "CellKey[dimension=minecraft:overworld, x=1041, y=-60, z=1039]",
+      "pathIndex": "-",
+      "pathNodes": "-",
+      "driver": "Result[state=WORKING, reason=WAIT_DURABLE_ACK]",
+      "gate": "true"
+    },
+    "gate_log": [
+      "DIAG_GATE_START post=2099 cursor=1845 due=2153 holdPosts=120",
+      "DIAG_GATE_RELEASE post=2219",
+      "DIAG_GATE_RESULT requested=120 start=2099 timedOut=false"
+    ]
+  },
+  "trace_selected": [
+    [
+      "2026-12-06T16:50:30.558292800Z",
+      "e54936f6-44fc-4b60-8b89-9ac00355c1d4",
+      "DIAG_GROUNDED_SETUP",
+      "entity=380df991-f603-344c-a090-369bad2a924a; aabb=1042.199999988079,-60.0,1038.199999988079,1042.800000011921,-58.200000047683716,1038.800000011921; ground=true; gravityFence=false; wasFlying=false; flying=false; ticket=none"
+    ],
+    [
+      "2026-12-06T16:51:29.725027900Z",
+      "e54936f6-44fc-4b60-8b89-9ac00355c1d4",
+      "DIAG_GROUNDED_READY",
+      "entity=380df991-f603-344c-a090-369bad2a924a; aabb=1042.2226975211843,-60.0,1038.3222121451313,1042.8226975450261,-58.200000047683716,1038.9222121689731; ground=true; gravityFence=false; flying=false; ticket=none"
+    ],
+    [
+      "2026-12-06T16:51:58.527065800Z",
+      "e54936f6-44fc-4b60-8b89-9ac00355c1d4",
+      "CAPACITY_BLOCK",
+      "cell=CellKey[dimension=minecraft:overworld, x=1041, y=-55, z=1025]; before=air; stimulus=stone; priorSteps=9"
+    ],
+    [
+      "2026-12-06T16:52:20.877506700Z",
+      "e54936f6-44fc-4b60-8b89-9ac00355c1d4",
+      "CAPACITY_DEPARTURE",
+      "car=00005342-544d-3132-0000-000000000005; revision=29; manifest=[Ticket[person=380df991-f603-344c-a090-369bad2a924a, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=1, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=PLAYER], Ticket[person=00005342-544d-3132-0000-000000000064, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=2, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000065, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=3, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000066, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=4, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000067, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=5, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000068, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=6, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000069, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=7, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-00000000006a, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=8, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-00000000006b, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=9, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-00000000006c, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=10, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-00000000006d, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=11, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-00000000006e, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=12, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-00000000006f, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=13, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000070, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=14, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000071, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=15, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000072, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=16, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000073, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=17, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000074, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=18, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000075, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=19, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000076, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=20, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC], Ticket[person=00005342-544d-3132-0000-000000000077, trip=1, leg=0, service=00005342-544d-3132-0000-000000000004, from=00005342-544d-3132-0000-00000000000a, to=00005342-544d-3132-0000-00000000000b, order=21, state=RIDING, car=00005342-544d-3132-0000-000000000005, kind=NPC]]"
+    ],
+    [
+      "2026-12-06T16:52:23.227144900Z",
+      "e54936f6-44fc-4b60-8b89-9ac00355c1d4",
+      "CAPACITY_UNBLOCK",
+      "op=0e7bd179-4e3c-30c8-b490-5b6e658ec0da; post=2497; waitPosts=21; writes=298"
+    ],
+    [
+      "2026-12-06T16:52:57.525953700Z",
+      "e54936f6-44fc-4b60-8b89-9ac00355c1d4",
+      "CAPACITY_RESULT",
+      "npc=20; player=1; overflow=1; steps=21; originalBodies={00005342-544d-3132-0000-000000000064=bc709db3-7a55-4ce1-afbf-958135dda5fa, 00005342-544d-3132-0000-000000000065=476df3cf-6a04-4a29-95c1-1a13a07b26d5, 00005342-544d-3132-0000-000000000066=c2913daa-5938-4b24-a76f-cbbab921b850, 00005342-544d-3132-0000-000000000067=c198f1b5-37b9-412e-91f0-d10327237671, 00005342-544d-3132-0000-000000000068=d7cb8355-109f-4a9e-be84-a4d90b9575ae, 00005342-544d-3132-0000-000000000069=4531b57c-3cbb-49d5-b065-54651a4dcb63, 00005342-544d-3132-0000-00000000006a=fd872799-6f50-4332-8275-2687e67a91bc, 00005342-544d-3132-0000-00000000006b=1ce81074-6c0f-4edb-ad0b-9ea4449a40cd, 00005342-544d-3132-0000-00000000006c=54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe, 00005342-544d-3132-0000-00000000006d=9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0, 00005342-544d-3132-0000-00000000006e=33618183-93d8-477a-9c24-90ffa3721cee, 00005342-544d-3132-0000-00000000006f=6f32b13b-92b0-4907-8206-06ccf7af92c5, 00005342-544d-3132-0000-000000000070=620613ca-44a3-4645-ad6f-d3317c224e5f, 00005342-544d-3132-0000-000000000071=1509a367-2adb-4ae8-bb5a-05927c05352c, 00005342-544d-3132-0000-000000000072=7b88014b-d43d-4a7b-b959-d40f4b017e92, 00005342-544d-3132-0000-000000000073=51500beb-ad81-48c2-a84f-5b36bbd7f95c, 00005342-544d-3132-0000-000000000074=011a79b2-1943-445f-b2db-1a06bd1ba270, 00005342-544d-3132-0000-000000000075=e63e61e2-3039-46e5-a95f-99445cdc0ed7, 00005342-544d-3132-0000-000000000076=19a55327-d05f-48fd-b837-871b701409d0, 00005342-544d-3132-0000-000000000077=a1953bdc-b10e-4da4-ae05-d9d4c1086982, 00005342-544d-3132-0000-000000000078=e850d1f4-be5d-47e4-bc27-5d85cbf76ceb}; receiptPosts=[2450, 2456, 2456, 2462, 2462, 2468, 2468, 2474, 2474, 2504, 2504, 2510, 2510, 2514, 2540, 2566, 2592, 2618, 2644, 2670, 2696]; spanPosts=246; resumed=0e7bd179-4e3c-30c8-b490-5b6e658ec0da"
+    ],
+    [
+      "2026-12-06T16:52:57.526966900Z",
+      "e54936f6-44fc-4b60-8b89-9ac00355c1d4",
+      "COMPLETE",
+      "PASS_M12_SHARED_CAPACITY_SCOPED; full STANDARD one player and 20 NPCs, overflow retains original request; no full multi-player or general recovery acceptance"
+    ],
+    [
+      "2026-12-06T16:52:58.633396500Z",
+      "e54936f6-44fc-4b60-8b89-9ac00355c1d4",
+      "STOP",
+      "journal drained"
+    ]
+  ],
+  "carrier_applied_lines": [
+    "SBT_CARRIER_STEP operation=2e8a6c88-4538-3086-a2e9-e9f523f20b70 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-60, offset=8] to=Pose[feetY=-60, offset=7] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2448",
+    "SBT_CARRIER_STEP operation=4558d537-c3ab-3dd7-a46a-d829b7e43b91 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-60, offset=7] to=Pose[feetY=-60, offset=6] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2452",
+    "SBT_CARRIER_STEP operation=719fc639-4f89-334b-8e85-3dc814d8aa55 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-60, offset=6] to=Pose[feetY=-60, offset=5] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2454",
+    "SBT_CARRIER_STEP operation=1009063f-8974-368f-82ec-e42838224160 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-60, offset=5] to=Pose[feetY=-60, offset=4] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2458",
+    "SBT_CARRIER_STEP operation=819a5aa8-42be-324e-8dc5-82dd2710ed8f car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-60, offset=4] to=Pose[feetY=-60, offset=3] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2460",
+    "SBT_CARRIER_STEP operation=6bed6083-10f0-3241-b5b9-98009259c558 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-60, offset=3] to=Pose[feetY=-60, offset=2] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2464",
+    "SBT_CARRIER_STEP operation=b3962c79-9804-3abc-ad4d-67df3913afcf car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-60, offset=2] to=Pose[feetY=-60, offset=1] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2466",
+    "SBT_CARRIER_STEP operation=91c4e80d-07ce-33e3-8f4d-4df32a73555f car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-60, offset=1] to=Pose[feetY=-60, offset=0] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2470",
+    "SBT_CARRIER_STEP operation=3958e1a0-ce26-377a-92d1-08bf93e5bff4 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-60, offset=0] to=Pose[feetY=-59, offset=0] cells=48 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2472",
+    "SBT_CARRIER_STEP operation=0e7bd179-4e3c-30c8-b490-5b6e658ec0da car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-59, offset=0] to=Pose[feetY=-58, offset=0] cells=48 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2500",
+    "SBT_CARRIER_STEP operation=c77453cd-167e-3a1a-a306-3e246f884e91 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-58, offset=0] to=Pose[feetY=-57, offset=0] cells=48 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2502",
+    "SBT_CARRIER_STEP operation=4adf9bc4-eadf-3f51-96b9-c2cb0a0705f4 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-57, offset=0] to=Pose[feetY=-56, offset=0] cells=48 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2506",
+    "SBT_CARRIER_STEP operation=dfbd5ba5-3b8e-36a0-956e-60868f813664 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-56, offset=0] to=Pose[feetY=-55, offset=0] cells=48 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2508",
+    "SBT_CARRIER_STEP operation=548aae50-a830-3058-b45b-0719005a911d car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-55, offset=0] to=Pose[feetY=-55, offset=1] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2512",
+    "SBT_CARRIER_STEP operation=9e6aa968-191b-3cdf-822f-8805cb777eac car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-55, offset=1] to=Pose[feetY=-55, offset=2] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2538",
+    "SBT_CARRIER_STEP operation=f774ebd8-3380-3dd3-aca0-8871709e11dc car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-55, offset=2] to=Pose[feetY=-55, offset=3] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2564",
+    "SBT_CARRIER_STEP operation=edaa3bf1-cde8-31f1-a0b9-d5c78c6c5e14 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-55, offset=3] to=Pose[feetY=-55, offset=4] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2590",
+    "SBT_CARRIER_STEP operation=78abe5eb-4236-3bac-9111-50b5b0805465 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-55, offset=4] to=Pose[feetY=-55, offset=5] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2616",
+    "SBT_CARRIER_STEP operation=6f3e1905-af53-3a55-b275-f83b84eea20a car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-55, offset=5] to=Pose[feetY=-55, offset=6] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2642",
+    "SBT_CARRIER_STEP operation=307c1ace-ee62-380d-9d2b-bf2670a4d599 car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-55, offset=6] to=Pose[feetY=-55, offset=7] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2668",
+    "SBT_CARRIER_STEP operation=d04d064d-6f6f-3ec2-90d1-34dea2991d4d car=00005342-544d-3132-0000-000000000005 revision=29 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-55, offset=7] to=Pose[feetY=-55, offset=8] cells=50 riders=[380df991-f603-344c-a090-369bad2a924a:380df991-f603-344c-a090-369bad2a924a:1:0, 00005342-544d-3132-0000-000000000064:bc709db3-7a55-4ce1-afbf-958135dda5fa:1:1, 00005342-544d-3132-0000-000000000065:476df3cf-6a04-4a29-95c1-1a13a07b26d5:1:1, 00005342-544d-3132-0000-000000000066:c2913daa-5938-4b24-a76f-cbbab921b850:1:1, 00005342-544d-3132-0000-000000000067:c198f1b5-37b9-412e-91f0-d10327237671:1:1, 00005342-544d-3132-0000-000000000068:d7cb8355-109f-4a9e-be84-a4d90b9575ae:1:1, 00005342-544d-3132-0000-000000000069:4531b57c-3cbb-49d5-b065-54651a4dcb63:1:1, 00005342-544d-3132-0000-00000000006a:fd872799-6f50-4332-8275-2687e67a91bc:1:1, 00005342-544d-3132-0000-00000000006b:1ce81074-6c0f-4edb-ad0b-9ea4449a40cd:1:1, 00005342-544d-3132-0000-00000000006c:54b3f2ec-4709-4c3f-8ad2-5ebc11e89cbe:1:1, 00005342-544d-3132-0000-00000000006d:9e47e43d-62c7-42b8-86a2-c5bbde1ef4e0:1:1, 00005342-544d-3132-0000-00000000006e:33618183-93d8-477a-9c24-90ffa3721cee:1:1, 00005342-544d-3132-0000-00000000006f:6f32b13b-92b0-4907-8206-06ccf7af92c5:1:1, 00005342-544d-3132-0000-000000000070:620613ca-44a3-4645-ad6f-d3317c224e5f:1:1, 00005342-544d-3132-0000-000000000071:1509a367-2adb-4ae8-bb5a-05927c05352c:1:1, 00005342-544d-3132-0000-000000000072:7b88014b-d43d-4a7b-b959-d40f4b017e92:1:1, 00005342-544d-3132-0000-000000000073:51500beb-ad81-48c2-a84f-5b36bbd7f95c:1:1, 00005342-544d-3132-0000-000000000074:011a79b2-1943-445f-b2db-1a06bd1ba270:1:1, 00005342-544d-3132-0000-000000000075:e63e61e2-3039-46e5-a95f-99445cdc0ed7:1:1, 00005342-544d-3132-0000-000000000076:19a55327-d05f-48fd-b837-871b701409d0:1:1, 00005342-544d-3132-0000-000000000077:a1953bdc-b10e-4da4-ae05-d9d4c1086982:1:1] result=APPLIED post=2694",
+    "SBT_CARRIER_STEP operation=e84096cd-a93e-332c-afb1-e2a4e3466ba4 car=00005342-544d-3132-0000-000000000005 revision=54 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-55, offset=8] to=Pose[feetY=-55, offset=7] cells=50 riders=[] result=APPLIED post=3175",
+    "SBT_CARRIER_STEP operation=c44d10a5-8a83-3ddc-9a70-699aad1cad32 car=00005342-544d-3132-0000-000000000005 revision=54 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-55, offset=7] to=Pose[feetY=-55, offset=6] cells=50 riders=[] result=APPLIED post=3179",
+    "SBT_CARRIER_STEP operation=648d1b23-708f-3f2d-8fcb-949508b3f7c8 car=00005342-544d-3132-0000-000000000005 revision=54 session=b5b37b1c-0b77-4bfd-b25e-151b20b783ec epoch=0 from=Pose[feetY=-55, offset=6] to=Pose[feetY=-55, offset=5] cells=50 riders=[] result=APPLIED post=3181"
+  ],
+  "limits": [
+    "Original archive retained externally, no JARs, world or complete raw log copied into workspace. Original independent oracle ran on target, not rerun by Forge. Raw frame checks and compiled byte comparisons independently performed locally.",
+    "Player was not flying at setup; native forced-flight transition not exercised in this run.",
+    "One loaded held capacity case; no restart/rejoin, unloaded parity, Windows headless correction or general acceptance.",
+    "No product landing. Cadence remains 26 Posts per arrival lateral block; no MSPT evidence."
+  ]
+}

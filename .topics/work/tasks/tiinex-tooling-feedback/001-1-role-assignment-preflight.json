@@ -1,0 +1,1900 @@
+{
+  "core": {
+    "name": "@tiinex/core",
+    "version": "0.60.0"
+  },
+  "composition": "e5dc8bdb712db01f3266e50e8dd5edbc81100fa3f28fd839eb922dab79e9d584",
+  "command": [
+    "author",
+    "/tmp/sbt-game-roles-fh_9_656/sim-block-tower",
+    "--schema",
+    "tiinex.party.role.v1",
+    "--path",
+    ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+    "--parent",
+    ".topics/roles/game/001-game-roles.trace.md",
+    "--body",
+    "/tmp/sbt-game-roles-fh_9_656/001-1-tower-administrator.role.trace.md.body",
+    "--authors",
+    "Forge (ChatGPT)",
+    "--summary",
+    "Tower administrator",
+    "--why",
+    "Sigma requested independently discoverable gameplay roles and a typed tooling-defect feedback process",
+    "--preflight"
+  ],
+  "body": "# Tower administrator\n\n## Role Identity\n\n- Role Label: Tower administrator\n- Role Kind: In-game player authority; descriptive product role, not an operational Tiinex role\n- Project: [SimBlockTower](../../001-sim-block-tower.project.trace.md)\n\n## Role Boundary\n\n- In Scope: Current registered administrator of one tower; membership decisions, ordinary tower access.\n- Out Of Scope: Host-only server preparation, technical project administration, arbitrary extra tiers.\n\n## Authority And Responsibility Boundary\n\n- May Do: Approve/reject applicants and exclude members using the reception computer; ordinary member actions.\n- Does Not Authorize: Simultaneous membership of multiple towers, arbitrary teleport/removal, bypass server protections or transfer on logout.\n- Required Instrument: Governing domain rules below and the actual server-owned identity, assignment, authorization and physical prerequisites.\n\n## Holder Relationship\n\n- Holder State: No Tiinex holder; this is a reusable description of a gameplay capacity. Actual game state determines membership, employment or activity.\n- Assignment Modes:\n- Possible Holder: Actual registering player or legitimate eligible successor.\n\n## Interpretation Limits\n\n- Does Not Prove: Any existing NPC/player assignment, implemented behavior, final balance, acceptance, or Tiinex session authority.\n- Must Not Be Treated As: An independent rule override, technical actor assignment, handoff endpoint or proof of service, work or physical presence.\n\n## References\n\n- [membership](../../specification/multiplayer/001-1-membership.decision.trace.md)\n- [stations](../../specification/reception/001-1-stations.decision.trace.md)\n- [provisional placement](../../specification/tower/001-2-provisional-placement.decision.trace.md)\n",
+  "response": {
+    "schema": "tiinex.portable.common-author.result.v1",
+    "operation": "author",
+    "status": "blocked",
+    "artifact": {
+      "path": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+      "schemaId": "tiinex.party.role.v1",
+      "written": false,
+      "predecessor": {
+        "present": false,
+        "disposition": "absent"
+      },
+      "parentPath": ".topics/roles/game/001-game-roles.trace.md",
+      "parentSource": "",
+      "parentReference": "",
+      "parentSchemaReferenceAuthority": {
+        "state": "qualified",
+        "kind": "exact-target",
+        "schemaId": "tiinex.topic.v1",
+        "target": "https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md",
+        "exactRevisionState": "declared-exact-reference",
+        "provenance": {
+          "state": "qualified",
+          "kind": "historical-declared-exact-reference",
+          "schemaId": "tiinex.topic.v1",
+          "target": "https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md",
+          "basis": "exact-historical-parent-current-schema-reference",
+          "parentPath": ".topics/roles/game/001-game-roles.trace.md",
+          "parentSha256": "3271b05c9bab3ecb772a643cb4b66e3ffd2fe31fce4367b278903754c51b61b8"
+        },
+        "boundary": "Historical Parent schema-reference authority is projected only at the exact strength carried by the supplied Parent bytes."
+      }
+    },
+    "audit": {
+      "schema": "tiinex.portable.operation.result.v1",
+      "operation": "audit",
+      "boundary": {
+        "mode": "supplied-material",
+        "remoteFetch": false,
+        "remoteWrite": false,
+        "inferredGitHubSource": false,
+        "sourceInterpretation": "explicit-only",
+        "containsExplicitSourceMetadata": false,
+        "sharedCapability": {
+          "adapterNeutral": true,
+          "sharedConsumers": [
+            "Viewer",
+            "CLI",
+            "LLM",
+            "VS Code"
+          ],
+          "sourceMutation": false,
+          "remoteWrite": false,
+          "findingIdentity": "artifact path/id + stable finding code + evidence path",
+          "findingOwnership": "normalized finding source; presentation adapters do not redefine ownership or severity"
+        },
+        "historicalParentAudit": "separate exact-byte historical audit; current schema-specific validation only when exact same-revision authority is qualified"
+      },
+      "audits": [
+        {
+          "schema": "tiinex.portable.shared-audit-record.v1",
+          "id": "001-1-tower-administrator.role.trace.md",
+          "path": "001-1-tower-administrator.role.trace.md",
+          "title": "Tower administrator",
+          "status": "invalid-or-incomplete",
+          "schemaId": "tiinex.party.role.v1",
+          "resolution": {
+            "status": "schema-id-match",
+            "moduleId": "tiinex.party.role.v1",
+            "fallbackUsed": false,
+            "unresolvedSchemaId": ""
+          },
+          "artifact": {
+            "title": "Tower administrator",
+            "schemaId": "tiinex.party.role.v1",
+            "envelopeSchemaId": "tiinex.root.v1",
+            "moduleId": "tiinex.party.role.v1",
+            "resolutionStatus": "schema-id-match",
+            "fallbackUsed": false,
+            "createdAt": "2026-12-06 17:47:29",
+            "parentSchemaId": "tiinex.topic.v1",
+            "trace": "001-game-roles.trace.md",
+            "traceLabel": "001-game-roles.trace.md",
+            "origin": "001-game-roles.trace.md",
+            "boundary": "",
+            "schemaKey": "unknown",
+            "badgeClass": "unknown",
+            "rootReadable": true,
+            "rootDisclosure": "invalid-or-incomplete",
+            "fallbackModel": {
+              "schema": "tiinex.root.fallback.v1",
+              "title": "Tower administrator",
+              "summary": "Tower administrator",
+              "currentSchemaId": "tiinex.party.role.v1",
+              "envelopeSchemaId": "tiinex.root.v1",
+              "schemaKey": "unknown",
+              "schemaLabel": "role",
+              "badgeClass": "unknown",
+              "resolutionStatus": "schema-id-match",
+              "fallbackUsed": false,
+              "rootReadable": true,
+              "continuity": {
+                "hasContinuityContext": true,
+                "hasIntegrity": true,
+                "createdAt": "2026-12-06 17:47:29",
+                "parentSchemaId": "tiinex.topic.v1",
+                "trace": "001-game-roles.trace.md",
+                "origin": "001-game-roles.trace.md",
+                "boundary": "",
+                "repairsDeclared": false
+              },
+              "integrity": {
+                "methods": [
+                  "sha256-base64url-c14n-v2",
+                  "sha256-base64url-c14n-v2"
+                ],
+                "values": [
+                  "YDKkPO1Xuq2LXI5whv1HhUd6lpK-YQSBDJc4VImrKKc",
+                  "5uz0Qg6bYmhGSBWP703lYV_h6ZPDnVwZfmQ77qadNNg"
+                ]
+              },
+              "findings": [
+                {
+                  "schema": "tiinex.validation.finding.v1",
+                  "severity": "info",
+                  "code": "root.envelope.readable",
+                  "messageKey": "root.envelope.readable",
+                  "message": "Root envelope is readable at current validation depth.",
+                  "source": "tiinex.root.v1",
+                  "fixability": "none",
+                  "params": {},
+                  "evidencePath": "",
+                  "qualification": "readability-root-diagnostic"
+                },
+                {
+                  "schema": "tiinex.validation.finding.v1",
+                  "severity": "info",
+                  "code": "integrity.c14n-v2.detected",
+                  "messageKey": "integrity.c14n-v2.detected",
+                  "message": "c14n-v2 integrity method is declared; the integrity engine evaluates self entries when canonical artifact bytes are available.",
+                  "source": "tiinex.integrity.validation.v1",
+                  "fixability": "unknown",
+                  "params": {},
+                  "evidencePath": "",
+                  "qualification": "integrity"
+                },
+                {
+                  "schema": "tiinex.validation.finding.v1",
+                  "severity": "info",
+                  "code": "integrity.method-reference.qualified",
+                  "messageKey": "integrity.method-reference.qualified",
+                  "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+                  "source": "tiinex.integrity.validation.v1",
+                  "fixability": "unknown",
+                  "params": {},
+                  "evidencePath": "",
+                  "qualification": "integrity"
+                },
+                {
+                  "schema": "tiinex.validation.finding.v1",
+                  "severity": "info",
+                  "code": "integrity.method-reference.qualified",
+                  "messageKey": "integrity.method-reference.qualified",
+                  "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+                  "source": "tiinex.integrity.validation.v1",
+                  "fixability": "unknown",
+                  "params": {},
+                  "evidencePath": "",
+                  "qualification": "integrity"
+                },
+                {
+                  "schema": "tiinex.validation.finding.v1",
+                  "severity": "info",
+                  "code": "integrity.c14n-v2.verified",
+                  "messageKey": "integrity.c14n-v2.verified",
+                  "message": "c14n-v2 self-integrity is verified against the current canonical artifact bytes.",
+                  "source": "tiinex.integrity.validation.v1",
+                  "fixability": "unknown",
+                  "params": {},
+                  "evidencePath": "",
+                  "qualification": "integrity"
+                },
+                {
+                  "schema": "tiinex.validation.finding.v1",
+                  "severity": "error",
+                  "code": "party.role.assignmentModes.invalid",
+                  "messageKey": "party.role.assignmentModes.invalid",
+                  "message": "Assignment Modes must be plain canonical tokens separated by \", \" in canonical order. Allowed values: explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation.",
+                  "source": "tiinex.party.role.v1",
+                  "fixability": "manual",
+                  "params": {
+                    "field": "Assignment Modes",
+                    "allowedValues": "explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation"
+                  },
+                  "evidencePath": "",
+                  "qualification": "schema-specific"
+                }
+              ],
+              "findingCounts": {
+                "error": 1,
+                "warning": 0,
+                "info": 5,
+                "preserve": 0,
+                "total": 6
+              },
+              "badges": [
+                "tiinex.party.role.v1",
+                "unknown",
+                "continuity",
+                "integrity",
+                "1 errors"
+              ],
+              "disclosure": "invalid-or-incomplete"
+            },
+            "sections": [
+              "Role Identity",
+              "Role Boundary",
+              "Authority And Responsibility Boundary",
+              "Holder Relationship",
+              "Interpretation Limits",
+              "References"
+            ],
+            "validation": [
+              {
+                "schema": "tiinex.validation.finding.v1",
+                "severity": "info",
+                "code": "root.envelope.readable",
+                "messageKey": "root.envelope.readable",
+                "message": "Root envelope is readable at current validation depth.",
+                "source": "tiinex.root.v1",
+                "fixability": "none",
+                "params": {},
+                "evidencePath": "",
+                "qualification": "readability-root-diagnostic"
+              },
+              {
+                "schema": "tiinex.validation.finding.v1",
+                "severity": "info",
+                "code": "integrity.c14n-v2.detected",
+                "messageKey": "integrity.c14n-v2.detected",
+                "message": "c14n-v2 integrity method is declared; the integrity engine evaluates self entries when canonical artifact bytes are available.",
+                "source": "tiinex.integrity.validation.v1",
+                "fixability": "unknown",
+                "params": {},
+                "evidencePath": "",
+                "qualification": "integrity"
+              },
+              {
+                "schema": "tiinex.validation.finding.v1",
+                "severity": "info",
+                "code": "integrity.method-reference.qualified",
+                "messageKey": "integrity.method-reference.qualified",
+                "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+                "source": "tiinex.integrity.validation.v1",
+                "fixability": "unknown",
+                "params": {},
+                "evidencePath": "",
+                "qualification": "integrity"
+              },
+              {
+                "schema": "tiinex.validation.finding.v1",
+                "severity": "info",
+                "code": "integrity.method-reference.qualified",
+                "messageKey": "integrity.method-reference.qualified",
+                "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+                "source": "tiinex.integrity.validation.v1",
+                "fixability": "unknown",
+                "params": {},
+                "evidencePath": "",
+                "qualification": "integrity"
+              },
+              {
+                "schema": "tiinex.validation.finding.v1",
+                "severity": "info",
+                "code": "integrity.c14n-v2.verified",
+                "messageKey": "integrity.c14n-v2.verified",
+                "message": "c14n-v2 self-integrity is verified against the current canonical artifact bytes.",
+                "source": "tiinex.integrity.validation.v1",
+                "fixability": "unknown",
+                "params": {},
+                "evidencePath": "",
+                "qualification": "integrity"
+              },
+              {
+                "schema": "tiinex.validation.finding.v1",
+                "severity": "error",
+                "code": "party.role.assignmentModes.invalid",
+                "messageKey": "party.role.assignmentModes.invalid",
+                "message": "Assignment Modes must be plain canonical tokens separated by \", \" in canonical order. Allowed values: explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation.",
+                "source": "tiinex.party.role.v1",
+                "fixability": "manual",
+                "params": {
+                  "field": "Assignment Modes",
+                  "allowedValues": "explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation"
+                },
+                "evidencePath": "",
+                "qualification": "schema-specific"
+              }
+            ]
+          },
+          "parsed": {
+            "title": "Tower administrator",
+            "hasContinuityContext": true,
+            "hasIntegrity": true,
+            "envelope": {
+              "envelopeSchema": {
+                "raw": "[tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)",
+                "id": "tiinex.root.v1",
+                "target": "https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md",
+                "form": "markdown-link"
+              },
+              "parent": {
+                "schema": {
+                  "raw": "[tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)",
+                  "id": "tiinex.topic.v1",
+                  "target": "https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md",
+                  "form": "markdown-link"
+                },
+                "createdAt": "2026-12-06 17:18:08",
+                "trace": "001-game-roles.trace.md",
+                "traceLabel": "001-game-roles.trace.md",
+                "traceRaw": "[001-game-roles.trace.md](001-game-roles.trace.md)",
+                "origin": "001-game-roles.trace.md",
+                "originEntries": [
+                  {
+                    "label": "relative",
+                    "target": "001-game-roles.trace.md",
+                    "raw": "[relative](001-game-roles.trace.md)"
+                  }
+                ],
+                "boundary": ""
+              },
+              "current": {
+                "schema": {
+                  "raw": "[tiinex.party.role.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/party/role/tiinex.party.role.v1.schema.md)",
+                  "id": "tiinex.party.role.v1",
+                  "target": "https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/party/role/tiinex.party.role.v1.schema.md",
+                  "form": "markdown-link"
+                },
+                "createdAt": "2026-12-06 17:47:29",
+                "summary": "Tower administrator",
+                "authors": "Forge (ChatGPT)",
+                "authorsRaw": "Forge (ChatGPT)",
+                "authorAttributions": [
+                  {
+                    "raw": "Forge (ChatGPT)",
+                    "label": "Forge",
+                    "reference": "",
+                    "context": "(ChatGPT)",
+                    "contextReferences": [],
+                    "qualification": "not-established",
+                    "boundary": "Display and declared references only; neither identity nor Role holder relationship is qualified."
+                  }
+                ],
+                "status": "ready/local",
+                "why": "Sigma requested independently discoverable gameplay roles and a typed tooling-defect feedback process"
+              },
+              "repairsDeclared": false,
+              "origin": "001-game-roles.trace.md",
+              "boundary": ""
+            },
+            "body": {
+              "title": "Tower administrator",
+              "sections": [
+                "Role Identity",
+                "Role Boundary",
+                "Authority And Responsibility Boundary",
+                "Holder Relationship",
+                "Interpretation Limits",
+                "References"
+              ]
+            }
+          },
+          "findings": [
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "root.envelope.readable",
+              "messageKey": "root.envelope.readable",
+              "message": "Root envelope is readable at current validation depth.",
+              "source": "tiinex.root.v1",
+              "fixability": "none",
+              "params": {},
+              "evidencePath": "001-1-tower-administrator.role.trace.md",
+              "qualification": "readability-root-diagnostic",
+              "ref": "001-1-tower-administrator.role.trace.md",
+              "findingIdentity": "001-1-tower-administrator.role.trace.md::root.envelope.readable::001-1-tower-administrator.role.trace.md",
+              "ownership": {
+                "kind": "implementation-source",
+                "owner": "tiinex.root.v1"
+              },
+              "artifactBoundary": {
+                "id": "001-1-tower-administrator.role.trace.md",
+                "path": "001-1-tower-administrator.role.trace.md",
+                "schemaId": "tiinex.party.role.v1",
+                "sourceMode": "portable-node-local"
+              }
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "integrity.c14n-v2.detected",
+              "messageKey": "integrity.c14n-v2.detected",
+              "message": "c14n-v2 integrity method is declared; the integrity engine evaluates self entries when canonical artifact bytes are available.",
+              "source": "tiinex.integrity.validation.v1",
+              "fixability": "unknown",
+              "params": {},
+              "evidencePath": "001-1-tower-administrator.role.trace.md",
+              "qualification": "integrity",
+              "ref": "001-1-tower-administrator.role.trace.md",
+              "findingIdentity": "001-1-tower-administrator.role.trace.md::integrity.c14n-v2.detected::001-1-tower-administrator.role.trace.md",
+              "ownership": {
+                "kind": "implementation-source",
+                "owner": "tiinex.integrity.validation.v1"
+              },
+              "artifactBoundary": {
+                "id": "001-1-tower-administrator.role.trace.md",
+                "path": "001-1-tower-administrator.role.trace.md",
+                "schemaId": "tiinex.party.role.v1",
+                "sourceMode": "portable-node-local"
+              }
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "integrity.method-reference.qualified",
+              "messageKey": "integrity.method-reference.qualified",
+              "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+              "source": "tiinex.integrity.validation.v1",
+              "fixability": "unknown",
+              "params": {},
+              "evidencePath": "001-1-tower-administrator.role.trace.md",
+              "qualification": "integrity",
+              "ref": "001-1-tower-administrator.role.trace.md",
+              "findingIdentity": "001-1-tower-administrator.role.trace.md::integrity.method-reference.qualified::001-1-tower-administrator.role.trace.md",
+              "ownership": {
+                "kind": "implementation-source",
+                "owner": "tiinex.integrity.validation.v1"
+              },
+              "artifactBoundary": {
+                "id": "001-1-tower-administrator.role.trace.md",
+                "path": "001-1-tower-administrator.role.trace.md",
+                "schemaId": "tiinex.party.role.v1",
+                "sourceMode": "portable-node-local"
+              }
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "integrity.method-reference.qualified",
+              "messageKey": "integrity.method-reference.qualified",
+              "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+              "source": "tiinex.integrity.validation.v1",
+              "fixability": "unknown",
+              "params": {},
+              "evidencePath": "001-1-tower-administrator.role.trace.md",
+              "qualification": "integrity",
+              "ref": "001-1-tower-administrator.role.trace.md",
+              "findingIdentity": "001-1-tower-administrator.role.trace.md::integrity.method-reference.qualified::001-1-tower-administrator.role.trace.md",
+              "ownership": {
+                "kind": "implementation-source",
+                "owner": "tiinex.integrity.validation.v1"
+              },
+              "artifactBoundary": {
+                "id": "001-1-tower-administrator.role.trace.md",
+                "path": "001-1-tower-administrator.role.trace.md",
+                "schemaId": "tiinex.party.role.v1",
+                "sourceMode": "portable-node-local"
+              }
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "integrity.c14n-v2.verified",
+              "messageKey": "integrity.c14n-v2.verified",
+              "message": "c14n-v2 self-integrity is verified against the current canonical artifact bytes.",
+              "source": "tiinex.integrity.validation.v1",
+              "fixability": "unknown",
+              "params": {},
+              "evidencePath": "001-1-tower-administrator.role.trace.md",
+              "qualification": "integrity",
+              "ref": "001-1-tower-administrator.role.trace.md",
+              "findingIdentity": "001-1-tower-administrator.role.trace.md::integrity.c14n-v2.verified::001-1-tower-administrator.role.trace.md",
+              "ownership": {
+                "kind": "implementation-source",
+                "owner": "tiinex.integrity.validation.v1"
+              },
+              "artifactBoundary": {
+                "id": "001-1-tower-administrator.role.trace.md",
+                "path": "001-1-tower-administrator.role.trace.md",
+                "schemaId": "tiinex.party.role.v1",
+                "sourceMode": "portable-node-local"
+              }
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "error",
+              "code": "party.role.assignmentModes.invalid",
+              "messageKey": "party.role.assignmentModes.invalid",
+              "message": "Assignment Modes must be plain canonical tokens separated by \", \" in canonical order. Allowed values: explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation.",
+              "source": "tiinex.party.role.v1",
+              "fixability": "manual",
+              "params": {
+                "field": "Assignment Modes",
+                "allowedValues": "explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation"
+              },
+              "evidencePath": "001-1-tower-administrator.role.trace.md",
+              "qualification": "schema-specific",
+              "ref": "001-1-tower-administrator.role.trace.md",
+              "findingIdentity": "001-1-tower-administrator.role.trace.md::party.role.assignmentModes.invalid::001-1-tower-administrator.role.trace.md",
+              "ownership": {
+                "kind": "implementation-source",
+                "owner": "tiinex.party.role.v1"
+              },
+              "artifactBoundary": {
+                "id": "001-1-tower-administrator.role.trace.md",
+                "path": "001-1-tower-administrator.role.trace.md",
+                "schemaId": "tiinex.party.role.v1",
+                "sourceMode": "portable-node-local"
+              }
+            }
+          ],
+          "summary": {
+            "error": 1,
+            "warning": 0,
+            "info": 5,
+            "preserve": 0
+          },
+          "validation": {
+            "state": "exact-schema-validated",
+            "coverage": "compiled-machine-contract+schema-companion",
+            "rootValidator": "diagnostic",
+            "childValidator": "run",
+            "rootValidationVersion": "tiinex.root.v1",
+            "childValidationVersion": "v1",
+            "integrityMethodVersions": [
+              "v2"
+            ],
+            "readability": {
+              "state": "readable"
+            },
+            "localContinuity": {
+              "state": "readable-local-continuity"
+            },
+            "semanticContract": {
+              "state": "valid",
+              "available": true,
+              "schemaId": "tiinex.party.role.v1",
+              "lineage": [
+                "tiinex.root.v1",
+                "tiinex.party.v1",
+                "tiinex.party.role.v1"
+              ]
+            },
+            "integrity": {
+              "state": "verified"
+            },
+            "exactCreationProof": {
+              "state": "not-evaluated-on-reopen"
+            },
+            "exportReadiness": {
+              "state": "not-evaluated-on-reopen"
+            }
+          },
+          "schemaValidationAuthority": null,
+          "materialAvailability": {
+            "status": "available",
+            "available": true,
+            "sourceBacked": false,
+            "cacheState": "",
+            "materialAvailability": ""
+          },
+          "qualification": {
+            "schema": "tiinex.portable.qualification.v1",
+            "requestedSchema": "tiinex.party.role.v1",
+            "capability": "validate",
+            "resolvedThrough": "tiinex.party.role.v1",
+            "exact": true,
+            "moduleExact": true,
+            "capabilityStatus": "implemented",
+            "resolutionStatus": "schema-id-match",
+            "outcome": "invalid-or-incomplete",
+            "fallback": {
+              "used": false,
+              "mode": "none",
+              "depth": 0,
+              "parentCapabilitiesEvaluated": false
+            },
+            "limitations": [],
+            "safeActions": [
+              "preserve",
+              "inspect",
+              "traverse-loaded-parent"
+            ],
+            "blockedActions": []
+          },
+          "capabilityBoundary": {
+            "sourceMutation": false,
+            "remoteWrite": false,
+            "adapterNeutral": true,
+            "recordIdentity": "001-1-tower-administrator.role.trace.md",
+            "recordPath": "001-1-tower-administrator.role.trace.md",
+            "schemaId": "tiinex.party.role.v1"
+          }
+        },
+        {
+          "schema": "tiinex.portable.shared-audit-record.v1",
+          "id": "001-game-roles.trace.md",
+          "path": "001-game-roles.trace.md",
+          "title": "Game roles",
+          "status": "readable",
+          "schemaId": "tiinex.topic.v1",
+          "resolution": {
+            "status": "schema-id-match",
+            "moduleId": "tiinex.topic.v1",
+            "fallbackUsed": false,
+            "unresolvedSchemaId": ""
+          },
+          "artifact": {
+            "title": "Game roles",
+            "schemaId": "tiinex.topic.v1",
+            "envelopeSchemaId": "tiinex.root.v1",
+            "moduleId": "tiinex.topic.v1",
+            "resolutionStatus": "schema-id-match",
+            "fallbackUsed": false,
+            "createdAt": "2026-12-06 17:18:08",
+            "parentSchemaId": "tiinex.topic.v1",
+            "trace": "../001-roles.trace.md",
+            "traceLabel": "001-roles.trace.md",
+            "origin": "../001-roles.trace.md",
+            "boundary": "",
+            "schemaKey": "topic",
+            "badgeClass": "topic",
+            "rootReadable": true,
+            "rootDisclosure": "readable",
+            "fallbackModel": {
+              "schema": "tiinex.root.fallback.v1",
+              "title": "Game roles",
+              "summary": "Game roles",
+              "currentSchemaId": "tiinex.topic.v1",
+              "envelopeSchemaId": "tiinex.root.v1",
+              "schemaKey": "topic",
+              "schemaLabel": "topic",
+              "badgeClass": "topic",
+              "resolutionStatus": "schema-id-match",
+              "fallbackUsed": false,
+              "rootReadable": true,
+              "continuity": {
+                "hasContinuityContext": true,
+                "hasIntegrity": true,
+                "createdAt": "2026-12-06 17:18:08",
+                "parentSchemaId": "tiinex.topic.v1",
+                "trace": "../001-roles.trace.md",
+                "origin": "../001-roles.trace.md",
+                "boundary": "",
+                "repairsDeclared": false
+              },
+              "integrity": {
+                "methods": [
+                  "sha256-base64url-c14n-v2",
+                  "sha256-base64url-c14n-v2"
+                ],
+                "values": [
+                  "m-Y2lHF8TphgKx0BZBukdUoCBkXL4c3YJWdittbCHEk",
+                  "YDKkPO1Xuq2LXI5whv1HhUd6lpK-YQSBDJc4VImrKKc"
+                ]
+              },
+              "findings": [
+                {
+                  "schema": "tiinex.validation.finding.v1",
+                  "severity": "info",
+                  "code": "root.envelope.readable",
+                  "messageKey": "root.envelope.readable",
+                  "message": "Root envelope is readable at current validation depth.",
+                  "source": "tiinex.root.v1",
+                  "fixability": "none",
+                  "params": {},
+                  "evidencePath": "",
+                  "qualification": "readability-root-diagnostic"
+                },
+                {
+                  "schema": "tiinex.validation.finding.v1",
+                  "severity": "info",
+                  "code": "integrity.c14n-v2.detected",
+                  "messageKey": "integrity.c14n-v2.detected",
+                  "message": "c14n-v2 integrity method is declared; the integrity engine evaluates self entries when canonical artifact bytes are available.",
+                  "source": "tiinex.integrity.validation.v1",
+                  "fixability": "unknown",
+                  "params": {},
+                  "evidencePath": "",
+                  "qualification": "integrity"
+                },
+                {
+                  "schema": "tiinex.validation.finding.v1",
+                  "severity": "info",
+                  "code": "integrity.method-reference.qualified",
+                  "messageKey": "integrity.method-reference.qualified",
+                  "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+                  "source": "tiinex.integrity.validation.v1",
+                  "fixability": "unknown",
+                  "params": {},
+                  "evidencePath": "",
+                  "qualification": "integrity"
+                },
+                {
+                  "schema": "tiinex.validation.finding.v1",
+                  "severity": "info",
+                  "code": "integrity.method-reference.qualified",
+                  "messageKey": "integrity.method-reference.qualified",
+                  "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+                  "source": "tiinex.integrity.validation.v1",
+                  "fixability": "unknown",
+                  "params": {},
+                  "evidencePath": "",
+                  "qualification": "integrity"
+                },
+                {
+                  "schema": "tiinex.validation.finding.v1",
+                  "severity": "info",
+                  "code": "integrity.c14n-v2.verified",
+                  "messageKey": "integrity.c14n-v2.verified",
+                  "message": "c14n-v2 self-integrity is verified against the current canonical artifact bytes.",
+                  "source": "tiinex.integrity.validation.v1",
+                  "fixability": "unknown",
+                  "params": {},
+                  "evidencePath": "",
+                  "qualification": "integrity"
+                },
+                {
+                  "schema": "tiinex.validation.finding.v1",
+                  "severity": "info",
+                  "code": "topic.body.readable",
+                  "messageKey": "topic.body.readable",
+                  "message": "Topic body is readable at scaffold validation depth.",
+                  "source": "tiinex.topic.v1",
+                  "fixability": "none",
+                  "params": {},
+                  "evidencePath": "",
+                  "qualification": "schema-specific"
+                }
+              ],
+              "findingCounts": {
+                "error": 0,
+                "warning": 0,
+                "info": 6,
+                "preserve": 0,
+                "total": 6
+              },
+              "badges": [
+                "tiinex.topic.v1",
+                "topic",
+                "continuity",
+                "integrity"
+              ],
+              "disclosure": "readable"
+            },
+            "sections": [
+              "Current Read",
+              "Design Direction",
+              "Next Artifacts"
+            ],
+            "validation": [
+              {
+                "schema": "tiinex.validation.finding.v1",
+                "severity": "info",
+                "code": "root.envelope.readable",
+                "messageKey": "root.envelope.readable",
+                "message": "Root envelope is readable at current validation depth.",
+                "source": "tiinex.root.v1",
+                "fixability": "none",
+                "params": {},
+                "evidencePath": "",
+                "qualification": "readability-root-diagnostic"
+              },
+              {
+                "schema": "tiinex.validation.finding.v1",
+                "severity": "info",
+                "code": "integrity.c14n-v2.detected",
+                "messageKey": "integrity.c14n-v2.detected",
+                "message": "c14n-v2 integrity method is declared; the integrity engine evaluates self entries when canonical artifact bytes are available.",
+                "source": "tiinex.integrity.validation.v1",
+                "fixability": "unknown",
+                "params": {},
+                "evidencePath": "",
+                "qualification": "integrity"
+              },
+              {
+                "schema": "tiinex.validation.finding.v1",
+                "severity": "info",
+                "code": "integrity.method-reference.qualified",
+                "messageKey": "integrity.method-reference.qualified",
+                "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+                "source": "tiinex.integrity.validation.v1",
+                "fixability": "unknown",
+                "params": {},
+                "evidencePath": "",
+                "qualification": "integrity"
+              },
+              {
+                "schema": "tiinex.validation.finding.v1",
+                "severity": "info",
+                "code": "integrity.method-reference.qualified",
+                "messageKey": "integrity.method-reference.qualified",
+                "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+                "source": "tiinex.integrity.validation.v1",
+                "fixability": "unknown",
+                "params": {},
+                "evidencePath": "",
+                "qualification": "integrity"
+              },
+              {
+                "schema": "tiinex.validation.finding.v1",
+                "severity": "info",
+                "code": "integrity.c14n-v2.verified",
+                "messageKey": "integrity.c14n-v2.verified",
+                "message": "c14n-v2 self-integrity is verified against the current canonical artifact bytes.",
+                "source": "tiinex.integrity.validation.v1",
+                "fixability": "unknown",
+                "params": {},
+                "evidencePath": "",
+                "qualification": "integrity"
+              },
+              {
+                "schema": "tiinex.validation.finding.v1",
+                "severity": "info",
+                "code": "topic.body.readable",
+                "messageKey": "topic.body.readable",
+                "message": "Topic body is readable at scaffold validation depth.",
+                "source": "tiinex.topic.v1",
+                "fixability": "none",
+                "params": {},
+                "evidencePath": "",
+                "qualification": "schema-specific"
+              }
+            ]
+          },
+          "parsed": {
+            "title": "Game roles",
+            "hasContinuityContext": true,
+            "hasIntegrity": true,
+            "envelope": {
+              "envelopeSchema": {
+                "raw": "[tiinex.root.v1](https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md)",
+                "id": "tiinex.root.v1",
+                "target": "https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/tiinex.root.v1.schema.md",
+                "form": "markdown-link"
+              },
+              "parent": {
+                "schema": {
+                  "raw": "[tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)",
+                  "id": "tiinex.topic.v1",
+                  "target": "https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md",
+                  "form": "markdown-link"
+                },
+                "createdAt": "2026-12-03 13:38:31",
+                "trace": "../001-roles.trace.md",
+                "traceLabel": "001-roles.trace.md",
+                "traceRaw": "[001-roles.trace.md](../001-roles.trace.md)",
+                "origin": "../001-roles.trace.md",
+                "originEntries": [
+                  {
+                    "label": "relative",
+                    "target": "../001-roles.trace.md",
+                    "raw": "[relative](../001-roles.trace.md)"
+                  }
+                ],
+                "boundary": ""
+              },
+              "current": {
+                "schema": {
+                  "raw": "[tiinex.topic.v1](https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md)",
+                  "id": "tiinex.topic.v1",
+                  "target": "https://github.com/Tiinex/docs/blob/e33bd7ebea209203f8ea41e966ec7b51d1c27f1c/.topics/.schemas/core/topic/tiinex.topic.v1.schema.md",
+                  "form": "markdown-link"
+                },
+                "createdAt": "2026-12-06 17:18:08",
+                "summary": "Game roles",
+                "authors": "Forge (ChatGPT)",
+                "authorsRaw": "Forge (ChatGPT)",
+                "authorAttributions": [
+                  {
+                    "raw": "Forge (ChatGPT)",
+                    "label": "Forge",
+                    "reference": "",
+                    "context": "(ChatGPT)",
+                    "contextReferences": [],
+                    "qualification": "not-established",
+                    "boundary": "Display and declared references only; neither identity nor Role holder relationship is qualified."
+                  }
+                ],
+                "status": "ready/local",
+                "why": "Separate game-role navigation from project actor roles without duplicating domain rules"
+              },
+              "repairsDeclared": false,
+              "origin": "../001-roles.trace.md",
+              "boundary": ""
+            },
+            "body": {
+              "title": "Game roles",
+              "sections": [
+                "Current Read",
+                "Design Direction",
+                "Next Artifacts"
+              ]
+            }
+          },
+          "findings": [
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "root.envelope.readable",
+              "messageKey": "root.envelope.readable",
+              "message": "Root envelope is readable at current validation depth.",
+              "source": "tiinex.root.v1",
+              "fixability": "none",
+              "params": {},
+              "evidencePath": "001-game-roles.trace.md",
+              "qualification": "readability-root-diagnostic",
+              "ref": "001-game-roles.trace.md",
+              "findingIdentity": "001-game-roles.trace.md::root.envelope.readable::001-game-roles.trace.md",
+              "ownership": {
+                "kind": "implementation-source",
+                "owner": "tiinex.root.v1"
+              },
+              "artifactBoundary": {
+                "id": "001-game-roles.trace.md",
+                "path": "001-game-roles.trace.md",
+                "schemaId": "tiinex.topic.v1",
+                "sourceMode": "portable-node-local"
+              }
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "integrity.c14n-v2.detected",
+              "messageKey": "integrity.c14n-v2.detected",
+              "message": "c14n-v2 integrity method is declared; the integrity engine evaluates self entries when canonical artifact bytes are available.",
+              "source": "tiinex.integrity.validation.v1",
+              "fixability": "unknown",
+              "params": {},
+              "evidencePath": "001-game-roles.trace.md",
+              "qualification": "integrity",
+              "ref": "001-game-roles.trace.md",
+              "findingIdentity": "001-game-roles.trace.md::integrity.c14n-v2.detected::001-game-roles.trace.md",
+              "ownership": {
+                "kind": "implementation-source",
+                "owner": "tiinex.integrity.validation.v1"
+              },
+              "artifactBoundary": {
+                "id": "001-game-roles.trace.md",
+                "path": "001-game-roles.trace.md",
+                "schemaId": "tiinex.topic.v1",
+                "sourceMode": "portable-node-local"
+              }
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "integrity.method-reference.qualified",
+              "messageKey": "integrity.method-reference.qualified",
+              "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+              "source": "tiinex.integrity.validation.v1",
+              "fixability": "unknown",
+              "params": {},
+              "evidencePath": "001-game-roles.trace.md",
+              "qualification": "integrity",
+              "ref": "001-game-roles.trace.md",
+              "findingIdentity": "001-game-roles.trace.md::integrity.method-reference.qualified::001-game-roles.trace.md",
+              "ownership": {
+                "kind": "implementation-source",
+                "owner": "tiinex.integrity.validation.v1"
+              },
+              "artifactBoundary": {
+                "id": "001-game-roles.trace.md",
+                "path": "001-game-roles.trace.md",
+                "schemaId": "tiinex.topic.v1",
+                "sourceMode": "portable-node-local"
+              }
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "integrity.method-reference.qualified",
+              "messageKey": "integrity.method-reference.qualified",
+              "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+              "source": "tiinex.integrity.validation.v1",
+              "fixability": "unknown",
+              "params": {},
+              "evidencePath": "001-game-roles.trace.md",
+              "qualification": "integrity",
+              "ref": "001-game-roles.trace.md",
+              "findingIdentity": "001-game-roles.trace.md::integrity.method-reference.qualified::001-game-roles.trace.md",
+              "ownership": {
+                "kind": "implementation-source",
+                "owner": "tiinex.integrity.validation.v1"
+              },
+              "artifactBoundary": {
+                "id": "001-game-roles.trace.md",
+                "path": "001-game-roles.trace.md",
+                "schemaId": "tiinex.topic.v1",
+                "sourceMode": "portable-node-local"
+              }
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "integrity.c14n-v2.verified",
+              "messageKey": "integrity.c14n-v2.verified",
+              "message": "c14n-v2 self-integrity is verified against the current canonical artifact bytes.",
+              "source": "tiinex.integrity.validation.v1",
+              "fixability": "unknown",
+              "params": {},
+              "evidencePath": "001-game-roles.trace.md",
+              "qualification": "integrity",
+              "ref": "001-game-roles.trace.md",
+              "findingIdentity": "001-game-roles.trace.md::integrity.c14n-v2.verified::001-game-roles.trace.md",
+              "ownership": {
+                "kind": "implementation-source",
+                "owner": "tiinex.integrity.validation.v1"
+              },
+              "artifactBoundary": {
+                "id": "001-game-roles.trace.md",
+                "path": "001-game-roles.trace.md",
+                "schemaId": "tiinex.topic.v1",
+                "sourceMode": "portable-node-local"
+              }
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "topic.body.readable",
+              "messageKey": "topic.body.readable",
+              "message": "Topic body is readable at scaffold validation depth.",
+              "source": "tiinex.topic.v1",
+              "fixability": "none",
+              "params": {},
+              "evidencePath": "001-game-roles.trace.md",
+              "qualification": "schema-specific",
+              "ref": "001-game-roles.trace.md",
+              "findingIdentity": "001-game-roles.trace.md::topic.body.readable::001-game-roles.trace.md",
+              "ownership": {
+                "kind": "implementation-source",
+                "owner": "tiinex.topic.v1"
+              },
+              "artifactBoundary": {
+                "id": "001-game-roles.trace.md",
+                "path": "001-game-roles.trace.md",
+                "schemaId": "tiinex.topic.v1",
+                "sourceMode": "portable-node-local"
+              }
+            }
+          ],
+          "summary": {
+            "error": 0,
+            "warning": 0,
+            "info": 6,
+            "preserve": 0
+          },
+          "validation": {
+            "state": "exact-schema-validated",
+            "coverage": "compiled-machine-contract+schema-companion",
+            "rootValidator": "diagnostic",
+            "childValidator": "run",
+            "rootValidationVersion": "tiinex.root.v1",
+            "childValidationVersion": "v1",
+            "integrityMethodVersions": [
+              "v2"
+            ],
+            "readability": {
+              "state": "readable"
+            },
+            "localContinuity": {
+              "state": "readable-local-continuity"
+            },
+            "semanticContract": {
+              "state": "valid",
+              "available": true,
+              "schemaId": "tiinex.topic.v1",
+              "lineage": [
+                "tiinex.root.v1",
+                "tiinex.topic.v1"
+              ]
+            },
+            "integrity": {
+              "state": "verified"
+            },
+            "exactCreationProof": {
+              "state": "not-evaluated-on-reopen"
+            },
+            "exportReadiness": {
+              "state": "not-evaluated-on-reopen"
+            }
+          },
+          "schemaValidationAuthority": null,
+          "materialAvailability": {
+            "status": "available",
+            "available": true,
+            "sourceBacked": false,
+            "cacheState": "",
+            "materialAvailability": ""
+          },
+          "qualification": {
+            "schema": "tiinex.portable.qualification.v1",
+            "requestedSchema": "tiinex.topic.v1",
+            "capability": "validate",
+            "resolvedThrough": "tiinex.topic.v1",
+            "exact": true,
+            "moduleExact": true,
+            "capabilityStatus": "implemented",
+            "resolutionStatus": "schema-id-match",
+            "outcome": "readable",
+            "fallback": {
+              "used": false,
+              "mode": "none",
+              "depth": 0,
+              "parentCapabilitiesEvaluated": false
+            },
+            "limitations": [],
+            "safeActions": [
+              "preserve",
+              "inspect",
+              "traverse-loaded-parent"
+            ],
+            "blockedActions": []
+          },
+          "capabilityBoundary": {
+            "sourceMutation": false,
+            "remoteWrite": false,
+            "adapterNeutral": true,
+            "recordIdentity": "001-game-roles.trace.md",
+            "recordPath": "001-game-roles.trace.md",
+            "schemaId": "tiinex.topic.v1"
+          }
+        }
+      ],
+      "findings": [
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "root.envelope.readable",
+          "messageKey": "root.envelope.readable",
+          "message": "Root envelope is readable at current validation depth.",
+          "source": "tiinex.root.v1",
+          "fixability": "none",
+          "params": {},
+          "evidencePath": "001-1-tower-administrator.role.trace.md",
+          "qualification": "readability-root-diagnostic",
+          "ref": "001-1-tower-administrator.role.trace.md",
+          "findingIdentity": "001-1-tower-administrator.role.trace.md::root.envelope.readable::001-1-tower-administrator.role.trace.md",
+          "ownership": {
+            "kind": "implementation-source",
+            "owner": "tiinex.root.v1"
+          },
+          "artifactBoundary": {
+            "id": "001-1-tower-administrator.role.trace.md",
+            "path": "001-1-tower-administrator.role.trace.md",
+            "schemaId": "tiinex.party.role.v1",
+            "sourceMode": "portable-node-local"
+          }
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "integrity.c14n-v2.detected",
+          "messageKey": "integrity.c14n-v2.detected",
+          "message": "c14n-v2 integrity method is declared; the integrity engine evaluates self entries when canonical artifact bytes are available.",
+          "source": "tiinex.integrity.validation.v1",
+          "fixability": "unknown",
+          "params": {},
+          "evidencePath": "001-1-tower-administrator.role.trace.md",
+          "qualification": "integrity",
+          "ref": "001-1-tower-administrator.role.trace.md",
+          "findingIdentity": "001-1-tower-administrator.role.trace.md::integrity.c14n-v2.detected::001-1-tower-administrator.role.trace.md",
+          "ownership": {
+            "kind": "implementation-source",
+            "owner": "tiinex.integrity.validation.v1"
+          },
+          "artifactBoundary": {
+            "id": "001-1-tower-administrator.role.trace.md",
+            "path": "001-1-tower-administrator.role.trace.md",
+            "schemaId": "tiinex.party.role.v1",
+            "sourceMode": "portable-node-local"
+          }
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "integrity.method-reference.qualified",
+          "messageKey": "integrity.method-reference.qualified",
+          "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+          "source": "tiinex.integrity.validation.v1",
+          "fixability": "unknown",
+          "params": {},
+          "evidencePath": "001-1-tower-administrator.role.trace.md",
+          "qualification": "integrity",
+          "ref": "001-1-tower-administrator.role.trace.md",
+          "findingIdentity": "001-1-tower-administrator.role.trace.md::integrity.method-reference.qualified::001-1-tower-administrator.role.trace.md",
+          "ownership": {
+            "kind": "implementation-source",
+            "owner": "tiinex.integrity.validation.v1"
+          },
+          "artifactBoundary": {
+            "id": "001-1-tower-administrator.role.trace.md",
+            "path": "001-1-tower-administrator.role.trace.md",
+            "schemaId": "tiinex.party.role.v1",
+            "sourceMode": "portable-node-local"
+          }
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "integrity.c14n-v2.verified",
+          "messageKey": "integrity.c14n-v2.verified",
+          "message": "c14n-v2 self-integrity is verified against the current canonical artifact bytes.",
+          "source": "tiinex.integrity.validation.v1",
+          "fixability": "unknown",
+          "params": {},
+          "evidencePath": "001-1-tower-administrator.role.trace.md",
+          "qualification": "integrity",
+          "ref": "001-1-tower-administrator.role.trace.md",
+          "findingIdentity": "001-1-tower-administrator.role.trace.md::integrity.c14n-v2.verified::001-1-tower-administrator.role.trace.md",
+          "ownership": {
+            "kind": "implementation-source",
+            "owner": "tiinex.integrity.validation.v1"
+          },
+          "artifactBoundary": {
+            "id": "001-1-tower-administrator.role.trace.md",
+            "path": "001-1-tower-administrator.role.trace.md",
+            "schemaId": "tiinex.party.role.v1",
+            "sourceMode": "portable-node-local"
+          }
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "error",
+          "code": "party.role.assignmentModes.invalid",
+          "messageKey": "party.role.assignmentModes.invalid",
+          "message": "Assignment Modes must be plain canonical tokens separated by \", \" in canonical order. Allowed values: explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation.",
+          "source": "tiinex.party.role.v1",
+          "fixability": "manual",
+          "params": {
+            "field": "Assignment Modes",
+            "allowedValues": "explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation"
+          },
+          "evidencePath": "001-1-tower-administrator.role.trace.md",
+          "qualification": "schema-specific",
+          "ref": "001-1-tower-administrator.role.trace.md",
+          "findingIdentity": "001-1-tower-administrator.role.trace.md::party.role.assignmentModes.invalid::001-1-tower-administrator.role.trace.md",
+          "ownership": {
+            "kind": "implementation-source",
+            "owner": "tiinex.party.role.v1"
+          },
+          "artifactBoundary": {
+            "id": "001-1-tower-administrator.role.trace.md",
+            "path": "001-1-tower-administrator.role.trace.md",
+            "schemaId": "tiinex.party.role.v1",
+            "sourceMode": "portable-node-local"
+          }
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "root.envelope.readable",
+          "messageKey": "root.envelope.readable",
+          "message": "Root envelope is readable at current validation depth.",
+          "source": "tiinex.root.v1",
+          "fixability": "none",
+          "params": {},
+          "evidencePath": "001-game-roles.trace.md",
+          "qualification": "readability-root-diagnostic",
+          "ref": "001-game-roles.trace.md",
+          "findingIdentity": "001-game-roles.trace.md::root.envelope.readable::001-game-roles.trace.md",
+          "ownership": {
+            "kind": "implementation-source",
+            "owner": "tiinex.root.v1"
+          },
+          "artifactBoundary": {
+            "id": "001-game-roles.trace.md",
+            "path": "001-game-roles.trace.md",
+            "schemaId": "tiinex.topic.v1",
+            "sourceMode": "portable-node-local"
+          }
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "integrity.c14n-v2.detected",
+          "messageKey": "integrity.c14n-v2.detected",
+          "message": "c14n-v2 integrity method is declared; the integrity engine evaluates self entries when canonical artifact bytes are available.",
+          "source": "tiinex.integrity.validation.v1",
+          "fixability": "unknown",
+          "params": {},
+          "evidencePath": "001-game-roles.trace.md",
+          "qualification": "integrity",
+          "ref": "001-game-roles.trace.md",
+          "findingIdentity": "001-game-roles.trace.md::integrity.c14n-v2.detected::001-game-roles.trace.md",
+          "ownership": {
+            "kind": "implementation-source",
+            "owner": "tiinex.integrity.validation.v1"
+          },
+          "artifactBoundary": {
+            "id": "001-game-roles.trace.md",
+            "path": "001-game-roles.trace.md",
+            "schemaId": "tiinex.topic.v1",
+            "sourceMode": "portable-node-local"
+          }
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "integrity.method-reference.qualified",
+          "messageKey": "integrity.method-reference.qualified",
+          "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+          "source": "tiinex.integrity.validation.v1",
+          "fixability": "unknown",
+          "params": {},
+          "evidencePath": "001-game-roles.trace.md",
+          "qualification": "integrity",
+          "ref": "001-game-roles.trace.md",
+          "findingIdentity": "001-game-roles.trace.md::integrity.method-reference.qualified::001-game-roles.trace.md",
+          "ownership": {
+            "kind": "implementation-source",
+            "owner": "tiinex.integrity.validation.v1"
+          },
+          "artifactBoundary": {
+            "id": "001-game-roles.trace.md",
+            "path": "001-game-roles.trace.md",
+            "schemaId": "tiinex.topic.v1",
+            "sourceMode": "portable-node-local"
+          }
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "integrity.c14n-v2.verified",
+          "messageKey": "integrity.c14n-v2.verified",
+          "message": "c14n-v2 self-integrity is verified against the current canonical artifact bytes.",
+          "source": "tiinex.integrity.validation.v1",
+          "fixability": "unknown",
+          "params": {},
+          "evidencePath": "001-game-roles.trace.md",
+          "qualification": "integrity",
+          "ref": "001-game-roles.trace.md",
+          "findingIdentity": "001-game-roles.trace.md::integrity.c14n-v2.verified::001-game-roles.trace.md",
+          "ownership": {
+            "kind": "implementation-source",
+            "owner": "tiinex.integrity.validation.v1"
+          },
+          "artifactBoundary": {
+            "id": "001-game-roles.trace.md",
+            "path": "001-game-roles.trace.md",
+            "schemaId": "tiinex.topic.v1",
+            "sourceMode": "portable-node-local"
+          }
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "topic.body.readable",
+          "messageKey": "topic.body.readable",
+          "message": "Topic body is readable at scaffold validation depth.",
+          "source": "tiinex.topic.v1",
+          "fixability": "none",
+          "params": {},
+          "evidencePath": "001-game-roles.trace.md",
+          "qualification": "schema-specific",
+          "ref": "001-game-roles.trace.md",
+          "findingIdentity": "001-game-roles.trace.md::topic.body.readable::001-game-roles.trace.md",
+          "ownership": {
+            "kind": "implementation-source",
+            "owner": "tiinex.topic.v1"
+          },
+          "artifactBoundary": {
+            "id": "001-game-roles.trace.md",
+            "path": "001-game-roles.trace.md",
+            "schemaId": "tiinex.topic.v1",
+            "sourceMode": "portable-node-local"
+          }
+        }
+      ],
+      "findingSummary": {
+        "status": "invalid",
+        "counts": {
+          "error": 1,
+          "warning": 0,
+          "info": 9,
+          "total": 10
+        }
+      }
+    },
+    "stage": {
+      "schema": "tiinex.portable.operation.result.v1",
+      "operation": "stage-draft",
+      "status": "blocked",
+      "stagedArtifact": null,
+      "validation": {
+        "schema": "tiinex.portable.draft-validation.v1",
+        "path": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+        "requestedSchema": "tiinex.party.role.v1",
+        "declaredSchema": "tiinex.party.role.v1",
+        "status": "invalid",
+        "audit": {
+          "status": "invalid-or-incomplete",
+          "resolution": {
+            "status": "schema-id-match",
+            "moduleId": "tiinex.party.role.v1",
+            "fallbackUsed": false,
+            "unresolvedSchemaId": ""
+          },
+          "summary": {
+            "error": 1,
+            "warning": 0,
+            "info": 5,
+            "preserve": 0
+          },
+          "validation": {
+            "state": "exact-schema-validated",
+            "coverage": "compiled-machine-contract+schema-companion",
+            "rootValidator": "diagnostic",
+            "childValidator": "run",
+            "rootValidationVersion": "tiinex.root.v1",
+            "childValidationVersion": "v1",
+            "integrityMethodVersions": [
+              "v2"
+            ],
+            "readability": {
+              "state": "readable"
+            },
+            "localContinuity": {
+              "state": "readable-local-continuity"
+            },
+            "semanticContract": {
+              "state": "valid",
+              "available": true,
+              "schemaId": "tiinex.party.role.v1",
+              "lineage": [
+                "tiinex.root.v1",
+                "tiinex.party.v1",
+                "tiinex.party.role.v1"
+              ]
+            },
+            "integrity": {
+              "state": "verified"
+            },
+            "exactCreationProof": {
+              "state": "not-evaluated-on-reopen"
+            },
+            "exportReadiness": {
+              "state": "not-evaluated-on-reopen"
+            }
+          },
+          "findings": [
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "root.envelope.readable",
+              "messageKey": "root.envelope.readable",
+              "message": "Root envelope is readable at current validation depth.",
+              "source": "tiinex.root.v1",
+              "fixability": "none",
+              "params": {},
+              "evidencePath": "",
+              "qualification": "readability-root-diagnostic"
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "integrity.c14n-v2.detected",
+              "messageKey": "integrity.c14n-v2.detected",
+              "message": "c14n-v2 integrity method is declared; the integrity engine evaluates self entries when canonical artifact bytes are available.",
+              "source": "tiinex.integrity.validation.v1",
+              "fixability": "unknown",
+              "params": {},
+              "evidencePath": "",
+              "qualification": "integrity"
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "integrity.method-reference.qualified",
+              "messageKey": "integrity.method-reference.qualified",
+              "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+              "source": "tiinex.integrity.validation.v1",
+              "fixability": "unknown",
+              "params": {},
+              "evidencePath": "",
+              "qualification": "integrity"
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "integrity.method-reference.qualified",
+              "messageKey": "integrity.method-reference.qualified",
+              "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+              "source": "tiinex.integrity.validation.v1",
+              "fixability": "unknown",
+              "params": {},
+              "evidencePath": "",
+              "qualification": "integrity"
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "info",
+              "code": "integrity.c14n-v2.verified",
+              "messageKey": "integrity.c14n-v2.verified",
+              "message": "c14n-v2 self-integrity is verified against the current canonical artifact bytes.",
+              "source": "tiinex.integrity.validation.v1",
+              "fixability": "unknown",
+              "params": {},
+              "evidencePath": "",
+              "qualification": "integrity"
+            },
+            {
+              "schema": "tiinex.validation.finding.v1",
+              "severity": "error",
+              "code": "party.role.assignmentModes.invalid",
+              "messageKey": "party.role.assignmentModes.invalid",
+              "message": "Assignment Modes must be plain canonical tokens separated by \", \" in canonical order. Allowed values: explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation.",
+              "source": "tiinex.party.role.v1",
+              "fixability": "manual",
+              "params": {
+                "field": "Assignment Modes",
+                "allowedValues": "explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation"
+              },
+              "evidencePath": "",
+              "qualification": "schema-specific"
+            }
+          ]
+        },
+        "sharedParserQuirks": [],
+        "structural": {
+          "schema": "tiinex.portable.contract-structure-validation.v3",
+          "schemaId": "tiinex.party.role.v1",
+          "status": "valid",
+          "authority": "qualified-current-root-descendant-compiled-contract",
+          "lineage": [
+            "tiinex.root.v1",
+            "tiinex.party.v1",
+            "tiinex.party.role.v1"
+          ],
+          "missingSections": [],
+          "missingFields": [],
+          "conditionalRequirements": [
+            {
+              "name": "Contract Category Extension",
+              "requiredWhen": [
+                "A descendant schema introduces a contract category label."
+              ],
+              "requiredSections": [],
+              "requiredFields": [],
+              "requiredEntries": [],
+              "allowedLabels": [],
+              "entryShapes": [
+                "Named Declaration"
+              ],
+              "ordering": []
+            },
+            {
+              "name": "Contract Category Override",
+              "requiredWhen": [
+                "A descendant schema replaces the interpretation of an inherited contract category label."
+              ],
+              "requiredSections": [],
+              "requiredFields": [],
+              "requiredEntries": [],
+              "allowedLabels": [],
+              "entryShapes": [
+                "Named Declaration"
+              ],
+              "ordering": []
+            },
+            {
+              "name": "Repairs",
+              "requiredWhen": [
+                "Repairs exists"
+              ],
+              "requiredSections": [],
+              "requiredFields": [],
+              "requiredEntries": [],
+              "allowedLabels": [],
+              "entryShapes": [
+                "First-Level Hyphen List Item"
+              ],
+              "ordering": []
+            },
+            {
+              "name": "Parent",
+              "requiredWhen": [
+                "Parent exists"
+              ],
+              "requiredSections": [],
+              "requiredFields": [
+                "Parent Schema",
+                "Trace",
+                "Origin"
+              ],
+              "requiredEntries": [],
+              "allowedLabels": [],
+              "entryShapes": [],
+              "ordering": []
+            },
+            {
+              "name": "Parent Origin",
+              "requiredWhen": [
+                "Parent exists"
+              ],
+              "requiredSections": [],
+              "requiredFields": [],
+              "requiredEntries": [],
+              "allowedLabels": [
+                "relative",
+                "absolute",
+                "browse + git"
+              ],
+              "entryShapes": [
+                "Markdown Link"
+              ],
+              "ordering": [
+                "relative",
+                "absolute",
+                "browse + git"
+              ]
+            },
+            {
+              "name": "Envelope Extension",
+              "requiredWhen": [
+                "A descendant schema adds envelope fields."
+              ],
+              "requiredSections": [],
+              "requiredFields": [],
+              "requiredEntries": [],
+              "allowedLabels": [],
+              "entryShapes": [
+                "Named Declaration"
+              ],
+              "ordering": []
+            },
+            {
+              "name": "Extension",
+              "requiredWhen": [
+                "A descendant schema introduces an extension."
+              ],
+              "requiredSections": [],
+              "requiredFields": [],
+              "requiredEntries": [],
+              "allowedLabels": [],
+              "entryShapes": [
+                "Named Declaration"
+              ],
+              "ordering": []
+            }
+          ],
+          "findings": []
+        },
+        "qualification": {
+          "exactRuntimeValidation": false,
+          "contractDrivenStructuralValidation": true,
+          "readableSchemaAvailable": false,
+          "fallbackUsed": false,
+          "limitations": [
+            "Semantic contract validity was evaluated from the qualified current Root/descendant compiled machine-contract projection.",
+            "Exact canonical creation/reference/integrity validation evidence was not supplied; exactRuntimeValidation remains false."
+          ]
+        },
+        "findings": [
+          {
+            "schema": "tiinex.validation.finding.v1",
+            "severity": "info",
+            "code": "root.envelope.readable",
+            "messageKey": "root.envelope.readable",
+            "message": "Root envelope is readable at current validation depth.",
+            "source": "tiinex.root.v1",
+            "fixability": "none",
+            "params": {},
+            "evidencePath": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+            "qualification": "readability-root-diagnostic",
+            "ref": ".topics/roles/game/001-1-tower-administrator.role.trace.md"
+          },
+          {
+            "schema": "tiinex.validation.finding.v1",
+            "severity": "info",
+            "code": "integrity.c14n-v2.detected",
+            "messageKey": "integrity.c14n-v2.detected",
+            "message": "c14n-v2 integrity method is declared; the integrity engine evaluates self entries when canonical artifact bytes are available.",
+            "source": "tiinex.integrity.validation.v1",
+            "fixability": "unknown",
+            "params": {},
+            "evidencePath": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+            "qualification": "integrity",
+            "ref": ".topics/roles/game/001-1-tower-administrator.role.trace.md"
+          },
+          {
+            "schema": "tiinex.validation.finding.v1",
+            "severity": "info",
+            "code": "integrity.method-reference.qualified",
+            "messageKey": "integrity.method-reference.qualified",
+            "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+            "source": "tiinex.integrity.validation.v1",
+            "fixability": "unknown",
+            "params": {},
+            "evidencePath": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+            "qualification": "integrity",
+            "ref": ".topics/roles/game/001-1-tower-administrator.role.trace.md"
+          },
+          {
+            "schema": "tiinex.validation.finding.v1",
+            "severity": "info",
+            "code": "integrity.method-reference.qualified",
+            "messageKey": "integrity.method-reference.qualified",
+            "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+            "source": "tiinex.integrity.validation.v1",
+            "fixability": "unknown",
+            "params": {},
+            "evidencePath": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+            "qualification": "integrity",
+            "ref": ".topics/roles/game/001-1-tower-administrator.role.trace.md"
+          },
+          {
+            "schema": "tiinex.validation.finding.v1",
+            "severity": "info",
+            "code": "integrity.c14n-v2.verified",
+            "messageKey": "integrity.c14n-v2.verified",
+            "message": "c14n-v2 self-integrity is verified against the current canonical artifact bytes.",
+            "source": "tiinex.integrity.validation.v1",
+            "fixability": "unknown",
+            "params": {},
+            "evidencePath": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+            "qualification": "integrity",
+            "ref": ".topics/roles/game/001-1-tower-administrator.role.trace.md"
+          },
+          {
+            "schema": "tiinex.validation.finding.v1",
+            "severity": "error",
+            "code": "party.role.assignmentModes.invalid",
+            "messageKey": "party.role.assignmentModes.invalid",
+            "message": "Assignment Modes must be plain canonical tokens separated by \", \" in canonical order. Allowed values: explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation.",
+            "source": "tiinex.party.role.v1",
+            "fixability": "manual",
+            "params": {
+              "field": "Assignment Modes",
+              "allowedValues": "explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation"
+            },
+            "evidencePath": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+            "qualification": "schema-specific",
+            "ref": ".topics/roles/game/001-1-tower-administrator.role.trace.md"
+          }
+        ],
+        "findingSummary": {
+          "status": "invalid",
+          "counts": {
+            "error": 1,
+            "warning": 0,
+            "info": 4,
+            "total": 5
+          }
+        }
+      },
+      "findings": [
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "root.envelope.readable",
+          "messageKey": "root.envelope.readable",
+          "message": "Root envelope is readable at current validation depth.",
+          "source": "tiinex.root.v1",
+          "fixability": "none",
+          "params": {},
+          "evidencePath": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+          "qualification": "readability-root-diagnostic",
+          "ref": ".topics/roles/game/001-1-tower-administrator.role.trace.md"
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "integrity.c14n-v2.detected",
+          "messageKey": "integrity.c14n-v2.detected",
+          "message": "c14n-v2 integrity method is declared; the integrity engine evaluates self entries when canonical artifact bytes are available.",
+          "source": "tiinex.integrity.validation.v1",
+          "fixability": "unknown",
+          "params": {},
+          "evidencePath": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+          "qualification": "integrity",
+          "ref": ".topics/roles/game/001-1-tower-administrator.role.trace.md"
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "integrity.method-reference.qualified",
+          "messageKey": "integrity.method-reference.qualified",
+          "message": "c14n-v2 integrity method reference conforms to the canonical Root method-entry contract.",
+          "source": "tiinex.integrity.validation.v1",
+          "fixability": "unknown",
+          "params": {},
+          "evidencePath": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+          "qualification": "integrity",
+          "ref": ".topics/roles/game/001-1-tower-administrator.role.trace.md"
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "info",
+          "code": "integrity.c14n-v2.verified",
+          "messageKey": "integrity.c14n-v2.verified",
+          "message": "c14n-v2 self-integrity is verified against the current canonical artifact bytes.",
+          "source": "tiinex.integrity.validation.v1",
+          "fixability": "unknown",
+          "params": {},
+          "evidencePath": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+          "qualification": "integrity",
+          "ref": ".topics/roles/game/001-1-tower-administrator.role.trace.md"
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "error",
+          "code": "party.role.assignmentModes.invalid",
+          "messageKey": "party.role.assignmentModes.invalid",
+          "message": "Assignment Modes must be plain canonical tokens separated by \", \" in canonical order. Allowed values: explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation.",
+          "source": "tiinex.party.role.v1",
+          "fixability": "manual",
+          "params": {
+            "field": "Assignment Modes",
+            "allowedValues": "explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation"
+          },
+          "evidencePath": ".topics/roles/game/001-1-tower-administrator.role.trace.md",
+          "qualification": "schema-specific",
+          "ref": ".topics/roles/game/001-1-tower-administrator.role.trace.md"
+        },
+        {
+          "schema": "tiinex.validation.finding.v1",
+          "severity": "error",
+          "code": "portable.stage-draft.validation.blocked",
+          "messageKey": "portable.stage-draft.validation.blocked",
+          "message": "Draft staging is blocked while validation errors remain. Set allowInvalid only for an explicitly incomplete local checkpoint.",
+          "source": "tiinex.portable.tooling.v1",
+          "fixability": "unknown",
+          "params": {},
+          "evidencePath": "",
+          "qualification": ""
+        }
+      ],
+      "findingSummary": {
+        "status": "invalid",
+        "counts": {
+          "error": 2,
+          "warning": 0,
+          "info": 4,
+          "total": 6
+        }
+      }
+    },
+    "findingSummary": {
+      "status": "invalid",
+      "counts": {
+        "error": 3,
+        "warning": 0,
+        "info": 13,
+        "total": 16
+      }
+    },
+    "actionableFindings": [
+      {
+        "code": "party.role.assignmentModes.invalid",
+        "message": "Assignment Modes must be plain canonical tokens separated by \", \" in canonical order. Allowed values: explicit-session, explicit-user-session, explicit-role-invocation, handoff, explicit-participation.",
+        "nextAction": "Resolve this exact finding using its cited authority/evidence, then rerun the same author command. No invalid durable artifact was retained."
+      },
+      {
+        "code": "portable.stage-draft.validation.blocked",
+        "message": "Draft staging is blocked while validation errors remain. Set allowInvalid only for an explicitly incomplete local checkpoint.",
+        "nextAction": "Resolve this exact finding using its cited authority/evidence, then rerun the same author command. No invalid durable artifact was retained."
+      }
+    ],
+    "nextAction": "Resolve this exact finding using its cited authority/evidence, then rerun the same author command. No invalid durable artifact was retained.",
+    "boundary": "Common-path authoring composes the shared renderer, c14n-v2 sealing, runtime audit, and staging qualification. It may write only the requested local Workspace artifact and runtime-only .tiinex continuation state; it performs no remote mutation."
+  }
+}

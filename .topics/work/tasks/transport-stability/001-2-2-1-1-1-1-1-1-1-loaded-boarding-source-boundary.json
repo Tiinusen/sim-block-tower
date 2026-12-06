@@ -1,0 +1,246 @@
+{
+  "scope": "exact-source inspection, no new model/native run",
+  "candidate_recipe_sha256": "e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c",
+  "sources": {
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+      "canonical_sha256": "f9cf0fa6d6552f1b26bed1b1ad7313c734ea3f31c0131cddf062d5465758fe0c",
+      "candidate_sha256": "c963baa1f40bb83b54603b4d110a8dd0cf38dea5290fc0da6b2ebdfb76fbe398",
+      "relevant_candidate_lines": [
+        {
+          "line": 88,
+          "text": "public void normalBoardingPost(boolean available){"
+        },
+        {
+          "line": 96,
+          "text": "public boolean boardingExpired(Car c){"
+        },
+        {
+          "line": 129,
+          "text": "public boolean reconciledCar(UUID car){journal.requireHealthy();return armed.contains(car);}"
+        },
+        {
+          "line": 234,
+          "text": "public Transition<Boolean> planReconcileWork(WorkPermit expected,WorkProof proof){"
+        },
+        {
+          "line": 251,
+          "text": "public Transition<Result> planReconcile(Action action,EvidencePort port){"
+        },
+        {
+          "line": 436,
+          "text": "if((runtimeBoarding?boardingExpired(c):now()>c.due())||!health.shaftReady(s.id())||!health.callReady(s.id(),c.station()))return Transition.done(List.of());"
+        }
+      ]
+    },
+    "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java": {
+      "canonical_sha256": "9fde4d002552e59dae0401fe6726b1b648ecc2c56b7c21750bd18b5158f22737",
+      "candidate_sha256": "fad0863937080ff3647b7e283b1e8dd30719ddac8a4347c1569bccaa2f7eb2be",
+      "relevant_candidate_lines": [
+        {
+          "line": 39,
+          "text": "if(!fleet.reconciledCar(c.id()))return fleet.planReconcile(a,ports.evidence());"
+        },
+        {
+          "line": 60,
+          "text": "if(!fleet.boardingExpired(c))return batch;"
+        },
+        {
+          "line": 67,
+          "text": "if(fleet.boardingExpired(c))return fleet.planClose(a);"
+        }
+      ]
+    },
+    "src/main/java/com/simblocktower/foundation/SimulationRoot.java": {
+      "canonical_sha256": "641c392766cd8ed1bf60b85033115d9d968680cbd01a6cab0200f4d03051f7eb",
+      "candidate_sha256": "c9303737a7e5f8e2ca41d2f228b1619df5f050afd9b896e1dad6c860c9397c3e",
+      "relevant_candidate_lines": [
+        {
+          "line": 382,
+          "text": "lifts.normalBoardingPost(!lane.metrics().inFlight());"
+        }
+      ]
+    },
+    "src/main/java/com/simblocktower/foundation/person/PersonRegistry.java": {
+      "canonical_sha256": "2109328a26b2871bc9a96a59d2c8f65b8af2beca0c355977d050cb12bb70834c",
+      "relevant_candidate_lines": [
+        {
+          "line": 31,
+          "text": "boolean uniqueCurrentBody(Person person,UUID entity,long generation);"
+        },
+        {
+          "line": 64,
+          "text": "private final Map<UUID,Body> confirmedThisSession=new HashMap<>();"
+        },
+        {
+          "line": 107,
+          "text": "return Transition.of(true,Event.of(\"person.managed.retire.v1\",p.id(),p.revision())).after(()->{confirmedThisSession.remove(p.id());observationEpochs.remove(p.id());});"
+        },
+        {
+          "line": 147,
+          "text": ":port.uniqueCurrentBody(p,entity,generation);"
+        },
+        {
+          "line": 154,
+          "text": "if(observationEpochs.getOrDefault(id,0L)==epoch)confirmedThisSession.put(id,body);"
+        },
+        {
+          "line": 160,
+          "text": "return bodyUpdate(p,new Body(Math.addExact(generation,1),null,BodyState.NONE)).after(()->confirmedThisSession.remove(id));"
+        },
+        {
+          "line": 175,
+          "text": "var p=people.get(id);return p!=null&&p.body().state()==BodyState.ACTIVE&&p.body().generation()==generation&&Objects.equals(p.body().entity(),entity)&&p.body().equals(confirmedThisSession.get(id));"
+        },
+        {
+          "line": 180,
+          "text": "confirmedThisSession.remove(id);observationEpochs.merge(id,1L,Math::addExact);"
+        }
+      ]
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeStationPresence.java": {
+      "canonical_sha256": "51e7f953b3af6a9d193e854936751ab27693ae8a48adf79e9ccd6a0a061bcca9",
+      "relevant_candidate_lines": [
+        {
+          "line": 75,
+          "text": "private boolean atRecordedAnchor(Person p,Node node){return !closed&&!uncertain&&root.people.person(p.id()).filter(p::equals).isPresent()&&root.routes.node(node.id()).filter(node::equals).isPresent()&&p.anchor().equals(node.id())&&root.lifts.ticket(p.id()).isEmpty();}"
+        },
+        {
+          "line": 76,
+          "text": "private boolean eligible(Person p,Node node){return atRecordedAnchor(p,node)&&root.trips.trip(p.id()).isEmpty();}"
+        },
+        {
+          "line": 80,
+          "text": "if(!atRecordedAnchor(p,node))return false;"
+        },
+        {
+          "line": 165,
+          "text": "@Override public boolean uniqueCurrentBody(Person p,UUID entity,long generation){owner();var node=root.routes.node(p.anchor()).orElse(null);return node!=null&&uniqueBodyAt(p,entity,generation,node);}"
+        },
+        {
+          "line": 166,
+          "text": "@Override public boolean current(Person p,UUID node){owner();var b=p.body();return root.trips.trip(p.id()).isEmpty()&&p.anchor().equals(node)&&b.state()==BodyState.ACTIVE&&root.people.authorizes(p.id(),b.entity(),b.generation())&&uniqueCurrentBody(p,b.entity(),b.generation());}"
+        },
+        {
+          "line": 177,
+          "text": "/** No generic reservation grant: only requestInitialBody can bind this new native candidate. */"
+        },
+        {
+          "line": 194,
+          "text": "public Optional<SpawnRequest> requestInitialBody(UUID id){"
+        },
+        {
+          "line": 205,
+          "text": "public boolean uniqueCurrentBody(Person person,UUID entity,long generation){return false;}"
+        },
+        {
+          "line": 217,
+          "text": "root.people.nextInitialBodyAt(station,initialAfter.get(station)).ifPresent(id->{initialAfter.put(station,id);requestInitialBody(id);});"
+        }
+      ]
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeMovementController.java": {
+      "canonical_sha256": "9163df8c43d7063f20c2ac52c2e48f5292658175ebf39bfabae2a37efc28328e",
+      "relevant_candidate_lines": [
+        {
+          "line": 21,
+          "text": "public interface BrainFence {}"
+        },
+        {
+          "line": 86,
+          "text": "return g!=null&&g.lift()==null&&!g.recovery()&&g.target().equals(target)&&v!=null&&v.getBrain() instanceof BrainFence&&current(p,v)&&v.isNoAi()&&(scaffoldAccess==null||scaffoldAccess.arrivalAllowed(p,v,target))&&at(v,target.anchor());"
+        },
+        {
+          "line": 90,
+          "text": "var v=presence.boundBody(p);return v!=null&&v.getBrain() instanceof BrainFence&&current(p,v)&&v.isNoAi()&&(scaffoldAccess==null||scaffoldAccess.arrivalAllowed(p,v,anchor))&&at(v,anchor.anchor());"
+        },
+        {
+          "line": 122,
+          "text": "var p=presence.personForBody(v);if(p==null||!(v.getBrain() instanceof BrainFence)||!current(p,v)){forget(v);return;}"
+        }
+      ]
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": {
+      "canonical_sha256": "0b3392a5f784fb6e07929970da53d9063e765db2e25676c286d43de773044a26",
+      "candidate_sha256": "63287c422007c435c77fa809b3d102acadaa87be377354d3e6957885833d528d",
+      "relevant_candidate_lines": [
+        {
+          "line": 94,
+          "text": "private Villager body(UUID person){var p=runtime.root.people.person(person).orElse(null);if(p==null)return null;var v=presence.boundBody(p);return v!=null&&p.body().state()==BodyState.ACTIVE&&runtime.root.people.authorizes(person,v.getUUID(),p.body().generation())&&v.getBrain() instanceof NativeMovementController.BrainFence?v:null;}"
+        },
+        {
+          "line": 190,
+          "text": "if(!runtime.root.lifts.reconciledCar(c.id())||!openDock(a,c))return Optional.empty();"
+        },
+        {
+          "line": 194,
+          "text": "if(changed||runtime.root.lifts.boardingExpired(c))return walkReady(origin)&&freeNpc(origin,body(p.id()))?Optional.of(target(ticket,c.station(),c.id(),origin,Kind.RETURN)):Optional.empty();"
+        },
+        {
+          "line": 312,
+          "text": "if(c==null||!runtime.root.lifts.reconciledCar(c.id())||!openDock(runtime.root.lifts.action(c.id()).orElseThrow(),c))return null;"
+        },
+        {
+          "line": 314,
+          "text": "if(runtime.root.lifts.boardingExpired(c)){"
+        },
+        {
+          "line": 348,
+          "text": "case REJOIN -> c.phase()==Phase.IDLE&&closedDock(a,c); // current loaded idle only"
+        }
+      ]
+    },
+    "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java": {
+      "canonical_sha256": "0c4a7b66b78782e31d9c56c313c59f53661e8a4ae887d6aff1ff162c7ad29ed9",
+      "relevant_candidate_lines": [
+        {
+          "line": 57,
+          "text": "public NativeStationPresence installStationPresence(java.util.Collection<com.simblocktower.foundation.business.RoomVolumeReadback.Profile> profiles){"
+        }
+      ]
+    },
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportProbe.java": {
+      "canonical_sha256": "c8123168b11e2ce5132bd7bf4ce0f8d744fcd000fb7eb3dd6e866a9f3a4a112d",
+      "relevant_candidate_lines": [
+        {
+          "line": 159,
+          "text": "if(warmup<240||!readyChunks()){if(warmup>1800||System.nanoTime()-startAt>90*TransportDeadline.SECOND)finish(\"INCOMPLETE_TIMEOUT\",\"arena chunks unavailable\");return;}configure();configured=true;}"
+        },
+        {
+          "line": 223,
+          "text": "private void configure(){"
+        },
+        {
+          "line": 263,
+          "text": "command(\"register initial shaft\",()->root.lifts.planRegister(service,CAR,a.id(),layout,(s,l,c,i)->expected.entrySet().stream().allMatch(e->e.getValue().equals(rt.port.observe(e.getKey()).fingerprint()))),TransportProbe::yes);"
+        },
+        {
+          "line": 278,
+          "text": "require(new RoomVolumeReadback(workProfile,root.builds,root.routes,root.world,rt.port).completeCheck(workProfileSection).matches(),\"builder spawn profile\");rt.installStationPresence(transportScenario?List.of(profile,workProfile):List.of(workProfile));motion=rt.installMovement();if(transportScenario)carrier=rt.installPlayerCarrier(wire);scaffolds=rt.installScaffoldAccess(NativeScaffoldBlock.state(),List.of(new NativeScaffoldAccess.Span(bridge.id()),new NativeScaffoldAccess.Span(back.id()),new NativeScaffoldAccess.Span(column.id(),columnSupports.getFirst())));if(transportScenario)lift=rt.openLiftAccess(SERVICE,palette,List.of(sa,sb));root.driver(new SimulationDriver.Ports(s->false,(o,p,t)->CashTypes.RevenueProof.UNKNOWN,motion,(p,t)->false,null,0,null,0,motion),Set.of(Mode.WALK,Mode.LIFT),64,null,0,null,scaffolds.ports(8),transportScenario?observedPorts():null);transportWritesEnabled=true;log(\"WRITE_SCOPE\",\"reviewed changing cell transitions=\"+allowedEffects.size()+\"; tower=\"+TOWER);rt.enableDriverPosts(()->ServerFoundationRuntime.ordinaryDayTime(level),1000);});"
+        },
+        {
+          "line": 371,
+          "text": "private void configure(){"
+        },
+        {
+          "line": 394,
+          "text": "command(\"register initial capacity shaft\",()->root.lifts.planRegister(service,CAR,a.id(),layout,(ss,ll,cc,ii)->expected.entrySet().stream().allMatch(e->e.getValue().equals(rt.port.observe(e.getKey()).fingerprint()))),TransportProbe::yes);"
+        },
+        {
+          "line": 397,
+          "text": "action(\"compose actual capacity station/movement\",()->{require(new RoomVolumeReadback(profile,root.builds,root.routes,root.world,rt.port).completeCheck(section).matches(),\"spawn profile mismatch\");rt.installStationPresence(List.of(profile));motion=rt.installMovement();carrier=rt.installPlayerCarrier(wire);lift=rt.openLiftAccess(SERVICE,palette,List.of(lower,upper));ports=observed();transportWritesEnabled=true;require(rt.port.writes()==0,\"fixture must not contain product writes\");});"
+        },
+        {
+          "line": 523,
+          "text": "var b=v.getBoundingBox();return \"actualBody=\"+v.getUUID()+\"; box=\"+b.minX+\",\"+b.minY+\",\"+b.minZ+\",\"+b.maxX+\",\"+b.maxY+\",\"+b.maxZ+\"; ground=\"+v.onGround()+\"; noAI=\"+v.isNoAi()+\"; brainFence=\"+(v.getBrain() instanceof NativeMovementController.BrainFence)+\"; marker=\"+v.getPersistentData().getString(NativeStationPresence.BINDING_KEY);"
+        }
+      ]
+    }
+  },
+  "observed_boundary": {
+    "car": "Unarmed replay, REJOIN denies every phase except IDLE/closedDock. planCar cannot reach BOARD while unarmed.",
+    "body": "Fresh session has no confirmedThisSession. Normal body proof rejects any existing lift ticket, including OFFERED. Native movement/boarding requires same-session confirmation and BrainFence.",
+    "fixture": "Native probe always configures initial test registrations/materialization; not a replay-specific reattachment path."
+  },
+  "disposition": "Missing native rejoin and original-body observation/rebind contract for loaded BOARD. Do not send restart batch or bypass either authority. Prior exact candidate held PASS and logical model recovery remain valid. Candidate not landed.",
+  "limits": "Source reasoning only; no observed native restart failure, no new runtime test, no assertion about M2 general recovery or Windows durability."
+}

@@ -1,0 +1,161 @@
+{
+  "scope": "Character Topic placement and explicit Feedback report-format requirement; no product rule or code change",
+  "source_carrier_sha256": "a95a4284a3380c99d463ea876a38de6cac72ca73dcedee983b9a66891b08920d",
+  "relocation_projection": {
+    "materials": 303,
+    "moved": 21,
+    "referenceRewrites": 83,
+    "parentIntegrityUpdates": 23,
+    "selfResealed": 26,
+    "byteChanged": 26
+  },
+  "moved": [
+    {
+      "before": ".topics/roles/game/001-1-host-admin.trace.md",
+      "after": ".topics/specification/characters/001-1-host-admin.trace.md",
+      "before_sha256": "1594e46945e8d09c19d6ad18ecfdddb10112c6d33bf282da69a57b839b810c8a",
+      "after_sha256": "f3387a5bba8935defaa4b2b5bfcce0932ca8f48c18608214fefd093e0d6ccb71"
+    },
+    {
+      "before": ".topics/roles/game/001-10-leasing-staff.trace.md",
+      "after": ".topics/specification/characters/001-10-leasing-staff.trace.md",
+      "before_sha256": "e7326a982736c014d198b7b8657dded17c06c9724695a30b195a51647cfaafc8",
+      "after_sha256": "2d7fbf340e26f7b4f173d5954e82488d15d86dc47672ca2c8e66302a4e148998"
+    },
+    {
+      "before": ".topics/roles/game/001-11-cashier.trace.md",
+      "after": ".topics/specification/characters/001-11-cashier.trace.md",
+      "before_sha256": "c2359b7ebeecd52edcd9c73e3949a4dafdfa1ba5ea975e02c2766e14441c5ea8",
+      "after_sha256": "ad150c035e56024bad7244887f87a495887ec993f9b1861458e50528bb5dcd8b"
+    },
+    {
+      "before": ".topics/roles/game/001-12-maintenance-desk.trace.md",
+      "after": ".topics/specification/characters/001-12-maintenance-desk.trace.md",
+      "before_sha256": "ea9f3e895ee863a5b9f6206428b8cb0da072bf9077e4e0e42acfceb3a95c98b7",
+      "after_sha256": "3e82a769ed5437aad3263274a1d3a51569f25ee6300abab3076b78a8c8db5c9b"
+    },
+    {
+      "before": ".topics/roles/game/001-13-maintenance-worker.trace.md",
+      "after": ".topics/specification/characters/001-13-maintenance-worker.trace.md",
+      "before_sha256": "189c1981bfb9530e84fa4f9565d990edeb2eea74d74156c898a78b7271ade6e8",
+      "after_sha256": "b987dcbfa644cb6f5480008f37a94d90d656e044cd689a5aac9819ca9fb2c75d"
+    },
+    {
+      "before": ".topics/roles/game/001-14-foreman.trace.md",
+      "after": ".topics/specification/characters/001-14-foreman.trace.md",
+      "before_sha256": "60a93c2732d6373a91532340171e883e1b218485bc7bab0bdd5982fbfa20aa4c",
+      "after_sha256": "740ca78233c62a54bd9614aab38378e9b32a9980cb5c915c506aae49ff256a1d"
+    },
+    {
+      "before": ".topics/roles/game/001-15-builder.trace.md",
+      "after": ".topics/specification/characters/001-15-builder.trace.md",
+      "before_sha256": "5ec4f45cfbc5980475328d2f6111dd59e9bf3e4be94d78292a28a1cbba7ccd6a",
+      "after_sha256": "2e17594c7dc8293920aa0196583698b0b00d1783a927c6006e8edb1dbef7acb7"
+    },
+    {
+      "before": ".topics/roles/game/001-16-guard.trace.md",
+      "after": ".topics/specification/characters/001-16-guard.trace.md",
+      "before_sha256": "a58e18c54b4eceef6597dfd832168008bec84fea69b32b8f02d5cb2e9e2f9303",
+      "after_sha256": "60ea5b45016d46a804c855b01816bca7a9219ea80e5e79a2e16481faceac33c9"
+    },
+    {
+      "before": ".topics/roles/game/001-17-bomb-disposal.trace.md",
+      "after": ".topics/specification/characters/001-17-bomb-disposal.trace.md",
+      "before_sha256": "2325ae6ec7b9f1ca80b86f7049a607c60b9a7fb630f121959c3eac09cc1f900e",
+      "after_sha256": "529bf8a7b065a209cddde03151fc02b3930fd2f1df2cf5ec701e876b5bed4284"
+    },
+    {
+      "before": ".topics/roles/game/001-18-housekeeper.trace.md",
+      "after": ".topics/specification/characters/001-18-housekeeper.trace.md",
+      "before_sha256": "f4b65703f74c4fc2d91713ca95a3f2227b2f3abbc09a1f35affa4ed707ebb486",
+      "after_sha256": "24c64a1f225d1dd85dfb9babb287416d8c57a16680b92a620474f6541def301e"
+    },
+    {
+      "before": ".topics/roles/game/001-19-hotel-guest.trace.md",
+      "after": ".topics/specification/characters/001-19-hotel-guest.trace.md",
+      "before_sha256": "da932491c3164ebf01508747c5059463d998720796c61d8c91d741fffd1af230",
+      "after_sha256": "de5790aaa7cd32ffa60a78b63bd754b7013a7b4386412fa0a664cfb7b86b4c07"
+    },
+    {
+      "before": ".topics/roles/game/001-2-tower-administrator.trace.md",
+      "after": ".topics/specification/characters/001-2-tower-administrator.trace.md",
+      "before_sha256": "fc2fda2abc0972c37b7172158e83a05d15676bd30ecd5c39d904fb6d0d6bbbc4",
+      "after_sha256": "d3f80ad9c854734f5c6ad83cdf7af5ae98f1b4f3e16d65ad443b14616cfd2b1e"
+    },
+    {
+      "before": ".topics/roles/game/001-20-vip.trace.md",
+      "after": ".topics/specification/characters/001-20-vip.trace.md",
+      "before_sha256": "91056b7e198b4c139e747bbc6de5b1a1a23d634a70e0167587cf858a29803c1d",
+      "after_sha256": "c293cbd38097dce891d01ddf535550bb0ed7ec0bd66fd212943c6b23367f2ca9"
+    },
+    {
+      "before": ".topics/roles/game/001-3-tower-member.trace.md",
+      "after": ".topics/specification/characters/001-3-tower-member.trace.md",
+      "before_sha256": "b75b283e962613f3088eb42beaa6b237c4dab9f3729f676de25565d18d98e006",
+      "after_sha256": "ac69d7c98e1103acda9b00ef0af6458c870afb03c66c2cd77f4ce1e043c0a2f1"
+    },
+    {
+      "before": ".topics/roles/game/001-4-nonmember-player.trace.md",
+      "after": ".topics/specification/characters/001-4-nonmember-player.trace.md",
+      "before_sha256": "9fa6d942016c63c02d4d4df402b769dec7dd9e9bddba314e8f5f3e396d8d4c3c",
+      "after_sha256": "a59fcdc1d22eadd89cab24ca493e591503006c91a643eb814505c479d5e6947d"
+    },
+    {
+      "before": ".topics/roles/game/001-5-resident.trace.md",
+      "after": ".topics/specification/characters/001-5-resident.trace.md",
+      "before_sha256": "87f2da63a735ccf728e8baccd35f845af68ab6e093c3b590e8194643382e1a89",
+      "after_sha256": "237f91b9f2b61439aa2e3bd5739817f1155f60f10cdfd92e796d35b8bafec90f"
+    },
+    {
+      "before": ".topics/roles/game/001-6-external-visitor.trace.md",
+      "after": ".topics/specification/characters/001-6-external-visitor.trace.md",
+      "before_sha256": "aee24794f4e2fa9983e4b1ce30858b3d4525a3db4b020bcbe664c96c4fc49f90",
+      "after_sha256": "2fa04a0e6dfeb926687416a07eb82562a5beda3486fbe0cce7da13bd1e7f83fb"
+    },
+    {
+      "before": ".topics/roles/game/001-7-applicant.trace.md",
+      "after": ".topics/specification/characters/001-7-applicant.trace.md",
+      "before_sha256": "7eda0e40a70b9f8bdbb832478a9f7f26ccd408f18390902dd40cebee22d39e61",
+      "after_sha256": "ffea4f278f6a995bdd78b09837df539f4afecbe7f055685dbe9530fd3e2d5d1a"
+    },
+    {
+      "before": ".topics/roles/game/001-8-business-manager.trace.md",
+      "after": ".topics/specification/characters/001-8-business-manager.trace.md",
+      "before_sha256": "58c348079fab8529ca2b373bc8cc3ed9ad58fdc1406f7fc96d21e63a5182dd26",
+      "after_sha256": "eb524f6b4f97b23911daa45abd4c8eb5d8f99832988f924a63ebfb83a434eccd"
+    },
+    {
+      "before": ".topics/roles/game/001-9-ordinary-employee.trace.md",
+      "after": ".topics/specification/characters/001-9-ordinary-employee.trace.md",
+      "before_sha256": "70dc636b79440c02ae055f53562a9a543bb1c33e1b9be444b8b932db72487f39",
+      "after_sha256": "54c0a1a6e7312f66cd54edac6ffaffa82608279ecc4d11d2acf1768e9e530917"
+    },
+    {
+      "before": ".topics/roles/game/001-game-roles.trace.md",
+      "after": ".topics/specification/characters/001-game-roles.trace.md",
+      "before_sha256": "3271b05c9bab3ecb772a643cb4b66e3ffd2fe31fce4367b278903754c51b61b8",
+      "after_sha256": "1aea0f00a73c575bbde0470a42e8b2f38f4a6e0edef5299412248bd51800277d"
+    }
+  ],
+  "reparented": {
+    "before": ".topics/roles/001-roles.trace.md",
+    "after": ".topics/001-sim-block-tower.project.trace.md",
+    "subject": ".topics/specification/characters/001-game-roles.trace.md"
+  },
+  "process_revisions": [
+    {
+      "path": ".topics/processes/tiinex-tooling-feedback/001-1-1-1-1-receive.transition.trace.md",
+      "before_sha256": "60db1658f7c834ecb54c0cca0d77b539f3a8c444ffd1887612cf40f99b230daa",
+      "after_sha256": "c2da70b86fa4a41f634d66892d2e8dc095daa3c99979e1f9c9785c4174ccafa8"
+    },
+    {
+      "path": ".topics/processes/tiinex-tooling-feedback/001-1-1-1-report.transition.trace.md",
+      "before_sha256": "46496acd481afde9602486e972a534d988e5f3572a885d38ce922cf0ae1c744a",
+      "after_sha256": "d988f40c379fafc7e02a5391a6b2450c3d89e775e8af133a8e8d1081fa6f3dd5"
+    }
+  ],
+  "predecessor_readme_sha256": "f0e7b7992ed79d752553001048e46601fe78daf3f35aa6358ba59cf6d1dab2c6",
+  "projection_findings": [],
+  "initial_lineage_guard": "LOCAL_LINEAGE_GUARD_PASS [SBT local migration profile] 303 self seals, 301 Parent relations, 2 roots, max depth 37, 2582 local links, no cycles; NOT semantic acceptance",
+  "limits": "Historical plain-text path mentions and raw receipts retained, relative artifact links rebased. Prior carrier remains immutable. No remote mutation."
+}

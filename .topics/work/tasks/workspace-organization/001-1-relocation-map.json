@@ -1,0 +1,2489 @@
+{
+  "scope": "Complete predecessor workspace to isolated local reorganization, no remote mutation. Original carrier recoverable independently.",
+  "predecessor_carrier": "sim-block-tower-004-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1.handoff-package.zip",
+  "predecessor_sha256": "f2aaf1dfbcb4a2020d4bef02ca232cf6bdf30a40c67f07855b6d1e925bda2725",
+  "predecessor_file_count": 2406,
+  "moved_paths": 260,
+  "old_top_level_directories": 22,
+  "new_top_level_directories": 5,
+  "projection": {
+    "materials": 270,
+    "moved": 255,
+    "referenceRewrites": 1235,
+    "parentIntegrityUpdates": 268,
+    "selfResealed": 269,
+    "byteChanged": 269
+  },
+  "reanchors": [
+    {
+      "old_path": ".topics/work/delivery-roadmap/001-m1-playable-foundation.milestone.trace.md",
+      "new_path": ".topics/work/plan/sim-block-tower/001-1-m1-playable-foundation.milestone.trace.md",
+      "old_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "new_parent": ".topics/work/plan/sim-block-tower/001-delivery-plan.trace.md"
+    },
+    {
+      "old_path": ".topics/work/delivery-roadmap/002-m2-chunk-independent-equivalence.milestone.trace.md",
+      "new_path": ".topics/work/plan/sim-block-tower/001-2-m2-chunk-independent-equivalence.milestone.trace.md",
+      "old_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "new_parent": ".topics/work/plan/sim-block-tower/001-delivery-plan.trace.md"
+    },
+    {
+      "old_path": ".topics/work/delivery-roadmap/003-m3-complete-gameplay.milestone.trace.md",
+      "new_path": ".topics/work/plan/sim-block-tower/001-3-m3-complete-gameplay.milestone.trace.md",
+      "old_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "new_parent": ".topics/work/plan/sim-block-tower/001-delivery-plan.trace.md"
+    },
+    {
+      "old_path": ".topics/work/delivery-roadmap/004-m4-release-robustness.milestone.trace.md",
+      "new_path": ".topics/work/plan/sim-block-tower/001-4-m4-release-robustness.milestone.trace.md",
+      "old_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "new_parent": ".topics/work/plan/sim-block-tower/001-delivery-plan.trace.md"
+    },
+    {
+      "old_path": ".topics/work/source-activation/001-source-activation.task.trace.md",
+      "new_path": ".topics/work/tasks/source-activation/001-source-activation.task.trace.md",
+      "old_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "new_parent": ".topics/work/plan/sim-block-tower/001-1-1-m1-1-runtime-physical-base.milestone.trace.md"
+    },
+    {
+      "old_path": ".topics/work/transport-stability/001-transport-stability.task.trace.md",
+      "new_path": ".topics/work/tasks/transport-stability/001-transport-stability.task.trace.md",
+      "old_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "new_parent": ".topics/work/plan/sim-block-tower/001-1-2-m1-2-loaded-mobility.milestone.trace.md"
+    }
+  ],
+  "affected_predecessor_files": [
+    {
+      "from": ".topics/.processes/001-forge-sigma-operator-evidence-process.trace.md",
+      "to": ".topics/processes/retired/operator-evidence-v1/001-forge-sigma-operator-evidence-process.trace.md",
+      "before_sha256": "8487caac0136ee978d03676bfcc0f13eefb8bf32fe8f92f2d588f7c446415043",
+      "after_sha256": "7c0d8be6bf69d7a3181bdc46e38018e1506ba5a622eee13fc828da4fc8069bf2",
+      "before_parent": ".topics/roles/001-3-role-retrospective.decision.trace.md",
+      "after_parent": ".topics/roles/001-3-role-retrospective.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/001-sim-block-tower.project.trace.md",
+      "to": ".topics/001-sim-block-tower.project.trace.md",
+      "before_sha256": "e92e680e2bdfabea0e874c00abdef804d6bf4a926b0ecb3d7bf91fd660736828",
+      "after_sha256": "edb80eab8224fc86c91ab093ec4340f38c704a7d5723d30d6390f9b63f7dbe98",
+      "before_parent": null,
+      "after_parent": null,
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-1-authority-and-liveness.decision.trace.md",
+      "to": ".topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md",
+      "before_sha256": "23639f83ffd7be5bcccea4bfd3ae885efc83fc3bbb2d67926f845cca85b39c20",
+      "after_sha256": "6e606dac06c7379cb8e0e814d24f403648ca6d0ad826115ba4ede066870937da",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-10-layering-and-ports.decision.trace.md",
+      "to": ".topics/specification/architecture/001-10-layering-and-ports.decision.trace.md",
+      "before_sha256": "14eb9fc70737fb0f805673e355e464cc4bbf719eabcfd65156da5678e8ecc2f7",
+      "after_sha256": "7a65ef4973c39a9070018d5d90f73e1b7ffa2beda67213658e658781ae317b23",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-11-command-event-identity.decision.trace.md",
+      "to": ".topics/specification/architecture/001-11-command-event-identity.decision.trace.md",
+      "before_sha256": "87b145de3e39861a62213bcbcb0018f5f7d03161f02a941656dcff79b109d744",
+      "after_sha256": "f5fb4187f282c82e0f73d062495624ee5cf675523806162fb93d017f146b9d47",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-12-budgeted-execution.decision.trace.md",
+      "to": ".topics/specification/architecture/001-12-budgeted-execution.decision.trace.md",
+      "before_sha256": "a41d9a136afa2c81ba4e7d516969a256b0813cecd941a546ebdd4722c5387198",
+      "after_sha256": "9011c5e119ded3c0e752732f9e47e11b6c153a4ba4b03d32fe8116db26ee261b",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-13-1-wait-for-cycles.decision.trace.md",
+      "to": ".topics/specification/architecture/001-13-1-wait-for-cycles.decision.trace.md",
+      "before_sha256": "d12e29e4f39994de6d4392710bd4998781f8782cdab1f6805609e6a5eda5e2db",
+      "after_sha256": "af64dc8b5a775060c30d4643183db4ec2f527b04ba256376ca4c9944faa6212b",
+      "before_parent": ".topics/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "after_parent": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "to": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "before_sha256": "563dfe43348d5df1f57d5ce67542312f62960604423ffa87102d16b84d2a68ae",
+      "after_sha256": "e9ae45357ec8f107646320fe376bcc14a79467ffe9f8b6827dcfd78d8fd188f1",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-2-1-semantic-ports.decision.trace.md",
+      "to": ".topics/specification/architecture/001-2-1-semantic-ports.decision.trace.md",
+      "before_sha256": "ecfcbb783eda791534a7eb413cf8aa93e0ff15302996ca58733a28325fe28d43",
+      "after_sha256": "83ea97bb427315a70cbed973b24356e550542bd4a65eed1511108390dfece5b7",
+      "before_parent": ".topics/architecture/001-2-domain-ownership.decision.trace.md",
+      "after_parent": ".topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-2-domain-ownership.decision.trace.md",
+      "to": ".topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "before_sha256": "66d280734b8e00bc85844823248d64d5952b16185a99cbfb20bfaefc7d415538",
+      "after_sha256": "07da42791dd4b47ce4c4c61166089bcecf978664364022b6986e9a89e009a135",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-3-physical-resources.decision.trace.md",
+      "to": ".topics/specification/architecture/001-3-physical-resources.decision.trace.md",
+      "before_sha256": "b3138f5eaf892ae4a41477213e4cd2e7d1d75aa661f1345cca61881ecd63fa9d",
+      "after_sha256": "e7ad1193c3bc3a6e8e59c93c3714aa62e76dd9811631e853d4e2b013d8e0763d",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-4-1-boundary-receipts.decision.trace.md",
+      "to": ".topics/specification/architecture/001-4-1-boundary-receipts.decision.trace.md",
+      "before_sha256": "bfc7fb82cbc8e3f9abd7625fc2205afcdf675b449e0c0371227e3a4e9de8423b",
+      "after_sha256": "b0cf1260939cd3103a93de21526426d78256a21bebea9f03d38cd8f701565c03",
+      "before_parent": ".topics/architecture/001-4-durable-operation.decision.trace.md",
+      "after_parent": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-4-durable-operation.decision.trace.md",
+      "to": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "before_sha256": "7de6a081d7df38d75a6a986727ca2792cd2372b0d41177d9a7a9cff807e9cf62",
+      "after_sha256": "c8d0592f33f731c602a075a739a216fa8a4d60a667ecf37797fb6b2fef1ee428",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-5-core-placement.decision.trace.md",
+      "to": ".topics/specification/architecture/001-5-core-placement.decision.trace.md",
+      "before_sha256": "bc7d2678acd0efbd44d9f0096c1117664a6e27559987fc0dfa44c80d5fea9635",
+      "after_sha256": "a2eb469bbf8d1dab291495de79341cdb0c8fac4e66b3b92940acbbfa3795b025",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-6-saga-scheduling.decision.trace.md",
+      "to": ".topics/specification/architecture/001-6-saga-scheduling.decision.trace.md",
+      "before_sha256": "847f21de38e0cad7b2373cb44da5edd5bbf797d896cf569c368569c123992dd3",
+      "after_sha256": "3781547f442a9e9de06a6459973f556f7097ba7e41310210e23c05f452ce34fe",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-7-clock-domains.decision.trace.md",
+      "to": ".topics/specification/architecture/001-7-clock-domains.decision.trace.md",
+      "before_sha256": "0da1ca6b0af2387d23adf9f6d872402d0f846becece2b7368bc2237d9772b773",
+      "after_sha256": "1a0dd80963ac2c9d461930b111fff2635dc5620a717e3d5c9fc9631424d53b9f",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "to": ".topics/specification/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "before_sha256": "60c3738d8ad043f4c9c55214eda0882c5fcca563e635f14f0ff42db64c2bc2b4",
+      "after_sha256": "cb150e58451d18a62e37667c85de589898a945001d49caa067c3922e937d0dfa",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-9-offscreen-certification.decision.trace.md",
+      "to": ".topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "before_sha256": "f7a8d56681c5743dd6c6d95f38310403ff5b38cc055ab95eaf95b1e9ce817d62",
+      "after_sha256": "fe57513375212cf3007aaa8150edd870ec9237a048ec9966d641fe0cbd663b17",
+      "before_parent": ".topics/architecture/001-architecture.trace.md",
+      "after_parent": ".topics/specification/architecture/001-architecture.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/architecture/001-architecture.trace.md",
+      "to": ".topics/specification/architecture/001-architecture.trace.md",
+      "before_sha256": "4064ae9222b878799de858ce94d910568a6de2427fc3ea4d059da9b90eed46d0",
+      "after_sha256": "028be7ebc256051d00bea8c7db8618671d1031053b0472e2f1e78a2f1bad73d9",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/construction/001-1-tower-geometry.decision.trace.md",
+      "to": ".topics/specification/construction/001-1-tower-geometry.decision.trace.md",
+      "before_sha256": "9f7ff348764ebece4d80638198ddc3bb18a4764f9d50e33864d81d3ccf7cfe4c",
+      "after_sha256": "740463eda128be2fc5f77c2b53fa730ef433b7e13d9abe71e02dc12b8a35343d",
+      "before_parent": ".topics/construction/001-construction.trace.md",
+      "after_parent": ".topics/specification/construction/001-construction.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/construction/001-2-design-tools.decision.trace.md",
+      "to": ".topics/specification/construction/001-2-design-tools.decision.trace.md",
+      "before_sha256": "611a703e5adf7515e008cf8960a7793d3bb16f8a18337d15638eda1d3a2e0f90",
+      "after_sha256": "7dc9b05b499af2e965dcc6a79833fbdc129d6d034f73950fd31baddb506a1225",
+      "before_parent": ".topics/construction/001-construction.trace.md",
+      "after_parent": ".topics/specification/construction/001-construction.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/construction/001-3-order-cell-ownership.decision.trace.md",
+      "to": ".topics/specification/construction/001-3-order-cell-ownership.decision.trace.md",
+      "before_sha256": "799652fec4ee14dc07f4b86b0f86bf7adc60fa0bc83fb176046c34d7bc969988",
+      "after_sha256": "2f7e64c753f07c9f70e14f00106d769fd69b9c5346a56a66edbafc71f3ec1e48",
+      "before_parent": ".topics/construction/001-construction.trace.md",
+      "after_parent": ".topics/specification/construction/001-construction.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/construction/001-4-crew-motion.decision.trace.md",
+      "to": ".topics/specification/construction/001-4-crew-motion.decision.trace.md",
+      "before_sha256": "a70891bf32632c0080d83958cd1c881e7496d174a1eec32e7e55fc20a2ee5f48",
+      "after_sha256": "84eb1eac737c4657349efcd37eb7e9b79653c793f7ca326dcc6a6df2ba2c986d",
+      "before_parent": ".topics/construction/001-construction.trace.md",
+      "after_parent": ".topics/specification/construction/001-construction.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/construction/001-5-1-support-lease-identity.decision.trace.md",
+      "to": ".topics/specification/construction/001-5-1-support-lease-identity.decision.trace.md",
+      "before_sha256": "39d1f823637012864208b977f668703388772a14708c202c86d295e6af768c9d",
+      "after_sha256": "1a3ac4a4cd8ced67e252a7ed806dd2a450cdfd209d7fc61bb9131ea1dbcd8ccc",
+      "before_parent": ".topics/construction/001-5-temporary-support.decision.trace.md",
+      "after_parent": ".topics/specification/construction/001-5-temporary-support.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/construction/001-5-temporary-support.decision.trace.md",
+      "to": ".topics/specification/construction/001-5-temporary-support.decision.trace.md",
+      "before_sha256": "a83d630dbcb4069d5c78797212c555c3b18e691f2534d77ccf1ca80fb191cd8b",
+      "after_sha256": "1f957db6eb1f4f753a735fd9509655f70020891d02a7f4cd780b8c81a1f5c9b2",
+      "before_parent": ".topics/construction/001-construction.trace.md",
+      "after_parent": ".topics/specification/construction/001-construction.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/construction/001-6-spatial-plan-composition.decision.trace.md",
+      "to": ".topics/specification/construction/001-6-spatial-plan-composition.decision.trace.md",
+      "before_sha256": "8be2911a82e0ae0d2ec055b94e3467e859a6b3824fdf7d8d8a94f61096038f27",
+      "after_sha256": "0e2408a9923de7ac43529a922d9037ce597f365b7abd7f1d88336f2edf6dcc95",
+      "before_parent": ".topics/construction/001-construction.trace.md",
+      "after_parent": ".topics/specification/construction/001-construction.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/construction/001-7-multi-crew-coordination.decision.trace.md",
+      "to": ".topics/specification/construction/001-7-multi-crew-coordination.decision.trace.md",
+      "before_sha256": "0e7b2f99fa99e060c4bab6a9bb80e93826e872f71e98e81993cf7e0227beb3be",
+      "after_sha256": "9c72ca4e3a47cdc3fc5e2fca96654393842612a07dffd01f3dd8bc930da0ecfe",
+      "before_parent": ".topics/construction/001-construction.trace.md",
+      "after_parent": ".topics/specification/construction/001-construction.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/construction/001-8-current-construction.evidence.trace.md",
+      "to": ".topics/specification/construction/001-8-current-construction.evidence.trace.md",
+      "before_sha256": "522377df83d152b20bd4a14a66a384755d836f8aed4b1e2c1ff18f7213d00283",
+      "after_sha256": "5633b792afa9bdda6fa7d5b4dd7c0cacbaa480f06637dad892476c115890ea11",
+      "before_parent": ".topics/construction/001-construction.trace.md",
+      "after_parent": ".topics/specification/construction/001-construction.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/construction/001-9-historical-scaffold.evidence.trace.md",
+      "to": ".topics/specification/construction/001-9-historical-scaffold.evidence.trace.md",
+      "before_sha256": "9fe3a2ef496e625fe1db259b73035a36a16eeac243d1f1749624f2aee23628de",
+      "after_sha256": "bbbb214d706a0a11fdfd8daebff66bcf366f08450f9aa7817d6c886c5f3190c4",
+      "before_parent": ".topics/construction/001-construction.trace.md",
+      "after_parent": ".topics/specification/construction/001-construction.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/construction/001-construction.trace.md",
+      "to": ".topics/specification/construction/001-construction.trace.md",
+      "before_sha256": "0aaca8feec22af40efaf57b6ad3c7ee337403fc9b95a4b80e3c0a96b4ebff59f",
+      "after_sha256": "d9b5602a642aa43be1fad811e9b2ce71528314e441c4d8f5878c8f0c6a1bc36a",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/decisions/001-project-lineage-structure.decision.trace.md",
+      "to": ".topics/specification/decisions/001-project-lineage-structure.decision.trace.md",
+      "before_sha256": "1d2c80e9769354accd5a08d42075375da44e91fb28646de49982617f1e89f0c8",
+      "after_sha256": "ed8bbb5e345ead997e4bf37ea1129bc4d960e07001dc971ace35cddfea74643f",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/economy/001-1-revenue-settlement.decision.trace.md",
+      "to": ".topics/specification/economy/001-1-revenue-settlement.decision.trace.md",
+      "before_sha256": "69565cbed86189154c541dbf63887aed0ba8a0baaac43d9d03803777305bf868",
+      "after_sha256": "29a9c956487b71c68e2825047dce523b2a99ed7f2624adeb42230ca3069e50e4",
+      "before_parent": ".topics/economy/001-economy.trace.md",
+      "after_parent": ".topics/specification/economy/001-economy.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/economy/001-2-manager-cash.decision.trace.md",
+      "to": ".topics/specification/economy/001-2-manager-cash.decision.trace.md",
+      "before_sha256": "ec8595b630296378257c2deef3715cfde755b976af16857b9378ce54a0944518",
+      "after_sha256": "245c9b8c5a28a0c8c739e86ae4dbe98d6d85c2203c1d1000b39e68b2d35eb14e",
+      "before_parent": ".topics/economy/001-economy.trace.md",
+      "after_parent": ".topics/specification/economy/001-economy.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/economy/001-3-1-transfer-reconciliation.decision.trace.md",
+      "to": ".topics/specification/economy/001-3-1-transfer-reconciliation.decision.trace.md",
+      "before_sha256": "0bcd56eba572e18f5eb216c9123de82c99a7a05e79e512fd918599ed07a6a27c",
+      "after_sha256": "a5e038c415e25b417dea5e83544932a1dd23249e41548e03acfcd55340f174e4",
+      "before_parent": ".topics/economy/001-3-currency-transfer.decision.trace.md",
+      "after_parent": ".topics/specification/economy/001-3-currency-transfer.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/economy/001-3-currency-transfer.decision.trace.md",
+      "to": ".topics/specification/economy/001-3-currency-transfer.decision.trace.md",
+      "before_sha256": "3abc8e19dad4658eee77da71aab29ead9aade0edcaff91bcebf8b77417d3d236",
+      "after_sha256": "34d5dd7eaa9a25bf9b1a88da92498600890209ac8b531ddefb6fddb0bce401a6",
+      "before_parent": ".topics/economy/001-economy.trace.md",
+      "after_parent": ".topics/specification/economy/001-economy.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/economy/001-4-treasury-rebind.decision.trace.md",
+      "to": ".topics/specification/economy/001-4-treasury-rebind.decision.trace.md",
+      "before_sha256": "02d3b18508dfdac320d35b114a0b7802cf0f27a691c7f752c711dd812ff4ca13",
+      "after_sha256": "622da16e8ab6566a1711b7e3d71769ebd3ccd24df0c16cc66709b1bdc7dd594f",
+      "before_parent": ".topics/economy/001-economy.trace.md",
+      "after_parent": ".topics/specification/economy/001-economy.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/economy/001-5-evaluation-noise.decision.trace.md",
+      "to": ".topics/specification/economy/001-5-evaluation-noise.decision.trace.md",
+      "before_sha256": "194ae40802f98a5413b3000ede7fde5145f78bb74097ca9cf49de3c08bdc6f98",
+      "after_sha256": "fa9c47fc67411fd88874a33dae5c0a6285c104d3483bf07f9e5bd3fbb2cfa081",
+      "before_parent": ".topics/economy/001-economy.trace.md",
+      "after_parent": ".topics/specification/economy/001-economy.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/economy/001-6-arrest-compensation.decision.trace.md",
+      "to": ".topics/specification/economy/001-6-arrest-compensation.decision.trace.md",
+      "before_sha256": "ef1990f4a7a82589223554b353692b5e4a47bc0b834a4c8125212eb376ec71b3",
+      "after_sha256": "094494831bfd254fbf18fb03c39e82b57c3ba4247a5c98909cdaf530a0ca89cb",
+      "before_parent": ".topics/economy/001-economy.trace.md",
+      "after_parent": ".topics/specification/economy/001-economy.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/economy/001-7-economic-balance.decision.trace.md",
+      "to": ".topics/specification/economy/001-7-economic-balance.decision.trace.md",
+      "before_sha256": "df5cf50060cb4aa9514842490cc7ff8c0f9e42607846bd27e0af8d89d2b9e3a1",
+      "after_sha256": "114222b32ee1afe8c877d7df479a14b0737da0665d414037d7004c5516dd0b97",
+      "before_parent": ".topics/economy/001-economy.trace.md",
+      "after_parent": ".topics/specification/economy/001-economy.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/economy/001-economy.trace.md",
+      "to": ".topics/specification/economy/001-economy.trace.md",
+      "before_sha256": "cfee59515b49838b62a3a70fff2d495bd57729a5a0cb7f9024a9ade3a0c76242",
+      "after_sha256": "9b41f80feef8bffc0086178420be7990a5e5b2abc88243c1c79f57a4310868d0",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-1-1-1-1-1-1-1-manual-client-and-selected-test.decision.trace.md",
+      "to": ".topics/specification/engineering/001-1-1-1-1-1-1-1-manual-client-and-selected-test.decision.trace.md",
+      "before_sha256": "2e45cd5c0edc35c2f1695e28ed7641f67de9989db7894db898295416d57e8820",
+      "after_sha256": "dcc831fdf31746d9e39e1157ac8646d662e71b6f53675148f5d7d8462da5836e",
+      "before_parent": ".topics/engineering/001-1-1-1-1-1-1-standard-gradle-home.decision.trace.md",
+      "after_parent": ".topics/specification/engineering/001-1-1-1-1-1-1-standard-gradle-home.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-1-1-1-1-1-1-standard-gradle-home.decision.trace.md",
+      "to": ".topics/specification/engineering/001-1-1-1-1-1-1-standard-gradle-home.decision.trace.md",
+      "before_sha256": "ec70b5629f237298fa7f2afecb7f44de31b88de2ba1f5299475af0e9f6ff9e27",
+      "after_sha256": "cf50d6ce54eb93dbadf8e2fb7544f31fbbf7c79e0beaaab18259da027023381d",
+      "before_parent": ".topics/engineering/001-1-1-1-1-1-retained-tool-cache.decision.trace.md",
+      "after_parent": ".topics/specification/engineering/001-1-1-1-1-1-retained-tool-cache.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-1-1-1-1-1-retained-tool-cache.decision.trace.md",
+      "to": ".topics/specification/engineering/001-1-1-1-1-1-retained-tool-cache.decision.trace.md",
+      "before_sha256": "47810182d0b062d5a1c7fb0c4d7e9554b2290a90cd2c6409bfd54a5e46071b6f",
+      "after_sha256": "aa9fe8105e8323b1319865448411d5054a263c4b1f2301da4657a13d059b4638",
+      "before_parent": ".topics/engineering/001-1-1-1-1-clean-and-focused-test.decision.trace.md",
+      "after_parent": ".topics/specification/engineering/001-1-1-1-1-clean-and-focused-test.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-1-1-1-1-clean-and-focused-test.decision.trace.md",
+      "to": ".topics/specification/engineering/001-1-1-1-1-clean-and-focused-test.decision.trace.md",
+      "before_sha256": "b1f1c17f6c527c45c5fc1fd835a0cd50474d721f99062029ad6a6422954f0bca",
+      "after_sha256": "07225aa70e10f20601c010e53991e63c39255d34b597758c1b06605bb2677034",
+      "before_parent": ".topics/engineering/001-1-1-1-client-test-workflow.decision.trace.md",
+      "after_parent": ".topics/specification/engineering/001-1-1-1-client-test-workflow.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-1-1-1-client-test-workflow.decision.trace.md",
+      "to": ".topics/specification/engineering/001-1-1-1-client-test-workflow.decision.trace.md",
+      "before_sha256": "76e74d27cc25b7cd1b4c10c51b88e299e6e5d157e56c85708082c1dc99da1f3b",
+      "after_sha256": "33623365e584e4af06a9c5cc804451853301fabdd97f43a160d0bf8ab5949b0e",
+      "before_parent": ".topics/engineering/001-1-1-operator-build-test-workflow.decision.trace.md",
+      "after_parent": ".topics/specification/engineering/001-1-1-operator-build-test-workflow.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-1-1-operator-build-test-workflow.decision.trace.md",
+      "to": ".topics/specification/engineering/001-1-1-operator-build-test-workflow.decision.trace.md",
+      "before_sha256": "e81dc5762fd0401aad3216199c6c2da8798f91a0c1dd314441bfe02c99b156ee",
+      "after_sha256": "f31c6430be9ed3cf63e48df9a34aacbfecbfffeb4572659807b5332167e84b0f",
+      "before_parent": ".topics/engineering/001-1-build-output-boundary.decision.trace.md",
+      "after_parent": ".topics/specification/engineering/001-1-build-output-boundary.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-1-build-output-boundary.decision.trace.md",
+      "to": ".topics/specification/engineering/001-1-build-output-boundary.decision.trace.md",
+      "before_sha256": "5895e457565d98ad6b28e7b480ffa863d3d1c4aea5ef83b3e640753e69605a7d",
+      "after_sha256": "1b92802c822f2254e92a85339cb52bf7ca514ee9ca899fee5d286a1df2bcee2f",
+      "before_parent": ".topics/engineering/001-engineering.trace.md",
+      "after_parent": ".topics/specification/engineering/001-engineering.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-2-1-1-progress-stop-and-estimate-control.decision.trace.md",
+      "to": ".topics/specification/engineering/001-2-1-1-progress-stop-and-estimate-control.decision.trace.md",
+      "before_sha256": "99e2607238c096f948191145b80e66e703cac154669d424ff6587105effb002e",
+      "after_sha256": "0fbbdaa235dea2d294bf44c7805a9edbbc4c39a4df79275846664775eec1b4ab",
+      "before_parent": ".topics/engineering/001-2-1-delivery-planning-discipline.decision.trace.md",
+      "after_parent": ".topics/specification/engineering/001-2-1-delivery-planning-discipline.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-2-1-delivery-planning-discipline.decision.trace.md",
+      "to": ".topics/specification/engineering/001-2-1-delivery-planning-discipline.decision.trace.md",
+      "before_sha256": "9ab26993a705e33916e955e9e07e30495bdc7e14be79e27e4e15747227279fc0",
+      "after_sha256": "fa933121c5a790b967ed108b503b8fb4e0bf66793fb46898de2017af3f6fa305",
+      "before_parent": ".topics/engineering/001-2-dependency-ordered-gates.decision.trace.md",
+      "after_parent": ".topics/specification/engineering/001-2-dependency-ordered-gates.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-2-dependency-ordered-gates.decision.trace.md",
+      "to": ".topics/specification/engineering/001-2-dependency-ordered-gates.decision.trace.md",
+      "before_sha256": "7223a8c252746c12bbcf095f504a5054e58f0758dac3496685092fbdad65c61e",
+      "after_sha256": "4b942d2394dbd5ff9cf1f1979e6ca4cb602f25cc39c18aa240de56e40d876324",
+      "before_parent": ".topics/engineering/001-engineering.trace.md",
+      "after_parent": ".topics/specification/engineering/001-engineering.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-3-1-frozen-foundation-replay.evidence.trace.md",
+      "to": ".topics/specification/engineering/001-3-1-frozen-foundation-replay.evidence.trace.md",
+      "before_sha256": "b5b5b96a190b77f97e58eaf93dff4050263ac46f85a9fd0e6f6ba53e8ca1ea8d",
+      "after_sha256": "7d1586ae4fbe6e08ce3b75b75906aee1ca77b2a0c600d2119477dbb7a94de22c",
+      "before_parent": ".topics/engineering/001-3-current-quality.evidence.trace.md",
+      "after_parent": ".topics/specification/engineering/001-3-current-quality.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-3-current-quality.evidence.trace.md",
+      "to": ".topics/specification/engineering/001-3-current-quality.evidence.trace.md",
+      "before_sha256": "84b9651c66e9ce932a38e2f6a6e16b07ba3ea610f48bad2376d4e935b4483e18",
+      "after_sha256": "0e0523452f38060fd2404ec62fca9b19719301d6b26763d7eff256488f6f934c",
+      "before_parent": ".topics/engineering/001-engineering.trace.md",
+      "after_parent": ".topics/specification/engineering/001-engineering.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-4-vertical-chain-fixture.decision.trace.md",
+      "to": ".topics/specification/engineering/001-4-vertical-chain-fixture.decision.trace.md",
+      "before_sha256": "6999ee9562913b9b64b395b310e601f354c54788750160f8515fe97b5bbc1c2f",
+      "after_sha256": "c8aa5d5deef4ae5dabfb1528bbb4eb8853a4ef56b41b378a406754557a6e2a43",
+      "before_parent": ".topics/engineering/001-engineering.trace.md",
+      "after_parent": ".topics/specification/engineering/001-engineering.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-5-reference-assets.decision.trace.md",
+      "to": ".topics/specification/engineering/001-5-reference-assets.decision.trace.md",
+      "before_sha256": "3f2f534941898d5186cbe9b3407de858d1747a2e10b4fceb4fa87a8489a03e29",
+      "after_sha256": "14dc1343d23f9902c59ee3009f274307943e595b0ebd499b3c4be772a7916272",
+      "before_parent": ".topics/engineering/001-engineering.trace.md",
+      "after_parent": ".topics/specification/engineering/001-engineering.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-6-native-build-and-carrier-incidents.evidence.trace.md",
+      "to": ".topics/specification/engineering/001-6-native-build-and-carrier-incidents.evidence.trace.md",
+      "before_sha256": "255c260d84bae436393b485cc2a881668a44676ab4ad854093baf09c9c57df64",
+      "after_sha256": "98c5d2edba86f840171bd0c4c4ba25672dc3f2ebddefc69b3ae474dd82ae720e",
+      "before_parent": ".topics/engineering/001-engineering.trace.md",
+      "after_parent": ".topics/specification/engineering/001-engineering.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-7-historical-reference-recovery.decision.trace.md",
+      "to": ".topics/specification/engineering/001-7-historical-reference-recovery.decision.trace.md",
+      "before_sha256": "8d823623a0e9af1cc054f3d959dba0478680232ef5eb70ddfab4a1f9cb2aaccf",
+      "after_sha256": "13d6dcf2ae333aa5702b18d1da049a0c9ebfe8f5b4084f7dee32cc1d9c0cabbb",
+      "before_parent": ".topics/engineering/001-engineering.trace.md",
+      "after_parent": ".topics/specification/engineering/001-engineering.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/engineering/001-engineering.trace.md",
+      "to": ".topics/specification/engineering/001-engineering.trace.md",
+      "before_sha256": "6b0b57a95773f14700aa8b777f6f596481c071e2480d10b589ba7961df4be8cd",
+      "after_sha256": "436f6f34085b5421b6a8c0612d618a8a304fb5d65ea00e67ff4cad781f0f8f88",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/gameplay/001-1-physical-tower-simulation.decision.trace.md",
+      "to": ".topics/specification/gameplay/001-1-physical-tower-simulation.decision.trace.md",
+      "before_sha256": "eec552bd227d223083c19f08a605521d657ff56b32a0ee7efdb8f821e8cb75f6",
+      "after_sha256": "0c461c5a12e9d9d936991a4e5c7084b29477a0c28dbd9abefdb4e810269a290a",
+      "before_parent": ".topics/gameplay/001-gameplay.trace.md",
+      "after_parent": ".topics/specification/gameplay/001-gameplay.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/gameplay/001-gameplay.trace.md",
+      "to": ".topics/specification/gameplay/001-gameplay.trace.md",
+      "before_sha256": "3b88ca7afcbc3236c7eb6005e51568c67485aa1916ded4fe8effd34e1fbfda45",
+      "after_sha256": "313bd0163512f63e63ab39c681bf834e60ce3e8015d20fd9a5ece31ee1b16dfb",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/multiplayer/001-1-membership.decision.trace.md",
+      "to": ".topics/specification/multiplayer/001-1-membership.decision.trace.md",
+      "before_sha256": "8683bc6c795ada268f4fa6ed76c90ea48ca803068efc7f504de980f7b2bfca2a",
+      "after_sha256": "a7cfdc6bc87a06fa8f5b1355df18c88d89ab947a4312edcef8d3af6bfb647847",
+      "before_parent": ".topics/multiplayer/001-multiplayer.trace.md",
+      "after_parent": ".topics/specification/multiplayer/001-multiplayer.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/multiplayer/001-2-server-rules.decision.trace.md",
+      "to": ".topics/specification/multiplayer/001-2-server-rules.decision.trace.md",
+      "before_sha256": "3470b1b3f4e5ede4ca1c0d9d423fe515488fad800dc4eeee48401b2c63803977",
+      "after_sha256": "17d883140af555bd390b264d835a7f59c2a24e287b9e27cd219d4a11b510ed7e",
+      "before_parent": ".topics/multiplayer/001-multiplayer.trace.md",
+      "after_parent": ".topics/specification/multiplayer/001-multiplayer.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/multiplayer/001-multiplayer.trace.md",
+      "to": ".topics/specification/multiplayer/001-multiplayer.trace.md",
+      "before_sha256": "5474aa95064305b0aea24fab5121f034f059e10cf52a226c08286fd0936e37c8",
+      "after_sha256": "8587c4a6f75896e881c6ced223253d5ccf77334b17fbd74123544d4429a54ccd",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/people/001-1-identity-and-employment.decision.trace.md",
+      "to": ".topics/specification/people/001-1-identity-and-employment.decision.trace.md",
+      "before_sha256": "4d63fbe27cb2ad049119185939d8f759ae232d6410da1da8c0dc1a05c238edd8",
+      "after_sha256": "d043119e2a933d90dd5d447a148d5e990ae3d509118d05a17e619a5fd4d226f6",
+      "before_parent": ".topics/people/001-people.trace.md",
+      "after_parent": ".topics/specification/people/001-people.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/people/001-2-daily-schedules.decision.trace.md",
+      "to": ".topics/specification/people/001-2-daily-schedules.decision.trace.md",
+      "before_sha256": "0506a465cc17eeae9f8a35ce5462a530c46e805a54ba3569382bf9538f1eda9c",
+      "after_sha256": "c58e6254bb9b07be1c2f174a93505aa7df35e5734caf6634714a435aaf23105f",
+      "before_parent": ".topics/people/001-people.trace.md",
+      "after_parent": ".topics/specification/people/001-people.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/people/001-3-service-queues.decision.trace.md",
+      "to": ".topics/specification/people/001-3-service-queues.decision.trace.md",
+      "before_sha256": "811c4dea0ddaa3bd5deada9e00e12e33287953ea5b9c96bff48000dec52521ee",
+      "after_sha256": "493b55b5cadb63fb078893349d32d15c13faa234b66ecf21bef5c7146fd00ff4",
+      "before_parent": ".topics/people/001-people.trace.md",
+      "after_parent": ".topics/specification/people/001-people.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/people/001-4-1-route-and-service-handoff.decision.trace.md",
+      "to": ".topics/specification/people/001-4-1-route-and-service-handoff.decision.trace.md",
+      "before_sha256": "1f4b1a88f60676741d6ff0024aceac32da7e489ac86eb0112fe706d5606a8e9b",
+      "after_sha256": "56edd2c8ed8d9e0a7ad845f59e90465211ca33f008f52fc155438d5c3aa61fd2",
+      "before_parent": ".topics/people/001-4-body-and-movement.decision.trace.md",
+      "after_parent": ".topics/specification/people/001-4-body-and-movement.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/people/001-4-2-historical-route-authority.evidence.trace.md",
+      "to": ".topics/specification/people/001-4-2-historical-route-authority.evidence.trace.md",
+      "before_sha256": "cf75e83436a434d1b088e3ef50cf9357c994ff68a96b12c848bbd2dd206b50cc",
+      "after_sha256": "33dcca61ec2c7161f7433217af070f62605c64ea65625d99f3b771df16cbb324",
+      "before_parent": ".topics/people/001-4-body-and-movement.decision.trace.md",
+      "after_parent": ".topics/specification/people/001-4-body-and-movement.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/people/001-4-body-and-movement.decision.trace.md",
+      "to": ".topics/specification/people/001-4-body-and-movement.decision.trace.md",
+      "before_sha256": "60c9b6c8c39e9ccd0cae2270b96721146182ca76232524ccf24978b495c7d250",
+      "after_sha256": "b47af2c4a2956ccea253a7c4b21a2c1302842a36ae25f034e94455d7a67994ea",
+      "before_parent": ".topics/people/001-people.trace.md",
+      "after_parent": ".topics/specification/people/001-people.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/people/001-people.trace.md",
+      "to": ".topics/specification/people/001-people.trace.md",
+      "before_sha256": "5a7c75445f9d256aad43aa79f4d6da4975b96c5e8605f5ad91fe930a849ec014",
+      "after_sha256": "3396e5002f16e12b80d3865202010b1e5d74b367805cec86d9f990eaac9068f0",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/processes/operator-evidence/001-1-1-1-1-1-disposition.transition.trace.md",
+      "to": ".topics/processes/operator-evidence/001-1-1-1-1-1-disposition.transition.trace.md",
+      "before_sha256": "97eef76fccace1622df5cd97f233cecd7f4e315b83012078abd62dcbfda93c40",
+      "after_sha256": "73619004092e21255d09cd2560b1296fbf7be49fe8d89f27103072b0c2fe0648",
+      "before_parent": ".topics/processes/operator-evidence/001-1-1-1-1-audit.transition.trace.md",
+      "after_parent": ".topics/processes/operator-evidence/001-1-1-1-1-audit.transition.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/processes/operator-evidence/001-1-1-1-1-audit.transition.trace.md",
+      "to": ".topics/processes/operator-evidence/001-1-1-1-1-audit.transition.trace.md",
+      "before_sha256": "605e39ac37bb21f93cb17a17b407220fe023d31de6afb29ce8c339704de0945e",
+      "after_sha256": "4d8dd724b0437347cbe54930a1b1eb34eaec5bfa04ed338de3b175a5316cc063",
+      "before_parent": ".topics/processes/operator-evidence/001-1-1-1-execute.transition.trace.md",
+      "after_parent": ".topics/processes/operator-evidence/001-1-1-1-execute.transition.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/processes/operator-evidence/001-1-1-1-execute.transition.trace.md",
+      "to": ".topics/processes/operator-evidence/001-1-1-1-execute.transition.trace.md",
+      "before_sha256": "4b31440e89cfdb6dc18f90a7ce8f9fffbfd8313f5741335e9146d163585dc8af",
+      "after_sha256": "40be01f591bc8fcd4bb9ec3212974d0f528eaf25b20572c0091c785474b86f19",
+      "before_parent": ".topics/processes/operator-evidence/001-1-1-transfer.transition.trace.md",
+      "after_parent": ".topics/processes/operator-evidence/001-1-1-transfer.transition.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/processes/operator-evidence/001-1-1-transfer.transition.trace.md",
+      "to": ".topics/processes/operator-evidence/001-1-1-transfer.transition.trace.md",
+      "before_sha256": "6394c99340b550d45df5dfc031acc342ea21af63f3a47cc43758dad84e1cea65",
+      "after_sha256": "eebd5c0a12ca85728bcd3cb34229be3ce5e99da0d6ea775a8689ee09cca0d07a",
+      "before_parent": ".topics/processes/operator-evidence/001-1-prepare.transition.trace.md",
+      "after_parent": ".topics/processes/operator-evidence/001-1-prepare.transition.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/processes/operator-evidence/001-1-prepare.transition.trace.md",
+      "to": ".topics/processes/operator-evidence/001-1-prepare.transition.trace.md",
+      "before_sha256": "aac507afbfb745369646b171d03cc6fe5a9b04baec2d75b81f37686b3019ccb9",
+      "after_sha256": "56ff63bdb996f092a3d3413707c305cfa382a83b1bc60e398788224b091ce058",
+      "before_parent": ".topics/processes/operator-evidence/001-operator-evidence-process.trace.md",
+      "after_parent": ".topics/processes/operator-evidence/001-operator-evidence-process.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/processes/operator-evidence/001-operator-evidence-process.trace.md",
+      "to": ".topics/processes/operator-evidence/001-operator-evidence-process.trace.md",
+      "before_sha256": "86319eb33e436954c1aa213be17883f46ac4848998e2ccf30d8dc219345703c7",
+      "after_sha256": "96384c491f29c816c184f77fcd00a20c496b231a8c6c152beadfa789b6012bc9",
+      "before_parent": ".topics/work/operator-workflow/001-operator-workflow-correction.task.trace.md",
+      "after_parent": ".topics/work/tasks/operator-workflow/001-operator-workflow-correction.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/progression/001-1-1-vip-visit.decision.trace.md",
+      "to": ".topics/specification/progression/001-1-1-vip-visit.decision.trace.md",
+      "before_sha256": "1f83ffbf76fca007c821d61d3907b9c029c5319119a3cfd8bd1b1d4cd4fdae91",
+      "after_sha256": "ef8907553029c40df6a843918d430e41118861a6da2ecad105ccb64431448e16",
+      "before_parent": ".topics/progression/001-1-prestige.decision.trace.md",
+      "after_parent": ".topics/specification/progression/001-1-prestige.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/progression/001-1-2-star-reference.evidence.trace.md",
+      "to": ".topics/specification/progression/001-1-2-star-reference.evidence.trace.md",
+      "before_sha256": "0035742649ce37c1ae0ff4d8ba091e51b18b0d8086a55a27508c2237c2db7894",
+      "after_sha256": "b5d2ae7b4564be97831957aba63576ad09f4dd9c710610a8a4358a53ec683169",
+      "before_parent": ".topics/progression/001-1-prestige.decision.trace.md",
+      "after_parent": ".topics/specification/progression/001-1-prestige.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/progression/001-1-prestige.decision.trace.md",
+      "to": ".topics/specification/progression/001-1-prestige.decision.trace.md",
+      "before_sha256": "321f31521f8ee2f714ffd9516c126e6f910b06e218412dcf898add614119210d",
+      "after_sha256": "456322569fdc6e117d4911a6e1600a74d828f77b09e5da696a9a2d55c9665486",
+      "before_parent": ".topics/progression/001-progression.trace.md",
+      "after_parent": ".topics/specification/progression/001-progression.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/progression/001-progression.trace.md",
+      "to": ".topics/specification/progression/001-progression.trace.md",
+      "before_sha256": "a53b3c922d631a2208b6dd82ca7c2e8773394c6df760a638c192d17b71c8b6d6",
+      "after_sha256": "1740de1c047fe5b2a6a2a0b492b0b0c08389d7f28d9f1cd14f98a8bfe284e981",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/reception/001-1-stations.decision.trace.md",
+      "to": ".topics/specification/reception/001-1-stations.decision.trace.md",
+      "before_sha256": "06bef64b8018520b37c8eff772f31bb1eafca15d02be72ed2012747e9a2b1360",
+      "after_sha256": "282e3e2bf85fc823ca8fc649c1cf36231c7c36931dd47fe222a51da4a26cab83",
+      "before_parent": ".topics/reception/001-reception.trace.md",
+      "after_parent": ".topics/specification/reception/001-reception.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/reception/001-2-lobby-guard.decision.trace.md",
+      "to": ".topics/specification/reception/001-2-lobby-guard.decision.trace.md",
+      "before_sha256": "a061a320a258b95b1fca7224eebb20f5ed8288417635178a365690a57126a611",
+      "after_sha256": "57db97ae3b8b945919de2fae5b2180aa82389ab7783234fcc84d9a1f4f273b3d",
+      "before_parent": ".topics/reception/001-reception.trace.md",
+      "after_parent": ".topics/specification/reception/001-reception.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/reception/001-3-telephone-exchange.decision.trace.md",
+      "to": ".topics/specification/reception/001-3-telephone-exchange.decision.trace.md",
+      "before_sha256": "1568d647e24a88db087158b0df6ea74dbedc981d0ba6ceedcb47486285e7c1c4",
+      "after_sha256": "27915130905331f9bf67b8cd65360b4a382a5ec6d1a92b126301ac10ce9bd834",
+      "before_parent": ".topics/reception/001-reception.trace.md",
+      "after_parent": ".topics/specification/reception/001-reception.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/reception/001-4-key-interaction.decision.trace.md",
+      "to": ".topics/specification/reception/001-4-key-interaction.decision.trace.md",
+      "before_sha256": "7826e7346b6c8b523772a7de5807196e9d1f353cbcbad76569480ada45ff46e8",
+      "after_sha256": "77697ac15ed3bfb934b01695c1a74681c8d57142c39385f13a6d326060786746",
+      "before_parent": ".topics/reception/001-reception.trace.md",
+      "after_parent": ".topics/specification/reception/001-reception.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/reception/001-5-cashier-maintenance.decision.trace.md",
+      "to": ".topics/specification/reception/001-5-cashier-maintenance.decision.trace.md",
+      "before_sha256": "cab05ac66fbf40f0d7856b38f626ec8167a8d11e7ff14c75b215cc49624df34c",
+      "after_sha256": "7b5a41f7884be8a221720a952494a0a7aedff89169a48852633b58eff78de50d",
+      "before_parent": ".topics/reception/001-reception.trace.md",
+      "after_parent": ".topics/specification/reception/001-reception.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/reception/001-6-alert-controls.decision.trace.md",
+      "to": ".topics/specification/reception/001-6-alert-controls.decision.trace.md",
+      "before_sha256": "3a8845d3394e5bd9d9c5259e906e0643927649503038935ae58f28a32818eb0b",
+      "after_sha256": "8df8a54ade637dc1d24446f9fed3457480b8dddf759d6d4c8f9399dafa954828",
+      "before_parent": ".topics/reception/001-reception.trace.md",
+      "after_parent": ".topics/specification/reception/001-reception.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/reception/001-7-merchant-adapter.decision.trace.md",
+      "to": ".topics/specification/reception/001-7-merchant-adapter.decision.trace.md",
+      "before_sha256": "735d1c73dd3d8c49e4abbd6ea5e0c57271cc470fe69f765073fe71e5ceb1357c",
+      "after_sha256": "fb021dad49c6ce1d50bbebe4a488bc4e3dd41bbf3ebef548cc5bb731a972d437",
+      "before_parent": ".topics/reception/001-reception.trace.md",
+      "after_parent": ".topics/specification/reception/001-reception.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/reception/001-8-current-key-custody.evidence.trace.md",
+      "to": ".topics/specification/reception/001-8-current-key-custody.evidence.trace.md",
+      "before_sha256": "f6e8c304dc102c3e4d42fe23c2d3811fca254143715216977b3aaba561bf6ea7",
+      "after_sha256": "e7bf5386063f437ded15138f87160903ab95e714dcf7b340e84df3eba089c55f",
+      "before_parent": ".topics/reception/001-reception.trace.md",
+      "after_parent": ".topics/specification/reception/001-reception.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/reception/001-9-historical-reception-build.evidence.trace.md",
+      "to": ".topics/specification/reception/001-9-historical-reception-build.evidence.trace.md",
+      "before_sha256": "286066de6316f29b5a4a8f15a1abcb5a9ac1369206fdde6c20251a1741f088df",
+      "after_sha256": "da96625dc8cb50d629eef4df752116aaa6038e003317e173cb88624cccfbe39a",
+      "before_parent": ".topics/reception/001-reception.trace.md",
+      "after_parent": ".topics/specification/reception/001-reception.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/reception/001-reception.trace.md",
+      "to": ".topics/specification/reception/001-reception.trace.md",
+      "before_sha256": "723ac4e67499e28fd6b2b390013b473611beebef61eaae77becb3e2abcbebed0",
+      "after_sha256": "6b470255e11a22e62e465d41b7b2507250fd42fbe686db0b201c3d056af02980",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/roles/001-1-sigma.role.trace.md",
+      "to": ".topics/roles/001-1-sigma.role.trace.md",
+      "before_sha256": "79514f5e71e7d602aaa3bca0a997d6a6f89ccb85fb1002c6b167f6d4983e844d",
+      "after_sha256": "dfecb6a66995a9bc3665c9175390e6039057ffc5dc56dc5f640ab066b6b70741",
+      "before_parent": ".topics/roles/001-roles.trace.md",
+      "after_parent": ".topics/roles/001-roles.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/roles/001-2-forge.role.trace.md",
+      "to": ".topics/roles/001-2-forge.role.trace.md",
+      "before_sha256": "8f2a410197dc4fe98a13858bd228b1af1382e9ef3536af2ec2a9ffd028d282be",
+      "after_sha256": "c4ef3fcf5501e61698d0bbcb9ab9475fafc6251f950ac6496bb0f865d2204faa",
+      "before_parent": ".topics/roles/001-roles.trace.md",
+      "after_parent": ".topics/roles/001-roles.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/roles/001-3-role-retrospective.decision.trace.md",
+      "to": ".topics/roles/001-3-role-retrospective.decision.trace.md",
+      "before_sha256": "05411c798b27654625641e8bd18e3f1085071ea59a555770d894977cc8f5939c",
+      "after_sha256": "7268e55362a8c9e9ac6c3990464ce615a1461a3b4ad9ed9fc160f189122c5e90",
+      "before_parent": ".topics/roles/001-roles.trace.md",
+      "after_parent": ".topics/roles/001-roles.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/roles/001-roles.trace.md",
+      "to": ".topics/roles/001-roles.trace.md",
+      "before_sha256": "c3f205cd1e066102cc746a52c57b298bb0209c798adfa7c5c554f0704a5f5efa",
+      "after_sha256": "701302e3ba2ad787db164a71279abd7b2073bf646f59c581a172f80f6fcd2cbb",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/rooms/001-1-function-design.decision.trace.md",
+      "to": ".topics/specification/rooms/001-1-function-design.decision.trace.md",
+      "before_sha256": "507e6ff781f4246cb9a9d7a7824f6042e188e13f5154320cc988c5b3e06e4946",
+      "after_sha256": "ec968a80bfeabd0ea38a64ebdbbc85b46cadb2c8ad1c5400f6c077625477c43c",
+      "before_parent": ".topics/rooms/001-rooms.trace.md",
+      "after_parent": ".topics/specification/rooms/001-rooms.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/rooms/001-2-disable-edit.decision.trace.md",
+      "to": ".topics/specification/rooms/001-2-disable-edit.decision.trace.md",
+      "before_sha256": "47ed310669f4466f4c15ce9dfda32386df0437ad7b036c8d4f0174e8f9808275",
+      "after_sha256": "4a6b303c8ce087689bd7a4d074fa8c7cecf685447e55e8e4c23d422ff2785bb5",
+      "before_parent": ".topics/rooms/001-rooms.trace.md",
+      "after_parent": ".topics/specification/rooms/001-rooms.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/rooms/001-3-tenure-relocation.decision.trace.md",
+      "to": ".topics/specification/rooms/001-3-tenure-relocation.decision.trace.md",
+      "before_sha256": "f48f4442dd47ecc0d84bd43c8607f1278ea6f335a619ebc40af3749787d4f03a",
+      "after_sha256": "9ebffe8dd25e4915e3f178cb89637055e35eaaeb47b388e331c90114385beafa",
+      "before_parent": ".topics/rooms/001-rooms.trace.md",
+      "after_parent": ".topics/specification/rooms/001-rooms.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/rooms/001-4-room-definition.decision.trace.md",
+      "to": ".topics/specification/rooms/001-4-room-definition.decision.trace.md",
+      "before_sha256": "bf3bfbbb832063945df639fed39b22a0b417e14ffed207a6498faa94062cd060",
+      "after_sha256": "bff49a1b1b6427b3bf49589ee3432c955785edd1bbf31967257ad513011451df",
+      "before_parent": ".topics/rooms/001-rooms.trace.md",
+      "after_parent": ".topics/specification/rooms/001-rooms.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/rooms/001-5-commissioning-readback.decision.trace.md",
+      "to": ".topics/specification/rooms/001-5-commissioning-readback.decision.trace.md",
+      "before_sha256": "61c3357a9c6240950cb58e6e786e37e986906e544e33e1bf16c4ecf0ab6a6751",
+      "after_sha256": "468b4b515999242d583e48cb8fa6d22d418467da63863b97598b3f2f7ee85734",
+      "before_parent": ".topics/rooms/001-rooms.trace.md",
+      "after_parent": ".topics/specification/rooms/001-rooms.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/rooms/001-6-current-service-implementation.evidence.trace.md",
+      "to": ".topics/specification/rooms/001-6-current-service-implementation.evidence.trace.md",
+      "before_sha256": "21f652aaa6b52aabafdfd5554950fa9712fb113f6eed2c4c24e515c5eb435e81",
+      "after_sha256": "1f0070aeb1fe8a3f4dcec24c69e7d5aca9fab6d2521b70af63a6c4015e4ee816",
+      "before_parent": ".topics/rooms/001-rooms.trace.md",
+      "after_parent": ".topics/specification/rooms/001-rooms.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/rooms/001-7-commercial-visit-profiles.decision.trace.md",
+      "to": ".topics/specification/rooms/001-7-commercial-visit-profiles.decision.trace.md",
+      "before_sha256": "0cac2b685bc5351b93db310367defadc991ae94f3b9123a3e3d233876a5c159a",
+      "after_sha256": "ed135e8eb1d908028bda09e519376e16c1188b4db275307435ed90ec882ec622",
+      "before_parent": ".topics/rooms/001-rooms.trace.md",
+      "after_parent": ".topics/specification/rooms/001-rooms.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/rooms/001-rooms.trace.md",
+      "to": ".topics/specification/rooms/001-rooms.trace.md",
+      "before_sha256": "b05b7434e0073e9a9aa5ba4692f56cdb9f55225e4b26530af0595832c170b6ed",
+      "after_sha256": "876244d399eb32ee6cc3fe176c60ba4d710bacc9d4bbb7a6d83e8e4b25fd3e1a",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/security/001-1-guard-facilities.decision.trace.md",
+      "to": ".topics/specification/security/001-1-guard-facilities.decision.trace.md",
+      "before_sha256": "77c514fdf0f55562359d2ed4e0b5792d9d0e3e1021bb89b2ddf28d78124bcaa4",
+      "after_sha256": "75a3f60e782974a97d767e7b4a671cd2a004f2eee440baf9f2ffbdcaa368f659",
+      "before_parent": ".topics/security/001-security.trace.md",
+      "after_parent": ".topics/specification/security/001-security.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/security/001-2-incident-observation.decision.trace.md",
+      "to": ".topics/specification/security/001-2-incident-observation.decision.trace.md",
+      "before_sha256": "131c819c20cf3cba029f34c6abd69d0d33f4696c9aae689a14aa9521cc35bc62",
+      "after_sha256": "e1f471cd82bc8293efd73b6e698c90a9855d4b5ce81781ee9a6951e1a69d71fa",
+      "before_parent": ".topics/security/001-security.trace.md",
+      "after_parent": ".topics/specification/security/001-security.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/security/001-3-arrest-release.decision.trace.md",
+      "to": ".topics/specification/security/001-3-arrest-release.decision.trace.md",
+      "before_sha256": "1bf51f3866c3b25ff551c8ae43ba6087b015b7693347799da1981f760163f0ee",
+      "after_sha256": "70f133bc613a1e0e67fa3d13c7e8bd00e412edcbfff34427a89e17daf9c373e6",
+      "before_parent": ".topics/security/001-security.trace.md",
+      "after_parent": ".topics/specification/security/001-security.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/security/001-4-pursuit-handoff.decision.trace.md",
+      "to": ".topics/specification/security/001-4-pursuit-handoff.decision.trace.md",
+      "before_sha256": "e1ef7dff74ffae592e21aaeabe28a70173c1929a61a08b6c6165e89a6eab5f96",
+      "after_sha256": "d24f0ff7e8f446068b9341c69ebcc66fb698c79df7a920e9e34d1408a7927226",
+      "before_parent": ".topics/security/001-security.trace.md",
+      "after_parent": ".topics/specification/security/001-security.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/security/001-5-response-evacuation.decision.trace.md",
+      "to": ".topics/specification/security/001-5-response-evacuation.decision.trace.md",
+      "before_sha256": "e1d72e62f9fc9884cb9c852434ab614b24fb49f97326f0747a6ad13583ddd082",
+      "after_sha256": "a19973361eeffd896a6579a544f8c9d4d97c986cee301b12c6fb097f141c0db6",
+      "before_parent": ".topics/security/001-security.trace.md",
+      "after_parent": ".topics/specification/security/001-security.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/security/001-security.trace.md",
+      "to": ".topics/specification/security/001-security.trace.md",
+      "before_sha256": "90df1066346a738c6ad88c94ec3fbcd0d55843f974dc6e1b810fab3e20075379",
+      "after_sha256": "8eb0162215e4d587c1ee289039da69a6e261b3eeeac00f57f1de9f1414d7250f",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/services/001-1-maintenance.decision.trace.md",
+      "to": ".topics/specification/services/001-1-maintenance.decision.trace.md",
+      "before_sha256": "cc06abe1c3a7b53fb757d513f631f41277e25beebbed5bfbbe15494dc5f55769",
+      "after_sha256": "c3f9be2f393d7a033a5b4bb02d203954d4378dec6a3bce6d1f24d28a4a18f880",
+      "before_parent": ".topics/services/001-services.trace.md",
+      "after_parent": ".topics/specification/services/001-services.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/services/001-2-waste.decision.trace.md",
+      "to": ".topics/specification/services/001-2-waste.decision.trace.md",
+      "before_sha256": "fa27fe1b3175a6de976e080f1ed646722c77b9b69074d3105ec2c61c55d64515",
+      "after_sha256": "b38820e74f99ec1fff138304dbccd269509d929253a645ccdc43f47c61da0e9a",
+      "before_parent": ".topics/services/001-services.trace.md",
+      "after_parent": ".topics/specification/services/001-services.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/services/001-3-hotel-housekeeping.decision.trace.md",
+      "to": ".topics/specification/services/001-3-hotel-housekeeping.decision.trace.md",
+      "before_sha256": "ee2e338abda50802e385c5a3cc2d49dc10c8956d2be02dc537f1cac6709d98c5",
+      "after_sha256": "15c67f9da9af66e28d06e551d9470c870a07db6c50a2f09020d0b7ebf759b19b",
+      "before_parent": ".topics/services/001-services.trace.md",
+      "after_parent": ".topics/specification/services/001-services.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/services/001-4-arrival-facilities.decision.trace.md",
+      "to": ".topics/specification/services/001-4-arrival-facilities.decision.trace.md",
+      "before_sha256": "67520b0319ba4a8961a7d15ccaf0c13f656feece70c9fcf4beb2c537de374e59",
+      "after_sha256": "648f2dbf335a89b60e8344a38bc6c04e13241d27feab4e22106643ba7dffbdf3",
+      "before_parent": ".topics/services/001-services.trace.md",
+      "after_parent": ".topics/specification/services/001-services.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/services/001-5-scheduled-events.decision.trace.md",
+      "to": ".topics/specification/services/001-5-scheduled-events.decision.trace.md",
+      "before_sha256": "2b247d1c8f5a175f0c343096a5368facfa907b83f6f340b455c3b8677e0b9741",
+      "after_sha256": "79bf7b2739e409c3afa5fede78d6f59e50595c88ed7dc139e274ce9172fd8f48",
+      "before_parent": ".topics/services/001-services.trace.md",
+      "after_parent": ".topics/specification/services/001-services.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/services/001-services.trace.md",
+      "to": ".topics/specification/services/001-services.trace.md",
+      "before_sha256": "70f01d280bc4a62fd610fab38b64620a634a175a6f72569c31418c923f9c24c5",
+      "after_sha256": "5e51698dd62171ac3903e1906a21f49dc8109c413ed93e4eae3e04e025d06cb3",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/time/001-1-shared-calendar.decision.trace.md",
+      "to": ".topics/specification/time/001-1-shared-calendar.decision.trace.md",
+      "before_sha256": "2e25d25543d9d6e55141aa59850549a4d7a33631c8f5f4feb9ab112917705021",
+      "after_sha256": "650e32d7c2261fc8cab8e34a1834424c79940e1cee18ccad0f4bf7ee1c055ff2",
+      "before_parent": ".topics/time/001-time.trace.md",
+      "after_parent": ".topics/specification/time/001-time.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/time/001-2-1-fast-forward-eligibility.condition.trace.md",
+      "to": ".topics/specification/time/001-2-1-fast-forward-eligibility.condition.trace.md",
+      "before_sha256": "c41e9ce0daff588c88eeaa4ae351148bcb9d86269671971e83eba765b363eccf",
+      "after_sha256": "190b58c5c9fb32aab18c954e47a7a5753c0381b7ea1c779c8b713210d5ab5891",
+      "before_parent": ".topics/time/001-2-controlled-fast-forward.decision.trace.md",
+      "after_parent": ".topics/specification/time/001-2-controlled-fast-forward.decision.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/time/001-2-controlled-fast-forward.decision.trace.md",
+      "to": ".topics/specification/time/001-2-controlled-fast-forward.decision.trace.md",
+      "before_sha256": "1ce37743fa7afeeec2b52660e0b4caa92de7fec772772e319d09f060124d4d5f",
+      "after_sha256": "21f1f0e80f1cc01165d5015192c302dc958ee3d70919e5d25e9d2edd09def4c6",
+      "before_parent": ".topics/time/001-time.trace.md",
+      "after_parent": ".topics/specification/time/001-time.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/time/001-time.trace.md",
+      "to": ".topics/specification/time/001-time.trace.md",
+      "before_sha256": "46c51ea0a0771498af00b8ddf653a60d8b6c241edd796a2e500001486a66f355",
+      "after_sha256": "77a1a8a27196feed2e24812d61f0870603512bc333bab67c8f6b9e60c2ddc67c",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/tower/001-1-admin-tool.decision.trace.md",
+      "to": ".topics/specification/tower/001-1-admin-tool.decision.trace.md",
+      "before_sha256": "fe833997ade78bf8b090662d17ea28d002b887fdbbcfa465b99656ad5a57df67",
+      "after_sha256": "2dab4bdd80416472c134d7c2c58be84535561b50c91242e02db824467a6d3646",
+      "before_parent": ".topics/tower/001-tower.trace.md",
+      "after_parent": ".topics/specification/tower/001-tower.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/tower/001-2-provisional-placement.decision.trace.md",
+      "to": ".topics/specification/tower/001-2-provisional-placement.decision.trace.md",
+      "before_sha256": "31190a8d84c672e4b8530bca9a93244fa384c63cbfca57cb411f0704cc58d43a",
+      "after_sha256": "bbc5a768336b01eb795b6bf68a3b66436d8e0a71436d8e7d7e396ec10d56580f",
+      "before_parent": ".topics/tower/001-tower.trace.md",
+      "after_parent": ".topics/specification/tower/001-tower.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/tower/001-3-global-start.decision.trace.md",
+      "to": ".topics/specification/tower/001-3-global-start.decision.trace.md",
+      "before_sha256": "9e6a346fe5e5407902379158579012a6a8d7ab5cba1660e8b3e214696723bebe",
+      "after_sha256": "5a94cf729231aac811b134ba75bf77b878dfb29cdad5889c646ca1222bc168b7",
+      "before_parent": ".topics/tower/001-tower.trace.md",
+      "after_parent": ".topics/specification/tower/001-tower.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/tower/001-4-late-towers.decision.trace.md",
+      "to": ".topics/specification/tower/001-4-late-towers.decision.trace.md",
+      "before_sha256": "6a455ebf2d527542dcd517396fe9d3511b737d68dfc027f9c5fe52cfbf021870",
+      "after_sha256": "431160d403e3842282cb9ca124a48927eaee014a284397965d74acec414c0dd9",
+      "before_parent": ".topics/tower/001-tower.trace.md",
+      "after_parent": ".topics/specification/tower/001-tower.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/tower/001-5-initial-lobby.decision.trace.md",
+      "to": ".topics/specification/tower/001-5-initial-lobby.decision.trace.md",
+      "before_sha256": "865f89d1af9a4584a89b4907e7669cacf78b4be129b83024f07999b66bcdafb9",
+      "after_sha256": "2213ca90d4da157fcd159db526b61c43248976f34192ce41200cf997f84add62",
+      "before_parent": ".topics/tower/001-tower.trace.md",
+      "after_parent": ".topics/specification/tower/001-tower.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/tower/001-6-buried-treasure.decision.trace.md",
+      "to": ".topics/specification/tower/001-6-buried-treasure.decision.trace.md",
+      "before_sha256": "bb0cedf6f05cba5dffc773f5bd2c8205507e29ccd4bce0449e0174a76f40843a",
+      "after_sha256": "01e83ae700cc88b898bcaa663f3bd6f34ae13506b83cc9153f18533119fa84bd",
+      "before_parent": ".topics/tower/001-tower.trace.md",
+      "after_parent": ".topics/specification/tower/001-tower.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/tower/001-tower.trace.md",
+      "to": ".topics/specification/tower/001-tower.trace.md",
+      "before_sha256": "53b8d5caded7b7f13583df6dff08ddc1be903a5b1932e1c389d405aa962e63ea",
+      "after_sha256": "3458078c334dcfafaf7e0e4703a06ba411e41366fea7529265a96017320795a1",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-1-service-profiles.decision.trace.md",
+      "to": ".topics/specification/transport/001-1-service-profiles.decision.trace.md",
+      "before_sha256": "8a0b43675c2f27ad6c187da67209380ce5c3900fd16b4234e8761ea20bec95c0",
+      "after_sha256": "c99ea48d0295491a9c5c189f00e9e453fa5711d78392baf9c8641ee2bbb54349",
+      "before_parent": ".topics/transport/001-transport.trace.md",
+      "after_parent": ".topics/specification/transport/001-transport.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-10-native-cadence-history.evidence.trace.md",
+      "to": ".topics/specification/transport/001-10-native-cadence-history.evidence.trace.md",
+      "before_sha256": "1fc0174a9b96fc3f0fd7ded30dd07b2aefabf8da25ec2bc1aa528ff6566264b8",
+      "after_sha256": "e0f227c75bfac856b699ad01b0a180d046a996484202f8ec18bc278b63083f3d",
+      "before_parent": ".topics/transport/001-transport.trace.md",
+      "after_parent": ".topics/specification/transport/001-transport.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-11-physical-approach-counterexamples.evidence.trace.md",
+      "to": ".topics/specification/transport/001-11-physical-approach-counterexamples.evidence.trace.md",
+      "before_sha256": "a0e99630af08e37ac39aa3901723c0cdbb240da2dd6e4329a5d5677e8a6e5b9c",
+      "after_sha256": "d7ac6f9b617d120013b20a327e8601941457437ee5a93f65cfca83d61d1daf83",
+      "before_parent": ".topics/transport/001-transport.trace.md",
+      "after_parent": ".topics/specification/transport/001-transport.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-12-projection-and-client-failures.evidence.trace.md",
+      "to": ".topics/specification/transport/001-12-projection-and-client-failures.evidence.trace.md",
+      "before_sha256": "7904cc4f762430bdfb07c10d2c9ac41f13b7c08907c2631ab906918edbba8da2",
+      "after_sha256": "c6b9fd1721ab89e052af1a8e08827fc20c8f0b46a0fb5e89f2d93e83eb658a9f",
+      "before_parent": ".topics/transport/001-transport.trace.md",
+      "after_parent": ".topics/specification/transport/001-transport.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-2-station-queues.decision.trace.md",
+      "to": ".topics/specification/transport/001-2-station-queues.decision.trace.md",
+      "before_sha256": "1e0944963ee7b42e57b2b08ea235e6d457a628a6e9abce0acd9e5c02457af923",
+      "after_sha256": "f733bfff26bbb0e39fa8143cafda3ab2600c41fd6da1e553f974edfce5d6349a",
+      "before_parent": ".topics/transport/001-transport.trace.md",
+      "after_parent": ".topics/specification/transport/001-transport.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-3-passenger-custody.decision.trace.md",
+      "to": ".topics/specification/transport/001-3-passenger-custody.decision.trace.md",
+      "before_sha256": "98762db8d25a28549753d032ec17560d1fcd67c8275ca6cadba8be7074978749",
+      "after_sha256": "7ff04807bfbb20c1943c1bc28352269d547138a65c97a1a29fa83252f1c8eb23",
+      "before_parent": ".topics/transport/001-transport.trace.md",
+      "after_parent": ".topics/specification/transport/001-transport.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-4-collective-dispatch.decision.trace.md",
+      "to": ".topics/specification/transport/001-4-collective-dispatch.decision.trace.md",
+      "before_sha256": "f89b18c87273584a64d1ed200c5aa35569bee3d108d8b0d3098ded500c1f977a",
+      "after_sha256": "e7eee07ce2898aed9902a1800475b17ffed83c225deed7e61e96fbd9e2d9905f",
+      "before_parent": ".topics/transport/001-transport.trace.md",
+      "after_parent": ".topics/specification/transport/001-transport.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-5-dock-lifecycle.decision.trace.md",
+      "to": ".topics/specification/transport/001-5-dock-lifecycle.decision.trace.md",
+      "before_sha256": "42fba35657505c7229cac9909d092e6b0e10af68366f60d40cbc92379fa0640c",
+      "after_sha256": "2217b0ec71f41414701eba8e3fc2958450477e4ef758bf4a8d0f665318b20e8c",
+      "before_parent": ".topics/transport/001-transport.trace.md",
+      "after_parent": ".topics/specification/transport/001-transport.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-6-safe-work-access.decision.trace.md",
+      "to": ".topics/specification/transport/001-6-safe-work-access.decision.trace.md",
+      "before_sha256": "2925bfbcce239d3f4019ef207c5d8143c3041f29e0784b0d60b4dd0a0268dc11",
+      "after_sha256": "a8ce2921995f72879e7e6aa7be303b736fe5c43c814b4b4b5e25ed9cdb040f3a",
+      "before_parent": ".topics/transport/001-transport.trace.md",
+      "after_parent": ".topics/specification/transport/001-transport.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-7-transport-presentation.decision.trace.md",
+      "to": ".topics/specification/transport/001-7-transport-presentation.decision.trace.md",
+      "before_sha256": "3f0c5680c0bdb5dab9b902fde4ca9a7ef9343043f7318b5f7ce01277008acb4e",
+      "after_sha256": "3edce2584a61eeefb91ba93e0b5d20de183d37cf278cb214439f321484b03890",
+      "before_parent": ".topics/transport/001-transport.trace.md",
+      "after_parent": ".topics/specification/transport/001-transport.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-8-current-native-transport.evidence.trace.md",
+      "to": ".topics/specification/transport/001-8-current-native-transport.evidence.trace.md",
+      "before_sha256": "2a57e35fa73dd466fd9cb945e94994fc7bb757b81ffe9ea967b7811207ca4689",
+      "after_sha256": "3a8136edf0016c856d635443943e239e7dcc64d6467908f0b01d74cb2a9e274c",
+      "before_parent": ".topics/transport/001-transport.trace.md",
+      "after_parent": ".topics/specification/transport/001-transport.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-9-historical-queue-and-fleet.evidence.trace.md",
+      "to": ".topics/specification/transport/001-9-historical-queue-and-fleet.evidence.trace.md",
+      "before_sha256": "0ae873d39702e42ea42508ddb3c50cfa2ebe0904e2f0bbc8f1c43b12fc1cf2d5",
+      "after_sha256": "5badcf00e5be7d885837e14722fdeb78e7f57096cdbc1960854f9568814473dd",
+      "before_parent": ".topics/transport/001-transport.trace.md",
+      "after_parent": ".topics/specification/transport/001-transport.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/transport/001-transport.trace.md",
+      "to": ".topics/specification/transport/001-transport.trace.md",
+      "before_sha256": "8d7d5422058cb543a05ea5573d5bf34f585cd60100f20032b39d28e23e1deb83",
+      "after_sha256": "0964a9228eabedf52395939cfde67ebc7944bc7071d32305d0060e75ea9bab4f",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-1-test-discipline.decision.trace.md",
+      "to": ".topics/specification/verification/001-1-test-discipline.decision.trace.md",
+      "before_sha256": "603dfb6919cddd2e57621df833430edbeb70a4f4f0cae8dbe6a32281ded41331",
+      "after_sha256": "2f86bb42024ad2e5ea019718a12a80dfd03557c2c4a04a3e5b0a11ce3a0c808c",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-10-establishment-construction.condition.trace.md",
+      "to": ".topics/specification/verification/001-10-establishment-construction.condition.trace.md",
+      "before_sha256": "534fa853ac92db9a307c0afd6fbb2ba9aa7ed9edd3c924ad010f200a564cbc48",
+      "after_sha256": "54421bdba1cdb1e80cc9cd189e02c3dca5565e3c5fa016fb0faefcb4f85dcd9d",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-11-people-transport-service.condition.trace.md",
+      "to": ".topics/specification/verification/001-11-people-transport-service.condition.trace.md",
+      "before_sha256": "71be1ecd023742c4f2988404476204bc124c914a8c34f01a965400d711411a73",
+      "after_sha256": "d4b28052cbb3b0c49db4529a51e554c176e8467887325f4c3ec04e1f84637c61",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-12-cash-security-acceptance.condition.trace.md",
+      "to": ".topics/specification/verification/001-12-cash-security-acceptance.condition.trace.md",
+      "before_sha256": "4d33f96b6983ed2d9cbe5d3af193a663305ae5c2c78698505e2d9fef2db5134b",
+      "after_sha256": "5404534fa074843741f683cd990bd98e2cc013413377b746e332693aa0b1b8e4",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-13-recovery-conflicts.condition.trace.md",
+      "to": ".topics/specification/verification/001-13-recovery-conflicts.condition.trace.md",
+      "before_sha256": "fed7662ff81125797b22c52f83cc827f35227fdc403b87c56da47d0ba01574f2",
+      "after_sha256": "adcd962b9d05c6684338b53f314e5f8fe5a38ae627ee68388c9a52b4144520e4",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-14-release-scale.condition.trace.md",
+      "to": ".topics/specification/verification/001-14-release-scale.condition.trace.md",
+      "before_sha256": "94a931c163c4413f8fff7de1e13399af72233b0ba3f67404e2cea2ea686b1512",
+      "after_sha256": "08de8d20e22b4425a60189e8f220f775b46d292ac97ec32cdfe76d2566536abe",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-15-body-and-walk.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-15-body-and-walk.evidence.trace.md",
+      "before_sha256": "5f9aa3a9afe3fd838de4d617aeac0831c73d84bbb269d33cad99d743654cfc95",
+      "after_sha256": "72bbca34b1696b5ff3715e53a85627dd2feecfb2b23324fc3735c6f88932569f",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-16-native-test-lifecycle.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-16-native-test-lifecycle.evidence.trace.md",
+      "before_sha256": "58458b50c7d0cfcc17530b5d8fb7f7c02956e52e9b7010071610ef440c0e0b1b",
+      "after_sha256": "f6249198d3078be90d20782065919adcd92e8ec178e1ca9d73631f923a98c4e9",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-17-historical-negative-contracts.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-17-historical-negative-contracts.evidence.trace.md",
+      "before_sha256": "a4b9195a68db73719c2479de3b93b97abc401081db7fd56b9c73215f36929dc8",
+      "after_sha256": "19f1e52117752bac8247331dd6563cf055c29275bdd9b2194059a7da25f04a0f",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-18-intermediate-exchange-recipes.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-18-intermediate-exchange-recipes.evidence.trace.md",
+      "before_sha256": "69bd1e3493d6fb067a87507b0afff7919a63e8b5165d77317ac4e6319db25323",
+      "after_sha256": "f7c336f689c79e28ebb11775a724248dcd6be9100a436000557608cbb94ecf49",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-19-integration-oracles.decision.trace.md",
+      "to": ".topics/specification/verification/001-19-integration-oracles.decision.trace.md",
+      "before_sha256": "b37ef6202ef32783a895a4e7166015bcfd87b73297a96e098d3bab39d6bc2b22",
+      "after_sha256": "2648f6986161016d8afe7a4a0ad0a56cbdfe99890fb0b1587fe49af6475a98e2",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-2-1-1-sigma-adoption.decision.trace.md",
+      "to": ".topics/specification/verification/001-2-1-1-sigma-adoption.decision.trace.md",
+      "before_sha256": "6935d0149c4d55ec7074e2d2aadbe6cdc1d4f691d3e201c117e683dbae4b1dfb",
+      "after_sha256": "65bb00711d5762708338b7e1958e97bec744e261d2dc9d0d828d441263ec0109",
+      "before_parent": ".topics/verification/001-2-1-independent-adoption-review.evidence.trace.md",
+      "after_parent": ".topics/work/verification-of-historical-evidence/001-2-1-independent-adoption-review.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-2-1-independent-adoption-review.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-2-1-independent-adoption-review.evidence.trace.md",
+      "before_sha256": "e3767e40c90017bd376d0b81de413f427fa70c8b861b4cd46fa9e422c811af86",
+      "after_sha256": "0b2224e6a1f5f6cf04d6ad1f04668573270c7834dfa7e36ad562d8bc0efe7f0e",
+      "before_parent": ".topics/verification/001-2-migration-acceptance.condition.trace.md",
+      "after_parent": ".topics/specification/verification/001-2-migration-acceptance.condition.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-2-migration-acceptance.condition.trace.md",
+      "to": ".topics/specification/verification/001-2-migration-acceptance.condition.trace.md",
+      "before_sha256": "c71e34d6f7acede516839f99ba2a51d15b4310a5a0c568b26a68e58c3ac6b69e",
+      "after_sha256": "7b268707a7f5dfd90b4370802550e8016fa138d25d22010782762f1050ac5f6d",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-20-a0-b2-cross-domain.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-20-a0-b2-cross-domain.evidence.trace.md",
+      "before_sha256": "984e7b8f0152a0ee2f8268b4e29c9de405b76c7aa1189bb2bbdee77fe60852aa",
+      "after_sha256": "c3edb34773447a23bbef8ae44944965d52779b9b15be219074ab9f146abfe4bf",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-21-early-adapter-probes.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-21-early-adapter-probes.evidence.trace.md",
+      "before_sha256": "620bcd8c8fe58ef8a311be347e67045041a2807c3793736f58b442367765c162",
+      "after_sha256": "be0ce61705ad5905a9abfe837471de93cc29ced3043523bfebaa257e5d357cb5",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-22-frozen-contract-fixture.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-22-frozen-contract-fixture.evidence.trace.md",
+      "before_sha256": "ee6ccb91f94a4aaa3b513f86c052197c7ce33333c1130e26886ba15d91f023ea",
+      "after_sha256": "8f8434b1787670408066212c3084fd8c57035ab6c6e03cab4b1c1cdad9c5a14c",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-23-open-design-qualification.condition.trace.md",
+      "to": ".topics/specification/verification/001-23-open-design-qualification.condition.trace.md",
+      "before_sha256": "6cd91879e25a131ed0e2e9796c4f94c8dd1855cfbde1577f5d067c1f2cf236a2",
+      "after_sha256": "16eec0038f44d1537a9a9c93565b82cd6ca3ff6fa495feccdc0e4a0491ccdf5e",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-24-bounded-adapter-probe.decision.trace.md",
+      "to": ".topics/specification/verification/001-24-bounded-adapter-probe.decision.trace.md",
+      "before_sha256": "471f865dd2176d5d38a109d0555acd02d51e978029b32f38041bc66eb874ec1f",
+      "after_sha256": "eb2a1676744c81da54ddb8b937d7cf9afee327d10d7e7abb045d461ed587a9d7",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-25-design-review-provenance.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-25-design-review-provenance.evidence.trace.md",
+      "before_sha256": "a93bf197b8e520febb627933c7ec49faf80d3a1d8997f06783e7d3e862ee0594",
+      "after_sha256": "ac167ad2acb739cd769bc73c43538ecf945c7d30a143f995695da56df422b7b3",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-26-historical-evidence-catalog.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-26-historical-evidence-catalog.evidence.trace.md",
+      "before_sha256": "6ebe57b16c62dfdbe928cfaf6d0004ed0cb2edc9b6e11d57ae0e65638c342492",
+      "after_sha256": "e9653b2de5c7442059a54fc8a515c42961d7067f1cf5f4ed732011b479e6ca92",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-3-zj-capacity.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-3-zj-capacity.evidence.trace.md",
+      "before_sha256": "235d3687bfb064ec022495b37420f04a4d0acdd6308637ae1d6d100324d1a1af",
+      "after_sha256": "e4d48221cdf155496cce987a047b80cb02816b7f3e7061d1c1127d8dd9d79572",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-4-zk-local-candidates.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-4-zk-local-candidates.evidence.trace.md",
+      "before_sha256": "a77338472167806ea0e101494e2c92563662dc0d7a240a46ce06f7e3702ca42c",
+      "after_sha256": "37244973eed192c64d6d1875c4af1eb2c01740141e8ae32649eaaa045719c435",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-5-chunk-method-gates.condition.trace.md",
+      "to": ".topics/specification/verification/001-5-chunk-method-gates.condition.trace.md",
+      "before_sha256": "0f91b20b34f1064ff8bfa55d26c36f4c089fef56057e78341cb62393355abd85",
+      "after_sha256": "d147855cefaf93a392a4f0b108d210396474dc76e2702546084e8fa80f7ed63e",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-6-a111-method.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-6-a111-method.evidence.trace.md",
+      "before_sha256": "3521434341db0bf47333e23b957fa32102146b230075f6c0b24c7a3438dd150f",
+      "after_sha256": "9e8c4f744b728283e62222f5ccdd4c9cc5161d9f5a85d520e3624a6d4b1e2b53",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-7-k3-method.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-7-k3-method.evidence.trace.md",
+      "before_sha256": "01e849135c23b42d6099a3a9d09afa9b6e70f9d833fbac0b5b62e541151200b6",
+      "after_sha256": "02f2d8a6ae17d46983a96a552adabb054d53f8f04894e4f0d926c93b43cabb71",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-8-historical-guided-transport.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-8-historical-guided-transport.evidence.trace.md",
+      "before_sha256": "dc23c1c485286426c6995094bd97bf7d9b8a42bc572481bc4ef575dffb105f24",
+      "after_sha256": "4f4cc48a32662a9a5073aff691423d9ac5ff0719807bbcab2b6d69bfda10cfc7",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-9-native-integration-lessons.evidence.trace.md",
+      "to": ".topics/work/verification-of-historical-evidence/001-9-native-integration-lessons.evidence.trace.md",
+      "before_sha256": "c226bdb8c2c2c0952a6f47be4ad125086223e4f64a34a334b49ec40759912b55",
+      "after_sha256": "13af360fe3b8a8b20e943a915185e2d5bc0209f47a6a10f73c2016b6c56ae3b8",
+      "before_parent": ".topics/verification/001-verification.trace.md",
+      "after_parent": ".topics/specification/verification/001-verification.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/verification/001-verification.trace.md",
+      "to": ".topics/specification/verification/001-verification.trace.md",
+      "before_sha256": "723ec602e32c142a026c2401a24701e451e5d24634b5cb6a36a56c1505a6158a",
+      "after_sha256": "bc8617ca0a295750c0f77c0063456c708397ef257998aafc88bef059595572f4",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-planning/001-1-1-cold-recovery.evidence.trace.md",
+      "to": ".topics/work/tasks/delivery-planning/001-1-1-cold-recovery.evidence.trace.md",
+      "before_sha256": "27fdf0aa8c848b50ac2e8a82925701e8518ca34047782d6cc236f9b0264cfabf",
+      "after_sha256": "37d6cf697813ca143bd06c5c449a3308cd7a1ad15fdd8dba9980f882fba720ae",
+      "before_parent": ".topics/work/delivery-planning/001-1-roadmap-and-frontier.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/delivery-planning/001-1-roadmap-and-frontier.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-planning/001-1-roadmap-and-frontier.evidence.trace.md",
+      "to": ".topics/work/tasks/delivery-planning/001-1-roadmap-and-frontier.evidence.trace.md",
+      "before_sha256": "1e8b59f33869bec822a8a0ba6c81242a872d5bc0464325f30b60bf1a22387763",
+      "after_sha256": "11691b41b4608bd82dc6a13dd2feff612599a6acd9b4a564cdac761a39dcf5f6",
+      "before_parent": ".topics/work/delivery-planning/001-delivery-plan.task.trace.md",
+      "after_parent": ".topics/work/tasks/delivery-planning/001-delivery-plan.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-planning/001-delivery-plan.task.trace.md",
+      "to": ".topics/work/tasks/delivery-planning/001-delivery-plan.task.trace.md",
+      "before_sha256": "6d178eef4e914f486e21f135d133563b3137b411142248a5d2a14259607a6077",
+      "after_sha256": "3fed0859a08e04ed580bedec0a8174e927454748b312ab811a0bdf7db00ac431",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/001-1-m1-1-runtime-physical-base.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-1-1-m1-1-runtime-physical-base.milestone.trace.md",
+      "before_sha256": "eb9e090987c1f9de05c9add89ccec3b3425999e6e6189a84c739cc78f4d7c257",
+      "after_sha256": "943648dcf95687a6caae259480bb27008a6bb8fecdc762c5487e929e19f61ee9",
+      "before_parent": ".topics/work/delivery-roadmap/001-m1-playable-foundation.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-1-m1-playable-foundation.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/001-2-m1-2-loaded-mobility.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-1-2-m1-2-loaded-mobility.milestone.trace.md",
+      "before_sha256": "b8ecf77bad77a71ca9a644d95161dc5608ae2814bcbcda790d9343eb6221e50b",
+      "after_sha256": "fc31deb7e48f57af627af42f5c7b3e86addf42edc44a19824253515786618173",
+      "before_parent": ".topics/work/delivery-roadmap/001-m1-playable-foundation.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-1-m1-playable-foundation.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/001-3-m1-3-physical-cash-and-key.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-1-3-m1-3-physical-cash-and-key.milestone.trace.md",
+      "before_sha256": "3447080cac8f1622aa0a40bd2e28d44a846fc0999013b76916bda265653b1956",
+      "after_sha256": "da571c5ae4afa3082e8a3884c5a21564635d6b8833ca58f5781f681e6d87774d",
+      "before_parent": ".topics/work/delivery-roadmap/001-m1-playable-foundation.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-1-m1-playable-foundation.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/001-4-m1-4-legitimate-paid-construction.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-1-4-m1-4-legitimate-paid-construction.milestone.trace.md",
+      "before_sha256": "e461ba12edf767a027837d394ac5d2d50099bef520e825d5d17ba3eeb6475a9c",
+      "after_sha256": "52c50cac48101d9ab957d516bce6a153fb51e7d9e52be95326976d5c94e7bcaa",
+      "before_parent": ".topics/work/delivery-roadmap/001-m1-playable-foundation.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-1-m1-playable-foundation.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/001-5-m1-5-first-tower-play-loop.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-1-5-m1-5-first-tower-play-loop.milestone.trace.md",
+      "before_sha256": "ad43abfda09b7d8d1cc5f2e8fb55ba4471ebe9eca7b388fffd70f4ce0cc43c5c",
+      "after_sha256": "a440988d0a1a78d6ab97cc4dbd1b53d08fa1fd15c35616e6f926defe20e66c59",
+      "before_parent": ".topics/work/delivery-roadmap/001-m1-playable-foundation.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-1-m1-playable-foundation.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/001-m1-playable-foundation.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-1-m1-playable-foundation.milestone.trace.md",
+      "before_sha256": "7c534f2fb44843d4e09a7d7e65bb7542aac53eface20ca29c487dd70defc4982",
+      "after_sha256": "3b7f3929f22fdde029403e9e5126e873d8c5fa6f074e249cdb9ae4534dde4fa8",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-delivery-plan.trace.md",
+      "parent_disposition": "explicit-reanchor"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/002-1-m2-1-representative-offscreen-parity.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-2-1-m2-1-representative-offscreen-parity.milestone.trace.md",
+      "before_sha256": "065b0e16dc6d183894972fa1e1fd890b503b1a1c17c72c64a4e513209608ffce",
+      "after_sha256": "f0918609dc3e301818918fe1ca1d6916363352cdba06bba4fca038271978217c",
+      "before_parent": ".topics/work/delivery-roadmap/002-m2-chunk-independent-equivalence.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-2-m2-chunk-independent-equivalence.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/002-2-m2-2-body-lift-crew-equivalence.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-2-2-m2-2-body-lift-crew-equivalence.milestone.trace.md",
+      "before_sha256": "c4200496fb8a30a9757193440c14ed1e5bd7eb516bfeb2b2e0dde442eb4eb34b",
+      "after_sha256": "2823a88fa5b814aa3b508c4560a6d003cc9f172fc3e8e85f56d71dd1ebb5700c",
+      "before_parent": ".topics/work/delivery-roadmap/002-m2-chunk-independent-equivalence.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-2-m2-chunk-independent-equivalence.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/002-3-m2-3-treasury-rebind-parity.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-2-3-m2-3-treasury-rebind-parity.milestone.trace.md",
+      "before_sha256": "b4a7bb0939c4620b420f3aee971cc77d2736f2ccb1362d1048c26f4ff1984a97",
+      "after_sha256": "1b0cf8c38aa83ddbf296ac860fc6ba47f20aef88143d408a222a53bd9218ec4b",
+      "before_parent": ".topics/work/delivery-roadmap/002-m2-chunk-independent-equivalence.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-2-m2-chunk-independent-equivalence.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/002-m2-chunk-independent-equivalence.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-2-m2-chunk-independent-equivalence.milestone.trace.md",
+      "before_sha256": "9ae17fe631d7984f18f895e16a19626a286973dc67bb4cb10ed6b8853cb396ed",
+      "after_sha256": "80bbfc62977c257c0bd73201de988f1c6e14d04254f05856678e67dead518c3c",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-delivery-plan.trace.md",
+      "parent_disposition": "explicit-reanchor"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/003-1-m3-1-remaining-gameplay-profiles.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-3-1-m3-1-remaining-gameplay-profiles.milestone.trace.md",
+      "before_sha256": "b2b0c772181ff8937ec7a38aef815e7147de858ae6cfff42544ec5dd2cd9baed",
+      "after_sha256": "c48291231463a6f086caa141038bab9d79eefd5f379db375fbb41c734fb43860",
+      "before_parent": ".topics/work/delivery-roadmap/003-m3-complete-gameplay.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-3-m3-complete-gameplay.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/003-2-m3-2-economy-security-progression.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-3-2-m3-2-economy-security-progression.milestone.trace.md",
+      "before_sha256": "cb7079e89e423af9593e497d7ed5ef38bbf282ffa1afafac663cf952123719a3",
+      "after_sha256": "55c569967627d864780ea57e36ca54510a636c440a9476f245873a0a068086ad",
+      "before_parent": ".topics/work/delivery-roadmap/003-m3-complete-gameplay.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-3-m3-complete-gameplay.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/003-3-m3-3-complete-ux-and-chains.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-3-3-m3-3-complete-ux-and-chains.milestone.trace.md",
+      "before_sha256": "f1c1246c33d74e0008963d47985620acf9c5465f008f83a49a56c0c271d8b353",
+      "after_sha256": "c3fc5475dbfe569088283889ecd71fbd3d93bd98c466dcceb7ceaf7bf02a1ad8",
+      "before_parent": ".topics/work/delivery-roadmap/003-m3-complete-gameplay.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-3-m3-complete-gameplay.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/003-m3-complete-gameplay.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-3-m3-complete-gameplay.milestone.trace.md",
+      "before_sha256": "c3c9c4228909c83bf47cf801c1b64637ef630cb6ba6d5444f2b27adeeb8b0fe7",
+      "after_sha256": "8fc15ecfd3abe3308839137625228a81c016fe26f3ab6698504de14f291bfd79",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-delivery-plan.trace.md",
+      "parent_disposition": "explicit-reanchor"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/004-1-m4-1-scale-retention-and-faults.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-4-1-m4-1-scale-retention-and-faults.milestone.trace.md",
+      "before_sha256": "0f4701cf5ee23de150134878ec88bf7cefb5ab2f3f1cc69920b3e349e88f55bf",
+      "after_sha256": "5bbb8d388e6d889a4725e6b143ff33e3f1614a9c7870d8013f03f57903e9b91f",
+      "before_parent": ".topics/work/delivery-roadmap/004-m4-release-robustness.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-4-m4-release-robustness.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/004-2-m4-2-clause-audit-and-signoff.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-4-2-m4-2-clause-audit-and-signoff.milestone.trace.md",
+      "before_sha256": "5350f63f59c0be19007b51c0776c2c9fbd18d4c2067870802820574720af3a33",
+      "after_sha256": "cc8512b39b6f1644dd8ab5fc4be9facf0e1cf281b7e40e70c500b4848633c4bd",
+      "before_parent": ".topics/work/delivery-roadmap/004-m4-release-robustness.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-4-m4-release-robustness.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/004-3-m4-3-legitimate-play-and-acceptance.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-4-3-m4-3-legitimate-play-and-acceptance.milestone.trace.md",
+      "before_sha256": "9b3267361d86ee3cbeba8badfac41d3a524d16e2cbe36ab5ed8cb2422b43b90a",
+      "after_sha256": "837522865e5a088ed2cce6dc43da88efdb3538f103ff9ec9cc1b104181c0eb8a",
+      "before_parent": ".topics/work/delivery-roadmap/004-m4-release-robustness.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-4-m4-release-robustness.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/delivery-roadmap/004-m4-release-robustness.milestone.trace.md",
+      "to": ".topics/work/plan/sim-block-tower/001-4-m4-release-robustness.milestone.trace.md",
+      "before_sha256": "d3864d23d1f270f227fd09bb23d5e13a040bf4af9cbd11059333a2635d7a0d90",
+      "after_sha256": "d4b99082cb2596825a5cad4cfec79a7b68e4fcbc4bc15372b87b11f1f04f1485",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-delivery-plan.trace.md",
+      "parent_disposition": "explicit-reanchor"
+    },
+    {
+      "from": ".topics/work/loaded-mobility-acceptance/001-loaded-mobility-acceptance.task.trace.md",
+      "to": ".topics/work/tasks/loaded-mobility-acceptance/001-loaded-mobility-acceptance.task.trace.md",
+      "before_sha256": "694fc8b79073fe8287aa0fc5ae8ba7185e3345f5113f0e68a4af7f1bfea6328d",
+      "after_sha256": "a183fdbeb740077abb04117a83967a819a2bcc332f752550031f47ef4defdd41",
+      "before_parent": ".topics/work/delivery-roadmap/001-2-m1-2-loaded-mobility.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-1-2-m1-2-loaded-mobility.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/mixed-passenger-exchange/001-1-qualify-exchange-oracle.task.trace.md",
+      "to": ".topics/work/tasks/mixed-passenger-exchange/001-1-qualify-exchange-oracle.task.trace.md",
+      "before_sha256": "52e1857a42f86686fbde2539d0e10d4016f51e8d039e3a8c15fcc3fa0d8ba88a",
+      "after_sha256": "95790ee73d8ad48f4b43a01502c0bf119340fd241a073353f48f3dc68b5f859e",
+      "before_parent": ".topics/work/mixed-passenger-exchange/001-mixed-passenger-exchange.task.trace.md",
+      "after_parent": ".topics/work/tasks/mixed-passenger-exchange/001-mixed-passenger-exchange.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/mixed-passenger-exchange/001-2-compose-and-verify-exchange.task.trace.md",
+      "to": ".topics/work/tasks/mixed-passenger-exchange/001-2-compose-and-verify-exchange.task.trace.md",
+      "before_sha256": "ca616610f187f24f52bfad5f01585e35add1f2d1da9bb3fb561c62db1e659721",
+      "after_sha256": "77de580600c219b61ec7ec42f78462f4ff27ef829310a493fb8908923699fffb",
+      "before_parent": ".topics/work/mixed-passenger-exchange/001-mixed-passenger-exchange.task.trace.md",
+      "after_parent": ".topics/work/tasks/mixed-passenger-exchange/001-mixed-passenger-exchange.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/mixed-passenger-exchange/001-mixed-passenger-exchange.task.trace.md",
+      "to": ".topics/work/tasks/mixed-passenger-exchange/001-mixed-passenger-exchange.task.trace.md",
+      "before_sha256": "f081090a48a6baaa8027beb139bf55775bfc06c619c760f5eb75fbba88c7363f",
+      "after_sha256": "29307e037189c07b54d1c90053215ee9d61a98798dab4c6864a01735508ae961",
+      "before_parent": ".topics/work/delivery-roadmap/001-2-m1-2-loaded-mobility.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-1-2-m1-2-loaded-mobility.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/operator-workflow/001-1-operator-workflow-correction.evidence.trace.md",
+      "to": ".topics/work/tasks/operator-workflow/001-1-operator-workflow-correction.evidence.trace.md",
+      "before_sha256": "52dd6aa9957b7a6bdbf0817ce03b7623c9df15d264f5e5c34b5a1ef78fec6e02",
+      "after_sha256": "157046d4b148334bc509e0846676248e67ccbee7e39f0e66d377c6d993e79dcf",
+      "before_parent": ".topics/work/operator-workflow/001-operator-workflow-correction.task.trace.md",
+      "after_parent": ".topics/work/tasks/operator-workflow/001-operator-workflow-correction.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/operator-workflow/001-operator-workflow-correction.task.trace.md",
+      "to": ".topics/work/tasks/operator-workflow/001-operator-workflow-correction.task.trace.md",
+      "before_sha256": "a5b372ab718ab86b03c7b4293f94d6f85ad6b17d30055cd6c4bfce3e7fa4e12e",
+      "after_sha256": "2f8d13ddd641d06f991df3d8548c24c9b5b7d56415ab145bb2e1d0a8aaa0bdfd",
+      "before_parent": ".topics/.processes/001-forge-sigma-operator-evidence-process.trace.md",
+      "after_parent": ".topics/processes/retired/operator-evidence-v1/001-forge-sigma-operator-evidence-process.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/shared-work-access/001-1-qualify-shared-support.task.trace.md",
+      "to": ".topics/work/tasks/shared-work-access/001-1-qualify-shared-support.task.trace.md",
+      "before_sha256": "0e28f1f243f6c839d06bdd395de4194a3a32496f63e9f65a9496d8e3a21544fe",
+      "after_sha256": "90de45a4ee8ae7a2e6522b0a4ab014419e5923e4040448024610a2ad6a321c65",
+      "before_parent": ".topics/work/shared-work-access/001-shared-work-access.task.trace.md",
+      "after_parent": ".topics/work/tasks/shared-work-access/001-shared-work-access.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/shared-work-access/001-2-verify-native-shared-access.task.trace.md",
+      "to": ".topics/work/tasks/shared-work-access/001-2-verify-native-shared-access.task.trace.md",
+      "before_sha256": "92149abe6386f011b5b5a6d900a223e20b3956469fe799ff62f52aee3929a9a0",
+      "after_sha256": "2b3f75542a11b65e1122bf35487d5ef2bfaa0a66d419b27cf4429a2327bd48a7",
+      "before_parent": ".topics/work/shared-work-access/001-shared-work-access.task.trace.md",
+      "after_parent": ".topics/work/tasks/shared-work-access/001-shared-work-access.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/shared-work-access/001-shared-work-access.task.trace.md",
+      "to": ".topics/work/tasks/shared-work-access/001-shared-work-access.task.trace.md",
+      "before_sha256": "c109a6b180c5863584f297ffeabbc51db201b21b4b62df9f6010f9052a1a9105",
+      "after_sha256": "31d0909fe108ca6c22388f574afc3d7b1975976993ac44171c5ddb5155d1cea8",
+      "before_parent": ".topics/work/delivery-roadmap/001-2-m1-2-loaded-mobility.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-1-2-m1-2-loaded-mobility.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-1-1-initial-source-activation.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-1-1-initial-source-activation.evidence.trace.md",
+      "before_sha256": "fabc9f3ebb90c7e5647387ccc573977a0256c3fc87ae137260111e847cb644fa",
+      "after_sha256": "f946190e402be735b1e69033e5e280ec3e03249be9d711663c872fe0c558a4c4",
+      "before_parent": ".topics/work/source-activation/001-1-build-and-regression.task.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-1-build-and-regression.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-1-2-1-sigma-server-attempt.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-1-2-1-sigma-server-attempt.evidence.trace.md",
+      "before_sha256": "16d8c5d144d7bac7b43c0c2d7b0d6ec91f9d11c4535d4f8317701e37ef6438a6",
+      "after_sha256": "86235669d02b7c6fd27a2536764577b06242dffc0b22ea22b5fa93791c17f3a9",
+      "before_parent": ".topics/work/source-activation/001-1-2-native-activation-candidate.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-1-2-native-activation-candidate.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-1-2-native-activation-candidate.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-1-2-native-activation-candidate.evidence.trace.md",
+      "before_sha256": "e1ed7717fbd4b7ea9f28f8a5c75c8a94bd7a14a812c9bd95d17a2a850638f88a",
+      "after_sha256": "82a379793af8e7be9f81a0fafcc76e62befc106140c53d0ff4359871307354e7",
+      "before_parent": ".topics/work/source-activation/001-1-build-and-regression.task.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-1-build-and-regression.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-1-3-local-foundation-baseline.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-1-3-local-foundation-baseline.evidence.trace.md",
+      "before_sha256": "52b853e5001f721e59de4a8c41f6ec60b60d55f0c485ad9cb0203c9aa2a8a2cd",
+      "after_sha256": "2617d737a54734ec0ce856f1363304a254272f240d0e1aae503757a6d0a3e8fb",
+      "before_parent": ".topics/work/source-activation/001-1-build-and-regression.task.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-1-build-and-regression.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-1-3-local-foundation-baseline.json",
+      "to": ".topics/work/tasks/source-activation/001-1-3-local-foundation-baseline.json",
+      "before_sha256": "d19e572c8b8a4f02d16e5f7d4253cb4efdcd341f64c91c4f1d307a06ea946b9e",
+      "after_sha256": "d19e572c8b8a4f02d16e5f7d4253cb4efdcd341f64c91c4f1d307a06ea946b9e"
+    },
+    {
+      "from": ".topics/work/source-activation/001-1-build-and-regression.task.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-1-build-and-regression.task.trace.md",
+      "before_sha256": "d92a527c41e1f4fcf07a925ae27293166277f1b3a4d24e8d6e777a8abc80c3f4",
+      "after_sha256": "129c822e553e27a0d6c8e8f5196c55b25712932c42742add46515767ac45d9b6",
+      "before_parent": ".topics/work/source-activation/001-source-activation.task.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-source-activation.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-focused-native.handoff.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-focused-native.handoff.trace.md",
+      "before_sha256": "c2063b4305982c586dec9c98e3ad2b1b153126a0ea3082788dac77f8208c8260",
+      "after_sha256": "d92ed8359da2d7da4f0c2bd2c68286aa5ccaf910fb1bf8a69887387122e55fd9",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-1-1-1-focused-candidate.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-1-1-1-focused-candidate.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-1-1-1-focused-candidate.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-1-1-1-focused-candidate.evidence.trace.md",
+      "before_sha256": "6c5f8cc851a39afae7001dba63b1a0a8a682f9c71aaaecc026eef2381f6be0c1",
+      "after_sha256": "b0627783a2a5252fca1a56d2995556bab739b1a2ed0620981a555d942ed1f5dd",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-1-1-lean-native-experiment.task.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-1-1-lean-native-experiment.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-1-1-lean-native-experiment.task.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-1-1-lean-native-experiment.task.trace.md",
+      "before_sha256": "a85faf50e79aa3878048431cc354ebc17f89887c1bfdde29b2933b5181be33d4",
+      "after_sha256": "51beef8373fc2329543b31c20be80172753029f941c1c6ddbd1c119cf8af2f08",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-1-sigma-runner-friction.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-1-sigma-runner-friction.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-1-sigma-runner-friction.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-1-sigma-runner-friction.evidence.trace.md",
+      "before_sha256": "d1d97041473e0944d9168cf0708e4dc0cf8336f0196589bfd4da5ccfeec50dc8",
+      "after_sha256": "3f674ba9dbd306e1a1e8f880e1f180405a2337d77b03286ff5949dbe58a292be",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-forge-to-sigma-native-diagnostic.handoff.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-forge-to-sigma-native-diagnostic.handoff.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-sigma-v10-manual-client-pass.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-sigma-v10-manual-client-pass.trace.md",
+      "before_sha256": "78998ce2e7d03e325397af501309049849fc66e835bb667b88eb20ddcbae8a26",
+      "after_sha256": "af4b980972380169d8b8594a1b4ac25935d05356da47b21953294121124e67e8",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-manual-client.handoff.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-manual-client.handoff.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-manual-client.handoff.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-manual-client.handoff.trace.md",
+      "before_sha256": "9e1c783f1b305442ace017b4b65c7db73f387a103ad16703ad2b0426bcfb7bd3",
+      "after_sha256": "a0ee0f1f45e01791fcd925aec68132aadedcaa32407e766c1c3d96cbeae8c619",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-selected-and-manual-candidate.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-selected-and-manual-candidate.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-selected-and-manual-candidate.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-selected-and-manual-candidate.evidence.trace.md",
+      "before_sha256": "f82889e2e1458103fb19e6ae4213d9b5f70b61179e9e3d51e6f9cd68b8f182a7",
+      "after_sha256": "acad2ea2875b8f2ce05eef5e24385556c161e6c3186fb2308a9f7ddb1b5375e4",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-selectable-tests-manual-client.task.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-selectable-tests-manual-client.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-selectable-tests-manual-client.task.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-selectable-tests-manual-client.task.trace.md",
+      "before_sha256": "67d4ac7052bab85b15f07b64500d0cbbb3dad16e554d55c52c5f5b068de3ab1c",
+      "after_sha256": "fbce41379bc2765ba3191d3064e24a01535c2b2e317b733346eb7fb35cdc8ec4",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-sigma-v9-pass.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-sigma-v9-pass.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-sigma-v9-pass.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-sigma-v9-pass.evidence.trace.md",
+      "before_sha256": "5a9bf4422183ff14a662fbf3797660fa6ae45f25b585533106e1c198d7d2fea5",
+      "after_sha256": "4eaac31b23f65bf1a3cb561970858d97dc499d5dbc1354c8565e6395ae9bc5fe",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma.handoff.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma.handoff.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma.handoff.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma.handoff.trace.md",
+      "before_sha256": "e52842a4392e9fca910f5e5e481a6b1edf427a9e0e49bb50d42e9eea342a660e",
+      "after_sha256": "e84ef3d1987f80ba57148276a82082b78bfc95b3883f60436395e437d33255ad",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-stock-wrapper.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-stock-wrapper.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-stock-wrapper.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-stock-wrapper.evidence.trace.md",
+      "before_sha256": "3549a05b094f7616c72138fdaa47accdf0c016175287beef6bff648275402a35",
+      "after_sha256": "6a191b866a272e411b6774d37a45f5227fbf4408a81270f7dcbe6dad1f2c701e",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-restore-standard-mdk.task.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-restore-standard-mdk.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-restore-standard-mdk.task.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-restore-standard-mdk.task.trace.md",
+      "before_sha256": "6c87c38c7ef61a80693c3c58816095dfb069167ab444bfd156ebf1f6b87d78f7",
+      "after_sha256": "73a879a26b3242fc454a909998844988b3114da9729d63d217b5a0b8878ba6bd",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-historical-native-build-baseline-compared-with-v8.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-historical-native-build-baseline-compared-with-v8.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-historical-native-build-baseline-compared-with-v8.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-historical-native-build-baseline-compared-with-v8.trace.md",
+      "before_sha256": "35a1982f8a6b24775218ce87fdbfab710cb4f300e62aa4ebee2b76e9c83178c5",
+      "after_sha256": "abeaf558de379248c7d0037318f2f0721c731b3ef92c3cf43a032742f1b475d3",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-sigma-v8-attempt-several-incomplete-gradle-transforms.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-sigma-v8-attempt-several-incomplete-gradle-transforms.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-sigma-v8-attempt-several-incomplete-gradle-transforms.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-sigma-v8-attempt-several-incomplete-gradle-transforms.trace.md",
+      "before_sha256": "6f619d4fa8d258ae579f4ee4b2e12f4c81db137b25c860b891f05f2fb259fb14",
+      "after_sha256": "d381a600eb24f741d04192101b5e7a164298c41a0f98b5addb14beaf231c8cd6",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-transform-recovery.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-transform-recovery.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-2-sigma-v8-repeat.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-2-sigma-v8-repeat.evidence.trace.md",
+      "before_sha256": "c5e458df300a6c089591160974be8c88849f61c51ed2666c67fc041a44c0780f",
+      "after_sha256": "b389fb940fadf86ce1a4afce3ea6be6f10164d54a7d05ffdcd1737c794be0349",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-transform-recovery.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-transform-recovery.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-transform-recovery.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-transform-recovery.trace.md",
+      "before_sha256": "dfd68979831256f68a05a98c17a1bf3728b803233dfc2f44e53c7447c1603da5",
+      "after_sha256": "5bbd1ce5d191c6951c312b4ec361ebea11adc3e2e458cd178bcd253698fced6a",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-bounded-transform-recovery-candidate.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-bounded-transform-recovery-candidate.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-bounded-transform-recovery-candidate.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-bounded-transform-recovery-candidate.trace.md",
+      "before_sha256": "87ba11c57b470155ac8a269ba755f59210e95736cc683275abee63bc36a667ba",
+      "after_sha256": "c9dc9240a6236dc1341bdfdd0ed76a33184788d6f514eb300c9501d39fad9426",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-recover-gradle-transform-cache.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-recover-gradle-transform-cache.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-recover-gradle-transform-cache.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-recover-gradle-transform-cache.trace.md",
+      "before_sha256": "732b91787ab86ccd63e2f9adf0ab077d3cd979745cfbaa592f707eeb3a10127c",
+      "after_sha256": "f2c29339dcee2652b89b43883d8a7dce73325e7097c0c4af050a083b3cbdc637",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-sigma-v7-cache-failure.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-sigma-v7-cache-failure.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-sigma-v7-cache-failure.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-sigma-v7-cache-failure.trace.md",
+      "before_sha256": "4c6eda0abd9a006ad5a1401625173f5f2d533e412635d48d8a29a9c84b37e7c5",
+      "after_sha256": "be0ef1b79d100e0d48f3620e0a93ecfe34a475b400af1b58533f2039246988dd",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-java-25-asset-launcher.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-java-25-asset-launcher.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-java-25-asset-launcher.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-forge-to-sigma-java-25-asset-launcher.trace.md",
+      "before_sha256": "bf014903ef2520c9d061a62a818896c891c541d826024b91a203d69648337b7c",
+      "after_sha256": "fe9302a1c8d73df783d64c99fd49dcbba186ed5db2b00175e4327b906b615e8b",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-java-25-asset-launcher-candidate.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-java-25-asset-launcher-candidate.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-java-25-asset-launcher-candidate.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-java-25-asset-launcher-candidate.trace.md",
+      "before_sha256": "902e004f8c07c3d189801aa1679c42196778281f40cda5d7249cedfca6acf6e9",
+      "after_sha256": "d170abaa9b1993bde00b312d85c5930960f41937edf5cc561025339456707569",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-resolve-asset-launcher-toolchain.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-resolve-asset-launcher-toolchain.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-resolve-asset-launcher-toolchain.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-resolve-asset-launcher-toolchain.trace.md",
+      "before_sha256": "8bfedb2b86eb1835734e36e185c86b1913e5c254b8fd45b001d977f14a2b5a54",
+      "after_sha256": "ac6221021005fb2bdc4e63c1623cb5bd85d718aa8e7a8300f223bca7f3d3667e",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-sigma-v6-native-attempt.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-sigma-v6-native-attempt.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-sigma-v6-native-attempt.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-sigma-v6-native-attempt.trace.md",
+      "before_sha256": "a472b7428fa010cf95a7347bd7e69ae8b25fd5c06f1ed821a6574338dc4102f2",
+      "after_sha256": "3eff2a564414273377cec45b982c8dde9a8d3631f67224a46630fa6eef431d96",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-forge-to-sigma-retained-cache.handoff.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-forge-to-sigma-retained-cache.handoff.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-forge-to-sigma-retained-cache.handoff.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-forge-to-sigma-retained-cache.handoff.trace.md",
+      "before_sha256": "43d93501c9e56038bb9c9041709b71d5f9d16edfe778897d49793187966eefe3",
+      "after_sha256": "74164663afc8065bd3a2668ee8e155d515ac69a53e1f69d933bd05940de5a839",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-retained-cache-candidate.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-retained-cache-candidate.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-retained-cache-candidate.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-retained-cache-candidate.evidence.trace.md",
+      "before_sha256": "41b8d44316f135955d7a963d6e69882a92c16973aea8490a29609b7f0cd89626",
+      "after_sha256": "6cfdeefcb781e9ba513574dabbd9c99cab3ba6c68277ebb771784bf800acdef6",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-retained-cache-and-cleanup.task.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-retained-cache-and-cleanup.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-retained-cache-and-cleanup.task.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-retained-cache-and-cleanup.task.trace.md",
+      "before_sha256": "007c71e15c4cb7f81636fc201684efd4d3a6418b184d70f93e6f425ac2e2a3e5",
+      "after_sha256": "1b2f97337217574004319ff029b2584947136e04d377a1b3afd1ab1d1002874f",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-sigma-v5-cleanup-failure.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-sigma-v5-cleanup-failure.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-sigma-v5-cleanup-failure.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-sigma-v5-cleanup-failure.evidence.trace.md",
+      "before_sha256": "72a10e5843649006483a824c12b7edb65ddb5304320abe35c424bd747ebfa728",
+      "after_sha256": "46daba9ff69a2c982ade9690d3bc9a24ce4d671371d9e3415338f85ce9555f82",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-short-path-candidate.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-short-path-candidate.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-short-path-candidate.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-short-path-candidate.evidence.trace.md",
+      "before_sha256": "0d171275e27fe1645268f824195ef7f319c6546777c06b7e6d3d08f0b4cf6995",
+      "after_sha256": "f182755871db36f8ceda83f2cd0b48f0344464e20c4b0ca7c0b2ff26ef27021a",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-short-path-and-cache-boundary.task.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-short-path-and-cache-boundary.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-1-short-path-and-cache-boundary.task.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-short-path-and-cache-boundary.task.trace.md",
+      "before_sha256": "5acdae8384b321d56499bd0fc59a8b030775039e94a8665b9a8784041d16bd5e",
+      "after_sha256": "4e1cc26e81e4590c65fd106d883cf164455e0d97cd7fcfba55a12d34775f4e62",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-sigma-v3-build-result.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-sigma-v3-build-result.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-2-sigma-v3-build-result.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-sigma-v3-build-result.evidence.trace.md",
+      "before_sha256": "f325d9d45a102a18a21884bab1533b76eeb0edc9fa34c43b6226d3cd77c19bab",
+      "after_sha256": "e3dd91d57f95ae155f4928f857ef0e244ad20b961d4d0d0c91719a57b0605186",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-forge-to-sigma-native-diagnostic.handoff.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-forge-to-sigma-native-diagnostic.handoff.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-1-forge-to-sigma-native-diagnostic.handoff.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-forge-to-sigma-native-diagnostic.handoff.trace.md",
+      "before_sha256": "8c879ed8138c5cd8c9a6a70b20444e8cc2479e1396dd1401bcc0764810f3dcb5",
+      "after_sha256": "e4fe4c0b18efd94cce1ef7184b6765f0abc12a7974f4f3b7bec3058345bbbf75",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-1-native-diagnostic-candidate.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-native-diagnostic-candidate.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-native-diagnostic-candidate.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-native-diagnostic-candidate.evidence.trace.md",
+      "before_sha256": "a09f6c5cebe77662142d557880f93dccd0922cae3196e2d689b1f3c617eb9596",
+      "after_sha256": "5c05a7c9aeea2799318284ab59e42e46017610488a4ec3d407c58c9757d9d40f",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-1-windows-portability.task.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-windows-portability.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-1-native-diagnostic-candidate.json",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-native-diagnostic-candidate.json",
+      "before_sha256": "85c7e1927c766894e8f35f36d93691c9c9874ec6e7f7efb92c48dc8d8b3d627f",
+      "after_sha256": "85c7e1927c766894e8f35f36d93691c9c9874ec6e7f7efb92c48dc8d8b3d627f"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-1-windows-portability.task.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-1-windows-portability.task.trace.md",
+      "before_sha256": "c4599564fd88872c4449e1b76cc830bf315a6daa1028fcb61a08812f1d553fff",
+      "after_sha256": "e3ba4800049eb1d595f5b4cba4fea6029bf99963d1d2ae4143d36c5e520b7c42",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-1-sigma-client-result.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-1-sigma-client-result.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-sigma-client-result.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-sigma-client-result.evidence.trace.md",
+      "before_sha256": "5558c31be77855f4fdb8c6323b45d66762c27b8cda9a8e5622db1ea173d0a5ad",
+      "after_sha256": "8e702cea9194da3378685a84866165fd29e0f929a5311764f3b8212a2400523b",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-1-forge-to-sigma-result-recovery.handoff.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-1-forge-to-sigma-result-recovery.handoff.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-1-sigma-client-result.json",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-1-sigma-client-result.json",
+      "before_sha256": "6020ca218260410f814cbb7b113d9e28a2fca99cfd31c9fb5766103f8c7c2c8b",
+      "after_sha256": "6020ca218260410f814cbb7b113d9e28a2fca99cfd31c9fb5766103f8c7c2c8b"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-1-forge-to-sigma-result-recovery.handoff.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-1-forge-to-sigma-result-recovery.handoff.trace.md",
+      "before_sha256": "64a5802f3d62528ca26bf88fbd829f314e298f626a2e8df678e3a29368703706",
+      "after_sha256": "f8fedfe85647fc86bf9c10fc2a85f4a120f9ba33bc34566949c0b6f767ddfc32",
+      "before_parent": ".topics/work/source-activation/001-2-1-1-sigma-client-report.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-1-sigma-client-report.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-1-sigma-client-report.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-1-sigma-client-report.evidence.trace.md",
+      "before_sha256": "ef1dd6a40e900cb289406c5cf4016579709a181e40b59dc299041becdc09d971",
+      "after_sha256": "6137f583529f59b9b9c6550c6167b86e66a09c5b945105b1de59cfce23c871fa",
+      "before_parent": ".topics/work/source-activation/001-2-1-native-client-candidate.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-1-native-client-candidate.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-1-native-client-candidate.evidence.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-1-native-client-candidate.evidence.trace.md",
+      "before_sha256": "3aab3f057ee8d03aca919716b3c521cd067619f7727d07def5999100334fde98",
+      "after_sha256": "9412dabaf8fe7c02efbddb36103ffaf85f8fb3409d28a131282f9abf503d06ac",
+      "before_parent": ".topics/work/source-activation/001-2-native-lifecycle-smoke.task.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-2-native-lifecycle-smoke.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-2-native-lifecycle-smoke.task.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-2-native-lifecycle-smoke.task.trace.md",
+      "before_sha256": "c5fa8b755b1386eba540392dfaf60b97618f7cb855e260112116ed67b7f55c1c",
+      "after_sha256": "c8fe413f9e83f7199dc510a1af92163cb41b1b2c80519e6538006a06461969a8",
+      "before_parent": ".topics/work/source-activation/001-source-activation.task.trace.md",
+      "after_parent": ".topics/work/tasks/source-activation/001-source-activation.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/source-activation/001-source-activation.task.trace.md",
+      "to": ".topics/work/tasks/source-activation/001-source-activation.task.trace.md",
+      "before_sha256": "48733a613cd11db7a9831f78fa42fdc697aa532c29bd931d85d1a01beeb4aa87",
+      "after_sha256": "52dfc8a28626e7daaadfb19904997491c834daacfad9e9f18ee5c95bb91df5c8",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-1-1-m1-1-runtime-physical-base.milestone.trace.md",
+      "parent_disposition": "explicit-reanchor"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-1-1-active-zk-comparison.evidence.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-1-1-active-zk-comparison.evidence.trace.md",
+      "before_sha256": "585f3c19384323d03d8568eed73fe51e1b5a8f3f1b86b68ae7886117b7fb4a04",
+      "after_sha256": "281082e424374974c98b3f0b2033c984d1c0721fee107f0c3b54c60a3fdf027f",
+      "before_parent": ".topics/work/transport-stability/001-1-boarding-expiry-diagnosis.task.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-1-boarding-expiry-diagnosis.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-1-1-active-zk-replay.json",
+      "to": ".topics/work/tasks/transport-stability/001-1-1-active-zk-replay.json",
+      "before_sha256": "15db0f26b0e0404f37ad7bff26299e8b0d426ffb10b9f3d2fb0467d7368405f1",
+      "after_sha256": "15db0f26b0e0404f37ad7bff26299e8b0d426ffb10b9f3d2fb0467d7368405f1"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-1-2-1-1-1-1-1-1-1-1-sigma-v12-return.evidence.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-1-2-1-1-1-1-1-1-1-1-sigma-v12-return.evidence.trace.md",
+      "before_sha256": "7851e9b54d73290f148828f9727392520c8704fb048f79b43f02fcbf7515bfc7",
+      "after_sha256": "6b7ed1479540315616498eee88666d76a3ac8870b2cdc07ddde6ed4eff86c2c4",
+      "before_parent": ".topics/work/transport-stability/001-1-2-1-1-1-1-1-1-1-forge-to-sigma-focused-transport.handoff.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-1-2-1-1-1-1-1-1-1-forge-to-sigma-focused-transport.handoff.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-1-2-1-1-1-1-1-1-1-forge-to-sigma-focused-transport.handoff.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-1-2-1-1-1-1-1-1-1-forge-to-sigma-focused-transport.handoff.trace.md",
+      "before_sha256": "c492e701b2d1861a2b97741fb31fca62b26e307fc1e1f78803d71454cb2c4483",
+      "after_sha256": "cb3e3a419b2ef8212b98ac4f69117d41f368fbb298286da951d95796bdeb0e9b",
+      "before_parent": ".topics/work/transport-stability/001-1-2-1-1-1-1-1-1-v12-focused-candidate.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-1-2-1-1-1-1-1-1-v12-focused-candidate.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-1-2-1-1-1-1-1-1-v12-focused-candidate.evidence.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-1-2-1-1-1-1-1-1-v12-focused-candidate.evidence.trace.md",
+      "before_sha256": "e78206cbfbfef0fb23d028e6b093535d51614abc827e3997b2f0bfe9105d8967",
+      "after_sha256": "c37c869d81cfa4e2cc693e313d6a6dc7da0f16023b2ed793b2546fa4171103e4",
+      "before_parent": ".topics/work/transport-stability/001-1-2-1-1-1-1-1-finite-diagnostic-continuation.task.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-1-2-1-1-1-1-1-finite-diagnostic-continuation.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-1-2-1-1-1-1-1-finite-diagnostic-continuation.task.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-1-2-1-1-1-1-1-finite-diagnostic-continuation.task.trace.md",
+      "before_sha256": "af29c16896ab37574ca6ad02f774229384347f9bd7c0d0790569e1ed196a6c56",
+      "after_sha256": "8b233d4558ffba7ab640827c73e58a4859c3472b8fdc004fb7724d10f895c1da",
+      "before_parent": ".topics/work/transport-stability/001-1-2-1-1-1-1-sigma-native-mobility-return.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-1-2-1-1-1-1-sigma-native-mobility-return.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-1-2-1-1-1-1-sigma-native-mobility-return.evidence.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-1-2-1-1-1-1-sigma-native-mobility-return.evidence.trace.md",
+      "before_sha256": "50b9b1dae4d0efee4f6a90987ba445e83405f00be3b50025b9f0527fd92027bd",
+      "after_sha256": "5de80e909274ab778d3a19eb78abd65d5ccf1c3f37f26a69cbd4cc1d822353ea",
+      "before_parent": ".topics/work/transport-stability/001-1-2-1-1-1-forge-to-sigma-native-diagnostics.handoff.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-1-2-1-1-1-forge-to-sigma-native-diagnostics.handoff.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-1-2-1-1-1-forge-to-sigma-native-diagnostics.handoff.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-1-2-1-1-1-forge-to-sigma-native-diagnostics.handoff.trace.md",
+      "before_sha256": "614b9c7d13b6fc831d49ef52847269b48469e57ee172ccbe9612ac9280e8664c",
+      "after_sha256": "a94e0b04fbe3b27a7edf23c7a44c7b479da463d4619649cff6ecd1af6e6295d5",
+      "before_parent": ".topics/work/transport-stability/001-1-2-1-1-native-mobility-candidate.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-1-2-1-1-native-mobility-candidate.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-1-2-1-1-native-mobility-candidate.evidence.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-1-2-1-1-native-mobility-candidate.evidence.trace.md",
+      "before_sha256": "361336d913360983befd4eb8669d5de95eb24d37996c133294057db26f758673",
+      "after_sha256": "8866aebf71a89b3d8c96df2f7387842e9f0c1f217a5be22f47f2681fc6fbe1ad",
+      "before_parent": ".topics/work/transport-stability/001-1-2-1-native-mobility-diagnostics.task.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-1-2-1-native-mobility-diagnostics.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-1-2-1-native-mobility-diagnostics.task.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-1-2-1-native-mobility-diagnostics.task.trace.md",
+      "before_sha256": "cae84a8faa1c08014e27e25e0631498bf407c217d4521c929e0213c2ef442083",
+      "after_sha256": "59ee5d48474fcadb76c5d476312a45216944664b2524c3a3108bc3401abc916f",
+      "before_parent": ".topics/work/transport-stability/001-1-2-controlled-journal-delay.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-1-2-controlled-journal-delay.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-1-2-controlled-journal-delay.evidence.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-1-2-controlled-journal-delay.evidence.trace.md",
+      "before_sha256": "ba8829beb54c2844ba797c9b0e3541ae86a0f228f5025c5e6e6ab52d0d51f942",
+      "after_sha256": "cd75dd9bb44994fc8da8f08fb42dce05316851937842a8a962b034e928392ed0",
+      "before_parent": ".topics/work/transport-stability/001-1-boarding-expiry-diagnosis.task.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-1-boarding-expiry-diagnosis.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-1-boarding-expiry-diagnosis.task.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-1-boarding-expiry-diagnosis.task.trace.md",
+      "before_sha256": "8f7114ff94e2b26fd3e966ee143dbc20b44e64b0ebbb1d2ff4a33463850e9ea4",
+      "after_sha256": "a24380625b83aa0b6f98f62c92345a8cd4da26a39290a1b5baa291edb86ca504",
+      "before_parent": ".topics/work/transport-stability/001-transport-stability.task.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-transport-stability.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-2-1-movement-and-handoff-design.task.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-2-1-movement-and-handoff-design.task.trace.md",
+      "before_sha256": "b0b3d97865e86589c725ad2b9b571e52280ea6d9a39e6b203aefb937488878f3",
+      "after_sha256": "6412a81fa046bee59c1e0ed28168b851a84f456d41264f63e1e0de91677d703d",
+      "before_parent": ".topics/work/transport-stability/001-2-causal-correction-and-regression.task.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-2-causal-correction-and-regression.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-2-2-1-1-1-1-1-1-loaded-boarding-recovery.task.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-loaded-boarding-recovery.task.trace.md",
+      "before_sha256": "f5cc55a7fd0bb2b8ce842a83f68f54789329e024fdab6f748c43ebe408202c15",
+      "after_sha256": "865ee1da3bfd554a2934fd826c02a58311954194308563113ec71aada22b3ca0",
+      "before_parent": ".topics/work/transport-stability/001-2-2-1-1-1-1-1-sigma-native-held-pass.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-sigma-native-held-pass.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-2-2-1-1-1-1-1-sigma-native-held-pass.evidence.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-sigma-native-held-pass.evidence.trace.md",
+      "before_sha256": "c432572c105ab0a03ea9ae20cb3e2812952cad588cec2435ca4a71a802520c56",
+      "after_sha256": "f0e897bcc79783ade46e851c0a6bd35b411f3fa91b09330857437aea81f1df91",
+      "before_parent": ".topics/work/transport-stability/001-2-2-1-1-1-1-forge-to-sigma-held-capacity.handoff.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-forge-to-sigma-held-capacity.handoff.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-2-2-1-1-1-1-forge-to-sigma-held-capacity.handoff.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-forge-to-sigma-held-capacity.handoff.trace.md",
+      "before_sha256": "ece8e93fb588f009e5a077f939cf12222c45744810e6443a71a40026a30b64e8",
+      "after_sha256": "bb5751f536922e307aeafe461c7dbc821796ec7eb9485e0d80f40d638946731e",
+      "before_parent": ".topics/work/transport-stability/001-2-2-1-1-1-grounded-native-candidate.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-grounded-native-candidate.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-2-2-1-1-1-grounded-native-candidate.evidence.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-grounded-native-candidate.evidence.trace.md",
+      "before_sha256": "289634de52bbe966f318e7c9ac2154a04c84869a59c7e453dae9c3d495db83f4",
+      "after_sha256": "3c1540f99db2dc0688f0c2f64b86cb612ff86e49d6339ba17105cec2d17e1056",
+      "before_parent": ".topics/work/transport-stability/001-2-2-1-1-native-boarding-candidate.task.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-2-2-1-1-native-boarding-candidate.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-2-2-1-1-native-boarding-candidate.task.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-2-2-1-1-native-boarding-candidate.task.trace.md",
+      "before_sha256": "9a22adb001bc752628b32a13e15ac8a70937259ce5c930d6ae8eac045ad8a89c",
+      "after_sha256": "585fda6bb1af9546f7e023af22866f2e4792db69f7f329b68bfefa344ae1b78d",
+      "before_parent": ".topics/work/transport-stability/001-2-2-1-full-candidate-verification.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-2-2-1-full-candidate-verification.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-2-2-1-full-candidate-verification.evidence.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-2-2-1-full-candidate-verification.evidence.trace.md",
+      "before_sha256": "216b091daeabf2841da961d23ffb54c5495e9b7667753c592910e14aa6c69b2a",
+      "after_sha256": "4a150ff1652ffd900af7ae7e7149be978171a7cdcc95884310e5e4bf199a728f",
+      "before_parent": ".topics/work/transport-stability/001-2-2-boarding-opportunity-candidate.evidence.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-2-2-boarding-opportunity-candidate.evidence.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-2-2-boarding-opportunity-candidate.evidence.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-2-2-boarding-opportunity-candidate.evidence.trace.md",
+      "before_sha256": "bb234aa97ce3f5b4b05ba58db4626b93ca84651c47c335a0ced96bf974960527",
+      "after_sha256": "9353426ef2a8d4f0c04410e395bb59c5132715d0ceeba99e67d2d2db50d8ec02",
+      "before_parent": ".topics/work/transport-stability/001-2-causal-correction-and-regression.task.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-2-causal-correction-and-regression.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-2-causal-correction-and-regression.task.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-2-causal-correction-and-regression.task.trace.md",
+      "before_sha256": "b634e5b96dbbd9415428ac67596a2b7ded142ab7462a9fbbc3961bba2ac69b1a",
+      "after_sha256": "d39563a2d7b10420e94ee0e1a84a34acde0a6eb8a3402a3cfa140211c8ccc376",
+      "before_parent": ".topics/work/transport-stability/001-transport-stability.task.trace.md",
+      "after_parent": ".topics/work/tasks/transport-stability/001-transport-stability.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/transport-stability/001-transport-stability.task.trace.md",
+      "to": ".topics/work/tasks/transport-stability/001-transport-stability.task.trace.md",
+      "before_sha256": "77bc8e243bebb8c6abfd7673db0c9df8565dacb8c4e691391ad5d171b9bde647",
+      "after_sha256": "53aebd460690f2f2084363d65d2939bc3d05eb991da5d90501ed0da85ac04b23",
+      "before_parent": ".topics/001-sim-block-tower.project.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-1-2-m1-2-loaded-mobility.milestone.trace.md",
+      "parent_disposition": "explicit-reanchor"
+    },
+    {
+      "from": ".topics/work/windows-durability/001-1-1-publication-capability.evidence.trace.md",
+      "to": ".topics/work/tasks/windows-durability/001-1-1-publication-capability.evidence.trace.md",
+      "before_sha256": "72a5e233aad57f6bb9e60f8f20ec1e5bfa1a5b1dbb008a4ee007d21c125d0de2",
+      "after_sha256": "7e4929436968c5f99318d95210cb95961a56f7765ddd61049325e469d33d9620",
+      "before_parent": ".topics/work/windows-durability/001-1-qualify-platform-capability.task.trace.md",
+      "after_parent": ".topics/work/tasks/windows-durability/001-1-qualify-platform-capability.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/windows-durability/001-1-2-capability-blocker.evidence.trace.md",
+      "to": ".topics/work/tasks/windows-durability/001-1-2-capability-blocker.evidence.trace.md",
+      "before_sha256": "abb0c0ecb4da652787757a2af2d0f5caa2ca5c97ab1beb0816f61c865e7e7b93",
+      "after_sha256": "21c617eceb446e2aed6f28ac70f79b4736025fc05754e66fb1a594ab2027ba30",
+      "before_parent": ".topics/work/windows-durability/001-1-qualify-platform-capability.task.trace.md",
+      "after_parent": ".topics/work/tasks/windows-durability/001-1-qualify-platform-capability.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/windows-durability/001-1-directory-publication-probe.json",
+      "to": ".topics/work/tasks/windows-durability/001-1-directory-publication-probe.json",
+      "before_sha256": "27e11b96d02040384fdcccd7ab3172d05f460073e2a977c9d9cb42254d641c1f",
+      "after_sha256": "27e11b96d02040384fdcccd7ab3172d05f460073e2a977c9d9cb42254d641c1f"
+    },
+    {
+      "from": ".topics/work/windows-durability/001-1-qualify-platform-capability.task.trace.md",
+      "to": ".topics/work/tasks/windows-durability/001-1-qualify-platform-capability.task.trace.md",
+      "before_sha256": "d42b5ae63dae5832341f8aa979777456c239ca7fdb4a8c8a9555b145de15d0c7",
+      "after_sha256": "5684df129524441b07cf582412053d68014327fd72f7f14e6a98bfd76412c114",
+      "before_parent": ".topics/work/windows-durability/001-windows-managed-journal-durability.task.trace.md",
+      "after_parent": ".topics/work/tasks/windows-durability/001-windows-managed-journal-durability.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/windows-durability/001-2-close-managed-journal-regression.task.trace.md",
+      "to": ".topics/work/tasks/windows-durability/001-2-close-managed-journal-regression.task.trace.md",
+      "before_sha256": "976601fbefc33ed37a32002566f0c682afbc397cfc27b80be0cfe6a2cc927375",
+      "after_sha256": "6b5a700290c1fa9b3b3740bbf64b2f10d2127b67413d8cf3490c36f0ba59af98",
+      "before_parent": ".topics/work/windows-durability/001-windows-managed-journal-durability.task.trace.md",
+      "after_parent": ".topics/work/tasks/windows-durability/001-windows-managed-journal-durability.task.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": ".topics/work/windows-durability/001-windows-managed-journal-durability.task.trace.md",
+      "to": ".topics/work/tasks/windows-durability/001-windows-managed-journal-durability.task.trace.md",
+      "before_sha256": "0d6edcf22f12453b7d03addd9060836d7fd6c02d5e8c65fa6100f429636dc40c",
+      "after_sha256": "f3818fd9ce932fe88f3f9d75eb96922626ef3f9ce9b5557e53687a85b39c6d3c",
+      "before_parent": ".topics/work/delivery-roadmap/001-1-m1-1-runtime-physical-base.milestone.trace.md",
+      "after_parent": ".topics/work/plan/sim-block-tower/001-1-1-m1-1-runtime-physical-base.milestone.trace.md",
+      "parent_disposition": "preserved"
+    },
+    {
+      "from": "README.md",
+      "to": "README.md",
+      "before_sha256": "eca12a240e45d17e25de305f9a3bc1bfe76ac079dfc042cf3ce1b699b4a6fec1",
+      "after_sha256": "f0e7b7992ed79d752553001048e46601fe78daf3f35aa6358ba59cf6d1dab2c6"
+    }
+  ],
+  "body_target_comparison": "270 pre-existing and newly authored artifact records compared; no body changes except resolved markdown link targets",
+  "unchanged_predecessor_files_by_sha256": 2139
+}
