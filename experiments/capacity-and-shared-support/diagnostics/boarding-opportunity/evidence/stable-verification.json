@@ -1,0 +1,29 @@
+{
+  "scope": "exact disposable four-file candidate; not active production",
+  "candidate_recipe_sha256": "e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c",
+  "full_verifier_sha256": "be943c08f013828083eb900ac34e411f4c927c6958843d6225ac070f350b9941",
+  "full_stage_receipt_sha256": "b515451e51d33ec9258b3b4810066a694c0bcb4e9ffefe6b036cbf0801e955b7",
+  "full_receipt_sha256": "a0d0f7968579dee50c04a6e82a2f6c0fdd7f830ab36c5461dbb26803a09cbaae",
+  "full_invocations": 54,
+  "full_all_pass": true,
+  "architecture_negative_control_pass": true,
+  "runtime_boundary_verifier_sha256": "2257e4ee1f48db006f8459a2edb5aec1822c0ce43d078bc8c9764a706f13894e",
+  "runtime_boundary_extension_sha256": "d3632a95a68cb4c6dc5b1807ea1b3e946a57835fa75cf0440212aa32122a9200",
+  "runtime_boundary_receipt_sha256": "090a478e478a04802e94c6b10bcd253ce1947b9251ff36e89e0c1fb433d386d1",
+  "runtime_boundary_checks": 151,
+  "runtime_boundary_all_pass": true,
+  "native_runner_sha256": "3a52f2e7665889ad1a3543e90f88604e525315a4984a8efe524160bcf662f6c5",
+  "native_scenario_sha256": "c596d9d4c0f81f66218b0e00f2f03933b965d0df679936614d0d218d438b29eb",
+  "native_runner_controls_sha256": "3167773f331138f8f6a936bd46788a74c0e5085e023016e57d567f283aeb0647",
+  "native_runner_controls": 50,
+  "native_runner_controls_exit": 0,
+  "ordinary_active_sources_unchanged": 121,
+  "native": "NOT_RUN",
+  "strict_windows": "OPEN",
+  "setup_notes": [
+    "One in-memory authoring attempt for the new full verifier did not parse; no file/run produced. Corrected before materializing and executing the final verifier.",
+    "The runtime-boundary extension passed once against freshly compiled full-regression classes, then passed again with the independent clean reusable recipe."
+  ],
+  "candidate_command": "python -B scripts/native_activation.py --mode test --scenario capacity-held --candidate boarding-opportunity --expect-runner sbt-native-activation-client-v13",
+  "candidate_command_scope": "Prepared optional target path. NOT requested of Sigma now; native compile/run, flight precondition and normal loaded recovery not established."
+}

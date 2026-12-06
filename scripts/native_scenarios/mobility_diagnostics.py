@@ -5,7 +5,7 @@ from pathlib import Path
 import csv, json, os, re, shutil, subprocess, uuid, zipfile
 
 SCENARIO_ID = 'mobility-diagnostics'
-SCENARIO_IDS = (SCENARIO_ID, 'transport-integration', 'scaffold-only')
+SCENARIO_IDS = (SCENARIO_ID, 'transport-integration', 'scaffold-only', 'capacity-control', 'capacity-held')
 PASS_STATE = 'DIAGNOSTIC_COLLECTION_PASS_NOT_PRODUCT_ACCEPTANCE'
 OBSERVER_ROOT = 'scripts/native-diagnostic'
 OBSERVER_FILES = ('TEST-CLIENT-OPTIONS.defaults.txt', 'build.gradle', 'checks/CapacityJournalAudit.java', 'checks/DirectoryPublicationProbe.java', 'settings.gradle', 'src/main/java/com/simblocktower/transportprobe/ActivationClient.java', 'src/main/java/com/simblocktower/transportprobe/ActivationSignals.java', 'src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java', 'src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java', 'src/main/java/com/simblocktower/transportprobe/TransportDeadline.java', 'src/main/java/com/simblocktower/transportprobe/TransportInputStress.java', 'src/main/java/com/simblocktower/transportprobe/TransportProbe.java', 'src/main/java/com/simblocktower/transportprobe/TransportScenario.java', 'src/main/resources/META-INF/neoforge.mods.toml')
@@ -20,6 +20,7 @@ def plan_for(scenario):
     if scenario == SCENARIO_ID: return ('seed', *ARMS)
     if scenario == 'transport-integration': return ('transport',)
     if scenario == 'scaffold-only': return ('scaffold',)
+    if scenario in ('capacity-control','capacity-held'): return (scenario,)
     raise RuntimeError('Unknown diagnostic plan: '+str(scenario))
 EXPECTED = {'capacity-control':'PASS_M12_SHARED_CAPACITY_SCOPED',
             'capacity-held':'PASS_M12_SHARED_CAPACITY_SCOPED',
@@ -179,6 +180,30 @@ def run_boot(e, api, project, gradle, arm, world=None, seed=None):
     return row,client,folder
 
 
+def grounded_capacity_witness(events, api):
+    """The setup is not the ground proof: require the later real ready observation."""
+    def one(kind):
+        matches=[(i,r[3]) for i,r in enumerate(events) if r[2]==kind]
+        api.require(len(matches)==1,'Expected one '+kind)
+        return matches[0]
+    setup_i,setup=one('DIAG_GROUNDED_SETUP')
+    initial_i,initial=one('CAPACITY_PLAYER_INITIAL')
+    ready_i,ready=one('DIAG_GROUNDED_READY')
+    api.require(setup_i<initial_i<ready_i,'Grounded fixture observations out of order')
+    def who(text):
+        found=re.match(r'^entity=([0-9a-f-]{36});',text)
+        api.require(found is not None,'Missing grounded player identity')
+        return str(uuid.UUID(found[1]))
+    person=who(setup)
+    api.require(who(initial)==person and who(ready)==person and
+                '; gravityFence=false; wasFlying=' in setup and
+                setup.endswith('; flying=false; ticket=none') and
+                ready.endswith('; ground=true; gravityFence=false; flying=false; ticket=none'),
+                'Grounded player evidence contradicts fixture preconditions')
+    return {'player':person,'was_flying':'; wasFlying=true;' in setup,
+            'setup_row':setup_i+1,'ready_row':ready_i+1,'actual_ground_ready':True}
+
+
 def classify_arm(row,folder,api):
     if row['state']!='COLLECTED': return
     try:
@@ -229,6 +254,8 @@ def classify_arm(row,folder,api):
             else:
                 api.require(requested=='120' and int(start)>=0 and timeout=='false' and len(gate)>0 and pending,
                             'Held condition not established')
+        if row['name'].startswith('capacity') and lines[1]==EXPECTED[row['name']]:
+            row['grounded_setup']=grounded_capacity_witness(events,api)
         row['question_disposition']=('SCOPED_PROBE_PASS' if lines[1]==EXPECTED[row['name']]
             else 'UNDERFILL_OBSERVED' if 'departure without full mixed occupancy' in complete[0] and departures
             else 'SCOPED_PROBE_FAIL_OR_TIMEOUT')
@@ -362,6 +389,23 @@ def collect_arms(e,api,project,gradle,plan,audit):
                 e.save()
 
 
+def require_candidate_success(plan, result, api):
+    api.require(len(plan)==1 and plan[0] in ('capacity-control','capacity-held'),
+                'Unexpected candidate test scope')
+    api.require(result.get('name')==plan[0] and result.get('state')=='COLLECTED'
+                and result.get('question_disposition')=='SCOPED_PROBE_PASS'
+                and result.get('independent_oracle_exit')==0,'Candidate capacity oracle did not pass')
+    api.require(result.get('grounded_setup',{}).get('actual_ground_ready') is True,
+                'Candidate grounded player precondition not observed')
+    if plan[0]=='capacity-held':
+        samples=result.get('boarding',{})
+        api.require(samples.get('requested_posts')==120 and samples.get('order13_gate_samples')==120
+                    and samples.get('order13_pending_samples',0)>0
+                    and samples.get('order13_distinct_poses_while_gate')==1
+                    and samples.get('timed_out') is False,
+                    'Candidate intervention not established across all 120 Posts')
+
+
 def run(e, api):
     e.receipt['native']='STARTED';e.receipt['client']='STARTED'
     e.receipt['diagnostic_native_arms']=[]
@@ -379,7 +423,8 @@ def run(e, api):
     for path,digest in e.receipt['inputs'].items():
         if path in EXCLUDED:continue
         dst=project/path;api.require(not dst.exists(),'Diagnostic source overlap')
-        api.directory(dst.parent);shutil.copy2(api.ROOT/path,dst);api.require(api.sha(dst)==digest,'Product input changed')
+        e.materialize_source(path,dst)
+        api.require(api.sha(dst)==digest,'Product input changed')
     shutil.copy2(api.ROOT/'gradle.properties',project/'gradle.properties')
     gradle=api.stage_wrapper(project,e.receipt['build_inputs'])
     # Only the expressly selected broad profile repeats these independent questions.
@@ -415,4 +460,6 @@ def run(e, api):
     e.receipt['diagnostic_exclusions']=['ordinary product v10 two-boot regression','two distinct real online players','multi-worker floor takeover','general unloaded/reconnect recovery','power-loss durability','full strict Foundation and M1.2 acceptance']
     e.save()
     api.require(all(r['state']=='COLLECTED' for r in e.receipt['diagnostic_native_arms']),'One or more native arms incomplete; inspect individual evidence')
+    if e.receipt.get('source_candidate') is not None:
+        require_candidate_success(plan,e.receipt['diagnostic_native_arms'][0],api)
     return PASS_STATE

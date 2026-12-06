@@ -324,10 +324,25 @@ public final class TransportProbe {
         require(root.lifts.car(CAR).filter(v->v.phase()==Phase.IDLE&&v.station().equals(a.id())).isPresent()&&root.lifts.car(SECOND).filter(v->v.phase()==Phase.DORMANT&&v.station().equals(destination.id())).isPresent(),"upper station not vacated");
         require(rt.port.observe(dy(c,-1)).fingerprint().equals("stone")&&rt.port.observe(c).fingerprint().equals("air")&&rt.port.observe(dy(c,1)).fingerprint().equals("air"),"player start platform not physically clear");
         require(level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class,new net.minecraft.world.phys.AABB(c.x(),c.y(),c.z(),c.x()+1,c.y()+2,c.z()+1),v->v!=player).isEmpty(),"player start platform occupied");
-        require(!player.getAbilities().flying&&!player.isNoGravity(),"player scenario requires ordinary grounded Creative mode, not flight");
         log("PLAYER_PREPARE",bodySample(player)+"; NPC trip complete; no player ticket");
-        player.teleportTo(c.x()+.5,c.y(),c.z()+.5);player.setDeltaMovement(0,0,0);
+        prepareGroundedPlayer(c);
         log("PLAYER_INITIAL","player="+player.getUUID()+"; station="+destination.id()+"; setup only before ticket; "+bodySample(player));
+    }
+    /** Fixture placement only, before a ticket. Vanilla flight sync, followed by
+     * normal physics. Never write onGround, bypass collision or grant a transport ACK. */
+    private void prepareGroundedPlayer(CellKey c){
+        require(player.isCreative()&&player.level()==level&&rt.root.lifts.ticket(player.getUUID()).isEmpty(),"grounded setup requires a fresh Creative player without ticket");
+        require(!player.isNoGravity(),"unexpected gravity fence before player setup");
+        var floor=dy(c,-1);
+        require(rt.port.observe(floor).fingerprint().equals("stone")&&rt.port.observe(c).fingerprint().equals("air")&&rt.port.observe(dy(c,1)).fingerprint().equals("air"),"player setup platform not physically clear");
+        require(level.getEntitiesOfClass(net.minecraft.world.entity.Entity.class,new net.minecraft.world.phys.AABB(c.x(),c.y(),c.z(),c.x()+1,c.y()+2,c.z()+1),v->v!=player).isEmpty(),"player setup platform occupied");
+        boolean wasFlying=player.getAbilities().flying;
+        player.getAbilities().flying=false;
+        player.onUpdateAbilities();
+        player.teleportTo(c.x()+.5,c.y(),c.z()+.5);
+        player.setDeltaMovement(0,0,0);
+        require(!player.getAbilities().flying&&!player.isNoGravity(),"grounded player setup did not disable flight");
+        log("DIAG_GROUNDED_SETUP",bodySample(player)+"; wasFlying="+wasFlying+"; flying=false; ticket=none");
     }
     /** New physical acceptance candidate. Initial topology and demand are staged;
      * native first-body, path and carrier ports perform all motion. No NPC fixture
@@ -371,7 +386,7 @@ public final class TransportProbe {
             var profile=new RoomVolumeReadback.Profile("m12-capacity-spawn-v1",section,external,List.of(origin,a),List.of(review),Map.of(review.id(),List.of(origin.anchor(),a.anchor())));
             rt.port.watchAll(expected.keySet());
             step("fresh arena loaded",()->expected.keySet().stream().allMatch(k->rt.port.observe(k).availability()==WorldCellsPort.Availability.ENTITY_TICKING));
-            action("paint initial capacity fixture only",()->{paintSurfaceFixture(y);require(!player.getAbilities().flying&&!player.isNoGravity(),"capacity fixture requires ordinary grounded Creative mode");player.teleportTo(a.anchor().x()+.5,a.anchor().y(),a.anchor().z()+.5);log("CAPACITY_PLAYER_INITIAL",bodySample(player));});
+            action("paint initial capacity fixture only",()->{paintSurfaceFixture(y);prepareGroundedPlayer(a.anchor());log("CAPACITY_PLAYER_INITIAL",bodySample(player));});
             step("exact fixture readback",()->expected.entrySet().stream().allMatch(e->e.getValue().equals(rt.port.observe(e.getKey()).fingerprint())));
             var host=new Actor(id(1),true);var member=new Actor(id(2),false);command("fixture issue",()->root.towers.planIssue(host,TOWER.value(),member.player()),TransportProbe::yes);command("fixture place",()->root.towers.planPlace(member,TOWER.value(),0,"M1.2 capacity fixture",new Placement(core,Facing.NORTH,new Template(40,24,5,10),new HeightLimits(level.getMinY(),320)),ServerFoundationRuntime.ordinaryDayTime(level)),TransportProbe::yes);
             command("start ordinary clock",()->root.towers.planStart(host,ServerFoundationRuntime.ordinaryDayTime(level)),TransportProbe::yes);command("register fixture upper floor",()->root.floors.planRegister(TOWER,1),TransportProbe::yes);
@@ -380,7 +395,11 @@ public final class TransportProbe {
             command("declare spawn-support section",()->root.builds.planRegister(section),v->require(v.pending()==1,"support plan"));verifySupport(section,support,id(8));
             var keys=new ArrayList<>(expected.keySet());keys.remove(support);for(int i=0;i<keys.size();i+=32){var batch=List.copyOf(keys.subList(i,Math.min(i+32,keys.size())));command("claim exact initial cells "+i,()->{var events=new ArrayList<Event>();for(var k:batch){var t=root.world.planClaim(k,TOWER,expected.get(k),rt.port);require(t.value().code()==WorldMutationGateway.Code.ACCEPTED,"claim "+k+": "+t.value());events.addAll(t.events());}return Transition.of(true,events);},TransportProbe::yes);}
             action("compose actual capacity station/movement",()->{require(new RoomVolumeReadback(profile,root.builds,root.routes,root.world,rt.port).completeCheck(section).matches(),"spawn profile mismatch");rt.installStationPresence(List.of(profile));motion=rt.installMovement();carrier=rt.installPlayerCarrier(wire);lift=rt.openLiftAccess(SERVICE,palette,List.of(lower,upper));ports=observed();transportWritesEnabled=true;require(rt.port.writes()==0,"fixture must not contain product writes");});
-            step("actual player ready at origin",()->player.onGround()&&!player.isNoGravity()&&!player.getAbilities().flying&&at(player,a.anchor()));
+            step("actual player ready at origin",()->{
+                if(!player.onGround()||player.isNoGravity()||player.getAbilities().flying||!at(player,a.anchor()))return false;
+                require(root.lifts.ticket(player.getUUID()).isEmpty(),"player ticket appeared before capacity setup complete");
+                log("DIAG_GROUNDED_READY",bodySample(player)+"; flying=false; ticket=none");return true;
+            });
             command("request real leading player",()->root.lifts.planPlayerQueue(player.getUUID(),SERVICE,a.id(),b.id(),BOTH,lift),t->{require(t.player(),"player ticket");orders.put(t.person(),t.order());});
             step("actual player at first queue cell",()->queued(player.getUUID(),player,0));
             // Staging exactly 22 calls before opening the normal dispatch driver.

@@ -1,0 +1,310 @@
+{
+  "command": [
+    "java",
+    "-Djava.io.tmpdir=/tmp/sbt-resume-sjkaks40/sim-block-tower/dist/test/boarding-opportunity/clean-affected-tmp",
+    "-cp",
+    "/tmp/sbt-resume-sjkaks40/sim-block-tower/dist/test/boarding-opportunity/clean-foundation:/tmp/sbt-resume-sjkaks40/sim-block-tower/dist/test/boarding-opportunity/clean-affected-tests",
+    "com.simblocktower.foundation.LiftFleetSuite"
+  ],
+  "exit": 0,
+  "out": "PASS_JVM_LIFT full cabin, individual destinations, direction-aware pickup, opposite FIFO, real file + moving checkpoint + stale action + completion\nPASS_JVM_LIFT body generation, no virtual live rider, safe return, stale window and waiting cancellation\nPASS_JVM_LIFT express sparse stations and isolated blocked shaft, second tower service traffic\nPASS_JVM_LIFT durable local button/dock faults, independent station traffic, no premature arrival, checkpoint and verified repair\nPASS_JVM_LIFT exit lost ACK / append failure, ambiguous=false\nPASS_JVM_LIFT exit lost ACK / append failure, ambiguous=true\nPASS_JVM_LIFT bounded boarding window without timeout release; real I0.4b checkpoint with active lift leg + fleet suffix\nPASS_JVM_LIFT actual FileJournal held append, shaft invalidation during ACK, no stale rearm, one arrival and replay\nPASS_JVM_LIFT ready FIFO prefix without skipping blocked head\nTRAFFIC seed=0 persons=80 floors=15 finish=520 stops=47 peak=21 p95_wait_fixture=405 worst_wait_fixture=470\nTRAFFIC seed=1 persons=97 floors=18 finish=710 stops=62 peak=21 p95_wait_fixture=635 worst_wait_fixture=635\nTRAFFIC seed=2 persons=114 floors=21 finish=730 stops=67 peak=21 p95_wait_fixture=610 worst_wait_fixture=725\nTRAFFIC seed=3 persons=131 floors=24 finish=1250 stops=104 peak=21 p95_wait_fixture=1070 worst_wait_fixture=1215\nTRAFFIC seed=4 persons=148 floors=27 finish=1345 stops=113 peak=21 p95_wait_fixture=1150 worst_wait_fixture=1255\nTRAFFIC seed=5 persons=165 floors=30 finish=1635 stops=129 peak=21 p95_wait_fixture=1505 worst_wait_fixture=1510\nPASS_JVM_LIFT 735 finite-demand passengers in 6 seeded scenarios; stops=522 peak=21; 84 physical-fixture/offscreen parity passengers each\nPASS_JVM_LIFT mixed player/NPC FIFO, shared capacity, explicit physical proof, no synthetic NPC, checkpoint and stale cancellation\nPASS_JVM_LIFT demand-settled boarding: unready head, unresolved offer, full capacity, opposite direction, physical close proof\nLIFT_FLEET_JVM_PASS 18448 checks / 12 groups\n",
+  "err": "",
+  "restored": [
+    {
+      "member": "VERIFIERING/compatibility/ExportArrivalPredecessor-I0.16a.java.txt",
+      "sha256": "d93ea39b25c3aabc639f04ecb763d52b7c73bdc0ba9c271598c103e4f75df8ab"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportConsumedQuotePredecessor.java",
+      "sha256": "75e176acad28becb816d430a6e276ec18ea151ab5eba3257051abeb24e9711ae"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportHotelPredecessor.java",
+      "sha256": "d92d15a88bba477af188387717eada5ad2ee5ed44ccfcccb92b57ac80c72d05b"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportHousingPredecessor.java",
+      "sha256": "b23bcec5c16d88591254f25b5f379fa3a11c9ca1811e0288d495be5dad395da2"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI02dCheckpoint.java",
+      "sha256": "431e70b0da7dba16e4877a24f64d5813a154633df341e97ff37fe908a1b27959"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI03aCheckpoint.java",
+      "sha256": "409c95a7b8607151e1d14cf4883e7416cc8d285060cecc14cbf466bbe839077d"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI03bCheckpoint.java",
+      "sha256": "242886610eeed3e821cd6bf26d32c1b319a3f93c7f50d07fd138860b44c522d7"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI04aCheckpoint.java",
+      "sha256": "748e0b7825f14a9ec122745cb5e8f8162743d73b3011ec0e00e58048c5cc7cc0"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI04bCheckpoint.java",
+      "sha256": "3f6e5fa9ce0732ca9e7c72ab62b9ce8a86fea482bd1e338d29efd4326633d123"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI05aCheckpoint.java",
+      "sha256": "56ba233e31f2712ac9651f65ef12e1a5b603220bbb04627bd42a49b016f96c3b"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI05bCheckpoint.java",
+      "sha256": "05b20cc3fd96347f0f7aa299a7727d070e727e38890a3c84c9c8414bd29a2224"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI06aCheckpoint.java",
+      "sha256": "203ac38a25c05c5604f903c29779d693ff4d8ec9bdcbbe35aab3d0cf37c6c99d"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI06bCheckpoint.java",
+      "sha256": "788b22b7835ba6136f0dc2d92471761dc5c312e58df59eacab6c13794b0e1cdc"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI07aCheckpoint.java",
+      "sha256": "609e6afc4f9cbea8e33ba76b6cb4408c315426993b3d1aa382a582195f64c1ae"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI08bScaffoldCheckpoint.java",
+      "sha256": "1ca29bc0792d5bb8632ff59615c589c805cdf43818c565d7afe75110851d7182"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI09aCheckpoint.java",
+      "sha256": "1e5325fba02101e4037b4f3e5424967679091cbf8a6072e8897d4eaba765a5b7"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI09bLiftCustody.java",
+      "sha256": "df61b76498474beed4dcefdf875729028b7a980899419c23632217eb89ad0e2d"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI10aCheckpoint.java",
+      "sha256": "aed2354c9bae8f18f7eeed697e95f069bc81f01bfd43eb4cbb9a5701f6c6115c"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI10bCheckpoint.java",
+      "sha256": "28c0d36206cb3ca916797958d2817f9d44b33ab54a8add7de1bd013a0d4d64e7"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI11aRecoveryCheckpoint.java",
+      "sha256": "420afe2ba6f95238e1c85db5ad9cb9e95d8a9bdbfbe549c32e0bb3b852ab5871"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI11bServiceCheckpoint.java",
+      "sha256": "eab5118b740d6290f043be07bba7de57a2183a9c05ae0b4503eaa9bf38cc0357"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportI12aApplicantCheckpoint.java",
+      "sha256": "165ace5efa43cbcca3d117ea5fb9f6dbe5830592f3f9f46c874de8506f0ad13d"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportIncidentPredecessor.java",
+      "sha256": "e543e75a308838a01314470a159f53a7f89f976297b411fbb8e20fe4ce213fe3"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportRealK3Predecessor.java.txt",
+      "sha256": "c1d94e4b0e66c499ebada9fc45310379e967097e9f6b55d32d91782f13dcfd88"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportScheduledServicePredecessor.java",
+      "sha256": "a72a8654f8a9062e725e2ebe5bd0101a86df52427563746107c5c323a644100b"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportTimedPredecessor.java",
+      "sha256": "aed4b8cf9ce9c7124b827dd389df98f989722cd1c3fd366af1b213a7e4577d80"
+    },
+    {
+      "member": "VERIFIERING/compatibility/ExportWastePredecessor.java",
+      "sha256": "975ee4fc2a68968770cd3ecba423a869026c860878e793950578acaa1cd97947"
+    },
+    {
+      "member": "VERIFIERING/compatibility/I0.13a-TIMED-PREDECESSOR.md",
+      "sha256": "1ad5c5c94b98d61e34b407a25e3dcd0a6f79c10774547a20a9781f43e4ecf2a3"
+    },
+    {
+      "member": "VERIFIERING/compatibility/I0.13b-INCIDENT-PREDECESSOR.md",
+      "sha256": "5f6ce9abc3f6c9a139c6728ca9eb10737875fc3ba9db3fab7d19be6217ec617c"
+    },
+    {
+      "member": "VERIFIERING/compatibility/I0.14a-HOUSING-PREDECESSOR.md",
+      "sha256": "a2be0a224b2ca94171ba63361cbf6881f6f47834bc6973f4d9713422bb207a26"
+    },
+    {
+      "member": "VERIFIERING/compatibility/I0.14b-HOTEL-PROGRESSION-PREDECESSOR.md",
+      "sha256": "22698f37c12145b4c02b1f34b74f332326abee31898f7155fcb54edeeb0663c4"
+    },
+    {
+      "member": "VERIFIERING/compatibility/I0.15a-SERVICE-SCHEDULE-PREDECESSOR.md",
+      "sha256": "f39c927f6d810239971d881c46d280c429f73875834bf03f8ce846e5c325688e"
+    },
+    {
+      "member": "VERIFIERING/compatibility/I0.15b-WASTE-AND-QUOTE-PREDECESSORS.md",
+      "sha256": "03c16b4ceacd545019b94624b8942d42a28e834cd156fc129b72f4818266d63c"
+    },
+    {
+      "member": "VERIFIERING/compatibility/SHA256-I03b-FIXTURES.txt",
+      "sha256": "534e6a1b2542019d2ec37959ef366ebc3194da3dfe0d1a94b757c9a07073e84e"
+    },
+    {
+      "member": "VERIFIERING/compatibility/SHA256-I04a-FIXTURE.txt",
+      "sha256": "6ea4440e0405641c7c17997bfe21d9766ecde811a9bfcc118f1d24a0e9aa799c"
+    },
+    {
+      "member": "VERIFIERING/compatibility/SHA256-I05a-FIXTURE.txt",
+      "sha256": "eb17451afb81389c3fcd26892e4162d03c5d748d92dcea2820449cd657febb78"
+    },
+    {
+      "member": "VERIFIERING/compatibility/SHA256-I05b-FIXTURE.txt",
+      "sha256": "ea4fff6fc4969e4eaaacb45a71528ba7d05c4b976bd6009c522972246815aca9"
+    },
+    {
+      "member": "VERIFIERING/compatibility/SHA256-I06a-FIXTURE.txt",
+      "sha256": "a15dd1d6903d1a7c0f628acc265fe9d838fcf5f75b917d7d664cdd4037151dbe"
+    },
+    {
+      "member": "VERIFIERING/compatibility/SHA256-I06b-FIXTURE.txt",
+      "sha256": "5080ba073bf2a35ba006eceeb318ca6bfa779f39fa511bfbf5cc0b624cddac95"
+    },
+    {
+      "member": "VERIFIERING/compatibility/SHA256-I08b-SCAFFOLD-FIXTURE.txt",
+      "sha256": "2cd96267a4f40dab05d222d7918dbb287110575326ec63f463205d4b791cedc1"
+    },
+    {
+      "member": "VERIFIERING/compatibility/SHA256-I09a-FIXTURE.txt",
+      "sha256": "2f949440968a28f72f81575f2b905b193eb5aa016d04c69e097c02505f19f9a8"
+    },
+    {
+      "member": "VERIFIERING/compatibility/SHA256-I09b-CUSTODY-FIXTURES.txt",
+      "sha256": "e095bff47b13c18a9aeafd3797de99a42ef02778f7629b0251879a5615094252"
+    },
+    {
+      "member": "VERIFIERING/compatibility/SHA256-I10a-WORKSITE-FIXTURE.txt",
+      "sha256": "bbc1a0778c0bda294a0e055e02c2ad92798c27a843632bf221500fd75db60517"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i02d-checkpoint.bin",
+      "sha256": "1fee0eccdc973e058aec84ab4c7e1bb235c1c23da692856ef4075bf0b4f3a631"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i03a-started-checkpoint.bin",
+      "sha256": "25ca61d3d983a07fc5763ddfc32eb9c1bec26f018b2002a99481b1e3dd7521be"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i03b-land-v1-checkpoint.bin",
+      "sha256": "6baa74175256e37d9f259f40d4e06e2dbf0c8c083b4ea2454179177c7ec61c0a"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i03b-land-v1-journal.bin",
+      "sha256": "46ef29da227daa115fd81143e7336d041b643314fdec284d7ec84b83e419c69c"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i04a-checkpoint.bin",
+      "sha256": "b3b4aae1251927fabdbb405c9ae730e426abed3bedc4a8cce407ea56f5c549a3"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i04b-checkpoint.bin",
+      "sha256": "e58290bd8adaf448b381558e66834782b3e627509e9741f88cc96fd3c36cfdca"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i05a-checkpoint.bin",
+      "sha256": "445c737b62c94bcbaa2580416ad3ed5911dc352a02711db835201800f00bf706"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i05b-checkpoint.bin",
+      "sha256": "82a73bcdd93be7526ae54888b3d981f45f9ce5c9b22b57ed219780c9d4eccde7"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i06a-checkpoint.bin",
+      "sha256": "ffe7c25c2fccc888eba2438cf4fc31e12e8cb7afd55986c8d463fd4c1edb74ba"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i06b-checkpoint.bin",
+      "sha256": "cc90ac01a694af91a135c76fe80b4798c8a601598c831072c9a1badf07270e61"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i07a-checkpoint.bin",
+      "sha256": "b43f350f39ab00e94b0d1e53c4ebd9630a93c53b07764c2c0c9f43f70aacd2e9"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i08b-scaffold-checkpoint.bin",
+      "sha256": "c9614af92c4b2c0f367988ece377c3fc309f79ee5f033a9605b871095021de25"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i09a-worksite-checkpoint.bin",
+      "sha256": "4406fa56eb1ed9faf922bf21713237c7ef6a5b12e96c4bed5ab3c2e8c7358474"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i09b-active-custody-checkpoint.bin",
+      "sha256": "8b89e3d364f79327f379f569d17ff540563da2a828f61c65320981b866a86b10"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i09b-active-custody.journal",
+      "sha256": "83804a03c0c69a9bc706a94047a9a47fa0fe01e81d5df4f11255d17fe68b2b3f"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i10a-crew-worksite-checkpoint.bin",
+      "sha256": "ecad08a8601f234343b3dad280a6e20af7ebe9b2aee3f2d43ad056dac8731827"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i10b-paid-order-checkpoint.bin",
+      "sha256": "c4cc0a85785d6b0649f5f0bd95863f96bad75f5a43fd9fc4abbf3444183c140c"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i11a-terminal-build-checkpoint.bin",
+      "sha256": "cb217b0b15549dfa1d1eaf42f603044db4ff1e02e062b30dc9aa2ad3dbae87cc"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i11b-active-service-checkpoint.bin",
+      "sha256": "57dc8bb90e62e3fc01cade674165f0ba3f0ffa3ba831b9c932011df9d77128fe"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i12a-applicant-checkpoint.bin",
+      "sha256": "0b073b5d36d9978ea53c511518e8870501e7865783f336185ea24f0c866ef154"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i13a-untimed-worksite-checkpoint.bin",
+      "sha256": "1d7879e16fb7b38be8ec183351d72f5bac4448689b760b240d8e50ca17946216"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i13b-active-incidents-checkpoint.bin",
+      "sha256": "4ab3a8fdf9b25418190d6cc94e3291ac6365f5cdceebdcff6eec9344f9a16aaf"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i14a-active-housing-checkpoint.bin",
+      "sha256": "fee1aef2d2a7255dffcd2601a5ceffe20c735c38038e9a0ba81e452396d0e286"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i14b-hotel-progression-checkpoint.bin",
+      "sha256": "630b91b7c9519079d5bdfa79142952fda34ac99d14103afeb2466fbd15174f5d"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i15a-legacy-service-schedule-checkpoint.bin",
+      "sha256": "8d02219eb7188098a9cf648a9b0c636c4debc7ea043c04d85becae8fe1bafdac"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i15b-active-service-checkpoint.bin",
+      "sha256": "3ef787de41facace38fddcd4d119ae2a4be47bbfd8b518f7345fdb7dfb511147"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i15b-consumed-quote-checkpoint.bin",
+      "sha256": "aefad9dd3fe5f43dec12ef93c374437602fc58cbdfafb958af74a8d08cf91382"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i16a-active-pedestrian-checkpoint.bin",
+      "sha256": "eafad7688bf673dc5ca4163976707af8e4b8da1bc80762cf2c628884c807fee2"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i17g-k3r3-real-checkpoint.bin",
+      "sha256": "d9fe88277d597cd0a8f65e750bad367e56002a20bb94f7b73682896783414c0c"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i17l-room-input-checkpoint.bin",
+      "sha256": "cd1912faa8bf26c64f4a16590354b5e766780aa8953be2948fb164b639a302cf"
+    },
+    {
+      "member": "VERIFIERING/compatibility/i17m-profile-checkpoint.bin",
+      "sha256": "804b13c762758f956b932cdbfa53b1a4802bb358e5df26823ecb7f393bc61eeb"
+    }
+  ]
+}

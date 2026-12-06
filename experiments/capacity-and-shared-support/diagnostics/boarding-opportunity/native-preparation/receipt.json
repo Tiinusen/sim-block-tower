@@ -1,0 +1,98 @@
+{
+  "scope": "native held candidate preparation, not native execution",
+  "predecessor": "sim-block-tower-004-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1.handoff-package.zip",
+  "predecessor_workspace_sha256": "58bd35e7c8b042ef617645865bbdb18362c7a94a18b96174e80589d597159399",
+  "target_api_source": {
+    "external_return": "allt.zip",
+    "member": "diag-project/dist/test/build/moddev/artifacts/minecraft-patched-26.3.0.103-sources.jar",
+    "sha256": "efa010fd202db9e2c9f44c42bcb62ce633bafb72753a3df7156ed709273e30b0",
+    "source_members": {
+      "net/minecraft/server/level/ServerPlayer.java": "ae62f3fd26cf25a0b0e0af4b4e61fa1a1eca6b563bec71847daf7d90b18b7307",
+      "net/minecraft/world/entity/player/Abilities.java": "937b2b04536f8e6d2ffd8641bf270a52f400e7df7cf297a128274efc88555377",
+      "net/minecraft/server/network/ServerGamePacketListenerImpl.java": "60610047f1c11661b2188f08066793842c84594667332ea0524de38a472f19a1",
+      "net/minecraft/client/multiplayer/ClientPacketListener.java": "499f4f490158c29f55ece5c03b4b8e6e7e7977f45ef08ff8ebfca94572db87d4",
+      "net/minecraft/client/player/LocalPlayer.java": "10a5a2a7211dd8527ab0ff29fd062e55db38dff9ca749952fec5a5da992b7060"
+    },
+    "observations": [
+      "Abilities.flying is a public boolean.",
+      "ServerPlayer.tick uses flying=false then onUpdateAbilities when flight is no longer permitted; ServerPlayer.onUpdateAbilities sends ClientboundPlayerAbilitiesPacket if connected.",
+      "ClientPacketListener.handlePlayerAbilities assigns flying from the packet.",
+      "ServerGamePacketListenerImpl handles ordinary client flight requests subject to mayFly; no permanent flight prohibition introduced.",
+      "LocalPlayer naturally clears Creative flight when grounded; no forced onGround or disabling gravity."
+    ]
+  },
+  "changes": {
+    ".vscode/tasks.json": {
+      "before": "58fac61084bfecf02521373f0dc98a9bf97dbda251cb6ae496e91eb73ca96044",
+      "after": "28add4f4736fb872335e16e18e18df07429825f3109d4042c86c1cd062961532"
+    },
+    "README.md": {
+      "before": "eeb35c90751d6809509fe9c4af58c401946938203192bfdc72b11d19b1fbe1d4",
+      "after": "eca12a240e45d17e25de305f9a3bc1bfe76ac079dfc042cf3ce1b699b4a6fec1"
+    },
+    "scripts/activation_checks.py": {
+      "before": "215a01bc993ac665db0d7ca568608cae1d8746ec6d59a7566e7a442ecb9172f6",
+      "after": "485761ebe7b5e6bbbd267cfec7f8f89fb6ae2c3a90b4e48769a3751497f45a77"
+    },
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportProbe.java": {
+      "before": "aadaeb8e9bfbc789cc7147ebf988d31675094649570f0aabf49b46da1c9a9fee",
+      "after": "c8123168b11e2ce5132bd7bf4ce0f8d744fcd000fb7eb3dd6e866a9f3a4a112d"
+    },
+    "scripts/native_scenarios/mobility_diagnostics.py": {
+      "before": "c596d9d4c0f81f66218b0e00f2f03933b965d0df679936614d0d218d438b29eb",
+      "after": "e7cc4e9f8e0e465d39e3251f9649976bb5b925807f994081b4ed43e2ede2a6f6"
+    }
+  },
+  "canonical_source_unchanged": 121,
+  "prior_workspace_files": 2398,
+  "candidate_recipe_sha256": "e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c",
+  "actual_candidate_identity_check": "121 4 121 {'id': 'boarding-opportunity', 'recipe': 'experiments/capacity-and-shared-support/diagnostics/boarding-opportunity/candidate.json', 'recipe_sha256': 'e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c', 'scope': 'DISPOSABLE_TEST_ONLY_NOT_ACTIVE_PRODUCT', 'changes': {'src/main/java/com/simblocktower/foundation/SimulationRoot.java': {'before_sha256': '641c392766cd8ed1bf60b85033115d9d968680cbd01a6cab0200f4d03051f7eb', 'after_sha256': 'c9303737a7e5f8e2ca41d2f228b1619df5f050afd9b896e1dad6c860c9397c3e'}, 'src/main/java/com/simblocktower/foundation/lift/LiftFleet.java': {'before_sha256': 'f9cf0fa6d6552f1b26bed1b1ad7313c734ea3f31c0131cddf062d5465758fe0c', 'after_sha256': 'c963baa1f40bb83b54603b4d110a8dd0cf38dea5290fc0da6b2ebdfb76fbe398'}, 'src/main/java/com/simblocktower/foundation/lift/LiftStepper.java': {'before_sha256': '9fde4d002552e59dae0401fe6726b1b648ecc2c56b7c21750bd18b5158f22737', 'after_sha256': 'fad0863937080ff3647b7e283b1e8dd30719ddac8a4347c1569bccaa2f7eb2be'}, 'src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java': {'before_sha256': '0b3392a5f784fb6e07929970da53d9063e765db2e25676c286d43de773044a26', 'after_sha256': '63287c422007c435c77fa809b3d102acadaa87be377354d3e6957885833d528d'}}}",
+  "test_command": [
+    "-B",
+    "scripts/native_activation.py",
+    "--mode",
+    "test",
+    "--scenario",
+    "capacity-held",
+    "--candidate",
+    "boarding-opportunity",
+    "--expect-runner",
+    "sbt-native-activation-client-v13"
+  ],
+  "runner_controls": {
+    "count": 52,
+    "exit": 0
+  },
+  "model_typecheck": {
+    "exit": 0,
+    "scope": "existing compiled candidate API model + disposable signature-only extension",
+    "command": [
+      "javac",
+      "--release",
+      "21",
+      "-encoding",
+      "UTF-8",
+      "-proc:none",
+      "-cp",
+      "/tmp/sbt-resume-sjkaks40/sim-block-tower/dist/test/boarding-opportunity/core:/tmp/sbt-resume-sjkaks40/sim-block-tower/dist/test/boarding-opportunity/adapter",
+      "-d",
+      "/tmp/forge-native-a1ny4ukz/sim-block-tower/dist/test/grounded-typecheck/classes",
+      "/tmp/forge-native-a1ny4ukz/sim-block-tower/dist/test/grounded-typecheck/ServerPlayer.java",
+      "/tmp/forge-native-a1ny4ukz/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationClient.java",
+      "/tmp/forge-native-a1ny4ukz/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationSignals.java",
+      "/tmp/forge-native-a1ny4ukz/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java",
+      "/tmp/forge-native-a1ny4ukz/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java",
+      "/tmp/forge-native-a1ny4ukz/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportDeadline.java",
+      "/tmp/forge-native-a1ny4ukz/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportInputStress.java",
+      "/tmp/forge-native-a1ny4ukz/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportProbe.java",
+      "/tmp/forge-native-a1ny4ukz/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportScenario.java"
+    ]
+  },
+  "not_run": [
+    "real JDK25 compile",
+    "native Minecraft session",
+    "full Foundation rerun (identical candidate and tests)",
+    "Windows durability",
+    "ordinary recovery"
+  ]
+}

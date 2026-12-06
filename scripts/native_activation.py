@@ -7,7 +7,7 @@ import subprocess, sys, time, uuid, zipfile, signal, codecs, stat, importlib
 from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNNER_FORMAT = 'sbt-native-activation-client-v12'
+RUNNER_FORMAT = 'sbt-native-activation-client-v13'
 # Standard Gradle user home is reused, as in the verified historical MDK runs.
 # Old project-owned cache is preserved but not used or repaired by this candidate.
 CACHE_POLICY = 'standard-gradle-home'
@@ -333,6 +333,48 @@ def source_members():
     return expected
 
 
+# Explicit test-only candidate. The original source_members gate is always
+# required before this delta is considered. No caller-supplied path or digest.
+CANDIDATE_RECIPES = {
+    'boarding-opportunity': ('experiments/capacity-and-shared-support/diagnostics/boarding-opportunity/candidate.json',
+                             'e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c')
+}
+CANDIDATE_SCENARIOS = frozenset(('capacity-control','capacity-held'))
+
+
+def candidate_source_plan(candidate, baseline):
+    require(candidate in CANDIDATE_RECIPES,'Unknown source candidate')
+    name,digest=CANDIDATE_RECIPES[candidate]
+    recipe=ROOT/name
+    require(safe_local_file(recipe,ROOT),'Unsafe candidate recipe')
+    raw=recipe.read_bytes()
+    require(hashlib.sha256(raw).hexdigest()==digest,'Candidate recipe identity mismatch')
+    spec=json.loads(raw)
+    changes=spec['changes']
+    require(spec['scope']=='disposable experimental candidate; not active production'
+            and len(changes)==4,'Unexpected candidate scope')
+    expected=dict(baseline); overrides={}; delta={}
+    for path,change in sorted(changes.items()):
+        require(path in baseline and path.startswith('src/main/java/') and path.endswith('.java'),
+                'Candidate outside existing Java source membership')
+        src=ROOT/path
+        require(safe_local_file(src,ROOT/'src/main') and baseline[path]==change['before_sha256'],
+                'Candidate baseline differs: '+path)
+        before=src.read_bytes()
+        require(hashlib.sha256(before).hexdigest()==baseline[path],'Candidate baseline bytes changed: '+path)
+        text=before.decode('utf-8')
+        for old,new in change['replacements']:
+            require(text.count(old)==1,'Candidate replacement not unique: '+path)
+            text=text.replace(old,new,1)
+        result=text.encode('utf-8')
+        after=hashlib.sha256(result).hexdigest()
+        require(after==change['after_sha256'] and after!=baseline[path],'Candidate result identity differs: '+path)
+        expected[path]=after; overrides[path]=result
+        delta[path]={'before_sha256':baseline[path],'after_sha256':after}
+    return expected,overrides,{'id':candidate,'recipe':name,'recipe_sha256':digest,
+                             'scope':'DISPOSABLE_TEST_ONLY_NOT_ACTIVE_PRODUCT','changes':delta}
+
+
 def inspect_jar(jar, expected):
     sources={p.removeprefix('src/main/java/').removesuffix('.java').replace('/','.') for p in expected if p.endswith('.java')}
     resources={p.removeprefix('src/main/resources/'):h for p,h in expected.items() if p.startswith('src/main/resources/')}
@@ -443,7 +485,9 @@ SCENARIO_SELECTION = 'scripts/selected-native-test.json'
 SCENARIO_REGISTRY = {'lifecycle-smoke': 'native_scenarios.lifecycle_smoke',
                      'mobility-diagnostics': 'native_scenarios.mobility_diagnostics',
                      'transport-integration': 'native_scenarios.mobility_diagnostics',
-                     'scaffold-only': 'native_scenarios.mobility_diagnostics'}
+                     'scaffold-only': 'native_scenarios.mobility_diagnostics',
+                     'capacity-control': 'native_scenarios.mobility_diagnostics',
+                     'capacity-held': 'native_scenarios.mobility_diagnostics'}
 MANUAL_ROOT = 'scripts/native-manual'
 MANUAL_FILES = ('build.gradle', 'settings.gradle', 'CLIENT-OPTIONS.defaults.txt')
 
@@ -660,6 +704,8 @@ class Execution:
     def __init__(self, mode="build"):
         require(mode in ("build", "test", "manual"), "Unknown activation mode")
         self.mode=mode
+        self.candidate_id=None
+        self.source_overrides={}
         # Do not let a Windows cmd metacharacter in a checkout influence invocation of Gradle.bat.
         require(os.name!='nt' or not re.search(r'[%!&|<>^()\r\n]',str(ROOT)),'Use a short ordinary path, e.g. C:\\sbt\\activation')
         for p in (ROOT/'dist',ROOT/'dist'/('test' if mode=='test' else 'main'),ROOT/'dist'/('test' if mode=='test' else 'main')/'activation'):
@@ -694,7 +740,14 @@ class Execution:
             row['state']='FAILED'; row['error']=str(e); row['elapsed_s']=round(time.monotonic()-started,3); self.save(); raise
     def preflight(self):
         print('Stage: preflight - source identities and JDK 25',flush=True)
-        self.receipt['inputs']=source_members()
+        baseline=source_members()
+        self.receipt['inputs']=baseline
+        if self.candidate_id is not None:
+            require(self.mode=='test' and self.scenario_identity['id'] in CANDIDATE_SCENARIOS,
+                    'Candidate requires explicit focused capacity Test')
+            expected,self.source_overrides,identity=candidate_source_plan(self.candidate_id,baseline)
+            self.receipt['inputs']=expected
+            self.receipt['source_candidate']=identity
         self.receipt['build_inputs']={p:sha(ROOT/p) for p in BUILD_FILES}
         require(all(self.receipt['build_inputs'][p]==h for p,h in WRAPPER_SHA256.items()),'Stock Gradle wrapper identity mismatch')
         if self.mode=='test':
@@ -737,12 +790,28 @@ class Execution:
             self.log_command('compile-native-architecture-gate',[exe(self.jdk,'javac'),'--release','21','-encoding','UTF-8','-proc:none','-classpath',empty,'-d',self.gate_classes,ROOT/gate],ROOT,60)
         print('Foundation disposition:',self.receipt['foundation_disposition'],flush=True)
 
+    def materialize_source(self,path,dest):
+        # Both ordinary JAR and diagnostic composition must consume the exact
+        # same immutable source plan, never the old base for one side.
+        expected=self.receipt['inputs'][path]
+        src=ROOT/path
+        require(safe_local_file(src,ROOT/'src/main'),'Unsafe staged source: '+path)
+        if path in self.source_overrides:
+            before=self.receipt['source_candidate']['changes'][path]['before_sha256']
+            require(sha(src)==before,'Canonical source changed since candidate preflight: '+path)
+            raw=self.source_overrides[path]
+        else:
+            raw=src.read_bytes()
+        require(hashlib.sha256(raw).hexdigest()==expected,'Stage source differs from verified input: '+path)
+        directory(dest.parent);require(not dest.exists() and not redirect(dest),'Stage source already exists')
+        dest.write_bytes(raw)
+        require(sha(dest)==expected,'Stage source write differs: '+path)
+
     def build(self):
         self.prepare_verification()
         self.stage=self.run/'project'; self.stage.mkdir()
-        for path,digest in self.receipt['inputs'].items():
-            dest=self.stage/path; dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/path,dest)
-            require(sha(dest)==digest,'Stage source differs from verified input')
+        for path in self.receipt['inputs']:
+            self.materialize_source(path,self.stage/path)
         for path in ('settings.gradle','build.gradle','gradle.properties'):
             shutil.copy2(ROOT/path,self.stage/path)
         # Reuse the same standard Gradle user home as the historical MDK recipe.
@@ -1067,13 +1136,19 @@ def terminate_tree(proc):
     proc.wait(timeout=15)
 
 
-def execute_fresh(mode,preflight_only=False,scenario_id=None):
+def execute_fresh(mode,preflight_only=False,scenario_id=None,candidate_id=None):
     # Hold the lock through cleanup, build/client execution and evidence export.
     with run_lock():
         selected=load_scenario(scenario_id) if mode=='test' else None
         require(mode=='test' or scenario_id is None,'Scenario selection only valid for Test')
+        if candidate_id is not None:
+            require(mode=='test' and scenario_id in CANDIDATE_SCENARIOS and selected is not None,
+                    'Candidate requires explicit focused capacity Test')
+            # Reject bad selection and recipe before removing old output.
+            candidate_source_plan(candidate_id,source_members())
         clean_output()
         e=Execution(mode); status=1
+        e.candidate_id=candidate_id
         if selected:
             e.scenario,e.scenario_identity=selected
             print('Selected native scenario:',e.scenario_identity['id'],flush=True)
@@ -1111,6 +1186,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--mode',choices=('build','test','manual'),default='build',help='Strict verification, selected native Test, or ordinary manual client')
     p.add_argument('--scenario',help='Override configured native scenario for this Test only')
+    p.add_argument('--candidate',choices=tuple(CANDIDATE_RECIPES),help='Explicit disposable source delta (focused capacity Test only)')
     p.add_argument('--preflight-only',action='store_true',help='Diagnostic local toolchain/input check; never build or download')
     p.add_argument('--expect-runner',help='Reject mismatched VS Code task/runner versions before cleanup')
     a=p.parse_args()
@@ -1119,7 +1195,7 @@ def main():
         print(f'Runner identity mismatch: task expects {a.expect_runner}; no output removed.',flush=True)
         return 1
     require(__debug__,'Optimized Python forbidden for verification')
-    try: return execute_fresh(a.mode,a.preflight_only,a.scenario)
+    try: return execute_fresh(a.mode,a.preflight_only,a.scenario,a.candidate)
     except (OSError,RuntimeError,KeyboardInterrupt) as exc:
         print(f'No fresh execution could be initialized: {type(exc).__name__}: {exc}',flush=True)
         print('Do not return a previous result ZIP; this attempt produced no qualified fresh result.',flush=True)

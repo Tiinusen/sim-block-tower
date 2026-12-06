@@ -1,0 +1,25 @@
+{
+  "scope": "candidate full Foundation, no canonical source mutation",
+  "runner_before": "3037a99ba89acb1f3fa05ce7e342825a40da7e76e69698dab9a3410d708ebf8c",
+  "runner_derived": "b231b0a53ff9ebaf5979084489028c720fcea3fa4010a18a63157b6e96c5fc98",
+  "recipe": "e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c",
+  "verified_historical_references": 322,
+  "changes": {
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+      "before_sha256": "f9cf0fa6d6552f1b26bed1b1ad7313c734ea3f31c0131cddf062d5465758fe0c",
+      "after_sha256": "c963baa1f40bb83b54603b4d110a8dd0cf38dea5290fc0da6b2ebdfb76fbe398"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java": {
+      "before_sha256": "9fde4d002552e59dae0401fe6726b1b648ecc2c56b7c21750bd18b5158f22737",
+      "after_sha256": "fad0863937080ff3647b7e283b1e8dd30719ddac8a4347c1569bccaa2f7eb2be"
+    },
+    "src/main/java/com/simblocktower/foundation/SimulationRoot.java": {
+      "before_sha256": "641c392766cd8ed1bf60b85033115d9d968680cbd01a6cab0200f4d03051f7eb",
+      "after_sha256": "c9303737a7e5f8e2ca41d2f228b1619df5f050afd9b896e1dad6c860c9397c3e"
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": {
+      "before_sha256": "0b3392a5f784fb6e07929970da53d9063e765db2e25676c286d43de773044a26",
+      "after_sha256": "63287c422007c435c77fa809b3d102acadaa87be377354d3e6957885833d528d"
+    }
+  }
+}

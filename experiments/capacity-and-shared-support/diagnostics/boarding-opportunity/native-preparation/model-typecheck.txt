@@ -1,0 +1,5 @@
+Scope: Java21 model API-doubles; disposable ServerPlayer stub adds only no-op onUpdateAbilities signature verified against carried target sources. Not native compile or behavior test.
+Note: /tmp/forge-native-a1ny4ukz/sim-block-tower/scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+exit=0

@@ -655,4 +655,91 @@ raise SystemExit(9)
         with self.assertRaisesRegex(RuntimeError,'class bytes changed'):
             m.verify_loaded_output(proj,jar,folder,a)
 
+    def test_explicit_candidate_exact_source_plan_and_dual_stage(self):
+        baseline=a.source_members()
+        expected,overrides,identity=a.candidate_source_plan('boarding-opportunity',baseline)
+        self.assertEqual(len(expected),121)
+        self.assertEqual(set(overrides),set(identity['changes']))
+        self.assertEqual(len(overrides),4)
+        self.assertEqual({k for k in baseline if baseline[k]!=expected[k]},set(overrides))
+        e=a.Execution('test');e.source_overrides=overrides
+        e.receipt['source_candidate']=identity;e.receipt['inputs']=expected
+        first=self.p/'ordinary';second=self.p/'diagnostic'
+        for path in expected:
+            e.materialize_source(path,first/path)
+            e.materialize_source(path,second/path)
+            self.assertEqual(a.sha(first/path),expected[path])
+            self.assertEqual((first/path).read_bytes(),(second/path).read_bytes())
+        self.assertEqual(a.source_members(),baseline)
+        with self.assertRaisesRegex(RuntimeError,'already exists'):
+            e.materialize_source(next(iter(expected)),first/next(iter(expected)))
+
+    def test_candidate_bad_recipe_or_baseline_rejected(self):
+        from unittest.mock import patch
+        baseline=a.source_members()
+        recipe,digest=a.CANDIDATE_RECIPES['boarding-opportunity']
+        source=(a.ROOT/recipe).read_bytes()
+        bad=self.p/'recipe.json';bad.write_bytes(source+b'\n')
+        rel=bad.relative_to(a.ROOT).as_posix()
+        with patch.object(a,'CANDIDATE_RECIPES',{'boarding-opportunity':(rel,digest)}):
+            with self.assertRaisesRegex(RuntimeError,'recipe identity mismatch'):
+                a.candidate_source_plan('boarding-opportunity',baseline)
+        changed=dict(baseline)
+        changed[next(iter(json.loads(source)['changes']))]='0'*64
+        with self.assertRaisesRegex(RuntimeError,'baseline differs'):
+            a.candidate_source_plan('boarding-opportunity',changed)
+
+    def test_candidate_requires_explicit_scope_before_cleanup(self):
+        from unittest.mock import patch
+        with patch.object(a,'clean_output') as clean:
+            for mode,scenario in [('manual',None),('build',None),('test',None),('test','mobility-diagnostics'),('test','transport-integration')]:
+                with self.assertRaisesRegex(RuntimeError,'Candidate requires explicit focused capacity Test'):
+                    a.execute_fresh(mode,scenario_id=scenario,candidate_id='boarding-opportunity')
+            clean.assert_not_called()
+        for arm in ('capacity-control','capacity-held'):
+            module,identity=a.load_scenario(arm)
+            self.assertEqual(identity['id'],arm)
+            self.assertEqual(module.plan_for(arm),(arm,))
+
+    def test_candidate_keybinding_selects_exact_held_scope_only(self):
+        tasks=json.loads((a.ROOT/'.vscode/tasks.json').read_text())['tasks']
+        test=next(t for t in tasks if t['label']=='Run selected test')
+        manual=next(t for t in tasks if t['label']=='Build main mod')
+        self.assertEqual(test['args'],['-B','scripts/native_activation.py','--mode','test','--scenario','capacity-held','--candidate','boarding-opportunity','--expect-runner',a.RUNNER_FORMAT])
+        self.assertNotIn('--candidate',manual['args'])
+        self.assertEqual(a.load_scenario()[1]['id'],'transport-integration')
+
+    def test_grounded_capacity_evidence_must_be_real_later_ready(self):
+        from native_scenarios import mobility_diagnostics as m
+        import copy
+        base='entity='+self.s1+'; aabb=0,0,0,1,1,1; ground='
+        rows=[['0','token','DIAG_GROUNDED_SETUP',base+'false; gravityFence=false; wasFlying=true; flying=false; ticket=none'],
+              ['1','token','CAPACITY_PLAYER_INITIAL',base+'false; gravityFence=false'],
+              ['2','token','DIAG_GROUNDED_READY',base+'true; gravityFence=false; flying=false; ticket=none']]
+        result=m.grounded_capacity_witness(rows,a)
+        self.assertTrue(result['was_flying'])
+        self.assertTrue(result['actual_ground_ready'])
+        for bad in (rows[:-1], [rows[2],rows[0],rows[1]],rows+[rows[2]]):
+            with self.assertRaises(RuntimeError):m.grounded_capacity_witness(bad,a)
+        for old,new in (('ground=true','ground=false'),('flying=false','flying=true'),(self.s1,self.s2),('ticket=none','ticket=1')):
+            bad=copy.deepcopy(rows);bad[2][3]=bad[2][3].replace(old,new)
+            with self.assertRaises(RuntimeError):m.grounded_capacity_witness(bad,a)
+
+    def test_candidate_must_pass_original_oracle_and_actual_intervention(self):
+        from native_scenarios import mobility_diagnostics as m
+        import copy
+        row={'name':'capacity-held','state':'COLLECTED','question_disposition':'SCOPED_PROBE_PASS',
+             'independent_oracle_exit':0,'grounded_setup':{'actual_ground_ready':True},'boarding':{'requested_posts':120,'order13_gate_samples':120,
+                 'order13_pending_samples':119,'order13_distinct_poses_while_gate':1,'timed_out':False}}
+        m.require_candidate_success(('capacity-held',),row,a)
+        bad=copy.deepcopy(row);bad.pop('grounded_setup')
+        with self.assertRaisesRegex(RuntimeError,'grounded player precondition'):m.require_candidate_success(('capacity-held',),bad,a)
+        for key,value in [('question_disposition','UNDERFILL_OBSERVED'),('independent_oracle_exit',1),('state','FAILED_OR_INCOMPLETE')]:
+            bad=copy.deepcopy(row);bad[key]=value
+            with self.assertRaises(RuntimeError):m.require_candidate_success(('capacity-held',),bad,a)
+        for key,value in [('order13_gate_samples',119),('order13_pending_samples',0),('timed_out',True),('order13_distinct_poses_while_gate',2)]:
+            bad=copy.deepcopy(row);bad['boarding'][key]=value
+            with self.assertRaisesRegex(RuntimeError,'intervention not established'):
+                m.require_candidate_success(('capacity-held',),bad,a)
+
 if __name__=='__main__': unittest.main(verbosity=2)

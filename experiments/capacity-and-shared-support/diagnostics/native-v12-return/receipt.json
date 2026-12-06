@@ -1,0 +1,1039 @@
+{
+  "source_archive": "SBT-ACTIVATION-LATEST(5).zip",
+  "source_sha256": "d4179d78fba7aac2cbe6943cc4c35d61585a5339abd99dfd27e5c399438c6010",
+  "members": {
+    "candidate.jar": {
+      "sha256": "41bb46c7498bec5b676629190a16c82453394de5029a7855c3f9c00189e7e601",
+      "bytes": 1548482
+    },
+    "compile-native-architecture-gate.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "compiled-dependencies.log": {
+      "sha256": "d0ca3651f05f94dda975f25185ac010b90443eaf66c9cfcedc020567c3bbfe5f",
+      "bytes": 1690733
+    },
+    "dependency-graph.txt": {
+      "sha256": "73177856a41ece7187b26f678fc573d36886bc94081dccd01bab502021be3867",
+      "bytes": 2979
+    },
+    "diagnostic-composition.jar": {
+      "sha256": "87bc6e5ff8df4b5e0a96b3d8753bbfd75ecf0e7c6b24563c567d3072099e9e03",
+      "bytes": 1640091
+    },
+    "gradle-build.log": {
+      "sha256": "e04cdca27523a632be8037e2c025d2db47ff3544c9e4e66d6461947b29f7c395",
+      "bytes": 3234
+    },
+    "gradle-version.log": {
+      "sha256": "61078745a7710af65af824c685d4f3d2f2cb9f5a333b1eb2eb49ced0031ffc58",
+      "bytes": 571
+    },
+    "native-diagnostic-build.log": {
+      "sha256": "d37ec41ddaf39fea184b8523d84ec78c14ba3706485a205702311be1bf9359a2",
+      "bytes": 3924
+    },
+    "native-foundation-dag.log": {
+      "sha256": "5ee646c360c70d9600a70345e59f431d91886319df5b7ebb85f5870a6cd9554a",
+      "bytes": 1926
+    },
+    "native-transport/console.log": {
+      "sha256": "5dd6941ce9d14ba730e4bf76b0034777edf47d30e75a3b4c6b21ea4c0af2c188",
+      "bytes": 65611
+    },
+    "native-transport/debug.log": {
+      "sha256": "39f45d643bf52f1501cbb82a06b71d08b98dba284fa644ffed9a116b97c4915b",
+      "bytes": 31334
+    },
+    "native-transport/foundation-v1.journal": {
+      "sha256": "db6790c30c97e74c2fe4fbb8c02221356e323a15cae145d46c86c80feb717b3f",
+      "bytes": 214153
+    },
+    "native-transport/k3-auto-exit.ready": {
+      "sha256": "6e236711e4493bcb5d452fe894c78e3b162d1ee180aa8459c13ca4752c541c93",
+      "bytes": 42
+    },
+    "native-transport/k3-heartbeat.txt": {
+      "sha256": "5ffcdd147cbed0b53ce9a1e0ce5e755001a53402bc763d9d063ae5dd4f758d83",
+      "bytes": 67
+    },
+    "native-transport/k3-session.claimed": {
+      "sha256": "b3f441320bc88e6df8b076bbc0a35d579fd407b456833b526ae8d600ffa7450b",
+      "bytes": 36
+    },
+    "native-transport/k3-session.token": {
+      "sha256": "84a51a1d0f5a14dbfff0ddf46a77a6ae5a58485c70e9b8e78b96488b271e7fdd",
+      "bytes": 38
+    },
+    "native-transport/latest.log": {
+      "sha256": "39f45d643bf52f1501cbb82a06b71d08b98dba284fa644ffed9a116b97c4915b",
+      "bytes": 31334
+    },
+    "native-transport/level.dat": {
+      "sha256": "b143665ab31ebd9c34530f0ffaec4809979685162d692a5b83d415a272989451",
+      "bytes": 556
+    },
+    "native-transport/native-marker/dimensions/minecraft/overworld/data/simblocktower/world_identity.dat": {
+      "sha256": "a717d96e658d5eedf1f6484fb4f1e65a6cd57d95bcfdc3407d2d8a847bf7f665",
+      "bytes": 166
+    },
+    "native-transport/options.txt": {
+      "sha256": "c0d81a288e9c32b1773187e91113837a6df9675b50005b5f44596da739dfd223",
+      "bytes": 5354
+    },
+    "native-transport/sbt-activation-control/client-ready": {
+      "sha256": "c5d7f0c7bc60b69c36f0c86a2f6fb29df73b66c1ac17461c8efc285ac668bd14",
+      "bytes": 43
+    },
+    "native-transport/sbt-activation-control/request": {
+      "sha256": "a17122e56f246fcf9644c016e61453192ec94ef26cb6832ecb3eb7c2476a162b",
+      "bytes": 44
+    },
+    "native-transport/sbt-activation-control/terminal": {
+      "sha256": "bfdfbe6272d4ab5d7106dfdc79f761104282c70024a21dfc1c8b9e0bde4107f7",
+      "bytes": 51
+    },
+    "native-transport/sbt-activation-control/world-claimed": {
+      "sha256": "5b76d707e122ecf79705702532fa6cbc2f7850d4ea0619cf7e296774f6f7002a",
+      "bytes": 47
+    },
+    "native-transport/sbt-k3-evidence/events-b3b33f4f-8432-4a1d-9d9e-d7b245c322d9.tsv": {
+      "sha256": "9025c626cd3d37b37750751b89c9d95ae0d259694717c7fd0f2cfd8c24c0903f",
+      "bytes": 146882
+    },
+    "receipt.json": {
+      "sha256": "d09d3d036b9f1759db1a52ed7fa7eb81f608dfff4bc913b681fc44a38a5035f1",
+      "bytes": 108195
+    }
+  },
+  "source_handoff": ".topics/work/transport-stability/001-1-2-1-1-1-1-1-1-1-forge-to-sigma-focused-transport.handoff.trace.md",
+  "candidate_input_match": {
+    "count": 153,
+    "mismatches": [],
+    "input_hashes": {
+      "src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java": "38bff41350de2024f4bad24f83376c43f3e8b05971f6136470d75312dc3f22e2",
+      "src/main/java/com/simblocktower/neoforge/NativeCabinReadback.java": "02c4759361b4f1e9ceb7f168e6f88fc533a66e7a14f7c266c3579cf3907160ae",
+      "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": "0b3392a5f784fb6e07929970da53d9063e765db2e25676c286d43de773044a26",
+      "src/main/java/com/simblocktower/neoforge/NativeMovementController.java": "9163df8c43d7063f20c2ac52c2e48f5292658175ebf39bfabae2a37efc28328e",
+      "src/main/java/com/simblocktower/neoforge/NativeOfficeKeyCustody.java": "70b5195dfd83543955c2e0a7c52a4839f5a45f1a1177bc8c9e15ccd0c06f1942",
+      "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java": "af44f5bbe71f4cf9aa3d081dcabf762e2d2521cad59a6be8a51aef3b7ff8ee04",
+      "src/main/java/com/simblocktower/neoforge/NativeScaffoldAccess.java": "95893395c9cb0237634a4d3a583c10137015f78b3bdf78d8da12b23aa40dbe79",
+      "src/main/java/com/simblocktower/neoforge/NativeScaffoldBlock.java": "a4b9d067e9b4fc849cd23a292632cfc332303ab8d6bac01f1029741525afae92",
+      "src/main/java/com/simblocktower/neoforge/NativeShaftWorkAccess.java": "affa5336ec31adb6757a7b4226cad76ae96cb011612825f42a12cb9fa5f04f0a",
+      "src/main/java/com/simblocktower/neoforge/NativeStationPresence.java": "51e7f953b3af6a9d193e854936751ab27693ae8a48adf79e9ccd6a0a061bcca9",
+      "src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java": "4a461123105b8228e985b054726119cde1158f3f7d8c3ef8fc97acd8af8e2c87",
+      "src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java": "c55e9daf276385f6ed9dc51c6ddebd1f6601227405816dba62ee2b683956d5ce",
+      "src/main/java/com/simblocktower/neoforge/PlayerCarrierNetwork.java": "5c28faac5707308f3a8c9f5d944ac3aa3a75cfa5e760a44193a2f9276ecf7fb3",
+      "src/main/java/com/simblocktower/neoforge/RoomBoundaryWitness.java": "2c093e62f7834c232ebb6cedd3a1cc4686d3ae72fa390e9db25aed8f281a7617",
+      "src/main/java/com/simblocktower/neoforge/RoomInputProducer.java": "2de2be7b0b167a435242c79ea6b82c9898aceb125aef652d28fa64c31d451530",
+      "src/main/java/com/simblocktower/neoforge/RoomMaterializationBarrier.java": "26e57440205cb4b6925e9ad9641ef9a52164d6d3ba257ff3b6cde2390e094905",
+      "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java": "0c4a7b66b78782e31d9c56c313c59f53661e8a4ae887d6aff1ff162c7ad29ed9",
+      "src/main/java/com/simblocktower/neoforge/StoredRoomReader.java": "e71d5d66cbfe0055bf71ef21c02c37784bcc9c6874099f53d33f381689cf8960",
+      "src/main/java/com/simblocktower/neoforge/WorldSaveMarker.java": "442280221bc4ebc42ba2873925921b2e2fbab1419ee27a75b071f50041f8b2f0",
+      "src/main/java/com/simblocktower/neoforge/mixin/CarrierInputAccessor.java": "2a1ce05ace4c334bdec67ef0ac2f5c64b7f935beb7c4b1ffc14c190dbae36296",
+      "src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerBrainMixin.java": "6b0d768991b652e446e4a0f30f70a09f7f54b8e54b6e8c924af7a6afe400f27d",
+      "src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerPushMixin.java": "5279e09ff1ee3c04dcf57b469203d63a490fc334447666180e28ea172b64e833",
+      "src/main/resources/assets/simblocktower/blockstates/temporary_scaffold.json": "2fc8a26bc3b0a329a03d9fc9efdc728a7dcc4540eb54517593f78b78ca29a6f6",
+      "src/main/resources/assets/simblocktower/models/block/temporary_scaffold.json": "047c5c106d5efdb87b9e0a23bc5cea8b8f4795084741b3e70ac6616832884f5a",
+      "src/main/resources/sbt-native-movement.mixins.json": "afa0fcd68f3016f2445cee98b0e882d82ac1492e6dc84d0704cddb2d17fcb51d",
+      "src/main/java/com/simblocktower/foundation/HeadlessSave.java": "3b29c89a180a9b76fbb87afd95a8441081bfc321ee5bd094e450d7371393704c",
+      "src/main/java/com/simblocktower/foundation/ShaftWorkCoordination.java": "0f3366ffee45adf75f776f1fa520075506dd608177a32e4651a63eddc6932c6e",
+      "src/main/java/com/simblocktower/foundation/SimulationDriver.java": "f442a5325effe8514117d0ddcc960311ba8f4c973df3e7222681a873843b464d",
+      "src/main/java/com/simblocktower/foundation/SimulationManifest.java": "81a33d7a3f134776c62e24b03010b7e15aa9219d98b4bf8a816cddf03b5dbdff",
+      "src/main/java/com/simblocktower/foundation/SimulationRoot.java": "641c392766cd8ed1bf60b85033115d9d968680cbd01a6cab0200f4d03051f7eb",
+      "src/main/java/com/simblocktower/foundation/WorkRound.java": "d401b6dbc565475a1b70fa830a183c98f8ddd7de9ee22e16033bab8a6935d292",
+      "src/main/java/com/simblocktower/foundation/application/EffectInbox.java": "284cafc8135425b43dd9a0049852aca572fcf419555823bdc7fc430c27e9ab25",
+      "src/main/java/com/simblocktower/foundation/application/EffectOutbox.java": "c15eabb42fbad46843cf1f8e6db3fd60e2e375aab17698e1b941ee5828b4150f",
+      "src/main/java/com/simblocktower/foundation/business/ArrivalSources.java": "149dbe7e69c750864c8ad889395bcf140cd75cfb0421c1126c7df40beacc7f31",
+      "src/main/java/com/simblocktower/foundation/business/CashCodec.java": "605b6fdf250b24d7f222b65e7036d966e5b4a1ce962bd6a5fe227705bf44aca4",
+      "src/main/java/com/simblocktower/foundation/business/CashTypes.java": "2f953bc894a603c3cc368c0d906a0a3bc5248fba904826add7e637371f3fca29",
+      "src/main/java/com/simblocktower/foundation/business/CondoBook.java": "bbcb3263c6ba4fa46f539e01831d0053247f6e349921105130ea3ddd8cbc5552",
+      "src/main/java/com/simblocktower/foundation/business/HotelBook.java": "04a3313fb98db7c5e280fd1a4ad7e60a7fff6ddf47cb16f5b4c04c6a39d0344f",
+      "src/main/java/com/simblocktower/foundation/business/HotelVip.java": "92d1c6d6ef57742df2cadd6c962f534d1566438a87427f3cacfcc7e3ef8018a0",
+      "src/main/java/com/simblocktower/foundation/business/ManagerCash.java": "0d171fe6a7d2b7c907c04e04f2a913898e494098fdf70d31403ff66e76a26166",
+      "src/main/java/com/simblocktower/foundation/business/OfficeBook.java": "aa2896223392e76e9be9d955a8348ce9e6b2d7e0ff41e0eb122b26f420aded17",
+      "src/main/java/com/simblocktower/foundation/business/OfficeCollector.java": "f472ed9196f2cd4cf32b4d4bcc3671fb8b3cf59b495d70aa626705b6e67d707d",
+      "src/main/java/com/simblocktower/foundation/business/ReceptionBook.java": "f4fa7ad883741a63a5289f64d5899aaeee15e3b6c49f6e57577ea95d898445a7",
+      "src/main/java/com/simblocktower/foundation/business/RoomCommissioning.java": "9ade695fb515dc2515af203351b62f5d63151887727b4dff508be643df965e28",
+      "src/main/java/com/simblocktower/foundation/business/RoomInputBook.java": "3c07f1044634e687daaea45a865dc9f8c70f49a0a3e2d02602d3e27cc2ada9df",
+      "src/main/java/com/simblocktower/foundation/business/RoomInputInbox.java": "1e44e99fd13cdedb7b93d56bf6148343209fa603837326cc50d7ca54f60b872f",
+      "src/main/java/com/simblocktower/foundation/business/RoomProfileBindings.java": "746e46ed4362ac89192d0c08036092b1a3696dafdfebb738b3c92a83f38094e3",
+      "src/main/java/com/simblocktower/foundation/business/RoomProfileDigest.java": "8313ecce78a627eac57cd33f4ed194f0c75437dd86e6d21d48da34f6757dc901",
+      "src/main/java/com/simblocktower/foundation/business/RoomProfileRecipe.java": "e64114459577c4aaa61b881a6ebe077e7930c3df9afa052ec723d3444f503041",
+      "src/main/java/com/simblocktower/foundation/business/RoomVolumeReadback.java": "12e76c0daa2f6ab3fa6529d2e900fe602539cd17c2a4b37438499f9da2591a1b",
+      "src/main/java/com/simblocktower/foundation/business/ServiceBook.java": "74349a3b31e6283df5f33f122f3c1508bd78c2241bea2fff15b9fab13e6e2af5",
+      "src/main/java/com/simblocktower/foundation/business/ServiceDemand.java": "2d65bebbe75d2520843973d997772554c5012c69384ff433abb242e851745435",
+      "src/main/java/com/simblocktower/foundation/business/ServiceVisits.java": "d381c1ba2d3eee85d75c8ed00a6ae5630ca5830b16dc9d47603c776aebbf5720",
+      "src/main/java/com/simblocktower/foundation/business/TreasuryAccess.java": "69e0577bce2b039b7837d3c3e7aecbbb1ca9fec256ef846029b046b4e95bab79",
+      "src/main/java/com/simblocktower/foundation/business/WasteBook.java": "05d10ce3c383f6d122b3d1271fc6cab46c1057c8ebe249e030369bdd292ce6a7",
+      "src/main/java/com/simblocktower/foundation/calendar/CalendarTimeline.java": "94e03efe43f96d7d44baa320dbad55a355e72e3030a9869c80db4dcedd9c5459",
+      "src/main/java/com/simblocktower/foundation/calendar/GameCalendar.java": "6ab265f791a3584a6bea017eb4140679296bb47abe1fbc01bd10a7e3b8f8325f",
+      "src/main/java/com/simblocktower/foundation/construction/BuildAssignments.java": "b233be4c11522e3bc5e04c37e625f1bbfc14a9c02b738d93451b2c01a3ef3683",
+      "src/main/java/com/simblocktower/foundation/construction/BuildExecutor.java": "2bd2404c1d3705d4a787ebccef12312125c72bf5fe82f6b302edc310a0110d48",
+      "src/main/java/com/simblocktower/foundation/construction/BuildPayments.java": "8a717d994e638378d7edf247d82fa8ce5f63fa751296abb03405bc5b127f60b2",
+      "src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java": "8a02c3c75c4c7464c58d2fc6602aa7ecca3c0f3cac0dacb68c405f82403faaab",
+      "src/main/java/com/simblocktower/foundation/construction/CellWorkDriver.java": "8e1eedb09ee900c41e286c74fb910e737dcccbec48c43e616f9dd30054c7f19d",
+      "src/main/java/com/simblocktower/foundation/construction/CrewDispatch.java": "e9557a2118c3ef6118c3a38d2f0560ad503fff8ad38cbd0969bea6ee61176b5d",
+      "src/main/java/com/simblocktower/foundation/construction/CrewOrders.java": "47bd86f64a67546f1a4cc37c11470033a27d0150f17ee601a81120beab200197",
+      "src/main/java/com/simblocktower/foundation/construction/CrewWork.java": "b7525b2bd675a61f1f4b075c0b89e39ac30234778be7a89403d2825f4fbb265f",
+      "src/main/java/com/simblocktower/foundation/construction/LandPreparation.java": "578d0981305e03c3c1770d4ed0e2daa81df197f5a70059988d55d03e9195555e",
+      "src/main/java/com/simblocktower/foundation/construction/LogicalBuildBook.java": "c5fd2ec5bc4b6d495c004c4cc366910a5c2c75c5d7e549a138ec403e1f89a431",
+      "src/main/java/com/simblocktower/foundation/construction/PreparationBandDelta.java": "62ecf149ca252c6ceab722d81269c3e9776c950f71169dbf58a62c2690857a78",
+      "src/main/java/com/simblocktower/foundation/construction/ScaffoldLifecycle.java": "036311b2b649af61698f9ecf0c459094ee4f278ecd0f3b4d6e0f9422e5c72365",
+      "src/main/java/com/simblocktower/foundation/construction/ScaffoldSupportRegistry.java": "869998c40b0f0c4dc9580d03e95d3f3e7b5b0893681220f7d09e14fa61687a6c",
+      "src/main/java/com/simblocktower/foundation/construction/WorksiteBook.java": "cf861f1a0cbde6e5054a47d7a4946d8b9516ea6e5c22370d8ec865059bb396e2",
+      "src/main/java/com/simblocktower/foundation/core/Ids.java": "7237315f847a387f1244a0fc902770263547676030247055a11c5d443bf74cd0",
+      "src/main/java/com/simblocktower/foundation/economy/HousingLedger.java": "e8346cc35433c43d1de0e3d544f0807c40ac4ab3462843f454eb23ecde15e4ab",
+      "src/main/java/com/simblocktower/foundation/economy/MaintenanceBudget.java": "de151602d2a21e662ca1ff5d7f764ebe9b7ff750c01d0c02de08624ffc0a5468",
+      "src/main/java/com/simblocktower/foundation/economy/TreasuryRecord.java": "8318a496050a218ac8ba30752067cdd651ce45bad4a8120550c788d1ddf11532",
+      "src/main/java/com/simblocktower/foundation/journal/AsyncCommandLane.java": "fa69518276f6ec6ba6e65520c0a9961b575b889913af22829433034f52d0f7d3",
+      "src/main/java/com/simblocktower/foundation/journal/CheckpointModule.java": "319f3593a2c160c7469cb4677ff700cc9d596b42eb8cd80218b04ad1372faa15",
+      "src/main/java/com/simblocktower/foundation/journal/Event.java": "b373c185d8bb00b7c299d7f0fa6ca54291bbca99e5a9870474bc5fca48b1cbf8",
+      "src/main/java/com/simblocktower/foundation/journal/FileJournal.java": "1b32c95a5d99eea9ab3c644f76b7c61c28841a0c7d6aba5309220c13f6cabe82",
+      "src/main/java/com/simblocktower/foundation/journal/JournalEngine.java": "a14e0d83c7c8cce2f3ca470973d63d8ea1c0fc8411657e1f8b9d614b469f672c",
+      "src/main/java/com/simblocktower/foundation/journal/JournalStore.java": "f4de1dab466c4d3fc385a616f94f49fc11e1694b863ed0f3c78f435b1feacea1",
+      "src/main/java/com/simblocktower/foundation/journal/SaveIdentity.java": "32abc15917599dbdbb298888546940093f7efd5064cc22c53b018e6bb96d8f03",
+      "src/main/java/com/simblocktower/foundation/journal/Transition.java": "1877b52bc17591f44128ffa8805bfcf586378e86b655543401e773ace69b76f4",
+      "src/main/java/com/simblocktower/foundation/lift/CabinGeometry.java": "ecf3e6ef5d359247cd573fbe5c988c660de2f6edc64773dc7711ffcff3d0cffb",
+      "src/main/java/com/simblocktower/foundation/lift/DirectionalStopPlanner.java": "b838110b611f26ab1b7e380810ecec5407dad22d2add4f3dfb060f2aebda1098",
+      "src/main/java/com/simblocktower/foundation/lift/LiftCodec.java": "8d55b7e2d72d63e7c30570e096823003f77359dd16bb0785ec9b97f7202f13e0",
+      "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": "f9cf0fa6d6552f1b26bed1b1ad7313c734ea3f31c0131cddf062d5465758fe0c",
+      "src/main/java/com/simblocktower/foundation/lift/LiftHealth.java": "fabf904196c36b4e06344fbfd472342cd3b9eca8c31525ceb4da2fc1c4c1c959",
+      "src/main/java/com/simblocktower/foundation/lift/LiftQueueIndex.java": "3fe6680b1a76bb7444b51aa2dba38cf2c1ed8095782fb365adbedf04aee57afe",
+      "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java": "9fde4d002552e59dae0401fe6726b1b648ecc2c56b7c21750bd18b5158f22737",
+      "src/main/java/com/simblocktower/foundation/lift/LiftTypes.java": "413fc8dedb90b5ceb7dad00e86515f853c454f6088f073c1d5dbb55745a9d7f1",
+      "src/main/java/com/simblocktower/foundation/lift/ShaftSpaceIndex.java": "bfc34a48d713bb4c5ebf7168969a95085dda49b3a2e46956683f979edd266f70",
+      "src/main/java/com/simblocktower/foundation/lift/StationDoor.java": "33d11d5cfae1439fa398a41ecd402fa98bf83479c718c23f1d449ba7015ad5a7",
+      "src/main/java/com/simblocktower/foundation/maintenance/RepairBook.java": "f3b1c9caac9d2f6c0f726b5c2ebaf34282535754128758f5842dd2d0aebd6f2d",
+      "src/main/java/com/simblocktower/foundation/navigation/RouteNetwork.java": "beff8825e78c642ca00145719d9ca8512ce064d51fe748ca231d7c4c12624378",
+      "src/main/java/com/simblocktower/foundation/navigation/RoutePlanner.java": "543900cdef93578be4b4a4d8c03ea07c0d5da6f34ce8848b63be46a8ae82d29b",
+      "src/main/java/com/simblocktower/foundation/person/ApplicantArrivals.java": "45b321d09e946c932023e8a928a5eba308541776c571c8003a460a2cd79eca6b",
+      "src/main/java/com/simblocktower/foundation/person/PersonRegistry.java": "2109328a26b2871bc9a96a59d2c8f65b8af2beca0c355977d050cb12bb70834c",
+      "src/main/java/com/simblocktower/foundation/person/PopulationLifecycle.java": "db355b4d7aa239699badb8dd64df8820b3654c6d4cd38c19340481ed468eee0f",
+      "src/main/java/com/simblocktower/foundation/person/ScheduleBook.java": "786f074a0326d56fad962c48898d81f06ea60d699d1135d9f79e3d53a33aed7f",
+      "src/main/java/com/simblocktower/foundation/person/TripCoordinator.java": "fe4753b413e2332672c575a4fba0390c17c240fc043bb878c70a602680f09e6d",
+      "src/main/java/com/simblocktower/foundation/progression/ProgressionBook.java": "75c35ba1d8c73e2b2ab6bfd0cd694bfe2661f7a022583bad405aba2a2964ff30",
+      "src/main/java/com/simblocktower/foundation/resources/ResourceCoordinator.java": "577a087f5e561ba4becf2380f0b3c02f28572fe08cbf4d6717c7d2491e0d107d",
+      "src/main/java/com/simblocktower/foundation/scheduler/DurableScheduler.java": "93f1a99d29ed6602a85903d004fc93f4dce1c94c21d52b588306bd1368004006",
+      "src/main/java/com/simblocktower/foundation/scheduler/OccurrenceRegistry.java": "4ac07bcdb80aaf6250a6d52200df7aa19152d78e51abe41a02aa8916f7e1cb7a",
+      "src/main/java/com/simblocktower/foundation/security/HazardBook.java": "27423ceedb76f9f7be21a1e3e37c166f011bea45c8ff9dee856cfed43947e24a",
+      "src/main/java/com/simblocktower/foundation/security/SearchPassBook.java": "4a35370bbaeb7b065d88d530729da56ef7cb25b0b7a082e96447c7371396a8fe",
+      "src/main/java/com/simblocktower/foundation/security/SecurityIncidents.java": "b680d6aa8bc20351f27282cbf10b1ef3b950a95635ed6928ff38727633c7f5b3",
+      "src/main/java/com/simblocktower/foundation/tower/EstateIndex.java": "5e1de186abd766b4a905dc5ce0938b061d95b23d929acc584a05777655311ecc",
+      "src/main/java/com/simblocktower/foundation/tower/FloorRegistry.java": "a9cb9cf18fbe285ffded4048e40e69d2afdc3706a9fdb23967a8238e0e3a7cbc",
+      "src/main/java/com/simblocktower/foundation/tower/LandPurchases.java": "ef2862c4454a6a5612d331d90926fa66c43ddf29138bc9397bd1e954543d1677",
+      "src/main/java/com/simblocktower/foundation/tower/TowerGeometry.java": "1e8757dc7f461bf609eaf7cc11ad84ba17b92ae510f4a71994f179e04b02d24e",
+      "src/main/java/com/simblocktower/foundation/tower/TowerRegistry.java": "0401538f1e4da9663188e3b9caff145ea226302faefc7317ab04e831f9a5f2d6",
+      "src/main/java/com/simblocktower/foundation/world/CellGroup.java": "c997c5d8e24698b750f984a067409fd4d0e3e04757915e038947b1c73ada183a",
+      "src/main/java/com/simblocktower/foundation/world/CellInputWatch.java": "e9e0b0edd9a060bdb4b325f685221c82301c4233b75659f3d11229bb89a35210",
+      "src/main/java/com/simblocktower/foundation/world/ChunkObservationGate.java": "0951da71f5d4f771cf84a87f5a02329ee2ea80922c51d5ff07256dbe4ad3d65a",
+      "src/main/java/com/simblocktower/foundation/world/MutationIntent.java": "804d506da541baf0ab14dd0a95cb4bf0ccc32ada6234a381ae4abf94e7ad1534",
+      "src/main/java/com/simblocktower/foundation/world/WorldCellsPort.java": "e17b87cee70bd5f0bf2d0918cecd625f04db219c599aba8d7582d28d999e6998",
+      "src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java": "8fd39a8f3eaf8e806893fdacd0f54ee0ecaacdf61f9a13d3761c7bce291a4011",
+      "src/main/java/com/simblocktower/neoforge/SimBlockTower.java": "217589abd19c0960a97a43abdb4ba523fe45aabf2f5888931696aadf0360e5d1",
+      "src/main/resources/META-INF/neoforge.mods.toml": "f0c0bb7a5bb21056e6db4d8713000ee4992cab261e8d387301fff05a6ab51247",
+      "gradlew": "fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92",
+      "gradlew.bat": "fedad02c18e266ec094995a5751b7fe1eb6e74f66bf75db64fae2e50eb22c234",
+      "gradle/wrapper/gradle-wrapper.jar": "423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9",
+      "gradle/wrapper/gradle-wrapper.properties": "ae9287ed83e55d3a7e1fc1475faaf03fe6cb6e216a976d64852b1c4312ae3559",
+      "build.gradle": "bee238b9254f794ad1a012f55599c4f392dc65d914f0a4a473452ceb82de009f",
+      "settings.gradle": "fa86b5ef97b3263af2c84cf49956dab69715a7dff156b517388078c25222bd5d",
+      "gradle.properties": "0986b6784a0ff5449c752febc0ad48684b468d8bbd0ae9be5361374d74aa673b",
+      "scripts/native_activation.py": "9a94e947e2acc0a5a1ab3e1926306b68fe1648f2ea6fa486c478ad82654cb821",
+      "scripts/ActivationDependencies.java": "7c2a6229ad461d28fb932b1ae0d77d3bfbe38fd463731c10b19dcb620c48f7f3",
+      "scripts/run_active_foundation.py": "3037a99ba89acb1f3fa05ce7e342825a40da7e76e69698dab9a3410d708ebf8c",
+      "Makefile": "3d7f2cf67f8b375364034b755039697de48013cff2bab71cebb8f59f0a544e16",
+      ".vscode/tasks.json": "209237737ab13b44947720f79783e97f68ee44f28b4ddb997754aadde2db645d",
+      "scripts/activation_checks.py": "8a6f6953306d6af0e86cede1c08dbe05c60b6d69547831a497a7519e43d57fa1",
+      "scripts/operator-keybindings.json": "e4b7880b505571cfcb0c91eac87d0e99a4b4adf1c5f89d66f39a465f52a95bdd",
+      ".vscode/settings.json": "9a8a7f73211e92f6da6868fd78904814926b24b118c12ef1cdc210d6d2ab304b",
+      "scripts/clean.py": "95ac31e322a1d1d2e251b9d2fab15793be6e45f5bac65696c51a0552d3aaf22b",
+      "scripts/native-diagnostic/TEST-CLIENT-OPTIONS.defaults.txt": "281e655b1f264a511fad1c1afa620a46c52b5cde9e7bdf5a8194938013a38f44",
+      "scripts/native-diagnostic/build.gradle": "ae59b0115f1c702e93c817e8bbbe5fd4064dd76be092df6d7ec1387defda044c",
+      "scripts/native-diagnostic/checks/CapacityJournalAudit.java": "5b7c3cbcbe6023603102c7ffb2c3d94dad96f8166f820f491e1ba9b59d6ef43b",
+      "scripts/native-diagnostic/checks/DirectoryPublicationProbe.java": "600c70f98d17f0111996bcff37c2eb3abc39e9d95beff93f3ba420de4dab63c5",
+      "scripts/native-diagnostic/settings.gradle": "db28aea8b201ce654c5fb2dfe12d7314d4470efbb25127dc75e7da496894d5eb",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationClient.java": "78ce244388364c201944757d0e9e3fe2baae703cbcdb02913fa259110cadb2ad",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationSignals.java": "6aaa6ffa3a4de5a9aef7e7cb311991fa2b8ca12bce96a1737cad732a759ef883",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java": "b594a519d842f4cb147d7edddc1bea2d691635a5f2d17b2fc70f9ffdb11f7a37",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java": "1a6bb777f24508f3b2b2fad4b4c6691d2f5eadcd7539b7ac2c73f11982163e94",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportDeadline.java": "02c4cb60ee3d694317986ded69c31ccd46195b021ef60f793b0622ea4d641d0e",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportInputStress.java": "e1f584a10f782f6266ccb12b68ce1377e429f3de511c6ab1dfce6bfea0bebf75",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportProbe.java": "aadaeb8e9bfbc789cc7147ebf988d31675094649570f0aabf49b46da1c9a9fee",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportScenario.java": "efd9b1643be18731d5ccf0bb1934093764811145a3a5208ef82e01249f86de55",
+      "scripts/native-diagnostic/src/main/resources/META-INF/neoforge.mods.toml": "d41e01173657a471e4c9fad636434ee2fd0e5fbf792ee72d4c322e4582e977ad",
+      "scripts/native_scenarios/mobility_diagnostics.py": "c229ebb95555b8bf7847767d2e826973976c1f70930ba2fdccaac73b88336048",
+      "src/test/java/com/simblocktower/foundation/ArchitectureGate.java": "5cf66049c1fa94952d72f5398dfe6d54429ce9149f3595b7ed4a7e43fcdd14be"
+    }
+  },
+  "sigma_observation": "Denna gången startade den inte om oändligt, och hissen verkade snabbare i denna test omgång",
+  "receipt_state": "DIAGNOSTIC_COLLECTION_PASS_NOT_PRODUCT_ACCEPTANCE",
+  "diagnostic_plan": [
+    "transport"
+  ],
+  "maximum_client_boots": 1,
+  "arm": {
+    "name": "transport",
+    "ordinal": 1,
+    "total": 1,
+    "state": "COLLECTED",
+    "timings": {
+      "client_ready_s": 15.641,
+      "world_claimed_s": 309.609,
+      "terminal_s": 366.01,
+      "exit_s": 369.064
+    },
+    "exit": 0,
+    "terminal": "READY_TO_STOP",
+    "transport_terminal": "FAIL",
+    "terminal_detail": "FAIL; step=60; java.lang.IllegalStateException: player scenario requires ordinary grounded Creative mode, not flight; post=1119; driver=Optional[Result[state=WORKING, reason=ADVANCE]]; person=Optional[Person[id=00005342-544d-3132-0000-00000000000c, name=Native transport test, depth=PERSISTENT, anchor=00005342-544d-3132-0000-00000000000a, job=Job[type=UNEMPLOYED, tower=null, role=], body=Body[generation=1, entity=44058527-dcd7-4956-ac32-cad5bf0bb426, state=ACTIVE], revision=7, tripSerial=2, jobGeneration=0]]; trip=Optional.empty; ticket=Optional.empty; car=Optional[Car[id=00005342-544d-3132-0000-000000000005, service=00005342-544d-3132-0000-000000000004, station=00005342-544d-3132-0000-00000000000a, target=null, direction=DOWN, phase=IDLE, revision=27, due=855, parkingFor=null]]; writes=1198; lastRefusal=NONE; motion=CLOSING/26:READY_FOR_DOMAIN_READBACK; second=Optional[Car[id=00005342-544d-3132-0000-000000000006, service=00005342-544d-3132-0000-000000000004, station=00005342-544d-3132-0000-00000000000b, target=null, direction=NONE, phase=DORMANT, revision=3, due=335, parkingFor=null]]; player=entity=380df991-f603-344c-a090-369bad2a924a; aabb=1032.1774323741702,-55.63632035104942,1049.6224834865898,1032.777432398012,-53.836320398733136,1050.2224835104316; ground=false; gravityFence=false; playerFlying=true; playerTicket=Optional.empty; builder=Optional.empty; builderTrip=Optional.empty; supports=0; supportStates=[CellKey[dimension=minecraft:overworld, x=1041, y=-56, z=1044]=Observation[availability=ENTITY_TICKING, fingerprint=air, generation=2]/Optional.empty, CellKey[dimension=minecraft:overworld, x=1042, y=-56, z=1044]=Observation[availability=ENTITY_TICKING, fingerprint=air, generation=2]/Optional.empty, CellKey[dimension=minecraft:overworld, x=1043, y=-56, z=1044]=Observation[availability=ENTITY_TICKING, fingerprint=air, generation=2]/Optional.empty, CellKey[dimension=minecraft:overworld, x=1045, y=-55, z=1044]=Observation[availability=ENTITY_TICKING, fingerprint=air, generation=2]/Optional.empty, CellKey[dimension=minecraft:overworld, x=1045, y=-54, z=1044]=Observation[availability=ENTITY_TICKING, fingerprint=air, generation=2]/Optional.empty, CellKey[dimension=minecraft:overworld, x=1045, y=-53, z=1044]=Observation[availability=ENTITY_TICKING, fingerprint=air, generation=2]/Optional.empty, CellKey[dimension=minecraft:overworld, x=1045, y=-52, z=1044]=Observation[availability=ENTITY_TICKING, fingerprint=air, generation=2]/Optional.empty]; policyAllowed=5670; policyDenied=0; lastPolicyDenial=NONE; actualBody=44058527-dcd7-4956-ac32-cad5bf0bb426; box=1032.2316404255291,-60.0,1042.0351253814558,1032.831640449371,-58.049999952316284,1042.6351254052977; ground=true; noAI=true; brainFence=true; marker=Optional[9ecd7e51-eeec-417c-811c-d3f4ed3b93be:00005342-544d-3132-0000-00000000000c:1]",
+    "question_disposition": "SCOPED_PROBE_FAIL_OR_TIMEOUT",
+    "journal": {
+      "sha256": "db6790c30c97e74c2fe4fbb8c02221356e323a15cae145d46c86c80feb717b3f",
+      "sequence": 314,
+      "events": [
+        {
+          "seq": 1,
+          "kind": "save.bind.v1",
+          "fields": [
+            "9ecd7e51-eeec-417c-811c-d3f4ed3b93be"
+          ]
+        },
+        {
+          "seq": 2,
+          "kind": "save.world.open.v1",
+          "fields": [
+            "9ecd7e51-eeec-417c-811c-d3f4ed3b93be",
+            "1d0c6e12-aa22-4880-b470-ab37818df336"
+          ]
+        },
+        {
+          "seq": 314,
+          "kind": "save.world.seal.v1",
+          "fields": [
+            "9ecd7e51-eeec-417c-811c-d3f4ed3b93be",
+            "1d0c6e12-aa22-4880-b470-ab37818df336",
+            "314",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        }
+      ]
+    },
+    "loader": {
+      "mods": [
+        "minecraft",
+        "neoforge",
+        "sbtk3probe"
+      ],
+      "compiled_classes": 684,
+      "jar_sha256": "87bc6e5ff8df4b5e0a96b3d8753bbfd75ecf0e7c6b24563c567d3072099e9e03"
+    }
+  },
+  "stage_elapsed_s": {
+    "compile-native-architecture-gate": 0.757,
+    "gradle-version": 0.774,
+    "gradle-build": 12.1,
+    "compiled-dependencies": 1.196,
+    "native-foundation-dag": 0.77,
+    "native-diagnostic-build": 14.607
+  },
+  "jar_equivalence": {
+    "product_classes": 665,
+    "matching_classes": 664,
+    "excluded_entry": "com/simblocktower/neoforge/SimBlockTower.class",
+    "mismatches": []
+  },
+  "completed_steps": [
+    "fresh arena loaded",
+    "paint initial fixture only",
+    "exact fixture readback",
+    "fixture issue",
+    "fixture place",
+    "start ordinary clock",
+    "register fixture upper floor",
+    "route node 00005342-544d-3132-0000-000000000009",
+    "route node 00005342-544d-3132-0000-00000000000a",
+    "route node 00005342-544d-3132-0000-00000000000b",
+    "route node 00005342-544d-3132-0000-00000000002d",
+    "route node 00005342-544d-3132-0000-00000000002a",
+    "route node 00005342-544d-3132-0000-00000000002b",
+    "route node 00005342-544d-3132-0000-00000000002c",
+    "route edge 00005342-544d-3132-0000-00000000000d",
+    "route edge 00005342-544d-3132-0000-00000000000e",
+    "route edge 00005342-544d-3132-0000-00000000000f",
+    "route edge 00005342-544d-3132-0000-00000000002e",
+    "route edge 00005342-544d-3132-0000-00000000002f",
+    "route edge 00005342-544d-3132-0000-000000000030",
+    "route edge 00005342-544d-3132-0000-000000000031",
+    "register initial shaft",
+    "register second parked-at-upper car",
+    "declare spawn-support section",
+    "verify existing support CellKey[dimension=minecraft:overworld, x=1037, y=-61, z=1038]",
+    "declare builder spawn-support section",
+    "verify existing support CellKey[dimension=minecraft:overworld, x=1040, y=-56, z=1044]",
+    "declare fixture worksite 00005342-544d-3132-0000-000000000033",
+    "declare fixture worksite 00005342-544d-3132-0000-000000000034",
+    "declare fixture worksite 00005342-544d-3132-0000-000000000035",
+    "claim exact initial cells 0",
+    "claim exact initial cells 32",
+    "claim exact initial cells 64",
+    "claim exact initial cells 96",
+    "claim exact initial cells 128",
+    "claim exact initial cells 160",
+    "claim exact initial cells 192",
+    "claim exact initial cells 224",
+    "claim exact initial cells 256",
+    "claim exact initial cells 288",
+    "claim exact initial cells 320",
+    "claim exact initial cells 352",
+    "claim exact initial cells 384",
+    "claim exact initial cells 416",
+    "claim exact initial cells 448",
+    "claim exact initial cells 480",
+    "claim exact initial cells 512",
+    "claim exact initial cells 544",
+    "claim exact initial cells 576",
+    "claim exact initial cells 608",
+    "claim exact initial cells 640",
+    "claim exact initial cells 672",
+    "claim exact initial cells 704",
+    "create logical person",
+    "request WALK + LIFT route",
+    "compose actual station/movement/driver",
+    "actual first car demand parking and upward ride",
+    "return LIFT from actual egress",
+    "actual vacate upper dock on downward ride",
+    "verify original upper parking"
+  ],
+  "failed_step": "initialize separate player scenario at vacated station",
+  "verified_journal": {
+    "frames": 314,
+    "event_count": 1093,
+    "frame_hashes_and_ordinals": "PASS",
+    "marker_seal": "PASS",
+    "boundary_events": [
+      {
+        "seq": 1,
+        "kind": "save.bind.v1",
+        "fields": [
+          "9ecd7e51-eeec-417c-811c-d3f4ed3b93be"
+        ]
+      },
+      {
+        "seq": 2,
+        "kind": "save.world.open.v1",
+        "fields": [
+          "9ecd7e51-eeec-417c-811c-d3f4ed3b93be",
+          "1d0c6e12-aa22-4880-b470-ab37818df336"
+        ]
+      },
+      {
+        "seq": 314,
+        "kind": "save.world.seal.v1",
+        "fields": [
+          "9ecd7e51-eeec-417c-811c-d3f4ed3b93be",
+          "1d0c6e12-aa22-4880-b470-ab37818df336",
+          "314",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      }
+    ],
+    "ticket_events": [
+      {
+        "seq": 75,
+        "kind": "lift.ticket.queue.v1",
+        "fields": [
+          "00005342-544d-3132-0000-00000000000c",
+          "1",
+          "1",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "1",
+          "WAITING",
+          ""
+        ]
+      },
+      {
+        "seq": 89,
+        "kind": "lift.ticket.state.v1",
+        "fields": [
+          "00005342-544d-3132-0000-00000000000c",
+          "1",
+          "1",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "1",
+          "OFFERED",
+          "00005342-544d-3132-0000-000000000005"
+        ]
+      },
+      {
+        "seq": 108,
+        "kind": "lift.ticket.state.v1",
+        "fields": [
+          "00005342-544d-3132-0000-00000000000c",
+          "1",
+          "1",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "1",
+          "RIDING",
+          "00005342-544d-3132-0000-000000000005"
+        ]
+      },
+      {
+        "seq": 200,
+        "kind": "lift.ticket.exit.v1",
+        "fields": [
+          "00005342-544d-3132-0000-00000000000c",
+          "1",
+          "1",
+          "00005342-544d-3132-0000-00000000000b"
+        ]
+      },
+      {
+        "seq": 208,
+        "kind": "lift.ticket.queue.v1",
+        "fields": [
+          "00005342-544d-3132-0000-00000000000c",
+          "2",
+          "0",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000b",
+          "00005342-544d-3132-0000-00000000000a",
+          "2",
+          "WAITING",
+          ""
+        ]
+      },
+      {
+        "seq": 223,
+        "kind": "lift.ticket.state.v1",
+        "fields": [
+          "00005342-544d-3132-0000-00000000000c",
+          "2",
+          "0",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000b",
+          "00005342-544d-3132-0000-00000000000a",
+          "2",
+          "OFFERED",
+          "00005342-544d-3132-0000-000000000005"
+        ]
+      },
+      {
+        "seq": 243,
+        "kind": "lift.ticket.state.v1",
+        "fields": [
+          "00005342-544d-3132-0000-00000000000c",
+          "2",
+          "0",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000b",
+          "00005342-544d-3132-0000-00000000000a",
+          "2",
+          "RIDING",
+          "00005342-544d-3132-0000-000000000005"
+        ]
+      },
+      {
+        "seq": 307,
+        "kind": "lift.ticket.exit.v1",
+        "fields": [
+          "00005342-544d-3132-0000-00000000000c",
+          "2",
+          "0",
+          "00005342-544d-3132-0000-00000000000a"
+        ]
+      }
+    ]
+  },
+  "carrier_steps": [
+    {
+      "direction": "UP",
+      "phase": "out",
+      "op": "d63c53e0-0d96-3117-938b-72f74a3d98c8",
+      "post": 594,
+      "from_pose": [
+        -60,
+        8
+      ],
+      "to_pose": [
+        -60,
+        7
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "out",
+      "op": "f31b8cbc-0f5b-3054-9092-d955632e571a",
+      "post": 598,
+      "from_pose": [
+        -60,
+        7
+      ],
+      "to_pose": [
+        -60,
+        6
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "out",
+      "op": "7e3c1798-12ef-3bc5-9654-754d3178bab1",
+      "post": 604,
+      "from_pose": [
+        -60,
+        6
+      ],
+      "to_pose": [
+        -60,
+        5
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "out",
+      "op": "18784fe0-d216-33f8-a024-8c6968299cff",
+      "post": 608,
+      "from_pose": [
+        -60,
+        5
+      ],
+      "to_pose": [
+        -60,
+        4
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "out",
+      "op": "2950e55b-f3f3-3ce0-912c-61da69a864a3",
+      "post": 614,
+      "from_pose": [
+        -60,
+        4
+      ],
+      "to_pose": [
+        -60,
+        3
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "out",
+      "op": "260b5733-7041-3f9e-a988-75141275dd28",
+      "post": 618,
+      "from_pose": [
+        -60,
+        3
+      ],
+      "to_pose": [
+        -60,
+        2
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "out",
+      "op": "a21b942a-bb4a-3061-b857-e8ec62910696",
+      "post": 624,
+      "from_pose": [
+        -60,
+        2
+      ],
+      "to_pose": [
+        -60,
+        1
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "out",
+      "op": "4b466f87-15c2-3dfc-954f-882afd7c79e8",
+      "post": 628,
+      "from_pose": [
+        -60,
+        1
+      ],
+      "to_pose": [
+        -60,
+        0
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "vertical",
+      "op": "34cc76f3-2f3c-3ff1-9f2a-093ddb08045a",
+      "post": 634,
+      "from_pose": [
+        -60,
+        0
+      ],
+      "to_pose": [
+        -59,
+        0
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "vertical",
+      "op": "862745a2-d4ce-314a-988a-ee79ca6015cd",
+      "post": 638,
+      "from_pose": [
+        -59,
+        0
+      ],
+      "to_pose": [
+        -58,
+        0
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "vertical",
+      "op": "46bc537c-3b93-36a5-badb-598f061ce2ad",
+      "post": 644,
+      "from_pose": [
+        -58,
+        0
+      ],
+      "to_pose": [
+        -57,
+        0
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "vertical",
+      "op": "e144707e-59d9-3669-976e-69d97b3fea8c",
+      "post": 648,
+      "from_pose": [
+        -57,
+        0
+      ],
+      "to_pose": [
+        -56,
+        0
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "vertical",
+      "op": "8601bbd8-e68f-358f-9e76-6b58aa1b91fd",
+      "post": 654,
+      "from_pose": [
+        -56,
+        0
+      ],
+      "to_pose": [
+        -55,
+        0
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "in",
+      "op": "48fdc0f6-3ec5-3c6b-910d-7d04ca72621b",
+      "post": 658,
+      "from_pose": [
+        -55,
+        0
+      ],
+      "to_pose": [
+        -55,
+        1
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "in",
+      "op": "a2d06f2f-394e-37e1-957c-7b5c99393a69",
+      "post": 664,
+      "from_pose": [
+        -55,
+        1
+      ],
+      "to_pose": [
+        -55,
+        2
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "in",
+      "op": "bc54009c-eb68-3e32-8458-99314fa7334c",
+      "post": 668,
+      "from_pose": [
+        -55,
+        2
+      ],
+      "to_pose": [
+        -55,
+        3
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "in",
+      "op": "61261e26-f272-3f57-a989-763bb339b43a",
+      "post": 674,
+      "from_pose": [
+        -55,
+        3
+      ],
+      "to_pose": [
+        -55,
+        4
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "in",
+      "op": "bb214989-6436-39ab-844f-99e3929a38a9",
+      "post": 678,
+      "from_pose": [
+        -55,
+        4
+      ],
+      "to_pose": [
+        -55,
+        5
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "in",
+      "op": "f3080639-5d20-32b8-82aa-2795d1f34327",
+      "post": 684,
+      "from_pose": [
+        -55,
+        5
+      ],
+      "to_pose": [
+        -55,
+        6
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "in",
+      "op": "b7d9853f-7b1a-366a-85aa-3f0763878618",
+      "post": 688,
+      "from_pose": [
+        -55,
+        6
+      ],
+      "to_pose": [
+        -55,
+        7
+      ]
+    },
+    {
+      "direction": "UP",
+      "phase": "in",
+      "op": "eaae6153-1e6b-3810-a5a4-2b1cacda9422",
+      "post": 694,
+      "from_pose": [
+        -55,
+        7
+      ],
+      "to_pose": [
+        -55,
+        8
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "out",
+      "op": "138e26ff-6bc8-318c-8da8-66a6233e3d77",
+      "post": 953,
+      "from_pose": [
+        -55,
+        8
+      ],
+      "to_pose": [
+        -55,
+        7
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "out",
+      "op": "55264988-9397-39c5-94ee-45d6d1671808",
+      "post": 959,
+      "from_pose": [
+        -55,
+        7
+      ],
+      "to_pose": [
+        -55,
+        6
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "out",
+      "op": "07710af7-0a48-3383-9468-be6800769586",
+      "post": 963,
+      "from_pose": [
+        -55,
+        6
+      ],
+      "to_pose": [
+        -55,
+        5
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "out",
+      "op": "582b3356-4ca5-3043-809f-331fb6a561f5",
+      "post": 969,
+      "from_pose": [
+        -55,
+        5
+      ],
+      "to_pose": [
+        -55,
+        4
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "vertical",
+      "op": "c23667a8-859b-3423-8ee5-caac1ea9af3d",
+      "post": 973,
+      "from_pose": [
+        -55,
+        4
+      ],
+      "to_pose": [
+        -56,
+        4
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "vertical",
+      "op": "0c59cc34-2e84-353f-9ddb-c74fa1b50e21",
+      "post": 979,
+      "from_pose": [
+        -56,
+        4
+      ],
+      "to_pose": [
+        -57,
+        4
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "vertical",
+      "op": "899a1488-439c-3227-877a-04aff857cc13",
+      "post": 983,
+      "from_pose": [
+        -57,
+        4
+      ],
+      "to_pose": [
+        -58,
+        4
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "vertical",
+      "op": "b3bbc9d9-36a0-3b9e-9210-ecc3c0d66d9f",
+      "post": 989,
+      "from_pose": [
+        -58,
+        4
+      ],
+      "to_pose": [
+        -59,
+        4
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "vertical",
+      "op": "2bc9c16e-763a-3733-bfda-8de22abf395e",
+      "post": 993,
+      "from_pose": [
+        -59,
+        4
+      ],
+      "to_pose": [
+        -60,
+        4
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "in",
+      "op": "19f5a409-75e1-39ac-802d-b918bb961228",
+      "post": 999,
+      "from_pose": [
+        -60,
+        4
+      ],
+      "to_pose": [
+        -60,
+        5
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "in",
+      "op": "dbd0dd64-c9ce-3bd9-ba86-7dcb5960131f",
+      "post": 1003,
+      "from_pose": [
+        -60,
+        5
+      ],
+      "to_pose": [
+        -60,
+        6
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "in",
+      "op": "c28e3797-e974-3e57-82ea-a7bfae561d97",
+      "post": 1009,
+      "from_pose": [
+        -60,
+        6
+      ],
+      "to_pose": [
+        -60,
+        7
+      ]
+    },
+    {
+      "direction": "DOWN",
+      "phase": "in",
+      "op": "2701bc70-6df3-3b58-9240-26326758140c",
+      "post": 1013,
+      "from_pose": [
+        -60,
+        7
+      ],
+      "to_pose": [
+        -60,
+        8
+      ]
+    }
+  ],
+  "limitations": [
+    "Single NPC, not v11 mixed capacity workload; receipt timestamps for CARRIER_RECEIPT are retrospective, use operation-ID-matched APPLIED Post logs for cadence.",
+    "No measured MSPT, no causal attribution to observer cost, no corrected production behavior.",
+    "Creative player flight precondition blocked at step61, scaffold not reached. No evidence attributing why flight was enabled.",
+    "No repeat of capacity or Windows checks. No full milestone acceptance."
+  ]
+}

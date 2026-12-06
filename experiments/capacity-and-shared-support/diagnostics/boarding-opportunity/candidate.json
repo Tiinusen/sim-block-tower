@@ -1,0 +1,65 @@
+{
+  "scope": "disposable experimental candidate; not active production",
+  "changes": {
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+      "before_sha256": "f9cf0fa6d6552f1b26bed1b1ad7313c734ea3f31c0131cddf062d5465758fe0c",
+      "after_sha256": "c963baa1f40bb83b54603b4d110a8dd0cf38dea5290fc0da6b2ebdfb76fbe398",
+      "replacements": [
+        [
+          "    private long order;\n",
+          "    private long order;\n    // A runtime boarding window counts actual unfenced ordinary Posts, not\n    // calendar catch-up. The Fleet owns the only expiry predicate.\n    private boolean runtimeBoarding;\n    private long availableBoardingPosts;\n    private final Map<UUID,Long> boardingStarts=new HashMap<>();\n    /** Called once from SimulationRoot's guarded normal Post, before the lane\n     * is pumped. Never read uninstalled state or grant credit for skipped Posts. */\n    public void normalBoardingPost(boolean available){\n        journal.checkThread();\n        runtimeBoarding=true;\n        if(available)availableBoardingPosts=Math.addExact(availableBoardingPosts,1);\n    }\n    /** A replayed BOARD has no current-session opportunity grant. Recover\n     * existing physical board proof first, otherwise use safe return/close.\n     * Direct synchronous logical operations keep their calendar policy. */\n    public boolean boardingExpired(Car c){\n        journal.requireHealthy();\n        if(c.phase()!=Phase.BOARD||!c.equals(cars.get(c.id())))throw new IllegalArgumentException(\"stale boarding window\");\n        if(!runtimeBoarding)return now()>=c.due();\n        var start=boardingStarts.get(c.id());\n        return start==null||availableBoardingPosts-start>=requireService(c.service()).boardingWindowTicks();\n    }\n"
+        ],
+        [
+          "if(now()>c.due()||!health.shaftReady(s.id())||!health.callReady(s.id(),c.station()))",
+          "if((runtimeBoarding?boardingExpired(c):now()>c.due())||!health.shaftReady(s.id())||!health.callReady(s.id(),c.station()))"
+        ],
+        [
+          "unindex(old);cars.put(c.id(),c);index(c);refreshCar(c.service());}",
+          "unindex(old);cars.put(c.id(),c);index(c);refreshCar(c.service());\n        if(runtimeBoarding&&old.phase()!=Phase.BOARD&&c.phase()==Phase.BOARD)boardingStarts.put(c.id(),availableBoardingPosts);\n        if(c.phase()!=Phase.BOARD)boardingStarts.remove(c.id());\n    }"
+        ]
+      ]
+    },
+    "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java": {
+      "before_sha256": "9fde4d002552e59dae0401fe6726b1b648ecc2c56b7c21750bd18b5158f22737",
+      "after_sha256": "fad0863937080ff3647b7e283b1e8dd30719ddac8a4347c1569bccaa2f7eb2be",
+      "replacements": [
+        [
+          "        long now=calendar.state().orElseThrow().cursor();\n",
+          ""
+        ],
+        [
+          "if(now<c.due())return batch;",
+          "if(!fleet.boardingExpired(c))return batch;"
+        ],
+        [
+          "if(now>=c.due())return fleet.planClose(a);",
+          "if(fleet.boardingExpired(c))return fleet.planClose(a);"
+        ]
+      ]
+    },
+    "src/main/java/com/simblocktower/foundation/SimulationRoot.java": {
+      "before_sha256": "641c392766cd8ed1bf60b85033115d9d968680cbd01a6cab0200f4d03051f7eb",
+      "after_sha256": "c9303737a7e5f8e2ca41d2f228b1619df5f050afd9b896e1dad6c860c9397c3e",
+      "replacements": [
+        [
+          "        if(journal.healthy())cash.normalPost();",
+          "        if(journal.healthy()){\n            lifts.normalBoardingPost(!lane.metrics().inFlight());\n            cash.normalPost();\n        }"
+        ]
+      ]
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": {
+      "before_sha256": "0b3392a5f784fb6e07929970da53d9063e765db2e25676c286d43de773044a26",
+      "after_sha256": "63287c422007c435c77fa809b3d102acadaa87be377354d3e6957885833d528d",
+      "replacements": [
+        [
+          "if(changed||runtime.root.calendar.state().orElseThrow().cursor()>=c.due())",
+          "if(changed||runtime.root.lifts.boardingExpired(c))"
+        ],
+        [
+          "if(runtime.root.calendar.state().orElseThrow().cursor()>=c.due()){",
+          "if(runtime.root.lifts.boardingExpired(c)){"
+        ]
+      ]
+    }
+  }
+}

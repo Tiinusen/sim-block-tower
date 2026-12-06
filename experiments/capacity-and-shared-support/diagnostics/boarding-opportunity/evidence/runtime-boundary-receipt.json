@@ -1,0 +1,53 @@
+{
+  "scope": "real Foundation Root/Driver runtime Post seam, fixture logical operations, native NOT_RUN",
+  "full_receipt_sha256": "a0d0f7968579dee50c04a6e82a2f6c0fdd7f830ab36c5461dbb26803a09cbaae",
+  "recipe_sha256": "e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c",
+  "extension_sha256": "d3632a95a68cb4c6dc5b1807ea1b3e946a57835fa75cf0440212aa32122a9200",
+  "runs": [
+    {
+      "name": "clean-foundation",
+      "cmd": [
+        "javac",
+        "@/tmp/forge-stable-work-od0xxgrn/sim-block-tower/dist/test/boarding-full-stable/runtime-boundary-clean/clean-foundation.args"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "name": "clean-tests",
+      "cmd": [
+        "javac",
+        "@/tmp/forge-stable-work-od0xxgrn/sim-block-tower/dist/test/boarding-full-stable/runtime-boundary-clean/clean-tests.args"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "name": "clean-extension",
+      "cmd": [
+        "javac",
+        "@/tmp/forge-stable-work-od0xxgrn/sim-block-tower/dist/test/boarding-full-stable/runtime-boundary-clean/clean-extension.args"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "name": "runtime-boarding-boundary",
+      "cmd": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-stable-work-od0xxgrn/sim-block-tower/dist/test/boarding-full-stable/runtime-boundary-clean/tmp",
+        "-cp",
+        "/tmp/forge-stable-work-od0xxgrn/sim-block-tower/dist/test/boarding-full-stable/runtime-boundary-clean/extension:/tmp/forge-stable-work-od0xxgrn/sim-block-tower/dist/test/boarding-full-stable/runtime-boundary-clean/core:/tmp/forge-stable-work-od0xxgrn/sim-block-tower/dist/test/boarding-full-stable/runtime-boundary-clean/tests",
+        "com.simblocktower.foundation.LiftFleetSuite",
+        "runtime-boarding-boundary"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_LIFT actual runtime Post boundary: ordinal and pump separation, staggered cars, first-Post restart and original FIFO return\nLIFT_FLEET_JVM_PASS 151 checks / 1 groups\n",
+      "err": ""
+    }
+  ],
+  "derived_test_sha256": "4b06572ec741f15c74227267c186ea850695d7dde78e0493d267137f8dfdf510"
+}
