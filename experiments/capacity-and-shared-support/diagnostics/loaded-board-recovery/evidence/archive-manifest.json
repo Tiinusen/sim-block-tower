@@ -1,0 +1,151 @@
+{
+  "format": "sbt-detached-evidence-v1",
+  "archive": "SBT-loaded-BOARD-recovery-evidence.zip",
+  "sha256": "d4c313baab89b5314a52cb3cd9f48deaf6108b0ab6db20449949d1d860cbd452",
+  "bytes": 338449,
+  "members": {
+    "attempt-1-test.java.txt": {
+      "bytes": 20263,
+      "sha256": "58138b62cd77b5b0a1ea8e194f21d15846de187ff55386ccd4af8a4170f02426"
+    },
+    "attempt-2-test.java.txt": {
+      "bytes": 20306,
+      "sha256": "7c591ec180f36886225a885d319009585848b7d30be71659b0e95a6e1dd43c25"
+    },
+    "attempt-3-test.java.txt": {
+      "bytes": 20754,
+      "sha256": "dd1bcfb5b6d45ae2e7068e7efa0f7c431ba7d4ce284925cf2e6fd6ca894246f3"
+    },
+    "attempt-4-test.java.txt": {
+      "bytes": 20804,
+      "sha256": "2e45baeba8bf9a9110cedef96e2435e3636efe1a7f2be63d475c7898f73012d8"
+    },
+    "evidence/adapter-compile.log.txt": {
+      "bytes": 110,
+      "sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+    },
+    "evidence/attempt-1-recovery.log.txt": {
+      "bytes": 108466,
+      "sha256": "d8dfe13cb9f017e167714f00bfd05b76f918f7dfa07e54891d423850e3b0d232"
+    },
+    "evidence/attempt-1-recovery.tsv": {
+      "bytes": 15482,
+      "sha256": "aad3c4b39fc97deea1e8f8c60f78dd8014a8c64c4af551569c916f128e81b01c"
+    },
+    "evidence/attempt-1-recovery.tsv.journal": {
+      "bytes": 215236,
+      "sha256": "cff675f55726ae0be529a82afb59731296da9330f1ddd7924922cc73dd531e1b"
+    },
+    "evidence/attempt-2-recovery.log.txt": {
+      "bytes": 109655,
+      "sha256": "57aca3d6f6d56c77cc8d5e34ecd281afa8047d5bb75b0ef1d6759993a2788a5e"
+    },
+    "evidence/attempt-2-recovery.tsv": {
+      "bytes": 15482,
+      "sha256": "7f930fc119bf2bc4ecf3441d9ebb0f7246a3d87f9b1ab2f9b5362dcc70eaaf3f"
+    },
+    "evidence/attempt-2-recovery.tsv.journal": {
+      "bytes": 215236,
+      "sha256": "db5613836929f1c8e68ed750c40a7debb6b72415bbd065227fe242e3b6601fe7"
+    },
+    "evidence/attempt-3-recovery.log.txt": {
+      "bytes": 204995,
+      "sha256": "ed6f35207da020cd4f8cea71d0349a8312af95dcd02a9cb2149067b91afee5c2"
+    },
+    "evidence/attempt-3-recovery.tsv": {
+      "bytes": 15482,
+      "sha256": "85fd696cb63c008603052ad10cdce4894f432e85eb5e2383c0d5013692378d53"
+    },
+    "evidence/attempt-3-recovery.tsv.journal": {
+      "bytes": 232008,
+      "sha256": "f1cc38fb75a090a93be4f446f6254b8d95786ee6cb470ce6ec4c615be4dd7f49"
+    },
+    "evidence/attempt-4-recovery.log.txt": {
+      "bytes": 204738,
+      "sha256": "c7874b67b4f48a25fbdba965656b8b89200399ca6648d4802045cc2522492875"
+    },
+    "evidence/attempt-4-recovery.tsv": {
+      "bytes": 15482,
+      "sha256": "045d0a45e31c128d177395e097d57d46aefe75ff53ca0894f426ae0ab23d4e82"
+    },
+    "evidence/attempt-4-recovery.tsv.journal": {
+      "bytes": 232008,
+      "sha256": "6a56c6a103d50741d96825e29ced56b65f0341df9bc4f83c5a0b3f0a1d98ca11"
+    },
+    "evidence/attempt-5-recovery.log.txt": {
+      "bytes": 204596,
+      "sha256": "64bfadb9c0df83c7597e000724e294c5a3dc71ec733bd75b81fec6c2741a2f80"
+    },
+    "evidence/attempt-5-recovery.tsv": {
+      "bytes": 15482,
+      "sha256": "2de7068bd7db410f2403a5b6fd67974402f79e0f1910c62ad47532c8b604e7b3"
+    },
+    "evidence/attempt-5-recovery.tsv.journal": {
+      "bytes": 232008,
+      "sha256": "e07246ff957ebd30f88760befdece384e3f74ea572ab1c3933eba1caf4679003"
+    },
+    "evidence/core-compile.log.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/execution-summary.json": {
+      "bytes": 8978,
+      "sha256": "365e129c8eab6209a132e763dc61d33a4eb5a1d9e9ff19e77cc90f7c01b61adf"
+    },
+    "evidence/full-foundation-receipt.json": {
+      "bytes": 148976,
+      "sha256": "bb67738c92e097342f29e8db2e4b4f72914ec0b0ef958111c70b82dfa573f872"
+    },
+    "evidence/full-foundation.log.txt": {
+      "bytes": 1344,
+      "sha256": "4e41efe24078b0a904998807ad88e6596af5c94f637a7b3e90a8698f5b862227"
+    },
+    "evidence/full-stage-receipt.json": {
+      "bytes": 1426,
+      "sha256": "317bcef68361fced214e10859f375b002d52a90c81b7a72efbfa3dfdadf687b4"
+    },
+    "evidence/held-audit.journal": {
+      "bytes": 321733,
+      "sha256": "5e2e99f009f225369f41f615b964c987c7d699fe22bbcf040821195addd3b803"
+    },
+    "evidence/held-journal-audit.log.txt": {
+      "bytes": 337,
+      "sha256": "12730d0276a28b5917a13014e339438f8ae03182846ec71751cae69b44220052"
+    },
+    "evidence/held.log.txt": {
+      "bytes": 292285,
+      "sha256": "2f75c9d5b889ec763f17fd1f46bc07df6981af2a5f24a6f7367980f69a84495d"
+    },
+    "evidence/held.tsv": {
+      "bytes": 34990,
+      "sha256": "1f4b869007bfba7fa340dd1460eceb9b1e698552e53ca7ddfe8ac7b983384783"
+    },
+    "evidence/held.tsv.journal": {
+      "bytes": 321657,
+      "sha256": "8256980272fabc9b8c074509ed21d545e526648b31edfdda159ffdd0d905ff5a"
+    },
+    "evidence/held.tsv.schedule.tsv": {
+      "bytes": 173197,
+      "sha256": "608fd861e1bb51e0dafd843d204115f463208270ea515fe4155c23f8146594d8"
+    },
+    "evidence/journal-audit-compile.log.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/receipt.json": {
+      "bytes": 161574,
+      "sha256": "26808617eabd25344945fa6f24c00e8cf50452c45284a0632224108167a9dfe6"
+    },
+    "evidence/recovery-journal-audit.json": {
+      "bytes": 558,
+      "sha256": "626868a12f65ba50314de011f34c318e2c372837a34dd8e9b5b143fea4d48d28"
+    }
+  },
+  "original_carrier": {
+    "name": "sim-block-tower-004-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1.handoff-package.zip",
+    "sha256": "23941e6804dcca2361aca14e0099fcda4036133836132fc6fe248bf8c94b017f",
+    "workspace": "sim-block-tower",
+    "prefix": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery"
+  },
+  "retention": "Keep detached archive with Sigma evidence reserve (not Git); exact original members also recoverable from identified predecessor carrier. Availability outside this session depends on retaining one of these copies."
+}

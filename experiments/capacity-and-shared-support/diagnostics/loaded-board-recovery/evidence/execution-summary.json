@@ -1,0 +1,196 @@
+{
+  "candidate_recipe_sha256": "e3ec28d662ba66c35a91e9e55fce529873b77ef72ef0da3e6f367dbc776d3eac",
+  "prior_recipe_sha256": "e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c",
+  "production_source_changes": 0,
+  "candidate_source_files": 4,
+  "attempts": [
+    {
+      "attempt": 1,
+      "source": "attempt-1-test.java.txt",
+      "source_sha256": "58138b62cd77b5b0a1ea8e194f21d15846de187ff55386ccd4af8a4170f02426",
+      "exit": 1,
+      "disposition": "Expected seal+open only, omitted durable job.boot event",
+      "log_sha256": "d8dfe13cb9f017e167714f00bfd05b76f918f7dfa07e54891d423850e3b0d232",
+      "journal_sha256": "cff675f55726ae0be529a82afb59731296da9330f1ddd7924922cc73dd531e1b"
+    },
+    {
+      "attempt": 2,
+      "source": "attempt-2-test.java.txt",
+      "source_sha256": "7c591ec180f36886225a885d319009585848b7d30be71659b0e95a6e1dd43c25",
+      "exit": 1,
+      "disposition": "Kept retired client LocalPlayer; actual client callback correctly rejected reused original ticket",
+      "log_sha256": "57aca3d6f6d56c77cc8d5e34ecd281afa8047d5bb75b0ef1d6759993a2788a5e",
+      "journal_sha256": "db5613836929f1c8e68ed750c40a7debb6b72415bbd065227fe242e3b6601fe7",
+      "commands": [
+        [
+          "javac",
+          "--release",
+          "21",
+          "-cp",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/core:/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/adapter",
+          "-d",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-2",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/LoadedBoardRecoveryAudit.java"
+        ],
+        [
+          "java",
+          "-Dsbt.model.armedAckDelay=2",
+          "-cp",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-2:/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/core:/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/adapter",
+          "com.simblocktower.transportprobe.LoadedBoardRecoveryAudit",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-2/recovery.tsv"
+        ]
+      ]
+    },
+    {
+      "attempt": 3,
+      "source": "attempt-3-test.java.txt",
+      "source_sha256": "dd1bcfb5b6d45ae2e7068e7efa0f7c431ba7d4ce284925cf2e6fd6ca894246f3",
+      "exit": 1,
+      "disposition": "Assumed an idle observation would be seen between verified close and first move",
+      "log_sha256": "ed6f35207da020cd4f8cea71d0349a8312af95dcd02a9cb2149067b91afee5c2",
+      "journal_sha256": "f1cc38fb75a090a93be4f446f6254b8d95786ee6cb470ce6ec4c615be4dd7f49",
+      "commands": [
+        [
+          "javac",
+          "--release",
+          "21",
+          "-cp",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/core:/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/adapter",
+          "-d",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-3",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/LoadedBoardRecoveryAudit.java"
+        ],
+        [
+          "java",
+          "-Dsbt.model.armedAckDelay=2",
+          "-cp",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-3:/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/core:/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/adapter",
+          "com.simblocktower.transportprobe.LoadedBoardRecoveryAudit",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-3/recovery.tsv"
+        ]
+      ]
+    },
+    {
+      "attempt": 4,
+      "source": "attempt-4-test.java.txt",
+      "source_sha256": "2e45baeba8bf9a9110cedef96e2435e3636efe1a7f2be63d475c7898f73012d8",
+      "exit": 1,
+      "disposition": "Assumed CLOSING would be observed at an idle lane boundary",
+      "log_sha256": "c7874b67b4f48a25fbdba965656b8b89200399ca6648d4802045cc2522492875",
+      "journal_sha256": "6a56c6a103d50741d96825e29ced56b65f0341df9bc4f83c5a0b3f0a1d98ca11",
+      "commands": [
+        [
+          "javac",
+          "--release",
+          "21",
+          "-cp",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/core:/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/adapter",
+          "-d",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-4",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/LoadedBoardRecoveryAudit.java"
+        ],
+        [
+          "java",
+          "-Dsbt.model.armedAckDelay=2",
+          "-cp",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-4:/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/core:/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/adapter",
+          "com.simblocktower.transportprobe.LoadedBoardRecoveryAudit",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-4/recovery.tsv"
+        ]
+      ]
+    },
+    {
+      "attempt": 5,
+      "source": "LoadedBoardRecoveryAudit.java",
+      "source_sha256": "a95daa339dbd0927ba07b59c4e4d74293107b360decaa1094531acaf00951ef1",
+      "exit": 0,
+      "disposition": "PASS: observe original durable VERIFIED door operation and actual closed leaves rather than require transient phase sample",
+      "log_sha256": "64bfadb9c0df83c7597e000724e294c5a3dc71ec733bd75b81fec6c2741a2f80",
+      "journal_sha256": "e07246ff957ebd30f88760befdece384e3f74ea572ab1c3933eba1caf4679003",
+      "commands": [
+        [
+          "javac",
+          "--release",
+          "21",
+          "-cp",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/core:/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/adapter",
+          "-d",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-5",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/LoadedBoardRecoveryAudit.java"
+        ],
+        [
+          "java",
+          "-Dsbt.model.armedAckDelay=2",
+          "-cp",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-5:/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/core:/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-1/adapter",
+          "com.simblocktower.transportprobe.LoadedBoardRecoveryAudit",
+          "/tmp/sbt-recovery-work-u6_2xmrg/sim-block-tower/dist/test/loaded-board-rejoin-5/recovery.tsv"
+        ]
+      ]
+    }
+  ],
+  "held": {
+    "exit": 0,
+    "journal_audit_exit": 0,
+    "hold_posts": 120,
+    "start": 786,
+    "release": 906,
+    "order13_poses": 1,
+    "order14_poses": 1,
+    "riders": 21,
+    "arrivals": 21,
+    "overflow": 1,
+    "journal_frames": 528
+  },
+  "recovery": {
+    "frames": 289,
+    "seal": 214,
+    "reopen": 215,
+    "boot": 216,
+    "original_offers": 20,
+    "original_riding": 1,
+    "returned_orders": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "overflow_order": 22,
+    "last_return": 281,
+    "closing": 282,
+    "verified_close": 284,
+    "moving": 286,
+    "verified_first_motion": 288,
+    "same_person_and_ticket_identities": true,
+    "no_new_person_or_ticket_events_after_reopen": true,
+    "scope": "model only"
+  },
+  "model_checks": 1368,
+  "full_foundation_exit": 0,
+  "full_foundation_invocations": 54,
+  "native": "NOT_RUN",
+  "toolchain": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)",
+  "limitations": [
+    "Same model server/level/entities and SavedData retained, real FileJournal stopped and reopened, new runtime and new LocalPlayer at retained pose. No vanilla serialization or fresh native client process proof.",
+    "Restricted stationary loaded BOARD; no recovery while moving, no general waiting body or unloaded parity, bounded station area and door revision search.",
+    "Prior held native PASS applies earlier recipe only; this recipe requires its own native class identity and actual rebind witness.",
+    "Four test harness assumptions corrected, no candidate source change between executions."
+  ]
+}
