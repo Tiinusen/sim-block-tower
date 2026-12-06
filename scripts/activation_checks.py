@@ -38,11 +38,278 @@ class Checks(unittest.TestCase):
         self.assertEqual(a.inspect_dependencies(good,known)['checked_classes'],2)
         for bad in (good+f'{f} -> {b} candidate.jar\n',good+f'{b} -> com.simblocktower.foundation.ArchitectureGate not found\n',good.splitlines()[0]):
             with self.assertRaises(RuntimeError): a.inspect_dependencies(bad,known)
-    def test_archive_traversal(self):
-        p=self.p/'bad.zip'
-        with zipfile.ZipFile(p,'w') as z: z.writestr('../escape','bad')
-        with self.assertRaises(RuntimeError): a.safe_extract(p,self.p/'dest')
-        self.assertFalse((self.p/'escape').exists())
+    def test_wrapper_staging_exact_and_checksum(self):
+        from unittest.mock import patch
+        root=self.p/'project'; root.mkdir()
+        original=a.ROOT
+        ids={}
+        for name in a.WRAPPER_FILES:
+            dest=root/name; dest.parent.mkdir(parents=True,exist_ok=True)
+            dest.write_bytes((original/name).read_bytes()); ids[name]=a.sha(dest)
+        stage=self.p/'staged'; stage.mkdir()
+        with patch.object(a,'ROOT',root):
+            launch=a.stage_wrapper(stage,ids)
+            self.assertTrue(launch.is_file())
+            self.assertEqual({name:a.sha(stage/name) for name in a.WRAPPER_FILES},ids)
+            props=(stage/'gradle/wrapper/gradle-wrapper.properties').read_text()
+            self.assertIn('distributionSha256Sum='+a.GRADLE_SHA,props)
+            self.assertIn('gradle-'+a.GRADLE+'-bin.zip',props)
+            (root/'gradlew').write_text('tampered')
+            with self.assertRaisesRegex(RuntimeError,'Wrapper source identity changed'):
+                a.stage_wrapper(self.p/'another',ids)
+
+    def test_full_foundation_gate_is_strict(self):
+        import copy
+        err='Exception in thread "main" java.nio.file.AccessDeniedException: directory\n' + '\n'.join([
+            'sun.nio.fs.WindowsFileSystemProvider.newFileChannel', 'java.nio.channels.FileChannel.open',
+            'com.simblocktower.foundation.HeadlessSave.forceDirectory(HeadlessSave.java:101)',
+            'com.simblocktower.foundation.HeadlessSave.initialize(HeadlessSave.java:53)'])
+        results=[{'suite':a.FOUNDATION+str(i),'exit':0,'err':''} for i in range(52)]
+        results += [{'suite':a.FOUNDATION+n,'exit':1,'err':err} for n in ('HeadlessIntegrationSuite','HeadlessSaveSuite')]
+        d={'results':results,'compile':[{'exit':0},{'exit':0}],'negative_control':{'passed':True}}
+        for mode,windows in [('test',True),('build',True),('test',False)]:
+            with self.assertRaises(RuntimeError): a.foundation_disposition(d,1,mode,windows)
+        for change in ('extra_failure','wrong_error','compile','negative','missing','timeout'):
+            bad=copy.deepcopy(d)
+            if change=='extra_failure': bad['results'][0]['exit']=1
+            if change=='wrong_error': bad['results'][-1]['err']='other error'
+            if change=='compile': bad['compile'][0]['exit']=1
+            if change=='negative': bad['negative_control']['passed']=False
+            if change=='missing': bad['results'].pop()
+            if change=='timeout': bad['results'][-1]['exit']=None
+            with self.assertRaises(RuntimeError): a.foundation_disposition(bad,1,'test',True)
+        for r in d['results']: r['exit']=0
+        self.assertEqual(a.foundation_disposition(d,0,'build',True),'PASS_54_OF_54')
+
+    def test_selected_scope_does_not_run_foundation(self):
+        from unittest.mock import patch
+        with patch.object(a.Execution,'log_command',return_value=0) as call:
+            e=a.Execution('test'); e.jdk=self.p
+            e.prepare_verification()
+            self.assertEqual(e.receipt['foundation_disposition'],'NOT_RUN_SCOPED_NATIVE_ONLY')
+            self.assertEqual(e.receipt['preservation_checks'],'NOT_RUN_SCOPED_NATIVE_ONLY')
+            self.assertEqual([x.args[0] for x in call.call_args_list],['compile-native-architecture-gate'])
+            self.assertEqual(e.gate_classes,e.run/'architecture-gate-classes')
+        with patch.object(a.Execution,'log_command',side_effect=RuntimeError('synthetic gate failure')) as call:
+            e=a.Execution('build'); e.jdk=self.p
+            with self.assertRaisesRegex(RuntimeError,'synthetic gate failure'): e.prepare_verification()
+            self.assertEqual(call.call_args.args[0],'foundation')
+            self.assertEqual(e.receipt['foundation_disposition'],'NOT_RUN')
+
+    def test_fresh_output_and_exclusive_lock(self):
+        from unittest.mock import patch
+        import subprocess
+        with patch.object(a,'ROOT',self.p):
+            (self.p/'src').mkdir(); keep=self.p/'src'/'keep'; keep.write_text('source')
+            old=self.p/'dist'/'test'/'SBT-ACTIVATION-LATEST.zip'; old.parent.mkdir(parents=True); old.write_bytes(b'old')
+            with a.run_lock():
+                # Actual second OS process uses the same lock, not a mock.
+                code='import sys,pathlib; sys.path.insert(0,sys.argv[1]); import native_activation as a; a.ROOT=pathlib.Path(sys.argv[2]); exec("with a.run_lock(): a.clean_output()")'
+                child=subprocess.run([sys.executable,'-B','-c',code,str(pathlib.Path(a.__file__).parent),str(self.p)],capture_output=True,timeout=10)
+                self.assertNotEqual(child.returncode,0)
+                self.assertIn(b'dist has not been touched',child.stderr)
+                self.assertTrue(old.exists())
+                a.clean_output()
+                self.assertEqual(list((self.p/'dist').iterdir()),[])
+                self.assertEqual(keep.read_text(),'source')
+            with a.run_lock(): a.clean_output()
+
+    def test_cleanup_refuses_redirect_and_file(self):
+        from unittest.mock import patch
+        with patch.object(a,'ROOT',self.p):
+            target=self.p/'keep'; target.mkdir(); (target/'witness').write_text('keep')
+            out=self.p/'dist'; out.write_text('not a directory')
+            with self.assertRaisesRegex(RuntimeError,'non-directory'): a.clean_output()
+            out.unlink()
+            try: out.symlink_to(target,target_is_directory=True)
+            except OSError: self.skipTest('Host cannot create test symlink')
+            with self.assertRaisesRegex(RuntimeError,'redirected'): a.clean_output()
+            self.assertEqual((target/'witness').read_text(),'keep')
+
+    def test_live_output_and_silent_heartbeat(self):
+        import contextlib, io, subprocess
+        path=self.p/'live.log'; output=io.StringIO()
+        with path.open('wb') as log, contextlib.redirect_stdout(output):
+            proc=subprocess.Popen([sys.executable,'-u','-c','import time;print("early marker");time.sleep(.35);print("final marker")'],stdout=log,stderr=subprocess.STDOUT,**a.process_group())
+            try: self.assertEqual(a.wait_visible(proc,'live-probe',2,a.LiveLog(path),heartbeat=.08,poll=.02),0)
+            finally:
+                if proc.poll() is None: a.terminate_tree(proc)
+        seen=output.getvalue()
+        self.assertIn('early marker',seen); self.assertIn('[live-probe] running:',seen); self.assertIn('final marker',seen)
+        self.assertLess(seen.index('early marker'),seen.index('final marker'))
+        self.assertEqual(path.read_text().splitlines(),['early marker','final marker'])
+
+    def test_fresh_preflight_failure_replaces_stale_latest(self):
+        from unittest.mock import patch
+        with patch.object(a,'ROOT',self.p), patch.object(a.Execution,'preflight',side_effect=RuntimeError('synthetic preflight blocked')):
+            latest=self.p/'dist/test/SBT-ACTIVATION-LATEST.zip'; latest.parent.mkdir(parents=True); latest.write_bytes(b'stale')
+            self.assertEqual(a.execute_fresh('test'),1)
+            with zipfile.ZipFile(latest) as z:
+                self.assertIsNone(z.testzip()); data=json.loads(z.read('receipt.json'))
+                self.assertEqual(data['state'],'BLOCKED_OR_FAILED')
+                self.assertIn('synthetic preflight blocked',data['error'])
+                self.assertEqual(data['foundation_disposition'],'NOT_RUN')
+
+    def test_client_options_and_compressed_marker(self):
+        import gzip
+        defaults=(a.ROOT/'scripts/native-client/TEST-CLIENT-OPTIONS.defaults.txt').read_text()
+        text=a.client_options(defaults)
+        self.assertIn('fullscreen:true\n',text)
+        self.assertIn('narrator:0\n',text)
+        self.assertNotIn('\\n',text)
+        self.assertTrue(all(':' in line for line in text.splitlines()))
+        raw=b'fixture binding'
+        self.assertEqual(a.marker_payload(gzip.compress(raw)),raw)
+        self.assertEqual(a.marker_payload(raw),raw)
+        with self.assertRaises((OSError, EOFError)): a.marker_payload(b'\x1f\x8b')
+
+    def test_classpath_roots_and_diagnostics(self):
+        cache=self.p/'toolchain'/'g'/'caches'; cache.mkdir(parents=True)
+        project=self.p/'project'/'build'; project.mkdir(parents=True)
+        outside=self.p/'outside'; outside.mkdir()
+        roots={'gradle-cache':cache,'project-build':project}
+        jars=[]
+        for target in (cache/'one.jar',project/'two.jar',outside/'escape.jar'):
+            with zipfile.ZipFile(target,'w') as z: z.writestr('fixture.txt','synthetic')
+            jars.append(target)
+        for key,path in zip(roots,jars):
+            data=a.classpath_artifact(str(path),roots)
+            self.assertEqual(data['root'],key)
+            self.assertEqual(data['path'],path.name)
+            self.assertEqual(data['sha256'],a.sha(path))
+        with self.assertRaisesRegex(RuntimeError,'outside allowed roots'): a.classpath_artifact(str(jars[2]),roots)
+        with self.assertRaisesRegex(RuntimeError,'inaccessible or missing'): a.classpath_artifact(str(cache/'absent.jar'),roots)
+        with self.assertRaisesRegex(RuntimeError,'non-JAR suffix'): a.classpath_artifact(str(cache/'file.txt'),roots)
+        bad=cache/'bad.jar'; bad.write_bytes(b'not a jar')
+        with self.assertRaisesRegex(RuntimeError,'not a ZIP/JAR'): a.classpath_artifact(str(bad),roots)
+        folder=cache/'folder.jar'; folder.mkdir()
+        with self.assertRaisesRegex(RuntimeError,'not a regular file'): a.classpath_artifact(str(folder),roots)
+        link=cache/'redirect.jar'
+        try: link.symlink_to(jars[2])
+        except OSError: return
+        with self.assertRaisesRegex(RuntimeError,'resolved outside allowed roots'): a.classpath_artifact(str(link),roots)
+
+    def test_long_classpath_artifact(self):
+        root=self.p/'cache'; root.mkdir()
+        folder=root/('a'*70)/('b'*70)/('c'*70)
+        a.windows_io_path(folder).mkdir(parents=True)
+        p=folder/'artifact.jar'
+        with zipfile.ZipFile(a.windows_io_path(p),'w') as z: z.writestr('data','long path fixture')
+        self.assertGreater(len(str(p)),260)
+        record=a.classpath_artifact(str(p),{'gradle-cache':root})
+        self.assertEqual(record['sha256'],a.sha(a.windows_io_path(p)))
+        self.assertGreater(record['path_length'],260)
+
+    def make_legacy_cache(self,project):
+        cache=project/'dist/cache'; cache.mkdir(parents=True)
+        (cache/'owner.txt').write_text(a.CACHE_OWNER)
+        home=cache/'g'; home.mkdir()
+        return cache,home
+
+    def test_standard_home_and_output_boundary(self):
+        from unittest.mock import patch
+        project=self.p/'project'; project.mkdir()
+        external=self.p/'user-home'/'gradle'; external.mkdir(parents=True)
+        witness=external/'cache-witness'; witness.write_bytes(b'cached')
+        with patch.object(a,'ROOT',project):
+            self.assertEqual(a.CACHE_POLICY,'standard-gradle-home')
+            cache,legacy=self.make_legacy_cache(project)
+            marker=legacy/'old-dependency'; marker.write_bytes(b'legacy')
+            self.assertEqual(a.standard_gradle_home({'GRADLE_USER_HOME':str(external)}),external.resolve())
+            for name in ('main/mod/old.jar','test/SBT-ACTIVATION-LATEST.zip',
+                         'test/compiled/old.class','test/client/saves/world/level.dat','unknown.log'):
+                p=project/'dist'/name; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(b'old')
+            with a.run_lock(): a.clean_output()
+            self.assertEqual(list((project/'dist').iterdir()),[cache])
+            self.assertEqual(witness.read_bytes(),b'cached')
+            self.assertEqual(marker.read_bytes(),b'legacy')
+            with self.assertRaisesRegex(RuntimeError,'outside the project'):
+                a.standard_gradle_home({'GRADLE_USER_HOME':str(legacy)})
+            with self.assertRaisesRegex(RuntimeError,'must be absolute'):
+                a.standard_gradle_home({'GRADLE_USER_HOME':'relative'})
+            with patch.object(pathlib.Path,'home',return_value=self.p/'user-home'):
+                self.assertEqual(a.standard_gradle_home({}),self.p/'user-home'/'.gradle')
+
+    def test_cleanup_refuses_configured_user_home_before_removal(self):
+        from unittest.mock import patch
+        project=self.p/'project'; project.mkdir()
+        old=project/'dist/test/SBT-ACTIVATION-LATEST.zip'
+        old.parent.mkdir(parents=True); old.write_bytes(b'keep')
+        with patch.object(a,'ROOT',project), patch.dict(a.os.environ,{'GRADLE_USER_HOME':str(old.parent)}):
+            with self.assertRaisesRegex(RuntimeError,'outside the project'):
+                a.clean_output()
+            self.assertEqual(old.read_bytes(),b'keep')
+
+    def test_cleanup_refuses_unowned_cache(self):
+        from unittest.mock import patch
+        with patch.object(a,'ROOT',self.p):
+            cache=self.p/'dist/cache'; cache.mkdir(parents=True)
+            p=cache/'unowned'; p.write_bytes(b'keep')
+            with self.assertRaisesRegex(RuntimeError,'ownership marker'):
+                a.clean_output()
+            self.assertEqual(p.read_bytes(),b'keep')
+
+    def test_cleanup_retries_then_fails_closed(self):
+        from unittest.mock import patch
+        with patch.object(a,'ROOT',self.p):
+            cache,home=self.make_legacy_cache(self.p)
+            old=self.p/'dist/test'; old.mkdir()
+            (old/'old.zip').write_bytes(b'old')
+            real_rmtree=a.shutil.rmtree
+            attempts=[]
+            def transient(path):
+                attempts.append(path)
+                if len(attempts)==1: raise OSError(145,'simulated nonempty directory')
+                return real_rmtree(path)
+            with patch.object(a.shutil,'rmtree',side_effect=transient), patch.object(a.time,'sleep'):
+                a.clean_output()
+            self.assertEqual(len(attempts),2)
+            self.assertEqual(list((self.p/'dist').iterdir()),[cache])
+            old.mkdir()
+            with patch.object(a.shutil,'rmtree',side_effect=OSError(145,'still busy')) as remove, \
+                 patch.object(a.time,'sleep'), patch.object(a,'Execution') as execution:
+                with self.assertRaises(OSError): a.execute_fresh('test')
+                self.assertEqual(remove.call_count,5)
+                execution.assert_not_called()
+            self.assertTrue(old.exists())
+
+    def test_cleanup_deep_legacy_tree(self):
+        from unittest.mock import patch
+        with patch.object(a,'ROOT',self.p):
+            cache,home=self.make_legacy_cache(self.p)
+            old=self.p/'dist/test/activation'/('a'*70)/('b'*70)/('c'*70)/('d'*70)
+            a.cleanup_io_path(old).mkdir(parents=True)
+            f=old/'dependency.jar'
+            a.cleanup_io_path(f).write_bytes(b'legacy')
+            self.assertGreater(len(str(f)),260)
+            a.clean_output()
+            self.assertEqual(list((self.p/'dist').iterdir()),[cache])
+
+    def test_stale_task_refuses_execution(self):
+        from unittest.mock import patch
+        with patch.object(sys,'argv',['native_activation','--mode','test','--expect-runner','wrong']), \
+             patch.object(a,'execute_fresh') as run:
+            self.assertEqual(a.main(),1)
+            run.assert_not_called()
+
+
+    def test_standard_cache_never_repaired_by_runner(self):
+        from unittest.mock import patch
+        project=self.p/'project'; project.mkdir()
+        external=self.p/'gradle-home'; external.mkdir()
+        corrupt=external/'caches/9.2.1/transforms/0f4e31ccbd961e2ad76ed498d2b6bf0c/workspace'
+        corrupt.mkdir(parents=True); witness=corrupt/'results.bin'; witness.write_bytes(b'keep')
+        message=f"The contents of the immutable workspace '{corrupt}' have been modified."
+        with patch.object(a,'ROOT',project):
+            e=a.Execution('test'); e.gradle_home=a.standard_gradle_home({'GRADLE_USER_HOME':str(external)})
+            cmd=[sys.executable,'-c','import sys;print(sys.argv[1]);sys.exit(1)',message]
+            with self.assertRaisesRegex(RuntimeError,'gradle-build failed'):
+                e.log_command('gradle-build',cmd,e.run,10)
+            self.assertEqual(witness.read_bytes(),b'keep')
+            self.assertEqual(len(e.receipt['stages']),1)
+            self.assertIn(message,(e.evidence/'gradle-build.log').read_text())
+            self.assertNotIn('cache_recovery',e.receipt)
+
     def test_candidate_members(self): self.assertEqual(len(a.source_members()),121)
     def test_failed_stage_and_evidence(self):
         e=a.Execution('test')

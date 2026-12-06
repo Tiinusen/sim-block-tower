@@ -106,15 +106,23 @@ public final class CheckpointRetentionSuite {
             rejected(() -> r.exportCheckpoint(compact), "no sync checkpoint on runtime lane");
             lane.cancelQueuedForShutdown();
         }
-        // An offline maintenance root exports the exact recovered state, not a moving runtime view.
+        // A separate handle cannot read a locked journal on Windows. Compare
+        // closed files after identical maintenance boots, with and without export.
+        Path noExport = dir.resolve("no-export-control.journal");
+        Files.copy(original, noExport);
+        long controlSequence;
+        try (var control = new SimulationRoot(new FileJournal(noExport))) {
+            controlSequence = control.sequence();
+        }
         try (var r = new SimulationRoot(new FileJournal(original))) {
             base = r.sequence();
-            byte[] source = Files.readAllBytes(original);
+            check(base == controlSequence, "equivalent maintenance boot sequence");
             r.exportCheckpoint(compact);
-            check(Arrays.equals(source, Files.readAllBytes(original)), "source journal unchanged by export");
             rejected(() -> r.exportCheckpoint(compact), "no overwrite of checkpoint output");
             rejected(() -> r.exportCheckpoint(original), "no overwrite of source");
         }
+        check(Arrays.equals(Files.readAllBytes(noExport), Files.readAllBytes(original)),
+                "source journal unchanged by export including rejected overwrite attempts");
         long originalBytes = Files.size(original), compactBytes = Files.size(compact);
         check(compactBytes * 20 < originalBytes, "substantial reduction for retirement workload");
         // Fault samples before normal suffix append; incomplete prefix must not boot or append.

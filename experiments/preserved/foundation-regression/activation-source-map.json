@@ -775,7 +775,8 @@
       "member": "src/test/java/com/simblocktower/foundation/CheckpointRetentionSuite.java",
       "path": "src/test/java/com/simblocktower/foundation/CheckpointRetentionSuite.java",
       "frozen_sha256": "2c10bb306dd554b5140ccf4090b24e45ed331d42386c214090a0bdd96f7d6077",
-      "active_sha256": "2c10bb306dd554b5140ccf4090b24e45ed331d42386c214090a0bdd96f7d6077"
+      "active_sha256": "a229c5d75e664cb6fe4b0972a099c42e0d464384a0f7045f3a8101249556c41d",
+      "adaptation": "Closed-journal byte equality against equivalent no-export maintenance boot; exclusive lock respected."
     },
     {
       "member": "src/test/java/com/simblocktower/foundation/CommissioningBoundaryDiagnostic.java",

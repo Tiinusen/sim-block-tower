@@ -3,9 +3,15 @@ Test observer is a separate staged project; no existing saves or global installs
 """
 from pathlib import Path, PurePosixPath
 import argparse, datetime as dt, gzip, hashlib, io, json, os, re, shutil, struct
-import subprocess, sys, time, urllib.request, uuid, zipfile, signal
+import subprocess, sys, time, uuid, zipfile, signal, codecs, stat
+from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[1]
+RUNNER_FORMAT = 'sbt-native-activation-client-v9'
+# Standard Gradle user home is reused, as in the verified historical MDK runs.
+# Old project-owned cache is preserved but not used or repaired by this candidate.
+CACHE_POLICY = 'standard-gradle-home'
+CACHE_OWNER = 'SimBlockTower native tool/dependency cache v1\n'
 GRADLE = '9.2.1'
 GRADLE_SHA = '72f44c9f8ebcb1af43838f45ee5c4aa9c5444898b3468ab3f4af7b6076c5bc3f'
 NEO = '26.3.0.103'
@@ -16,7 +22,14 @@ FOUNDATION = 'com.simblocktower.foundation.'
 ADAPTER = 'com.simblocktower.neoforge.'
 EXT = ('java.', 'net.minecraft.', 'net.neoforged.', 'com.mojang.', 'org.slf4j.', 'org.spongepowered.asm.mixin.')
 MAP = ROOT/'experiments/preserved/foundation-regression'
-BUILD_FILES = ('build.gradle', 'settings.gradle', 'gradle.properties', 'scripts/native_activation.py', 'scripts/ActivationDependencies.java', 'scripts/run_active_foundation.py', 'Makefile', '.vscode/tasks.json', 'scripts/activation_checks.py', 'scripts/operator-keybindings.json', '.vscode/settings.json')
+WRAPPER_FILES = ('gradlew', 'gradlew.bat', 'gradle/wrapper/gradle-wrapper.jar', 'gradle/wrapper/gradle-wrapper.properties')
+WRAPPER_SHA256 = {
+    'gradlew': 'fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92',
+    'gradlew.bat': 'fedad02c18e266ec094995a5751b7fe1eb6e74f66bf75db64fae2e50eb22c234',
+    'gradle/wrapper/gradle-wrapper.jar': '423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9',
+    'gradle/wrapper/gradle-wrapper.properties': 'ae9287ed83e55d3a7e1fc1475faaf03fe6cb6e216a976d64852b1c4312ae3559',
+}
+BUILD_FILES = WRAPPER_FILES + ('build.gradle', 'settings.gradle', 'gradle.properties', 'scripts/native_activation.py', 'scripts/ActivationDependencies.java', 'scripts/run_active_foundation.py', 'Makefile', '.vscode/tasks.json', 'scripts/activation_checks.py', 'scripts/operator-keybindings.json', '.vscode/settings.json', 'scripts/clean.py')
 
 
 def require(ok, message):
@@ -52,6 +65,120 @@ def directory(path):
     require(path.is_dir(), f'Not a directory: {path}')
     return path
 
+
+
+@contextmanager
+def run_lock():
+    """One host process owns the disposable output. Never delete the lock inode.
+    OS locks release when the process exits, including abnormal exit.
+    """
+    state=directory(ROOT/'.tiinex')
+    path=state/'native-activation.lock'
+    require(not redirect(path), 'Refusing redirected activation lock')
+    with path.open('a+b') as handle:
+        handle.seek(0)
+        try:
+            if os.name=='nt':
+                import msvcrt
+                msvcrt.locking(handle.fileno(),msvcrt.LK_NBLCK,1)
+            else:
+                import fcntl
+                fcntl.flock(handle.fileno(),fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise RuntimeError('Build/Test/Clean already active (or lock unavailable); dist has not been touched') from exc
+        try:
+            yield
+        finally:
+            handle.seek(0)
+            if os.name=='nt': msvcrt.locking(handle.fileno(),msvcrt.LK_UNLCK,1)
+            else: fcntl.flock(handle.fileno(),fcntl.LOCK_UN)
+
+
+def cleanup_io_path(path):
+    """Use extended Windows spelling for the whole traversal, even for short roots."""
+    p=Path(path)
+    if os.name!='nt': return p
+    require(p.is_absolute() and '..' not in p.parts,'Unsafe cleanup path')
+    value=str(p)
+    if value.startswith('\\\\?\\'): return p
+    if value.startswith('\\\\'): return Path('\\\\?\\UNC\\'+value[2:])
+    return Path('\\\\?\\'+value)
+
+
+def remove_disposable(path, attempts=5):
+    """Never traverse an explicitly redirected output; retry transient host failures."""
+    physical=cleanup_io_path(path)
+    for attempt in range(attempts):
+        require(not redirect(physical),f'Refusing redirected disposable output: {path}')
+        try:
+            if physical.is_dir(): shutil.rmtree(physical)
+            elif physical.exists(): physical.unlink()
+            require(not physical.exists() and not redirect(physical),f'Cleanup incomplete: {path}')
+            return
+        except FileNotFoundError:
+            if not physical.exists() and not redirect(physical): return
+            if attempt==attempts-1: raise
+        except OSError:
+            if attempt==attempts-1: raise
+        print(f'Cleanup retry {attempt+1}/{attempts-1}: {path.name}',flush=True)
+        time.sleep(.5*(attempt+1))
+
+
+def clean_output():
+    require(sys.version_info >= (3,9), 'Python 3.9+ required for safe cleanup')
+    # Reject a configured Gradle user home inside the repository before deleting anything.
+    standard_gradle_home(os.environ)
+    out=ROOT/'dist'
+    require(not redirect(out), 'Refusing redirected dist; no output removed')
+    if not out.exists():
+        print('Fresh output: no previous dist.',flush=True)
+        return
+    require(out.is_dir(), 'Refusing non-directory dist')
+    # Only the exact validated cache may survive. Do not silently adopt a legacy cache.
+    cache=out/'cache'
+    if cache.exists() or redirect(cache): validate_cache(cache)
+    print('Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).',flush=True)
+    for path in sorted(out.iterdir(),key=lambda p:p.name):
+        if path.name=='cache': continue
+        remove_disposable(path)
+    require(all(p.name=='cache' for p in out.iterdir()), 'dist cleanup incomplete; refusing to run')
+    print('Fresh output: previous builds/tests/evidence removed.',flush=True)
+
+
+class LiveLog:
+    """Read a live on-disk child log; raw bytes remain the evidence source."""
+    def __init__(self,path):
+        self.path=path; self.offset=0
+        self.decoder=codecs.getincrementaldecoder('utf-8')(errors='replace')
+    def drain(self,final=False):
+        with self.path.open('rb') as f:
+            f.seek(self.offset)
+            remaining=max(0,os.fstat(f.fileno()).st_size-self.offset)
+            while remaining:
+                data=f.read(min(65536,remaining))
+                if not data: break
+                self.offset+=len(data); remaining-=len(data)
+                text=self.decoder.decode(data)
+                if text: print(text,end='',flush=True)
+                if not final: break
+        if final:
+            text=self.decoder.decode(b'',final=True)
+            if text: print(text,end='',flush=True)
+
+
+def wait_visible(proc,name,timeout,log,heartbeat=10,poll=.25):
+    started=time.monotonic(); deadline=started+timeout; next_beat=started+heartbeat
+    while True:
+        log.drain()
+        code=proc.poll(); now=time.monotonic()
+        if code is not None:
+            log.drain(final=True)
+            return code
+        if now>=deadline: raise subprocess.TimeoutExpired(name,timeout)
+        if now>=next_beat:
+            print(f'[{name}] running: {now-started:.0f}s elapsed / {timeout}s limit',flush=True)
+            next_beat=now+heartbeat
+        time.sleep(min(poll,max(0,deadline-now)))
 
 def clean_env():
     env = dict(os.environ)
@@ -92,6 +219,7 @@ def choose_jdk(env, observations):
         seen.add(home)
         if not all(exe(home, n).is_file() for n in ('java', 'javac', 'jdeps')): continue
         row = {'home': str(home)}; observations.append(row)
+        print('Checking JDK:',home,flush=True)
         try:
             for name in ('java','javac','jdeps'):
                 r = subprocess.run([str(exe(home,name)), '-version' if name != 'jdeps' else '--version'], env=env, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=20)
@@ -105,36 +233,89 @@ def choose_jdk(env, observations):
     raise RuntimeError('No actual JDK 25 found. Set SBT_JDK25_HOME to the existing JDK 25 directory (not bin); no system changes were made.')
 
 
-def download(url, target, digest):
-    require(re.fullmatch(r'[0-9a-f]{64}',digest), 'Invalid expected SHA-256')
-    if target.exists():
-        require(not redirect(target) and sha(target)==digest, f'Existing download hash mismatch: {target.name}')
-        return
-    print('Download',target.name,flush=True)
-    tmp=target.with_suffix(target.suffix+'.partial')
-    require(not tmp.exists(),f'Existing partial download: {tmp.name}')
+def windows_io_path(path):
+    """Use the Windows extended absolute path spelling for long local file IO."""
+    p=Path(path)
+    if os.name!='nt' or len(str(p))<248: return p
+    value=str(p)
+    require(p.is_absolute() and '..' not in p.parts,'Unsafe long Windows path')
+    if value.startswith('\\\\?\\'): return p
+    if value.startswith('\\\\'): return Path('\\\\?\\UNC\\'+value[2:])
+    return Path('\\\\?\\'+value)
+
+
+def ordinary_path(path):
+    """Normalize Win32 extended prefix for lexical comparisons and receipts."""
+    value=str(path)
+    if os.name=='nt':
+        if value.startswith('\\\\?\\UNC\\'): value='\\\\'+value[8:]
+        elif value.startswith('\\\\?\\'): value=value[4:]
+    return Path(value)
+
+
+def validate_cache(root):
+    require(not redirect(root) and root.is_dir(),'Refusing redirected or non-directory tool cache')
+    owner=root/'owner.txt'
+    require(safe_local_file(owner,root) and owner.read_text(encoding='utf-8')==CACHE_OWNER,
+            'Invalid or missing dist cache ownership marker')
+    return root
+
+
+def standard_gradle_home(env):
+    """Reuse the host's ordinary Gradle home. The runner must never delete it."""
+    configured=env.get('GRADLE_USER_HOME')
+    raw=Path(configured) if configured else Path.home()/'.gradle'
+    require(raw.is_absolute(), 'GRADLE_USER_HOME must be absolute')
+    home=raw.resolve()
+    project=ROOT.resolve()
+    require(home != project and not home.is_relative_to(project),
+            'Ordinary Gradle home must be outside the project and disposable dist')
+    require(not home.exists() or home.is_dir(), 'Gradle user home is not a directory')
+    return home
+
+
+def stage_wrapper(stage, identities):
+    """Stock Gradle wrapper, exact source bytes staged with each project."""
+    for name in WRAPPER_FILES:
+        src=ROOT/name; dest=stage/name
+        require(safe_local_file(src,ROOT), 'Wrapper source missing or redirected: '+name)
+        require(identities[name]==WRAPPER_SHA256[name] and sha(src)==identities[name],
+                'Wrapper source identity changed: '+name)
+        directory(dest.parent)
+        shutil.copy2(src,dest)
+        require(sha(dest)==identities[name], 'Staged wrapper identity mismatch: '+name)
+    launcher=stage/('gradlew.bat' if os.name=='nt' else 'gradlew')
+    if os.name!='nt': launcher.chmod(0o755)
+    return launcher
+
+
+def classpath_artifact(name, roots):
+    """Qualify exact Gradle-reported JAR, with distinct failure reasons."""
+    raw=Path(name)
+    length=len(str(raw))
+    label=f'{name} (path length {length})'
+    require(raw.is_absolute() and '..' not in raw.parts,'Classpath not absolute or contains traversal: '+label)
+    require(raw.suffix.lower()=='.jar','Classpath non-JAR suffix: '+label)
+    ordinary=ordinary_path(raw)
+    roots={key:ordinary_path(value.resolve(strict=True)) for key,value in roots.items()}
+    require(any(ordinary.is_relative_to(root) for root in roots.values()),'Classpath outside allowed roots: '+label)
     try:
-        with urllib.request.urlopen(url,timeout=60) as response, tmp.open('xb') as f:
-            deadline=time.monotonic()+1200
-            while True:
-                data=response.read(1024*1024)
-                if not data: break
-                require(time.monotonic()<deadline,'Download deadline exceeded')
-                f.write(data)
-        require(sha(tmp)==digest, f'Download SHA-256 mismatch: {target.name}')
-        tmp.rename(target)
-    except BaseException:
-        # Preserve partial file as diagnostic in disposable output, not a usable artifact.
-        raise
-
-
-def safe_extract(archive, target):
-    with zipfile.ZipFile(archive) as z:
-        for info in z.infolist():
-            p=PurePosixPath(info.filename)
-            require(not p.is_absolute() and p.parts and '..' not in p.parts and '\\' not in info.filename and ':' not in info.filename, 'Unsafe archive member')
-            require((info.external_attr >> 16) & 0o170000 != 0o120000,'Archive symlink forbidden')
-        z.extractall(target)
+        resolved=ordinary_path(windows_io_path(raw).resolve(strict=True))
+        physical=windows_io_path(resolved)
+        info=physical.stat()
+    except OSError as exc:
+        raise RuntimeError(f'Classpath inaccessible or missing: {label}; {type(exc).__name__}: {exc}') from exc
+    matches=[(key,root) for key,root in roots.items() if resolved.is_relative_to(root)]
+    require(len(matches)==1,'Classpath resolved outside allowed roots or ambiguous: '+label)
+    require(stat.S_ISREG(info.st_mode),'Classpath not a regular file: '+label)
+    key,root=matches[0]
+    try:
+        require(zipfile.is_zipfile(physical),'Classpath not a ZIP/JAR: '+label)
+        digest=sha(physical)
+    except OSError as exc:
+        raise RuntimeError(f'Classpath read failed: {label}; {type(exc).__name__}: {exc}') from exc
+    return {'root':key,'path':str(resolved.relative_to(root)),'sha256':digest,
+            'bytes':info.st_size,'path_length':length}
 
 
 def source_members():
@@ -288,6 +469,16 @@ def valid_world_name(name):
     return bool(name and name not in ('.','..') and not re.search(r'[/\\:\r\n\x00]',name))
 
 
+def client_options(defaults):
+    lines=[line for line in defaults.splitlines() if line.strip() and not line.startswith('#')]
+    require(lines and all(':' in line and '\\n' not in line for line in lines), 'Invalid isolated client options')
+    return '\n'.join(lines)+'\n'
+
+
+def marker_payload(raw):
+    return gzip.decompress(raw) if raw.startswith(b'\x1f\x8b') else raw
+
+
 def one_world(client):
     saves=client/'saves'
     require(saves.is_dir() and not redirect(saves),'No isolated saves directory')
@@ -347,16 +538,17 @@ def request_stop(control,token):
     temp.rename(path)
 
 
-def watch_client(proc,control,token,expected_world=None,*,startup=1200,world_wait=300,run_wait=120,shutdown=90,grace=60,poll=0.5):
+def watch_client(proc,control,token,expected_world=None,*,startup=1200,world_wait=300,run_wait=120,shutdown=90,grace=60,poll=0.5,log=None,heartbeat=10):
     """Wait for independently bounded client, world, observer and shutdown stages.
     Timeout requests ordinary Minecraft.stop; a forced termination is never PASS.
     """
     state='client startup'
     deadline=time.monotonic()+startup
-    world=None; timings={}; started=time.monotonic()
+    world=None; timings={}; started=time.monotonic(); next_beat=started+heartbeat
     try:
         while True:
             # Read process state first, then the final on-disk markers if it has exited.
+            if log is not None: log.drain()
             code=proc.poll()
             ready=read_signal(control,'client-ready',token)
             claim=read_signal(control,'world-claimed',token)
@@ -381,13 +573,18 @@ def watch_client(proc,control,token,expected_world=None,*,startup=1200,world_wai
                 state='ordinary client shutdown'; deadline=time.monotonic()+shutdown
                 print('Observer complete; waiting for normal game shutdown and journal seal.',flush=True)
             if code is not None:
+                if log is not None: log.drain(final=True)
                 require(code==0,'Client/Gradle nonzero exit: '+str(code))
                 require(state=='ordinary client shutdown' and ready=='READY' and claim==world
                         and terminal=='READY_TO_STOP','Client exited before qualified terminal')
                 require(read_signal(control,'stop-request',token) is None,'Failure stop requested')
                 timings['exit_s']=round(time.monotonic()-started,3)
                 return {'world':world,'timings':timings,'terminal':terminal}
-            require(time.monotonic()<deadline,'Client deadline exceeded: '+state)
+            now=time.monotonic()
+            require(now<deadline,'Client deadline exceeded: '+state)
+            if now>=next_beat:
+                print(f'[client: {state}] {now-started:.0f}s elapsed; stage deadline in {max(0,deadline-now):.0f}s',flush=True)
+                next_beat=now+heartbeat
             time.sleep(poll)
     except BaseException:
         if proc.poll() is None:
@@ -407,6 +604,16 @@ def host_command(command):
     return command
 
 
+def foundation_disposition(data, exit_code, mode, windows):
+    """The full regression is a strict, separate gate; no failure exemptions."""
+    results=data.get('results', [])
+    comp=data.get('compile', [])
+    require(len(comp)==2 and all(r.get('exit')==0 for r in comp), 'Foundation compilation incomplete')
+    require(len(results)==54 and len({r.get('suite') for r in results})==54 and data.get('negative_control',{}).get('passed') is True, 'Foundation verification incomplete')
+    require(exit_code==0 and all(r.get('exit')==0 for r in results), 'Foundation regression failed')
+    return 'PASS_54_OF_54'
+
+
 class Execution:
     def __init__(self, mode="build"):
         require(mode in ("build", "test"), "Unknown activation mode")
@@ -416,63 +623,94 @@ class Execution:
         for p in (ROOT/'dist',ROOT/'dist'/('test' if mode=='test' else 'main'),ROOT/'dist'/('test' if mode=='test' else 'main')/'activation'):
             directory(p)
         self.run_id=dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:8]
-        self.run=ROOT/'dist'/('test' if mode=='test' else 'main')/'activation'/self.run_id; self.run.mkdir()
+        self.run=ROOT/'dist'/('test' if mode=='test' else 'main')/'activation'/self.run_id[-8:]; self.run.mkdir()
         self.evidence=self.run/'evidence'; self.evidence.mkdir()
         self.env=clean_env()
-        self.receipt={'run_id':self.run_id,'format':'sbt-native-activation-client-v2','mode':mode,'minecraft':MC,'neoforge':NEO,'gradle':GRADLE,'moddevgradle':PLUGIN,'gradle_zip_sha256':GRADLE_SHA,'state':'INCOMPLETE','native':'NOT_RUN','client':'NOT_RUN','stages':[]}
+        self.receipt={'run_id':self.run_id,'format':RUNNER_FORMAT,'runner_sha256':sha(Path(__file__)),'cache_policy':CACHE_POLICY,'mode':mode,'minecraft':MC,'neoforge':NEO,'gradle':GRADLE,'moddevgradle':PLUGIN,'gradle_zip_sha256':GRADLE_SHA,'state':'INCOMPLETE','native':'NOT_RUN','client':'NOT_RUN','foundation_disposition':'NOT_RUN','stages':[]}
         self.save()
     def save(self): write_json(self.evidence/'receipt.json',self.receipt)
-    def log_command(self,name,command,cwd,timeout):
+    def log_command(self,name,command,cwd,timeout,observe_nonzero=False):
         command=list(map(str,command)); row={'name':name,'command':command,'cwd':str(cwd),'exit':None,'state':'RUNNING'}
         self.receipt['stages'].append(row); self.save()
-        print('Stage:',name,flush=True)
+        print(f'Stage: {name} (limit {timeout}s)',flush=True)
+        started=time.monotonic()
         try:
-            with (self.evidence/(name+'.log')).open('wb') as out:
+            path=self.evidence/(name+'.log')
+            with path.open('wb') as out:
                 proc=subprocess.Popen(host_command(command),cwd=cwd,env=self.env,stdout=out,stderr=subprocess.STDOUT, **process_group())
-                try: code=proc.wait(timeout=timeout)
+                live=LiveLog(path)
+                try: code=wait_visible(proc,name,timeout,live)
                 except BaseException:
-                    terminate_tree(proc); raise
-            row['exit']=code; row['state']='EXITED'; self.save()
-            require(code==0,f'{name} failed, exit {code}')
+                    if proc.poll() is None: terminate_tree(proc)
+                    live.drain(final=True)
+                    raise
+            row['exit']=code; row['state']='EXITED'; row['elapsed_s']=round(time.monotonic()-started,3); self.save()
+            print(f'Stage finished: {name}, exit {code}, {row["elapsed_s"]:.1f}s',flush=True)
+            require(code==0 or observe_nonzero,f'{name} failed, exit {code}')
+            return code
         except BaseException as e:
-            row['state']='FAILED'; row['error']=str(e); self.save(); raise
+            row['state']='FAILED'; row['error']=str(e); row['elapsed_s']=round(time.monotonic()-started,3); self.save(); raise
     def preflight(self):
+        print('Stage: preflight - source identities and JDK 25',flush=True)
         self.receipt['inputs']=source_members()
         self.receipt['build_inputs']={p:sha(ROOT/p) for p in BUILD_FILES}
+        require(all(self.receipt['build_inputs'][p]==h for p,h in WRAPPER_SHA256.items()),'Stock Gradle wrapper identity mismatch')
         if self.mode=='test': self.receipt['observer_inputs']=observer_members()
         self.receipt['jdk_candidates']=[]
         self.jdk=choose_jdk(self.env,self.receipt['jdk_candidates']); self.receipt['jdk']=str(self.jdk)
         self.env['JAVA_HOME']=str(self.jdk); self.env['PATH']=str(self.jdk/'bin')+os.pathsep+self.env.get('PATH','')
-        self.env['GRADLE_USER_HOME']=str(directory(self.run/'gradle-user-home'))
         tmp=directory(self.run/'tmp'); self.env['TEMP']=self.env['TMP']=self.env['TMPDIR']=str(tmp)
         self.save()
+    def prepare_verification(self):
+        if self.mode=='build':
+            self.foundation_output=ROOT/'dist/test'/('active-foundation-'+self.run_id)
+            exit_code=self.log_command('foundation',[sys.executable,'-B',ROOT/'scripts/run_active_foundation.py','--output',self.foundation_output],ROOT,1200,observe_nonzero=True)
+            source_receipt=self.foundation_output/'receipt.json'
+            shutil.copy2(source_receipt,self.evidence/'foundation-receipt.json')
+            self.receipt['foundation_disposition']=foundation_disposition(read_json(source_receipt),exit_code,self.mode,os.name=='nt'); self.save()
+            self.log_command('preserved-witnesses',[sys.executable,'-B',ROOT/'scripts/run_experiment.py','preserved-witnesses'],ROOT,600)
+            self.log_command('frozen-transfer',[sys.executable,'-B',ROOT/'scripts/check_frozen_transfer.py'],ROOT,180)
+            self.gate_classes=self.foundation_output/'test-classes'
+        else:
+            # This is a scoped native smoke, not a way to turn failed JVM tests green.
+            self.receipt['foundation_disposition']='NOT_RUN_SCOPED_NATIVE_ONLY'
+            self.receipt['preservation_checks']='NOT_RUN_SCOPED_NATIVE_ONLY'
+            self.save()
+            print('Scoped native Test: full Foundation regression and historical replay NOT RUN; strict Build gate unchanged.',flush=True)
+            gate='src/test/java/com/simblocktower/foundation/ArchitectureGate.java'
+            mapped={r['path']:r['active_sha256'] for r in read_json(MAP/'activation-source-map.json')['members']}
+            require(safe_local_file(ROOT/gate,ROOT/'src/test') and sha(ROOT/gate)==mapped[gate],'ArchitectureGate source identity mismatch')
+            self.receipt['native_gate_source']={'path':gate,'sha256':mapped[gate]}; self.save()
+            self.gate_classes=directory(self.run/'architecture-gate-classes')
+            empty=directory(self.run/'architecture-empty-classpath')
+            self.log_command('compile-native-architecture-gate',[exe(self.jdk,'javac'),'--release','21','-encoding','UTF-8','-proc:none','-classpath',empty,'-d',self.gate_classes,ROOT/gate],ROOT,60)
+        print('Foundation disposition:',self.receipt['foundation_disposition'],flush=True)
+
     def build(self):
-        self.foundation_output=ROOT/'dist/test'/('active-foundation-'+self.run_id)
-        self.log_command('foundation',[sys.executable,'-B',ROOT/'scripts/run_active_foundation.py','--output',self.foundation_output],ROOT,1200)
-        source_receipt=self.foundation_output/'receipt.json'
-        shutil.copy2(source_receipt,self.evidence/'foundation-receipt.json')
-        data=read_json(source_receipt)
-        require(len(data['results'])==54 and all(r['exit']==0 for r in data['results']) and data['negative_control']['passed'],'Foundation verification incomplete')
-        self.log_command('preserved-witnesses',[sys.executable,'-B',ROOT/'scripts/run_experiment.py','preserved-witnesses'],ROOT,600)
-        self.log_command('frozen-transfer',[sys.executable,'-B',ROOT/'scripts/check_frozen_transfer.py'],ROOT,180)
+        self.prepare_verification()
         self.stage=self.run/'project'; self.stage.mkdir()
         for path,digest in self.receipt['inputs'].items():
             dest=self.stage/path; dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(ROOT/path,dest)
             require(sha(dest)==digest,'Stage source differs from verified input')
         for path in ('settings.gradle','build.gradle','gradle.properties'):
             shutil.copy2(ROOT/path,self.stage/path)
-        archive=self.run/f'gradle-{GRADLE}-bin.zip'; download(GRADLE_URL,archive,GRADLE_SHA)
-        tool=self.run/'tool'; tool.mkdir(); safe_extract(archive,tool)
-        gradle=tool/f'gradle-{GRADLE}'/'bin'/('gradle.bat' if os.name=='nt' else 'gradle'); self.gradle=gradle
-        require(gradle.is_file(),'Verified distribution has no Gradle launcher')
-        if os.name!='nt': gradle.chmod(0o755)
-        # All args are controlled and cwd is isolated. cmd.exe /d avoids AutoRun scripts.
-        def g(*args):
-            return [gradle,*args]
-        common=('--no-daemon','--console=plain','--project-cache-dir','dist/main/project-cache','-Porg.gradle.java.installations.fromEnv=JAVA_HOME')
-        self.log_command('gradle-version',g(*common,'--version'),self.stage,90)
+        # Reuse the same standard Gradle user home as the historical MDK recipe.
+        # Only Gradle itself manages the shared cache. Never try to repair/delete it.
+        self.gradle_home=standard_gradle_home(self.env)
+        self.env['GRADLE_USER_HOME']=str(self.gradle_home)
+        self.receipt['tool_cache']={'policy':CACHE_POLICY,
+                                    'gradle_home':str(self.gradle_home),
+                                    'legacy_dist_cache_unused':(ROOT/'dist/cache').is_dir(),
+                                    'shared_cache_mutation_by_runner':False}
+        self.gradle=stage_wrapper(self.stage,self.receipt['build_inputs'])
+        self.save()
+        print(f'Gradle Wrapper {GRADLE}; ordinary Gradle user home: {self.gradle_home}',flush=True)
+        if self.receipt['tool_cache']['legacy_dist_cache_unused']:
+            print('Legacy dist/cache is preserved, not used.',flush=True)
+        common=('--no-daemon','--no-build-cache','--console=plain','--project-cache-dir','dist/main/project-cache','-Porg.gradle.java.installations.fromEnv=JAVA_HOME')
+        self.log_command('gradle-version',[self.gradle,*common,'--version'],self.stage,90)
         require(f'Gradle {GRADLE}' in (self.evidence/'gradle-version.log').read_text(encoding='utf-8',errors='replace'),'Gradle version mismatch')
-        self.log_command('gradle-build',g(*common,'--stacktrace','clean','jar','activationClasspath'),self.stage,1800)
+        self.log_command('gradle-build',[self.gradle,*common,'--stacktrace','jar','activationClasspath'],self.stage,1800)
         out=self.stage/'dist/main/build'; jars=list((out/'libs').glob('*.jar'))
         require(len(jars)==1,'Expected exactly one production jar')
         self.jar=jars[0]
@@ -483,8 +721,10 @@ class Execution:
         require(paths and len(paths)==len(set(paths)),'Empty/duplicate compile classpath')
         self.receipt['compile_artifacts']=[]
         for name in paths:
-            p=Path(name).resolve(); require(p.is_file() and p.suffix=='.jar' and p.is_relative_to(self.run),'Classpath escape or non-jar input: '+name)
-            self.receipt['compile_artifacts'].append({'path':str(p.relative_to(self.run)),'sha256':sha(p),'bytes':p.stat().st_size})
+            # Only actual dependency storage and the staged project's build outputs
+            # are valid roots, including when a qualified user cache is selected.
+            self.receipt['compile_artifacts'].append(classpath_artifact(
+                name,{'gradle-cache':self.gradle_home/'caches','project-build':out}))
         self.save()
         self.log_command('compiled-dependencies',[exe(self.jdk,'java'),ROOT/'scripts/ActivationDependencies.java',self.jar,cp],self.stage,180)
         self.receipt['compiled_dependency_gate']=inspect_dependencies((self.evidence/'compiled-dependencies.log').read_text(encoding='utf-8',errors='replace'),self.receipt['jar']['classes'])
@@ -494,7 +734,7 @@ class Execution:
             for n in z.namelist():
                 if n.startswith('com/simblocktower/foundation/') and n.endswith('.class'):
                     p=compiled/n; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(z.read(n))
-        tests=self.foundation_output/'test-classes'
+        tests=self.gate_classes
         self.log_command('native-foundation-dag',[exe(self.jdk,'java'),'-cp',str(compiled)+os.pathsep+str(tests),'com.simblocktower.foundation.ArchitectureGate',self.stage/'src/main/java',compiled],self.stage,180)
         self.receipt['build']='PASS_COMPILE_AND_INSPECTION'; self.save()
         if self.mode=='build':
@@ -539,7 +779,7 @@ class Execution:
         control=self.client/'sbt-activation-control'
         token=prepare_control(control,index,expected_world)
         path=self.evidence/f'client-{index}-console.log'
-        command=list(map(str,[self.gradle,'--no-daemon','--console=plain','--project-cache-dir',
+        command=list(map(str,[self.client_gradle,'--no-daemon','--no-build-cache','--console=plain','--project-cache-dir',
                       'dist/test/project-cache','-Porg.gradle.java.installations.fromEnv=JAVA_HOME',
                       '--stacktrace','runClient']))
         row={'name':f'client-{index}','command':command,'cwd':str(self.client_project),
@@ -555,7 +795,7 @@ class Execution:
                 proc=subprocess.Popen(host_command(command),cwd=self.client_project,env=self.env,
                                       stdout=out,stderr=subprocess.STDOUT, **process_group())
                 try:
-                    row.update(watch_client(proc,control,token,expected_world))
+                    row.update(watch_client(proc,control,token,expected_world,log=LiveLog(path)))
                     row['exit']=proc.returncode
                     row['state']='EXITED'
                 except BaseException:
@@ -585,18 +825,18 @@ class Execution:
             directory(dest.parent); shutil.copy2(src,dest)
             require(sha(dest)==digest,'Staged observer input changed')
         shutil.copy2(ROOT/'gradle.properties',self.client_project/'gradle.properties')
+        self.client_gradle=stage_wrapper(self.client_project,self.receipt['build_inputs'])
         # A separate development project with only the test observer's sources. The product
         # is a single runtimeOnly file dependency: the already inspected exact JAR.
         installed=self.evidence/'candidate.jar'
         require(sha(installed)==self.receipt['jar']['sha256'],'Candidate jar mismatch')
         options=self.client_project/'TEST-CLIENT-OPTIONS.defaults.txt'
-        lines=[l for l in options.read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')]
-        (self.client/'options.txt').write_text('\\n'.join(lines)+'\\n',encoding='utf-8')
+        (self.client/'options.txt').write_text(client_options(options.read_text(encoding='utf-8')),encoding='utf-8')
         shutil.copy2(self.client/'options.txt',self.evidence/'client-options.txt')
         # No client preparation reuses a prior game directory or normal .minecraft options.
-        self.log_command('observer-build',[self.gradle,'--no-daemon','--console=plain',
+        self.log_command('observer-build',[self.client_gradle,'--no-daemon','--no-build-cache','--console=plain',
                          '--project-cache-dir','dist/test/project-cache',
-                         '-Porg.gradle.java.installations.fromEnv=JAVA_HOME','--stacktrace','classes'],
+                         '-Porg.gradle.java.installations.fromEnv=JAVA_HOME','--stacktrace','classes','downloadAssets'],
                          self.client_project,1800)
         prior=None; world_name=None; self.receipt['native_runs']=[]
         for index in (1,2):
@@ -618,7 +858,7 @@ class Execution:
             if prior: require(journal_path.read_bytes().startswith((self.evidence/'client-1/foundation-v1.journal').read_bytes()),'Prior journal bytes were rewritten')
             marker_files=list((folder/'native-marker').rglob('*.dat'))
             require(len(marker_files)==1,'Expected exactly one saved native identity marker')
-            raw=marker_files[0].read_bytes(); raw=gzip.decompress(raw) if raw[:2]==b'\\x1f\\x8b' else raw
+            raw=marker_payload(marker_files[0].read_bytes())
             binding=f"{verified['save']};{verified['session']};{verified['seal']};{verified['digest']}".encode('ascii')
             require(raw.count(binding)==1 and b'binding' in raw,'Native marker did not contain exact sealed identity')
             require((folder/'level.dat').is_file(),'Native world level data missing')
@@ -675,31 +915,49 @@ def terminate_tree(proc):
     proc.wait(timeout=15)
 
 
+def execute_fresh(mode,preflight_only=False):
+    # Hold the lock through cleanup, build/client execution and evidence export.
+    with run_lock():
+        clean_output()
+        e=Execution(mode); status=1
+        print(f'Run {e.run_id}: {mode}; disposable output {e.run}',flush=True)
+        try:
+            e.preflight()
+            if preflight_only: e.receipt['state']='PREFLIGHT_ONLY'; status=0
+            else:
+                e.build()
+                if mode=='test': e.smoke()
+                e.receipt['state']='NATIVE_SMOKE_PASS_FOUNDATION_NOT_RUN' if mode=='test' else 'BUILD_ONLY_NATIVE_NOT_RUN'; status=0
+                if mode=='test': print('Scoped native smoke PASS; full Foundation regression NOT RUN, activation remains open.',flush=True)
+        except BaseException as exc:
+            e.receipt['state']='BLOCKED_OR_FAILED'; e.receipt['error']=f'{type(exc).__name__}: {exc}'
+            if e.receipt['native']=='STARTED': e.receipt['native']='FAILED_OR_INCOMPLETE'
+            if e.receipt['client']=='STARTED': e.receipt['client']='FAILED_OR_INCOMPLETE'
+            print(e.receipt['error'],flush=True)
+        finally:
+            try: e.export()
+            except BaseException as exc:
+                status=1
+                print(f'New evidence ZIP export failed: {type(exc).__name__}: {exc}',flush=True)
+                print('Raw diagnostics from this run: '+str(e.evidence),flush=True)
+        return status
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--mode',choices=('build','test'),default='build',help='Build ordinary product or run selected isolated native verification')
+    p.add_argument('--mode',choices=('build','test'),default='build',help='Strict Build or selected isolated native verification')
     p.add_argument('--preflight-only',action='store_true',help='Diagnostic local toolchain/input check; never build or download')
+    p.add_argument('--expect-runner',help='Reject mismatched VS Code task/runner versions before cleanup')
     a=p.parse_args()
+    print(f'SBT runner: {RUNNER_FORMAT} | SHA-256 {sha(Path(__file__))}',flush=True)
+    if a.expect_runner and a.expect_runner!=RUNNER_FORMAT:
+        print(f'Runner identity mismatch: task expects {a.expect_runner}; no output removed.',flush=True)
+        return 1
     require(__debug__,'Optimized Python forbidden for verification')
-    e=Execution(a.mode); status=1
-    try:
-        e.preflight()
-        if a.preflight_only: e.receipt['state']='PREFLIGHT_ONLY'; status=0
-        else:
-            e.build()
-            if a.mode=='test': e.smoke()
-            e.receipt['state']='COMPLETE_SCOPED' if a.mode=='test' else 'BUILD_ONLY_NATIVE_NOT_RUN'; status=0
-    except BaseException as exc:
-        e.receipt['state']='BLOCKED_OR_FAILED'; e.receipt['error']=f'{type(exc).__name__}: {exc}'
-        if e.receipt['native']=='STARTED': e.receipt['native']='FAILED_OR_INCOMPLETE'
-        if e.receipt['client']=='STARTED': e.receipt['client']='FAILED_OR_INCOMPLETE'
-        print(e.receipt['error'],flush=True)
-    finally:
-        try: e.export()
-        except BaseException as exc:
-            status=1
-            print(f'New evidence ZIP export failed: {type(exc).__name__}: {exc}',flush=True)
-            print('Do not return an older LATEST ZIP. Raw diagnostics from this run: '+str(e.evidence),flush=True)
-    return status
+    try: return execute_fresh(a.mode,a.preflight_only)
+    except (OSError,RuntimeError,KeyboardInterrupt) as exc:
+        print(f'No fresh execution could be initialized: {type(exc).__name__}: {exc}',flush=True)
+        print('Do not return a previous result ZIP; this attempt produced no qualified fresh result.',flush=True)
+        return 1
 
 if __name__=='__main__': raise SystemExit(main())
