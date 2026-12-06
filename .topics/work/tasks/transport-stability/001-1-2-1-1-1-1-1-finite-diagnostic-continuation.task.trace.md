@@ -45,8 +45,8 @@ Forge owns test-only runner and reporting. Sigma creates one fresh world for foc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-1-2-1-1-1-1-sigma-native-mobility-return.evidence.trace.md](001-1-2-1-1-1-1-sigma-native-mobility-return.evidence.trace.md)
-  - Value: VHwXYX0FydJCVemLOGwG3TRq2gsrGHbi01RIFCeyc8Y
+  - Value: lxxoPLru3t53_jgPJYyZMLDvflC_IQ3nVbfgc-xVyxc
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: MroMEWh1reIgwMY4U0EAkwwCq3gCNk-JlbN_-0vo7yM
+  - Value: ziwVpn1NN6l6wcchcDn6aZX4Oovy9Ra-nvZlYCn87UI

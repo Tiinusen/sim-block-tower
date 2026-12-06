@@ -1,0 +1,120 @@
+{
+  "scope": "Historical raw diagnostic evidence retained in published Major 005 commit; not required for current execution. Git history storage is not reclaimed. No test rerun or new product acceptance.",
+  "repository": "Tiinusen/sim-block-tower",
+  "commit": "26a273deea5a67fdd98c7ac30c276f88e58887d8",
+  "files": [
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/adapter-compile.stdout.txt",
+      "bytes": 110,
+      "sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171",
+      "git_blob_sha1": "16deadf83d9f4a8331374dafb493838853262848",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/adapter-compile.stdout.txt"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/comparison.json",
+      "bytes": 94236,
+      "sha256": "b55856934cae6c94691f61730c2099d1b32df0cc4101b5df229d7edfd4125642",
+      "git_blob_sha1": "526194c92418c07c6e194babdceb0c5c7f333ab5",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/comparison.json"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/control-journal-audit.stdout.txt",
+      "bytes": 337,
+      "sha256": "5ace6c110167e814f6c8c97e817573723cb42ab590d12b2acd93c4f048766f6e",
+      "git_blob_sha1": "3ce3a73bcda7c376895778206c42b8f9fc779741",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/control-journal-audit.stdout.txt"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/control.stdout.txt",
+      "bytes": 288499,
+      "sha256": "c31e948f1ef1f34b5d039577fc64a1c088664c809d1014e36871a5f0da093147",
+      "git_blob_sha1": "e385187f11665e479bc4c736b3dbda3ccfd98976",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/control.stdout.txt"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/control.tsv",
+      "bytes": 34990,
+      "sha256": "bda4da931aafe8e9c4feb4f0d2e062c3c8075c2a24c575acf68955565dd8d4e9",
+      "git_blob_sha1": "866105a5f9c0413a29ebe4fcd7baa69a93b00772",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/control.tsv"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/control.tsv.journal",
+      "bytes": 321801,
+      "sha256": "702a9e235f351d801534f0c4beaa23976d0b021d247bad9d5bd6f19b680360b7",
+      "git_blob_sha1": "3dc6b99a99515f8b4a3e79403de02707c07181c1",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/control.tsv.journal"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/control.tsv.schedule.tsv",
+      "bytes": 123749,
+      "sha256": "8ca01d2a694b8023246ef6728fe68e7d756c98a8c74822cce531fa96b3d1f5a7",
+      "git_blob_sha1": "7d1e1467b9053f6bc60585531b202f6be36336f8",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/control.tsv.schedule.tsv"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/core-compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/core-compile.stdout.txt"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/held-journal-audit.stdout.txt",
+      "bytes": 184,
+      "sha256": "22a2b683bcc74fcc529363abb8d5bc44bf08a9626476cace95186755196434ec",
+      "git_blob_sha1": "4162f18dfcb0139c0b99e80aeeeb53df6ae3a0d6",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/held-journal-audit.stdout.txt"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/held.stdout.txt",
+      "bytes": 178047,
+      "sha256": "109c0dbfb911a16b0106dee0d00cf4c043aed3a017c81518bfca9d92200ecaac",
+      "git_blob_sha1": "383541abe65ca071e86c6f3b720e1338c001b444",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/held.stdout.txt"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/held.tsv",
+      "bytes": 15482,
+      "sha256": "3a1255b74baeeb8f511777e1883f056b17d719548ef31f24fbb0ac7c7943ca1b",
+      "git_blob_sha1": "86500b7d9ed614d061723ea189ad306cc15ca368",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/held.tsv"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/held.tsv.journal",
+      "bytes": 234277,
+      "sha256": "a832ad5182d4fc82fcd349fefc43b417578206815fcc15b56e41654c281c00ca",
+      "git_blob_sha1": "fb5b0a2fe994f97e679a1143297edc4df2a6b6d1",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/held.tsv.journal"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/held.tsv.schedule.tsv",
+      "bytes": 204706,
+      "sha256": "3a7191044b895b5a30eba32aa96c239352b8dfffcee0ff90a9ab09c16da5b4f1",
+      "git_blob_sha1": "6ba59e1b4ab8cc7b7adc0dddb72d77fe46b7623b",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/held.tsv.schedule.tsv"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/journal-audit-compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/journal-audit-compile.stdout.txt"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/receipt.json",
+      "bytes": 133827,
+      "sha256": "33a9d5f6b448963774285b894f83f012c82cf5a57764890f93d63fe7fd89e1b0",
+      "git_blob_sha1": "a50278d4381af6d3c8009ee6babf4cc34a609b7a",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/receipt.json"
+    },
+    {
+      "path": "experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/runner.stdout.txt",
+      "bytes": 431,
+      "sha256": "f0c9252f36337d5dca5a289fece2b45c63178ccceea0287f59a77876dd85aaa6",
+      "git_blob_sha1": "45fcdf67a2439414ac503c14fdbdfc207a801f3f",
+      "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/experiments/capacity-and-shared-support/diagnostics/boarding-schedule/evidence/runner.stdout.txt"
+    }
+  ],
+  "original_bytes": 1630676
+}

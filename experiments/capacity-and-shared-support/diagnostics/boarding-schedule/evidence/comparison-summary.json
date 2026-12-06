@@ -1,0 +1,362 @@
+{
+  "scope": "Controlled local API-model comparison; active mapped sources byte-identical to frozen manifest. No native run; no source mutation. The held run demonstrates a sufficient mechanism, not the historic root cause.",
+  "inputs": {
+    "fixture_manifest_sha256": "1eba8bf38beac7afc15644e4855e01ed0b88325af860703b1a35e4104eef4058",
+    "fixture_pool_sha256": "e06b1633928360ddb3725576c28a4f2f77b28221725b74d494087ab3618c3148",
+    "observer_sha256": "0131ef6fcd6cdba4a7477e96a036de218e403da65a5d20ee200d6a07a36e7a74",
+    "runner_sha256": "6c34c1798e7e3f23bd68bfd5b6dfa21fbc191968751bd1beab5c0c883741c878"
+  },
+  "limits": [
+    "One control and one intervention, no probabilistic or repeated reliability claim. The actual held executor delays an existing disk task; independent thread scheduling still varies. 120 model Posts are not 120 ms of native simulation, and no native timing is inferred.",
+    "Snapshot cursor, leadDeep, state and deep are sampled before movement, while pose/grant are sampled after movement on the same Post. When pending, the domain sample is stale and explicitly marked fresh=false; raw Post and journal sequence are independently recorded.",
+    "The original capacity oracle aborts after first underfilled carrier step. The negative journal auditor stops at trace scope; raw frames are independently validated, but the negative terminal scenario was not completed.",
+    "The run.py top-level exit 0 means both arms were attempted and receipts saved, not acceptance PASS. Individual exits and original oracles are controlling.",
+    "No source change, no native verification, no claim of historical root cause."
+  ],
+  "archive": "archive-manifest.json",
+  "runs": {
+    "control": {
+      "frames_verified": 530,
+      "board": [
+        181,
+        689,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "BOARD",
+          "4",
+          "1089",
+          ""
+        ]
+      ],
+      "first_close": [
+        292,
+        997,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "CLOSING",
+          "27",
+          "997",
+          ""
+        ]
+      ],
+      "first_moving": [
+        296,
+        997,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "UP",
+          "MOVING",
+          "29",
+          "1002",
+          ""
+        ]
+      ],
+      "state_counts": {
+        "OFFERED": 21,
+        "RIDING": 21
+      },
+      "physical_rider_count": 21,
+      "order13_rides": true,
+      "order14_rides": true,
+      "gate_lines": [
+        "DIAG_GATE_RESULT requested=0 start=-1 timedOut=false"
+      ],
+      "original_composition_terminal": [
+        "CAPACITY_MODEL_STEP_OK 182 actual full mixed ride and distinct arrivals ticks=878",
+        "CAPACITY_PAIR_CALLBACK_MODEL_PASS pending=493 idle=813",
+        "CAPACITY_CLIENT_WIRE_MODEL_PASS frames=263 acks=263 unique=263 releases=1; armedAckDelay=2; native=NOT_RUN",
+        "MODEL_DOOR_LIP_COLLISION_COUNT 0",
+        "M12_CAPACITY_COMPOSITION_MODEL_PASS steps=182 writes=742 bodies=21 passenger=21 overflow=1 steps=21 native=NOT_RUN",
+        "DIAG_GATE_RESULT requested=0 start=-1 timedOut=false"
+      ],
+      "journal_audit": "CAPACITY_JOURNAL_REPLAY_PASS sequence=530 bodies=21 arrivals=21 unique_landings=21 originals=21 overflow=1 resumed=OperationId[value=8b1ab806-c316-3226-a05f-c667817f0f68] total_groups=26 other_pending=[] posts=[1022, 1027, 1032, 1037, 1042, 1047, 1053, 1058, 1063, 1088, 1093, 1098, 1103, 1108, 1113, 1118, 1123, 1128, 1133, 1138, 1143]\n",
+      "per_order": {
+        "13": {
+          "rows": 308,
+          "pending_rows": 132,
+          "gate_rows": 0,
+          "gate_pending_rows": 0,
+          "distinct_gate_poses": 0,
+          "gate_first": null,
+          "gate_last": null
+        },
+        "14": {
+          "rows": 308,
+          "pending_rows": 132,
+          "gate_rows": 0,
+          "gate_pending_rows": 0,
+          "distinct_gate_poses": 0,
+          "gate_first": null,
+          "gate_last": null
+        }
+      }
+    },
+    "held": {
+      "frames_verified": 312,
+      "board": [
+        181,
+        736,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "BOARD",
+          "4",
+          "1136",
+          ""
+        ]
+      ],
+      "first_close": [
+        305,
+        1216,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "",
+          "UP",
+          "CLOSING",
+          "27",
+          "1216",
+          ""
+        ]
+      ],
+      "first_moving": [
+        309,
+        1216,
+        "lift.car.step.v1",
+        [
+          "00005342-544d-3132-0000-000000000005",
+          "00005342-544d-3132-0000-000000000004",
+          "00005342-544d-3132-0000-00000000000a",
+          "00005342-544d-3132-0000-00000000000b",
+          "UP",
+          "MOVING",
+          "29",
+          "1221",
+          ""
+        ]
+      ],
+      "state_counts": {
+        "OFFERED": 21,
+        "RIDING": 14,
+        "WAITING": 7
+      },
+      "physical_rider_count": 14,
+      "order13_rides": false,
+      "order14_rides": false,
+      "gate_lines": [
+        "DIAG_GATE_START post=858 cursor=836 due=1136 holdPosts=120",
+        "DIAG_GATE_RELEASE post=978",
+        "DIAG_GATE_RESULT requested=120 start=858 timedOut=false"
+      ],
+      "original_composition_terminal": [
+        "SBT_CARRIER_STEP operation=f5b2437c-4de0-3e7b-9351-63f57c5e05f8 car=00005342-544d-3132-0000-000000000005 revision=29 session=95a8733e-fc93-4b0e-b083-1612d3f110c0 epoch=0 from=Pose[feetY=61, offset=8] to=Pose[feetY=61, offset=7] cells=50 riders=[cb35afa4-dad3-4fe4-b350-790cd34e56ca:cb35afa4-dad3-4fe4-b350-790cd34e56ca:1:0, 00005342-544d-3132-0000-000000000064:bf671033-920b-4d58-91d3-19f2f4c6e9f3:1:0, 00005342-544d-3132-0000-000000000065:933a5f2d-1b3a-44d0-b240-5d6dc6416020:1:0, 00005342-544d-3132-0000-000000000066:f247a423-c721-4d04-a829-06e4f459ca33:1:0, 00005342-544d-3132-0000-000000000067:a4b621fb-b726-4b07-a5e6-f0feddaeb8c3:1:0, 00005342-544d-3132-0000-000000000068:93baa25b-2635-4058-8850-0dd190ad5a78:1:0, 00005342-544d-3132-0000-000000000069:5c3c31fd-481b-4423-9e3f-fcc9247dd60b:1:0, 00005342-544d-3132-0000-00000000006a:041e31bc-ed4c-459e-ae85-f93b01849152:1:0, 00005342-544d-3132-0000-00000000006c:814e8211-8a92-4605-8fcc-1b1ea38abca7:1:0, 00005342-544d-3132-0000-000000000073:68ecd061-c51d-4d21-982a-1f309cd205f9:1:0, 00005342-544d-3132-0000-000000000074:670a845c-3f1a-40de-afbf-fa9f4e7217be:1:0, 00005342-544d-3132-0000-000000000075:c6083803-b8cf-4e00-921f-5f32960f73c5:1:0, 00005342-544d-3132-0000-000000000076:6135fa9f-acd9-448a-94c8-e7b15cd2fbfe:1:0, 00005342-544d-3132-0000-000000000077:f2353f28-2128-4a7f-943f-126d5d184119:1:0] result=APPLIED post=1244",
+        "DIAG_GATE_RESULT requested=120 start=858 timedOut=false",
+        "Exception in thread \"main\" java.lang.IllegalStateException: departure without full mixed occupancy",
+        "\tat com.simblocktower.transportprobe.TransportProbe.require(TransportProbe.java:488)",
+        "\tat com.simblocktower.transportprobe.TransportProbe$CapacityScenario.observeRide(TransportProbe.java:409)",
+        "\tat com.simblocktower.transportprobe.CapacityCompositionAudit.main(CapacityCompositionAudit.java:134)"
+      ],
+      "journal_audit": "Exception in thread \"main\" java.lang.AssertionError: trace scope\n\tat CapacityJournalAudit.need(CapacityJournalAudit.java:9)\n\tat CapacityJournalAudit.main(CapacityJournalAudit.java:24)\n",
+      "per_order": {
+        "13": {
+          "rows": 477,
+          "pending_rows": 275,
+          "gate_rows": 120,
+          "gate_pending_rows": 118,
+          "distinct_gate_poses": 1,
+          "gate_first": {
+            "post": "858",
+            "raw": "858",
+            "seq": "210",
+            "pending": "false",
+            "queued": "0",
+            "completed": "237",
+            "fresh": "true",
+            "cursor": "836",
+            "due": "1136",
+            "phase": "BOARD",
+            "leadDeep": "true",
+            "riders": "0",
+            "order": "13",
+            "state": "OFFERED",
+            "deep": "false",
+            "posX": "1054.5",
+            "posZ": "1042.4000000000003",
+            "ground": "true",
+            "noAI": "true",
+            "grantKind": "BOARD",
+            "grantStatus": "NEW",
+            "waypoint": "CellKey[dimension=minecraft:overworld, x=1041, y=61, z=1039]",
+            "pathIndex": "-",
+            "pathNodes": "-",
+            "driver": "Result[state=WORKING, reason=LIFT_STEP]",
+            "gate": "true"
+          },
+          "gate_last": {
+            "post": "977",
+            "raw": "977",
+            "seq": "210",
+            "pending": "true",
+            "queued": "0",
+            "completed": "237",
+            "fresh": "false",
+            "cursor": "836",
+            "due": "1136",
+            "phase": "BOARD",
+            "leadDeep": "true",
+            "riders": "0",
+            "order": "13",
+            "state": "OFFERED",
+            "deep": "false",
+            "posX": "1054.5",
+            "posZ": "1042.4000000000003",
+            "ground": "true",
+            "noAI": "true",
+            "grantKind": "BOARD",
+            "grantStatus": "NEW",
+            "waypoint": "CellKey[dimension=minecraft:overworld, x=1041, y=61, z=1039]",
+            "pathIndex": "-",
+            "pathNodes": "-",
+            "driver": "Result[state=WORKING, reason=WAIT_DURABLE_ACK]",
+            "gate": "true"
+          }
+        },
+        "14": {
+          "rows": 477,
+          "pending_rows": 275,
+          "gate_rows": 120,
+          "gate_pending_rows": 118,
+          "distinct_gate_poses": 1,
+          "gate_first": {
+            "post": "858",
+            "raw": "858",
+            "seq": "210",
+            "pending": "false",
+            "queued": "0",
+            "completed": "237",
+            "fresh": "true",
+            "cursor": "836",
+            "due": "1136",
+            "phase": "BOARD",
+            "leadDeep": "true",
+            "riders": "0",
+            "order": "14",
+            "state": "OFFERED",
+            "deep": "false",
+            "posX": "1053.5",
+            "posZ": "1042.4000000000003",
+            "ground": "true",
+            "noAI": "true",
+            "grantKind": "BOARD",
+            "grantStatus": "NEW",
+            "waypoint": "CellKey[dimension=minecraft:overworld, x=1041, y=61, z=1039]",
+            "pathIndex": "-",
+            "pathNodes": "-",
+            "driver": "Result[state=WORKING, reason=LIFT_STEP]",
+            "gate": "true"
+          },
+          "gate_last": {
+            "post": "977",
+            "raw": "977",
+            "seq": "210",
+            "pending": "true",
+            "queued": "0",
+            "completed": "237",
+            "fresh": "false",
+            "cursor": "836",
+            "due": "1136",
+            "phase": "BOARD",
+            "leadDeep": "true",
+            "riders": "0",
+            "order": "14",
+            "state": "OFFERED",
+            "deep": "false",
+            "posX": "1053.5",
+            "posZ": "1042.4000000000003",
+            "ground": "true",
+            "noAI": "true",
+            "grantKind": "BOARD",
+            "grantStatus": "NEW",
+            "waypoint": "CellKey[dimension=minecraft:overworld, x=1041, y=61, z=1039]",
+            "pathIndex": "-",
+            "pathNodes": "-",
+            "driver": "Result[state=WORKING, reason=WAIT_DURABLE_ACK]",
+            "gate": "true"
+          }
+        }
+      }
+    }
+  },
+  "execution": {
+    "fixture_profile": "I0.18zk",
+    "input_count": 255,
+    "original_audit": "b2007f25b874809165518e9b48ef1c75899d769cc825cc7e72aed57ce4cdf933",
+    "instrumented_audit": "77c17c2c73888f49026fddbea567368b570a1efd89e0c23e65cb07391f255ac3",
+    "observer": "0131ef6fcd6cdba4a7477e96a036de218e403da65a5d20ee200d6a07a36e7a74",
+    "runner": "6c34c1798e7e3f23bd68bfd5b6dfa21fbc191968751bd1beab5c0c883741c878",
+    "processes": [
+      {
+        "name": "core-compile",
+        "exit": 0,
+        "seconds": 7.057,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "adapter-compile",
+        "exit": 0,
+        "seconds": 3.986,
+        "log_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+      },
+      {
+        "name": "journal-audit-compile",
+        "exit": 0,
+        "seconds": 0.873,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "control",
+        "exit": 0,
+        "seconds": 5.387,
+        "log_sha256": "c31e948f1ef1f34b5d039577fc64a1c088664c809d1014e36871a5f0da093147"
+      },
+      {
+        "name": "control-journal-audit",
+        "exit": 0,
+        "seconds": 0.669,
+        "log_sha256": "5ace6c110167e814f6c8c97e817573723cb42ab590d12b2acd93c4f048766f6e"
+      },
+      {
+        "name": "held",
+        "exit": 1,
+        "seconds": 3.8,
+        "log_sha256": "109c0dbfb911a16b0106dee0d00cf4c043aed3a017c81518bfca9d92200ecaac"
+      },
+      {
+        "name": "held-journal-audit",
+        "exit": 1,
+        "seconds": 0.116,
+        "log_sha256": "22a2b683bcc74fcc529363abb8d5bc44bf08a9626476cace95186755196434ec"
+      }
+    ]
+  }
+}

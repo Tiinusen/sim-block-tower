@@ -67,8 +67,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-1-2-1-1-1-1-1-finite-diagnostic-continuation.task.trace.md](001-1-2-1-1-1-1-1-finite-diagnostic-continuation.task.trace.md)
-  - Value: MroMEWh1reIgwMY4U0EAkwwCq3gCNk-JlbN_-0vo7yM
+  - Value: ziwVpn1NN6l6wcchcDn6aZX4Oovy9Ra-nvZlYCn87UI
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: 9cP9aiXNwovC6688b95wjOvsIhFzO-ts9pkJPgVD8P4
+  - Value: 0_9vN3sX-iBm5RIG5_ism3CZkc2N-cv0yzzi5lGqel4

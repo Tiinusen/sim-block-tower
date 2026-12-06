@@ -1,0 +1,1036 @@
+{
+  "schema": "sbt.published-architecture-cutover-review.v1",
+  "scope": "Major 005 baseline, exact GitHub repository read SHA-1 blob identity versus carried bytes; no destructive eligibility or automatic retargeting. The content review is Forge section mapping, not independent exhaustive verification of legacy archives.",
+  "commit": "26a273deea5a67fdd98c7ac30c276f88e58887d8",
+  "source_count": 20,
+  "source_identities": [
+    {
+      "path": ".topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md",
+      "git_blob_sha1": "0364a81dd04ad0353d13cbf2ba98525931a24eed",
+      "sha256": "6e606dac06c7379cb8e0e814d24f403648ca6d0ad826115ba4ede066870937da",
+      "self_c14n_v2": "WRpzfH9Qs2Qvc23Jc3Gf5Ku6ACE6l1gw9O8ViTgp08A",
+      "candidate_sections": [
+        "overview",
+        "2",
+        "3",
+        "7"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-10-layering-and-ports.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-10-layering-and-ports.decision.trace.md",
+      "git_blob_sha1": "051ff31e81bf49a2354680a959e888f9eff3f3e4",
+      "sha256": "7a65ef4973c39a9070018d5d90f73e1b7ffa2beda67213658e658781ae317b23",
+      "self_c14n_v2": "ECqM5MLyLDAVX7dWibDgbL0aZQdiu3iRLltf0O7H5ww",
+      "candidate_sections": [
+        "1"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-11-command-event-identity.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-11-command-event-identity.decision.trace.md",
+      "git_blob_sha1": "961908b7f283b9c8b876c9895d4cdc7a4c64d330",
+      "sha256": "f5fb4187f282c82e0f73d062495624ee5cf675523806162fb93d017f146b9d47",
+      "self_c14n_v2": "g5t3LMBreSWvgc9PyXQy5Isf_3G92qOYurdImoyVpO4",
+      "candidate_sections": [
+        "2"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-12-budgeted-execution.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-12-budgeted-execution.decision.trace.md",
+      "git_blob_sha1": "057a05a73d2a1d991cc86438a20fdeac7dcc04a8",
+      "sha256": "9011c5e119ded3c0e752732f9e47e11b6c153a4ba4b03d32fe8116db26ee261b",
+      "self_c14n_v2": "bjqnKXUmFosbUVh2LsWi-zZCeGqjHmDGfTXiDAnknB8",
+      "candidate_sections": [
+        "5"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-13-1-wait-for-cycles.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-13-1-wait-for-cycles.decision.trace.md",
+      "git_blob_sha1": "be721f4e8e718fecd04c1e48444d20001177df7f",
+      "sha256": "af64dc8b5a775060c30d4643183db4ec2f527b04ba256376ca4c9944faa6212b",
+      "self_c14n_v2": "Ki80m9R75Ucw0KMo-H-XNkP6pZZWJIWFzViDTSn27LA",
+      "candidate_sections": [
+        "5",
+        "7"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "git_blob_sha1": "3fa2ec7721fa7a874e6be337f7104aa332d08426",
+      "sha256": "e9ae45357ec8f107646320fe376bcc14a79467ffe9f8b6827dcfd78d8fd188f1",
+      "self_c14n_v2": "-h9DvyEwazklfcOaxjZT6uTth5W38qyIzuMe12YgmF4",
+      "candidate_sections": [
+        "7"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-2-1-semantic-ports.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-2-1-semantic-ports.decision.trace.md",
+      "git_blob_sha1": "f44fd92dc8f6d7be4d17a9f90b19c7e453248e21",
+      "sha256": "83ea97bb427315a70cbed973b24356e550542bd4a65eed1511108390dfece5b7",
+      "self_c14n_v2": "1nUbxiiE_PIRzCut6HpvC6t39y6iC4VezVkaom2QyZ0",
+      "candidate_sections": [
+        "1",
+        "3"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "git_blob_sha1": "c927d39d7cbadb80b553a7809e1ac77e8bdb4d67",
+      "sha256": "07da42791dd4b47ce4c4c61166089bcecf978664364022b6986e9a89e009a135",
+      "self_c14n_v2": "NM6BQrlpVHs_nJesL5ZrD856sP5wjqfAIR04BlZEgkc",
+      "candidate_sections": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-3-physical-resources.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-3-physical-resources.decision.trace.md",
+      "git_blob_sha1": "d9dd07b330d4d6fbb7d1519c38fda803429d0f79",
+      "sha256": "e7ad1193c3bc3a6e8e59c93c3714aa62e76dd9811631e853d4e2b013d8e0763d",
+      "self_c14n_v2": "jwKnmIsD1CbQ7omcqrxx0IN8MdnS7qIKaTKiPbqUGOU",
+      "candidate_sections": [
+        "3"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-4-1-boundary-receipts.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-4-1-boundary-receipts.decision.trace.md",
+      "git_blob_sha1": "7651185f6174adbbf70244ed11ee51bd7d1f2bf0",
+      "sha256": "b0cf1260939cd3103a93de21526426d78256a21bebea9f03d38cd8f701565c03",
+      "self_c14n_v2": "oPNx9H0xd8Z2PtJ3QFA3ZPBmnJ-TuwjOVkSXnRFyUBs",
+      "candidate_sections": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "git_blob_sha1": "d0e73a21499c36e322052c55b7c169e90aa26ab8",
+      "sha256": "c8d0592f33f731c602a075a739a216fa8a4d60a667ecf37797fb6b2fef1ee428",
+      "self_c14n_v2": "cW0yFHP8UX3pqKqI_Mlt0CKgjn8RL0nmp9P3Re0688A",
+      "candidate_sections": [
+        "2"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-5-core-placement.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-5-core-placement.decision.trace.md",
+      "git_blob_sha1": "05bf6a61e90d1764027c0d0af44e57b429099a05",
+      "sha256": "a2eb469bbf8d1dab291495de79341cdb0c8fac4e66b3b92940acbbfa3795b025",
+      "self_c14n_v2": "-W5yzxGNEfSzkeKjdOFlRZg6WwJZmr-Pmnxk1TOspUI",
+      "candidate_sections": [
+        "4"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-6-saga-scheduling.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-6-saga-scheduling.decision.trace.md",
+      "git_blob_sha1": "2a346d70efb105bae4bf79f0fac85b0d944308f4",
+      "sha256": "3781547f442a9e9de06a6459973f556f7097ba7e41310210e23c05f452ce34fe",
+      "self_c14n_v2": "NJB5HDXMHFv2JlBeLeaAVhLTH6Ea07CsOlPZ7xRluJI",
+      "candidate_sections": [
+        "5"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-7-clock-domains.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-7-clock-domains.decision.trace.md",
+      "git_blob_sha1": "4d73412dfe5c4b55587b5ec201e12ce85f459fa1",
+      "sha256": "1a0dd80963ac2c9d461930b111fff2635dc5620a717e3d5c9fc9631424d53b9f",
+      "self_c14n_v2": "fcihkXve-mf3-MCt4jr26h7rjZY2Jd6NlJMnyCnfxmg",
+      "candidate_sections": [
+        "5"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "git_blob_sha1": "4674e899f13127975ca85f5c29989a448c1ab52b",
+      "sha256": "cb150e58451d18a62e37667c85de589898a945001d49caa067c3922e937d0dfa",
+      "self_c14n_v2": "W480oAWUzAMTebUEJkS9nbroKBduwKZSqW3u8IUtLCI",
+      "candidate_sections": [
+        "6"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "git_blob_sha1": "99264de550a4932949bf677628bed585668e84e7",
+      "sha256": "fe57513375212cf3007aaa8150edd870ec9237a048ec9966d641fe0cbd663b17",
+      "self_c14n_v2": "-wzu2Rd2Fm2b0A0RoL2-uDW_rPJcAe-HvYuQ4gYxrto",
+      "candidate_sections": [
+        "6"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/001-architecture.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-architecture.trace.md",
+      "git_blob_sha1": "97ca93884b25e96f0159855a264682412ac23f3b",
+      "sha256": "028be7ebc256051d00bea8c7db8618671d1031053b0472e2f1e78a2f1bad73d9",
+      "self_c14n_v2": "PHj2I_DUd_nrGJb5byrzTnkxb5glRlsMlEmhHfJQta0",
+      "candidate_sections": [
+        "all"
+      ]
+    },
+    {
+      "path": ".topics/specification/architecture/002-current-architecture.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/002-current-architecture.trace.md",
+      "git_blob_sha1": "fced42da7a0f6b251795ac7c64fded9d42aa0a04",
+      "sha256": "32343f07d9c8bf6a96227a79cb3b55d6e89a0b43d24c4bc68857f77fe4955325",
+      "self_c14n_v2": "_ayszCD14VQ6vozKvWwCpe7IC-jgEzCuZV4tH1EhyEc"
+    },
+    {
+      "path": ".topics/001-sim-block-tower.project.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/001-sim-block-tower.project.trace.md",
+      "git_blob_sha1": "681c3e9651ff30d848994d4953651227e3250976",
+      "sha256": "edb80eab8224fc86c91ab093ec4340f38c704a7d5723d30d6390f9b63f7dbe98",
+      "self_c14n_v2": "zv86zeSCSC6GNhJ2yn77RTuCblZ7LVOHag1ldGChpqk"
+    },
+    {
+      "path": ".topics/reductions/001-architecture-baseline.trace.md",
+      "url": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/reductions/001-architecture-baseline.trace.md",
+      "git_blob_sha1": "593c0fed18dda84b7d14907379bff668feb1a40d",
+      "sha256": "9740acf7e9fcf50fe1763d0c0498a13de558db74e8f2565fbd861010d19de258",
+      "self_c14n_v2": "8LA78qQvz_1e_EBzLhJ3Z05F7BQodtRs5F3Kjj1NR6I"
+    }
+  ],
+  "source_to_candidate_sections": {
+    "001-architecture.trace.md": [
+      "all"
+    ],
+    "001-1-authority-and-liveness.decision.trace.md": [
+      "overview",
+      "2",
+      "3",
+      "7"
+    ],
+    "001-2-domain-ownership.decision.trace.md": [
+      "1",
+      "2"
+    ],
+    "001-2-1-semantic-ports.decision.trace.md": [
+      "1",
+      "3"
+    ],
+    "001-3-physical-resources.decision.trace.md": [
+      "3"
+    ],
+    "001-4-durable-operation.decision.trace.md": [
+      "2"
+    ],
+    "001-4-1-boundary-receipts.decision.trace.md": [
+      "2",
+      "3"
+    ],
+    "001-5-core-placement.decision.trace.md": [
+      "4"
+    ],
+    "001-6-saga-scheduling.decision.trace.md": [
+      "5"
+    ],
+    "001-7-clock-domains.decision.trace.md": [
+      "5"
+    ],
+    "001-8-chunk-lifecycle.decision.trace.md": [
+      "6"
+    ],
+    "001-9-offscreen-certification.decision.trace.md": [
+      "6"
+    ],
+    "001-10-layering-and-ports.decision.trace.md": [
+      "1"
+    ],
+    "001-11-command-event-identity.decision.trace.md": [
+      "2"
+    ],
+    "001-12-budgeted-execution.decision.trace.md": [
+      "5"
+    ],
+    "001-13-ordinary-recovery.decision.trace.md": [
+      "7"
+    ],
+    "001-13-1-wait-for-cycles.decision.trace.md": [
+      "5",
+      "7"
+    ]
+  },
+  "reference_inventory": [
+    {
+      "referrer": ".topics/001-sim-block-tower.project.trace.md",
+      "label": "Architecture",
+      "target": ".topics/specification/architecture/001-architecture.trace.md",
+      "destination_sections": [
+        "all"
+      ]
+    },
+    {
+      "referrer": ".topics/work/verification-of-historical-evidence/001-7-k3-method.evidence.trace.md",
+      "label": "offscreen certification contract",
+      "target": ".topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/work/verification-of-historical-evidence/001-25-design-review-provenance.evidence.trace.md",
+      "label": "global resources",
+      "target": ".topics/specification/architecture/001-3-physical-resources.decision.trace.md",
+      "destination_sections": [
+        "3"
+      ]
+    },
+    {
+      "referrer": ".topics/work/verification-of-historical-evidence/001-25-design-review-provenance.evidence.trace.md",
+      "label": "durable operation",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/verification-of-historical-evidence/001-25-design-review-provenance.evidence.trace.md",
+      "label": "chunk lifecycle",
+      "target": ".topics/specification/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/work/verification-of-historical-evidence/001-25-design-review-provenance.evidence.trace.md",
+      "label": "offscreen certification",
+      "target": ".topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/work/verification-of-historical-evidence/001-25-design-review-provenance.evidence.trace.md",
+      "label": "clock domains",
+      "target": ".topics/specification/architecture/001-7-clock-domains.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/work/verification-of-historical-evidence/001-25-design-review-provenance.evidence.trace.md",
+      "label": "boundary receipts",
+      "target": ".topics/specification/architecture/001-4-1-boundary-receipts.decision.trace.md",
+      "destination_sections": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "referrer": ".topics/work/verification-of-historical-evidence/001-25-design-review-provenance.evidence.trace.md",
+      "label": "ordinary recovery",
+      "target": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "destination_sections": [
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/windows-durability/001-2-close-managed-journal-regression.task.trace.md",
+      "label": "Durability contract",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/windows-durability/001-1-2-capability-blocker.evidence.trace.md",
+      "label": "durability contract",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/windows-durability/001-windows-managed-journal-durability.task.trace.md",
+      "label": "Durable operation",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/shared-work-access/001-shared-work-access.task.trace.md",
+      "label": "Domain ownership",
+      "target": ".topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "destination_sections": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/shared-work-access/001-1-qualify-shared-support.task.trace.md",
+      "label": "Owner boundary",
+      "target": ".topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "destination_sections": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/source-activation/001-2-native-lifecycle-smoke.task.trace.md",
+      "label": "durable operation",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/source-activation/001-2-native-lifecycle-smoke.task.trace.md",
+      "label": "authority and liveness",
+      "target": ".topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md",
+      "destination_sections": [
+        "overview",
+        "2",
+        "3",
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/source-activation/001-2-native-lifecycle-smoke.task.trace.md",
+      "label": "ordinary recovery",
+      "target": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "destination_sections": [
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/source-activation/001-source-activation.task.trace.md",
+      "label": "architecture",
+      "target": ".topics/specification/architecture/001-architecture.trace.md",
+      "destination_sections": [
+        "all"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/source-activation/001-1-build-and-regression.task.trace.md",
+      "label": "governing authority contract",
+      "target": ".topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md",
+      "destination_sections": [
+        "overview",
+        "2",
+        "3",
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/source-activation/001-1-build-and-regression.task.trace.md",
+      "label": "ownership",
+      "target": ".topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "destination_sections": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/source-activation/001-1-build-and-regression.task.trace.md",
+      "label": "layering",
+      "target": ".topics/specification/architecture/001-10-layering-and-ports.decision.trace.md",
+      "destination_sections": [
+        "1"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/source-activation/001-1-build-and-regression.task.trace.md",
+      "label": "physical effects and durable operation",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-loaded-boarding-recovery.task.trace.md",
+      "label": "Durable operation",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-transport-stability.task.trace.md",
+      "label": "clock domains",
+      "target": ".topics/specification/architecture/001-7-clock-domains.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-transport-stability.task.trace.md",
+      "label": "budgeted execution",
+      "target": ".topics/specification/architecture/001-12-budgeted-execution.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-transport-stability.task.trace.md",
+      "label": "authority and liveness",
+      "target": ".topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md",
+      "destination_sections": [
+        "overview",
+        "2",
+        "3",
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-transport-stability.task.trace.md",
+      "label": "durable operation",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-2-causal-correction-and-regression.task.trace.md",
+      "label": "single domain ownership",
+      "target": ".topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "destination_sections": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-2-causal-correction-and-regression.task.trace.md",
+      "label": "semantic ports",
+      "target": ".topics/specification/architecture/001-2-1-semantic-ports.decision.trace.md",
+      "destination_sections": [
+        "1",
+        "3"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-2-causal-correction-and-regression.task.trace.md",
+      "label": "ordinary recovery",
+      "target": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "destination_sections": [
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-loaded-boarding-source-boundary.evidence.trace.md",
+      "label": "ordinary recovery",
+      "target": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "destination_sections": [
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-2-2-boarding-opportunity-candidate.evidence.trace.md",
+      "label": "clock domains",
+      "target": ".topics/specification/architecture/001-7-clock-domains.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-2-2-boarding-opportunity-candidate.evidence.trace.md",
+      "label": "recovery",
+      "target": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "destination_sections": [
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-2-2-1-full-candidate-verification.evidence.trace.md",
+      "label": "clock domains",
+      "target": ".topics/specification/architecture/001-7-clock-domains.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-2-2-1-full-candidate-verification.evidence.trace.md",
+      "label": "ordinary recovery",
+      "target": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "destination_sections": [
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-2-2-1-full-candidate-verification.evidence.trace.md",
+      "label": "chunk lifecycle",
+      "target": ".topics/specification/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-2-2-1-full-candidate-verification.evidence.trace.md",
+      "label": "budgeted execution",
+      "target": ".topics/specification/architecture/001-12-budgeted-execution.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-1-2-controlled-journal-delay.evidence.trace.md",
+      "label": "clock domains",
+      "target": ".topics/specification/architecture/001-7-clock-domains.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-1-2-controlled-journal-delay.evidence.trace.md",
+      "label": "budgeted execution",
+      "target": ".topics/specification/architecture/001-12-budgeted-execution.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-1-1-active-zk-comparison.evidence.trace.md",
+      "label": "clock domains",
+      "target": ".topics/specification/architecture/001-7-clock-domains.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-1-boarding-expiry-diagnosis.task.trace.md",
+      "label": "clock domains",
+      "target": ".topics/specification/architecture/001-7-clock-domains.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/transport-stability/001-1-boarding-expiry-diagnosis.task.trace.md",
+      "label": "budgeted execution",
+      "target": ".topics/specification/architecture/001-12-budgeted-execution.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/mixed-passenger-exchange/001-2-compose-and-verify-exchange.task.trace.md",
+      "label": "Ownership",
+      "target": ".topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "destination_sections": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/mixed-passenger-exchange/001-mixed-passenger-exchange.task.trace.md",
+      "label": "Domain ownership",
+      "target": ".topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "destination_sections": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/delivery-planning/001-delivery-plan.task.trace.md",
+      "label": "domain ownership",
+      "target": ".topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "destination_sections": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/tasks/delivery-planning/001-1-roadmap-and-frontier.evidence.trace.md",
+      "label": "Domain ownership",
+      "target": ".topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "destination_sections": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/plan/sim-block-tower/001-1-1-m1-1-runtime-physical-base.milestone.trace.md",
+      "label": "001-4-durable-operation.decision",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/plan/sim-block-tower/001-4-1-m4-1-scale-retention-and-faults.milestone.trace.md",
+      "label": "001-12-budgeted-execution.decision",
+      "target": ".topics/specification/architecture/001-12-budgeted-execution.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/work/plan/sim-block-tower/001-4-1-m4-1-scale-retention-and-faults.milestone.trace.md",
+      "label": "001-4-durable-operation.decision",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/work/plan/sim-block-tower/001-2-m2-chunk-independent-equivalence.milestone.trace.md",
+      "label": "001-8-chunk-lifecycle.decision",
+      "target": ".topics/specification/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/work/plan/sim-block-tower/001-2-m2-chunk-independent-equivalence.milestone.trace.md",
+      "label": "001-9-offscreen-certification.decision",
+      "target": ".topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/work/plan/sim-block-tower/001-2-1-m2-1-representative-offscreen-parity.milestone.trace.md",
+      "label": "001-8-chunk-lifecycle.decision",
+      "target": ".topics/specification/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/work/plan/sim-block-tower/001-2-1-m2-1-representative-offscreen-parity.milestone.trace.md",
+      "label": "001-9-offscreen-certification.decision",
+      "target": ".topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/rooms/001-5-commissioning-readback.decision.trace.md",
+      "label": "budgeted execution",
+      "target": ".topics/specification/architecture/001-12-budgeted-execution.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/rooms/001-5-commissioning-readback.decision.trace.md",
+      "label": "offscreen certification",
+      "target": ".topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/rooms/001-1-function-design.decision.trace.md",
+      "label": "offscreen certification",
+      "target": ".topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/tower/001-6-buried-treasure.decision.trace.md",
+      "label": "world effect contract",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/tower/001-tower.trace.md",
+      "label": "Architecture",
+      "target": ".topics/specification/architecture/001-architecture.trace.md",
+      "destination_sections": [
+        "all"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/tower/001-2-provisional-placement.decision.trace.md",
+      "label": "technical Core placement contract",
+      "target": ".topics/specification/architecture/001-5-core-placement.decision.trace.md",
+      "destination_sections": [
+        "4"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/verification/001-23-open-design-qualification.condition.trace.md",
+      "label": "architecture",
+      "target": ".topics/specification/architecture/001-architecture.trace.md",
+      "destination_sections": [
+        "all"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/verification/001-13-recovery-conflicts.condition.trace.md",
+      "label": "Ordinary recovery",
+      "target": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "destination_sections": [
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/verification/001-13-recovery-conflicts.condition.trace.md",
+      "label": "physical resources",
+      "target": ".topics/specification/architecture/001-3-physical-resources.decision.trace.md",
+      "destination_sections": [
+        "3"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/verification/001-13-recovery-conflicts.condition.trace.md",
+      "label": "durable operation",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/verification/001-5-chunk-method-gates.condition.trace.md",
+      "label": "certificate contract",
+      "target": ".topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/verification/001-5-chunk-method-gates.condition.trace.md",
+      "label": "Chunk lifecycle",
+      "target": ".topics/specification/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/verification/001-5-chunk-method-gates.condition.trace.md",
+      "label": "certificate contract",
+      "target": ".topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/verification/001-14-release-scale.condition.trace.md",
+      "label": "ordinary recovery",
+      "target": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "destination_sections": [
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/verification/001-14-release-scale.condition.trace.md",
+      "label": "Bounded scheduling",
+      "target": ".topics/specification/architecture/001-12-budgeted-execution.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/transport/001-6-safe-work-access.decision.trace.md",
+      "label": "architecture",
+      "target": ".topics/specification/architecture/001-3-physical-resources.decision.trace.md",
+      "destination_sections": [
+        "3"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/transport/001-5-dock-lifecycle.decision.trace.md",
+      "label": "durable operation",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/transport/001-3-passenger-custody.decision.trace.md",
+      "label": "Architecture",
+      "target": ".topics/specification/architecture/001-architecture.trace.md",
+      "destination_sections": [
+        "all"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/gameplay/001-gameplay.trace.md",
+      "label": "Architecture",
+      "target": ".topics/specification/architecture/001-architecture.trace.md",
+      "destination_sections": [
+        "all"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/engineering/001-3-current-quality.evidence.trace.md",
+      "label": "compiled dependency fitness",
+      "target": ".topics/specification/architecture/001-10-layering-and-ports.decision.trace.md",
+      "destination_sections": [
+        "1"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/engineering/001-2-1-delivery-planning-discipline.decision.trace.md",
+      "label": "existing domain ownership",
+      "target": ".topics/specification/architecture/001-2-domain-ownership.decision.trace.md",
+      "destination_sections": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/people/001-people.trace.md",
+      "label": "Architecture",
+      "target": ".topics/specification/architecture/001-architecture.trace.md",
+      "destination_sections": [
+        "all"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/people/001-2-daily-schedules.decision.trace.md",
+      "label": "chunk and physical proof",
+      "target": ".topics/specification/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/people/001-4-body-and-movement.decision.trace.md",
+      "label": "chunk lifecycle",
+      "target": ".topics/specification/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/people/001-4-body-and-movement.decision.trace.md",
+      "label": "physical resources",
+      "target": ".topics/specification/architecture/001-3-physical-resources.decision.trace.md",
+      "destination_sections": [
+        "3"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/people/001-3-service-queues.decision.trace.md",
+      "label": "qualified room certification",
+      "target": ".topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/services/001-1-maintenance.decision.trace.md",
+      "label": "Resource ownership",
+      "target": ".topics/specification/architecture/001-3-physical-resources.decision.trace.md",
+      "destination_sections": [
+        "3"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/services/001-services.trace.md",
+      "label": "certification",
+      "target": ".topics/specification/architecture/001-9-offscreen-certification.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/construction/001-6-spatial-plan-composition.decision.trace.md",
+      "label": "physical resources",
+      "target": ".topics/specification/architecture/001-3-physical-resources.decision.trace.md",
+      "destination_sections": [
+        "3"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/construction/001-7-multi-crew-coordination.decision.trace.md",
+      "label": "wait cycles",
+      "target": ".topics/specification/architecture/001-13-1-wait-for-cycles.decision.trace.md",
+      "destination_sections": [
+        "5",
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/construction/001-7-multi-crew-coordination.decision.trace.md",
+      "label": "chunk lifecycle",
+      "target": ".topics/specification/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/construction/001-construction.trace.md",
+      "label": "Architecture",
+      "target": ".topics/specification/architecture/001-architecture.trace.md",
+      "destination_sections": [
+        "all"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/construction/001-3-order-cell-ownership.decision.trace.md",
+      "label": "ordinary recovery",
+      "target": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "destination_sections": [
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/construction/001-3-order-cell-ownership.decision.trace.md",
+      "label": "physical resources",
+      "target": ".topics/specification/architecture/001-3-physical-resources.decision.trace.md",
+      "destination_sections": [
+        "3"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/construction/001-3-order-cell-ownership.decision.trace.md",
+      "label": "durable operation",
+      "target": ".topics/specification/architecture/001-4-durable-operation.decision.trace.md",
+      "destination_sections": [
+        "2"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/construction/001-5-1-support-lease-identity.decision.trace.md",
+      "label": "ordinary recovery",
+      "target": ".topics/specification/architecture/001-13-ordinary-recovery.decision.trace.md",
+      "destination_sections": [
+        "7"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/construction/001-5-1-support-lease-identity.decision.trace.md",
+      "label": "global resources",
+      "target": ".topics/specification/architecture/001-3-physical-resources.decision.trace.md",
+      "destination_sections": [
+        "3"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/time/001-1-shared-calendar.decision.trace.md",
+      "label": "shared processing clocks",
+      "target": ".topics/specification/architecture/001-7-clock-domains.decision.trace.md",
+      "destination_sections": [
+        "5"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/time/001-time.trace.md",
+      "label": "Architecture",
+      "target": ".topics/specification/architecture/001-architecture.trace.md",
+      "destination_sections": [
+        "all"
+      ]
+    },
+    {
+      "referrer": ".topics/specification/multiplayer/001-2-server-rules.decision.trace.md",
+      "label": "chunk lifecycle",
+      "target": ".topics/specification/architecture/001-8-chunk-lifecycle.decision.trace.md",
+      "destination_sections": [
+        "6"
+      ]
+    }
+  ],
+  "refs": 93,
+  "referrers": 57,
+  "disposition": "For current design references use matching consolidated sections when approved. For historical evidence/source identity keep commit-pinned original references. Preserve existing Parent graph; no external Parent into the old architecture branch found by local lineage check. Actual retargeting and deletion remain blocked."
+}

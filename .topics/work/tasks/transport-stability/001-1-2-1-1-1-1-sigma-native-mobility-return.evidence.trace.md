@@ -63,8 +63,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-1-2-1-1-1-forge-to-sigma-native-diagnostics.handoff.trace.md](001-1-2-1-1-1-forge-to-sigma-native-diagnostics.handoff.trace.md)
-  - Value: g98Csnc7sYJMdTC_kGm1Pu0ttyJ6mXzb6cMjSV_Bhzg
+  - Value: uBcCiXOc2JZN1Nm5msOI30kcpAsduv2Mi7l49m4Rang
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: VHwXYX0FydJCVemLOGwG3TRq2gsrGHbi01RIFCeyc8Y
+  - Value: lxxoPLru3t53_jgPJYyZMLDvflC_IQ3nVbfgc-xVyxc

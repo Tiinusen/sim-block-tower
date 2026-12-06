@@ -50,8 +50,8 @@ Forge owns preparation, evidence audit and design disposition; Sigma only applie
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-1-2-controlled-journal-delay.evidence.trace.md](001-1-2-controlled-journal-delay.evidence.trace.md)
-  - Value: UnGgK22vSM_5HDC74d76KWGcO_402jaVLZ1jjioc7yE
+  - Value: bOpM5v05LNQ1dFWucBn7XA6bS7T_wsktWaNx7dWUIqI
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: Stx9yH7Zma6YzkQMozbY8RNLz6fjlMoVwbBllWZVF1k
+  - Value: RqIwa_SQUuJSOvKWphAGDs1iJXlFPlscuX3o1HE2PAs

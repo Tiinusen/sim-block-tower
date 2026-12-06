@@ -1,0 +1,38 @@
+{
+  "runtime": "Core 0.60.0",
+  "composition": "e5dc8bdb712db01f3266e50e8dd5edbc81100fa3f28fd839eb922dab79e9d584",
+  "actual_command": [
+    "author",
+    "/tmp/sbt-reduce06/sim-block-tower",
+    "--schema",
+    "tiinex.reduction.v1",
+    "--path",
+    ".topics/reductions/001-1-published-source-probe.trace.md",
+    "--parent",
+    ".topics/reductions/001-architecture-baseline.trace.md",
+    "--body",
+    "/tmp/sbt-reduce06/source-context-control.md",
+    "--authors",
+    "Forge (ChatGPT)",
+    "--summary",
+    "Published architecture source control",
+    "--why",
+    "Test exact published source context before any reduction",
+    "--preflight"
+  ],
+  "actual_body": "# Published architecture source control\n\n## Source Context\n\n- sim-block-tower\n  - [001-1-authority-and-liveness.decision.trace.md](https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md)\n    - sha256-base64url-c14n-v2: `WRpzfH9Qs2Qvc23Jc3Gf5Ku6ACE6l1gw9O8ViTgp08A`\n\n## Carry-Forward State\n\n- Read-only qualification probe of the exact published source syntax. No deletion.\n\n## Loss And Uncertainty\n\n- This is not a reduction of operative obligations.\n\n## Validation\n\n- Git blob identity matched the Major 005 source.\n",
+  "actual_exit": 1,
+  "actual_response": {
+    "schema": "tiinex.portable.cli.error.v1",
+    "error": "portable.cli.author.reduction-source-context.invalid:line-6-unrecognized-source,line-7-orphan-integrity,no-qualified-locators",
+    "command": "author"
+  },
+  "syntax_only_owner_substitution": {
+    "actual_owner": "Tiinusen",
+    "qualified": false,
+    "substitute_owner": "Tiinex",
+    "qualified_after_substitution": true,
+    "boundary": "No claimed source, artifact or workaround; matcher-only discriminator; actual Tiinex repo lookup returned 404."
+  },
+  "upstream_default_branch_file_blob": "9d0976139f7a629d666dff3cad782af24ba0447f"
+}

@@ -107,8 +107,8 @@
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: [001-1-2-1-1-native-mobility-candidate.evidence.trace.md](001-1-2-1-1-native-mobility-candidate.evidence.trace.md)
-  - Value: T_eNFnvg46QXseF9f0-i2MGtRf5wUEmANor4-VgVw9Y
+  - Value: 3cBb9420h2ZT4gtndnNIsloh3T0ovDylsi-13aK5Izs
 
 - [sha256-base64url-c14n-v2](https://github.com/Tiinex/docs/blob/3988951208eb9a8926e84ab42625d4b42fa00c2d/.topics/.validators/sha256-base64url-c14n-v2.validator.md)
   - Towards: self
-  - Value: g98Csnc7sYJMdTC_kGm1Pu0ttyJ6mXzb6cMjSV_Bhzg
+  - Value: uBcCiXOc2JZN1Nm5msOI30kcpAsduv2Mi7l49m4Rang
