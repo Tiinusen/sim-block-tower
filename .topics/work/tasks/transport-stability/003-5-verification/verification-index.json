@@ -1,0 +1,63 @@
+{
+  "boundary": "Local exact canonical Foundation JVM evidence; synthetic commissioning; native NOT_RUN",
+  "predecessor_workspace_archive_sha256": "c6dcef2959c6f4aa6efdaae4b93c815700b81348c6292d019cd2d1ce6bcd8058",
+  "predecessor_production_map_sha256": "b0f32b224d8648a54046d28a59d2f02f436bce5d6c35fadaa2338676e6200b6a",
+  "production_map_sha256": "c80f0cd99d1030a68e1010fed6dd51e98d4429a8645fc6b9f56aa4ec8aa1e21e",
+  "production_count": 122,
+  "unchanged_production_count": 120,
+  "historical_test_count": 56,
+  "changed_or_added_production": {
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": "2e53e988df408a4b0510efa38e9752c335a226a731b6d055b78b37bca96f5492",
+    "src/main/java/com/simblocktower/foundation/lift/StationAccessProfile.java": "0626bdd9c837129f61d8c92c91f067b5bd1e145bf20775c73dc8647b701a6702"
+  },
+  "source_identity": {
+    "ledger": "scripts/active-source-revisions.json",
+    "ledger_sha256": "26cdef9cc45514e26060834f8302d1565b26f29b9991605a062150210ccd7448",
+    "revisions": [
+      {
+        "id": "loaded-board-recovery",
+        "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+        "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+        "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+      },
+      {
+        "id": "station-access-registration",
+        "recipe": "scripts/source-revisions/station-access-registration.json",
+        "sha256": "cd29836ff9537627e5ce4db3379d88ac668b562b2f696a6c365ffc0e4f02bd1a",
+        "evidence": ".topics/work/tasks/transport-stability/003-5-station-access-registration-and-replay.trace.md"
+      }
+    ]
+  },
+  "results": {
+    "foundation_compile_exits": [
+      0,
+      0
+    ],
+    "foundation_suites_passed": 54,
+    "architecture_negative_passed": true,
+    "activation_exit": 0,
+    "activation_tests_passed": 59,
+    "targeted_compile_exit": 0,
+    "targeted_run_exit": 0,
+    "targeted_checks_passed": 27,
+    "targeted_compile_command": "javac --release 21 -encoding UTF-8 -proc:none -cp dist/test/active-foundation/foundation-classes:dist/test/active-foundation/test-classes -d /tmp/forge-next/final-target-classes .topics/work/tasks/transport-stability/003-5-verification/StationAccessRegistrationCheck.java",
+    "targeted_run_command": "java -cp dist/test/active-foundation/foundation-classes:dist/test/active-foundation/test-classes:/tmp/forge-next/final-target-classes com.simblocktower.foundation.StationAccessRegistrationCheck /tmp/forge-next/station-check-bound",
+    "native": "NOT_RUN"
+  },
+  "sha256": {
+    ".topics/work/tasks/transport-stability/003-5-verification/station-access-check.txt": "9fd851606ba2ed76a7aeaee6de5d93eb17d0352d83732e98cac4dd07ab1308c6",
+    ".topics/work/tasks/transport-stability/003-5-verification/foundation.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b",
+    ".topics/work/tasks/transport-stability/003-5-verification/station-access-compile.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".topics/work/tasks/transport-stability/003-5-verification/StationAccessRegistrationCheck.java": "621e0939921cbbd2bc7de39479c10aa091ed1868d2100760a73c7fa85ad50161",
+    ".topics/work/tasks/transport-stability/003-5-verification/canonical-source-revision.diff": "dc82db2690833a48e31d4d8915e963d63da44eaecbdfffffaf8957e305f9c9ff",
+    ".topics/work/tasks/transport-stability/003-5-verification/java-version.txt": "1e80fcb0a5daf6c7876878ee37c8df651e5cb00d5dbfb2187f11e9fb9c9344b7",
+    ".topics/work/tasks/transport-stability/003-5-verification/activation-checks.txt": "4595647c21abfdae9bbb6e2dbb896befa7563be2c2eab2b3a650f2c99664cc26",
+    ".topics/work/tasks/transport-stability/003-5-verification/foundation-receipt.json": "a3dd98aa615cc19d14e55d5e70d7adbb0e38751ba08da0fbc98a9afbdd658f5b",
+    "scripts/active-source-revisions.json": "26cdef9cc45514e26060834f8302d1565b26f29b9991605a062150210ccd7448",
+    "scripts/source-revisions/station-access-registration.json": "cd29836ff9537627e5ce4db3379d88ac668b562b2f696a6c365ffc0e4f02bd1a",
+    "scripts/run_active_foundation.py": "16d3b2280cc402cb070191f0d29091a4695036c5e8d33d0ccc182bb3094292f4",
+    "scripts/activation_checks.py": "7c62489d5bb9e269a00e1bac51ec772c32f7c778e448173f05721b328f95033f",
+    "scripts/active_source_identity.py": "e5ecb3166bf17aee8b453972138af9267b75eb78d542997aaed55c6ff9a09391",
+    "scripts/native_activation.py": "24635e692bf356793acb4debd7f8665e02e1d7969e079abb56868d9bb48b7d27"
+  }
+}

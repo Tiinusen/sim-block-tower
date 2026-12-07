@@ -334,6 +334,13 @@ CANDIDATE_RECIPES = {
     'mobility-response': ('experiments/capacity-and-shared-support/diagnostics/mobility-response/candidate.json',
                           'b972c8de8afb1892ed9a4f4472bd38cae483943bc027b35cc2bde8306ee48a7a')
 }
+# These hashes bind the entire historical input membership, not only the four
+# touched files. No old experiment silently follows a new canonical revision.
+CANDIDATE_BASE_MAPS = {
+    'boarding-opportunity':'2f13925343d4693bb22a05a2465aa9655383489481405ead42d34e9f6e9d0d5a',
+    'loaded-board-recovery':'2f13925343d4693bb22a05a2465aa9655383489481405ead42d34e9f6e9d0d5a',
+    'mobility-response':'b0f32b224d8648a54046d28a59d2f02f436bce5d6c35fadaa2338676e6200b6a'
+}
 CANDIDATE_SCENARIOS = {'boarding-opportunity': frozenset(('capacity-control','capacity-held')),
                        'loaded-board-recovery': frozenset(('loaded-board-recovery',)),
                        'mobility-response': frozenset(('mobility-playtest',))}
@@ -352,6 +359,7 @@ def candidate_source_plan(candidate, baseline):
             'loaded-board-recovery':'Experimental loaded stationary BOARD rejoin layered over exact native-held boarding-opportunity candidate; no canonical changes.',
             'mobility-response':'Disposable combined mobility response candidate, exact Major 006 active sources; not canonical or native-accepted.'}
     require(spec['scope']==scopes[candidate] and len(changes)==4,'Unexpected candidate scope')
+    require(all(p.startswith('src/main/') for p in baseline) and current_source.production_map_digest(baseline)==CANDIDATE_BASE_MAPS[candidate], 'Candidate baseline differs: complete historical production map')
     expected=dict(baseline); overrides={}; delta={}
     for path,change in sorted(changes.items()):
         require(path in baseline and path.startswith('src/main/java/') and path.endswith('.java'),

@@ -1,0 +1,254 @@
+--- predecessor/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java
++++ current/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java
+@@ -95,15 +95,21 @@
+     private void rejectPrivateAccessOverlap(StationAccessProfile p){
+         for(var id:stationAccess.keySet())if(!id.equals(p.service()))for(var a:p.stops())for(var b:accessProfile(id).stops())if(overlap(a,b))throw new IllegalArgumentException("station private access overlap");
+     }
+-    /** Full profile installed in one journal frame. Immutable v1; explicit future migration required to replace. */
+-    public Transition<Boolean> planStationAccess(StationAccessProfile profile,StationCommissionPort proof){
+-        journal.requirePlanning();var s=requireService(profile.service());var l=space.layout(s.id()).orElseThrow(()->new IllegalArgumentException("no commissioned layout"));
++    /** Read-only proposed configuration gate. Never commits, retains a lease or grants physical proof. */
++    public void validateStationAccessProposal(StationAccessProfile profile){
++        journal.requireHealthy();var s=requireService(profile.service());
++        if(space.layout(s.id()).isEmpty())throw new IllegalArgumentException("no commissioned layout");
+         if(!profile.stops().stream().map(StationAccessProfile.Stop::station).toList().equals(s.stations().stream().map(Station::node).toList())||!currentAccessRoutes(profile))throw new IllegalArgumentException("station access stop/route identity");
+         validateAccessStructure(profile);if(!currentAccessGeometry(profile))throw new IllegalArgumentException("station cell not owned or inside shaft");rejectPrivateAccessOverlap(profile);
+-        var previous=accessProfile(s.id());if(previous!=null){if(!previous.equals(profile))throw new IllegalArgumentException("station access immutable");return Transition.done(false);}
++        var previous=accessProfile(s.id());if(previous!=null){if(!previous.equals(profile))throw new IllegalArgumentException("station access immutable");return;}
+         requireDrainedStationAccess(s);
+-        if(!proof.commissioned(s,l,profile))throw new IllegalArgumentException("station access not commissioned");
+-        return Transition.of(true,profile.stops().stream().map(t->StationAccessProfile.encode("lift.station.access.v1",s.id(),profile.palette(),t)).toList());
++    }
++    /** Full profile installed in one journal frame. Immutable; explicit future migration required to replace. */
++    public Transition<Boolean> planStationAccess(StationAccessProfile profile,StationCommissionPort proof){
++        journal.requirePlanning();validateStationAccessProposal(profile);var s=requireService(profile.service());
++        if(accessProfile(s.id())!=null)return Transition.done(false);
++        if(!proof.commissioned(s,space.layout(s.id()).orElseThrow(),profile))throw new IllegalArgumentException("station access not commissioned");
++        return Transition.of(true,profile.stops().stream().map(t->StationAccessProfile.encode(accessEventKind(profile,false),s.id(),profile.palette(),t)).toList());
+     }
+     private void requireDrainedStationAccess(Service s){
+         if(ticketCounts.containsKey(s.id())||!workFor(s.id()).isEmpty()||carIds(s.id()).isEmpty()||carIds(s.id()).stream().map(this::requireCar).anyMatch(c->c.phase()!=Phase.IDLE))throw new IllegalArgumentException("station access requires drained idle service");
+@@ -117,13 +123,20 @@
+     // A profile frame cannot be a partial registration or be mixed with other commands.
+     // Uses already-installed owner state, safe during ordinary replay before journal.open completes.
+     private void validateStationAccessFrame(List<Event> events){
+-        var rows=events.stream().filter(e->e.kind().equals("lift.station.access.v1")).toList();if(rows.isEmpty())return;
++        var rows=events.stream().filter(e->e.kind().equals("lift.station.access.v1")||e.kind().equals("lift.station.access.v2")).toList();if(rows.isEmpty())return;
+         var s=requireService(UUID.fromString(rows.getFirst().fields().getFirst()));
+         if(rows.size()!=events.size()||rows.size()!=s.stations().size()||stationAccess.containsKey(s.id())||space.layout(s.id()).isEmpty())throw new IllegalArgumentException("incomplete or duplicate station access frame");
+         requireDrainedStationAccess(s);
+-        for(int i=0;i<rows.size();i++){var f=rows.get(i).fields();if(f.size()!=13||!f.getFirst().equals(s.id().toString())||!f.get(1).equals(s.stations().get(i).node().toString())||!f.subList(2,5).equals(rows.getFirst().fields().subList(2,5)))throw new IllegalArgumentException("station access frame identity");}
+-    }
+-    private Stream<Event> stationAccessSnapshot(){return stationAccess.keySet().stream().sorted().map(this::accessProfile).flatMap(p->p.stops().stream().map(t->StationAccessProfile.encode("snapshot.lift.station.access.v1",p.service(),p.palette(),t)));}
++        var first=rows.getFirst();var stops=new ArrayList<StationAccessProfile.Stop>();
++        for(int i=0;i<rows.size();i++){
++            var row=rows.get(i);var f=row.fields();var stop=StationAccessProfile.decode(row,space.layout(s.id()).orElseThrow().dimension());
++            if(!row.kind().equals(first.kind())||!f.getFirst().equals(s.id().toString())||!stop.station().equals(s.stations().get(i).node())||!f.subList(2,5).equals(first.fields().subList(2,5)))throw new IllegalArgumentException("station access frame identity");
++            stops.add(stop);
++        }
++        var f=first.fields();new StationAccessProfile(s.id(),new CabinGeometry.Palette(f.get(2),f.get(3),f.get(4)),stops);
++    }
++    private static String accessEventKind(StationAccessProfile p,boolean snapshot){return (snapshot?"snapshot.":"")+"lift.station.access."+(p.roomBound()?"v2":"v1");}
++    private Stream<Event> stationAccessSnapshot(){return stationAccess.keySet().stream().sorted().map(this::accessProfile).flatMap(p->p.stops().stream().map(t->StationAccessProfile.encode(accessEventKind(p,true),p.service(),p.palette(),t)));}
+     private final Map<UUID,Car> cars=new HashMap<>();
+     private final NavigableSet<UUID> activeCarIds=new TreeSet<>();
+     private final Map<UUID,Integer> ticketCounts=new HashMap<>();
+@@ -176,9 +189,9 @@
+         this.journal=journal;this.people=people;this.trips=trips;this.network=network;this.calendar=calendar;
+         health=new LiftHealth(journal);
+         journal.registerModule(new CheckpointModule("lift-fleet-v1",Map.ofEntries(
+-                Map.entry("lift.station.access.v1",this::installStationAccess),Map.entry("lift.service.v1",this::installService),Map.entry("lift.layout.v1",this::installLayout),Map.entry("lift.car.create.v1",this::installCar),Map.entry("lift.car.step.v1",this::applyCar),
++                Map.entry("lift.station.access.v1",this::installStationAccess),Map.entry("lift.station.access.v2",this::installStationAccess),Map.entry("lift.service.v1",this::installService),Map.entry("lift.layout.v1",this::installLayout),Map.entry("lift.car.create.v1",this::installCar),Map.entry("lift.car.step.v1",this::applyCar),
+                 Map.entry("lift.ticket.queue.v1",this::installTicket),Map.entry("lift.ticket.state.v1",this::applyTicket),Map.entry("lift.ticket.exit.v1",this::removeTicket),Map.entry("lift.ticket.cancel.v1",this::removeTicket),Map.entry("lift.ticket.withdraw.v1",this::removeTicket),Map.entry("lift.player.exit.v1",this::removeTicket),Map.entry("lift.player.cancel.v1",this::removeTicket),Map.entry("lift.leg.cancel.v1",this::validateUnqueuedCancel),Map.entry("lift.work.grant.v1",this::installWork),Map.entry("lift.work.release.v1",this::releaseWork)),
+-                Map.of("snapshot.lift.station.access.v1",this::installStationAccess,"snapshot.lift.meta.v1",this::restoreMeta,"snapshot.lift.service.v1",this::installService,"snapshot.lift.layout.v1",this::installLayout,"snapshot.lift.car.v1",this::installCar,"snapshot.lift.ticket.v1",this::restoreTicket,"snapshot.lift.work.v1",this::restoreWork),this::snapshot));
++                Map.of("snapshot.lift.station.access.v1",this::installStationAccess,"snapshot.lift.station.access.v2",this::installStationAccess,"snapshot.lift.meta.v1",this::restoreMeta,"snapshot.lift.service.v1",this::installService,"snapshot.lift.layout.v1",this::installLayout,"snapshot.lift.car.v1",this::installCar,"snapshot.lift.ticket.v1",this::restoreTicket,"snapshot.lift.work.v1",this::restoreWork),this::snapshot));
+         journal.registerTransactionValidator(this::validateReleaseFrame);journal.registerTransactionValidator(this::validateStationAccessFrame);
+         people.installCarrierGuard(id->{var t=tickets.get(id);return t!=null&&t.state()!=TicketState.WAITING;});
+         people.installPlayerIdentityGuard(id->{var t=tickets.get(id);return t!=null&&t.player();});
+--- predecessor/src/main/java/com/simblocktower/foundation/lift/StationAccessProfile.java
++++ current/src/main/java/com/simblocktower/foundation/lift/StationAccessProfile.java
+@@ -11,8 +11,19 @@
+ /** Immutable commissioned access configuration, not body, block or chunk proof.
+  * LiftFleet owns its durable identity. Native observation must still qualify every use. */
+ public record StationAccessProfile(UUID service, CabinGeometry.Palette palette, List<Stop> stops) {
++    /** Exact durable reviewed-room generation; not a current observation. */
++    public record RoomBinding(UUID section, UUID room, String identity, long generation) {
++        public RoomBinding {
++            Objects.requireNonNull(section); Objects.requireNonNull(room);
++            if(identity==null||!identity.matches("[0-9a-f]{64}")||generation<1)throw new IllegalArgumentException("station room binding");
++        }
++    }
+     public record Stop(UUID station, List<CellKey> queue, List<CellKey> egress,
+-                       Set<CellKey> through, Set<CellKey> walk, Leg entry, Leg onward) {
++                       Set<CellKey> through, Set<CellKey> walk, Leg entry, Leg onward, RoomBinding room) {
++        /** Legacy unbound v1 configuration remains readable, never ordinary attachment authority. */
++        public Stop(UUID station,List<CellKey> queue,List<CellKey> egress,Set<CellKey> through,Set<CellKey> walk,Leg entry,Leg onward){
++            this(station,queue,egress,through,walk,entry,onward,null);
++        }
+         public Stop {
+             Objects.requireNonNull(station); Objects.requireNonNull(entry); Objects.requireNonNull(onward);
+             queue=List.copyOf(queue); egress=List.copyOf(egress); through=Set.copyOf(through); walk=Set.copyOf(walk);
+@@ -42,6 +53,13 @@
+         Objects.requireNonNull(service); Objects.requireNonNull(palette); stops=List.copyOf(stops);
+         if(!StationDoor.support(palette.deck())||!Set.of("stone","iron","glass","obsidian").containsAll(List.of(palette.roof(),palette.ends())))throw new IllegalArgumentException("unsupported static cabin palette");
+         if(stops.size()<2||stops.size()>128||stops.stream().map(Stop::station).distinct().count()!=stops.size())throw new IllegalArgumentException("distinct station access required");
++        validateRoomBindings(stops);
++    }
++    public boolean roomBound(){return stops.getFirst().room()!=null;}
++    private static void validateRoomBindings(List<Stop> stops){
++        if(stops.getFirst().room()==null){if(stops.stream().anyMatch(t->t.room()!=null))throw new IllegalArgumentException("mixed station room binding");return;}
++        var sections=new HashSet<UUID>();var rooms=new HashSet<UUID>();
++        for(var t:stops)if(t.room()==null||!sections.add(t.room().section())||!rooms.add(t.room().room()))throw new IllegalArgumentException("distinct station room binding required");
+     }
+     /** Structural parity with loaded adapter; does not establish collision/support/availability. */
+     static void validate(Service s,Layout l,Stop stop,CellKey anchor){
+@@ -65,11 +83,16 @@
+         return Arrays.stream(value.split(";",-1)).map(v->{var a=v.split(",",-1);if(a.length!=3)throw new IllegalArgumentException("station cell encoding");return new CellKey(dim,Integer.parseInt(a[0]),Integer.parseInt(a[1]),Integer.parseInt(a[2]));}).toList();
+     }
+     static Event encode(String kind,UUID service,CabinGeometry.Palette palette,Stop stop){
+-        return Event.of(kind,service,stop.station(),palette.deck(),palette.roof(),palette.ends(),cells(stop.queue(),true),cells(stop.egress(),true),cells(stop.through(),false),cells(stop.walk(),false),stop.entry().edge(),stop.entry().revision(),stop.onward().edge(),stop.onward().revision());
++        var base=Event.of(kind,service,stop.station(),palette.deck(),palette.roof(),palette.ends(),cells(stop.queue(),true),cells(stop.egress(),true),cells(stop.through(),false),cells(stop.walk(),false),stop.entry().edge(),stop.entry().revision(),stop.onward().edge(),stop.onward().revision());
++        if(stop.room()==null)return base;
++        var r=stop.room();var fields=new ArrayList<>(base.fields());fields.addAll(List.of(r.section().toString(),r.room().toString(),r.identity(),Long.toString(r.generation())));
++        return new Event(kind,fields);
+     }
+     private static Set<CellKey> distinct(List<CellKey> cells){var set=Set.copyOf(cells);if(set.size()!=cells.size())throw new IllegalArgumentException("duplicate station set member");return set;}
+     static Stop decode(Event event,String dim){
+-        var f=event.fields();if(f.size()!=13)throw new IllegalArgumentException("station access event shape");
+-        return new Stop(UUID.fromString(f.get(1)),cells(f.get(5),dim),cells(f.get(6),dim),distinct(cells(f.get(7),dim)),distinct(cells(f.get(8),dim)),new Leg(UUID.fromString(f.get(9)),Long.parseLong(f.get(10))),new Leg(UUID.fromString(f.get(11)),Long.parseLong(f.get(12))));
++        var f=event.fields();boolean bound=event.kind().endsWith(".v2");
++        if(f.size()!=(bound?17:13))throw new IllegalArgumentException("station access event shape");
++        var room=bound?new RoomBinding(UUID.fromString(f.get(13)),UUID.fromString(f.get(14)),f.get(15),Long.parseLong(f.get(16))):null;
++        return new Stop(UUID.fromString(f.get(1)),cells(f.get(5),dim),cells(f.get(6),dim),distinct(cells(f.get(7),dim)),distinct(cells(f.get(8),dim)),new Leg(UUID.fromString(f.get(9)),Long.parseLong(f.get(10))),new Leg(UUID.fromString(f.get(11)),Long.parseLong(f.get(12))),room);
+     }
+ }
+--- predecessor/src/main/java/com/simblocktower/foundation/SimulationRoot.java
++++ current/src/main/java/com/simblocktower/foundation/SimulationRoot.java
+@@ -86,6 +86,7 @@
+     public final WasteBook waste;
+     public final ArrivalSources arrivalSources;
+     public final RoomInputBook roomInputs;
++    public final StationAccessCommissioning stationAccessCommissioning;
+     public final HotelBook hotels;
+     public final CondoBook condos;
+     public final HousingLedger housingLedger;
+@@ -154,6 +155,7 @@
+         waste=new WasteBook(journal,calendar,builds,towers);
+         arrivalSources=new ArrivalSources(journal,calendar,builds,towers,routes,people,trips);
+         roomInputs=new RoomInputBook(journal,calendar,commissioning,builds,routes,world,offices,cash,saveIdentity);
++        stationAccessCommissioning=new StationAccessCommissioning(lifts,roomInputs,commissioning,builds);
+         arrivalSources.installOtherOwner(s->otherSpecialRoomOwner(RoomOwner.ARRIVAL,s));
+         arrivalSources.installExternalObligation((p,e)->serviceDemand.ownsReturn(p,e)||hotels.ownsExternalReturn(p,e));
+         population.installArrivalGate(arrivalSources);
+--- /dev/null
++++ current/src/main/java/com/simblocktower/foundation/StationAccessCommissioning.java
+@@ -0,0 +1,109 @@
++package com.simblocktower.foundation;
++
++import com.simblocktower.foundation.business.RoomCommissioning;
++import com.simblocktower.foundation.business.RoomInputBook;
++import com.simblocktower.foundation.business.RoomVolumeReadback;
++import com.simblocktower.foundation.core.Ids.CellKey;
++import com.simblocktower.foundation.construction.BuildPlanRegistry;
++import com.simblocktower.foundation.journal.Transition;
++import com.simblocktower.foundation.lift.LiftFleet;
++import com.simblocktower.foundation.lift.LiftTypes.Service;
++import com.simblocktower.foundation.lift.StationAccessProfile;
++import com.simblocktower.foundation.lift.StationAccessProfile.Stop;
++import com.simblocktower.foundation.world.WorldCellsPort;
++import java.util.*;
++
++/** Application coordination only: exact reviewed room identity, commissioned room and
++ * current full-volume readback for an explicitly proposed Fleet station configuration.
++ * No second registry, world write, body/cabin proof or automatic runtime attachment. */
++public final class StationAccessCommissioning {
++    private final LiftFleet fleet;
++    private final RoomInputBook rooms;
++    private final RoomCommissioning commissioning;
++    private final BuildPlanRegistry builds;
++    StationAccessCommissioning(LiftFleet fleet,RoomInputBook rooms,RoomCommissioning commissioning,BuildPlanRegistry builds){
++        this.fleet=fleet;this.rooms=rooms;this.commissioning=commissioning;this.builds=builds;
++    }
++    /** Exact logical footprint for watch acquisition, not evidence of loaded availability. */
++    public record ObservationPlan(StationAccessProfile access,List<RoomVolumeReadback.Profile> rooms,Set<CellKey> cells){
++        public ObservationPlan{Objects.requireNonNull(access);rooms=List.copyOf(rooms);cells=Set.copyOf(cells);}
++    }
++    /** Trusted server command, not a client-supplied positive qualification. Fleet owns the frame. */
++    public Transition<Boolean> planRegister(StationAccessProfile profile,WorldCellsPort world){
++        if(!profile.roomBound())throw new IllegalArgumentException("exact reviewed station room required");
++        return fleet.planStationAccess(profile,(service,layout,candidate)->resolve(service,candidate,world).filter(StationAccessCommissioning::physicallyCurrent).isPresent());
++    }
++    /** Before the first registration: check the proposed configuration with the existing
++     * Fleet owner and derive the watch footprint without observing or journaling anything. */
++    public Optional<ObservationPlan> reviewedProposal(StationAccessProfile profile,WorldCellsPort world){
++        if(!profile.roomBound())return Optional.empty();
++        try{fleet.validateStationAccessProposal(profile);}catch(IllegalArgumentException ex){return Optional.empty();}
++        return resolve(fleet.service(profile.service()).orElseThrow(),profile,world).map(list->describe(profile,list));
++    }
++    /** Derive the exact observation footprint before acquiring watches; never observes blocks. */
++    public Optional<ObservationPlan> reviewedPlan(UUID service,WorldCellsPort world){return plan(service,world,false);}
++    /** Fresh owner and loaded-volume readback after watch acquisition. Not body/cabin proof. */
++    public Optional<ObservationPlan> currentPlan(UUID service,WorldCellsPort world){return plan(service,world,true);}
++    public Optional<List<RoomVolumeReadback.Profile>> currentRooms(UUID service,WorldCellsPort world){return currentPlan(service,world).map(ObservationPlan::rooms);}
++    private Optional<ObservationPlan> plan(UUID service,WorldCellsPort world,boolean physical){
++        var access=fleet.stationAccess(service).orElse(null);
++        if(access==null||!access.roomBound())return Optional.empty();
++        var resolved=resolve(fleet.service(service).orElseThrow(),access,world);
++        if(physical)resolved=resolved.filter(StationAccessCommissioning::physicallyCurrent);
++        return resolved.map(list->describe(access,list));
++    }
++    private static ObservationPlan describe(StationAccessProfile access,List<RoomVolumeReadback> rooms){
++        var cells=new HashSet<CellKey>();rooms.forEach(r->cells.addAll(r.expected().keySet()));
++        return new ObservationPlan(access,rooms.stream().map(RoomVolumeReadback::profile).toList(),cells);
++    }
++    private static boolean physicallyCurrent(List<RoomVolumeReadback> rooms){return rooms.stream().allMatch(r->r.current(r.profile().section()));}
++    private Optional<List<RoomVolumeReadback>> resolve(Service service,StationAccessProfile profile,WorldCellsPort world){
++        Objects.requireNonNull(world);var result=new ArrayList<RoomVolumeReadback>();var nodes=new HashSet<UUID>();
++        for(var stop:profile.stops()){
++            var room=resolveRoom(service,stop,world).orElse(null);
++            if(room==null)return Optional.empty();
++            for(var node:room.profile().nodes())if(!nodes.add(node.id()))return Optional.empty();
++            result.add(room);
++        }
++        // Bounded first native configuration (NativeStationPresence retains at most 32 nodes).
++        return nodes.size()>32?Optional.empty():Optional.of(List.copyOf(result));
++    }
++    private Optional<RoomVolumeReadback> resolveRoom(Service service,Stop stop,WorldCellsPort world){
++        var ref=stop.room();if(ref==null)return Optional.empty();
++        var state=rooms.profileState(ref.section()).orElse(null);
++        if(!matches(state,service,ref))return Optional.empty();
++        var commissioned=commissioning.view(ref.section()).orElse(null);
++        if(commissioned==null||commissioned.phase()!=RoomCommissioning.Phase.COMMISSIONED||!commissioned.intent().room().equals(ref.room())||!commissioned.intent().tower().equals(service.tower()))return Optional.empty();
++        return rooms.resolveBoundProfile(ref.section(),world).filter(room->covers(room,stop));
++    }
++    private static boolean matches(RoomInputBook.ProfileState state,Service service,StationAccessProfile.RoomBinding ref){
++        return state!=null&&state.active()&&state.room().equals(ref.room())&&state.tower().equals(service.tower())&&state.identity().equals(ref.identity())&&state.generation()==ref.generation();
++    }
++    private boolean covers(RoomVolumeReadback room,Stop stop){
++        var profile=room.profile();
++        if(profile.nodes().stream().noneMatch(n->n.id().equals(stop.station())))return false;
++        var free=new HashSet<>(stop.walk());free.removeAll(stop.queue());free.removeAll(stop.egress());
++        for(var leg:List.of(stop.entry(),stop.onward())){
++            if(profile.edges().stream().noneMatch(e->e.id().equals(leg.edge())&&e.revision()==leg.revision()))return false;
++            if(!free.containsAll(profile.walks().get(leg.edge())))return false;
++        }
++        var dynamic=new HashSet<CellKey>();profile.functionalStates().forEach(g->dynamic.addAll(g.cells()));
++        return stop.walk().stream().allMatch(c->staticFootprint(room.expected(),dynamic,c)&&ownedFootprint(room,c));
++    }
++    /** This first supported configuration is two-block static clearance and full-block support.
++     * Fingerprint coverage is not native collision or dynamic occupancy proof. */
++    private static boolean staticFootprint(Map<CellKey,String> expected,Set<CellKey> dynamic,CellKey feet){
++        var head=offset(feet,1);var support=offset(feet,-1);
++        return !dynamic.contains(feet)&&!dynamic.contains(head)&&!dynamic.contains(support)
++                &&"air".equals(expected.get(feet))&&"air".equals(expected.get(head))
++                &&("stone".equals(expected.get(support))||"iron".equals(expected.get(support)));
++    }
++    private boolean ownedFootprint(RoomVolumeReadback room,CellKey feet){
++        for(var c:List.of(offset(feet,-1),feet,offset(feet,1))){
++            var claim=builds.claimAt(c).orElse(null);
++            if(claim==null||!claim.tower().equals(room.profile().section().tower())||!claim.spec().target().equals(room.expected().get(c))||!builds.verifiedTaskOwnershipCurrent(claim))return false;
++        }
++        return true;
++    }
++    private static CellKey offset(CellKey c,int delta){return new CellKey(c.dimension(),c.x(),Math.addExact(c.y(),delta),c.z());}
++}

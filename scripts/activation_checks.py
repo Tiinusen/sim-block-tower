@@ -310,7 +310,7 @@ class Checks(unittest.TestCase):
             self.assertIn(message,(e.evidence/'gradle-build.log').read_text())
             self.assertNotIn('cache_recovery',e.receipt)
 
-    def test_candidate_members(self): self.assertEqual(len(a.source_members()),121)
+    def test_candidate_members(self): self.assertEqual(a.source_members(),{p:h for p,h in a.current_source.expected(a.ROOT)[0].items() if p.startswith("src/main/")})
     def test_failed_stage_and_evidence(self):
         e=a.Execution('test')
         with self.assertRaises(RuntimeError): e.log_command('negative-exit',[sys.executable,'-c','raise SystemExit(7)'],e.run,10)
@@ -569,7 +569,7 @@ raise SystemExit(9)
         self.assertEqual(module.ARMS,('capacity-control','capacity-held','transport','scaffold'))
         self.assertEqual(len(a.observer_members(module)),14)
         self.assertEqual(len(a.observer_members(a.load_scenario('lifecycle-smoke')[0])),7)
-        self.assertEqual(len(a.source_members()),121)
+        self.assertEqual(a.source_members(),{p:h for p,h in a.current_source.expected(a.ROOT)[0].items() if p.startswith("src/main/")})
 
     def test_focused_diagnostic_fresh_world_no_restart(self):
         from native_scenarios import mobility_diagnostics as m
@@ -655,23 +655,31 @@ raise SystemExit(9)
         with self.assertRaisesRegex(RuntimeError,'class bytes changed'):
             m.verify_loaded_output(proj,jar,folder,a)
 
-    def test_explicit_candidate_exact_source_plan_and_dual_stage(self):
-        # The old candidate remains an exact historical experiment, not a
-        # candidate that can be silently applied to the newly landed bytes.
-        from unittest.mock import patch
+    def historical_fixture(self, recovered=False):
+        """Reconstruct pinned experiment inputs, not the evolving product tree."""
         import shutil
-        baseline=a.source_members(); original=a.ROOT
-        base=json.loads((original/a.current_source.BASE/'activation-source-map.json').read_text())['members']
-        historical={r['path']:r['active_sha256'] for r in base if r['path'].startswith('src/main/')}
-        historical.update({r['path']:r['sha256'] for r in json.loads((original/a.current_source.BASE/'activation-composition-map.json').read_text())['additions']})
-        historic=self.p/'historical';historic.mkdir()
+        from unittest.mock import patch
+        original=a.ROOT;current=a.current_source
+        historical={p:h for p,h in current.base_members(original).items() if p.startswith('src/main/')}
+        historic=self.p/('historical-recovered' if recovered else 'historical');historic.mkdir()
         frozen={r['member'].removeprefix('adapter/'):r for r in json.loads((original/'experiments/preserved/frozen-baseline/source-manifest.json').read_text())['records']}
         for path,h in historical.items():
-            src=original/path
-            if baseline[path]!=h:src=original/frozen[path]['path']
+            composition=original/current.BASE/'activation-composition'/path
+            src=composition if composition.is_file() else original/frozen[path]['path']
             dst=historic/path;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst)
             self.assertEqual(a.sha(dst),h)
-        recipe,_=a.CANDIDATE_RECIPES['boarding-opportunity'];dst=historic/recipe;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(original/recipe,dst)
+        for recipe,_ in a.CANDIDATE_RECIPES.values():
+            dst=historic/recipe;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(original/recipe,dst)
+        if recovered:
+            with patch.object(a,'ROOT',historic):
+                historical,overrides,_=a.candidate_source_plan('loaded-board-recovery',historical)
+            for path,raw in overrides.items(): (historic/path).write_bytes(raw)
+            self.assertEqual(current.production_map_digest(historical),a.CANDIDATE_BASE_MAPS['mobility-response'])
+        return historic,historical
+
+    def test_explicit_candidate_exact_source_plan_and_dual_stage(self):
+        from unittest.mock import patch
+        baseline=a.source_members();historic,historical=self.historical_fixture()
         with patch.object(a,'ROOT',historic):
             expected,overrides,identity=a.candidate_source_plan('boarding-opportunity',historical)
             self.assertEqual(len(expected),121)
@@ -695,17 +703,14 @@ raise SystemExit(9)
     def test_current_source_dual_stage_and_drift_guards(self):
         import shutil
         current=a.current_source; baseline,identity=current.verify_production(a.ROOT)
-        self.assertTrue(current.exact_recovery_revision(identity))
+        self.assertEqual(baseline,a.source_members())
         e=a.Execution('test');e.receipt['inputs']=baseline
         first=self.p/'ordinary';second=self.p/'diagnostic'
         for path,h in baseline.items():
             e.materialize_source(path,first/path);e.materialize_source(path,second/path)
             self.assertEqual(a.sha(first/path),h)
             self.assertEqual((first/path).read_bytes(),(second/path).read_bytes())
-        root=self.p/'identity';root.mkdir()
-        for name in [current.LEDGER,current.RECOVERY_RECIPE,*[current.BASE+n for n in current.BASE_HASHES]]:
-            dst=root/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(a.ROOT/name,dst)
-        shutil.copytree(a.ROOT/'src/main',root/'src/main')
+        root=self.identity_fixture()
         self.assertEqual(current.verify_production(root)[0],baseline)
         path=root/next(iter(json.loads((root/current.RECOVERY_RECIPE).read_text())['changes']));raw=path.read_bytes()
         path.write_bytes(raw+b'\n')
@@ -721,12 +726,149 @@ raise SystemExit(9)
         data['revisions'].append(dict(data['revisions'][0]));ledger.write_text(json.dumps(data))
         with self.assertRaisesRegex(RuntimeError,'Duplicate or invalid revision identity'):current.expected(root)
         data=json.loads(original);data['revisions'][0]['id']='different';ledger.write_text(json.dumps(data))
-        self.assertFalse(current.exact_recovery_revision(current.expected(root)[1]))
+        with self.assertRaisesRegex(RuntimeError,'Invalid revision recipe identity'):current.expected(root)
         ledger.write_bytes(original)
         base=root/current.BASE/'activation-source-map.json';original=base.read_bytes();base.write_bytes(original+b'\n')
         with self.assertRaisesRegex(RuntimeError,'Immutable activation map identity mismatch'):current.expected(root)
         base.write_bytes(original)
         self.assertEqual(current.verify_production(root)[0],baseline)
+
+    def identity_fixture(self):
+        """Disposable exact current inputs, never a new active product or native fixture."""
+        import shutil
+        current=a.current_source
+        root=self.p/'identity-workspace'; root.mkdir()
+        _,identity=current.verify_production(a.ROOT)
+        names=[current.LEDGER,*[current.BASE+n for n in current.BASE_HASHES],*[r['recipe'] for r in identity['revisions']]]
+        for name in names:
+            dst=root/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(a.ROOT/name,dst)
+        shutil.copytree(a.ROOT/'src',root/'src')
+        return root
+
+    def append_identity_recipe(self,root,spec,revision='identity-control'):
+        current=a.current_source;name=current.CANONICAL_RECIPE_PREFIX+revision+'.json'
+        path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(json.dumps(spec).encode())
+        ledger=root/current.LEDGER;data=json.loads(ledger.read_bytes())
+        data['revisions'].append({'id':revision,'recipe':name,'sha256':a.sha(path),'evidence':'.topics/identity-control.trace.md'})
+        ledger.write_bytes(json.dumps(data).encode())
+        return path
+
+    def test_canonical_identity_addition_replacement_and_consumers(self):
+        from unittest.mock import patch
+        from run_active_foundation import active_inputs
+        current=a.current_source; root=self.identity_fixture();before,old=current.verify_production(root)
+        entry='src/main/java/com/simblocktower/neoforge/SimBlockTower.java'
+        adapter='src/main/java/com/simblocktower/neoforge/IdentityControl.java'
+        resource='src/main/resources/assets/simblocktower/lang/zz_identity_control.json'
+        for name,raw in ((adapter,b'package com.simblocktower.neoforge; final class IdentityControl {}\n'),(resource,b'{}\n')):
+            path=root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
+        (root/entry).write_bytes((root/entry).read_bytes()+b'\n// identity control\n')
+        spec={'format':current.CANONICAL_FORMAT,'predecessor_production_sha256':current.production_map_digest(before),
+              'changes':{entry:{'before_sha256':before[entry],'after_sha256':a.sha(root/entry)}},
+              'additions':{p:a.sha(root/p) for p in (adapter,resource)}}
+        self.append_identity_recipe(root,spec)
+        expected,identity=current.verify_production(root)
+        self.assertEqual(len(expected),len(before)+2)
+        self.assertEqual({p for p in before if before[p]!=expected[p]},{entry})
+        self.assertEqual(set(expected)-set(before),{adapter,resource})
+        self.assertFalse(current.exact_recovery_revision(identity))
+        # The strict Foundation runner shares this exact manifest, not the frozen file count.
+        frozen=json.loads((a.ROOT/'experiments/preserved/frozen-baseline/source-manifest.json').read_text())['records']
+        _,_,prod,test,adapters,resources,checked=active_inputs(root,{r['member'] for r in frozen})
+        self.assertEqual(len(prod)+len(adapters)+len(resources),len(expected))
+        self.assertEqual(len(test),56);self.assertEqual(checked,identity)
+        # Both source staging and JAR membership receive the extended set; no actual native compilation.
+        with patch.object(a,'ROOT',root):
+            execution=a.Execution('test');execution.receipt['inputs']=expected
+            for name,digest in expected.items():
+                for side in ('ordinary','second-stage'):
+                    dst=root/side/name;execution.materialize_source(name,dst);self.assertEqual(a.sha(dst),digest)
+        with self.assertRaisesRegex(RuntimeError,'Candidate baseline differs'):
+            a.candidate_source_plan('mobility-response',expected)
+        # Class-file headers are synthetic and prove only the Python structural gate.
+        jar=root/'structural.jar';header=b'\xca\xfe\xba\xbe\x00\x00\x00E'
+        def make_jar(omit=None,extra=None):
+            with zipfile.ZipFile(jar,'w') as z:
+                z.writestr('META-INF/MANIFEST.MF',b'Manifest-Version: 1.0\n')
+                for name in expected:
+                    if name==omit:continue
+                    if name.startswith('src/main/java/'):
+                        z.writestr(name.removeprefix('src/main/java/').removesuffix('.java')+'.class',header)
+                    else:z.writestr(name.removeprefix('src/main/resources/'),(root/name).read_bytes())
+                if extra:z.writestr(extra,header)
+        make_jar();receipt=a.inspect_jar(jar,expected)
+        self.assertIn('com.simblocktower.neoforge.IdentityControl',receipt['classes'])
+        self.assertIn('assets/simblocktower/lang/zz_identity_control.json',receipt['resources'])
+        make_jar(omit=adapter)
+        with self.assertRaisesRegex(RuntimeError,'Jar classes differ'):a.inspect_jar(jar,expected)
+        make_jar(extra='com/simblocktower/neoforge/Undeclared.class')
+        with self.assertRaisesRegex(RuntimeError,'Jar classes differ'):a.inspect_jar(jar,expected)
+        make_jar(omit=resource)
+        with self.assertRaisesRegex(RuntimeError,'Unexpected non-class jar member'):a.inspect_jar(jar,expected)
+        # A subsequent revision can update a previously added file with exact predecessor bytes.
+        (root/resource).write_bytes(b'{"key":"value"}\n')
+        follow={'format':current.CANONICAL_FORMAT,'predecessor_production_sha256':current.production_map_digest(expected),
+                'changes':{resource:{'before_sha256':expected[resource],'after_sha256':a.sha(root/resource)}},'additions':{}}
+        self.append_identity_recipe(root,follow,'second-control');updated,_=current.verify_production(root)
+        self.assertEqual(updated[resource],a.sha(root/resource));self.assertEqual(set(updated),set(expected))
+        (root/resource).write_bytes(b'wrong')
+        with self.assertRaisesRegex(RuntimeError,'Production source hash mismatch'):current.verify_production(root)
+        (root/resource).unlink()
+        with self.assertRaisesRegex(RuntimeError,'Production membership mismatch'):current.verify_production(root)
+
+    def test_canonical_identity_rejects_bad_deltas(self):
+        import copy
+        current=a.current_source;root=self.identity_fixture();before,_=current.verify_production(root)
+        new='src/main/java/com/simblocktower/neoforge/IdentityControl.java'
+        good={'format':current.CANONICAL_FORMAT,'predecessor_production_sha256':current.production_map_digest(before),
+              'changes':{},'additions':{new:'a'*64}}
+        ledger=root/current.LEDGER; original=ledger.read_bytes()
+        def reject(spec,reason):
+            ledger.write_bytes(original);self.append_identity_recipe(root,spec)
+            with self.assertRaisesRegex(RuntimeError,reason):current.expected(root)
+        bad=copy.deepcopy(good);bad['predecessor_production_sha256']='b'*64;reject(bad,'predecessor production map differs')
+        bad=copy.deepcopy(good);bad['changes'][new]={'before_sha256':'b'*64,'after_sha256':'a'*64};reject(bad,'Overlapping')
+        bad=copy.deepcopy(good);bad['changes']={'src/main/java/com/simblocktower/neoforge/SimBlockTower.java':{'before_sha256':'b'*64,'after_sha256':'a'*64}};reject(bad,'predecessor/result mismatch')
+        bad=copy.deepcopy(good);bad['changes']={new:{'before_sha256':'b'*64,'after_sha256':'a'*64}};bad['additions']={};reject(bad,'outside supported existing')
+        bad=copy.deepcopy(good);bad['removals']=[new];reject(bad,'revision format')
+        for path in ('src/main/java/com/simblocktower/neoforge/../IdentityControl.java',
+                     'src/main/java/com/simblocktower/neoforge/simblocktower.java',
+                     'src/main/java/com/simblocktower/neoforge/CON.java',
+                     'src/main/java/com/simblocktower/transportprobe/Observer.java',
+                     'src/main/resources/META-INF/MANIFEST.MF','src/main/resources/undeclared.json',
+                     'src/main/resources/assets/simblocktower/wrong.class',
+                     'src/test/java/com/simblocktower/foundation/IdentityControl.java'):
+            bad=copy.deepcopy(good);bad['additions']={path:'a'*64};reject(bad,'Invalid canonical production addition')
+        bad=copy.deepcopy(good);bad['additions']={'src/main/java/com/simblocktower/foundation/LIFT/IdentityControl.java':'a'*64};reject(bad,'directory spelling conflict')
+        ledger.write_bytes(original);recipe=self.append_identity_recipe(root,good)
+        # Tiinex ordinary allocation uses .trace.md; schema review is external.
+        declared=json.loads(ledger.read_bytes())
+        for invalid in ('../outside.trace.md','.topics/../outside.trace.md','.topics/not-a-trace.md'):
+            data=copy.deepcopy(declared);data['revisions'][-1]['evidence']=invalid;ledger.write_text(json.dumps(data))
+            with self.assertRaisesRegex(RuntimeError,'Missing or unsafe canonical revision evidence reference'):current.expected(root)
+        ledger.write_text(json.dumps(declared))
+        # A declared file absent from disk does not qualify as a production member.
+        with self.assertRaisesRegex(RuntimeError,'Production membership mismatch'):current.verify_production(root)
+        # Duplicated JSON keys cannot silently overwrite a reviewed declaration.
+        raw=recipe.read_text();recipe.write_text(raw[:-1]+', "changes": {}}')
+        data=json.loads(ledger.read_bytes());data['revisions'][-1]['sha256']=a.sha(recipe);ledger.write_bytes(json.dumps(data).encode())
+        with self.assertRaisesRegex(RuntimeError,'Duplicate identity JSON key'):current.expected(root)
+        ledger.write_bytes(original);data=json.loads(original)
+        legacy=dict(data['revisions'][0]);legacy['id']='not-adopted';data['revisions'].append(legacy);ledger.write_bytes(json.dumps(data).encode())
+        with self.assertRaisesRegex(RuntimeError,'Invalid revision recipe identity'):current.expected(root)
+
+    def test_historical_candidate_cannot_follow_unrelated_source_change(self):
+        from unittest.mock import patch
+        historic,baseline=self.historical_fixture(recovered=True)
+        with patch.object(a,'ROOT',historic):
+            expected,_,_=a.candidate_source_plan('mobility-response',baseline)
+        self.assertEqual(set(expected),set(baseline))
+        changed=dict(baseline);changed['src/main/java/com/simblocktower/neoforge/SimBlockTower.java']='f'*64
+        with self.assertRaisesRegex(RuntimeError,'complete historical production map'):
+            a.candidate_source_plan('mobility-response',changed)
+        changed=dict(baseline);changed['src/main/resources/assets/simblocktower/lang/zz_identity_control.json']='f'*64
+        with self.assertRaisesRegex(RuntimeError,'complete historical production map'):
+            a.candidate_source_plan('mobility-response',changed)
 
     def test_candidate_bad_recipe_or_baseline_rejected(self):
         from unittest.mock import patch
@@ -766,10 +908,10 @@ raise SystemExit(9)
     def test_recovery_candidate_source_and_scope(self):
         from unittest.mock import patch
         baseline,active=a.current_source.verify_production(a.ROOT)
-        self.assertTrue(a.current_source.exact_recovery_revision(active))
+        historic,recovered=self.historical_fixture(recovered=True)
         spec=json.loads((a.ROOT/a.current_source.RECOVERY_RECIPE).read_text())['changes']
         self.assertEqual(len(spec),4)
-        self.assertTrue(all(baseline[k]==v['after_sha256'] for k,v in spec.items()))
+        self.assertTrue(all(recovered[k]==v['after_sha256'] for k,v in spec.items()))
         with self.assertRaisesRegex(RuntimeError,'Candidate baseline differs'):
             a.candidate_source_plan('loaded-board-recovery',baseline)
         module,identity=a.load_scenario('loaded-board-recovery')
@@ -784,12 +926,12 @@ raise SystemExit(9)
                 with self.assertRaisesRegex(RuntimeError,'Recovery profile requires exact qualified current revision'):
                     a.execute_fresh('test',scenario_id='loaded-board-recovery')
             clean.assert_not_called()
-        # The qualified current profile reaches cleanup only after its gate;
-        # stop deliberately at that boundary, never start Minecraft here.
+        # Actual current profile either reaches cleanup or rejects a later revision.
+        exact=a.current_source.exact_recovery_revision(active)
         with patch.object(a,'clean_output',side_effect=RuntimeError('test stop before cleanup')) as clean:
-            with self.assertRaisesRegex(RuntimeError,'test stop before cleanup'):
+            with self.assertRaisesRegex(RuntimeError,'test stop before cleanup' if exact else 'Recovery profile requires exact qualified current revision'):
                 a.execute_fresh('test',scenario_id='loaded-board-recovery')
-            clean.assert_called_once()
+            self.assertEqual(clean.call_count,1 if exact else 0)
 
     def test_grounded_capacity_evidence_must_be_real_later_ready(self):
         from native_scenarios import mobility_diagnostics as m
@@ -828,7 +970,9 @@ raise SystemExit(9)
         from unittest.mock import patch
         module,identity=a.load_scenario('mobility-playtest')
         self.assertEqual(module.plan_for(identity['id']),('seed','capacity-held','mobility-playtest'))
-        baseline=a.source_members();expected,overrides,recipe=a.candidate_source_plan('mobility-response',baseline)
+        historic,baseline=self.historical_fixture(recovered=True)
+        with patch.object(a,'ROOT',historic):
+            expected,overrides,recipe=a.candidate_source_plan('mobility-response',baseline)
         self.assertEqual(len(overrides),4);self.assertEqual(len(expected),len(baseline))
         self.assertEqual(recipe['id'],'mobility-response')
         with patch.object(a,'clean_output') as clean:

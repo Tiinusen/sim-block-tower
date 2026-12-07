@@ -1,0 +1,21 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "c80f0cd99d1030a68e1010fed6dd51e98d4429a8645fc6b9f56aa4ec8aa1e21e",
+  "changes": {
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+      "before_sha256": "2e53e988df408a4b0510efa38e9752c335a226a731b6d055b78b37bca96f5492",
+      "after_sha256": "8b7a759149c3601b740636217544a1622aca69acc8044a67f8016fcb311b5c3c"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/StationAccessProfile.java": {
+      "before_sha256": "0626bdd9c837129f61d8c92c91f067b5bd1e145bf20775c73dc8647b701a6702",
+      "after_sha256": "7a03bfb2ee81d9205e58bb00f51b3389c477c4054daab6756c4b89e249a4f75f"
+    },
+    "src/main/java/com/simblocktower/foundation/SimulationRoot.java": {
+      "before_sha256": "c9303737a7e5f8e2ca41d2f228b1619df5f050afd9b896e1dad6c860c9397c3e",
+      "after_sha256": "2f20a7ce9d9e1985c7c438b42497aade9e1f04637196f085678a54e43463bdbb"
+    }
+  },
+  "additions": {
+    "src/main/java/com/simblocktower/foundation/StationAccessCommissioning.java": "81d759ac22511b7ff2f708cfa98520c5bd3cfe1d8160c30d727b2f1711ccc93a"
+  }
+}

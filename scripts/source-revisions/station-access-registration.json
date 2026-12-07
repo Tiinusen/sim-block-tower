@@ -1,0 +1,13 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "b0f32b224d8648a54046d28a59d2f02f436bce5d6c35fadaa2338676e6200b6a",
+  "changes": {
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+      "before_sha256": "c963baa1f40bb83b54603b4d110a8dd0cf38dea5290fc0da6b2ebdfb76fbe398",
+      "after_sha256": "2e53e988df408a4b0510efa38e9752c335a226a731b6d055b78b37bca96f5492"
+    }
+  },
+  "additions": {
+    "src/main/java/com/simblocktower/foundation/lift/StationAccessProfile.java": "0626bdd9c837129f61d8c92c91f067b5bd1e145bf20775c73dc8647b701a6702"
+  }
+}

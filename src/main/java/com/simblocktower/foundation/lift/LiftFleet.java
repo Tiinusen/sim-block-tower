@@ -52,6 +52,91 @@ public final class LiftFleet {
     private final RouteNetwork network;
     private final CalendarTimeline calendar;
     private final Map<UUID,Service> services=new LinkedHashMap<>();
+    private final Map<UUID,Map<UUID,StationAccessProfile.Stop>> stationAccess=new HashMap<>();
+    private final Map<UUID,CabinGeometry.Palette> stationPalettes=new HashMap<>();
+    /** Commissioning owner supplies fresh server evidence; no default or replayed positive proof. */
+    @FunctionalInterface public interface StationCommissionPort {boolean commissioned(Service service,ShaftSpaceIndex.Layout layout,StationAccessProfile profile);}
+    private StationAccessProfile accessProfile(UUID id){
+        var s=requireService(id);var rows=stationAccess.get(id);
+        if(rows==null)return null;
+        if(rows.size()!=s.stations().size())throw new IllegalStateException("incomplete station access profile");
+        return new StationAccessProfile(id,stationPalettes.get(id),s.stations().stream().map(t->Objects.requireNonNull(rows.get(t.node()))).toList());
+    }
+    /** A configuration lookup only. Stale/disabled route references do not activate access. */
+    public Optional<StationAccessProfile> stationAccess(UUID id){
+        journal.requireHealthy();if(!services.containsKey(id))return Optional.empty();
+        var p=accessProfile(id);return p!=null&&currentAccessRoutes(p)&&currentAccessGeometry(p)?Optional.of(p):Optional.empty();
+    }
+    public List<StationAccessProfile> stationAccessProfiles(){
+        journal.requireHealthy();return stationAccess.keySet().stream().sorted().map(this::stationAccess).flatMap(Optional::stream).toList();
+    }
+    private boolean currentAccessRoutes(StationAccessProfile p){
+        return p.stops().stream().allMatch(t->network.current(t.entry()).filter(e->e.mode()==Mode.WALK&&e.to().equals(t.station())).isPresent()&&network.current(t.onward()).filter(e->e.mode()==Mode.WALK&&e.from().equals(t.station())).isPresent());
+    }
+    private boolean currentAccessGeometry(StationAccessProfile profile){
+        var s=requireService(profile.service());
+        for(var stop:profile.stops())for(var c:stop.walk())if(!layoutOwned.test(s,new ShaftSpaceIndex.Box(c.dimension(),c.x(),c.y(),c.z(),(long)c.x()+1,(long)c.y()+1,(long)c.z()+1))||space.shaftAt(c).isPresent())return false;
+        return true;
+    }
+    private void validateAccessStructure(StationAccessProfile p){
+        var s=requireService(p.service());var l=space.layout(s.id()).orElseThrow();
+        for(var t:p.stops()){
+            StationAccessProfile.validate(s,l,t,network.node(t.station()).orElseThrow().anchor());
+            validateAccessLeg(t.entry(),t.station(),true);validateAccessLeg(t.onward(),t.station(),false);
+        }
+    }
+    private void validateAccessLeg(Leg leg,UUID station,boolean inbound){
+        var e=network.edge(leg.edge()).orElseThrow();
+        if(e.mode()!=Mode.WALK||e.revision()<leg.revision()||!(inbound?e.to():e.from()).equals(station))throw new IllegalArgumentException("invalid access route reference");
+    }
+    private static boolean overlap(StationAccessProfile.Stop a,StationAccessProfile.Stop b){
+        return a.queue().stream().anyMatch(b.walk()::contains)||a.egress().stream().anyMatch(b.walk()::contains)||b.queue().stream().anyMatch(a.walk()::contains)||b.egress().stream().anyMatch(a.walk()::contains);
+    }
+    private void rejectPrivateAccessOverlap(StationAccessProfile p){
+        for(var id:stationAccess.keySet())if(!id.equals(p.service()))for(var a:p.stops())for(var b:accessProfile(id).stops())if(overlap(a,b))throw new IllegalArgumentException("station private access overlap");
+    }
+    /** Read-only proposed configuration gate. Never commits, retains a lease or grants physical proof. */
+    public void validateStationAccessProposal(StationAccessProfile profile){
+        journal.requireHealthy();var s=requireService(profile.service());
+        if(space.layout(s.id()).isEmpty())throw new IllegalArgumentException("no commissioned layout");
+        if(!profile.stops().stream().map(StationAccessProfile.Stop::station).toList().equals(s.stations().stream().map(Station::node).toList())||!currentAccessRoutes(profile))throw new IllegalArgumentException("station access stop/route identity");
+        validateAccessStructure(profile);if(!currentAccessGeometry(profile))throw new IllegalArgumentException("station cell not owned or inside shaft");rejectPrivateAccessOverlap(profile);
+        var previous=accessProfile(s.id());if(previous!=null){if(!previous.equals(profile))throw new IllegalArgumentException("station access immutable");return;}
+        requireDrainedStationAccess(s);
+    }
+    /** Full profile installed in one journal frame. Immutable; explicit future migration required to replace. */
+    public Transition<Boolean> planStationAccess(StationAccessProfile profile,StationCommissionPort proof){
+        journal.requirePlanning();validateStationAccessProposal(profile);var s=requireService(profile.service());
+        if(accessProfile(s.id())!=null)return Transition.done(false);
+        if(!proof.commissioned(s,space.layout(s.id()).orElseThrow(),profile))throw new IllegalArgumentException("station access not commissioned");
+        return Transition.of(true,profile.stops().stream().map(t->StationAccessProfile.encode(accessEventKind(profile,false),s.id(),profile.palette(),t)).toList());
+    }
+    private void requireDrainedStationAccess(Service s){
+        if(ticketCounts.containsKey(s.id())||!workFor(s.id()).isEmpty()||carIds(s.id()).isEmpty()||carIds(s.id()).stream().map(this::requireCar).anyMatch(c->c.phase()!=Phase.IDLE))throw new IllegalArgumentException("station access requires drained idle service");
+    }
+    private void installStationAccess(Event e){
+        var f=e.fields();var s=requireService(UUID.fromString(f.getFirst()));var l=space.layout(s.id()).orElseThrow();
+        var t=StationAccessProfile.decode(e,l.dimension());var palette=new CabinGeometry.Palette(f.get(2),f.get(3),f.get(4));
+        s.station(t.station());var previous=stationPalettes.putIfAbsent(s.id(),palette);
+        if(previous!=null&&!previous.equals(palette)||stationAccess.computeIfAbsent(s.id(),k->new HashMap<>()).putIfAbsent(t.station(),t)!=null)throw new IllegalStateException("duplicate or inconsistent station access");
+    }
+    // A profile frame cannot be a partial registration or be mixed with other commands.
+    // Uses already-installed owner state, safe during ordinary replay before journal.open completes.
+    private void validateStationAccessFrame(List<Event> events){
+        var rows=events.stream().filter(e->e.kind().equals("lift.station.access.v1")||e.kind().equals("lift.station.access.v2")).toList();if(rows.isEmpty())return;
+        var s=requireService(UUID.fromString(rows.getFirst().fields().getFirst()));
+        if(rows.size()!=events.size()||rows.size()!=s.stations().size()||stationAccess.containsKey(s.id())||space.layout(s.id()).isEmpty())throw new IllegalArgumentException("incomplete or duplicate station access frame");
+        requireDrainedStationAccess(s);
+        var first=rows.getFirst();var stops=new ArrayList<StationAccessProfile.Stop>();
+        for(int i=0;i<rows.size();i++){
+            var row=rows.get(i);var f=row.fields();var stop=StationAccessProfile.decode(row,space.layout(s.id()).orElseThrow().dimension());
+            if(!row.kind().equals(first.kind())||!f.getFirst().equals(s.id().toString())||!stop.station().equals(s.stations().get(i).node())||!f.subList(2,5).equals(first.fields().subList(2,5)))throw new IllegalArgumentException("station access frame identity");
+            stops.add(stop);
+        }
+        var f=first.fields();new StationAccessProfile(s.id(),new CabinGeometry.Palette(f.get(2),f.get(3),f.get(4)),stops);
+    }
+    private static String accessEventKind(StationAccessProfile p,boolean snapshot){return (snapshot?"snapshot.":"")+"lift.station.access."+(p.roomBound()?"v2":"v1");}
+    private Stream<Event> stationAccessSnapshot(){return stationAccess.keySet().stream().sorted().map(this::accessProfile).flatMap(p->p.stops().stream().map(t->StationAccessProfile.encode(accessEventKind(p,true),p.service(),p.palette(),t)));}
     private final Map<UUID,Car> cars=new HashMap<>();
     private final NavigableSet<UUID> activeCarIds=new TreeSet<>();
     private final Map<UUID,Integer> ticketCounts=new HashMap<>();
@@ -104,10 +189,10 @@ public final class LiftFleet {
         this.journal=journal;this.people=people;this.trips=trips;this.network=network;this.calendar=calendar;
         health=new LiftHealth(journal);
         journal.registerModule(new CheckpointModule("lift-fleet-v1",Map.ofEntries(
-                Map.entry("lift.service.v1",this::installService),Map.entry("lift.layout.v1",this::installLayout),Map.entry("lift.car.create.v1",this::installCar),Map.entry("lift.car.step.v1",this::applyCar),
+                Map.entry("lift.station.access.v1",this::installStationAccess),Map.entry("lift.station.access.v2",this::installStationAccess),Map.entry("lift.service.v1",this::installService),Map.entry("lift.layout.v1",this::installLayout),Map.entry("lift.car.create.v1",this::installCar),Map.entry("lift.car.step.v1",this::applyCar),
                 Map.entry("lift.ticket.queue.v1",this::installTicket),Map.entry("lift.ticket.state.v1",this::applyTicket),Map.entry("lift.ticket.exit.v1",this::removeTicket),Map.entry("lift.ticket.cancel.v1",this::removeTicket),Map.entry("lift.ticket.withdraw.v1",this::removeTicket),Map.entry("lift.player.exit.v1",this::removeTicket),Map.entry("lift.player.cancel.v1",this::removeTicket),Map.entry("lift.leg.cancel.v1",this::validateUnqueuedCancel),Map.entry("lift.work.grant.v1",this::installWork),Map.entry("lift.work.release.v1",this::releaseWork)),
-                Map.of("snapshot.lift.meta.v1",this::restoreMeta,"snapshot.lift.service.v1",this::installService,"snapshot.lift.layout.v1",this::installLayout,"snapshot.lift.car.v1",this::installCar,"snapshot.lift.ticket.v1",this::restoreTicket,"snapshot.lift.work.v1",this::restoreWork),this::snapshot));
-        journal.registerTransactionValidator(this::validateReleaseFrame);
+                Map.of("snapshot.lift.station.access.v1",this::installStationAccess,"snapshot.lift.station.access.v2",this::installStationAccess,"snapshot.lift.meta.v1",this::restoreMeta,"snapshot.lift.service.v1",this::installService,"snapshot.lift.layout.v1",this::installLayout,"snapshot.lift.car.v1",this::installCar,"snapshot.lift.ticket.v1",this::restoreTicket,"snapshot.lift.work.v1",this::restoreWork),this::snapshot));
+        journal.registerTransactionValidator(this::validateReleaseFrame);journal.registerTransactionValidator(this::validateStationAccessFrame);
         people.installCarrierGuard(id->{var t=tickets.get(id);return t!=null&&t.state()!=TicketState.WAITING;});
         people.installPlayerIdentityGuard(id->{var t=tickets.get(id);return t!=null&&t.player();});
     }
@@ -587,7 +672,7 @@ public final class LiftFleet {
         if(exit){var c=requireCar(t.car());if(c.phase()!=Phase.ALIGHT||!c.station().equals(t.to()))throw new IllegalStateException("wrong exit dock");}return t;
     }
     private void removeTicket(Event e){var t=validateRelease(e);queue.remove(requireService(t.service()),t);tickets.remove(t.person());removeDemand(t.service());}
-    public void validateRestored(){journal.requireHealthy();for(var s:services.values()){validateService(s);if(carIds(s.id()).isEmpty())throw new IllegalStateException("shaft without car");space.layout(s.id()).ifPresent(l->{if(!validLayout(s,l)||!layoutOwned.test(s,l.volume(s))||mixedLayoutTower(s,true))throw new IllegalStateException("invalid restored layout");});for(var id:carIds(s.id())){var c=requireCar(id);s.station(c.station());if(c.target()!=null)s.station(c.target());validateCustody(s,c);if(c.phase()==Phase.PARKING&&!validParkingDemand(c))throw new IllegalStateException("orphan parking demand");if(conflict(c).isPresent()||workConflict(c))throw new IllegalStateException("restored sweep conflict");}}for(var t:tickets.values())validateRestoredTicket(t);for(var p:workPermits.values())if(!workDisabled(p))throw new IllegalStateException("restored work not disabled");health.validateRestored(k->{var s=services.get(k.service());return s!=null&&(k.station()==null||s.stations().stream().anyMatch(x->x.node().equals(k.station())));});}
+    public void validateRestored(){journal.requireHealthy();stationAccess.keySet().stream().map(this::accessProfile).forEach(p->{validateAccessStructure(p);rejectPrivateAccessOverlap(p);});for(var s:services.values()){validateService(s);if(carIds(s.id()).isEmpty())throw new IllegalStateException("shaft without car");space.layout(s.id()).ifPresent(l->{if(!validLayout(s,l)||!layoutOwned.test(s,l.volume(s))||mixedLayoutTower(s,true))throw new IllegalStateException("invalid restored layout");});for(var id:carIds(s.id())){var c=requireCar(id);s.station(c.station());if(c.target()!=null)s.station(c.target());validateCustody(s,c);if(c.phase()==Phase.PARKING&&!validParkingDemand(c))throw new IllegalStateException("orphan parking demand");if(conflict(c).isPresent()||workConflict(c))throw new IllegalStateException("restored sweep conflict");}}for(var t:tickets.values())validateRestoredTicket(t);for(var p:workPermits.values())if(!workDisabled(p))throw new IllegalStateException("restored work not disabled");health.validateRestored(k->{var s=services.get(k.service());return s!=null&&(k.station()==null||s.stations().stream().anyMatch(x->x.node().equals(k.station())));});}
     private void validateRestoredTicket(Ticket t){
         if(!t.player()){currentTrip(t);return;}
         if(!people.externalPlayerIdentity(t.person()))throw new IllegalStateException("player identity conflict");
@@ -595,5 +680,5 @@ public final class LiftFleet {
     }
     private void validateCustody(Service s,Car c){var held=queue.custody(c.id());if(held.size()>s.capacity()||!held.isEmpty()&&(c.phase()==Phase.PARKING||c.phase()==Phase.DORMANT||c.phase()==Phase.RESTORING))throw new IllegalStateException("over capacity");for(var t:held){if(t.state()==TicketState.OFFERED&&(c.phase()!=Phase.BOARD||!t.from().equals(c.station())))throw new IllegalStateException("orphan offer");if(s.direction(t.from(),t.to())!=c.direction())throw new IllegalStateException("wrong rider direction");if(space.layout(s.id()).isPresent()&&otherCars(c).stream().anyMatch(o->claims(o,t.to())))throw new IllegalStateException("duplicate destination promise");}}
     private void restoreMeta(Event e){order=Long.parseLong(e.fields().getFirst());workSerial=e.fields().size()>1?Long.parseLong(e.fields().get(1)):0;if(order<0||workSerial<0)throw new IllegalStateException("negative watermark");}
-    private Stream<Event> snapshot(){return Stream.of(Stream.of(Event.of("snapshot.lift.meta.v1",order,workSerial)),services.values().stream().map(s->serviceEvent("snapshot.lift.service.v1",s)),space.snapshot(),cars.values().stream().map(c->carEvent("snapshot.lift.car.v1",c)),tickets.values().stream().map(t->ticketEvent("snapshot.lift.ticket.v1",t)),workPermits.values().stream().map(p->workEvent("snapshot.lift.work.v1",p))).flatMap(x->x);}
+    private Stream<Event> snapshot(){return Stream.of(Stream.of(Event.of("snapshot.lift.meta.v1",order,workSerial)),services.values().stream().map(s->serviceEvent("snapshot.lift.service.v1",s)),space.snapshot(),stationAccessSnapshot(),cars.values().stream().map(c->carEvent("snapshot.lift.car.v1",c)),tickets.values().stream().map(t->ticketEvent("snapshot.lift.ticket.v1",t)),workPermits.values().stream().map(p->workEvent("snapshot.lift.work.v1",p))).flatMap(x->x);}
 }

@@ -1,0 +1,26 @@
+PASS no profile no attachment
+PASS legacy unbound registration refused by canonical coordinator
+PASS commissioned but unreviewed rooms not station authority
+PASS observed unmanaged support cannot commission station
+PASS wrong room generation refused
+PASS wrong room digest refused
+PASS wrong room identity refused
+PASS reviewed route cannot cross reserved queue
+PASS block data is not loaded physical readback
+PASS unloaded support refused
+PASS changed support refused without repair
+PASS explicit v2 complete room-bound frame
+PASS partial v2 frame rejected
+PASS mixed v1 and v2 frame rejected
+PASS room-bound station registered through actual owners
+PASS exact current reviewed room profiles resolve
+PASS registration never reconciles cabin or writes world
+PASS v2 exact journal replay
+PASS replay creates no physical authority
+PASS v2 exact checkpoint replay
+PASS checkpoint no current loaded proof
+PASS fresh current profile read after checkpoint
+PASS suspension blocks attachment not durable lift service
+PASS same digest later generation cannot silently replace bound room
+PASS route revision blocks attachment but keeps service
+STATION_ROOM_COMMISSIONING_CHECKS=25

@@ -1,0 +1,1691 @@
+{
+  "boundary": "Active source Foundation JVM only; native adapter source membership only, native compile NOT_RUN",
+  "active_source_identity": {
+    "ledger": "scripts/active-source-revisions.json",
+    "ledger_sha256": "26cdef9cc45514e26060834f8302d1565b26f29b9991605a062150210ccd7448",
+    "revisions": [
+      {
+        "id": "loaded-board-recovery",
+        "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+        "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+        "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+      },
+      {
+        "id": "station-access-registration",
+        "recipe": "scripts/source-revisions/station-access-registration.json",
+        "sha256": "cd29836ff9537627e5ce4db3379d88ac668b562b2f696a6c365ffc0e4f02bd1a",
+        "evidence": ".topics/work/tasks/transport-stability/003-5-station-access-registration-and-replay.trace.md"
+      }
+    ]
+  },
+  "runtime": {
+    "command": [
+      "java",
+      "-version"
+    ],
+    "exit": 0,
+    "out": "",
+    "err": "openjdk version \"21.0.12.1\" 2026-08-18\nOpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)\n"
+  },
+  "javac": {
+    "command": [
+      "javac",
+      "-version"
+    ],
+    "exit": 0,
+    "out": "javac 21.0.12.1\n",
+    "err": ""
+  },
+  "inputs": [
+    {
+      "path": "src/main/java/com/simblocktower/foundation/HeadlessSave.java",
+      "sha256": "3b29c89a180a9b76fbb87afd95a8441081bfc321ee5bd094e450d7371393704c"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/ShaftWorkCoordination.java",
+      "sha256": "0f3366ffee45adf75f776f1fa520075506dd608177a32e4651a63eddc6932c6e"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/SimulationDriver.java",
+      "sha256": "f442a5325effe8514117d0ddcc960311ba8f4c973df3e7222681a873843b464d"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/SimulationManifest.java",
+      "sha256": "81a33d7a3f134776c62e24b03010b7e15aa9219d98b4bf8a816cddf03b5dbdff"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/SimulationRoot.java",
+      "sha256": "c9303737a7e5f8e2ca41d2f228b1619df5f050afd9b896e1dad6c860c9397c3e"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/WorkRound.java",
+      "sha256": "d401b6dbc565475a1b70fa830a183c98f8ddd7de9ee22e16033bab8a6935d292"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/application/EffectInbox.java",
+      "sha256": "284cafc8135425b43dd9a0049852aca572fcf419555823bdc7fc430c27e9ab25"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/application/EffectOutbox.java",
+      "sha256": "c15eabb42fbad46843cf1f8e6db3fd60e2e375aab17698e1b941ee5828b4150f"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/ArrivalSources.java",
+      "sha256": "149dbe7e69c750864c8ad889395bcf140cd75cfb0421c1126c7df40beacc7f31"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/CashCodec.java",
+      "sha256": "605b6fdf250b24d7f222b65e7036d966e5b4a1ce962bd6a5fe227705bf44aca4"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/CashTypes.java",
+      "sha256": "2f953bc894a603c3cc368c0d906a0a3bc5248fba904826add7e637371f3fca29"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/CondoBook.java",
+      "sha256": "bbcb3263c6ba4fa46f539e01831d0053247f6e349921105130ea3ddd8cbc5552"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/HotelBook.java",
+      "sha256": "04a3313fb98db7c5e280fd1a4ad7e60a7fff6ddf47cb16f5b4c04c6a39d0344f"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/HotelVip.java",
+      "sha256": "92d1c6d6ef57742df2cadd6c962f534d1566438a87427f3cacfcc7e3ef8018a0"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/ManagerCash.java",
+      "sha256": "0d171fe6a7d2b7c907c04e04f2a913898e494098fdf70d31403ff66e76a26166"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/OfficeBook.java",
+      "sha256": "aa2896223392e76e9be9d955a8348ce9e6b2d7e0ff41e0eb122b26f420aded17"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/OfficeCollector.java",
+      "sha256": "f472ed9196f2cd4cf32b4d4bcc3671fb8b3cf59b495d70aa626705b6e67d707d"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/ReceptionBook.java",
+      "sha256": "f4fa7ad883741a63a5289f64d5899aaeee15e3b6c49f6e57577ea95d898445a7"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/RoomCommissioning.java",
+      "sha256": "9ade695fb515dc2515af203351b62f5d63151887727b4dff508be643df965e28"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/RoomInputBook.java",
+      "sha256": "3c07f1044634e687daaea45a865dc9f8c70f49a0a3e2d02602d3e27cc2ada9df"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/RoomInputInbox.java",
+      "sha256": "1e44e99fd13cdedb7b93d56bf6148343209fa603837326cc50d7ca54f60b872f"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/RoomProfileBindings.java",
+      "sha256": "746e46ed4362ac89192d0c08036092b1a3696dafdfebb738b3c92a83f38094e3"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/RoomProfileDigest.java",
+      "sha256": "8313ecce78a627eac57cd33f4ed194f0c75437dd86e6d21d48da34f6757dc901"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/RoomProfileRecipe.java",
+      "sha256": "e64114459577c4aaa61b881a6ebe077e7930c3df9afa052ec723d3444f503041"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/RoomVolumeReadback.java",
+      "sha256": "12e76c0daa2f6ab3fa6529d2e900fe602539cd17c2a4b37438499f9da2591a1b"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/ServiceBook.java",
+      "sha256": "74349a3b31e6283df5f33f122f3c1508bd78c2241bea2fff15b9fab13e6e2af5"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/ServiceDemand.java",
+      "sha256": "2d65bebbe75d2520843973d997772554c5012c69384ff433abb242e851745435"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/ServiceVisits.java",
+      "sha256": "d381c1ba2d3eee85d75c8ed00a6ae5630ca5830b16dc9d47603c776aebbf5720"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/TreasuryAccess.java",
+      "sha256": "69e0577bce2b039b7837d3c3e7aecbbb1ca9fec256ef846029b046b4e95bab79"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/business/WasteBook.java",
+      "sha256": "05d10ce3c383f6d122b3d1271fc6cab46c1057c8ebe249e030369bdd292ce6a7"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/calendar/CalendarTimeline.java",
+      "sha256": "94e03efe43f96d7d44baa320dbad55a355e72e3030a9869c80db4dcedd9c5459"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/calendar/GameCalendar.java",
+      "sha256": "6ab265f791a3584a6bea017eb4140679296bb47abe1fbc01bd10a7e3b8f8325f"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/BuildAssignments.java",
+      "sha256": "b233be4c11522e3bc5e04c37e625f1bbfc14a9c02b738d93451b2c01a3ef3683"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/BuildExecutor.java",
+      "sha256": "2bd2404c1d3705d4a787ebccef12312125c72bf5fe82f6b302edc310a0110d48"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/BuildPayments.java",
+      "sha256": "8a717d994e638378d7edf247d82fa8ce5f63fa751296abb03405bc5b127f60b2"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java",
+      "sha256": "8a02c3c75c4c7464c58d2fc6602aa7ecca3c0f3cac0dacb68c405f82403faaab"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/CellWorkDriver.java",
+      "sha256": "8e1eedb09ee900c41e286c74fb910e737dcccbec48c43e616f9dd30054c7f19d"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/CrewDispatch.java",
+      "sha256": "e9557a2118c3ef6118c3a38d2f0560ad503fff8ad38cbd0969bea6ee61176b5d"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/CrewOrders.java",
+      "sha256": "47bd86f64a67546f1a4cc37c11470033a27d0150f17ee601a81120beab200197"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/CrewWork.java",
+      "sha256": "b7525b2bd675a61f1f4b075c0b89e39ac30234778be7a89403d2825f4fbb265f"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/LandPreparation.java",
+      "sha256": "578d0981305e03c3c1770d4ed0e2daa81df197f5a70059988d55d03e9195555e"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/LogicalBuildBook.java",
+      "sha256": "c5fd2ec5bc4b6d495c004c4cc366910a5c2c75c5d7e549a138ec403e1f89a431"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/PreparationBandDelta.java",
+      "sha256": "62ecf149ca252c6ceab722d81269c3e9776c950f71169dbf58a62c2690857a78"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/ScaffoldLifecycle.java",
+      "sha256": "036311b2b649af61698f9ecf0c459094ee4f278ecd0f3b4d6e0f9422e5c72365"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/ScaffoldSupportRegistry.java",
+      "sha256": "869998c40b0f0c4dc9580d03e95d3f3e7b5b0893681220f7d09e14fa61687a6c"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/construction/WorksiteBook.java",
+      "sha256": "cf861f1a0cbde6e5054a47d7a4946d8b9516ea6e5c22370d8ec865059bb396e2"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/core/Ids.java",
+      "sha256": "7237315f847a387f1244a0fc902770263547676030247055a11c5d443bf74cd0"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/economy/HousingLedger.java",
+      "sha256": "e8346cc35433c43d1de0e3d544f0807c40ac4ab3462843f454eb23ecde15e4ab"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/economy/MaintenanceBudget.java",
+      "sha256": "de151602d2a21e662ca1ff5d7f764ebe9b7ff750c01d0c02de08624ffc0a5468"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/economy/TreasuryRecord.java",
+      "sha256": "8318a496050a218ac8ba30752067cdd651ce45bad4a8120550c788d1ddf11532"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/journal/AsyncCommandLane.java",
+      "sha256": "fa69518276f6ec6ba6e65520c0a9961b575b889913af22829433034f52d0f7d3"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/journal/CheckpointModule.java",
+      "sha256": "319f3593a2c160c7469cb4677ff700cc9d596b42eb8cd80218b04ad1372faa15"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/journal/Event.java",
+      "sha256": "b373c185d8bb00b7c299d7f0fa6ca54291bbca99e5a9870474bc5fca48b1cbf8"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/journal/FileJournal.java",
+      "sha256": "1b32c95a5d99eea9ab3c644f76b7c61c28841a0c7d6aba5309220c13f6cabe82"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/journal/JournalEngine.java",
+      "sha256": "a14e0d83c7c8cce2f3ca470973d63d8ea1c0fc8411657e1f8b9d614b469f672c"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/journal/JournalStore.java",
+      "sha256": "f4de1dab466c4d3fc385a616f94f49fc11e1694b863ed0f3c78f435b1feacea1"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/journal/SaveIdentity.java",
+      "sha256": "32abc15917599dbdbb298888546940093f7efd5064cc22c53b018e6bb96d8f03"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/journal/Transition.java",
+      "sha256": "1877b52bc17591f44128ffa8805bfcf586378e86b655543401e773ace69b76f4"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/lift/CabinGeometry.java",
+      "sha256": "ecf3e6ef5d359247cd573fbe5c988c660de2f6edc64773dc7711ffcff3d0cffb"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/lift/DirectionalStopPlanner.java",
+      "sha256": "b838110b611f26ab1b7e380810ecec5407dad22d2add4f3dfb060f2aebda1098"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/lift/LiftCodec.java",
+      "sha256": "8d55b7e2d72d63e7c30570e096823003f77359dd16bb0785ec9b97f7202f13e0"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java",
+      "sha256": "2e53e988df408a4b0510efa38e9752c335a226a731b6d055b78b37bca96f5492"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/lift/LiftHealth.java",
+      "sha256": "fabf904196c36b4e06344fbfd472342cd3b9eca8c31525ceb4da2fc1c4c1c959"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/lift/LiftQueueIndex.java",
+      "sha256": "3fe6680b1a76bb7444b51aa2dba38cf2c1ed8095782fb365adbedf04aee57afe"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java",
+      "sha256": "a901fca0e309d527957a8aa8781d26960db8d1f77bb0a9387d08c3c5130f8480"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/lift/LiftTypes.java",
+      "sha256": "413fc8dedb90b5ceb7dad00e86515f853c454f6088f073c1d5dbb55745a9d7f1"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/lift/ShaftSpaceIndex.java",
+      "sha256": "bfc34a48d713bb4c5ebf7168969a95085dda49b3a2e46956683f979edd266f70"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/lift/StationAccessProfile.java",
+      "sha256": "0626bdd9c837129f61d8c92c91f067b5bd1e145bf20775c73dc8647b701a6702"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/lift/StationDoor.java",
+      "sha256": "33d11d5cfae1439fa398a41ecd402fa98bf83479c718c23f1d449ba7015ad5a7"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/maintenance/RepairBook.java",
+      "sha256": "f3b1c9caac9d2f6c0f726b5c2ebaf34282535754128758f5842dd2d0aebd6f2d"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/navigation/RouteNetwork.java",
+      "sha256": "beff8825e78c642ca00145719d9ca8512ce064d51fe748ca231d7c4c12624378"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/navigation/RoutePlanner.java",
+      "sha256": "543900cdef93578be4b4a4d8c03ea07c0d5da6f34ce8848b63be46a8ae82d29b"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/person/ApplicantArrivals.java",
+      "sha256": "45b321d09e946c932023e8a928a5eba308541776c571c8003a460a2cd79eca6b"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/person/PersonRegistry.java",
+      "sha256": "2109328a26b2871bc9a96a59d2c8f65b8af2beca0c355977d050cb12bb70834c"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/person/PopulationLifecycle.java",
+      "sha256": "db355b4d7aa239699badb8dd64df8820b3654c6d4cd38c19340481ed468eee0f"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/person/ScheduleBook.java",
+      "sha256": "786f074a0326d56fad962c48898d81f06ea60d699d1135d9f79e3d53a33aed7f"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/person/TripCoordinator.java",
+      "sha256": "fe4753b413e2332672c575a4fba0390c17c240fc043bb878c70a602680f09e6d"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/progression/ProgressionBook.java",
+      "sha256": "75c35ba1d8c73e2b2ab6bfd0cd694bfe2661f7a022583bad405aba2a2964ff30"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/resources/ResourceCoordinator.java",
+      "sha256": "577a087f5e561ba4becf2380f0b3c02f28572fe08cbf4d6717c7d2491e0d107d"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/scheduler/DurableScheduler.java",
+      "sha256": "93f1a99d29ed6602a85903d004fc93f4dce1c94c21d52b588306bd1368004006"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/scheduler/OccurrenceRegistry.java",
+      "sha256": "4ac07bcdb80aaf6250a6d52200df7aa19152d78e51abe41a02aa8916f7e1cb7a"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/security/HazardBook.java",
+      "sha256": "27423ceedb76f9f7be21a1e3e37c166f011bea45c8ff9dee856cfed43947e24a"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/security/SearchPassBook.java",
+      "sha256": "4a35370bbaeb7b065d88d530729da56ef7cb25b0b7a082e96447c7371396a8fe"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/security/SecurityIncidents.java",
+      "sha256": "b680d6aa8bc20351f27282cbf10b1ef3b950a95635ed6928ff38727633c7f5b3"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/tower/EstateIndex.java",
+      "sha256": "5e1de186abd766b4a905dc5ce0938b061d95b23d929acc584a05777655311ecc"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/tower/FloorRegistry.java",
+      "sha256": "a9cb9cf18fbe285ffded4048e40e69d2afdc3706a9fdb23967a8238e0e3a7cbc"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/tower/LandPurchases.java",
+      "sha256": "ef2862c4454a6a5612d331d90926fa66c43ddf29138bc9397bd1e954543d1677"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/tower/TowerGeometry.java",
+      "sha256": "1e8757dc7f461bf609eaf7cc11ad84ba17b92ae510f4a71994f179e04b02d24e"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/tower/TowerRegistry.java",
+      "sha256": "0401538f1e4da9663188e3b9caff145ea226302faefc7317ab04e831f9a5f2d6"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/world/CellGroup.java",
+      "sha256": "c997c5d8e24698b750f984a067409fd4d0e3e04757915e038947b1c73ada183a"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/world/CellInputWatch.java",
+      "sha256": "e9e0b0edd9a060bdb4b325f685221c82301c4233b75659f3d11229bb89a35210"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/world/ChunkObservationGate.java",
+      "sha256": "0951da71f5d4f771cf84a87f5a02329ee2ea80922c51d5ff07256dbe4ad3d65a"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/world/MutationIntent.java",
+      "sha256": "804d506da541baf0ab14dd0a95cb4bf0ccc32ada6234a381ae4abf94e7ad1534"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/world/WorldCellsPort.java",
+      "sha256": "e17b87cee70bd5f0bf2d0918cecd625f04db219c599aba8d7582d28d999e6998"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java",
+      "sha256": "8fd39a8f3eaf8e806893fdacd0f54ee0ecaacdf61f9a13d3761c7bce291a4011"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/ApplicantArrivalSuite.java",
+      "sha256": "6622221d3fa6a4156e86d5ceec90061577ad56e2e377bbd332e2cef5a0a22da0"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/ArchitectureGate.java",
+      "sha256": "5cf66049c1fa94952d72f5398dfe6d54429ce9149f3595b7ed4a7e43fcdd14be"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/ArrivalSourceSuite.java",
+      "sha256": "7404a1cdd6227cadf9342ae18b457f7c04a0989c14fbb54631d06aa914cba812"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/AsyncFoundationSuite.java",
+      "sha256": "ace021d60d813ae2c3866c13b7edd16a046bb8a5094ccbb034a4a93e11f38469"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/AutonomousCrewSuite.java",
+      "sha256": "85f72027fc752cf63e5676c9928a7eb6a4127764e2f13e4299ee3fc8a9d42808"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/AutonomousOfficeSuite.java",
+      "sha256": "c4b4c6fa92e41088d92f596796da73da43c7d7a829c76271419e3c3306ccf937"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/BuildPaymentSuite.java",
+      "sha256": "c8b4fbc3a7a5801ea717e296b02bb13d52dba0defeb356aab2a32122fe539988"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/BusinessEconomySuite.java",
+      "sha256": "d52c7f5e991067b90c9d2a1169afd4000c352f255d015f6a736eac0ae36db8df"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/CalendarTimelineSuite.java",
+      "sha256": "e7f56af753cbab07fa8556b5fd1d9afa4ea8e03e56ed6161ceb87040f0fb1c0c"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/CheckpointRetentionSuite.java",
+      "sha256": "a229c5d75e664cb6fe4b0972a099c42e0d464384a0f7045f3a8101249556c41d"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/CommissioningBoundaryDiagnostic.java",
+      "sha256": "59fb02129c2c6a6dba48a8a87ee34a288e810d1a90637d72483d1dc94f222825"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/CommissioningSuite.java",
+      "sha256": "d5f3a956d538a4a01c25154659b5225f6ec1377be0438e5a69bea00f7f806f4e"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/CondoSuite.java",
+      "sha256": "8020a3a9eac4630008764e588f71fd332379b00e79a5eac5bbe62dcbe2e5bd1e"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/ConstructionRecoverySuite.java",
+      "sha256": "89af2a980dc661ed1e2c9f05e71e57c80b88456b9f5030d587e8aa31f610b376"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/ConstructionSuite.java",
+      "sha256": "e6b1a108b5d5b842afbf62e134171006c809398858f27834624cfc25326ea4d1"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/CrewOrderSuite.java",
+      "sha256": "94088ae050b3344f22f2bc087b0c115d77902c4f556dee2b4039b86b9cc122ea"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/DebtRegressionSuite.java",
+      "sha256": "6212aed7392b8cbcc3deaf6172a4c15b793095b451e9bc526950e137dd26b5d7"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/DriverRecoverySuite.java",
+      "sha256": "2af6142752550b7ae66b5a0933e83e1b0cc513579c6788ddac478d36b3ec1b9e"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/FoundationStressSuite.java",
+      "sha256": "deba4621317b952cd90d66a9c3eb3fa66715a609093f4dd096dffcd42090f556"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/FoundationSuite.java",
+      "sha256": "d5b4a2ad470a9db7cc04cbd1a6b12777d8d6649bfdb609c9aed9b4b3b8e53840"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/HazardSuite.java",
+      "sha256": "9781907f59aea48a3179ff607a6a9361d59fdc74c3445d9553e3aacbb7024e9b"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/HeadlessIntegrationSuite.java",
+      "sha256": "116412ec3313e4e38629a324927d923fff6ba9a772928aa42d301c3ef9de0f9b"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/HeadlessSaveSuite.java",
+      "sha256": "0b0bce69d91a3fde870ef2becfd6daecd8e6a2ad101731508543939dcbdf3b12"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/HeadlessScaleSuite.java",
+      "sha256": "58e2a7a03d59fd79a5a8cd758a9131f5028c638223a6597c29336f693d7cd236"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/HotelDemandSuite.java",
+      "sha256": "b51f4c10eae88fade230f2617a456873b2334ce82a5bfbbe6306a89d30b51cca"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/HotelSuite.java",
+      "sha256": "34882859026c77b2a8e9e54d82a2a5f4c7d0bf3680634b49ada6ef1cf236ade8"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/HotelVipSuite.java",
+      "sha256": "354f4f95d80240cf0cf0cd312161ce9406a41fb7176c5c48e07938815994b96f"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/HousingDriverSuite.java",
+      "sha256": "73799ff1c3297c4ec9c27f111b5416ac94b6a6e15e216dc807a6211b1045364e"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/IncidentDriverSuite.java",
+      "sha256": "a3d0b1064f10b2135f1840d2fa329a75002a9c3acb1197b859fffbc7e602fe66"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/LandEconomySuite.java",
+      "sha256": "a587697f2351892c521b8f27e6a54aa9cbf09cb76959993a1c4f4ab74ee28e28"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/LiftAutomationSuite.java",
+      "sha256": "f1a0a908684b71ddb97d57b6ceab7977c631c687282a4ad59364b7b0ef22a6ed"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/LiftFleetSuite.java",
+      "sha256": "49c64598ed064dae24f5c860e8eb783bd092eb6896b88b2c0df03f822a3c45cc"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/LogicalBuildSuite.java",
+      "sha256": "49d71ef237d9bafa16acdced09a900476ab25d473546329adf6fa21666695ec7"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/MaintenanceSecuritySuite.java",
+      "sha256": "7ffb79cc348d60ee827910a047c1180e161647b47d82efce68ce10a5d2573667"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/OfficeLifecycleSuite.java",
+      "sha256": "f0246c7a9702be347b40b6dc9d605fedc88f15d14c3c56af065f584d87d88803"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/OfficeProbeLayout.java",
+      "sha256": "6a8f1a0bee5b09de025ecb4d216c3fd02d13d3d2afe30aca9ed35b3a8c97bf21"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/PersonTravelSuite.java",
+      "sha256": "b44f972306f93000011fc6517280dbb1c7d98f9638d6b1fb427b715002b1f19e"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/ProgressionDriverSuite.java",
+      "sha256": "c7376c647593dbc6a6e0bd11e713f581493129360db1742a3afe4b7e53613c00"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/ProgressionSuite.java",
+      "sha256": "58314f70775fe06c0a5ffb691a14ac0cd2ee26f8df3b8513b00b4a50fdd57382"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/QuoteRetentionSuite.java",
+      "sha256": "30803981bafc4dff982f675526fa0caaf2b79a831ab1599b9d896af4001bf7a8"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/ReceptionBootstrapSuite.java",
+      "sha256": "c6b1f2531d6194e7f656c9b1d1c6f53a0958273556c1bb64cf26f2fc61e992c2"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/RoomInputSuite.java",
+      "sha256": "dde3981fbb9065cfebd22ae5971f36219065dd36eb23ee5bafbcb4f4f426437c"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/RoomProfileBindingSuite.java",
+      "sha256": "8ea004aebe7b66389a78326008fd17e58b70358724d4ce12e6be5e4b9f5d7273"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/RoomProfileLifecycleSuite.java",
+      "sha256": "bacaee6f94173bd10955e3fa883f6268bc721cee4165341a3e67c81697c2c41c"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/RoomVolumeSuite.java",
+      "sha256": "ce0da2d0975462999fdef1d47f082f5e78c19b91f16a47cca2858fa6b073b305"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/RuntimePostSuite.java",
+      "sha256": "f1e8be42ff1a8ebf11defe9eb1dfad93f51bf7775c1928ec2aa0a7ca36247730"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/ScheduledServiceSuite.java",
+      "sha256": "811570941f44ed3b2009126021791d9cced08143c291f8735eb6cc7afe978129"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/SearchRecoverySuite.java",
+      "sha256": "24ebcde3a0ed989d9ffc9411cead0c7b022c9048a4ca774ce86426039804905e"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/ServiceDemandSuite.java",
+      "sha256": "ca46899f4ee01a9dfd454349353c0dc0d2324a2cf946ebb84158154d1d77d366"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/ServiceVisitSuite.java",
+      "sha256": "58b7403b7beb50e49ddfd9515de06711bfae2a0690135811c5bb185622c1d313"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/SharedShaftSuite.java",
+      "sha256": "6948fbcf69485df18e68efee9506811ee36afbfb1764999b822470bc72ab6053"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/SourceMetrics.java",
+      "sha256": "a377dbb1af08fa97cd4b50737275d035df0ae27d5379a09215eae7c5c0f0de92"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/TowerRegistrySuite.java",
+      "sha256": "63fb18bf11473721fa7305cecf7c68c402661a1b0d52da27f83e2b0622f2b02e"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/TransportRecoverySuite.java",
+      "sha256": "b29215baf98192d4a8d5fab8112b5e268ad57170a2cb0a1c5b7a125b1002b8f5"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/WasteSuite.java",
+      "sha256": "1070b0860c79dbb18947c03759b3d61b5558261c7324fdaa5c9be43681274888"
+    },
+    {
+      "path": "src/test/java/com/simblocktower/foundation/WorksiteSuite.java",
+      "sha256": "83b4055add4fe62c0bcdf01f9d7a96af2df62d6d882cf9efdf15fb8834831f84"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java",
+      "sha256": "38bff41350de2024f4bad24f83376c43f3e8b05971f6136470d75312dc3f22e2"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/NativeCabinReadback.java",
+      "sha256": "02c4759361b4f1e9ceb7f168e6f88fc533a66e7a14f7c266c3579cf3907160ae"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java",
+      "sha256": "ae13ba4cb5ed0beaa860b3a79402b09855b028750efb629b422bc8a29b11b922"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/NativeMovementController.java",
+      "sha256": "9163df8c43d7063f20c2ac52c2e48f5292658175ebf39bfabae2a37efc28328e"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/NativeOfficeKeyCustody.java",
+      "sha256": "70b5195dfd83543955c2e0a7c52a4839f5a45f1a1177bc8c9e15ccd0c06f1942"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java",
+      "sha256": "af44f5bbe71f4cf9aa3d081dcabf762e2d2521cad59a6be8a51aef3b7ff8ee04"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/NativeScaffoldAccess.java",
+      "sha256": "95893395c9cb0237634a4d3a583c10137015f78b3bdf78d8da12b23aa40dbe79"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/NativeScaffoldBlock.java",
+      "sha256": "a4b9d067e9b4fc849cd23a292632cfc332303ab8d6bac01f1029741525afae92"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/NativeShaftWorkAccess.java",
+      "sha256": "affa5336ec31adb6757a7b4226cad76ae96cb011612825f42a12cb9fa5f04f0a"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/NativeStationPresence.java",
+      "sha256": "51e7f953b3af6a9d193e854936751ab27693ae8a48adf79e9ccd6a0a061bcca9"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java",
+      "sha256": "4a461123105b8228e985b054726119cde1158f3f7d8c3ef8fc97acd8af8e2c87"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java",
+      "sha256": "c55e9daf276385f6ed9dc51c6ddebd1f6601227405816dba62ee2b683956d5ce"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/PlayerCarrierNetwork.java",
+      "sha256": "5c28faac5707308f3a8c9f5d944ac3aa3a75cfa5e760a44193a2f9276ecf7fb3"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/RoomBoundaryWitness.java",
+      "sha256": "2c093e62f7834c232ebb6cedd3a1cc4686d3ae72fa390e9db25aed8f281a7617"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/RoomInputProducer.java",
+      "sha256": "2de2be7b0b167a435242c79ea6b82c9898aceb125aef652d28fa64c31d451530"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/RoomMaterializationBarrier.java",
+      "sha256": "26e57440205cb4b6925e9ad9641ef9a52164d6d3ba257ff3b6cde2390e094905"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java",
+      "sha256": "0c4a7b66b78782e31d9c56c313c59f53661e8a4ae887d6aff1ff162c7ad29ed9"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/SimBlockTower.java",
+      "sha256": "217589abd19c0960a97a43abdb4ba523fe45aabf2f5888931696aadf0360e5d1"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/StoredRoomReader.java",
+      "sha256": "e71d5d66cbfe0055bf71ef21c02c37784bcc9c6874099f53d33f381689cf8960"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/WorldSaveMarker.java",
+      "sha256": "442280221bc4ebc42ba2873925921b2e2fbab1419ee27a75b071f50041f8b2f0"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/mixin/CarrierInputAccessor.java",
+      "sha256": "2a1ce05ace4c334bdec67ef0ac2f5c64b7f935beb7c4b1ffc14c190dbae36296"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerBrainMixin.java",
+      "sha256": "6b0d768991b652e446e4a0f30f70a09f7f54b8e54b6e8c924af7a6afe400f27d"
+    },
+    {
+      "path": "src/main/java/com/simblocktower/neoforge/mixin/ManagedVillagerPushMixin.java",
+      "sha256": "5279e09ff1ee3c04dcf57b469203d63a490fc334447666180e28ea172b64e833"
+    },
+    {
+      "path": "src/main/resources/META-INF/neoforge.mods.toml",
+      "sha256": "f0c0bb7a5bb21056e6db4d8713000ee4992cab261e8d387301fff05a6ab51247"
+    },
+    {
+      "path": "src/main/resources/assets/simblocktower/blockstates/temporary_scaffold.json",
+      "sha256": "2fc8a26bc3b0a329a03d9fc9efdc728a7dcc4540eb54517593f78b78ca29a6f6"
+    },
+    {
+      "path": "src/main/resources/assets/simblocktower/models/block/temporary_scaffold.json",
+      "sha256": "047c5c106d5efdb87b9e0a23bc5cea8b8f4795084741b3e70ac6616832884f5a"
+    },
+    {
+      "path": "src/main/resources/sbt-native-movement.mixins.json",
+      "sha256": "afa0fcd68f3016f2445cee98b0e882d82ac1492e6dc84d0704cddb2d17fcb51d"
+    }
+  ],
+  "compile": [
+    {
+      "command": [
+        "javac",
+        "@/tmp/forge-next/work/dist/test/active-foundation/javac-foundation-classes.args"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": "",
+      "argfile_tokens": [
+        "--release",
+        "21",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-classpath",
+        "/tmp/forge-next/work/dist/test/active-foundation/empty-classpath",
+        "-d",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/HeadlessSave.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/ShaftWorkCoordination.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/SimulationDriver.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/SimulationManifest.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/SimulationRoot.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/WorkRound.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/application/EffectInbox.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/application/EffectOutbox.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/ArrivalSources.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/CashCodec.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/CashTypes.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/CondoBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/HotelBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/HotelVip.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/ManagerCash.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/OfficeBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/OfficeCollector.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/ReceptionBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/RoomCommissioning.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/RoomInputBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/RoomInputInbox.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/RoomProfileBindings.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/RoomProfileDigest.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/RoomProfileRecipe.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/RoomVolumeReadback.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/ServiceBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/ServiceDemand.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/ServiceVisits.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/TreasuryAccess.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/business/WasteBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/calendar/CalendarTimeline.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/calendar/GameCalendar.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/BuildAssignments.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/BuildExecutor.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/BuildPayments.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/CellWorkDriver.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/CrewDispatch.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/CrewOrders.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/CrewWork.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/LandPreparation.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/LogicalBuildBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/PreparationBandDelta.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/ScaffoldLifecycle.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/ScaffoldSupportRegistry.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/construction/WorksiteBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/core/Ids.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/economy/HousingLedger.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/economy/MaintenanceBudget.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/economy/TreasuryRecord.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/journal/AsyncCommandLane.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/journal/CheckpointModule.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/journal/Event.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/journal/FileJournal.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/journal/JournalEngine.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/journal/JournalStore.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/journal/SaveIdentity.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/journal/Transition.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/lift/CabinGeometry.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/lift/DirectionalStopPlanner.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/lift/LiftCodec.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/lift/LiftHealth.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/lift/LiftQueueIndex.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/lift/LiftStepper.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/lift/LiftTypes.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/lift/ShaftSpaceIndex.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/lift/StationAccessProfile.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/lift/StationDoor.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/maintenance/RepairBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/navigation/RouteNetwork.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/navigation/RoutePlanner.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/person/ApplicantArrivals.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/person/PersonRegistry.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/person/PopulationLifecycle.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/person/ScheduleBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/person/TripCoordinator.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/progression/ProgressionBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/resources/ResourceCoordinator.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/scheduler/DurableScheduler.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/scheduler/OccurrenceRegistry.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/security/HazardBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/security/SearchPassBook.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/security/SecurityIncidents.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/tower/EstateIndex.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/tower/FloorRegistry.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/tower/LandPurchases.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/tower/TowerGeometry.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/tower/TowerRegistry.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/world/CellGroup.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/world/CellInputWatch.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/world/ChunkObservationGate.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/world/MutationIntent.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/world/WorldCellsPort.java",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java"
+      ]
+    },
+    {
+      "command": [
+        "javac",
+        "@/tmp/forge-next/work/dist/test/active-foundation/javac-test-classes.args"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": "",
+      "argfile_tokens": [
+        "--release",
+        "21",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-classpath",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes",
+        "-d",
+        "/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/ApplicantArrivalSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/ArchitectureGate.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/ArrivalSourceSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/AsyncFoundationSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/AutonomousCrewSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/AutonomousOfficeSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/BuildPaymentSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/BusinessEconomySuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/CalendarTimelineSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/CheckpointRetentionSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/CommissioningBoundaryDiagnostic.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/CommissioningSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/CondoSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/ConstructionRecoverySuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/ConstructionSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/CrewOrderSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/DebtRegressionSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/DriverRecoverySuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/FoundationStressSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/FoundationSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/HazardSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/HeadlessIntegrationSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/HeadlessSaveSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/HeadlessScaleSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/HotelDemandSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/HotelSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/HotelVipSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/HousingDriverSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/IncidentDriverSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/LandEconomySuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/LiftAutomationSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/LiftFleetSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/LogicalBuildSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/MaintenanceSecuritySuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/OfficeLifecycleSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/OfficeProbeLayout.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/PersonTravelSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/ProgressionDriverSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/ProgressionSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/QuoteRetentionSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/ReceptionBootstrapSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/RoomInputSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/RoomProfileBindingSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/RoomProfileLifecycleSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/RoomVolumeSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/RuntimePostSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/ScheduledServiceSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/SearchRecoverySuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/ServiceDemandSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/ServiceVisitSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/SharedShaftSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/SourceMetrics.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/TowerRegistrySuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/TransportRecoverySuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/WasteSuite.java",
+        "/tmp/forge-next/work/src/test/java/com/simblocktower/foundation/WorksiteSuite.java"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.FoundationSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM RED-GW-01 + unload + global cell identity + local isolation\nPASS_JVM write-free readiness: 1000 waits, independent progress, restart, late refusal and same original resume\nPASS_JVM RED-GW-03/04 and 8 commit-failure windows, including ambiguous store ACK\nPASS_JVM adapter exception and changed chunk generation fence\nPASS_JVM RED-SCH-02 + boot/expiry fencing + fairness + retry isolation\nPASS_JVM outbox/inbox durable redelivery, ack and fairness\nPASS_JVM chunk generation gating and short-vs-physical resource policy\nPASS_JVM retire and reacquire chunk observations without ABA or retained history\nPASS_JVM persistent safety fence + boot generations + explicit replan/reconciliation + period dedupe\nPASS_JVM real file force/reopen/exclusive writer/drift/torn frame\nI0.2a PASS_JVM 10 groups / 1172 checks; Minecraft NOT_RUN\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.FoundationSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.FoundationStressSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM 5 towers, 2000 jobs, 1600 independent ACKs while 400 delayed; restart and finish exactly once\nPASS_JVM inbox dedupe and consumer event in one commit, both ambiguous and absent durable outcome\nPASS_JVM owner-thread boundary\nI0.2a STRESS PASS_JVM 3 groups / 8515 checks; Minecraft NOT_RUN\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.FoundationStressSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.AsyncFoundationSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_ASYNC stalled disk + bounded FIFO + unload between attempt and physical write + rejoin + receipt barrier + independent tower\nPASS_JVM_ASYNC actual async ACK race: late body refusal, 128 write-free waits, same original resumes\nPASS_JVM_ASYNC four async commit failure windows incl ambiguous acknowledgement and replay\nPASS_JVM_ASYNC real FileJournal async append/force/reopen + scheduler + inbox/outbox + safety fence\nPASS_JVM_ASYNC IO deadline fail-closed + late ACK ignored + shutdown cancels unstarted commands\nPASS_JVM_ASYNC explicit FIFO head start, no ACK polling or bypass, no effect before durable attempt, shutdown guard\nI0.2b ASYNC PASS_JVM 6 groups / 2211 checks; Minecraft NOT_RUN\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.AsyncFoundationSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.DebtRegressionSuite"
+      ],
+      "exit": 0,
+      "out": "PASS real FileJournal: 1000 logical jobs, 800 independent ACKs, 200 after reopen; 70 work frames (vs 3000 single-job frames by construction); 245472 bytes\nPASS streaming replay contract, failed batch and expired ACKs\nI0.2c DEBT PASS_JVM 2 groups / 1924 checks; Minecraft NOT_RUN\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.DebtRegressionSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.CheckpointRetentionSuite"
+      ],
+      "exit": 0,
+      "out": "PASS real FileJournal: 6400 retired managed jobs, older blocked job retained; peak 65 active/retained job records during workload; source 2030610 bytes, checkpoint 4307 bytes; state, suffix, corruption and stale IDs verified\nPASS checkpoint module registration, incomplete coverage, failed export and schema mismatch\nPASS multi-frame checkpoint, frame omission, unicode records and two async retirement failure windows\nI0.2d CHECKPOINT PASS_JVM 3 groups / 20480 checks; Minecraft NOT_RUN\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.CheckpointRetentionSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.TowerRegistrySuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_I03 manual Start, provisional move/unplace, duplicate IDs, global land conflict, poststart Core, disk and checkpoint\nPASS_JVM_I03 autostart gate and two queued registrations against same Core\nPASS_JVM_I03 member authority, one-tower rule, stale generations, offline succession and atomic adminless race\nPASS_JVM_I03 failed and ambiguous placement/Start transaction recovery\nPASS_JVM_I03 explicit save identity binding, no cross-save boot, actual old checkpoint + new module suffix\nPASS_JVM_I03 four orientations, 260 F0 configurations, dimension/height bounds, pure calendar and sleep/incident barriers\nI0.3a PASS_JVM 6 groups / 52434 checks; Minecraft NOT_RUN\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.TowerRegistrySuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.LandEconomySuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_I03B atomic paid land, capacity, authority, duplicate, overlapping Core, real journal and checkpoint suffix\nPASS_JVM_I03B all four rotations, negative coordinates and clipped underground band\nPASS_JVM_I03B failed atomic purchase never leaves charge or parcel alone; durable despite lost ACK=false\nPASS_JVM_I03B failed atomic purchase never leaves charge or parcel alone; durable despite lost ACK=true\nLAND_ECONOMY_JVM_PASS 1816 checks / 4 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.LandEconomySuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.CalendarTimelineSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_CALENDAR actual Start anchor, chronological due ordering, bounded catchup, critical barrier, backwards time, atomic effect and checkpoint replay\nPASS_JVM_CALENDAR both Autostart paths anchor in same frame\nPASS_JVM_CALENDAR failure before occurrence commit preserves due event\nPASS_JVM_CALENDAR original I0.3a started checkpoint opens; clock requires explicit migration\nPASS_JVM_CALENDAR durable dispatch of pending physical work permits unrelated calendar progress\nCALENDAR_TIMELINE_JVM_PASS 71 checks / 5 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.CalendarTimelineSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.ConstructionSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_BUILD roof before room; room before roof; AIR exclusivity; two builders; old mandates; protected manual edits; disk/checkpoint\nPASS_JVM_BUILD durable unload/rejoin, separate tower, current dependencies and explicit cancellation\nPASS_JVM_BUILD registered floor span, stale quote, unloaded/protected cell, exact differencing, resume, upper/lower expansion, no terrain replay\nPASS_JVM_BUILD JIT request, shared support, durable fence, unload, simulated clearance port, protected retirement and cancellation boundaries\nPASS_JVM_BUILD old-boot scaffold attempt quarantined, explicit reconciliation permits local cancellation without fake support\nPASS_JVM_BUILD atomic takeover fault, persisted despite lost ACK=false\nPASS_JVM_BUILD atomic takeover fault, persisted despite lost ACK=true\nPASS_JVM_BUILD actual I0.3b v1 file and checkpoint fixtures, additive migration and v2 suffix\nPASS_JVM_BUILD five towers, 160 cells per run, loaded vs delayed simulated world, 120 writes and 680 work frames each, identical converged state\nPASS_JVM_BUILD occupied floor handoff, two independent uses, raw bypass, local unload/other tower, fresh compareWrite, checkpoint and no destructive cleanup\nPASS_JVM_BUILD handoff attempt recovery, write=false, durable=false, no old receipt replay and damaged floor clearance\nPASS_JVM_BUILD handoff attempt recovery, write=true, durable=false, no old receipt replay and damaged floor clearance\nPASS_JVM_BUILD handoff attempt recovery, write=true, durable=true, no old receipt replay and damaged floor clearance\nPASS_JVM_BUILD actual unmodified I0.8b checkpoint with occupied support, epoch migration and new suffix\nCONSTRUCTION_JVM_PASS 3325 checks / 14 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.ConstructionSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.PersonTravelSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_PERSON stable person, two-stage body generation, lifecycle/restart invalidation, physical proof and offscreen segment, different F0, actual checkpoint suffix, lift blocked without fleet\nPASS_JVM_PERSON disabled route, explicit safe-anchor replan/cancel, person-aware build authority and employment-generation fence, real gateway with simulated world\nPASS_JVM_PERSON nonoverlapping commitments, revisioned single agenda, retry without calendar deadlock, actual trip dispatch, checkpoint and missed work authority\nPASS_JVM_PERSON atomic person+trip progress, lost ACK durable=false\nPASS_JVM_PERSON atomic person+trip progress, lost ACK durable=true\nPASS_JVM_PERSON 160 active person trips in actual file journal, bounded 17-per-page wake selection; blocked oldest, remaining 159 completed, then rejoin\nPASS_JVM_PERSON 256 closed light visitors retired while older trip remains active; peak two records during workload, persistent promotion retained, watermark and rejection survive checkpoint\nPASS_JVM_PERSON actual original I0.4a checkpoint plus person/topology suffix\nPASS_JVM_PERSON body observation invalidated during actual async journal stall; late ACK cannot restore authority\nPASS_JVM_PERSON pair-push observation fails closed on unknown journal outcome\nPASS_JVM_PERSON 24 cross-tower people / 72 legs per run: equal nominal logical anchors, trip serials, outcomes at ticks 10/40/50; simulated proof ports only\nPERSON_TRAVEL_JVM_PASS 4700 checks / 11 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.PersonTravelSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.LiftFleetSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_LIFT full cabin, individual destinations, direction-aware pickup, opposite FIFO, real file + moving checkpoint + stale action + completion\nPASS_JVM_LIFT body generation, no virtual live rider, safe return, stale window and waiting cancellation\nPASS_JVM_LIFT express sparse stations and isolated blocked shaft, second tower service traffic\nPASS_JVM_LIFT durable local button/dock faults, independent station traffic, no premature arrival, checkpoint and verified repair\nPASS_JVM_LIFT exit lost ACK / append failure, ambiguous=false\nPASS_JVM_LIFT exit lost ACK / append failure, ambiguous=true\nPASS_JVM_LIFT bounded boarding window without timeout release; real I0.4b checkpoint with active lift leg + fleet suffix\nPASS_JVM_LIFT actual FileJournal held append, shaft invalidation during ACK, no stale rearm, one arrival and replay\nPASS_JVM_LIFT ready FIFO prefix without skipping blocked head\nTRAFFIC seed=0 persons=80 floors=15 finish=520 stops=47 peak=21 p95_wait_fixture=405 worst_wait_fixture=470\nTRAFFIC seed=1 persons=97 floors=18 finish=710 stops=62 peak=21 p95_wait_fixture=635 worst_wait_fixture=635\nTRAFFIC seed=2 persons=114 floors=21 finish=730 stops=67 peak=21 p95_wait_fixture=610 worst_wait_fixture=725\nTRAFFIC seed=3 persons=131 floors=24 finish=1250 stops=104 peak=21 p95_wait_fixture=1070 worst_wait_fixture=1215\nTRAFFIC seed=4 persons=148 floors=27 finish=1345 stops=113 peak=21 p95_wait_fixture=1150 worst_wait_fixture=1255\nTRAFFIC seed=5 persons=165 floors=30 finish=1635 stops=129 peak=21 p95_wait_fixture=1505 worst_wait_fixture=1510\nPASS_JVM_LIFT 735 finite-demand passengers in 6 seeded scenarios; stops=522 peak=21; 84 physical-fixture/offscreen parity passengers each\nPASS_JVM_LIFT mixed player/NPC FIFO, shared capacity, explicit physical proof, no synthetic NPC, checkpoint and stale cancellation\nPASS_JVM_LIFT demand-settled boarding: unready head, unresolved offer, full capacity, opposite direction, physical close proof\nLIFT_FLEET_JVM_PASS 18448 checks / 12 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.LiftFleetSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.BusinessEconomySuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_BUSINESS built reception and Office, player key, actual shared trip/agenda, note, nonspendable rest, two towers, FIFO, full chest, death/drop, normal clock, checkpoint\nPASS_JVM_BUSINESS unknown revenue becomes explicit pending occurrence, independent calendar progress, historical resolution once, source retirement and stale key fence\nPASS_JVM_BUSINESS append failure / lost ACK, durable=false\nPASS_JVM_BUSINESS append failure / lost ACK, durable=true\nPASS_JVM_BUSINESS 2000 one-unit due periods: 999+1, 1999+1, exactly two coins, one retained source\nPASS_JVM_BUSINESS actual original I0.5a checkpoint, new modules empty, business suffix\nPASS_JVM_BUSINESS exact controlled treasury slots, member/no alert, outsider/exact durable alert, denied/stale/duplicate, quarantine and checkpoint\nPASS_JVM_BUSINESS held real FileJournal start ACK, invalidated service/body generation, safe requeue, post-credit death\nPASS_JVM_BUSINESS 64 complete manager trips/deposits using real FileJournal; one source, zero terminal lots; checkpoint serial fence\nPASS_JVM_BUSINESS durable pre-pickup assignment, restart/reconciliation, old serial fenced, death before pickup never drops local value\nPASS_JVM_BUSINESS withdrawal+alarm lost ACK, durable=false\nPASS_JVM_BUSINESS withdrawal+alarm lost ACK, durable=true\nBUSINESS_ECONOMY_JVM_PASS 7474 checks / 12 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.BusinessEconomySuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.ServiceVisitSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_SERVICE two towers, 1 vs 2 staffed stations, corridor FIFO, internal queue, patience, qualified completion, shared manager deposit, retirement, real journal/checkpoint\nPASS_JVM_SERVICE manager death closes room, releases staff, pending visitors exit with no revenue\nPASS_JVM_SERVICE customer completion/cash lost ACK, durable=false\nPASS_JVM_SERVICE customer completion/cash lost ACK, durable=true\nPASS_JVM_SERVICE 64 completed visits in real file journal while older visit waits; bounded retention and checkpoint watermark\nPASS_JVM_SERVICE stable activity generation fences repeated abandoned intent\nPASS_JVM_SERVICE autonomous visits, indexed deadlines and closing boundary, interrupted custody, two towers, cashier settlement, checkpoint and reopen\nPASS_JVM_SERVICE interruption lost ACK durable=false\nPASS_JVM_SERVICE interruption lost ACK durable=true\nPASS_JVM_SERVICE actual I0.11b checkpoint: live service, applicant index, absent qualification and retirement\nPASS_JVM_SERVICE worker generation loss and replacement, unresolved sale requires explicit no-purchase\nSERVICE_VISIT_JVM_PASS 3763 checks / 11 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.ServiceVisitSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.HotelSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_HOTEL hotel clean/reserved/occupied/dirty/assigned/cleaning/infested, same person/route/cash, actual journal and checkpoint\nPASS_JVM_HOTEL checkout/cash lost ACK, durable=false\nPASS_JVM_HOTEL checkout/cash lost ACK, durable=true\nPASS_JVM_HOTEL actual unchanged I0.5b checkpoint, old treasury and new hotel suffix\nPASS_JVM_HOTEL autonomous two-room lifecycle, budget one, large clock jump, local denied checkout, exact fees and active index checkpoint\nPASS_JVM_HOTEL changed cleaning route cannot bypass owner proof; safe cancellation, contradictory release deferral and authorized alternate route\nPASS_JVM_HOTEL unattended dirt becomes infestation, closed operator retains unpaid obligation until explicit cancellation proof\nPASS_JVM_HOTEL autonomous checkout/earnings lost ACK durable=false\nPASS_JVM_HOTEL autonomous checkout/earnings lost ACK durable=true\nHOTEL_JVM_PASS 1479 checks / 9 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.HotelSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.CondoSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_CONDO sale, competing buyers, higher/lower move, exact refund, key return, partial debt and checkpoint\nPASS_JVM_CONDO disable fault window ambiguous=false\nPASS_JVM_CONDO disable fault window ambiguous=true\nPASS_JVM_CONDO empty treasury, voluntary departure, persisted debt and later real deposit\nPASS_JVM_CONDO sale and payout fault windows ambiguous=false\nPASS_JVM_CONDO sale and payout fault windows ambiguous=true\nPASS_JVM_CONDO dynamic HOME schedule after move, same person and job, journal and checkpoint\nPASS_JVM_CONDO actual original I0.6a checkpoint plus new household and liability suffix\nPASS_JVM_CONDO 16 sale/refund cycles, one live debt, zero terminal debt records\nCONDO_JVM_PASS 2209 checks / 9 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.CondoSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.MaintenanceSecuritySuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_MAINTENANCE_SECURITY registered credit, normal budget, rejected funding, no-write wait, independent towers, exact cost, foreign edit and checkpoint\nPASS_JVM_MAINTENANCE_SECURITY actual withdrawal outbox, member/no alarm, forged payload, reverse delivery, merge, durable dedupe and ACK\nPASS_JVM_MAINTENANCE_SECURITY security receive lost ACK, durable=false\nPASS_JVM_MAINTENANCE_SECURITY security receive lost ACK, durable=true\nPASS_JVM_MAINTENANCE_SECURITY repair receipt failure after physical write, durable=false\nPASS_JVM_MAINTENANCE_SECURITY repair receipt failure after physical write, durable=true\nPASS_JVM_MAINTENANCE_SECURITY actual unmodified I0.6b checkpoint migration\nPASS_JVM_MAINTENANCE_SECURITY targeted case closure, stale revision, durable dedupe and late unseen theft\nMAINTENANCE_SECURITY_JVM_PASS 1025 checks / 8 groups (includes 965 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.MaintenanceSecuritySuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.SearchRecoverySuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_SEARCH_RECOVERY exclusive search mandate, common trip, physical proof, reopen, repeat observation, closure and old serial\nPASS_JVM_SEARCH_RECOVERY atomic unstarted release, no spend/no physical write, durable fence and safe retry\nPASS_JVM_SEARCH_RECOVERY original I0.7a checkpoint with live reservation and new suffix\nSEARCH_RECOVERY_JVM_PASS 30 explicit checks / 3 groups (plus 261 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.SearchRecoverySuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.HazardSuite"
+      ],
+      "exit": 0,
+      "out": "HAZARD_JVM_PASS 22 explicit checks / 1 group (plus 240 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.HazardSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.ProgressionSuite"
+      ],
+      "exit": 0,
+      "out": "PROGRESSION_JVM_PASS 25 explicit checks / 2 groups (plus 236 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.ProgressionSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.DriverRecoverySuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_DRIVER_RECOVERY service window independent of calendar, restart requires proof, 70 fresh normal ticks, exactly one deposit\nPASS_JVM_DRIVER_RECOVERY agenda dispatch lost ACK, durable=false, exactly-once rent after replay\nPASS_JVM_DRIVER_RECOVERY agenda dispatch lost ACK, durable=true, exactly-once rent after replay\nPASS_JVM_DRIVER_RECOVERY blocked cash capacity does not stop another tower\nDRIVER_RECOVERY_JVM_PASS 43 explicit checks / 4 groups (plus 686 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.DriverRecoverySuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.HeadlessScaleSuite"
+      ],
+      "exit": 0,
+      "out": "HEADLESS_SCALE towers=5 people=1000 days=3 wakeups=6000 completedTrips=6000 logicalTicks=72000 journalFrames=14532 runMs=10249 fileBytes=6279899\nHEADLESS_SCALE checkpointBytes=586668 totalWallMs=14484\nHEADLESS_SCALE_JVM_PASS 10004 explicit checks / 1 group (plus 2550 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.HeadlessScaleSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.HeadlessIntegrationSuite"
+      ],
+      "exit": 0,
+      "out": "HEADLESS_RUN rotate=false days=30 towers=5 rentPeriods=150 commuterTrips=300 activeBytes=1057545 rotationBefore=0 rotationAfter=0 wallMs=3862\nHEADLESS_RUN rotate=true days=30 towers=5 rentPeriods=150 commuterTrips=300 activeBytes=555023 rotationBefore=593160 rotationAfter=90486 wallMs=2398\nPASS_JVM_HEADLESS two 30-day five-tower runs with production agenda/trip/cash drivers, theft, hazard, local block and verified offline cutover\nPASS_JVM_HEADLESS unknown agenda rule fail closed\nHEADLESS_INTEGRATION_JVM_PASS 4902 explicit checks / 2 groups (plus 5651 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.HeadlessIntegrationSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.HeadlessSaveSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_HEADLESS_SAVE three actual child JVM terminations before/after pointer publish; retained state, no resurrection, retry\nPASS_JVM_HEADLESS_SAVE exclusive managed owner, active root fence, identity and missing generation fail closed\nPASS_JVM_HEADLESS_SAVE corrupt candidate rejected before pointer replacement\nPASS_JVM_HEADLESS_SAVE native save identity, exact final ACK seal, one-use boundary and wrong/missing identity refusal\nHEADLESS_SAVE_JVM_PASS 63 checks / 4 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.HeadlessSaveSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.AutonomousOfficeSuite"
+      ],
+      "exit": 0,
+      "out": "AUTO_OFFICE_RECOVERY attempts=126 progressed=23 waiting=83 reconciliation=20\nPASS_JVM_AUTONOMOUS_OFFICE budget=1 autonomous selection; full account, blocked trip, denied custody, absent presence, service invalidation, disabled lease, checkpoint and local recovery\nPASS_JVM_AUTONOMOUS_OFFICE bounded same-tick fairness, all five offices observed, no fake normal time or cash\nAUTONOMOUS_OFFICE_JVM_PASS 50 explicit checks / 2 groups (plus 1317 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.AutonomousOfficeSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.AutonomousCrewSuite"
+      ],
+      "exit": 0,
+      "out": "AUTO_CREW pre-reopen attempts=192 verified=5 blocked=167 inspected=105\nPASS_JVM_AUTONOMOUS_CREW automatic worker and cell selection, anti-resonance, held external mandate, lost bodies, unload, cancellation and checkpoint recovery\nPASS_JVM_AUTONOMOUS_CREW external edit during live build mandate quarantines only the conflicting cell\nCHAOS_FIXTURE seed=95928542 round=40 tower=1 denyReady=false absent=false unloaded=true\nCHAOS_FIXTURE seed=95928542 round=41 tower=1 denyReady=true absent=true unloaded=true\nCHAOS_FIXTURE seed=95928542 round=42 tower=1 denyReady=false absent=false unloaded=true\nCHAOS_FIXTURE seed=95928542 round=43 tower=1 denyReady=true absent=false unloaded=true\nCHAOS_FIXTURE seed=95928542 round=44 tower=1 denyReady=true absent=false unloaded=false\nCHAOS_FIXTURE seed=95928542 round=45 tower=1 denyReady=false absent=true unloaded=false\nCHAOS_FIXTURE seed=95928542 round=46 tower=1 denyReady=false absent=true unloaded=false\nCHAOS_FIXTURE seed=95928542 round=47 tower=1 denyReady=true absent=false unloaded=false\nCHAOS_FIXTURE seed=95928542 round=48 tower=1 denyReady=false absent=true unloaded=false\nCHAOS_FIXTURE seed=95928542 round=49 tower=1 denyReady=false absent=false unloaded=true\nCHAOS_FIXTURE seed=95928542 round=50 tower=1 denyReady=true absent=false unloaded=false\nCHAOS_FIXTURE seed=95928542 round=51 tower=1 denyReady=true absent=false unloaded=true\nCHAOS_FIXTURE seed=95928542 round=52 tower=1 denyReady=false absent=false unloaded=false\nCHAOS_FIXTURE seed=95928542 round=53 tower=1 denyReady=true absent=true unloaded=true\nCHAOS_FIXTURE seed=95928542 round=54 tower=1 denyReady=false absent=true unloaded=false\nCHAOS_FIXTURE seed=95928542 round=55 tower=1 denyReady=false absent=false unloaded=false\nCHAOS_FIXTURE seed=95928542 round=56 tower=1 denyReady=false absent=false unloaded=false\nCHAOS_FIXTURE seed=95928542 round=57 tower=1 denyReady=false absent=true unloaded=false\nCHAOS_FIXTURE seed=95928542 round=58 tower=1 denyReady=true absent=false unloaded=true\nCHAOS_FIXTURE seed=95928542 round=59 tower=1 denyReady=false absent=true unloaded=false\nCHAOS_FIXTURE seed=95928542 round=60 tower=1 denyReady=false absent=false unloaded=false\nMIXED_WORK seed=95928542 crewAttempts=200 officeAttempts=200 verified=6 deposited=2000\nPASS_JVM_AUTONOMOUS_CREW two-tower combined Office and crew driver with reproducible observation perturbations\nPASS_JVM_AUTONOMOUS_CREW budget-one autonomous scaffold creation, real JIT need, crew floor handoff, local unload, temporary retirement, index and checkpoint cleanup\nAUTONOMOUS_CREW_JVM_PASS 1687 explicit checks / 4 groups (plus 1003 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.AutonomousCrewSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.WorksiteSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_WORKSITE mixed walk/stairs, exclusive travel mandate, blocked tower isolation, journal/checkpoint, physical arrival and former-worker clearance\nPASS_JVM_WORKSITE shared lift custody and actual fleet exit before construction (explicit fleet commands)\nPASS_JVM_WORKSITE autonomous two-shaft queue/door/board/move/exit, unresolved offer and safe return, local arrival denial, checkpoint and resumed work\nPASS_JVM_WORKSITE worksite and trip lost ACK durable=false\nPASS_JVM_WORKSITE worksite and trip lost ACK durable=true\nPASS_JVM_WORKSITE actual I0.9a checkpoint with active builder trip and additive worksite module\nPASS_JVM_WORKSITE timed work starts after arrival, bounded proof and same-tick replay, no elapsed-only progress, independent tower, journal/checkpoint and exact write\nPASS_JVM_WORKSITE timed work lost ACK durable=false\nPASS_JVM_WORKSITE timed work lost ACK durable=true\nPASS_JVM_WORKSITE actual I0.13a untimed worksite checkpoint, no invented credit, timed enrollment and replay\nPASS_JVM_WORKSITE normal scheduled work capacity, shift boundary, nonretroactive revision and checkpoint\nWORKSITE_JVM_PASS 82 explicit checks / 11 groups (plus 1492 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.WorksiteSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.LiftAutomationSuite"
+      ],
+      "exit": 0,
+      "out": "LIFT_AUTO passengers=8 board=8 exit=8 maxCustody=2 arrivalChecks=12 carSteps=105 progressed=100 waiting=13 unusedCarEvidence=0\nLIFT_AUTOMATION_JVM_PASS 29 explicit checks / 1 group (plus 148 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.LiftAutomationSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.SharedShaftSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_SHARED_SHAFT same shaft independent custody, disjoint simultaneous sweeps, duplicate dock/shaft rejection, denied arrival and checkpoint\nPASS_JVM_SHARED_SHAFT overlapping same-direction sweep waits for actual receipt, never expires by clock\nPASS_JVM_SHARED_SHAFT demand-only parking, no early release, opposing dock exchange, checkpoint, same-ID restoration\nPASS_JVM_SHARED_SHAFT exact shaft-work mandate, collision with active sweep, independent travel, world mutation guard, checkpoint rejoin and clearance\nPASS_JVM_SHARED_SHAFT actual construction planner guard, same-fingerprint denial, ordinary roof/other tower, exact build mandate, prior write and foreign ownership block commissioning\nPASS_JVM_SHARED_SHAFT actual I0.9b journal and checkpoint with OFFERED+RIDING, additive codec and exactly-once suffix\nPASS_JVM_SHARED_SHAFT parking intention lost ACK durable=false\nPASS_JVM_SHARED_SHAFT parking intention lost ACK durable=true\nSHARED_SHAFT_STRESS seed=1 cars=2 riders=60 board=60 exit=60 peak=4 parks=0 restores=0 steps=883\nPASS_JVM_SHARED_SHAFT autonomous finite-demand shared-shaft seed 1\nSHARED_SHAFT_STRESS seed=2 cars=3 riders=80 board=80 exit=80 peak=4 parks=2 restores=1 steps=2118\nPASS_JVM_SHARED_SHAFT autonomous finite-demand shared-shaft seed 2\nSHARED_SHAFT_STRESS seed=3 cars=3 riders=100 board=100 exit=100 peak=4 parks=1 restores=0 steps=2524\nPASS_JVM_SHARED_SHAFT autonomous finite-demand shared-shaft seed 3\nSHARED_SHAFT_DYNAMIC seed=104729 waves=8 riders=96 board=96 exit=96 deniedArrivalChecks=8 steps=2396\nPASS_JVM_SHARED_SHAFT dynamic shared-shaft demand in eight waves with local arrival denial and observation invalidation\nPASS_JVM_SHARED_SHAFT standing deck, all profile/axis geometry, canonical up/down step union, real reservation and journal/checkpoint (local model)\nPASS_JVM_SHARED_SHAFT grouped physical cell gateway: exact Fleet mandate, stable no-write waits, late ACK, original receipts, partial quarantine and checkpoint\nPASS_JVM_SHARED_SHAFT orphaned grouped attempt not replayed (local journal)\nPASS_JVM_SHARED_SHAFT managed station closure: preserve promises, no durable wait, atomic grant/release, disjoint traffic and original rider resumes\nPASS_JVM_SHARED_SHAFT bounded physical-only rounds: continuous progress does not starve calendar, both cars rotate, actual waiting never spins\nSHARED_SHAFT_JVM_PASS 3251 explicit checks / 17 groups (plus 2676 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.SharedShaftSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.CrewOrderSuite"
+      ],
+      "exit": 0,
+      "out": "CREW_ORDER_DRIVER attempts=520 progressed=8 verified=4\nPASS_JVM_CREW_ORDER exclusive paid-order receipt, dedicated recruitment, concurrent towers, supersession, routed work, return, fresh departure and checkpoint closure\nPASS_JVM_CREW_ORDER paid order atomic admission durable=false\nPASS_JVM_CREW_ORDER paid order atomic admission durable=true\nPASS_JVM_CREW_ORDER actual I0.10a checkpoint with live worksite/trip and additive modules\nPASS_JVM_CREW_ORDER indexed bounded recruitment priority, two towers, fallback, employment identity and checkpoint/arrival index\nPASS_JVM_CREW_ORDER indexed hire lost ACK durable=false\nPASS_JVM_CREW_ORDER indexed hire lost ACK durable=true\nPASS_JVM_CREW_ORDER indexed recruitment requires current body authorization\nCREW_ORDER_JVM_PASS 56 explicit checks / 8 groups (plus 1064 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.CrewOrderSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.LogicalBuildSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_LOGICAL_BUILD logical work with unavailable worlds, dependency order, no operational commission, full rejoin proof, foreign ingress quarantine, unrelated tower completion and checkpoint\nPASS_JVM_LOGICAL_BUILD pre-write proof recheck, durable physical receipt checkpoint, exactly-once projection and no replay after later edit\nPASS_JVM_LOGICAL_BUILD timed offscreen work, direct bypass denied, dependency and exact materialization\nPASS_JVM_LOGICAL_BUILD paid and timed provenance after mandate release, forged receipt refusal, replay/checkpoint and original projection; fixture custody only\nPASS_JVM_LOGICAL_BUILD restored logical baseline mode=0, original receipt, no foreign adoption, checkpoint and exactly-once projection\nPASS_JVM_LOGICAL_BUILD restored logical baseline mode=1, original receipt, no foreign adoption, checkpoint and exactly-once projection\nPASS_JVM_LOGICAL_BUILD restored logical baseline mode=2, original receipt, no foreign adoption, checkpoint and exactly-once projection\nLOGICAL_BUILD_JVM_PASS 70 explicit checks / 7 groups (plus 1186 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.LogicalBuildSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.CommissioningSuite"
+      ],
+      "exit": 0,
+      "out": "COMMISSIONING_JVM_PASS 11 explicit checks / 1 group (plus 159 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.CommissioningSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.BuildPaymentSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_BUILD_PAYMENT exact tender, trusted quote, foreign/stale/duplicate rejection, unknown and terminal outcomes, bounded two-tower driver and checkpoint\nPASS_JVM_BUILD_PAYMENT delta changes before and after debit; safe local wait and same receipt recovery\nPASS_JVM_BUILD_PAYMENT lost ACK durable=false consume=false\nPASS_JVM_BUILD_PAYMENT admission lost ACK durable=false arm=false\nPASS_JVM_BUILD_PAYMENT lost ACK durable=false consume=true\nPASS_JVM_BUILD_PAYMENT admission lost ACK durable=false arm=true\nPASS_JVM_BUILD_PAYMENT lost ACK durable=true consume=false\nPASS_JVM_BUILD_PAYMENT admission lost ACK durable=true arm=false\nPASS_JVM_BUILD_PAYMENT lost ACK durable=true consume=true\nPASS_JVM_BUILD_PAYMENT admission lost ACK durable=true arm=true\nPASS_JVM_BUILD_PAYMENT actual I0.10b paid-order checkpoint compatibility\nBUILD_PAYMENT_JVM_PASS 45 explicit checks / 11 groups (plus 1277 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.BuildPaymentSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.ReceptionBootstrapSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_RECEPTION_BOOTSTRAP initial and late tower, real crew/worksite/route driver, blocked first tower, physical commissioning and return over checkpoint\nPASS_JVM_RECEPTION_BOOTSTRAP bootstrap lost ACK durable=false\nPASS_JVM_RECEPTION_BOOTSTRAP bootstrap lost ACK durable=true\nRECEPTION_BOOTSTRAP_JVM_PASS 23 explicit checks / 3 groups (plus 67 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.ReceptionBootstrapSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.TransportRecoverySuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_TRANSPORT_RECOVERY walking: no path, other tower, invalidated body, alternate route, old action fenced\nPASS_JVM_TRANSPORT_RECOVERY stale lift queue head withdrawal, same-shaft progress, replay/checkpoint, restored route\nPASS_JVM_TRANSPORT_RECOVERY stale route with offered custody and safe return\nPASS_JVM_TRANSPORT_RECOVERY stale route with riding custody and actual exit\nPASS_JVM_TRANSPORT_RECOVERY lost ACK durable=false replacement=false\nPASS_JVM_TRANSPORT_RECOVERY lost ACK durable=false replacement=true\nPASS_JVM_TRANSPORT_RECOVERY lost ACK durable=true replacement=false\nPASS_JVM_TRANSPORT_RECOVERY lost ACK durable=true replacement=true\nPASS_JVM_TRANSPORT_RECOVERY superseded worksite cancelled only with site and anchor clearance\nPASS_JVM_TRANSPORT_RECOVERY delegated current lift wakes: bounded scans, 40 original tickets, unrelated walk, later changed routes and unchanged worksite abandonment\nTRANSPORT_RECOVERY_JVM_PASS 130 explicit checks / 10 groups (plus 1689 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.TransportRecoverySuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.ConstructionRecoverySuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_CONSTRUCTION_RECOVERY restored baseline and fresh operation, ambiguous prior write=false, deny foreign/unloaded/stale proof, replay and checkpoint\nPASS_JVM_CONSTRUCTION_RECOVERY restored baseline and fresh operation, ambiguous prior write=true, deny foreign/unloaded/stale proof, replay and checkpoint\nPASS_JVM_CONSTRUCTION_RECOVERY lost ACK in terminal retry durable=false\nPASS_JVM_CONSTRUCTION_RECOVERY lost ACK in terminal retry durable=true\nPASS_JVM_CONSTRUCTION_RECOVERY reverse spatial ordering, one builder, candidate budget one, dependency eligibility and pending index\nPASS_JVM_CONSTRUCTION_RECOVERY actual I0.11a checkpoint, generation zero and terminal operation preserved, safe retry\nCONSTRUCTION_RECOVERY_JVM_PASS 43 explicit checks / 6 groups (plus 612 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.ConstructionRecoverySuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.ApplicantArrivalSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_APPLICANT driver: two towers, three orders, denied arrival, checkpoint, continued recruitment\nPASS_JVM_APPLICANT priority, admission denial, missing route, retry same person, recruitment denial\nPASS_JVM_APPLICANT surplus applicant returns after vacancy filled, route restored and checkpoint\nPASS_JVM_APPLICANT safe cancellation of surplus inbound walking trip, denied origin and retirement\nPASS_JVM_APPLICANT same reception and runtime lane: applicant and service customer cannot consume each other's obligations\nPASS_JVM_APPLICANT lost generated hire ACK durable=false\nPASS_JVM_APPLICANT lost generated hire ACK durable=true\nPASS_JVM_APPLICANT lost admission ACK durable=false\nPASS_JVM_APPLICANT lost admission ACK durable=true\nPASS_JVM_APPLICANT actual I0.12a checkpoint, pending order and managed watermark\nAPPLICANT_JVM_PASS 47 explicit checks / 10 groups (plus 1256 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.ApplicantArrivalSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.ServiceDemandSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_SERVICE_DEMAND two towers, outside return, blocked body/departure, checkpoint, exact earnings and bounded retention\nPASS_JVM_SERVICE_DEMAND admission and route denial, room disable, no purchase, restored exit and retirement\nPASS_JVM_SERVICE_DEMAND uncertain purchase retains visitor while another tower continues; explicit resolution\nPASS_JVM_SERVICE_DEMAND 128 sequential externally generated visits, bounded detailed visitor state, exact aggregate\nPASS_JVM_SERVICE_DEMAND promotion during external visit never retires persistent person\nPASS_JVM_SERVICE_DEMAND lost ACK durable=false departure=false\nPASS_JVM_SERVICE_DEMAND lost ACK durable=true departure=false\nPASS_JVM_SERVICE_DEMAND lost ACK durable=false departure=true\nPASS_JVM_SERVICE_DEMAND lost ACK durable=true departure=true\nSERVICE_DEMAND_JVM_PASS 36 explicit checks / 9 groups (plus 1563 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.ServiceDemandSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.IncidentDriverSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_INCIDENT_DRIVER budget-one incident fairness, late observation fence, original due, checkpoint index and actual outcome closure\nPASS_JVM_INCIDENT_DRIVER queued observation crosses deadline without retroactive clearance\nPASS_JVM_INCIDENT_DRIVER budget-one repair driver, scoped clearance priority, funding, stale body, unload, independent credit, fresh proof and checkpoint\nPASS_JVM_INCIDENT_DRIVER autonomous search, foreign guard denial, route recovery, physical inspection, actual theft, custody and reinspection closure gates, checkpoint\nPASS_JVM_INCIDENT_DRIVER actual unmodified I0.13b checkpoint, three-domain driver, derived indexes and new suffix\nPASS_JVM_INCIDENT_DRIVER incident driver lost ACK durable=false\nPASS_JVM_INCIDENT_DRIVER incident driver lost ACK durable=true\nINCIDENT_DRIVER_JVM_PASS 326 explicit checks / 7 groups (plus 1022 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.IncidentDriverSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.HousingDriverSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_HOUSING_DRIVER budget-one two towers, blocked route and member, schedule exclusion, current body and checkpoint recovery\nPASS_JVM_HOUSING_DRIVER net higher/lower move, key gate, two tower debt fairness, partial refund, empty treasury departure and new funding\nPASS_JVM_HOUSING_DRIVER payout lost ACK durable=false\nPASS_JVM_HOUSING_DRIVER payout lost ACK durable=true\nPASS_JVM_HOUSING_DRIVER existing hotel obligation drains during household move; new booking denied, no cross-domain deadlock\nPASS_JVM_HOUSING_DRIVER actual I0.14a moving households and debt checkpoint to terminal states\nHOUSING_DRIVER_JVM_PASS 1093 checks / 6 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.HousingDriverSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.OfficeLifecycleSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_OFFICE_LIFECYCLE two accepted offices, budget one, denied presence, no rent before activation, other tower progresses\nPASS_JVM_OFFICE_LIFECYCLE closed assigned and carried lots, denied NO_TRANSFER, checkpoint service requeue, exact deposit, key return, no post-closure revenue\nPASS_JVM_OFFICE_LIFECYCLE prepared key checkout/handover/return: exact endpoints, no effect before ACK, stale body/revision, independent tower, cancellation, journal/checkpoint; physical proof fixtures only\nPASS_JVM_OFFICE_LIFECYCLE separate customer and staff anchor, seven-node commissioning, exact presence at each phase, v2 journal/checkpoint\nOFFICE_LIFECYCLE_JVM_PASS 958 checks / 4 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.OfficeLifecycleSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.HotelDemandSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_HOTEL_DEMAND six self-initiated stays, same hotel/cash owner, bounded admission, blocked departure, checkpoint and guarded competing activity\nPASS_JVM_HOTEL_DEMAND invalid entrance, missing inbound/return route, unpaid cancellation, destroyed return path and safe recovery\nPASS_JVM_HOTEL_DEMAND external intake lost ACK durable=false\nPASS_JVM_HOTEL_DEMAND external intake lost ACK durable=true\nHOTEL_DEMAND_JVM_PASS 595 checks / 4 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.HotelDemandSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.HotelVipSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_HOTEL_VIP suite-only, active checkpoint, real departure, positive/negative/unknown evidence, interval and abandonment, suffix replay\nPASS_JVM_HOTEL_VIP VIP report lost ACK durable=false\nPASS_JVM_HOTEL_VIP VIP report lost ACK durable=true\nPASS_JVM_HOTEL_VIP actual I0.14b checkpoint: legacy reservation and earned star, normal completion and binding, suffix replay\nHOTEL_VIP_JVM_PASS 452 checks / 4 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.HotelVipSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.ProgressionDriverSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_PROGRESSION_DRIVER budgeted current progression, profile binding, two towers, missing facts, no backdated awards, true top and event, checkpoint\nPASS_JVM_PROGRESSION_DRIVER first award/profile binding lost ACK durable=false\nPASS_JVM_PROGRESSION_DRIVER first award/profile binding lost ACK durable=true\nPROGRESSION_DRIVER_JVM_PASS 497 checks / 3 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.ProgressionDriverSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.ScheduledServiceSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_SCHEDULED_SERVICE two towers, five recurring need/optional visits each, work windows, initial at corridor, exact normal fees, no duplicate person\nPASS_JVM_SCHEDULED_SERVICE window expiry in approach, unresolved purchase, independent tower, real checkpoint and verified ordinary exit\nPASS_JVM_SCHEDULED_SERVICE insufficient remaining time at internal station, abandoned without fee, next work trip\nPASS_JVM_SCHEDULED_SERVICE invalid room target, overlapping work, closed service and missed opportunity\nPASS_JVM_SCHEDULED_SERVICE serving cutoff, missing completion proof, indexed wake, later explicit no-purchase resolution and work\nPASS_JVM_SCHEDULED_SERVICE medical needs with actual staffed vs unstaffed capacity, repeated unmet evidence and no invented income\nPASS_JVM_SCHEDULED_SERVICE agenda/visit/trip lost ACK durable=false\nPASS_JVM_SCHEDULED_SERVICE agenda/visit/trip lost ACK durable=true\nPASS_JVM_SCHEDULED_SERVICE actual I0.15a checkpoint with live service and legacy anchor schedule; suffix replay\nSCHEDULED_SERVICE_JVM_PASS 1596 checks / 9 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.ScheduledServiceSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.WasteSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_WASTE shared transient round budgets, no busy loop, real wake and progress\nPASS_JVM_WASTE two towers, actual service/earn/waste, center ownership, capacity and truck bound, UNKNOWN, removal, recurring pickup, checkpoint and suffix\nPASS_JVM_WASTE hotel checkout atomically produces waste, absent completion and repeated checkout rejected\nPASS_JVM_WASTE service and pickup lost ACK durable=false\nPASS_JVM_WASTE service and pickup lost ACK durable=true\nPASS_JVM_WASTE actual I0.15b checkpoint migration and new suffix\nWASTE_JVM_PASS 810 checks / 6 groups\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.WasteSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.QuoteRetentionSuite"
+      ],
+      "exit": 0,
+      "out": "QUOTE_RETENTION_JVM_PASS 19 checks / 1 group\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.QuoteRetentionSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.ArrivalSourceSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_ARRIVAL_SOURCE underground source qualification, atomic admission, closure/return, quota, two towers, checkpoint and suffix\nPASS_JVM_ARRIVAL_SOURCE promotion preserves person, verified exit releases parking\nPASS_JVM_ARRIVAL_SOURCE hotel shared capacity and completed VIP, kind=PARKING\nPASS_JVM_ARRIVAL_SOURCE hotel shared capacity and completed VIP, kind=METRO\nPASS_JVM_ARRIVAL_SOURCE metro applicant admission uses existing vacancy and route\nPASS_JVM_ARRIVAL_SOURCE actual I0.16a pedestrian/waste checkpoint, unchanged ordinary visitor semantics\nPASS_JVM_ARRIVAL_SOURCE lost ACK durable=false departure=false\nPASS_JVM_ARRIVAL_SOURCE lost ACK durable=true departure=false\nPASS_JVM_ARRIVAL_SOURCE lost ACK durable=false departure=true\nPASS_JVM_ARRIVAL_SOURCE lost ACK durable=true departure=true\nPASS_JVM_ARRIVAL_SOURCE metro lost ACK durable=false\nPASS_JVM_ARRIVAL_SOURCE metro lost ACK durable=true\nARRIVAL_SOURCE_JVM_PASS 62 explicit checks / 12 groups (plus 1703 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.ArrivalSourceSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.RuntimePostSuite"
+      ],
+      "exit": 0,
+      "out": "RUNTIME_POST_JVM_PASS 79 explicit checks / 1 group (plus 147 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.RuntimePostSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.RoomVolumeSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_ROOM_VOLUME explicit two-chunk room and external path, read-only qualification, missing/partial/stale observation, real route revision, ordinary office commissioning and checkpoint\nGU0_DIAGNOSTIC rent_due=100 loaded_earned=1000 unavailable_earned=0 pending_due=100; NOT_PHYSICAL; NOT_PARITY\nPASS_JVM_ROOM_VOLUME negative oracle: real rent occurrence safe pending versus current proof, no automatic retroactive credit; NOT G-U0 PASS\nPASS_JVM_ROOM_VOLUME coherent functional door states, real commission and rent, strict build state unchanged, no absence proof\nPASS_JVM_ROOM_VOLUME reviewed two-chunk room projection: two real logical receipts, partial/external/foreign guards, automatic materialization and profile-bound commission\nPASS_JVM_ROOM_VOLUME candidate projected domain commission with explicit synthetic closure: original rent, sticky invalidation, no boot authority, actual projection and checkpoint; NOT physical acceptance\nROOM_VOLUME_JVM_PASS 134 explicit checks / 5 groups (plus 969 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.RoomVolumeSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.RoomInputSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_ROOM_INPUT actual condition, exact due, historical time boundary, partial absence, reprofile rejection, replay/checkpoint and restart denial\nPASS_JVM_ROOM_INPUT existing driver, explicit reviewed profile resolver, independent tower\nPASS_JVM_ROOM_INPUT per-cell dependency watch: unrelated commits, overlapping scope, fence and stage ABA, route revision, bounded cleanup\nPASS_JVM_ROOM_INPUT held ACK: actual Post samples, non-due calendar barrier, exact negative due, positive historical denial, backpressure, independent tower and replay\nPASS_JVM_ROOM_INPUT partial read, logical ABA, invalid scope cleanup/rebind, unchunking after capture, no inferred future negative or positive authority\nPASS_JVM_ROOM_INPUT change-only ingress, stable partial blocker, incomplete restoration, exact due, rejoin and renewed binding\nPASS_JVM_ROOM_INPUT explicit continuous actual input authority, exact due bounds, condition, ABA and restart denial; fixture coverage only\nPASS_JVM_ROOM_INPUT same-tick two-room atomic batch, shared calendar advance and direct due boundary, rewind/frozen denial\nPASS_JVM_ROOM_INPUT registered scope missing profile resolver fails closed before first durable fact\nPASS_JVM_ROOM_INPUT per-scope retirement, pending input refusal, fail-closed pre-fact marker, re-registration and shutdown cleanup\nPASS_JVM_ROOM_INPUT ordered input lost ACK durable=false\nPASS_JVM_ROOM_INPUT ordered input lost ACK durable=true\nPASS_JVM_ROOM_INPUT actual I0.17g K3r3 physical journal checkpoint migration\nPASS_JVM_ROOM_INPUT lost ACK durable=false\nPASS_JVM_ROOM_INPUT lost ACK durable=true\nROOM_INPUT_JVM_PASS 141 explicit checks / 15 groups (plus 3137 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.RoomInputSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.RoomProfileBindingSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_ROOM_PROFILE_BINDING actual journal/checkpoint/suffix; pre-fact guard, immutable variants, no world read during resolution, future due and stale route isolation\nPASS_JVM_ROOM_PROFILE_BINDING live source and durable profile cannot disagree\nPASS_JVM_ROOM_PROFILE_BINDING binding lost ACK durable=false\nPASS_JVM_ROOM_PROFILE_BINDING binding lost ACK durable=true\nPASS_JVM_ROOM_PROFILE_BINDING initial sealed tick deferral, mandatory same-session accepted baseline, established late change denial\nPASS_JVM_ROOM_PROFILE_BINDING actual I0.17l checkpoint compatibility\nROOM_PROFILE_BINDING_JVM_PASS 27 explicit checks / 6 groups (plus 1088 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.RoomProfileBindingSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.RoomProfileLifecycleSuite"
+      ],
+      "exit": 0,
+      "out": "PASS_JVM_ROOM_PROFILE_LIFECYCLE pending drain, durable suspend, stale route, explicit reviewed replacement, two towers, checkpoint and suffix\nPASS_JVM_ROOM_PROFILE_LIFECYCLE ABA across same profile and identical fact, generation-fenced witness, active replacement\nPASS_JVM_ROOM_PROFILE_LIFECYCLE ordinary commission sweep, missing/blocked/unavailable qualification, exact three-event frame and checkpoint\nPASS_JVM_ROOM_PROFILE_LIFECYCLE commission lost ACK durable=false\nPASS_JVM_ROOM_PROFILE_LIFECYCLE commission lost ACK durable=true\nPASS_JVM_ROOM_PROFILE_LIFECYCLE lost ACK review=false durable=false\nPASS_JVM_ROOM_PROFILE_LIFECYCLE lost ACK review=false durable=true\nPASS_JVM_ROOM_PROFILE_LIFECYCLE lost ACK review=true durable=false\nPASS_JVM_ROOM_PROFILE_LIFECYCLE lost ACK review=true durable=true\nPASS_JVM_ROOM_PROFILE_LIFECYCLE actual I0.17m checkpoint compatibility\nROOM_PROFILE_LIFECYCLE_JVM_PASS 58 explicit checks / 10 groups (plus 1813 shared fixture assertions)\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.RoomProfileLifecycleSuite"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.ArchitectureGate",
+        "/tmp/forge-next/work/src/main/java",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes"
+      ],
+      "exit": 0,
+      "out": "PASS architecture gate: 95 production classes, 10100 compiled dependency rows, acyclic allowed layer graph, no external/Minecraft/test dependency; observed edges: [application -> core, application -> journal, business -> application, business -> calendar, business -> construction, business -> core, business -> economy, business -> journal, business -> navigation, business -> person, business -> tower, business -> world, calendar -> core, calendar -> journal, construction -> core, construction -> economy, construction -> journal, construction -> navigation, construction -> person, construction -> resources, construction -> tower, construction -> world, economy -> core, economy -> journal, lift -> calendar, lift -> core, lift -> journal, lift -> navigation, lift -> person, maintenance -> business, maintenance -> construction, maintenance -> core, maintenance -> economy, maintenance -> journal, maintenance -> person, maintenance -> resources, maintenance -> world, navigation -> core, navigation -> journal, navigation -> tower, person -> calendar, person -> core, person -> journal, person -> navigation, person -> tower, progression -> core, progression -> journal, progression -> tower, resources -> core, resources -> journal, root -> application, root -> business, root -> calendar, root -> construction, root -> core, root -> economy, root -> journal, root -> lift, root -> maintenance, root -> navigation, root -> person, root -> progression, root -> resources, root -> scheduler, root -> security, root -> tower, root -> world, scheduler -> core, scheduler -> journal, security -> application, security -> business, security -> calendar, security -> core, security -> economy, security -> journal, security -> navigation, security -> person, security -> tower, tower -> calendar, tower -> core, tower -> economy, tower -> journal, world -> application, world -> core, world -> journal, world -> resources]\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.ArchitectureGate"
+    },
+    {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.SourceMetrics",
+        "/tmp/forge-next/work/src/main/java/com/simblocktower/foundation"
+      ],
+      "exit": 0,
+      "out": "SOURCE BASELINE: 95 files, 12179 physical source lines, 2963 method/constructor bodies; branch-point heuristic (not coverage or certified cyclomatic complexity)\nREVIEW CellWorkDriver.java:52 planStep decisions=16 span=20\nREVIEW HotelBook.java:226 validateVipRestored decisions=16 span=7\nREVIEW JournalEngine.java:82 open decisions=16 span=35\nREVIEW LiftFleet.java:662 validateRestored decisions=16 span=1\nREVIEW ServiceVisits.java:79 planStep decisions=16 span=15\nREVIEW CalendarTimeline.java:82 planComplete decisions=15 span=11\nREVIEW CondoBook.java:200 derive decisions=15 span=10\nREVIEW HotelBook.java:246 validateExternalAdmission decisions=15 span=8\nREVIEW LiftFleet.java:623 legalCarStep decisions=15 span=13\nREVIEW LogicalBuildBook.java:135 baselineMatches decisions=15 span=6\nCLASS_HOTSPOT LiftFleet.java totalDecisionPoints=548\nCLASS_HOTSPOT HotelBook.java totalDecisionPoints=392\nCLASS_HOTSPOT SimulationDriver.java totalDecisionPoints=355\nCLASS_HOTSPOT ServiceVisits.java totalDecisionPoints=287\nCLASS_HOTSPOT OfficeBook.java totalDecisionPoints=280\n",
+      "err": "",
+      "suite": "com.simblocktower.foundation.SourceMetrics"
+    }
+  ],
+  "negative_control": {
+    "compile": {
+      "command": [
+        "javac",
+        "@/tmp/forge-next/work/dist/test/active-foundation/javac-negative-classes.args"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": "",
+      "argfile_tokens": [
+        "--release",
+        "21",
+        "-encoding",
+        "UTF-8",
+        "-proc:none",
+        "-classpath",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "-d",
+        "/tmp/forge-next/work/dist/test/active-foundation/negative-classes",
+        "/tmp/forge-next/work/dist/test/active-foundation/negative-src/com/simblocktower/foundation/SimulationManifest.java"
+      ]
+    },
+    "result": {
+      "command": [
+        "java",
+        "-Djava.io.tmpdir=/tmp/forge-next/work/dist/test/active-foundation/tmp",
+        "-cp",
+        "/tmp/forge-next/work/dist/test/active-foundation/foundation-classes:/tmp/forge-next/work/dist/test/active-foundation/test-classes",
+        "com.simblocktower.foundation.ArchitectureGate",
+        "/tmp/forge-next/work/dist/test/active-foundation/negative-src",
+        "/tmp/forge-next/work/dist/test/active-foundation/negative-classes"
+      ],
+      "exit": 1,
+      "out": "",
+      "err": "Exception in thread \"main\" java.lang.AssertionError: external/test dependency com.simblocktower.foundation.SimulationManifest -> com.simblocktower.foundation.ArchitectureGate\n\tat com.simblocktower.foundation.ArchitectureGate.main(ArchitectureGate.java:75)\n"
+    },
+    "passed": true
+  }
+}

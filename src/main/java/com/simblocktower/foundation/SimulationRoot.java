@@ -86,6 +86,7 @@ public final class SimulationRoot implements AutoCloseable {
     public final WasteBook waste;
     public final ArrivalSources arrivalSources;
     public final RoomInputBook roomInputs;
+    public final StationAccessCommissioning stationAccessCommissioning;
     public final HotelBook hotels;
     public final CondoBook condos;
     public final HousingLedger housingLedger;
@@ -154,6 +155,7 @@ public final class SimulationRoot implements AutoCloseable {
         waste=new WasteBook(journal,calendar,builds,towers);
         arrivalSources=new ArrivalSources(journal,calendar,builds,towers,routes,people,trips);
         roomInputs=new RoomInputBook(journal,calendar,commissioning,builds,routes,world,offices,cash,saveIdentity);
+        stationAccessCommissioning=new StationAccessCommissioning(lifts,roomInputs,commissioning,builds);
         arrivalSources.installOtherOwner(s->otherSpecialRoomOwner(RoomOwner.ARRIVAL,s));
         arrivalSources.installExternalObligation((p,e)->serviceDemand.ownsReturn(p,e)||hotels.ownsExternalReturn(p,e));
         population.installArrivalGate(arrivalSources);

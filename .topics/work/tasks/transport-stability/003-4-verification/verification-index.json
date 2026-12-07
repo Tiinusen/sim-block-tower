@@ -1,0 +1,102 @@
+{
+  "incoming_workspace_sha256": "95f9e6a25530f8e0b0e63cc590a91a22a878cfa51243cbccc8f1410081bedd2f",
+  "production_members": 121,
+  "production_map_sha256": "b0f32b224d8648a54046d28a59d2f02f436bce5d6c35fadaa2338676e6200b6a",
+  "historical_test_members": 56,
+  "active_identity": {
+    "ledger": "scripts/active-source-revisions.json",
+    "ledger_sha256": "21d5a547935e8decf09733eb62a3924116c2d92971013093e34352940199afbb",
+    "revisions": [
+      {
+        "id": "loaded-board-recovery",
+        "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+        "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+        "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+      }
+    ]
+  },
+  "changed_scripts": {
+    "scripts/active_source_identity.py": {
+      "before": "c2153c018250d3d99c2853ca215ebdae091a40c25ca5a303a64ac80dccfea0c0",
+      "after": "e5ecb3166bf17aee8b453972138af9267b75eb78d542997aaed55c6ff9a09391"
+    },
+    "scripts/native_activation.py": {
+      "before": "5b8ddf8874308bed09aacdabae7f6ce29e0ce688a48f4cf15bba2662e09ae67f",
+      "after": "24635e692bf356793acb4debd7f8665e02e1d7969e079abb56868d9bb48b7d27"
+    },
+    "scripts/run_active_foundation.py": {
+      "before": "639dddaaa3193302e116486824f911d11055567cc01039bfa340ba83efa84c10",
+      "after": "16d3b2280cc402cb070191f0d29091a4695036c5e8d33d0ccc182bb3094292f4"
+    },
+    "scripts/activation_checks.py": {
+      "before": "55e91deda5fc5c1ace9c54d24f9642cdd794a8dd802073b26855e4cb0d73c104",
+      "after": "7c62489d5bb9e269a00e1bac51ec772c32f7c778e448173f05721b328f95033f"
+    }
+  },
+  "preserved_composition": {
+    "experiments/preserved/foundation-regression/activation-composition/src/main/resources/META-INF/neoforge.mods.toml": "f0c0bb7a5bb21056e6db4d8713000ee4992cab261e8d387301fff05a6ab51247",
+    "experiments/preserved/foundation-regression/activation-composition/src/main/java/com/simblocktower/neoforge/SimBlockTower.java": "217589abd19c0960a97a43abdb4ba523fe45aabf2f5888931696aadf0360e5d1"
+  },
+  "local_artifacts": {
+    "activation-checks-evolved-concurrent-failed.txt": "f92c3f0290bda4f8d22b0159a33e0f1155cf3bf40421d8a4971185ebeb3234e5",
+    "activation-checks-concurrent-failed.txt": "ecc621eabc4a9dc2b6415600c3aa7396f9fc8446865851da517b3dd23e726b6d",
+    "activation-checks-evolved-final.txt": "3e1d03d975194fe76abbe71dc18a989441dea3f7abbfb357f4564e471a0172d4",
+    "foundation-interrupted.txt": "81f435f6174b1c86d01cb92271dcaaf1048582671ec9a4d2115177d395aa9f42",
+    "activation-checks-final.txt": "9dbc3b8bc5ca7d850b3ddcb2270244f5e1e34435b827171e146445b5fabdf917",
+    "activation-checks-evolved.txt": "f3eee075745022bd057a2badd45a36315e1fdf0171653f96c097040d5adc6341",
+    "foundation-interrupted-receipt.json": "182750a9298fda19e56ed1578f94d9e4d11234fdacbbf739cac2b322b1c8b175",
+    "synthetic-evolution-recipe.json": "7d05a88c14c9fc691cdf7143e2351d9d6937ae91111ce5ecabb8a2bfb010ac78",
+    "trace-filename-targeted.txt": "ae3d98e954332e726665f0fe8ee05d988de1ff75ca558cdd2434109579b53569",
+    "activation-checks.txt": "e7bd23d02b4d555213e87b8bccf2a3b6ecef10b2f9e07a070c03bb4a4abcc8f2",
+    "foundation-final.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b",
+    "foundation-receipt.json": "388dfb74b80de8c94457bc03498ab686d20ef38bc49da8c8a23e50bdfd8e1e80",
+    "foundation-rerun.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b",
+    "foundation-final-receipt.json": "2e6168cfa005197450e057bd1e01d267c73b9805ac6e7768ad3031367b87a6c8"
+  },
+  "activation": {
+    "actual": {
+      "tests": 59,
+      "state": "PASS"
+    },
+    "synthetic_extended": {
+      "tests": 59,
+      "state": "PASS",
+      "production_members": 123,
+      "scope": "disposable control only"
+    }
+  },
+  "foundation": {
+    "compile_exit": [
+      0,
+      0
+    ],
+    "suite_count": 54,
+    "negative_control": true,
+    "native": "NOT_RUN"
+  },
+  "runtime_boundary": "Linux, JDK21 Foundation only; no JDK25, native build or Minecraft run",
+  "pre_trace_filename_fix_scripts": {
+    "scripts/active_source_identity.py": "2023352559d4363e29732e92ba2d6ad6badc6df312c1faaf2a4f3f4aa6487d1d",
+    "scripts/native_activation.py": "24635e692bf356793acb4debd7f8665e02e1d7969e079abb56868d9bb48b7d27",
+    "scripts/run_active_foundation.py": "16d3b2280cc402cb070191f0d29091a4695036c5e8d33d0ccc182bb3094292f4",
+    "scripts/activation_checks.py": "01c67b26aa28e77c34c2a2ddaf7ee0f59bba1d10fb220888095c54bf04872af9"
+  },
+  "post_trace_filename_fix": {
+    "targeted_controls": 2,
+    "targeted_state": "PASS",
+    "concurrent_actual": "58/59; synthetic live-probe 2s timeout",
+    "concurrent_evolved": "58/59; synthetic manual-client startup 2s timeout",
+    "interpretation": "Parallel suites and Foundation resource contention is a plausible contributor, not proved causal. Do not waive timeout or change test limits.",
+    "foundation": {
+      "suite_count": 54,
+      "compile_exit": [
+        0,
+        0
+      ],
+      "negative_control": true,
+      "native": "NOT_RUN"
+    },
+    "sequential_actual": "59/59 PASS",
+    "sequential_evolved": "59/59 PASS"
+  }
+}

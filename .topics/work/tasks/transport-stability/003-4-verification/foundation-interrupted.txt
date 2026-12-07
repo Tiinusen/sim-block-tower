@@ -1,0 +1,13 @@
+EXACT_SOURCE_IDENTITY_PASS 329 members: source-manifest.json
+FROZEN_I0.18zk_SOURCE_TRANSFER_PASS; 328 original checksum entries; no product build
+FoundationSuite 0
+FoundationStressSuite 0
+AsyncFoundationSuite 0
+DebtRegressionSuite 0
+CheckpointRetentionSuite 0
+TowerRegistrySuite 0
+LandEconomySuite 0
+CalendarTimelineSuite 0
+ConstructionSuite 0
+PersonTravelSuite 0
+LiftFleetSuite 0

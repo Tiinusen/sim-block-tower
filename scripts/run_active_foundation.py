@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'experiments/preserved/frozen-baseline'
 sys.path.insert(0,str(BASE))
 from restore import frozen, content
-from active_source_identity import expected as expected_current_sources
+from active_source_identity import base_members, expected as expected_current_sources, verify_production
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def run(cmd,cwd,timeout=180):
@@ -15,6 +15,33 @@ def run(cmd,cwd,timeout=180):
         return {'command':list(map(str,cmd)),'exit':p.returncode,'out':p.stdout,'err':p.stderr}
     except subprocess.TimeoutExpired as e:
         return {'command':list(map(str,cmd)),'exit':None,'out':(e.stdout or b'').decode(errors='replace'),'err':'TIMEOUT '+(e.stderr or b'').decode(errors='replace')}
+
+def active_inputs(root, historical_members):
+    """Qualify frozen membership and exact current input bytes, before javac.
+
+    This is also callable by a disposable source-gate negative control.
+    """
+    root=Path(root).absolute()
+    src=root/'src/main/java'; foundation=src/'com/simblocktower/foundation'
+    tests=root/'src/test/java/com/simblocktower/foundation'
+    prod=sorted(foundation.rglob('*.java')); test=sorted(tests.rglob('*.java'))
+    adapters=sorted((src/'com/simblocktower/neoforge').rglob('*.java'))
+    resources=sorted(p for p in (root/'src/main/resources').rglob('*') if p.is_file())
+    # Keep the frozen membership proof separate from the current revision chain.
+    # The original composition members are part of base, not perpetual byte locks.
+    base=base_members(root)
+    composition={'src/main/java/com/simblocktower/neoforge/SimBlockTower.java','src/main/resources/META-INF/neoforge.mods.toml'}
+    historical={n.removeprefix('adapter/') for n in historical_members if n.startswith(('src/main/java/','src/test/java/','adapter/src/main/java/','adapter/src/main/resources/'))}
+    assert set(base)==historical|composition and not historical&composition,'Frozen membership mismatch'
+    assert len(base)==177 and len([n for n in base if n.startswith('src/test/')])==56
+    assert set(src.rglob('*.java'))==set(prod+adapters)
+    mapped,identity=expected_current_sources(root)
+    production,verified=verify_production(root)
+    assert identity==verified and production=={p:h for p,h in mapped.items() if p.startswith('src/main/')},'Current source identity changed'
+    assert set(mapped)=={p.relative_to(root).as_posix() for p in prod+test+adapters+resources},'Current source membership mismatch'
+    for p in prod+test+adapters+resources:
+        assert not p.is_symlink() and p.resolve().is_relative_to(root) and sha(p)==mapped[p.relative_to(root).as_posix()],p
+    return src,foundation,prod,test,adapters,resources,identity
 
 def main():
     rows=frozen(); by={r['member']:r for r in rows}
@@ -31,24 +58,7 @@ def main():
     for r in rows:
         if r['member'].startswith('VERIFIERING/compatibility/'):
             p=out/r['member']; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(content(r))
-    src=ROOT/'src/main/java'; foundation=src/'com/simblocktower/foundation'
-    tests=ROOT/'src/test/java/com/simblocktower/foundation'
-    prod=sorted(foundation.rglob('*.java')); test=sorted(tests.rglob('*.java'))
-    adapters=sorted((src/'com/simblocktower/neoforge').rglob('*.java'))
-    resources=sorted(p for p in (ROOT/'src/main/resources').rglob('*') if p.is_file())
-    additions={r['path']:r['sha256'] for r in json.loads((ROOT/'experiments/preserved/foundation-regression/activation-composition-map.json').read_text())['additions']}
-    assert set(additions)=={'src/main/java/com/simblocktower/neoforge/SimBlockTower.java','src/main/resources/META-INF/neoforge.mods.toml'}
-    for path, digest in additions.items(): assert sha(ROOT/path)==digest,path
-    # Membership is separate from target compilation: no adapter classes on JVM classpath.
-    for prefix, paths in [('src/main/java/',prod),('src/test/java/',test),('adapter/src/main/java/',adapters),('adapter/src/main/resources/',resources)]:
-        wanted={n.removeprefix('adapter/') for n in by if n.startswith(prefix)}
-        assert wanted=={p.relative_to(ROOT).as_posix() for p in paths if p.relative_to(ROOT).as_posix() not in additions},prefix
-    assert set(src.rglob('*.java'))==set(prod+adapters)
-    assert len(prod)==94 and len(test)==56 and len(adapters)==23 and len(resources)==4
-    mapped,identity=expected_current_sources(ROOT)
-    assert set(mapped)=={p.relative_to(ROOT).as_posix() for p in prod+test+adapters+resources},'Current source membership mismatch'
-    for p in prod+test+adapters+resources:
-        assert not p.is_symlink() and p.resolve().is_relative_to(ROOT) and sha(p)==mapped[p.relative_to(ROOT).as_posix()],p
+    src,foundation,prod,test,adapters,resources,identity=active_inputs(ROOT,by)
     classes=out/'foundation-classes'; tc=out/'test-classes'; empty=out/'empty-classpath'; tmp=out/'tmp'
     for p in (classes,tc,empty,tmp): p.mkdir()
     receipt={'boundary':'Active source Foundation JVM only; native adapter source membership only, native compile NOT_RUN','active_source_identity':identity,'runtime':run(['java','-version'],out),'javac':run(['javac','-version'],out),'inputs':[{'path':p.relative_to(ROOT).as_posix(),'sha256':sha(p)} for p in prod+test+adapters+resources],'compile':[],'results':[]}

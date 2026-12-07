@@ -10,6 +10,18 @@
       "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
       "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
       "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+    },
+    {
+      "id": "station-access-registration",
+      "recipe": "scripts/source-revisions/station-access-registration.json",
+      "sha256": "cd29836ff9537627e5ce4db3379d88ac668b562b2f696a6c365ffc0e4f02bd1a",
+      "evidence": ".topics/work/tasks/transport-stability/003-5-station-access-registration-and-replay.trace.md"
+    },
+    {
+      "id": "station-room-commissioning",
+      "recipe": "scripts/source-revisions/station-room-commissioning.json",
+      "sha256": "2d166b5139b9c19f37540fe0428872598d71760285174de2c596676c6af62efb",
+      "evidence": ".topics/work/tasks/transport-stability/003-6-station-room-commissioning.trace.md"
     }
   ]
 }
