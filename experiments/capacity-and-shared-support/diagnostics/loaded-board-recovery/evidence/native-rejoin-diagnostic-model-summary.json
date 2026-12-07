@@ -1,0 +1,216 @@
+{
+  "result": "PASS_LOCAL_PROFILE_MODEL_NOT_NATIVE",
+  "candidate": "9cefa8764dea90ca2e03c396600436d225b17119771e703ee520346aab097bc5",
+  "inputs": {
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/diagnostic-candidate.json": "9cefa8764dea90ca2e03c396600436d225b17119771e703ee520346aab097bc5",
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/run.py": "96e0157d137addcac783d3138bc7cf144c6fd63b47313282d73ee6fc55e4f994",
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/NativeBoardLifecycleModelAudit.java": "a487f33550472578760a08d649937bbd0bc2ee499668e7943109eb593429f156",
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/verify_native_profile_model.py": "4e4805ee0f33879b5ce4b9df7656baa6e4961205b8070db2896d63276d5a0249",
+    "scripts/native_activation.py": "8757f265d06bfe1b1ba9ba181a6f8b5f41459ed2409b0ee92c463ed5023449f9",
+    "scripts/native_scenarios/mobility_diagnostics.py": "c2054a57507ee084c8be232515fa6dc6fbc9c2baf152f01c36d0484f5629d4a6",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationClient.java": "78ce244388364c201944757d0e9e3fe2baae703cbcdb02913fa259110cadb2ad",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationSignals.java": "6aaa6ffa3a4de5a9aef7e7cb311991fa2b8ca12bce96a1737cad732a759ef883",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java": "b594a519d842f4cb147d7edddc1bea2d691635a5f2d17b2fc70f9ffdb11f7a37",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java": "2fcfa624635ec1cf70b03e96ba36c297df0bd41857c86874bbf928b4ddd43a3e",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportDeadline.java": "02c4cb60ee3d694317986ded69c31ccd46195b021ef60f793b0622ea4d641d0e",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportInputStress.java": "e1f584a10f782f6266ccb12b68ce1377e429f3de511c6ab1dfce6bfea0bebf75",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportProbe.java": "3065a6d2832bc13ab4adaa66147b95d418cbe4da7c3c119d396b4497beb56b9f",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportScenario.java": "efd9b1643be18731d5ccf0bb1934093764811145a3a5208ef82e01249f86de55"
+  },
+  "baseline_runs": [
+    {
+      "name": "core-compile",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "adapter-compile",
+      "exit": 0,
+      "log_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+    },
+    {
+      "name": "journal-audit-compile",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "held",
+      "exit": 0,
+      "log_sha256": "a0c89c75b985dda93e167910b7ffc5f0cd662200cdf3eaaab303d48cded6321e"
+    },
+    {
+      "name": "held-journal-audit",
+      "exit": 0,
+      "log_sha256": "fcf2e09d0f530a96cc66cb34a8ea045746740e9e1c28d5546bc6d8b6e4f33454"
+    },
+    {
+      "name": "recovery",
+      "exit": 0,
+      "log_sha256": "8ffaf3ffc14438708bc7e1120e3a9c8246b080fd8f41814fa4618b48be232a1b"
+    }
+  ],
+  "profile_runs": [
+    {
+      "name": "baseline",
+      "exit": 0,
+      "log_sha256": "1323003674342b2c227e9762a6f4974222f50387846a7dc4bcd15d10a950fce1"
+    },
+    {
+      "name": "compile-exact-probe-model",
+      "exit": 0,
+      "log_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+    },
+    {
+      "name": "actual-profile-model",
+      "exit": 0,
+      "log_sha256": "97943f4ad4689a3ece64e92558ab36444c5765baa407e6db24845d60716b04c1"
+    }
+  ],
+  "model_shims": {
+    "ServerPlayer.java": "173c8fa93930f1d1c2c7e05ae86c88db5fc39bcdc9b98721bfbf904b928eb64c",
+    "ServerLevel.java": "6c62e1b16acfd1ccd01d9f67d43ec0dd0609dfd92b777e4fc323041b691082e1",
+    "ProfileMovementModel.java": "24a1c46eff7154243b7d56bae8c08fbe67cdb08017d47f12aee95a87ea524bf5"
+  },
+  "independent_journal": {
+    "scope": "JVM model only; actual new probe methods, retained model world objects",
+    "checkpoint_seal": 214,
+    "reopen": 215,
+    "boot": 216,
+    "original_offers": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "original_riders": [
+      1
+    ],
+    "returned_orders": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "retained_orders": [
+      1
+    ],
+    "overflow_order": 22,
+    "last_settlement": 281,
+    "closing": 282,
+    "verified_close": 284,
+    "moving": 286,
+    "verified_first_motion": 288,
+    "final_seal": 289
+  },
+  "negative_host_oracle_controls": [
+    {
+      "case": "wrong save identity",
+      "outcome": "REJECTED",
+      "reason": "Not the original sealed save/new session"
+    },
+    {
+      "case": "reused save session",
+      "outcome": "REJECTED",
+      "reason": "Not the original sealed save/new session"
+    },
+    {
+      "case": "unsettled offer",
+      "outcome": "REJECTED",
+      "reason": "Original outstanding offers did not safely settle"
+    },
+    {
+      "case": "changed ticket identity",
+      "outcome": "REJECTED",
+      "reason": "Original ticket identity/custody changed"
+    },
+    {
+      "case": "premature close",
+      "outcome": "REJECTED",
+      "reason": "Departure before all original offers settled"
+    },
+    {
+      "case": "missing door receipt",
+      "outcome": "REJECTED",
+      "reason": "Missing unique verified physical receipt"
+    }
+  ],
+  "first_journal_sha256": "dde5ac1bf560b673bc874b018d4bfa610086bc121129930e4e5cdb1b37550f33",
+  "second_journal_sha256": "05c4c945b2a2b14fa795f7e1787f48a630321bc5c0d2eb4b757a548c2c07e909",
+  "original_prefix_preserved": true,
+  "limits": [
+    "Model retains same MinecraftServer/ServerLevel and entity objects across actual journal stop/open; new modeled LocalPlayer. No native compile, actual vanilla world serialization, real player login or Windows execution.",
+    "Two model-only API compatibility shims and movement-loop extraction; unchanged canonical source; observation-only successor candidate.",
+    "Host audit negative cases are mutated parsed event views, not actual modified raw journal runs.",
+    "Actual new native observation candidate is not yet compiled with JDK25 or executed. No known failing physical predicate fixed; instrumentation and bounded diagnostic timeout only."
+  ],
+  "previous_native_failure": "native-board-failed-summary.json",
+  "diagnostic_cases": [
+    "RECOVERY_DIAGNOSIS missing original entity NPC_BOUND_BODY_UNAVAILABLE order=2 person=00005342-544d-3132-0000-000000000064 binding=Body[generation=1, entity=6e74ecca-ff66-442a-9cb7-662069309f7e, state=ACTIVE]",
+    "RECOVERY_DIAGNOSIS wrong generation marker NPC_BOUND_BODY_UNAVAILABLE order=2 person=00005342-544d-3132-0000-000000000064 binding=Body[generation=1, entity=6e74ecca-ff66-442a-9cb7-662069309f7e, state=ACTIVE]",
+    "RECOVERY_DIAGNOSIS door readback mismatch OPEN_DOOR_READBACK cell=CellKey[dimension=minecraft:overworld, x=1042, y=61, z=1037] expected=lift-door:north:right:lower:open ledger=Optional[Cell[owner=TowerId[value=00005342-544d-3132-0000-000000000003], revision=1, expected=lift-door:north:right:lower:open, quarantined=false]] active=Optional.empty read=Observation[availability=ENTITY_TICKING, fingerprint=air, generation=4]",
+    "RECOVERY_DIAGNOSIS foreign cabin body FOREIGN_BODY_OVERLAP entity=0e90a8a5-6d9f-4d55-9926-51b5f94d83a7 class=Villager aabb=1041.2,61.0,1034.2,1041.8,62.95,1034.8 manifestOrders=[]",
+    "RECOVERY_DIAGNOSIS duplicate binding in loaded station DUPLICATE_BINDING 0e90a8a5-6d9f-4d55-9926-51b5f94d83a7",
+    "RECOVERY_DIAGNOSIS unloaded entities CABIN_READBACK WAIT_LOADED mismatch=CellKey[dimension=minecraft:overworld, x=1041, y=60, z=1033]",
+    "RECOVERY_DIAGNOSIS no ACK WAIT_FRESH_PLAYER_ACK order=1 session=null deep=true"
+  ],
+  "recovery_terminal": "LOADED_BOARD_REJOIN_MODEL_PASS checks=1417 returned=20 retained=1 originalBodies=20 overflowOrder=22 writesSinceRejoin=30 native=NOT_RUN",
+  "held_terminal": "CAPACITY_JOURNAL_REPLAY_PASS sequence=531 bodies=21 arrivals=21 unique_landings=21 originals=21 overflow=1 resumed=OperationId[value=8b1ab806-c316-3226-a05f-c667817f0f68] total_groups=26 other_pending=[] posts=[1161, 1166, 1174, 1179, 1184, 1189, 1195, 1200, 1206, 1232, 1237, 1242, 1249, 1254, 1260, 1265, 1270, 1275, 1280, 1286, 1297]",
+  "diagnostic_progress_samples": [
+    "WAIT_RESTORED_CHUNKS",
+    "CABIN_READBACK WAIT_LOADED mismatch=CellKey[dimension=minecraft:overworld, x=1041, y=60, z=1033]",
+    "CONFIRM_ORIGINAL_NPC_BODIES count=20",
+    "ARMED_BOARD_6_231 physicalWrites=0",
+    "ARMED_BOARD_10_153 physicalWrites=0",
+    "ARMED_BOARD_11_140 physicalWrites=0",
+    "ARMED_BOARD_15_78 physicalWrites=0",
+    "ARMED_BOARD_16_76 physicalWrites=0",
+    "ARMED_BOARD_17_73 physicalWrites=0",
+    "ARMED_BOARD_18_69 physicalWrites=0",
+    "ARMED_BOARD_19_64 physicalWrites=0",
+    "ARMED_BOARD_20_58 physicalWrites=0",
+    "ARMED_BOARD_21_51 physicalWrites=0",
+    "ARMED_BOARD_22_43 physicalWrites=0",
+    "ARMED_BOARD_23_34 physicalWrites=0",
+    "ARMED_BOARD_24_24 physicalWrites=0",
+    "ARMED_BOARD_25_13 physicalWrites=0",
+    "ARMED_MOVING_29_1 physicalWrites=30"
+  ],
+  "deadline_control": {
+    "source_sha256": "589d4e66e05859421e4857867a7ae756802273a504b1145d6daefb22d14b7739",
+    "exit": 0,
+    "stdout": "RECOVERY_DEADLINE_PASS six controls; unchanged reason does not extend timeout",
+    "scope": "Deterministic deadline primitive using the actual selected probe compiled class; not native time measurement."
+  }
+}

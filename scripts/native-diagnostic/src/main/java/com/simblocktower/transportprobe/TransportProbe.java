@@ -64,6 +64,30 @@ public final class TransportProbe {
     private Properties recovery;
     private boolean recoveryComposed,recoveryArmed;
     private long recoveryWrites;
+    private final TransportDeadline recoveryDeadline=new TransportDeadline();
+    private boolean recoveryDeadlineStarted;
+    private String recoveryLastStatus="";
+    private int recoveryStatusSamples;
+    /** Test-only reader; ordinary diagnostic builds still compile against canonical
+     * classes without the experimental observation method. Never grants authority. */
+    private String recoveryObservation() throws ReflectiveOperationException{
+        return (String)NativeLiftAccess.class.getMethod("rejoinDiagnostic").invoke(lift);
+    }
+    private boolean recoveryProgress(String status){
+        long now=System.nanoTime();
+        if(!recoveryDeadlineStarted){recoveryDeadline.start(now);recoveryDeadlineStarted=true;}
+        // Deadline key excludes moving AABB/ACK UUID detail; reason changes and
+        // actual durable phase/ticket progress matter, not tick or calendar noise.
+        String key=status.split(" ",2)[0];
+        recoveryDeadline.progress(now,key);
+        if(!key.equals(recoveryLastStatus)){
+            recoveryLastStatus=key;
+            if(recoveryStatusSamples++<64)log("RECOVERY_OBSERVATION",status);
+        }
+        String expired=recoveryDeadline.expired(now,60*TransportDeadline.SECOND,20*TransportDeadline.SECOND);
+        if(expired==null)return true;
+        finish("INCOMPLETE_TIMEOUT",expired+"; BOARD recovery; last="+status+"; "+diagnostic());return false;
+    }
     private Car recoveryCar;
     private List<Ticket> recoveryManifest=List.of();
     private final Map<UUID,Body> recoveryBodies=new LinkedHashMap<>();
@@ -259,8 +283,9 @@ public final class TransportProbe {
      * arena configuration. No setup, paint, new tickets, spawning or teleport. */
     private void resumeBoard(){
         try{
-            if(++warmup>2400||System.nanoTime()-startAt>150*TransportDeadline.SECOND){finish("INCOMPLETE_TIMEOUT","BOARD recovery; "+diagnostic());return;}
+            if(++warmup>1200||System.nanoTime()-startAt>65*TransportDeadline.SECOND){finish("INCOMPLETE_TIMEOUT","BOARD recovery absolute deadline; last="+recoveryLastStatus+"; "+diagnostic());return;}
             if(!recoveryComposed){
+                if(!recoveryProgress("WAIT_RESTORED_CHUNKS"))return;
                 rt.post();if(rt.lane.metrics().inFlight()||!readyChunks())return;
                 verifyOriginalBoard();capacity=new CapacityScenario();capacity.configure();
                 recoveryComposed=true;log("RECOVERY_REATTACHED","no setup steps; writes="+rt.port.writes());return;
@@ -269,7 +294,9 @@ public final class TransportProbe {
                 // Entity load and the real brain/identity fences are part of the proof.
                 for(var entry:recoveryBodies.entrySet()){
                     var b=entry.getValue();var v=level.getEntity(b.entity());
-                    if(!(v instanceof Villager npc)||!npc.isAlive()||!NativeStationPresence.marked(npc)||!npc.isNoAi())return;
+                    if(!(v instanceof Villager npc)||!npc.isAlive()||!NativeStationPresence.marked(npc)||!npc.isNoAi()){
+                        recoveryProgress("WAIT_ORIGINAL_NPC person="+entry.getKey()+" entity="+b.entity()+" actual="+(v==null?"missing":v.getClass().getSimpleName()));return;
+                    }
                 }
                 if(!rt.root.hasRuntimeDriver()){
                     rt.root.driver(new SimulationDriver.Ports(s->false,(o,p,t)->CashTypes.RevenueProof.UNKNOWN,motion,(p,t)->false,null,0,null,0,motion),Set.of(Mode.LIFT),64,null,0,null,null,capacity.ports);
@@ -283,10 +310,12 @@ public final class TransportProbe {
             if(!recoveryArmed){
                 if(!root.lifts.reconciledCar(CAR)){
                     require(c.equals(recoveryCar)&&root.lifts.manifest(CAR).equals(recoveryManifest)&&rt.port.writes()==recoveryWrites,"unarmed car advanced or wrote");
+                    recoveryProgress(recoveryObservation());
                     return;
                 }
                 recoveryArmed=true;log("RECOVERY_REJOIN","post="+rt.posts()+"; sequence="+root.sequence()+"; car="+c);
             }
+            if(!recoveryProgress("ARMED_"+c.phase()+"_"+c.revision()+"_"+root.lifts.manifest(CAR).stream().mapToLong(Ticket::order).sum()+" physicalWrites="+rt.port.writes()))return;
             if(c.phase()!=Phase.MOVING)return;
             int returned=0,retained=0;
             for(var old:recoveryManifest){

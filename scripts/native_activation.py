@@ -338,8 +338,8 @@ def source_members():
 CANDIDATE_RECIPES = {
     'boarding-opportunity': ('experiments/capacity-and-shared-support/diagnostics/boarding-opportunity/candidate.json',
                              'e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c'),
-    'loaded-board-recovery': ('experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/candidate.json',
-                              'e3ec28d662ba66c35a91e9e55fce529873b77ef72ef0da3e6f367dbc776d3eac')
+    'loaded-board-recovery': ('experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/diagnostic-candidate.json',
+                              '9cefa8764dea90ca2e03c396600436d225b17119771e703ee520346aab097bc5')
 }
 CANDIDATE_SCENARIOS = {'boarding-opportunity': frozenset(('capacity-control','capacity-held')),
                        'loaded-board-recovery': frozenset(('loaded-board-recovery',))}

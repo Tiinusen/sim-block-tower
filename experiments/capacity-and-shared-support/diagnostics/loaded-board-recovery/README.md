@@ -74,3 +74,49 @@ and identities. No new native compilation, Minecraft run or actual native
 serialization/reconnect proof has yet occurred. The selected native batch
 itself is the next verification gate; do not land product code based on this
 model. Ordinary product source bytes and previous model witnesses are unchanged.
+
+## Native observation successor after Sigma's failed return (9)
+
+The original `candidate.json` (SHA-256 `e3ec28d662ba66c35a91e9e55fce529873b77ef72ef0da3e6f367dbc776d3eac`)
+remains the exact previously executed candidate. `diagnostic-candidate.json`
+(SHA-256 `9cefa8764dea90ca2e03c396600436d225b17119771e703ee520346aab097bc5`) adds observation-only reason reporting in NativeLiftAccess,
+with unchanged safety predicates and the same three other candidate files.
+The native runner's explicit `loaded-board-recovery` candidate ID now selects
+this exact successor. The probe reads the last recovery observation through a
+diagnostic-only accessor; ordinary canonical builds do not need that method.
+No canonical source or gameplay policy changed. This does NOT claim to fix the
+native predicate that blocked the previous run.
+
+Reproduce the successor with JDK21 locally:
+```
+python -B experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/verify_native_profile_model.py --output dist/test/board-rejoin-diagnostic-model
+```
+This uses the original model witnesses plus six physical negative-case reason
+assertions and one missing-client-ACK reason assertion. It compiles the actual
+selected probe against the staged candidate and audits the journal pair, with
+six hostile parsed-event controls. The original standalone `run.py` defaults
+to the original candidate; use `--diagnostic` for the successor. The historical
+54-invocation Foundation receipt remains for the prior candidate; all three
+Foundation candidate files are byte-identical between recipes, but a full
+new Foundation invocation set was not run for this observation-only change.
+
+The unchanged `TransportDeadline` class is tested at the new 60-second hard
+and 20-second unchanged-key policy by compiling `RecoveryDeadlineAudit.java`
+against the actual profile-model `classes` directory and running
+`com.simblocktower.transportprobe.RecoveryDeadlineAudit`. This is a deterministic
+clock control, not a native timing measurement.
+
+Native operator: Ctrl+V, one Creative Superflat world, then automatic
+conditional second boot. Return `dist/test/SBT-ACTIVATION-LATEST.zip` even on
+failure. Boot2 emits `RECOVERY_OBSERVATION` on change of reason (max 64 change
+records) and the final diagnostic; the same reason cannot renew the 20-second
+stagnation timer. The test stops at 60 seconds under its recovery deadline,
+with a separate hard bound of 1200 Posts / 65 seconds even if no idle-lane
+sample can be acquired. An external host failure is still governed by the
+ordinary runner bounds. No third boot. Do not retry an identical failure
+without inspecting its new discriminator. Ctrl+B unchanged.
+
+Compact prior native result: `evidence/native-board-failed-summary.json`.
+Compact current local qualification: `evidence/native-rejoin-diagnostic-model-summary.json`.
+The original Sigma return ZIP is the retained raw native source; keep outside
+Git. Native compile/recovery of the observation successor is unverified.

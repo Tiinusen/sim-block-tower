@@ -1,0 +1,105 @@
+{
+  "scope": "Actual Sigma Windows/JDK25 native result; exact earlier recovery candidate. Not a completed physical recovery.",
+  "raw_archive": {
+    "name": "SBT-ACTIVATION-LATEST(9).zip",
+    "sha256": "6bf96231f444222d27afb3cf212a7625c62d11f6dfe3e299e90721a7fc091a24",
+    "bytes": 3252469,
+    "retention": "Original operator-return archive remains outside Git; holder must retain it for exceptional audit. No external publication asserted.",
+    "members": {
+      "native-capacity-recovery-checkpoint/foundation-v1.journal": {
+        "sha256": "d7bf3fa6471ddff09e7497c8f46bdf0b9df9fa685dcf2de63d0cf0696d533c21",
+        "bytes": 218080
+      },
+      "native-capacity-recovery-resume/foundation-v1.journal": {
+        "sha256": "b738c8eac611dc59d0b1bcf2eaf96aa11712e43584d006f6e233a486fe923b61",
+        "bytes": 287237
+      },
+      "receipt.json": {
+        "sha256": "dbbd074bfa745e23a32517eee18e2604fbf071fa2de4705bffcd461c6a1ca042",
+        "bytes": 108676
+      },
+      "candidate.jar": {
+        "sha256": "9044609730144908e6aebb35447cc17b58d9e8a3b2293a932a1b286fa918e65a",
+        "bytes": 1558479
+      },
+      "diagnostic-composition.jar": {
+        "sha256": "b646666cda2d01dab0b3100b09d98baadb6b618ded0e634fb4236b8991e1ebf4",
+        "bytes": 1656169
+      },
+      "native-capacity-recovery-checkpoint/sbt-k3-evidence/recovery-checkpoint.properties": {
+        "sha256": "e9cfce519bb2f21632ea55f95328c8d9a9ecf6deba210e775bd4ae435ef1b447",
+        "bytes": 15060
+      },
+      "native-capacity-recovery-resume/sbt-k3-evidence/events-8f86c614-337c-49a4-b1db-44b0e7cf1885.tsv": {
+        "sha256": "0964fa4403ec1a5b5b5ec8ad2947add3f18a6fdd9efa624525880db0579e9f71",
+        "bytes": 9291
+      }
+    }
+  },
+  "run_id": "20261207T001605Z-5aefe409",
+  "candidate_recipe_sha256": "e3ec28d662ba66c35a91e9e55fce529873b77ef72ef0da3e6f367dbc776d3eac",
+  "compiled_candidate": {
+    "ordinary_candidate_sha256": "9044609730144908e6aebb35447cc17b58d9e8a3b2293a932a1b286fa918e65a",
+    "diagnostic_jar_sha256": "b646666cda2d01dab0b3100b09d98baadb6b618ded0e634fb4236b8991e1ebf4",
+    "matching_product_classes": 666,
+    "excluded_entry": "com/simblocktower/neoforge/SimBlockTower.class",
+    "ordinary_mod_loaded": false
+  },
+  "native_build": "PASS_COMPILE_AND_INSPECTION",
+  "jdk_version": "openjdk version \"25.0.5\" 2026-10-20 LTS\nOpenJDK Runtime Environment Temurin-25.0.5+8 (build 25.0.5+8-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5+8 (build 25.0.5+8-LTS, mixed mode, sharing)",
+  "arms": [
+    {
+      "name": "capacity-recovery-checkpoint",
+      "state": "COLLECTED",
+      "timings": {
+        "client_ready_s": 13.649,
+        "world_claimed_s": 24.749,
+        "terminal_s": 84.509,
+        "exit_s": 87.573
+      },
+      "token": "d198a74c-6504-4a47-b0bb-dbdcfc1fac47"
+    },
+    {
+      "name": "capacity-recovery-resume",
+      "state": "FAILED_OR_INCOMPLETE",
+      "timings": {
+        "client_ready_s": 13.635,
+        "world_claimed_s": 14.667,
+        "terminal_s": 136.277,
+        "exit_s": 138.31
+      },
+      "token": "8f86c614-337c-49a4-b1db-44b0e7cf1885"
+    }
+  ],
+  "journal": {
+    "checkpoint_frames": 233,
+    "reopen_frames": 1035,
+    "prefix_identical": true,
+    "tail_event_counts": {
+      "save.world.open.v1": 1,
+      "job.boot.v1": 1,
+      "calendar.cursor.v1": 799,
+      "save.world.seal.v1": 1
+    },
+    "checkpoint_seal": 233,
+    "reopen": 234,
+    "boot": 235,
+    "final_seal": 1035,
+    "last_car": {
+      "phase": "BOARD",
+      "revision": 6,
+      "sequence": 232
+    }
+  },
+  "observed": {
+    "checkpoint": "RECOVERY_CHECKPOINT_READY",
+    "replay": "RECOVERY_REPLAY sequence=235, originalTickets=21, bodies=21, unarmed=true",
+    "recompose": "RECOVERY_REATTACHED no setup steps; writes=0",
+    "terminal": "INCOMPLETE_TIMEOUT",
+    "post_reopen_writes": 0,
+    "physical_rejoin": false,
+    "original_player_pose_equal": true
+  },
+  "analysis": "No additional lift, person, world-effect or trip events after checkpoint. Native runtime continues calendar work. Original uninstrumented predicates do not identify failing condition. Captured original NPC AABBs and resumed rounded positions indicate physical presence but do not prove all current collision, loaded scope, marker, brain or receipt conditions.",
+  "limits": "No raw region/entity NBT or per-predicate native sample in returned ZIP; do not infer exact cause. User screenshot agrees with open dock boot2 but is not physical proof. First boot and automatic exact-save second boot work; no third boot."
+}

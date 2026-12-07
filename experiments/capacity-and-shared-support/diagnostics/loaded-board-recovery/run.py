@@ -10,7 +10,7 @@ from check_fixture_pool import HERE as FIX, materialize, read, safe, sha
 def replace_once(text,old,new):
     assert text.count(old)==1,old
     return text.replace(old,new,1)
-def main(out):
+def main(out,diagnostic=False):
     out=out.resolve()
     assert out.is_relative_to((ROOT/'dist/test').resolve())
     assert not (ROOT/'dist').is_symlink() and not (ROOT/'dist/test').is_symlink()
@@ -18,7 +18,8 @@ def main(out):
     m=read(FIX/'zk-java-inputs.json')
     k=out/'KALLKOD';k.mkdir()
     records=[]
-    candidate=json.loads((HERE/'candidate.json').read_text())['changes']; applied=set()
+    recipe=HERE/('diagnostic-candidate.json' if diagnostic else 'candidate.json')
+    candidate=json.loads(recipe.read_text())['changes']; applied=set()
     for row in m['inputs']:
         if row['role']=='deferred-main':
             path=row['path'].removeprefix('adapter/')
@@ -49,9 +50,26 @@ def main(out):
         '  }finally{BoardingScheduleObservation.finish(Path.of(args[0]+".schedule.tsv"));if(args.length>0&&Files.exists')
     a.write_text(modified)
     shutil.copyfile(HERE.parent/'boarding-schedule/BoardingScheduleObservation.java',f/'audits/BoardingScheduleObservation.java')
-    shutil.copyfile(HERE/'LoadedBoardRecoveryAudit.java',f/'audits/LoadedBoardRecoveryAudit.java')
+    audit_source=(HERE/'LoadedBoardRecoveryAudit.java').read_text()
+    if diagnostic:
+        audit_source=replace_once(audit_source,'        var result=reconcile(rt,ports);',"""        var result=reconcile(rt,ports);
+        var observation=((NativeLiftAccess)ports.motion()).rejoinDiagnostic();
+        var reason=switch(label){
+            case "missing original entity","wrong generation marker" -> "NPC_BOUND_BODY_UNAVAILABLE";
+            case "door readback mismatch" -> "OPEN_DOOR_READBACK";
+            case "foreign cabin body" -> "FOREIGN_BODY_OVERLAP";
+            case "duplicate binding in loaded station" -> "DUPLICATE_BINDING";
+            case "unloaded entities" -> "CABIN_READBACK WAIT_LOADED";
+            default -> throw new AssertionError(label);
+        };
+        need(observation.startsWith(reason),"diagnosis "+label+": "+observation);
+        System.out.println("RECOVERY_DIAGNOSIS "+label+" "+observation);""")
+        audit_source=replace_once(audit_source,'            System.out.println("RECOVERY_NEGATIVE_PASS missing new client ACK "+noAck);',"""            need(lift.rejoinDiagnostic().startsWith("WAIT_FRESH_PLAYER_ACK"),"missing ACK diagnosis: "+lift.rejoinDiagnostic());
+            System.out.println("RECOVERY_DIAGNOSIS no ACK "+lift.rejoinDiagnostic());
+            System.out.println("RECOVERY_NEGATIVE_PASS missing new client ACK "+noAck);""")
+    (f/'audits/LoadedBoardRecoveryAudit.java').write_text(audit_source)
     core=out/'core';ad=out/'adapter';core.mkdir();ad.mkdir()
-    receipt={'inputs':records,'candidate_recipe':sha((HERE/'candidate.json').read_bytes()),'fixture_profile':'I0.18zk','original_audit':sha(original.encode()),'instrumented_audit':sha(modified.encode()),'observer':sha((HERE.parent/'boarding-schedule/BoardingScheduleObservation.java').read_bytes()),'runner':sha(Path(__file__).read_bytes()),'runs':[]}
+    receipt={'inputs':records,'candidate_recipe':sha(recipe.read_bytes()),'fixture_profile':'I0.18zk','original_audit':sha(original.encode()),'instrumented_audit':sha(modified.encode()),'observer':sha((HERE.parent/'boarding-schedule/BoardingScheduleObservation.java').read_bytes()),'runner':sha(Path(__file__).read_bytes()),'runs':[]}
     def run(name,args,timeout):
         start=time.monotonic();log=out/(name+'.log')
         cmd=list(map(str,args));print('STAGE',name,flush=True)
@@ -84,4 +102,5 @@ def main(out):
     return 0 if all(row['exit']==0 for row in receipt['runs']) else 1
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True)
-    raise SystemExit(main(ap.parse_args().output))
+    ap.add_argument('--diagnostic',action='store_true')
+    args=ap.parse_args();raise SystemExit(main(args.output,args.diagnostic))
