@@ -1,0 +1,26 @@
+--- predecessor/scripts/activation_checks.py
++++ current/scripts/activation_checks.py
+@@ -623,7 +623,10 @@
+ 
+     def test_gate_options_and_failure_marker(self):
+         defaults=a.ordinary_gate_options('fullscreen:true\npauseOnLostFocus:true\nfoo:bar\n')
+-        self.assertEqual(defaults,'foo:bar\nfullscreen:false\npauseOnLostFocus:false\n')
++        self.assertEqual(defaults,'fullscreen:true\nfoo:bar\npauseOnLostFocus:false\n')
++        configured=a.client_options((a.ROOT/'scripts/native-client/TEST-CLIENT-OPTIONS.defaults.txt').read_text())
++        self.assertIn('fullscreen:true\n',a.ordinary_gate_options(configured))
++        self.assertIn('fullscreen:false\n',a.ordinary_gate_options('fullscreen:false\n'))
+         with self.assertRaisesRegex(RuntimeError,'Duplicate'): a.ordinary_gate_options('fullscreen:true\nfullscreen:false\n')
+         control=self.p/'control';token=a.prepare_control(control,1)
+         self.signal(control,'client-ready',token,'READY');self.signal(control,'world-claimed',token,'World')
+--- predecessor/scripts/native_activation.py
++++ current/scripts/native_activation.py
+@@ -639,7 +639,8 @@
+ 
+ 
+ def ordinary_gate_options(defaults):
+-    overrides={'fullscreen':'false','pauseOnLostFocus':'false'}
++    # Retain the configured display mode; only the automatic Test pause policy differs.
++    overrides={'pauseOnLostFocus':'false'}
+     lines=defaults.splitlines()
+     require(len({line.split(':',1)[0] for line in lines})==len(lines),'Duplicate isolated option')
+     result=[line for line in lines if line.split(':',1)[0] not in overrides]

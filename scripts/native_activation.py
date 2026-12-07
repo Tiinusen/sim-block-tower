@@ -639,7 +639,8 @@ def client_options(defaults):
 
 
 def ordinary_gate_options(defaults):
-    overrides={'fullscreen':'false','pauseOnLostFocus':'false'}
+    # Retain the configured display mode; only the automatic Test pause policy differs.
+    overrides={'pauseOnLostFocus':'false'}
     lines=defaults.splitlines()
     require(len({line.split(':',1)[0] for line in lines})==len(lines),'Duplicate isolated option')
     result=[line for line in lines if line.split(':',1)[0] not in overrides]

@@ -1,0 +1,98 @@
+{
+  "result": "PASS_SCOPED_RETURN_AUDIT",
+  "return_sha256": "a7df956c6ab1424cb5497a30e8e47eb4574f59a71bb3589ca8bb87752b9be5a0",
+  "predecessor_workspace_sha256": "7013e24cf0966ec1b05a3c9474489c101f41ee85ce3e3ad7837870e148648f81",
+  "input_counts": {
+    "inputs": 136,
+    "build_inputs": 18,
+    "observer_inputs": 7,
+    "manual_inputs": 3
+  },
+  "jar_sha256": "0c47d34bbd451e1ade9a159b848343a94cf76373939180bbe152450e44a4d0c0",
+  "jar_top_level_count": 132,
+  "compiled_dependency_gate": {
+    "checked_classes": 712,
+    "rows": 13739,
+    "unique_edges": 13739
+  },
+  "stages": [
+    {
+      "name": "compile-native-architecture-gate",
+      "state": "EXITED",
+      "exit": 0
+    },
+    {
+      "name": "gradle-version",
+      "state": "EXITED",
+      "exit": 0
+    },
+    {
+      "name": "gradle-build",
+      "state": "EXITED",
+      "exit": 0
+    },
+    {
+      "name": "compiled-dependencies",
+      "state": "EXITED",
+      "exit": 0
+    },
+    {
+      "name": "native-foundation-dag",
+      "state": "EXITED",
+      "exit": 0
+    },
+    {
+      "name": "observer-build",
+      "state": "EXITED",
+      "exit": 0
+    },
+    {
+      "name": "client-1",
+      "state": "EXITED",
+      "exit": 0
+    },
+    {
+      "name": "client-2",
+      "state": "EXITED",
+      "exit": 0
+    },
+    {
+      "name": "ordinary-play-launcher-prepare-only",
+      "state": "EXITED",
+      "exit": 0
+    }
+  ],
+  "boots": [
+    {
+      "seal": 4,
+      "posts": 220,
+      "prior_seal": 0,
+      "token": "079c8944-9d82-4c2a-8cbf-75cd92d5fdb4",
+      "world": "sbt-ordinary-gate",
+      "command_negative": "REGISTERED;CONSOLE_PLAYER_REQUIRED;UNAFFILIATED_PLAYER_REFUSED",
+      "client_input": "ACCESSOR_PRESENT;NO_CARRIER_GRAVITY"
+    },
+    {
+      "seal": 7,
+      "posts": 221,
+      "prior_seal": 4,
+      "token": "6992fca4-0b7b-4b26-9ce8-33edbfa5e2da",
+      "world": "sbt-ordinary-gate",
+      "command_negative": "REGISTERED;CONSOLE_PLAYER_REQUIRED;UNAFFILIATED_PLAYER_REFUSED",
+      "client_input": "ACCESSOR_PRESENT;NO_CARRIER_GRAVITY"
+    }
+  ],
+  "observed_scope": {
+    "scope": "ordinary exact JAR, automatic empty world, negative authority and two native lifecycle boots",
+    "automatic_seed": "PASS_SCOPED_VANILLA_CREATION",
+    "boot_1": "PASS_SCOPED_EMPTY_WORLD_NEGATIVE_AND_SEAL",
+    "boot_2": "PASS_SCOPED_EMPTY_WORLD_NEGATIVE_AND_SEAL",
+    "play_launcher_preparation": "PASS_SCOPED_CONFIG_PREPARE_ONLY",
+    "positive_paid_commissioning": "NOT_RUN_NO_LEGITIMATE_PREPARED_INPUT",
+    "loaded_mobility_cadence_exit": "NOT_RUN_DEPENDENT",
+    "actual_call_menu_shared_capacity": "NOT_RUN_DEPENDENT",
+    "human_acceptance": "NOT_RUN_NOT_A_PLAYTEST"
+  },
+  "client_options": "onboardAccessibility:false\nnarrator:0\nnarratorHotkey:false\nsoundCategory_music:0.0\nfullscreen:false\npauseOnLostFocus:false\n",
+  "limits": "Exact returned evidence replay; no independent native execution, no returned dependency artifact bytes, no full save tree or actual B launch."
+}

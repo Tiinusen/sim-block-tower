@@ -1,0 +1,234 @@
+{
+  "source_attachment": "SBT-ACTIVATION-LATEST.zip",
+  "source_archive_sha256": "a7df956c6ab1424cb5497a30e8e47eb4574f59a71bb3589ca8bb87752b9be5a0",
+  "boundary": "Original ZIP is chat attachment, not Git source; generated candidate.jar not carried; exact bounded member bytes retained, identical members deduplicated and .log suffixes stored as .txt",
+  "members": {
+    "candidate.jar": {
+      "bytes": 1703629,
+      "sha256": "0c47d34bbd451e1ade9a159b848343a94cf76373939180bbe152450e44a4d0c0",
+      "disposition": "NOT_CARRIED_GENERATED_BINARY; exact returned JAR independently inspected before discard of local copy"
+    },
+    "client-1/control/client-input": {
+      "bytes": 73,
+      "sha256": "88ab53310109b44866ebe283591ab07e04ba331210d7c22c26c3ad18155390a7",
+      "material": "returned-material/client-1/control/client-input",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-1/control/client-ready": {
+      "bytes": 43,
+      "sha256": "76cb87a3553585463f64d572c33bf59a59a0d5b9b9ac5e0d653cb06fccfe0f7d",
+      "material": "returned-material/client-1/control/client-ready",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-1/control/command-negative": {
+      "bytes": 100,
+      "sha256": "3b5f97bd7b3dfd0d3c6af0a6a9934bf0d89b5194a8f785bd35e944664c1ecf9c",
+      "material": "returned-material/client-1/control/command-negative",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-1/control/request": {
+      "bytes": 44,
+      "sha256": "3de752962d977a9cd76d6d3b2bb60ad64dd56f324259ac5bce9be27a3694f04d",
+      "material": "returned-material/client-1/control/request",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-1/control/seed-requested": {
+      "bytes": 55,
+      "sha256": "34ce50cd8071b50d201e991928b9e690e388305f4e393148140fc8f88bebda97",
+      "material": "returned-material/client-1/control/seed-requested",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-1/control/terminal": {
+      "bytes": 51,
+      "sha256": "6d92a48a9ad20fbcc19fc8dc5501dfb51103272e447fdc0a6d10bcd7814c6fe8",
+      "material": "returned-material/client-1/control/terminal",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-1/control/test-profile": {
+      "bytes": 65,
+      "sha256": "ef6827d21c2ac941f7583d1239771ed357ebf7e3ba69142c0d8ee871ba691320",
+      "material": "returned-material/client-1/control/test-profile",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-1/control/world-claimed": {
+      "bytes": 55,
+      "sha256": "34ce50cd8071b50d201e991928b9e690e388305f4e393148140fc8f88bebda97",
+      "material": "returned-material/client-1/control/seed-requested",
+      "disposition": "BYTE_IDENTICAL_TO_CARRIED_MATERIAL"
+    },
+    "client-1/debug.log": {
+      "bytes": 21590,
+      "sha256": "d58ebcf221f46f80ad843f92c6df39c48e0289b2114da65d9a08970a32e22f15",
+      "material": "returned-material/client-1/debug.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-1/foundation-v1.journal": {
+      "bytes": 569,
+      "sha256": "69536b208484b388c8ff6268104f096b44538fe099c164704f68a6f799a53ada",
+      "material": "returned-material/client-1/foundation-v1.journal",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-1/latest.log": {
+      "bytes": 21590,
+      "sha256": "d58ebcf221f46f80ad843f92c6df39c48e0289b2114da65d9a08970a32e22f15",
+      "material": "returned-material/client-1/debug.txt",
+      "disposition": "BYTE_IDENTICAL_TO_CARRIED_MATERIAL"
+    },
+    "client-1/level.dat": {
+      "bytes": 512,
+      "sha256": "d27312771d230ee517552131d23f208c2c9ee50e9e83c7dba83308ef26c15049",
+      "material": "returned-material/client-1/level.dat",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-1/native-marker/dimensions/minecraft/overworld/data/simblocktower/world_identity.dat": {
+      "bytes": 164,
+      "sha256": "56b7053356b8f07a21f5e2ad797c6d907fbc2e5e55246e03a1eed49c39b4685d",
+      "material": "returned-material/client-1/native-marker/dimensions/minecraft/overworld/data/simblocktower/world_identity.dat",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-1-console.log": {
+      "bytes": 18898,
+      "sha256": "d3b6226132104b1dada2ea5f2f80e604c07c8a158a872e29dd21d1c65076695a",
+      "material": "returned-material/client-1-console.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-2/control/client-input": {
+      "bytes": 73,
+      "sha256": "752a9034be2f2882464478930ee3cb1a980b932b1f88b6a56878e247f7a86344",
+      "material": "returned-material/client-2/control/client-input",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-2/control/client-ready": {
+      "bytes": 43,
+      "sha256": "63ee977a839935ce630f5fbd87aea67d28808cfa38c60f107a0a7c61faa2263f",
+      "material": "returned-material/client-2/control/client-ready",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-2/control/command-negative": {
+      "bytes": 100,
+      "sha256": "d872e5d6d90a86f3c05d7b440f7eaa9017cf8184758957985e5b1d404651c3b0",
+      "material": "returned-material/client-2/control/command-negative",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-2/control/request": {
+      "bytes": 60,
+      "sha256": "d1ddf690912bc4059b3d5a5ea1ecb6681ec04c3d677cf8539bd2b513d26dec99",
+      "material": "returned-material/client-2/control/request",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-2/control/terminal": {
+      "bytes": 51,
+      "sha256": "78d9cce4ac09b540b5d7af226d41b19bdc374e73ed3012a212cc736c38e7a386",
+      "material": "returned-material/client-2/control/terminal",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-2/control/test-profile": {
+      "bytes": 65,
+      "sha256": "ebd34adbf7116bd6391d401d2a515985de4a82ea14ff744277c096adcbb3ca84",
+      "material": "returned-material/client-2/control/test-profile",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-2/control/world-claimed": {
+      "bytes": 55,
+      "sha256": "3062248275e71909bc9afdfd593db5ce76cdd9bdecf4f1a1d683ed2e846c7de7",
+      "material": "returned-material/client-2/control/world-claimed",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-2/debug.log": {
+      "bytes": 21340,
+      "sha256": "45648c7ad8012ad825dad2537de99c493ff1f6563034434fcdd2712ad538b4e6",
+      "material": "returned-material/client-2/debug.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-2/foundation-v1.journal": {
+      "bytes": 1026,
+      "sha256": "e5ecffb353cd66e5711bd206464ff4bd208204070ae9181da874f1ea38c49bf4",
+      "material": "returned-material/client-2/foundation-v1.journal",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-2/latest.log": {
+      "bytes": 21340,
+      "sha256": "45648c7ad8012ad825dad2537de99c493ff1f6563034434fcdd2712ad538b4e6",
+      "material": "returned-material/client-2/debug.txt",
+      "disposition": "BYTE_IDENTICAL_TO_CARRIED_MATERIAL"
+    },
+    "client-2/level.dat": {
+      "bytes": 581,
+      "sha256": "4a468855b71c43159f0e3a4d16aeb08c4640e3430964363e17bbb9e5bf8f1b43",
+      "material": "returned-material/client-2/level.dat",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-2/native-marker/dimensions/minecraft/overworld/data/simblocktower/world_identity.dat": {
+      "bytes": 165,
+      "sha256": "1f693e8eb76eb9afda9e420e0db43c0988dd0a78a5c5db78bd284cb120c50a47",
+      "material": "returned-material/client-2/native-marker/dimensions/minecraft/overworld/data/simblocktower/world_identity.dat",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-2-console.log": {
+      "bytes": 18733,
+      "sha256": "345d4c5efdc1cb75212a8cbba96931206ae299f589910456682496c8f8ef578d",
+      "material": "returned-material/client-2-console.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "client-options.txt": {
+      "bytes": 129,
+      "sha256": "d2ad93ba907307d8166bc391f37634ac7d6e1d4657426b52a7e271dd3f0ab98a",
+      "material": "returned-material/client-options.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "compile-native-architecture-gate.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "material": "returned-material/compile-native-architecture-gate.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "compiled-dependencies.log": {
+      "bytes": 1880581,
+      "sha256": "842f1888f3819f07986967ff61bb40fdc141b60dfa751db3c329973575e69e8f",
+      "material": "returned-material/compiled-dependencies.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "dependency-graph.txt": {
+      "bytes": 2979,
+      "sha256": "73177856a41ece7187b26f678fc573d36886bc94081dccd01bab502021be3867",
+      "material": "returned-material/dependency-graph.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "gradle-build.log": {
+      "bytes": 3234,
+      "sha256": "5b72876d1253aef3e07ae7d78edef7e2fb4f7edfd5d37deb236b3ce179c687b2",
+      "material": "returned-material/gradle-build.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "gradle-version.log": {
+      "bytes": 571,
+      "sha256": "61078745a7710af65af824c685d4f3d2f2cb9f5a333b1eb2eb49ced0031ffc58",
+      "material": "returned-material/gradle-version.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "native-foundation-dag.log": {
+      "bytes": 1927,
+      "sha256": "d0aa6f8429c415d7811fb691530dca79877d43013989679074ab34f736e10eca",
+      "material": "returned-material/native-foundation-dag.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "observer-build.log": {
+      "bytes": 3144,
+      "sha256": "a4e77c277901600560af9d458ae85e32e852536c7283f92a0f155c53ca50d47c",
+      "material": "returned-material/observer-build.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "ordinary-play-launcher-prepare-only.log": {
+      "bytes": 1342,
+      "sha256": "5f3b19bff4f9a4d5ad1026e4324849cf24a884d2d74dac718bf4991602713960",
+      "material": "returned-material/ordinary-play-launcher-prepare-only.txt",
+      "disposition": "EXACT_MEMBER_BYTES"
+    },
+    "receipt.json": {
+      "bytes": 121816,
+      "sha256": "6fe3e0cb65eb224c7ee956e640ed5c9267e6da5af7df901c0d191c637e5b15e2",
+      "material": "returned-material/receipt.json",
+      "disposition": "EXACT_MEMBER_BYTES"
+    }
+  }
+}

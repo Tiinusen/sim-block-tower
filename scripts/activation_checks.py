@@ -623,7 +623,10 @@ raise SystemExit(9)
 
     def test_gate_options_and_failure_marker(self):
         defaults=a.ordinary_gate_options('fullscreen:true\npauseOnLostFocus:true\nfoo:bar\n')
-        self.assertEqual(defaults,'foo:bar\nfullscreen:false\npauseOnLostFocus:false\n')
+        self.assertEqual(defaults,'fullscreen:true\nfoo:bar\npauseOnLostFocus:false\n')
+        configured=a.client_options((a.ROOT/'scripts/native-client/TEST-CLIENT-OPTIONS.defaults.txt').read_text())
+        self.assertIn('fullscreen:true\n',a.ordinary_gate_options(configured))
+        self.assertIn('fullscreen:false\n',a.ordinary_gate_options('fullscreen:false\n'))
         with self.assertRaisesRegex(RuntimeError,'Duplicate'): a.ordinary_gate_options('fullscreen:true\nfullscreen:false\n')
         control=self.p/'control';token=a.prepare_control(control,1)
         self.signal(control,'client-ready',token,'READY');self.signal(control,'world-claimed',token,'World')
