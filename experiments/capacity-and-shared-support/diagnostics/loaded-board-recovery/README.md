@@ -120,3 +120,43 @@ Compact prior native result: `evidence/native-board-failed-summary.json`.
 Compact current local qualification: `evidence/native-rejoin-diagnostic-model-summary.json`.
 The original Sigma return ZIP is the retained raw native source; keep outside
 Git. Native compile/recovery of the observation successor is unverified.
+
+## Native return (10): fresh REJOIN proven, queue settlement blocked
+
+The exact diagnostic candidate actually reached fresh native REJOIN at Post 6
+in the original saved world. Independent framed-journal review proves original
+237-frame journal is an exact prefix of the 413-frame resume; 19 of 20 original
+offers settled to WAITING, with order 2 still OFFERED, rider 1 and overflow 22
+unchanged. No door close/movement or new body/ticket/world effect. See compact
+`evidence/native-board-partial-rejoin-summary.json`, including member digests
+of the exact Sigma return ZIP (retained outside Git). Console movement logs
+show order 2 began in a fully fitting registered queue tile (1044, deck, 1041),
+but was directed to the origin (1042, deck, 1038), repeatedly replanned and
+stopped WAIT_NO_PATH. The precise vanilla path rejection is not proven.
+
+`return-candidate.json` is the next explicit Ctrl+V recipe. It changes only
+NativeLiftAccess relative to the prior diagnostic recipe: a shared-capacity
+NPC with an expired still-valid offer prefers its actual current registered
+queue tile, if grounded, supported, clear and proven to fit, or if the full
+sweep to its center is clear. Existing RETURN_TO_QUEUE proof is unchanged;
+changed routes still require original anchor, hard occupants are not softened,
+no new boarding credit. The candidate must still close and move natively to
+qualify the full scoped recovery. No canonical source changes.
+
+Local reproduction of the exact selected successor (JDK21):
+```
+python -B experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/verify_native_profile_model.py --output dist/test/board-return-reproduce --return-correction
+python -B scripts/activation_checks.py
+```
+The targeted model test uses the observed native X/Z and grounded pose at the
+model deck, then restores the original model input; it is not native physical
+evidence. The previous diagnostic adapter fails the new target assertion;
+current adapter passes and still refuses the foreign-occupant receipt. The
+full profile and six host negative journal controls pass. Model-only failed
+compile and ground-contact test attempts, actual logs/journals and the compact
+summary are retained in the detached model archive identified in
+`evidence/native-board-return-correction-model-summary.json`. The host suite
+needed two stale test expectations corrected and one unchanged timing test
+rerun; no runtime safety guard was relaxed. Same conditional two boots, same
+20-second no-progress and outer timeout limits, auto-export on failure; no
+third boot. No production landing before a verified native departure.

@@ -10,7 +10,7 @@ from check_fixture_pool import HERE as FIX, materialize, read, safe, sha
 def replace_once(text,old,new):
     assert text.count(old)==1,old
     return text.replace(old,new,1)
-def main(out,diagnostic=False):
+def main(out,diagnostic=False,return_correction=False):
     out=out.resolve()
     assert out.is_relative_to((ROOT/'dist/test').resolve())
     assert not (ROOT/'dist').is_symlink() and not (ROOT/'dist/test').is_symlink()
@@ -18,7 +18,7 @@ def main(out,diagnostic=False):
     m=read(FIX/'zk-java-inputs.json')
     k=out/'KALLKOD';k.mkdir()
     records=[]
-    recipe=HERE/('diagnostic-candidate.json' if diagnostic else 'candidate.json')
+    recipe=HERE/('return-candidate.json' if return_correction else 'diagnostic-candidate.json' if diagnostic else 'candidate.json')
     candidate=json.loads(recipe.read_text())['changes']; applied=set()
     for row in m['inputs']:
         if row['role']=='deferred-main':
@@ -51,7 +51,7 @@ def main(out,diagnostic=False):
     a.write_text(modified)
     shutil.copyfile(HERE.parent/'boarding-schedule/BoardingScheduleObservation.java',f/'audits/BoardingScheduleObservation.java')
     audit_source=(HERE/'LoadedBoardRecoveryAudit.java').read_text()
-    if diagnostic:
+    if diagnostic or return_correction:
         audit_source=replace_once(audit_source,'        var result=reconcile(rt,ports);',"""        var result=reconcile(rt,ports);
         var observation=((NativeLiftAccess)ports.motion()).rejoinDiagnostic();
         var reason=switch(label){
@@ -67,6 +67,9 @@ def main(out,diagnostic=False):
         audit_source=replace_once(audit_source,'            System.out.println("RECOVERY_NEGATIVE_PASS missing new client ACK "+noAck);',"""            need(lift.rejoinDiagnostic().startsWith("WAIT_FRESH_PLAYER_ACK"),"missing ACK diagnosis: "+lift.rejoinDiagnostic());
             System.out.println("RECOVERY_DIAGNOSIS no ACK "+lift.rejoinDiagnostic());
             System.out.println("RECOVERY_NEGATIVE_PASS missing new client ACK "+noAck);""")
+    if return_correction:
+        audit_source=replace_once(audit_source,'            // Fresh BOARD can acknowledge genuinely deep bodies;',
+            (HERE/'ReturnQueueRegression.java.inc').read_text()+'\n            // Fresh BOARD can acknowledge genuinely deep bodies;')
     (f/'audits/LoadedBoardRecoveryAudit.java').write_text(audit_source)
     core=out/'core';ad=out/'adapter';core.mkdir();ad.mkdir()
     receipt={'inputs':records,'candidate_recipe':sha(recipe.read_bytes()),'fixture_profile':'I0.18zk','original_audit':sha(original.encode()),'instrumented_audit':sha(modified.encode()),'observer':sha((HERE.parent/'boarding-schedule/BoardingScheduleObservation.java').read_bytes()),'runner':sha(Path(__file__).read_bytes()),'runs':[]}
@@ -103,4 +106,5 @@ def main(out,diagnostic=False):
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True)
     ap.add_argument('--diagnostic',action='store_true')
-    args=ap.parse_args();raise SystemExit(main(args.output,args.diagnostic))
+    ap.add_argument('--return-correction',action='store_true')
+    args=ap.parse_args();raise SystemExit(main(args.output,args.diagnostic,args.return_correction))

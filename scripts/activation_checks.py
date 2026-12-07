@@ -693,7 +693,7 @@ raise SystemExit(9)
         from unittest.mock import patch
         with patch.object(a,'clean_output') as clean:
             for mode,scenario in [('manual',None),('build',None),('test',None),('test','mobility-diagnostics'),('test','transport-integration')]:
-                with self.assertRaisesRegex(RuntimeError,'Candidate requires explicit focused capacity Test'):
+                with self.assertRaisesRegex(RuntimeError,'Candidate requires its exact explicit focused Test'):
                     a.execute_fresh(mode,scenario_id=scenario,candidate_id='boarding-opportunity')
             clean.assert_not_called()
         for arm in ('capacity-control','capacity-held'):
@@ -701,13 +701,31 @@ raise SystemExit(9)
             self.assertEqual(identity['id'],arm)
             self.assertEqual(module.plan_for(arm),(arm,))
 
-    def test_candidate_keybinding_selects_exact_held_scope_only(self):
+    def test_candidate_keybinding_selects_exact_recovery_scope_only(self):
         tasks=json.loads((a.ROOT/'.vscode/tasks.json').read_text())['tasks']
         test=next(t for t in tasks if t['label']=='Run selected test')
         manual=next(t for t in tasks if t['label']=='Build main mod')
-        self.assertEqual(test['args'],['-B','scripts/native_activation.py','--mode','test','--scenario','capacity-held','--candidate','boarding-opportunity','--expect-runner',a.RUNNER_FORMAT])
+        self.assertEqual(test['args'],['-B','scripts/native_activation.py','--mode','test','--scenario','loaded-board-recovery','--candidate','loaded-board-recovery','--expect-runner',a.RUNNER_FORMAT])
         self.assertNotIn('--candidate',manual['args'])
         self.assertEqual(a.load_scenario()[1]['id'],'transport-integration')
+
+    def test_recovery_candidate_source_and_scope(self):
+        from unittest.mock import patch
+        baseline=a.source_members()
+        expected,overrides,identity=a.candidate_source_plan('loaded-board-recovery',baseline)
+        self.assertEqual(len(overrides),4)
+        self.assertEqual(set(overrides),set(identity['changes']))
+        self.assertTrue(identity['recipe'].endswith('/return-candidate.json'))
+        self.assertEqual({k for k in baseline if baseline[k]!=expected[k]},set(overrides))
+        module,identity=a.load_scenario('loaded-board-recovery')
+        self.assertEqual(module.plan_for('loaded-board-recovery'),('capacity-recovery-checkpoint','capacity-recovery-resume'))
+        with patch.object(a,'clean_output') as clean:
+            for mode,scenario in [('manual',None),('build',None),('test',None),('test','capacity-held'),('test','transport-integration')]:
+                with self.assertRaisesRegex(RuntimeError,'Candidate requires its exact explicit focused Test'):
+                    a.execute_fresh(mode,scenario_id=scenario,candidate_id='loaded-board-recovery')
+            with self.assertRaisesRegex(RuntimeError,'Recovery profile requires exact isolated recovery candidate'):
+                a.execute_fresh('test',scenario_id='loaded-board-recovery')
+            clean.assert_not_called()
 
     def test_grounded_capacity_evidence_must_be_real_later_ready(self):
         from native_scenarios import mobility_diagnostics as m

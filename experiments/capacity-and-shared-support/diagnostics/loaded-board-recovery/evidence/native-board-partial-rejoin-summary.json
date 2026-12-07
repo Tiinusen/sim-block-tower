@@ -1,0 +1,497 @@
+{
+  "result": "NATIVE_REJOIN_PASS_SETTLEMENT_TIMEOUT",
+  "run_id": "20261207T004417Z-78447a47",
+  "candidate_recipe_sha256": "9cefa8764dea90ca2e03c396600436d225b17119771e703ee520346aab097bc5",
+  "candidate_source_changes": {
+    "src/main/java/com/simblocktower/foundation/SimulationRoot.java": {
+      "before_sha256": "641c392766cd8ed1bf60b85033115d9d968680cbd01a6cab0200f4d03051f7eb",
+      "after_sha256": "c9303737a7e5f8e2ca41d2f228b1619df5f050afd9b896e1dad6c860c9397c3e"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+      "before_sha256": "f9cf0fa6d6552f1b26bed1b1ad7313c734ea3f31c0131cddf062d5465758fe0c",
+      "after_sha256": "c963baa1f40bb83b54603b4d110a8dd0cf38dea5290fc0da6b2ebdfb76fbe398"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java": {
+      "before_sha256": "9fde4d002552e59dae0401fe6726b1b648ecc2c56b7c21750bd18b5158f22737",
+      "after_sha256": "a901fca0e309d527957a8aa8781d26960db8d1f77bb0a9387d08c3c5130f8480"
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": {
+      "before_sha256": "0b3392a5f784fb6e07929970da53d9063e765db2e25676c286d43de773044a26",
+      "after_sha256": "a638c1c1496a5778c4b4c35d66bbeaefc45c74a931e5dc55af37a97e7e388212"
+    }
+  },
+  "raw_return": {
+    "filename": "SBT-ACTIVATION-LATEST(10).zip",
+    "sha256": "251c4dc98c528520bfa6b3781231f04a8c21612ece50841e274ee947647a5420",
+    "bytes": 3241122,
+    "members": [
+      {
+        "path": "candidate.jar",
+        "bytes": 1561114,
+        "sha256": "c8b6fc8573ac90db02e796cf89dcce25d970bc4596d9c3b754b74fcc5abe580e"
+      },
+      {
+        "path": "compile-native-architecture-gate.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "compiled-dependencies.log",
+        "bytes": 1699116,
+        "sha256": "6f68685c83b280a66e3d3cb82f73762b18f57b96909a4a0cd09ea4bb1fefe464"
+      },
+      {
+        "path": "dependency-graph.txt",
+        "bytes": 2979,
+        "sha256": "73177856a41ece7187b26f678fc573d36886bc94081dccd01bab502021be3867"
+      },
+      {
+        "path": "diagnostic-composition.jar",
+        "bytes": 1659580,
+        "sha256": "5300e64b1b20f69f6b4deed7a6bbc3f505604a8d0786265acd0d8751068abefb"
+      },
+      {
+        "path": "gradle-build.log",
+        "bytes": 3234,
+        "sha256": "2f86819b183cd59938d97c8e1c1bea17d8d73cd1edf7132a90feefb9df94d367"
+      },
+      {
+        "path": "gradle-version.log",
+        "bytes": 571,
+        "sha256": "61078745a7710af65af824c685d4f3d2f2cb9f5a333b1eb2eb49ced0031ffc58"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/console.log",
+        "bytes": 151899,
+        "sha256": "a040ed45e8dc7ecfcbf1a8bc622527dee338589a3336f082aed21243dba37f15"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/debug.log",
+        "bytes": 51165,
+        "sha256": "5597fdcfba615ef309ff8b18af68a792bb21d3a422d530ee7cad037364a72f6b"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/foundation-v1.journal",
+        "bytes": 218420,
+        "sha256": "80c2001d255d828d7bf7237387ca799386ff1fb56ee5c61840eefaaea484d4d8"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/k3-auto-exit.ready",
+        "bytes": 63,
+        "sha256": "6fae8e60eaacf01f865a900c2b0c0798dac6fd21ec70060595978d40446be9c9"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/k3-heartbeat.txt",
+        "bytes": 88,
+        "sha256": "31116746b3fcfe6b1ae193b5c1154cc2abd99cc576f1d038b6f6ecb6a8bf31a2"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/k3-session.claimed",
+        "bytes": 36,
+        "sha256": "ede5c2f806692de5218178fc692e52425dee449b5be063dd39213ccce81d5bc6"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/k3-session.token",
+        "bytes": 38,
+        "sha256": "580655d3bfe0c3a2070eba8469039bd02075d9e03799303bd6ca865efbba9815"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/latest.log",
+        "bytes": 51165,
+        "sha256": "5597fdcfba615ef309ff8b18af68a792bb21d3a422d530ee7cad037364a72f6b"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/level.dat",
+        "bytes": 559,
+        "sha256": "e809392cb28234a9d2ab48b3576c9ae5bb4d21541fca8f81326f617a7308bc04"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/native-marker/dimensions/minecraft/overworld/data/simblocktower/world_identity.dat",
+        "bytes": 165,
+        "sha256": "f41943868b74814224632a802871ec0b31344a3fbba7ae55a510c39f8f8a6992"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/options.txt",
+        "bytes": 5358,
+        "sha256": "6807b10f9a53bd46a06a2266694f5c7544f3630c8f1c8d3d8783f9f4dbe589c3"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/sbt-activation-control/client-ready",
+        "bytes": 43,
+        "sha256": "a7e4bfbaa891a03ee80d1b04b177b997504a00141928f215a16ed5131ec39d5b"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/sbt-activation-control/request",
+        "bytes": 44,
+        "sha256": "a6634fc3b01b836920a163f285324b729d6cfca22ca2010bd1410715d36dc2f3"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/sbt-activation-control/terminal",
+        "bytes": 51,
+        "sha256": "86e17309c5645dce1bfbab22231287f13da2c68333c303136d78739bd6640b0d"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/sbt-activation-control/world-claimed",
+        "bytes": 47,
+        "sha256": "461965cbd3853a2067aafbd1bf7c8204718f9065fe4a5a4f1cf662e0670d5fde"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/sbt-k3-evidence/boarding-schedule.tsv",
+        "bytes": 57069,
+        "sha256": "d573e105061cc7cfbca3f2a733cf9a9a201fd87b619a7f078e5e2b4fb4b72e37"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/sbt-k3-evidence/events-eb0ec773-22e9-426f-9004-af5eba75d87c.tsv",
+        "bytes": 63150,
+        "sha256": "3a417e89499abeb7d4528e79719558c0439f1d3070bde59f26bf37380cb0866a"
+      },
+      {
+        "path": "native-capacity-recovery-checkpoint/sbt-k3-evidence/recovery-checkpoint.properties",
+        "bytes": 15052,
+        "sha256": "83ac209bfc0f8b843b9264bd24e1c9133f021c7eb852b58253f7d1ed2a54a3fe"
+      },
+      {
+        "path": "native-capacity-recovery-resume/console.log",
+        "bytes": 105954,
+        "sha256": "4fe8d3f5afdb8cc562e55f820cb3febffd9c4da636bf281bb9dd4406d94ad352"
+      },
+      {
+        "path": "native-capacity-recovery-resume/debug.log",
+        "bytes": 21156,
+        "sha256": "ec05db4ead7a82c09cd13518fee58c56eb6e3df10c791c06841fe4ad25142964"
+      },
+      {
+        "path": "native-capacity-recovery-resume/foundation-v1.journal",
+        "bytes": 240015,
+        "sha256": "c086c6014f07e44f8db47f02b6cc7783486ad38df4a18efabd089a25d18761d7"
+      },
+      {
+        "path": "native-capacity-recovery-resume/k3-auto-exit.ready",
+        "bytes": 56,
+        "sha256": "ea8f00c5ba89d115702cbc24bcd243a1a16dafc1f85a3207f4468d11045728f8"
+      },
+      {
+        "path": "native-capacity-recovery-resume/k3-heartbeat.txt",
+        "bytes": 81,
+        "sha256": "0d17b89efc17b15df37b1329fc0d818b908b415d222f2905a364f867d6ed6895"
+      },
+      {
+        "path": "native-capacity-recovery-resume/k3-session.claimed",
+        "bytes": 36,
+        "sha256": "c464d14ac05e7d245e6691fa90191e399915b24862f19511b832a7991a5bf16c"
+      },
+      {
+        "path": "native-capacity-recovery-resume/k3-session.token",
+        "bytes": 38,
+        "sha256": "b8cef322b5a6a68f98322e6ceff41fb791617f730bdd3b09b60b27ea3f8ae76f"
+      },
+      {
+        "path": "native-capacity-recovery-resume/latest.log",
+        "bytes": 21156,
+        "sha256": "ec05db4ead7a82c09cd13518fee58c56eb6e3df10c791c06841fe4ad25142964"
+      },
+      {
+        "path": "native-capacity-recovery-resume/level.dat",
+        "bytes": 554,
+        "sha256": "4e02aa6dd7faae0433c91143e155b7e91e4308e9e7178f1fc5deb8cf5f9cccb1"
+      },
+      {
+        "path": "native-capacity-recovery-resume/native-marker/dimensions/minecraft/overworld/data/simblocktower/world_identity.dat",
+        "bytes": 166,
+        "sha256": "5cd7779b0e8be82ecadf4cf6dd87b7d3fcac0b9b0e4ba082ef8e020256bc65fa"
+      },
+      {
+        "path": "native-capacity-recovery-resume/options.txt",
+        "bytes": 5358,
+        "sha256": "6807b10f9a53bd46a06a2266694f5c7544f3630c8f1c8d3d8783f9f4dbe589c3"
+      },
+      {
+        "path": "native-capacity-recovery-resume/sbt-activation-control/client-ready",
+        "bytes": 43,
+        "sha256": "83471b62ca5c01473736fc3fe82b421a5b649a42a4b54cbfbb35998ba0049192"
+      },
+      {
+        "path": "native-capacity-recovery-resume/sbt-activation-control/request",
+        "bytes": 52,
+        "sha256": "6434fff8142f83852ae151f5559ee6ef03459cfe3c3b1cac1f6d5fd61b158ddc"
+      },
+      {
+        "path": "native-capacity-recovery-resume/sbt-activation-control/terminal",
+        "bytes": 51,
+        "sha256": "d7038e36b06b6b83ff64a69371090dd1426bcd6d53170fb65bba6f600ef3b3f8"
+      },
+      {
+        "path": "native-capacity-recovery-resume/sbt-activation-control/world-claimed",
+        "bytes": 47,
+        "sha256": "857f32c96aeb9d0565a2ddcb728045d4256774899d9d4d84594b1b0e7ff0f712"
+      },
+      {
+        "path": "native-capacity-recovery-resume/sbt-k3-evidence/events-3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764.tsv",
+        "bytes": 9979,
+        "sha256": "98207d276313b6f1d3b718782a428e88aa35b1633def98e6b6744907a3bdf1f0"
+      },
+      {
+        "path": "native-diagnostic-build.log",
+        "bytes": 3924,
+        "sha256": "a995023c24ec03d45d9435291267aad15c2bb4d920e8c8cc004f22f081ef7b36"
+      },
+      {
+        "path": "native-foundation-dag.log",
+        "bytes": 1926,
+        "sha256": "5ee646c360c70d9600a70345e59f431d91886319df5b7ebb85f5870a6cd9554a"
+      },
+      {
+        "path": "receipt.json",
+        "bytes": 108686,
+        "sha256": "ce9a39acdfd47c7514f5c217cdb576c0ab7f21761ee9026d66d1dbacc56e35f8"
+      }
+    ],
+    "retention": "Operator-supplied raw archive, outside Git; retain exact attachment for exceptional audit."
+  },
+  "native_compiled_product_classes_equal": 666,
+  "excluded_entry": "com/simblocktower/neoforge/SimBlockTower.class",
+  "first_journal_frames": 237,
+  "second_journal_frames": 413,
+  "exact_prefix": true,
+  "post_reopen_event_counts": {
+    "save.world.open.v1": 1,
+    "job.boot.v1": 1,
+    "calendar.cursor.v1": 154,
+    "lift.ticket.state.v1": 19,
+    "lift.car.step.v1": 19,
+    "save.world.seal.v1": 1
+  },
+  "settlements": [
+    {
+      "order": 6,
+      "sequence": 241
+    },
+    {
+      "order": 5,
+      "sequence": 242
+    },
+    {
+      "order": 7,
+      "sequence": 243
+    },
+    {
+      "order": 8,
+      "sequence": 244
+    },
+    {
+      "order": 9,
+      "sequence": 245
+    },
+    {
+      "order": 10,
+      "sequence": 246
+    },
+    {
+      "order": 11,
+      "sequence": 247
+    },
+    {
+      "order": 12,
+      "sequence": 248
+    },
+    {
+      "order": 13,
+      "sequence": 249
+    },
+    {
+      "order": 14,
+      "sequence": 250
+    },
+    {
+      "order": 15,
+      "sequence": 251
+    },
+    {
+      "order": 16,
+      "sequence": 252
+    },
+    {
+      "order": 17,
+      "sequence": 253
+    },
+    {
+      "order": 18,
+      "sequence": 254
+    },
+    {
+      "order": 19,
+      "sequence": 255
+    },
+    {
+      "order": 20,
+      "sequence": 256
+    },
+    {
+      "order": 21,
+      "sequence": 257
+    },
+    {
+      "order": 3,
+      "sequence": 273
+    },
+    {
+      "order": 4,
+      "sequence": 278
+    }
+  ],
+  "final_states": [
+    [
+      1,
+      "RIDING"
+    ],
+    [
+      2,
+      "OFFERED"
+    ],
+    [
+      3,
+      "WAITING"
+    ],
+    [
+      4,
+      "WAITING"
+    ],
+    [
+      5,
+      "WAITING"
+    ],
+    [
+      6,
+      "WAITING"
+    ],
+    [
+      7,
+      "WAITING"
+    ],
+    [
+      8,
+      "WAITING"
+    ],
+    [
+      9,
+      "WAITING"
+    ],
+    [
+      10,
+      "WAITING"
+    ],
+    [
+      11,
+      "WAITING"
+    ],
+    [
+      12,
+      "WAITING"
+    ],
+    [
+      13,
+      "WAITING"
+    ],
+    [
+      14,
+      "WAITING"
+    ],
+    [
+      15,
+      "WAITING"
+    ],
+    [
+      16,
+      "WAITING"
+    ],
+    [
+      17,
+      "WAITING"
+    ],
+    [
+      18,
+      "WAITING"
+    ],
+    [
+      19,
+      "WAITING"
+    ],
+    [
+      20,
+      "WAITING"
+    ],
+    [
+      21,
+      "WAITING"
+    ],
+    [
+      22,
+      "WAITING"
+    ]
+  ],
+  "final_car_revision": 25,
+  "last_settlement": 278,
+  "recovery_observations": [
+    "2026-12-07T00:47:20.465988800Z\t3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764\tRECOVERY_OBSERVATION\tWAIT_RESTORED_CHUNKS",
+    "2026-12-07T00:47:20.476692300Z\t3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764\tRECOVERY_REPLAY\tsequence=239; car=Car[id=00005342-544d-3132-0000-000000000005, service=00005342-544d-3132-0000-000000000004, station=00005342-544d-3132-0000-00000000000a, target=null, direction=UP, phase=BOARD, revision=6, due=1182, parkingFor=null]; originalTickets=21; bodies=21; unarmed=true; player=entity=380df991-f603-344c-a090-369bad2a924a; aabb=1042.199999988079,-60.0,1035.199999988079,1042.800000011921,-58.200000047683716,1035.800000011921; ground=true; gravityFence=false",
+    "2026-12-07T00:47:20.525788500Z\t3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764\tRECOVERY_REATTACHED\tno setup steps; writes=0",
+    "2026-12-07T00:47:20.570786600Z\t3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764\tRECOVERY_OBSERVATION\tCABIN_READBACK WAIT_LOADED mismatch=CellKey[dimension=minecraft:overworld, x=1041, y=-61, z=1033]",
+    "2026-12-07T00:47:20.636143900Z\t3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764\tRECOVERY_OBSERVATION\tCONFIRM_ORIGINAL_NPC_BODIES count=20",
+    "2026-12-07T00:47:20.660998Z\t3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764\tRECOVERY_REJOIN\tpost=6; sequence=240; car=Car[id=00005342-544d-3132-0000-000000000005, service=00005342-544d-3132-0000-000000000004, station=00005342-544d-3132-0000-00000000000a, target=null, direction=UP, phase=BOARD, revision=6, due=1182, parkingFor=null]",
+    "2026-12-07T00:47:20.664052700Z\t3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764\tRECOVERY_OBSERVATION\tARMED_BOARD_6_231 physicalWrites=0",
+    "2026-12-07T00:47:21.488914400Z\t3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764\tRECOVERY_OBSERVATION\tARMED_BOARD_23_10 physicalWrites=0",
+    "2026-12-07T00:47:23.784951400Z\t3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764\tRECOVERY_OBSERVATION\tARMED_BOARD_24_7 physicalWrites=0",
+    "2026-12-07T00:47:24.435662100Z\t3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764\tRECOVERY_OBSERVATION\tARMED_BOARD_25_3 physicalWrites=0",
+    "2026-12-07T00:47:45.639379100Z\t3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764\tSTOP\tjournal drained"
+  ],
+  "terminal": "2026-12-07T00:47:44.538162100Z\t3fdfe5a3-e00a-4cb0-bb2f-b9db515ba764\tCOMPLETE\tINCOMPLETE_TIMEOUT; NO_PROGRESS; BOARD recovery; last=ARMED_BOARD_25_3 physicalWrites=0",
+  "order2_checkpoint_pose": "pose.00005342-544d-3132-0000-000000000064=entity\\=77bfe647-467b-4c3f-985a-81b3bdf9da46; aabb\\=1044.0740625955664,-60.0,1041.165769691626,1044.6740626194082,-58.049999952316284,1041.765769715468; ground\\=true; gravityFence\\=false",
+  "order2_movement_observations": [
+    "SBT_MOVEMENT person=00005342-544d-3132-0000-000000000064 entity=77bfe647-467b-4c3f-985a-81b3bdf9da46 trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] pathTarget=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] lift=RETURN recovery=false status=WALKING post=6 box=1044.0740625955664,-60.0,1041.165769691626,1044.6740626194082,-58.049999952316284,1041.765769715468",
+    "SBT_MOVEMENT person=00005342-544d-3132-0000-000000000064 entity=77bfe647-467b-4c3f-985a-81b3bdf9da46 trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] pathTarget=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] lift=RETURN recovery=false status=WAIT_REPLAN post=24 box=1043.9973241347861,-60.0,1041.1230649572071,1044.597324158628,-58.049999952316284,1041.723064981049",
+    "SBT_MOVEMENT person=00005342-544d-3132-0000-000000000064 entity=77bfe647-467b-4c3f-985a-81b3bdf9da46 trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] pathTarget=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] lift=RETURN recovery=false status=WALKING post=45 box=1043.9973241347861,-60.0,1041.1230649572071,1044.597324158628,-58.049999952316284,1041.723064981049",
+    "SBT_MOVEMENT person=00005342-544d-3132-0000-000000000064 entity=77bfe647-467b-4c3f-985a-81b3bdf9da46 trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] pathTarget=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] lift=RETURN recovery=false status=WAIT_REPLAN post=46 box=1043.9177729144233,-60.0,1041.0561582014382,1044.5177729382651,-58.049999952316284,1041.65615822528",
+    "SBT_MOVEMENT person=00005342-544d-3132-0000-000000000064 entity=77bfe647-467b-4c3f-985a-81b3bdf9da46 trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] pathTarget=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] lift=RETURN recovery=false status=WALKING post=66 box=1043.9177729144233,-60.0,1041.0561582014382,1044.5177729382651,-58.049999952316284,1041.65615822528",
+    "SBT_MOVEMENT person=00005342-544d-3132-0000-000000000064 entity=77bfe647-467b-4c3f-985a-81b3bdf9da46 trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] pathTarget=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] lift=RETURN recovery=false status=WAIT_REPLAN post=67 box=1043.837329362027,-60.0,1040.9754895441424,1044.437329385869,-58.049999952316284,1041.5754895679843",
+    "SBT_MOVEMENT person=00005342-544d-3132-0000-000000000064 entity=77bfe647-467b-4c3f-985a-81b3bdf9da46 trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] pathTarget=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] lift=RETURN recovery=false status=WALKING post=87 box=1043.837329362027,-60.0,1040.9754895441424,1044.437329385869,-58.049999952316284,1041.5754895679843",
+    "SBT_MOVEMENT person=00005342-544d-3132-0000-000000000064 entity=77bfe647-467b-4c3f-985a-81b3bdf9da46 trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] pathTarget=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] lift=RETURN recovery=false status=WAIT_REPLAN post=89 box=1043.7568319863099,-60.0,1040.8869470923769,1044.3568320101517,-58.049999952316284,1041.4869471162187",
+    "SBT_MOVEMENT person=00005342-544d-3132-0000-000000000064 entity=77bfe647-467b-4c3f-985a-81b3bdf9da46 trip=1 leg=0 binding=1 epoch=0 target=00005342-544d-3132-0000-00000000000a feet=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] pathTarget=CellKey[dimension=minecraft:overworld, x=1042, y=-60, z=1038] lift=RETURN recovery=false status=WAIT_NO_PATH post=110 box=1043.7568319863099,-60.0,1040.8869470923769,1044.3568320101517,-58.049999952316284,1041.4869471162187"
+  ],
+  "arm_summary": [
+    {
+      "name": "capacity-recovery-checkpoint",
+      "ordinal": 1,
+      "total": 2,
+      "state": "COLLECTED",
+      "timings": {
+        "client_ready_s": 14.154,
+        "world_claimed_s": 64.394,
+        "terminal_s": 125.74,
+        "exit_s": 128.302
+      },
+      "exit": 0,
+      "transport_terminal": "RECOVERY_CHECKPOINT_READY",
+      "terminal": "READY_TO_STOP"
+    },
+    {
+      "name": "capacity-recovery-resume",
+      "ordinal": 2,
+      "total": 2,
+      "state": "FAILED_OR_INCOMPLETE",
+      "timings": {
+        "client_ready_s": 13.695,
+        "world_claimed_s": 14.728,
+        "terminal_s": 40.51,
+        "exit_s": 42.556
+      },
+      "exit": 0,
+      "transport_terminal": null,
+      "terminal": "READY_TO_STOP"
+    }
+  ],
+  "limits": [
+    "Native rejoin and 19 offer settlements actually observed; no complete departure, no close/motion receipt, no M1.2 acceptance.",
+    "Exact internal path rejection cause not proven; original target selection moved an already safely fitted queue body to the distant anchor.",
+    "No new production code acceptance."
+  ]
+}

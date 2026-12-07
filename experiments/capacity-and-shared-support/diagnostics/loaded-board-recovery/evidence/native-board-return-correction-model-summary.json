@@ -1,0 +1,282 @@
+{
+  "result": "PASS_LOCAL_PROFILE_MODEL_NOT_NATIVE",
+  "candidate": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+  "inputs": {
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/run.py": "fa026882e8f9acba0aa8b4d3e26677ccf09e5e062610871008d5dffc74b13992",
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/NativeBoardLifecycleModelAudit.java": "a487f33550472578760a08d649937bbd0bc2ee499668e7943109eb593429f156",
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/verify_native_profile_model.py": "7eae7db8c42fa02d2ff4c54036dd0128d2e6002c4aef5e36ef12daa13623382b",
+    "scripts/native_activation.py": "79d4a0e0576fdbc879ef6e1015bda99353e1e7f9dda32bdd5ffec93010932bdc",
+    "scripts/native_scenarios/mobility_diagnostics.py": "c2054a57507ee084c8be232515fa6dc6fbc9c2baf152f01c36d0484f5629d4a6",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationClient.java": "78ce244388364c201944757d0e9e3fe2baae703cbcdb02913fa259110cadb2ad",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationSignals.java": "6aaa6ffa3a4de5a9aef7e7cb311991fa2b8ca12bce96a1737cad732a759ef883",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java": "b594a519d842f4cb147d7edddc1bea2d691635a5f2d17b2fc70f9ffdb11f7a37",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java": "2fcfa624635ec1cf70b03e96ba36c297df0bd41857c86874bbf928b4ddd43a3e",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportDeadline.java": "02c4cb60ee3d694317986ded69c31ccd46195b021ef60f793b0622ea4d641d0e",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportInputStress.java": "e1f584a10f782f6266ccb12b68ce1377e429f3de511c6ab1dfce6bfea0bebf75",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportProbe.java": "3065a6d2832bc13ab4adaa66147b95d418cbe4da7c3c119d396b4497beb56b9f",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportScenario.java": "efd9b1643be18731d5ccf0bb1934093764811145a3a5208ef82e01249f86de55"
+  },
+  "baseline_runs": [
+    {
+      "name": "core-compile",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "adapter-compile",
+      "exit": 0,
+      "log_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+    },
+    {
+      "name": "journal-audit-compile",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "held",
+      "exit": 0,
+      "log_sha256": "160b86e0f006782074a9f1b1992939f0654b9c87ce1fa0b09bd29ab381daa4d7"
+    },
+    {
+      "name": "held-journal-audit",
+      "exit": 0,
+      "log_sha256": "24a1846dc0fdc5fe0256000ef1109d82f314087cbd4c0007a5c65c9a53f7aeb5"
+    },
+    {
+      "name": "recovery",
+      "exit": 0,
+      "log_sha256": "667a7a612bc1e92ec371ca72a232ab799d6f5902a51a50c1b68401b1b667f21d"
+    }
+  ],
+  "profile_runs": [
+    {
+      "name": "baseline",
+      "exit": 0,
+      "log_sha256": "1323003674342b2c227e9762a6f4974222f50387846a7dc4bcd15d10a950fce1"
+    },
+    {
+      "name": "compile-exact-probe-model",
+      "exit": 0,
+      "log_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+    },
+    {
+      "name": "actual-profile-model",
+      "exit": 0,
+      "log_sha256": "2e3d0bd431f0073913404e165ec3f2ec3bb050670371c8762b33cceac91ee061"
+    }
+  ],
+  "model_shims": {
+    "ServerPlayer.java": "173c8fa93930f1d1c2c7e05ae86c88db5fc39bcdc9b98721bfbf904b928eb64c",
+    "ServerLevel.java": "6c62e1b16acfd1ccd01d9f67d43ec0dd0609dfd92b777e4fc323041b691082e1",
+    "ProfileMovementModel.java": "24a1c46eff7154243b7d56bae8c08fbe67cdb08017d47f12aee95a87ea524bf5"
+  },
+  "independent_journal": {
+    "scope": "JVM model only; actual new probe methods, retained model world objects",
+    "checkpoint_seal": 214,
+    "reopen": 215,
+    "boot": 216,
+    "original_offers": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "original_riders": [
+      1
+    ],
+    "returned_orders": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "retained_orders": [
+      1
+    ],
+    "overflow_order": 22,
+    "last_settlement": 271,
+    "closing": 272,
+    "verified_close": 274,
+    "moving": 276,
+    "verified_first_motion": 278,
+    "final_seal": 279
+  },
+  "negative_host_oracle_controls": [
+    {
+      "case": "wrong save identity",
+      "outcome": "REJECTED",
+      "reason": "Not the original sealed save/new session"
+    },
+    {
+      "case": "reused save session",
+      "outcome": "REJECTED",
+      "reason": "Not the original sealed save/new session"
+    },
+    {
+      "case": "unsettled offer",
+      "outcome": "REJECTED",
+      "reason": "Original outstanding offers did not safely settle"
+    },
+    {
+      "case": "changed ticket identity",
+      "outcome": "REJECTED",
+      "reason": "Original ticket identity/custody changed"
+    },
+    {
+      "case": "premature close",
+      "outcome": "REJECTED",
+      "reason": "Departure before all original offers settled"
+    },
+    {
+      "case": "missing door receipt",
+      "outcome": "REJECTED",
+      "reason": "Missing unique verified physical receipt"
+    }
+  ],
+  "first_journal_sha256": "efc261f5a12348336769bb48896b6ee63d7715b496ffc09b99d555eead94ba18",
+  "second_journal_sha256": "a751a43ba39fed745438253a21b22f294f89e80f2f516cc388fa0e3c279b1434",
+  "original_prefix_preserved": true,
+  "limits": [
+    "Model retains same MinecraftServer/ServerLevel and entity objects across actual journal stop/open; new modeled LocalPlayer. No native compile, actual vanilla world serialization, real player login or Windows execution.",
+    "Two model-only API compatibility shims and movement-loop extraction; unchanged canonical source; isolated successor candidate.",
+    "Host audit negative cases are mutated parsed event views, not actual modified raw journal runs.",
+    "Only the already-fitted observed queue pose and foreign hard blocker are new discriminators. Conservative same-tile alignment branch not separately exercised against native physics; no claim of general recovery or actual native departure.",
+    "No fresh full Foundation regression: Foundation candidate bytes equal previous diagnostic candidate. Native verification required for changed adapter."
+  ],
+  "target_regression": {
+    "source": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/ReturnQueueRegression.java.inc",
+    "sha256": "f53ffe494ddfb9c878bb0d51c2108f195e58f73f24f3403a8beaa8444bd8aecf",
+    "positive": "NATIVE_QUEUE_POSE_MODEL_PASS order=2 safe original tile retained, hard blocker denied",
+    "recovery_checks": 1402,
+    "held_riders": 21,
+    "held_arrivals": 21,
+    "held_overflow": 1,
+    "old_control": "Same final test source and exact compiled model with only prior diagnostic-candidate NativeLiftAccess and nested classes overlaid. Actual AssertionError: native queue regression: unnecessary origin return target (1042,61,1038).",
+    "old_adapter_sha256": "a638c1c1496a5778c4b4c35d66bbeaefc45c74a931e5dc55af37a97e7e388212"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "TEST_COMPILE_FAILED duplicate local before name; no product execution"
+    },
+    {
+      "attempt": 2,
+      "result": "HELD_PASS, RECOVERY_TEST_FAILED model setPos clears onGround; fixed test-only stimulus to match actually observed grounded pose"
+    },
+    {
+      "attempt": 3,
+      "result": "PASS final model suite; no product candidate change across attempts"
+    }
+  ],
+  "host_checks": {
+    "initial": "50/52; two stale pre-existing assertions about selected held scope and prior exception wording",
+    "final": "52/53 on full invocation; all 52 non-timing checks pass, one live-output timing test exceeds 2s; isolated unchanged timing test retry passes",
+    "source_sha256": "a12cfe7ad1f4683efab04d015a6cdb1c10f599569328740a31fd4f0d19746ca2",
+    "note": "Corrected stale scope assertions and added negative/positive recovery selection control; actual runner mode guards not relaxed."
+  },
+  "raw_model_archive": {
+    "filename": "SBT-board-return-queue-model-evidence.zip",
+    "sha256": "37015037dc5c16d965d5f969d82e732aff74da3dd656dc29c20958d578f0ef43",
+    "bytes": 177187,
+    "members": {
+      "attempt1/adapter-compile.log": {
+        "sha256": "a2cf431d40879d846f43018f1ff8799f3bd335f0af083fdde6128545013bbae5",
+        "bytes": 431
+      },
+      "attempt2/recovery.log": {
+        "sha256": "c87bb3dfd7c6124603dfc1fceab4cdf48304cf2c8978083990f8d53076d7713d",
+        "bytes": 111266
+      },
+      "attempt2/recovery.journal": {
+        "sha256": "42122222bf4e57077f9e1bdd4398a8a3227b7007146db0f91de73d4600da540b",
+        "bytes": 215321
+      },
+      "attempt3/held.log": {
+        "sha256": "160b86e0f006782074a9f1b1992939f0654b9c87ce1fa0b09bd29ab381daa4d7",
+        "bytes": 292296
+      },
+      "attempt3/held-journal-audit.log": {
+        "sha256": "24a1846dc0fdc5fe0256000ef1109d82f314087cbd4c0007a5c65c9a53f7aeb5",
+        "bytes": 337
+      },
+      "attempt3/held.journal": {
+        "sha256": "d9e2c13991e62b96902e24f0e9fa884386721d3181ee37176179dd521d88f536",
+        "bytes": 321925
+      },
+      "attempt3/recovery.log": {
+        "sha256": "667a7a612bc1e92ec371ca72a232ab799d6f5902a51a50c1b68401b1b667f21d",
+        "bytes": 207976
+      },
+      "attempt3/recovery.journal": {
+        "sha256": "ce0474b562edc737996c61a76c7b2f9892dd9bca6a36d0e99304a8f19d919c52",
+        "bytes": 231158
+      },
+      "attempt3/profile.log": {
+        "sha256": "2e3d0bd431f0073913404e165ec3f2ec3bb050670371c8762b33cceac91ee061",
+        "bytes": 200183
+      },
+      "attempt3/first.journal": {
+        "sha256": "efc261f5a12348336769bb48896b6ee63d7715b496ffc09b99d555eead94ba18",
+        "bytes": 214777
+      },
+      "attempt3/second.journal": {
+        "sha256": "a751a43ba39fed745438253a21b22f294f89e80f2f516cc388fa0e3c279b1434",
+        "bytes": 231158
+      },
+      "attempt3/model-summary.json": {
+        "sha256": "0e9f2c1457ba9b2fe60b089f2e7500676c309f763aca8f3f73143967901f78f3",
+        "bytes": 6625
+      },
+      "old-control.log": {
+        "sha256": "d79f8a19e198f19580b09918e6119f761224c4c15cb2bff64228af669478bbb1",
+        "bytes": 111268
+      },
+      "host-original.log": {
+        "sha256": "f8b6e00e99221868b3f2ddcc4272697f3be7e2d0db48b77ef396e316e3754710",
+        "bytes": 11684
+      },
+      "host-final.log": {
+        "sha256": "38b1e0372bff1b113e36981d39af7caed75efcaf998731e40d4eb38b4bfd3fc9",
+        "bytes": 10438
+      },
+      "host-timing-retry.log": {
+        "sha256": "605432eaae418c7026ee09c0d63933ba59d7f4612db6716c87c33a7b1bf17f13",
+        "bytes": 198
+      }
+    },
+    "retention": "Detached from Git. Operator retain for exceptional raw audit. Reproduce current sources using README."
+  }
+}
