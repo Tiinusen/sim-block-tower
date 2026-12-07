@@ -1,4 +1,10 @@
 [
-  { "key": "ctrl+b", "command": "workbench.action.tasks.build" },
-  { "key": "ctrl+v", "command": "workbench.action.tasks.test" }
+  {
+    "key": "ctrl+shift+b",
+    "command": "workbench.action.tasks.build"
+  },
+  {
+    "key": "ctrl+shift+v",
+    "command": "workbench.action.tasks.test"
+  }
 ]

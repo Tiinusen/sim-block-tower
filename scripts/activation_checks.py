@@ -835,8 +835,16 @@ raise SystemExit(9)
             for scenario,candidate in [('mobility-playtest',None),('mobility-playtest','loaded-board-recovery'),('transport-integration','mobility-response'),(None,'mobility-response')]:
                 with self.assertRaises(RuntimeError):a.execute_fresh('test',scenario_id=scenario,candidate_id=candidate)
             clean.assert_not_called()
-        task=next(t for t in json.loads((a.ROOT/'.vscode/tasks.json').read_text())['tasks'] if t['label']=='Mobility playtest (candidate)')
+        task=next(t for t in json.loads((a.ROOT/'.vscode/tasks.json').read_text())['tasks'] if t['label']=='Historical mobility diagnostic (candidate)')
         self.assertEqual(task['args'][-4:],['--scenario','mobility-playtest','--candidate','mobility-response'])
+        tasks=json.loads((a.ROOT/'.vscode/tasks.json').read_text())['tasks']
+        self.assertEqual([t['label'] for t in tasks if t.get('group',{}).get('kind')=='build' and t['group'].get('isDefault')],['Build main mod'])
+        self.assertEqual([t['label'] for t in tasks if t.get('group',{}).get('kind')=='test' and t['group'].get('isDefault')],['Run selected test'])
+        manual=next(t for t in tasks if t['label']=='Build main mod')
+        self.assertEqual(manual['args'],['-B','scripts/native_activation.py','--mode','manual','--expect-runner',a.RUNNER_FORMAT])
+        self.assertTrue(manual['group']['isDefault'])
+        bindings=json.loads((a.ROOT/'scripts/operator-keybindings.json').read_text())
+        self.assertEqual({b['key']:b['command'] for b in bindings},{'ctrl+shift+b':'workbench.action.tasks.build','ctrl+shift+v':'workbench.action.tasks.test'})
         self.assertEqual(a.load_scenario()[1]['id'],'transport-integration')
 
     def test_interactive_gate_blocks_third_boot_on_failed_capacity(self):
