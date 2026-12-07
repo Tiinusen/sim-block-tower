@@ -4,9 +4,10 @@ package com.simblocktower.transportprobe;
  * Default is the Windows capacity candidate; explicit legacy switches retain
  * their previous precedence for the two local regression compositions. */
 enum TransportScenario {
-    CAPACITY, TRANSPORT, SCAFFOLD;
+    CAPACITY, TRANSPORT, SCAFFOLD, PLAYTEST;
     private static final TransportScenario SELECTED=select();
     private static TransportScenario select(){
+        if("mobility-playtest".equals(System.getProperty("sbt.diagnostic.arm")))return PLAYTEST;
         if(System.getProperty("sbt.test.transport")==null||Boolean.getBoolean("sbt.test.capacity"))return CAPACITY;
         return Boolean.getBoolean("sbt.test.transport")?TRANSPORT:SCAFFOLD;
     }

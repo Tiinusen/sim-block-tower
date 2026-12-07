@@ -160,3 +160,30 @@ needed two stale test expectations corrected and one unchanged timing test
 rerun; no runtime safety guard was relaxed. Same conditional two boots, same
 20-second no-progress and outer timeout limits, auto-export on failure; no
 third boot. No production landing before a verified native departure.
+
+
+## Active landing and reproduction boundary
+
+The final return-candidate (exact SHA-256 `adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004`)
+passed actual native normal loaded stationary BOARD recovery in run
+`20261207T010452Z-02a381b4`. See `evidence/native-board-return-pass-summary.json`.
+The current revision ledger declares its exact four after-images; the frozen
+activation and migration baselines remain unchanged. Current regression uses
+actual active bytes, not a newly applied patch:
+
+```
+python -B experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/verify_native_profile_model.py --active --output dist/test/board-active-profile
+```
+
+This explicit model mode checks the exact active revision and tests the held
+capacity, recovery and two-start probe with the original model and journal
+oracles. It does not assert native physics or serialization. Historical
+instructions above that use a prior before-image recipe are scoped to the
+original preceding workspace, not ordinary current operation. Reproduce
+those exact historical scripts against the exact predecessor carrier
+`sim-block-tower-005-1-1-1-1-1.handoff-package.zip` (SHA-256 `788cf386970770694223d58d4a4ba980b66578959d1916a3b5256e9d58feb779`), or their own original exact earlier carrier if a particular recipe/runner hash is required. Do not reapply a recipe to changed canonical source. The existing immutable historical source manifests and frozen-source replay remain unchanged.
+
+The native current-source recovery profile remains opt-in via
+`python -B scripts/native_activation.py --mode test --scenario loaded-board-recovery`.
+It is not the selected default, and there is no request to repeat that scope
+without a distinct question. No raw operator outputs are committed.

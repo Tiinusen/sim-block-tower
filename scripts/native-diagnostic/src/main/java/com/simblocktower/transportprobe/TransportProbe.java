@@ -55,7 +55,8 @@ public final class TransportProbe {
     // Server and physical client must select exactly the same scenario.
     private final TransportScenario scenario=TransportScenario.current();
     private final boolean transportScenario=scenario==TransportScenario.TRANSPORT;
-    private final boolean capacityScenario=scenario==TransportScenario.CAPACITY;
+    private final boolean playtestScenario=scenario==TransportScenario.PLAYTEST;
+    private final boolean capacityScenario=scenario==TransportScenario.CAPACITY||playtestScenario;
     private CapacityScenario capacity;
     private final String RECOVERY_ARM=System.getProperty("sbt.diagnostic.arm","");
     private final boolean RECOVERY_CHECKPOINT=RECOVERY_ARM.equals("capacity-recovery-checkpoint");
@@ -199,6 +200,7 @@ public final class TransportProbe {
             if(diagnosticDepartureFailure!=null){observeFailedDeparture();return;}
             if(!configured){if(warmup==0)say("Test startar automatiskt om 10 sekunder.");if(++warmup==200)player.teleportTo(X+10.5,player.getY()+1,Z+25.5);
                 if(warmup<240||!readyChunks()){if(warmup>1800||System.nanoTime()-startAt>90*TransportDeadline.SECOND)finish("INCOMPLETE_TIMEOUT","arena chunks unavailable");return;}configure();configured=true;}
+            if(playtestScenario&&capacity!=null&&capacity.playtestStarted){capacity.playtestTick();return;}
             require(index<steps.size(),"no terminal step");var s=steps.get(index);if(age++==0){deadline.start(System.nanoTime());heartbeatLabel=(index+1)+"/"+steps.size()+" "+s.label();heartbeatAt=0;heartbeat();log("STEP",s.label());say("["+(index+1)+"/"+steps.size()+"] "+s.label());}
             boolean ride=s.label().startsWith("actual ");long now=System.nanoTime();
             if(ride&&!rt.lane.metrics().inFlight())deadline.progress(now,progressKey());
@@ -361,7 +363,7 @@ public final class TransportProbe {
     private NativeLiftAccess.StationAccess station(Node n){int y=n.anchor().y();var walk=new HashSet<CellKey>();var through=new HashSet<CellKey>();for(int x=X;x<=X+5;x++){through.add(cell(x,y,Z+14));through.add(cell(x,y,Z+15));for(int z=Z+13;z<=Z+17;z++)walk.add(cell(x,y,z));}return new NativeLiftAccess.StationAccess(n.id(),List.of(cell(X+3,y,Z+16),cell(X+4,y,Z+16)),List.of(cell(X,y,Z+17),cell(X+1,y,Z+17)),through,walk);}
     private Car itinerary(Node from,Node to){return new Car(CAR,SERVICE,from.id(),to.id(),Direction.between(from.anchor().y(),to.anchor().y()),Phase.MOVING,1,0);}
     private void sweep(Car c){var p=new Pose(service.station(c.station()).height(),8);while(true){var n=CabinGeometry.step(service,layout,c,p,palette);if(n.isEmpty())return;n.get().expected().keySet().forEach(k->expected.putIfAbsent(k,"air"));allowEffects(n.get().expected(),n.get().target());p=n.get().after().pose();}}
-    private static BlockState state(String v){return switch(v){case "air"->Blocks.AIR.defaultBlockState();case "stone"->Blocks.STONE_BRICKS.defaultBlockState();case "iron"->Blocks.IRON_BLOCK.defaultBlockState();case "glass"->Blocks.GLASS.defaultBlockState();default->{var f=v.split(":");require(f.length==5&&f[0].equals("lift-door"),"unknown fixture material");yield Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.FACING,net.minecraft.core.Direction.valueOf(f[1].toUpperCase(Locale.ROOT))).setValue(DoorBlock.HALF,f[3].equals("upper")?DoubleBlockHalf.UPPER:DoubleBlockHalf.LOWER).setValue(DoorBlock.HINGE,f[2].equals("left")?DoorHingeSide.LEFT:DoorHingeSide.RIGHT).setValue(DoorBlock.OPEN,f[4].equals("open")).setValue(DoorBlock.POWERED,false);}};}
+    private static BlockState state(String v){return switch(v){case "air"->Blocks.AIR.defaultBlockState();case "stone"->Blocks.STONE_BRICKS.defaultBlockState();case "obsidian"->Blocks.OBSIDIAN.defaultBlockState();case "iron"->Blocks.IRON_BLOCK.defaultBlockState();case "glass"->Blocks.GLASS.defaultBlockState();default->{var f=v.split(":");require(f.length==5&&f[0].equals("lift-door"),"unknown fixture material");yield Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.FACING,net.minecraft.core.Direction.valueOf(f[1].toUpperCase(Locale.ROOT))).setValue(DoorBlock.HALF,f[3].equals("upper")?DoubleBlockHalf.UPPER:DoubleBlockHalf.LOWER).setValue(DoorBlock.HINGE,f[2].equals("left")?DoorHingeSide.LEFT:DoorHingeSide.RIGHT).setValue(DoorBlock.OPEN,f[4].equals("open")).setValue(DoorBlock.POWERED,false);}};}
     /** A3 v75.3.2 natural surface preflight; only disposable fixture cells. */
     private void paintSurfaceFixture(int feetY){
         int deck=feetY-1;
@@ -505,7 +507,7 @@ public final class TransportProbe {
      * pose, synthetic arrival, logical clock advance or client ACK in this class. */
     private final class CapacityScenario {
         private final int cx=X+8,cz=Z;
-        private final List<UUID> npcIds=java.util.stream.LongStream.range(100,121).mapToObj(TransportProbe::id).toList();
+        private final List<UUID> npcIds=java.util.stream.LongStream.range(100,playtestScenario?106:121).mapToObj(TransportProbe::id).toList();
         private final Map<UUID,UUID> bodies=new LinkedHashMap<>();
         private final Map<UUID,Long> orders=new LinkedHashMap<>();
         private final Map<UUID,CellKey> exits=new LinkedHashMap<>();
@@ -522,6 +524,12 @@ public final class TransportProbe {
             for(int x=cx-11;x<=cx+20;x++)for(int z=cz+13;z<=cz+18;z++){var c=cell(x,y,z);walk.add(c);if(z==cz+14||z==cz+15)through.add(c);}
             for(int x=cx+3;x<=cx+14;x++)queue.add(cell(x,y,cz+16));for(int x=cx+14;x>=cx+3;x--)queue.add(cell(x,y,cz+17));
             for(int x=cx-11;x<=cx-1;x++)egress.add(cell(x,y,cz+16));for(int x=cx-11;x<=cx-2;x++)egress.add(cell(x,y,cz+17));
+            if(playtestScenario||Boolean.getBoolean("sbt.diagnostic.compactEgress")){
+                // Separate, near-first NPC parking columns, deeper slot before the
+                // nearer one in the same column. The through rows stay unreserved.
+                egress.clear();for(int x=cx+1;x>=cx-9;x--){egress.add(cell(x,y,cz+17));egress.add(cell(x,y,cz+16));}
+                egress.add(cell(cx+2,y,cz+16)); // separate player-side landing
+            }
             return new NativeLiftAccess.StationAccess(n.id(),queue,egress,through,walk);
         }
         private void configure(){
@@ -529,7 +537,7 @@ public final class TransportProbe {
             int y=RECOVERY_RESUME?root.routes.node(id(10)).orElseThrow().anchor().y():level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,cx,cz);
             a=new Node(id(10),TOWER,cell(cx+2,y,cz+13),NodeKind.INTERIOR);b=new Node(id(11),TOWER,cell(cx+2,y+5,cz+13),NodeKind.INTERIOR);
             origin=new Node(id(9),TOWER,cell(cx+3,y,cz+13),NodeKind.INTERIOR);
-            var review=new Edge(id(13),origin.id(),a.id(),Mode.WALK,1,1,true);var up=new Edge(id(14),a.id(),b.id(),Mode.LIFT,1,1,true);
+            var review=new Edge(id(13),origin.id(),a.id(),Mode.WALK,1,1,true);var up=new Edge(id(14),a.id(),b.id(),Mode.LIFT,1,1,true);var down=new Edge(id(15),b.id(),a.id(),Mode.LIFT,1,1,true);
             service=new Service(SERVICE,TOWER,Profile.STANDARD,21,1,400,List.of(new Station(a.id(),y),new Station(b.id(),y+5)));layout=new Layout(DIM,cx,cz,Axis.Z_POS,4,5,VerticalReference.STANDING_FEET);palette=new Palette("iron","iron","glass");
             sweep(itinerary(a,b));sweep(itinerary(b,a));expected.putAll(CabinGeometry.shape(service,layout,new Pose(y,8),true,palette).cells());
             lower=stationAt(a);upper=stationAt(b);
@@ -538,7 +546,8 @@ public final class TransportProbe {
             // Connect upper platform to natural F0 at its outer corners, away from doors.
             for(int x:List.of(cx-11,cx+20))for(int z:List.of(cz+13,cz+18))for(int h=y+2;h<y+4;h++)expected.put(cell(x,h,z),"stone");
             var core=cell(cx-12,y-1,cz);expected.put(core,"stone");
-            var support=dy(a.anchor(),-1);var section=new Section(id(16),TOWER,Kind.ROOM,Policy.STRICT,List.of(new Spec(support,"stone",List.of())));
+            if(playtestScenario)for(var n:List.of(a,b)){expected.put(dy(n.anchor(),-1),"iron");expected.put(dy(finishPad(n),-1),"obsidian");}
+            var support=dy(a.anchor(),-1);var section=new Section(id(16),TOWER,Kind.ROOM,Policy.STRICT,List.of(new Spec(support,playtestScenario?"iron":"stone",List.of())));
             var external=new LinkedHashMap<CellKey,String>();for(var n:List.of(origin,a))for(var k:List.of(n.anchor(),dy(n.anchor(),-1),dy(n.anchor(),1)))if(!k.equals(support))external.put(k,expected.get(k));
             var profile=new RoomVolumeReadback.Profile("m12-capacity-spawn-v1",section,external,List.of(origin,a),List.of(review),Map.of(review.id(),List.of(origin.anchor(),a.anchor())));
             rt.port.watchAll(expected.keySet());
@@ -553,22 +562,24 @@ public final class TransportProbe {
                 return;
             }
             step("fresh arena loaded",()->expected.keySet().stream().allMatch(k->rt.port.observe(k).availability()==WorldCellsPort.Availability.ENTITY_TICKING));
-            action("paint initial capacity fixture only",()->{paintSurfaceFixture(y);prepareGroundedPlayer(a.anchor());log("CAPACITY_PLAYER_INITIAL",bodySample(player));});
+            action("paint initial capacity fixture only",()->{paintSurfaceFixture(y);prepareGroundedPlayer(playtestScenario?idlePad(a):a.anchor());log("CAPACITY_PLAYER_INITIAL",bodySample(player));});
             step("exact fixture readback",()->expected.entrySet().stream().allMatch(e->e.getValue().equals(rt.port.observe(e.getKey()).fingerprint())));
             var host=new Actor(id(1),true);var member=new Actor(id(2),false);command("fixture issue",()->root.towers.planIssue(host,TOWER.value(),member.player()),TransportProbe::yes);command("fixture place",()->root.towers.planPlace(member,TOWER.value(),0,"M1.2 capacity fixture",new Placement(core,Facing.NORTH,new Template(40,24,5,10),new HeightLimits(level.getMinY(),320)),ServerFoundationRuntime.ordinaryDayTime(level)),TransportProbe::yes);
             command("start ordinary clock",()->root.towers.planStart(host,ServerFoundationRuntime.ordinaryDayTime(level)),TransportProbe::yes);command("register fixture upper floor",()->root.floors.planRegister(TOWER,1),TransportProbe::yes);
-            for(var n:List.of(origin,a,b))command("route node "+n.id(),()->root.routes.planNode(n),TransportProbe::yes);for(var e:List.of(review,up))command("route edge "+e.id(),()->root.routes.planEdge(e),TransportProbe::yes);
+            for(var n:List.of(origin,a,b))command("route node "+n.id(),()->root.routes.planNode(n),TransportProbe::yes);for(var e:playtestScenario?List.of(review,up,down):List.of(review,up))command("route edge "+e.id(),()->root.routes.planEdge(e),TransportProbe::yes);
             command("register initial capacity shaft",()->root.lifts.planRegister(service,CAR,a.id(),layout,(ss,ll,cc,ii)->expected.entrySet().stream().allMatch(e->e.getValue().equals(rt.port.observe(e.getKey()).fingerprint()))),TransportProbe::yes);
             command("declare spawn-support section",()->root.builds.planRegister(section),v->require(v.pending()==1,"support plan"));verifySupport(section,support,id(8));
             var keys=new ArrayList<>(expected.keySet());keys.remove(support);for(int i=0;i<keys.size();i+=32){var batch=List.copyOf(keys.subList(i,Math.min(i+32,keys.size())));command("claim exact initial cells "+i,()->{var events=new ArrayList<Event>();for(var k:batch){var t=root.world.planClaim(k,TOWER,expected.get(k),rt.port);require(t.value().code()==WorldMutationGateway.Code.ACCEPTED,"claim "+k+": "+t.value());events.addAll(t.events());}return Transition.of(true,events);},TransportProbe::yes);}
             action("compose actual capacity station/movement",()->{require(new RoomVolumeReadback(profile,root.builds,root.routes,root.world,rt.port).completeCheck(section).matches(),"spawn profile mismatch");rt.installStationPresence(List.of(profile));motion=rt.installMovement();carrier=rt.installPlayerCarrier(wire);lift=rt.openLiftAccess(SERVICE,palette,List.of(lower,upper));ports=observed();transportWritesEnabled=true;require(rt.port.writes()==0,"fixture must not contain product writes");});
             step("actual player ready at origin",()->{
-                if(!player.onGround()||player.isNoGravity()||player.getAbilities().flying||!at(player,a.anchor()))return false;
+                if(!player.onGround()||player.isNoGravity()||player.getAbilities().flying||!at(player,playtestScenario?idlePad(a):a.anchor()))return false;
                 require(root.lifts.ticket(player.getUUID()).isEmpty(),"player ticket appeared before capacity setup complete");
                 log("DIAG_GROUNDED_READY",bodySample(player)+"; flying=false; ticket=none");return true;
             });
+            if(!playtestScenario){
             command("request real leading player",()->root.lifts.planPlayerQueue(player.getUUID(),SERVICE,a.id(),b.id(),BOTH,lift),t->{require(t.player(),"player ticket");orders.put(t.person(),t.order());});
             step("actual player at first queue cell",()->queued(player.getUUID(),player,0));
+            }
             // Staging exactly 22 calls before opening the normal dispatch driver.
             // Each NPC leaves the same legitimate initial spawn anchor under its own ticket;
             // the next logical person is not created until that spawn volume is free again.
@@ -579,17 +590,96 @@ public final class TransportProbe {
                 command("admit actual capacity ticket "+rank,()->root.liftStepper.planAdmission(person,ports),r->{require(r.outcome()==LiftFleet.Outcome.PROGRESSED,"queue: "+r);orders.put(person,root.lifts.ticket(person).orElseThrow().order());});
                 step("actual spawn cleared for next NPC "+rank,()->npc(person)!=null&&spawnClear());
             }
-            step("actual all 22 queue positions",()->{boolean ready=queued(player.getUUID(),player,0);for(int i=0;i<npcIds.size();i++){var v=npc(npcIds.get(i));ready=(v!=null&&queued(npcIds.get(i),v,i+1))&&ready;}return ready;});
-            if(!RECOVERY_CHECKPOINT)action("introduce external future carrier obstruction",this::blockFutureStep);
+            step(playtestScenario?"actual six NPC queue positions":"actual all 22 queue positions",()->{boolean ready=playtestScenario||queued(player.getUUID(),player,0);for(int i=0;i<npcIds.size();i++){var v=npc(npcIds.get(i));ready=(v!=null&&queued(npcIds.get(i),v,i+(playtestScenario?0:1)))&&ready;}return ready;});
+            if(!RECOVERY_CHECKPOINT&&!playtestScenario)action("introduce external future carrier obstruction",this::blockFutureStep);
             // The staged queue is prepared with ordinary dispatch disabled. Do not
             // start the first boarding window at the stale initial calendar cursor.
             // Catch up through the existing observed-world-clock transition before
             // enabling the driver; never inject arbitrary time or extend a deadline.
             command("align staged calendar to observed world clock",()->root.calendar.planAdvance(ServerFoundationRuntime.ordinaryDayTime(level),10000,false),cursor->{var state=root.calendar.state().orElseThrow();long observed=state.anchor().elapsedTicks(ServerFoundationRuntime.ordinaryDayTime(level));require(cursor==state.cursor()&&observed>=cursor&&observed-cursor<=40,"calendar not aligned before dispatch: "+cursor+" vs "+observed);log("CAPACITY_CLOCK_ALIGNED","cursor="+cursor+"; observed="+observed);});
-            action("start ordinary dispatch with full demand",()->{require(orders.size()==22&&root.lifts.queueHead(SERVICE,a.id(),Direction.UP,24).size()==22&&root.lifts.manifest(CAR).isEmpty(),"expected 22 original queued requests");log("CAPACITY_QUEUE","orders="+orders+"; originalBodies="+bodies);root.driver(new SimulationDriver.Ports(s->false,(o,p,t)->CashTypes.RevenueProof.UNKNOWN,motion,(p,t)->false,null,0,null,0,motion),Set.of(Mode.LIFT),64,null,0,null,null,ports);rt.enableDriverPosts(()->ServerFoundationRuntime.ordinaryDayTime(level),1000);});
+            action(playtestScenario?"start ordinary dispatch for interactive traffic":"start ordinary dispatch with full demand",()->{int demand=playtestScenario?npcIds.size():22;require(orders.size()==demand&&root.lifts.queueHead(SERVICE,a.id(),Direction.UP,24).size()==demand&&root.lifts.manifest(CAR).isEmpty(),"expected original queued requests");log("CAPACITY_QUEUE","orders="+orders+"; originalBodies="+bodies);root.driver(new SimulationDriver.Ports(s->false,(o,p,t)->CashTypes.RevenueProof.UNKNOWN,motion,(p,t)->false,null,0,null,0,motion),Set.of(Mode.LIFT),64,null,0,null,null,ports);rt.enableDriverPosts(()->ServerFoundationRuntime.ordinaryDayTime(level),1000);});
+            if(playtestScenario){action("interactive control available",this::startPlaytest);return;}
             if(RECOVERY_CHECKPOINT){step("actual mixed BOARD checkpoint",TransportProbe.this::checkpointBoard);return;}
             step("actual full mixed ride and distinct arrivals",this::observeRide);
             action("terminal capacity evidence",()->{verifyTerminal();finish("PASS_M12_SHARED_CAPACITY_SCOPED","full STANDARD one player and 20 NPCs, overflow retains original request; no full multi-player or general recovery acceptance");});
+        }
+        // The pad is an explicit test-fixture request, not a new game feature.
+        // Every ride enters the ordinary command lane and needs original admission,
+        // board, movement, exit and client release receipts. Never teleport after setup.
+        private boolean playtestStarted,callLatched,finishRequested;
+        private long playtestStart,finishAt,rideStart;
+        private AsyncCommandLane.Ticket<Ticket> playtestCall;
+        private AsyncCommandLane.Ticket<TripCoordinator.Trip> shuttle;
+        private UUID shuttlePerson;
+        private Ticket activeRide;
+        private final Map<Long,ExitObservation> playtestProofs=new HashMap<>();
+        private final Set<Direction> playtestDirections=EnumSet.noneOf(Direction.class);
+        private final Set<UUID> shuttleStarted=new HashSet<>();
+        private final Map<UUID,Long> npcIdleSince=new HashMap<>();
+        private int rideCount,finishHold;
+        private CellKey idlePad(Node n){return cell(cx+19,n.anchor().y(),cz+18);}
+        private CellKey finishPad(Node n){return cell(cx+20,n.anchor().y(),cz+18);}
+        private void startPlaytest(){
+            playtestStarted=true;playtestStart=System.nanoTime();heartbeatLabel="PLAYTEST: walk onto the iron call pad; obsidian finish pad";
+            log("PLAYTEST_READY","player="+player.getUUID()+"; lower="+a.anchor()+"; upper="+b.anchor()+"; finishLower="+finishPad(a)+"; finishUpper="+finishPad(b)+"; bodies="+bodies);
+            say("PLAYTEST: Ga till jarnplattan vid hissdorren for att bestalla resa till andra vaningen. Hissen guidar dig.");
+            say("Efter avstigning: ga tillbaka till jarnplattan for en ny resa. Sta kvar pa obsidianplattan vid korridorens hogra ande for att avsluta.");
+            say("Du har 6 minuter fri provning. Flyg inte och bygg inte om testarenan. NPC:er gor en tur och en retur.");
+        }
+        private void observePlaytestExit(Action action,Car car,List<Ticket> affected){
+            for(var t:affected){var v=t.player()?player:npc(t.person());var station=car.station().equals(a.id())?lower:upper;
+                require(v!=null,"playtest EXIT body unavailable");var k=station.egress().stream().filter(c->at(v,c)).findFirst().orElseThrow();
+                var observation=new ExitObservation(t.order(),action.revision(),k,bodySample(v));var previous=playtestProofs.put(t.order(),observation);
+                if(previous==null||previous.revision()!=observation.revision()||!previous.cell().equals(k))
+                    log("PLAYTEST_EXIT_PROOF","order="+t.order()+"; revision="+action.revision()+"; post="+rt.posts()+"; person="+t.person()+"; station="+car.station()+"; player="+t.player()+"; cell="+k+"; "+bodySample(v));
+            }
+        }
+        private void playtestTick(){
+            var root=rt.root;long now=System.nanoTime();
+            if(now-playtestStart>=360*TransportDeadline.SECOND&&!finishRequested){finishRequested=true;finishAt=now;}
+            if(finishRequested&&now-finishAt>=90*TransportDeadline.SECOND){finish("PLAYTEST_INCOMPLETE","finish bound expired; "+diagnostic());return;}
+            if(activeRide!=null&&now-rideStart>=120*TransportDeadline.SECOND){finish("PLAYTEST_INCOMPLETE","player ride bound expired; "+diagnostic());return;}
+            boolean grounded=player.onGround()&&!player.isNoGravity()&&!player.getAbilities().flying;
+            boolean onFinish=activeRide==null&&playtestCall==null&&grounded&&(at(player,finishPad(a))||at(player,finishPad(b)));
+            finishHold=onFinish?finishHold+1:0;
+            if(finishHold>=40&&!finishRequested){finishRequested=true;finishAt=now;}
+            if(rt.lane.metrics().inFlight())return;
+            if(playtestCall!=null){switch(playtestCall.state()){
+                case QUEUED,PERSISTING->{return;}
+                case UNKNOWN->throw new IllegalStateException("playtest call uncertain: "+playtestCall.reason());
+                case REJECTED->{require(playtestCall.reason().contains("QueueUnavailable"),"unexpected call rejection: "+playtestCall.reason());log("PLAYTEST_CALL_REJECTED",playtestCall.reason());say("Bestallningen kunde inte tas emot. Kliv av jarnplattan och forsok igen.");playtestCall=null;}
+                case SUCCEEDED->{activeRide=playtestCall.value();rideStart=now;log("PLAYTEST_CALL","order="+activeRide.order()+"; player="+activeRide.person()+"; trip="+activeRide.trip()+"; leg="+activeRide.leg()+"; from="+activeRide.from()+"; to="+activeRide.to());playtestCall=null;}
+            }}
+            var ticket=root.lifts.ticket(player.getUUID());
+            if(activeRide!=null){
+                if(ticket.isPresent()){require(ticket.get().order()==activeRide.order(),"original player ticket changed");return;}
+                if(player.isNoGravity())return;
+                var proof=playtestProofs.get(activeRide.order());require(proof!=null,"player ticket disappeared without EXIT proof");
+                var car=root.lifts.car(CAR).orElseThrow();require(car.revision()>proof.revision(),"EXIT not committed");
+                playtestDirections.add(activeRide.from().equals(a.id())?Direction.UP:Direction.DOWN);rideCount++;
+                log("PLAYTEST_RIDE","order="+activeRide.order()+"; from="+activeRide.from()+"; to="+activeRide.to()+"; released=true; revision="+proof.revision()+"; cell="+proof.cell());
+                activeRide=null;say("Resa klar. Du styr sjalv igen. Antal resor: "+rideCount);
+            }else require(ticket.isEmpty(),"untracked player ticket");
+            if(finishRequested){finish(playtestDirections.size()==2?"PLAYTEST_ROUND_TRIP_COLLECTED":"PLAYTEST_PARTIAL_COLLECTED","rides="+rideCount+"; directions="+playtestDirections+"; no product acceptance");return;}
+            Node from=grounded&&at(player,a.anchor())?a:grounded&&at(player,b.anchor())?b:null;
+            if(from==null)callLatched=false;
+            if(from!=null&&!callLatched){var to=from==a?b:a;
+                var queued=rt.lane.submit(()->root.lifts.planPlayerQueue(player.getUUID(),SERVICE,from.id(),to.id(),BOTH,lift));
+                if(queued.isPresent()){playtestCall=queued.get();callLatched=true;return;}
+            }
+            // Return each original NPC once after a short dwell. The normal driver
+            // admits the new lift leg from the already observed landing; no body recreation.
+            if(shuttle!=null){switch(shuttle.state()){
+                case QUEUED,PERSISTING->{return;}
+                case SUCCEEDED->{shuttleStarted.add(shuttlePerson);log("PLAYTEST_NPC_RETURN","person="+shuttlePerson+"; serial="+shuttle.value().serial());shuttle=null;shuttlePerson=null;}
+                default->throw new IllegalStateException("NPC return failed: "+shuttle.reason());
+            }}
+            for(var who:npcIds){if(shuttleStarted.contains(who)||root.trips.trip(who).isPresent()||root.lifts.ticket(who).isPresent())continue;
+                var p=root.people.require(who);var v=npc(who);if(v==null||!p.anchor().equals(b.id())||!root.trips.canStart(who)||upper.egress().stream().noneMatch(k->at(v,k)))continue;
+                long since=npcIdleSince.computeIfAbsent(who,k->rt.posts());if(rt.posts()-since<100)continue;
+                var next=rt.lane.submit(()->root.trips.planStart(who,p.revision(),a.id(),Set.of(Mode.LIFT),32));
+                if(next.isPresent()){shuttle=next.get();shuttlePerson=who;return;}
+            }
         }
         private void verifyTerminal(){var root=rt.root;require(fullyBoarded&&receipts.size()==21&&arrived.size()==21&&bodies.size()==21&&exits.size()==21&&new HashSet<>(exits.values()).size()==21&&obstacleCleared&&receipts.contains(obstructedOriginal),"missing full mixed capacity/recovery proof");require(root.lifts.ticket(npcIds.getLast()).filter(t->t.state()==TicketState.WAITING&&t.order()==orders.get(npcIds.getLast())).isPresent(),"overflow ticket changed");log("CAPACITY_RESULT","npc=20; player=1; overflow=1; steps=21; originalBodies="+bodies+"; receiptPosts="+receiptPosts+"; spanPosts="+(lastStepPost-firstStepPost)+"; resumed="+obstructedOriginal.value());}
 
@@ -620,6 +710,7 @@ public final class TransportProbe {
         }
         private LiftStepper.Ports observed(){var p=lift.ports(BOTH);LiftFleet.EvidencePort proof=(check,action,s,car,affected,custody)->{
                 var result=p.evidence().prove(check,action,s,car,affected,custody);
+                if(playtestScenario&&check==LiftFleet.Check.EXIT&&result==Proof.PHYSICAL&&car.id().equals(CAR)){observePlaytestExit(action,car,affected);return result;}
                 if(check==LiftFleet.Check.EXIT&&result==Proof.PHYSICAL&&car.id().equals(CAR)&&car.station().equals(b.id()))for(var t:affected){var v=t.player()?player:npc(t.person());var cell=upper.egress().stream().filter(k->at(v,k)).findFirst().orElseThrow();require(t.order()==orders.get(t.person()),"exit original order");exits.put(t.person(),cell);exitSamples.put(t.person(),bodySample(v));}
                 return result;
             };var observed=new LiftStepper.MotionPort(){

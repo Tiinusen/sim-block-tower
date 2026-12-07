@@ -1,0 +1,2340 @@
+{
+  "result": "PASS_LOCAL_MOBILITY_RESPONSE_CANDIDATE_NOT_NATIVE",
+  "candidate": "b972c8de8afb1892ed9a4f4472bd38cae483943bc027b35cc2bde8306ee48a7a",
+  "runner": "a700512689bbb9de67d62339424640d5b07f5c666b769ee8ebe45c484297174e",
+  "baseline_ledger": {
+    "ledger": "scripts/active-source-revisions.json",
+    "ledger_sha256": "21d5a547935e8decf09733eb62a3924116c2d92971013093e34352940199afbb",
+    "revisions": [
+      {
+        "id": "loaded-board-recovery",
+        "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+        "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+        "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+      }
+    ]
+  },
+  "baseline_receipt_sha256": "e63a5df174b614f4922459965f53dc5aabe76222c7c0706b63f5f1934d394a2a",
+  "baseline_reused": false,
+  "runs": [
+    {
+      "name": "baseline",
+      "exit": 0,
+      "log_sha256": "1323003674342b2c227e9762a6f4974222f50387846a7dc4bcd15d10a950fce1"
+    },
+    {
+      "name": "compile-candidate",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile-retry-boundary",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "client-retry-boundary",
+      "exit": 0,
+      "log_sha256": "4adeac8d57f4a34a62473f40c99741c8868d8a5ce338a0839a300bededd6611e"
+    },
+    {
+      "name": "control",
+      "exit": 0,
+      "log_sha256": "6fe86f8f375891c199c0861bff45424faddad915775d4c744af54aa023ae0bcc"
+    },
+    {
+      "name": "control-journal",
+      "exit": 0,
+      "log_sha256": "d08028ed89d08038e6434c00a9da4f5f231b167b701421deab6aa3bf2e4f7a4f"
+    },
+    {
+      "name": "control-delayed",
+      "exit": 0,
+      "log_sha256": "4fa896791d25a9ffad8cf379714cc2d73e59eca60f2b06729c33528f6e25d8a0"
+    },
+    {
+      "name": "control-delayed-journal",
+      "exit": 0,
+      "log_sha256": "31f97d7e7cf140ca14a6d70f968ff4006f0fd563fe70bfa4718cacca3d1071d6"
+    },
+    {
+      "name": "candidate",
+      "exit": 0,
+      "log_sha256": "0da28dbbe1f461a24fe39045c1811a2a05f6773524d018e6ea32911e5dad69d7"
+    },
+    {
+      "name": "candidate-journal",
+      "exit": 0,
+      "log_sha256": "30c8b3f1c9d108446b8c094b66e3a082628e2179c2269488fee4c914d45f6825"
+    },
+    {
+      "name": "candidate-delayed",
+      "exit": 0,
+      "log_sha256": "02e9c915aca5a4c2bb2598b913cbe845c85d21b73ecddb2906a0d39ce99fe2d2"
+    },
+    {
+      "name": "candidate-delayed-journal",
+      "exit": 0,
+      "log_sha256": "9f54531340794515e7386971bb457d4826a176531d2480773532bca63660005d"
+    },
+    {
+      "name": "candidate-recovery",
+      "exit": 0,
+      "log_sha256": "1032ac3d4c942074c333e4f400cf6ef36ed1b5094bbaf9ebda792bfd9e6475d7"
+    },
+    {
+      "name": "candidate-recovery-journal",
+      "exit": 0,
+      "log_sha256": "a605629df9196611adf693061b73453c1186405a06afabd53561d3687743a47b"
+    },
+    {
+      "name": "candidate-NativeSharedCapacityAudit",
+      "exit": 0,
+      "log_sha256": "d3ecb28e7bb4cd159e95b225d488df1a979167867d37ea4b755eee970d36d9a2"
+    },
+    {
+      "name": "candidate-NativePlayerCarrierAudit",
+      "exit": 0,
+      "log_sha256": "069043266758799e6240447b745d880790045de3def1850729b270cee4564078"
+    },
+    {
+      "name": "candidate-PlayerCarrierClientAudit",
+      "exit": 0,
+      "log_sha256": "83fe0db8c7b9ab9b5631afa29a8eea91ccd906e0790e05aa0b6db5543628571c"
+    },
+    {
+      "name": "candidate-NativeLiftAccessAudit",
+      "exit": 0,
+      "log_sha256": "dc0bac966b47a254ff4d9896226e4cf3960b28acac6eaf1c8882356bbf2e7122"
+    },
+    {
+      "name": "compile-speed-control",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "compile-late-block-fixture",
+      "exit": 0,
+      "log_sha256": "906a54ca5b12dcb6c5c654d58da066ac302b3ff550db732aa4386776d76c39b7"
+    },
+    {
+      "name": "late-block-control",
+      "exit": 0,
+      "log_sha256": "6633e188315d38132526c737e5b48042c21064e10cd1c45df78b115a5f93cc13"
+    },
+    {
+      "name": "late-block-control-journal",
+      "exit": 0,
+      "log_sha256": "744f74895831e100582633cf27b26154c81eb4c7d093c583cd5a669e2b144745"
+    },
+    {
+      "name": "late-block-candidate",
+      "exit": 0,
+      "log_sha256": "757c307dad29c98d4d97892e90ff22af9d27c3c7520018f960676ecd69a363ac"
+    },
+    {
+      "name": "late-block-candidate-journal",
+      "exit": 0,
+      "log_sha256": "eb7db033782e2556c604a6be8aa160601977cf58aab598ae6384d1811aa7e10c"
+    }
+  ],
+  "comparison": {
+    "control": {
+      "armed_ack_delay": 0,
+      "frames": {
+        "frames": 263,
+        "acks": 263,
+        "unarmed_steps": 239,
+        "max_unarmed_step": 0.125,
+        "steps_over_legacy_limit": 0,
+        "total_unarmed_distance": 29.875
+      },
+      "carrier": {
+        "first_ride_steps": 21,
+        "span_posts": 151,
+        "intervals_posts": {
+          "departure": [
+            9,
+            4,
+            5,
+            3,
+            8,
+            14,
+            12
+          ],
+          "vertical": [
+            4,
+            38,
+            3,
+            8,
+            4
+          ],
+          "approach": [
+            5,
+            5,
+            5,
+            4,
+            7,
+            5,
+            5,
+            3
+          ]
+        },
+        "medians_posts": {
+          "departure": 8,
+          "vertical": 4,
+          "approach": 5.0
+        }
+      },
+      "boarding": {
+        "offered_adjacent_post_displacements_0_19_to_0_281": 0,
+        "max": 0
+      }
+    },
+    "control-delayed": {
+      "armed_ack_delay": 8,
+      "frames": {
+        "frames": 263,
+        "acks": 263,
+        "unarmed_steps": 239,
+        "max_unarmed_step": 0.125,
+        "steps_over_legacy_limit": 0,
+        "total_unarmed_distance": 29.875
+      },
+      "carrier": {
+        "first_ride_steps": 21,
+        "span_posts": 264,
+        "intervals_posts": {
+          "departure": [
+            14,
+            11,
+            12,
+            12,
+            11,
+            10,
+            12
+          ],
+          "vertical": [
+            17,
+            30,
+            12,
+            12,
+            13
+          ],
+          "approach": [
+            13,
+            11,
+            13,
+            13,
+            13,
+            11,
+            11,
+            13
+          ]
+        },
+        "medians_posts": {
+          "departure": 12,
+          "vertical": 13,
+          "approach": 13.0
+        }
+      },
+      "boarding": {
+        "offered_adjacent_post_displacements_0_19_to_0_281": 0,
+        "max": 0
+      }
+    },
+    "candidate": {
+      "armed_ack_delay": 0,
+      "frames": {
+        "frames": 151,
+        "acks": 151,
+        "unarmed_steps": 127,
+        "max_unarmed_step": 0.28,
+        "steps_over_legacy_limit": 93,
+        "total_unarmed_distance": 30.0
+      },
+      "carrier": {
+        "first_ride_steps": 21,
+        "span_posts": 97,
+        "intervals_posts": {
+          "departure": [
+            4,
+            3,
+            5,
+            2,
+            5,
+            4,
+            5
+          ],
+          "vertical": [
+            4,
+            27,
+            2,
+            6,
+            4
+          ],
+          "approach": [
+            5,
+            2,
+            5,
+            2,
+            4,
+            2,
+            4,
+            2
+          ]
+        },
+        "medians_posts": {
+          "departure": 4,
+          "vertical": 4,
+          "approach": 3.0
+        }
+      },
+      "boarding": {
+        "offered_adjacent_post_displacements_0_19_to_0_281": 28,
+        "max": 0.28
+      }
+    },
+    "candidate-delayed": {
+      "armed_ack_delay": 8,
+      "frames": {
+        "frames": 151,
+        "acks": 151,
+        "unarmed_steps": 127,
+        "max_unarmed_step": 0.28,
+        "steps_over_legacy_limit": 93,
+        "total_unarmed_distance": 30.0
+      },
+      "carrier": {
+        "first_ride_steps": 21,
+        "span_posts": 253,
+        "intervals_posts": {
+          "departure": [
+            14,
+            11,
+            14,
+            12,
+            12,
+            13,
+            10
+          ],
+          "vertical": [
+            12,
+            27,
+            12,
+            11,
+            12
+          ],
+          "approach": [
+            11,
+            10,
+            13,
+            11,
+            13,
+            11,
+            12,
+            12
+          ]
+        },
+        "medians_posts": {
+          "departure": 12,
+          "vertical": 12,
+          "approach": 11.5
+        }
+      },
+      "boarding": {
+        "offered_adjacent_post_displacements_0_19_to_0_281": 28,
+        "max": 0.28
+      }
+    }
+  },
+  "late_block_comparison": {
+    "late-block-control": {
+      "stimuli": 8,
+      "retransmissions": 8,
+      "client_tick_observations": 0,
+      "player_exit": {
+        "dimension": "minecraft:overworld",
+        "x": 1029,
+        "y": 66,
+        "z": 1041
+      },
+      "carrier": {
+        "first_ride_steps": 21,
+        "span_posts": 176,
+        "intervals_posts": {
+          "departure": [
+            4,
+            2,
+            5,
+            2,
+            4,
+            3,
+            4
+          ],
+          "vertical": [
+            2,
+            29,
+            3,
+            4,
+            2
+          ],
+          "approach": [
+            4,
+            17,
+            15,
+            14,
+            14,
+            17,
+            17,
+            14
+          ]
+        },
+        "medians_posts": {
+          "departure": 4,
+          "vertical": 3,
+          "approach": 14.5
+        }
+      },
+      "ack_waits": 0,
+      "server_retry_logs": 0
+    },
+    "late-block-candidate": {
+      "stimuli": 8,
+      "retransmissions": 0,
+      "client_tick_observations": 16,
+      "player_exit": {
+        "dimension": "minecraft:overworld",
+        "x": 1042,
+        "y": 66,
+        "z": 1041
+      },
+      "carrier": {
+        "first_ride_steps": 21,
+        "span_posts": 125,
+        "intervals_posts": {
+          "departure": [
+            4,
+            2,
+            6,
+            3,
+            4,
+            2,
+            6
+          ],
+          "vertical": [
+            2,
+            30,
+            2,
+            5,
+            4
+          ],
+          "approach": [
+            10,
+            7,
+            5,
+            6,
+            6,
+            6,
+            8,
+            7
+          ]
+        },
+        "medians_posts": {
+          "departure": 4,
+          "vertical": 4,
+          "approach": 6.5
+        }
+      },
+      "ack_waits": 16,
+      "server_retry_logs": 0
+    }
+  },
+  "limits": [
+    "Unchanged retained API doubles; model physics and ACK scheduling do not establish native elapsed speed or rendered smoothness.",
+    "Scope: prior BOARD/EXIT guide plus bounded same-frame client retry and a dedicated player-side egress reservation when configured. Terminal NPC packing, queue/return and cabin physical scheduling unchanged. Late-block fixture imposes client collision, not proof of actual native cause.",
+    "No canonical source change or native verification."
+  ],
+  "fresh_baseline_runs": [
+    {
+      "name": "core-compile",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "adapter-compile",
+      "exit": 0,
+      "log_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+    },
+    {
+      "name": "journal-audit-compile",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "held",
+      "exit": 0,
+      "log_sha256": "63536ed192c436d169736d0038e611140016f516ce8fc9e0abd0615706c0b420"
+    },
+    {
+      "name": "held-journal-audit",
+      "exit": 0,
+      "log_sha256": "5332b629017633f7128dc5796b3ffb7346b17bce01597e1115ae90f78995936b"
+    },
+    {
+      "name": "recovery",
+      "exit": 0,
+      "log_sha256": "25c5a940d623b2d4bb0d0093a11364f7b60a5f83803b7e9fd059fd58cdae1470"
+    }
+  ],
+  "client_retry_boundaries": "CLIENT_RETRY_BOUNDARY_PASS checks=32 native=NOT_RUN",
+  "recovery_terminal": "LOADED_BOARD_REJOIN_MODEL_PASS checks=1335 returned=20 retained=1 originalBodies=20 overflowOrder=22 writesSinceRejoin=30 native=NOT_RUN",
+  "adapter_terminals": {
+    "candidate-NativeLiftAccessAudit.log": [
+      "NATIVE_LIFT_ACCESS_API_DOUBLE_PASS checks=523 fixture_claims=432 riders=2 microsteps=21 actual_minecraft=NOT_RUN"
+    ],
+    "candidate-PlayerCarrierClientAudit.log": [
+      "PLAYER_CARRIER_CLIENT_API_DOUBLE_PASS checks=17 actual_minecraft=NOT_RUN"
+    ],
+    "candidate-NativeSharedCapacityAudit.log": [
+      "NATIVE_SHARED_CAPACITY_API_DOUBLE_PASS checks=412 setup_claims=1404 capacity=21 npc=20 player=1 waiting=1 steps=21 native=NOT_RUN"
+    ],
+    "candidate-NativePlayerCarrierAudit.log": [
+      "NATIVE_PLAYER_CARRIER_API_DOUBLE_PASS checks=47 fixture_claims=432 player_motion_calls=115 carrier_contact_checks=0 frames=121 acks=119 releases=1 actual_minecraft=NOT_RUN"
+    ]
+  },
+  "earlier_passes": [
+    {
+      "label": "mobility-response-v2",
+      "summary": {
+        "result": "PASS_LOCAL_MOBILITY_RESPONSE_CANDIDATE_NOT_NATIVE",
+        "candidate": "21aec99638b3076d17915cbe1bcf32c8ec46b13ad3cf466e545bb910407482da",
+        "runner": "d88892564c5f4310c4ec2b697df1a207f40eb94ad8479ee47c274e420d75e94f",
+        "baseline_ledger": {
+          "ledger": "scripts/active-source-revisions.json",
+          "ledger_sha256": "21d5a547935e8decf09733eb62a3924116c2d92971013093e34352940199afbb",
+          "revisions": [
+            {
+              "id": "loaded-board-recovery",
+              "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+              "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+              "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+            }
+          ]
+        },
+        "baseline_receipt_sha256": "9ec1072f8aec0b815a1a8d74cc7f5b58fc243079de92390cf444651369201806",
+        "baseline_reused": true,
+        "runs": [
+          {
+            "name": "compile-candidate",
+            "exit": 0,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "control",
+            "exit": 0,
+            "log_sha256": "4a70041844825a625d8246a3e5742924df9f97c640d8d3e35b144c0b84a079c2"
+          },
+          {
+            "name": "control-journal",
+            "exit": 0,
+            "log_sha256": "ec92ef2675d35fea9db7903eca9c022de2c60797f773b210b9f4a939125eeeeb"
+          },
+          {
+            "name": "control-delayed",
+            "exit": 0,
+            "log_sha256": "d6417613ae719658ce02b52ab4f6167b1ad277201464e49fa8dd05f165911be3"
+          },
+          {
+            "name": "control-delayed-journal",
+            "exit": 0,
+            "log_sha256": "af20412c5fa9962d21914d641741316968a017760196b2dd157dd046f5e8c2bd"
+          },
+          {
+            "name": "candidate",
+            "exit": 0,
+            "log_sha256": "92403d94ecfd96ad26c2e293047adabf9197deb73795bc4b454902d558e0d2e9"
+          },
+          {
+            "name": "candidate-journal",
+            "exit": 0,
+            "log_sha256": "1cbd9b25495672fe59975b6b6a8bac1d9390c24f3a041ab6693f0084b9d0c7cf"
+          },
+          {
+            "name": "candidate-delayed",
+            "exit": 0,
+            "log_sha256": "46bc57c1cfa26921abe1dbe62eb96032825591d1e5c6f0ca8b255a524d82ce13"
+          },
+          {
+            "name": "candidate-delayed-journal",
+            "exit": 0,
+            "log_sha256": "e3f000fadcb567f285544f106f76292ff58b1ed77d580ecb588a904e81bb8f57"
+          },
+          {
+            "name": "candidate-recovery",
+            "exit": 0,
+            "log_sha256": "45fdecf4fccc1e788b5e483bea939d9b9d4c077d77e78e200fc19cc39feb2631"
+          },
+          {
+            "name": "candidate-recovery-journal",
+            "exit": 0,
+            "log_sha256": "a605629df9196611adf693061b73453c1186405a06afabd53561d3687743a47b"
+          },
+          {
+            "name": "candidate-NativeSharedCapacityAudit",
+            "exit": 0,
+            "log_sha256": "ab748a7e78df6364b0f28f714605aaccddac129d300ae922da53adbbbcf0b7e5"
+          },
+          {
+            "name": "candidate-NativePlayerCarrierAudit",
+            "exit": 0,
+            "log_sha256": "ffddba286c598316e3be3d670acd023726e4a5c923698f4f948edf84333040fe"
+          },
+          {
+            "name": "candidate-PlayerCarrierClientAudit",
+            "exit": 0,
+            "log_sha256": "71ebe97c3eec849db9dd988f4acf61e2cc6cb872b6ca76b8eb0a2587fb81eab1"
+          },
+          {
+            "name": "candidate-NativeLiftAccessAudit",
+            "exit": 0,
+            "log_sha256": "2082593f80e73ae677e4d4858b673cfd0dff798ae348362c285a07ae421844fd"
+          },
+          {
+            "name": "compile-speed-control",
+            "exit": 0,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "compile-late-block-fixture",
+            "exit": 0,
+            "log_sha256": "9a13210a106bc6cff8f2e8573cae19bba9f99b5891c430a78afd450e5a3c90a2"
+          },
+          {
+            "name": "late-block-control",
+            "exit": 0,
+            "log_sha256": "39e8ca06973212730ecf2cff2a18ef52c782aaed59370e2da015e7386f4c52a7"
+          },
+          {
+            "name": "late-block-control-journal",
+            "exit": 0,
+            "log_sha256": "9fbcc552525e74ee3172b9bd3f19d7ef4fca400ad38a02c8243f1abcf1f2a0d8"
+          },
+          {
+            "name": "late-block-candidate",
+            "exit": 0,
+            "log_sha256": "efc68fb315902f98e9d65ec598854b3161f868118dd5f19dcebc5f6d60d618be"
+          },
+          {
+            "name": "late-block-candidate-journal",
+            "exit": 0,
+            "log_sha256": "3fc3e40c38940609bdd5209104b9667210fee9e23b9cfa8237f5ec4ca8ef18cf"
+          }
+        ],
+        "comparison": {
+          "control": {
+            "armed_ack_delay": 0,
+            "frames": {
+              "frames": 263,
+              "acks": 263,
+              "unarmed_steps": 239,
+              "max_unarmed_step": 0.125,
+              "steps_over_legacy_limit": 0,
+              "total_unarmed_distance": 29.875
+            },
+            "carrier": {
+              "first_ride_steps": 21,
+              "span_posts": 103,
+              "intervals_posts": {
+                "departure": [
+                  5,
+                  2,
+                  7,
+                  2,
+                  4,
+                  2,
+                  10
+                ],
+                "vertical": [
+                  3,
+                  29,
+                  2,
+                  4,
+                  3
+                ],
+                "approach": [
+                  4,
+                  5,
+                  4,
+                  4,
+                  4,
+                  3,
+                  4,
+                  2
+                ]
+              },
+              "medians_posts": {
+                "departure": 4,
+                "vertical": 3,
+                "approach": 4.0
+              }
+            },
+            "boarding": {
+              "offered_adjacent_post_displacements_0_19_to_0_281": 0,
+              "max": 0
+            }
+          },
+          "control-delayed": {
+            "armed_ack_delay": 8,
+            "frames": {
+              "frames": 263,
+              "acks": 263,
+              "unarmed_steps": 239,
+              "max_unarmed_step": 0.125,
+              "steps_over_legacy_limit": 0,
+              "total_unarmed_distance": 29.875
+            },
+            "carrier": {
+              "first_ride_steps": 21,
+              "span_posts": 246,
+              "intervals_posts": {
+                "departure": [
+                  11,
+                  11,
+                  11,
+                  11,
+                  10,
+                  12,
+                  12
+                ],
+                "vertical": [
+                  11,
+                  29,
+                  12,
+                  13,
+                  12
+                ],
+                "approach": [
+                  11,
+                  11,
+                  11,
+                  11,
+                  12,
+                  12,
+                  12,
+                  11
+                ]
+              },
+              "medians_posts": {
+                "departure": 11,
+                "vertical": 12,
+                "approach": 11.0
+              }
+            },
+            "boarding": {
+              "offered_adjacent_post_displacements_0_19_to_0_281": 0,
+              "max": 0
+            }
+          },
+          "candidate": {
+            "armed_ack_delay": 0,
+            "frames": {
+              "frames": 151,
+              "acks": 151,
+              "unarmed_steps": 127,
+              "max_unarmed_step": 0.28,
+              "steps_over_legacy_limit": 93,
+              "total_unarmed_distance": 30.0
+            },
+            "carrier": {
+              "first_ride_steps": 21,
+              "span_posts": 82,
+              "intervals_posts": {
+                "departure": [
+                  4,
+                  2,
+                  4,
+                  2,
+                  4,
+                  2,
+                  4
+                ],
+                "vertical": [
+                  2,
+                  26,
+                  2,
+                  4,
+                  2
+                ],
+                "approach": [
+                  4,
+                  2,
+                  4,
+                  2,
+                  4,
+                  2,
+                  4,
+                  2
+                ]
+              },
+              "medians_posts": {
+                "departure": 4,
+                "vertical": 2,
+                "approach": 3.0
+              }
+            },
+            "boarding": {
+              "offered_adjacent_post_displacements_0_19_to_0_281": 28,
+              "max": 0.28
+            }
+          },
+          "candidate-delayed": {
+            "armed_ack_delay": 8,
+            "frames": {
+              "frames": 151,
+              "acks": 151,
+              "unarmed_steps": 127,
+              "max_unarmed_step": 0.28,
+              "steps_over_legacy_limit": 93,
+              "total_unarmed_distance": 30.0
+            },
+            "carrier": {
+              "first_ride_steps": 21,
+              "span_posts": 241,
+              "intervals_posts": {
+                "departure": [
+                  11,
+                  11,
+                  11,
+                  13,
+                  12,
+                  12,
+                  10
+                ],
+                "vertical": [
+                  11,
+                  26,
+                  11,
+                  12,
+                  11
+                ],
+                "approach": [
+                  11,
+                  12,
+                  12,
+                  11,
+                  11,
+                  11,
+                  11,
+                  11
+                ]
+              },
+              "medians_posts": {
+                "departure": 11,
+                "vertical": 11,
+                "approach": 11.0
+              }
+            },
+            "boarding": {
+              "offered_adjacent_post_displacements_0_19_to_0_281": 28,
+              "max": 0.28
+            }
+          }
+        },
+        "late_block_comparison": {
+          "late-block-control": {
+            "stimuli": 8,
+            "retransmissions": 8,
+            "client_tick_observations": 0,
+            "player_exit": {
+              "dimension": "minecraft:overworld",
+              "x": 1029,
+              "y": 66,
+              "z": 1041
+            },
+            "carrier": {
+              "first_ride_steps": 21,
+              "span_posts": 175,
+              "intervals_posts": {
+                "departure": [
+                  8,
+                  3,
+                  5,
+                  2,
+                  6,
+                  2,
+                  4
+                ],
+                "vertical": [
+                  2,
+                  27,
+                  2,
+                  4,
+                  2
+                ],
+                "approach": [
+                  4,
+                  14,
+                  14,
+                  16,
+                  15,
+                  15,
+                  15,
+                  15
+                ]
+              },
+              "medians_posts": {
+                "departure": 4,
+                "vertical": 2,
+                "approach": 15.0
+              }
+            },
+            "ack_waits": 0,
+            "server_retry_logs": 0
+          },
+          "late-block-candidate": {
+            "stimuli": 8,
+            "retransmissions": 0,
+            "client_tick_observations": 16,
+            "player_exit": {
+              "dimension": "minecraft:overworld",
+              "x": 1042,
+              "y": 66,
+              "z": 1041
+            },
+            "carrier": {
+              "first_ride_steps": 21,
+              "span_posts": 113,
+              "intervals_posts": {
+                "departure": [
+                  4,
+                  2,
+                  4,
+                  2,
+                  4,
+                  2,
+                  4
+                ],
+                "vertical": [
+                  2,
+                  30,
+                  2,
+                  8,
+                  3
+                ],
+                "approach": [
+                  5,
+                  7,
+                  6,
+                  5,
+                  6,
+                  5,
+                  6,
+                  6
+                ]
+              },
+              "medians_posts": {
+                "departure": 4,
+                "vertical": 3,
+                "approach": 6.0
+              }
+            },
+            "ack_waits": 16,
+            "server_retry_logs": 0
+          }
+        },
+        "limits": [
+          "Unchanged retained API doubles; model physics and ACK scheduling do not establish native elapsed speed or rendered smoothness.",
+          "Scope: prior BOARD/EXIT guide plus bounded same-frame client retry and a dedicated player-side egress reservation when configured. Terminal NPC packing, queue/return and cabin physical scheduling unchanged. Late-block fixture imposes client collision, not proof of actual native cause.",
+          "No canonical source change or native verification."
+        ]
+      }
+    },
+    {
+      "label": "mobility-response-final",
+      "summary": {
+        "result": "PASS_LOCAL_MOBILITY_RESPONSE_CANDIDATE_NOT_NATIVE",
+        "candidate": "b972c8de8afb1892ed9a4f4472bd38cae483943bc027b35cc2bde8306ee48a7a",
+        "runner": "a700512689bbb9de67d62339424640d5b07f5c666b769ee8ebe45c484297174e",
+        "baseline_ledger": {
+          "ledger": "scripts/active-source-revisions.json",
+          "ledger_sha256": "21d5a547935e8decf09733eb62a3924116c2d92971013093e34352940199afbb",
+          "revisions": [
+            {
+              "id": "loaded-board-recovery",
+              "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+              "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+              "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+            }
+          ]
+        },
+        "baseline_receipt_sha256": "9ec1072f8aec0b815a1a8d74cc7f5b58fc243079de92390cf444651369201806",
+        "baseline_reused": true,
+        "runs": [
+          {
+            "name": "compile-candidate",
+            "exit": 0,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "compile-retry-boundary",
+            "exit": 0,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "client-retry-boundary",
+            "exit": 0,
+            "log_sha256": "4adeac8d57f4a34a62473f40c99741c8868d8a5ce338a0839a300bededd6611e"
+          },
+          {
+            "name": "control",
+            "exit": 0,
+            "log_sha256": "6f2fe7fbe1c69378ec3a134c688ff679a0ca47af1406e7bdc4fa5f486a66187c"
+          },
+          {
+            "name": "control-journal",
+            "exit": 0,
+            "log_sha256": "0c7373309e0a57a0329ec5e5153fa58df65981c7e61da4c3085e06932f667e2c"
+          },
+          {
+            "name": "control-delayed",
+            "exit": 0,
+            "log_sha256": "8759427bc4c380e0cc9c3591f1b16150d708eb50c7aaeec5861209a0d2bc6470"
+          },
+          {
+            "name": "control-delayed-journal",
+            "exit": 0,
+            "log_sha256": "77d47cda6a3acf845134d85c21286beac4fe1461b1dee468107af80edea782b9"
+          },
+          {
+            "name": "candidate",
+            "exit": 0,
+            "log_sha256": "03001aad58537edd2c1a8c59ae10d4f05380ffaae327025dcfe8a109939299e8"
+          },
+          {
+            "name": "candidate-journal",
+            "exit": 0,
+            "log_sha256": "69c398aca0ddffc0b82d37fb44fcfdadcadb2aa6200f9ad8ac2095ead2bc3ea8"
+          },
+          {
+            "name": "candidate-delayed",
+            "exit": 0,
+            "log_sha256": "a94c96006317fc3f94a3347ccde0d6b18cc6451e9a793ab961c7ff5c036b509b"
+          },
+          {
+            "name": "candidate-delayed-journal",
+            "exit": 0,
+            "log_sha256": "3d26a0596e9e91ee97ccd3eb48b77207e7c5f1315d072f90950fed89efb0b0f3"
+          },
+          {
+            "name": "candidate-recovery",
+            "exit": 0,
+            "log_sha256": "902a30e33e7a1e922697854f5d78eecc4c5708eeeb285230f24b6d559ac5f68c"
+          },
+          {
+            "name": "candidate-recovery-journal",
+            "exit": 0,
+            "log_sha256": "a605629df9196611adf693061b73453c1186405a06afabd53561d3687743a47b"
+          },
+          {
+            "name": "candidate-NativeSharedCapacityAudit",
+            "exit": 0,
+            "log_sha256": "6bc3880d1e0c245db94dc612ae30086f54d6a28769ce35f59f080130e262561d"
+          },
+          {
+            "name": "candidate-NativePlayerCarrierAudit",
+            "exit": 0,
+            "log_sha256": "06cd1348f5b70fb02f023f4e9404edc523532f5c13b6d5201ca260902bbde0dc"
+          },
+          {
+            "name": "candidate-PlayerCarrierClientAudit",
+            "exit": 0,
+            "log_sha256": "83fe0db8c7b9ab9b5631afa29a8eea91ccd906e0790e05aa0b6db5543628571c"
+          },
+          {
+            "name": "candidate-NativeLiftAccessAudit",
+            "exit": 0,
+            "log_sha256": "7c7d6b733fc444e5be48d46911d334038683e0e95c867f2ff292279cee000c04"
+          },
+          {
+            "name": "compile-speed-control",
+            "exit": 0,
+            "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "name": "compile-late-block-fixture",
+            "exit": 0,
+            "log_sha256": "9b55c2752d1b7d8d06c49003b43091bef23b83fc109140270530e2ade9aba650"
+          },
+          {
+            "name": "late-block-control",
+            "exit": 0,
+            "log_sha256": "f8f5f681c605d2fff3314d01fd296b45b54ba32d77f87fae205706efdd2f333a"
+          },
+          {
+            "name": "late-block-control-journal",
+            "exit": 0,
+            "log_sha256": "8feca02294f5a207521b7884a178be74f329d611c46fabe12eb3b9b93c26e97d"
+          },
+          {
+            "name": "late-block-candidate",
+            "exit": 0,
+            "log_sha256": "c5120963100087803e466bda3738a2b707f7d219942a69a6070aefcd1d32247a"
+          },
+          {
+            "name": "late-block-candidate-journal",
+            "exit": 0,
+            "log_sha256": "e0578c6492b49180be67c32896ca80883f8a606d6856f5b073e678eef8155bb4"
+          }
+        ],
+        "comparison": {
+          "control": {
+            "armed_ack_delay": 0,
+            "frames": {
+              "frames": 263,
+              "acks": 263,
+              "unarmed_steps": 239,
+              "max_unarmed_step": 0.125,
+              "steps_over_legacy_limit": 0,
+              "total_unarmed_distance": 29.875
+            },
+            "carrier": {
+              "first_ride_steps": 21,
+              "span_posts": 96,
+              "intervals_posts": {
+                "departure": [
+                  5,
+                  3,
+                  6,
+                  2,
+                  5,
+                  4,
+                  4
+                ],
+                "vertical": [
+                  2,
+                  26,
+                  2,
+                  5,
+                  3
+                ],
+                "approach": [
+                  4,
+                  2,
+                  5,
+                  5,
+                  4,
+                  2,
+                  5,
+                  2
+                ]
+              },
+              "medians_posts": {
+                "departure": 4,
+                "vertical": 3,
+                "approach": 4.0
+              }
+            },
+            "boarding": {
+              "offered_adjacent_post_displacements_0_19_to_0_281": 0,
+              "max": 0
+            }
+          },
+          "control-delayed": {
+            "armed_ack_delay": 8,
+            "frames": {
+              "frames": 263,
+              "acks": 263,
+              "unarmed_steps": 239,
+              "max_unarmed_step": 0.125,
+              "steps_over_legacy_limit": 0,
+              "total_unarmed_distance": 29.875
+            },
+            "carrier": {
+              "first_ride_steps": 21,
+              "span_posts": 235,
+              "intervals_posts": {
+                "departure": [
+                  10,
+                  11,
+                  11,
+                  12,
+                  11,
+                  12,
+                  11
+                ],
+                "vertical": [
+                  10,
+                  26,
+                  10,
+                  11,
+                  11
+                ],
+                "approach": [
+                  10,
+                  12,
+                  12,
+                  12,
+                  11,
+                  11,
+                  11,
+                  10
+                ]
+              },
+              "medians_posts": {
+                "departure": 11,
+                "vertical": 11,
+                "approach": 11.0
+              }
+            },
+            "boarding": {
+              "offered_adjacent_post_displacements_0_19_to_0_281": 0,
+              "max": 0
+            }
+          },
+          "candidate": {
+            "armed_ack_delay": 0,
+            "frames": {
+              "frames": 151,
+              "acks": 151,
+              "unarmed_steps": 127,
+              "max_unarmed_step": 0.28,
+              "steps_over_legacy_limit": 93,
+              "total_unarmed_distance": 30.0
+            },
+            "carrier": {
+              "first_ride_steps": 21,
+              "span_posts": 92,
+              "intervals_posts": {
+                "departure": [
+                  4,
+                  2,
+                  4,
+                  2,
+                  5,
+                  2,
+                  5
+                ],
+                "vertical": [
+                  5,
+                  26,
+                  2,
+                  4,
+                  2
+                ],
+                "approach": [
+                  5,
+                  3,
+                  4,
+                  3,
+                  5,
+                  3,
+                  4,
+                  2
+                ]
+              },
+              "medians_posts": {
+                "departure": 4,
+                "vertical": 4,
+                "approach": 3.5
+              }
+            },
+            "boarding": {
+              "offered_adjacent_post_displacements_0_19_to_0_281": 28,
+              "max": 0.28
+            }
+          },
+          "candidate-delayed": {
+            "armed_ack_delay": 8,
+            "frames": {
+              "frames": 151,
+              "acks": 151,
+              "unarmed_steps": 127,
+              "max_unarmed_step": 0.28,
+              "steps_over_legacy_limit": 93,
+              "total_unarmed_distance": 30.0
+            },
+            "carrier": {
+              "first_ride_steps": 21,
+              "span_posts": 245,
+              "intervals_posts": {
+                "departure": [
+                  11,
+                  12,
+                  11,
+                  11,
+                  12,
+                  11,
+                  11
+                ],
+                "vertical": [
+                  10,
+                  27,
+                  11,
+                  11,
+                  11
+                ],
+                "approach": [
+                  13,
+                  12,
+                  12,
+                  11,
+                  12,
+                  12,
+                  12,
+                  12
+                ]
+              },
+              "medians_posts": {
+                "departure": 11,
+                "vertical": 11,
+                "approach": 12.0
+              }
+            },
+            "boarding": {
+              "offered_adjacent_post_displacements_0_19_to_0_281": 28,
+              "max": 0.28
+            }
+          }
+        },
+        "late_block_comparison": {
+          "late-block-control": {
+            "stimuli": 8,
+            "retransmissions": 8,
+            "client_tick_observations": 0,
+            "player_exit": {
+              "dimension": "minecraft:overworld",
+              "x": 1029,
+              "y": 66,
+              "z": 1041
+            },
+            "carrier": {
+              "first_ride_steps": 21,
+              "span_posts": 184,
+              "intervals_posts": {
+                "departure": [
+                  4,
+                  2,
+                  4,
+                  2,
+                  10,
+                  2,
+                  7
+                ],
+                "vertical": [
+                  3,
+                  28,
+                  2,
+                  4,
+                  6
+                ],
+                "approach": [
+                  6,
+                  15,
+                  15,
+                  14,
+                  16,
+                  14,
+                  15,
+                  15
+                ]
+              },
+              "medians_posts": {
+                "departure": 4,
+                "vertical": 4,
+                "approach": 15.0
+              }
+            },
+            "ack_waits": 0,
+            "server_retry_logs": 0
+          },
+          "late-block-candidate": {
+            "stimuli": 8,
+            "retransmissions": 0,
+            "client_tick_observations": 16,
+            "player_exit": {
+              "dimension": "minecraft:overworld",
+              "x": 1042,
+              "y": 66,
+              "z": 1041
+            },
+            "carrier": {
+              "first_ride_steps": 21,
+              "span_posts": 115,
+              "intervals_posts": {
+                "departure": [
+                  5,
+                  2,
+                  5,
+                  2,
+                  5,
+                  3,
+                  4
+                ],
+                "vertical": [
+                  2,
+                  29,
+                  3,
+                  5,
+                  2
+                ],
+                "approach": [
+                  7,
+                  7,
+                  6,
+                  5,
+                  6,
+                  5,
+                  7,
+                  5
+                ]
+              },
+              "medians_posts": {
+                "departure": 4,
+                "vertical": 3,
+                "approach": 6.0
+              }
+            },
+            "ack_waits": 16,
+            "server_retry_logs": 0
+          }
+        },
+        "limits": [
+          "Unchanged retained API doubles; model physics and ACK scheduling do not establish native elapsed speed or rendered smoothness.",
+          "Scope: prior BOARD/EXIT guide plus bounded same-frame client retry and a dedicated player-side egress reservation when configured. Terminal NPC packing, queue/return and cabin physical scheduling unchanged. Late-block fixture imposes client collision, not proof of actual native cause.",
+          "No canonical source change or native verification."
+        ]
+      }
+    }
+  ],
+  "attempt_limits": [
+    "Previous turn test generator contained a nested-quote syntax error; corrected before execution. First invocation in this turn ran relative output paths from another working directory; original control reached full mixed ride but trace export failed, exit 1. Corrected absolute paths and performed full comparison.",
+    "v2 passed. Subsequent hardening prevents stale local retry after observing a newer frame even if its displacement is out of range; diagnostic log verbosity is opt-in. Final recipe is a new revision, independently recompiled and run, including fresh baseline.",
+    "No additional candidate activation, native compilation or execution. Control and candidate injected the same eight two-tick client collision faults in otherwise identical model fixture. This is a discriminating modeled mechanism, not evidence that native blocks were delayed.",
+    "Client retry bound is eight ticks per identical received/retransmitted armed frame. No independent new movement authority. Server still checks both poses and exact ACK; permanent obstruction still cannot progress.",
+    "Player-side near egress is a distinct registered terminal slot with all existing clearance and reservation guards. The test-specific fixture adds one egress cell to each station; no near NPC egress or change to terminal NPC packing. Both fault arms use identical geometry.",
+    "No claim that remaining vertical or direction-dependent native timing, general recovery or multiplayer is solved."
+  ],
+  "detached_archive": {
+    "name": "SBT-mobility-response-evidence.zip",
+    "sha256": "29e2e676efa27fc192476541142a31a63fdbf77cf079677d029eca2332a97068",
+    "bytes": 2290743,
+    "members": [
+      {
+        "path": "fresh/baseline.log",
+        "bytes": 376,
+        "sha256": "1323003674342b2c227e9762a6f4974222f50387846a7dc4bcd15d10a950fce1"
+      },
+      {
+        "path": "fresh/candidate-NativeLiftAccessAudit.log",
+        "bytes": 37713,
+        "sha256": "dc0bac966b47a254ff4d9896226e4cf3960b28acac6eaf1c8882356bbf2e7122"
+      },
+      {
+        "path": "fresh/candidate-NativePlayerCarrierAudit.log",
+        "bytes": 63830,
+        "sha256": "069043266758799e6240447b745d880790045de3def1850729b270cee4564078"
+      },
+      {
+        "path": "fresh/candidate-NativeSharedCapacityAudit.log",
+        "bytes": 196467,
+        "sha256": "d3ecb28e7bb4cd159e95b225d488df1a979167867d37ea4b755eee970d36d9a2"
+      },
+      {
+        "path": "fresh/candidate-PlayerCarrierClientAudit.log",
+        "bytes": 73,
+        "sha256": "83fe0db8c7b9ab9b5631afa29a8eea91ccd906e0790e05aa0b6db5543628571c"
+      },
+      {
+        "path": "fresh/candidate-audit.journal",
+        "bytes": 315562,
+        "sha256": "050a2b0f482ac02e8e6205c8ccc8f045116032f1ee9c416fe5fa348e0d7ea829"
+      },
+      {
+        "path": "fresh/candidate-delayed-audit.journal",
+        "bytes": 319523,
+        "sha256": "8cfe2a14c712cb348cb766bdd5f3a3b7c780df8d336677df378f0ef785c3fb36"
+      },
+      {
+        "path": "fresh/candidate-delayed-journal.log",
+        "bytes": 337,
+        "sha256": "9f54531340794515e7386971bb457d4826a176531d2480773532bca63660005d"
+      },
+      {
+        "path": "fresh/candidate-delayed.log",
+        "bytes": 270390,
+        "sha256": "02e9c915aca5a4c2bb2598b913cbe845c85d21b73ecddb2906a0d39ce99fe2d2"
+      },
+      {
+        "path": "fresh/candidate-delayed.tsv",
+        "bytes": 34986,
+        "sha256": "8a68e50128269b06bfbf0c11e55b9bd37c471c345ef122e9f1f1540c7850f7e4"
+      },
+      {
+        "path": "fresh/candidate-delayed.tsv.journal",
+        "bytes": 319447,
+        "sha256": "8b991d77a0d22a616c503fadc3b25b7e1095a8c03ebaa90d19393ee47bb4ed4e"
+      },
+      {
+        "path": "fresh/candidate-delayed.tsv.schedule.tsv",
+        "bytes": 163721,
+        "sha256": "050e8295ec0e6f8cd2e55d71c346c34c44f71d39b6dd99d919cd69a833d9e46b"
+      },
+      {
+        "path": "fresh/candidate-journal.log",
+        "bytes": 337,
+        "sha256": "30c8b3f1c9d108446b8c094b66e3a082628e2179c2269488fee4c914d45f6825"
+      },
+      {
+        "path": "fresh/candidate-recovery-journal.log",
+        "bytes": 558,
+        "sha256": "a605629df9196611adf693061b73453c1186405a06afabd53561d3687743a47b"
+      },
+      {
+        "path": "fresh/candidate-recovery.log",
+        "bytes": 200831,
+        "sha256": "1032ac3d4c942074c333e4f400cf6ef36ed1b5094bbaf9ebda792bfd9e6475d7"
+      },
+      {
+        "path": "fresh/candidate.log",
+        "bytes": 267025,
+        "sha256": "0da28dbbe1f461a24fe39045c1811a2a05f6773524d018e6ea32911e5dad69d7"
+      },
+      {
+        "path": "fresh/candidate.tsv",
+        "bytes": 34985,
+        "sha256": "9e2f739c6e968bded41540c3c295e67946d6d5ea89a0598c5cb284fe2c5ff688"
+      },
+      {
+        "path": "fresh/candidate.tsv.journal",
+        "bytes": 315486,
+        "sha256": "f51ade8baa157cf58383d922eda5115df6f62ff5c990b580b7231e87b0a9299f"
+      },
+      {
+        "path": "fresh/candidate.tsv.schedule.tsv",
+        "bytes": 159134,
+        "sha256": "f89b944a0d0f021dd762e977030a2fb1798951844bb9cdab46d3695eb34ad1f6"
+      },
+      {
+        "path": "fresh/client-retry-boundary.log",
+        "bytes": 52,
+        "sha256": "4adeac8d57f4a34a62473f40c99741c8868d8a5ce338a0839a300bededd6611e"
+      },
+      {
+        "path": "fresh/compile-candidate.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "fresh/compile-late-block-fixture.log",
+        "bytes": 213,
+        "sha256": "906a54ca5b12dcb6c5c654d58da066ac302b3ff550db732aa4386776d76c39b7"
+      },
+      {
+        "path": "fresh/compile-retry-boundary.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "fresh/compile-speed-control.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "fresh/control-audit.journal",
+        "bytes": 321070,
+        "sha256": "a8171131b3cd2ce9672f6fc394df281c0f8c447bdfc3bb1a4e288a53ebc80a85"
+      },
+      {
+        "path": "fresh/control-delayed-audit.journal",
+        "bytes": 324350,
+        "sha256": "c5ee3aa821a774446a58a487fda8b96bdf4a3fb515523be97a874ba5fe873ff3"
+      },
+      {
+        "path": "fresh/control-delayed-journal.log",
+        "bytes": 337,
+        "sha256": "31f97d7e7cf140ca14a6d70f968ff4006f0fd563fe70bfa4718cacca3d1071d6"
+      },
+      {
+        "path": "fresh/control-delayed.log",
+        "bytes": 292339,
+        "sha256": "4fa896791d25a9ffad8cf379714cc2d73e59eca60f2b06729c33528f6e25d8a0"
+      },
+      {
+        "path": "fresh/control-delayed.tsv",
+        "bytes": 34990,
+        "sha256": "17d02e5bd4b73c82fa504c5845f9ebaefeb1262f7a86b2e4a0f5df9d82504078"
+      },
+      {
+        "path": "fresh/control-delayed.tsv.journal",
+        "bytes": 324274,
+        "sha256": "b13ba1717f0a5a5ee110515a216a45be716a5c315aca21bead50dccf5543a4d1"
+      },
+      {
+        "path": "fresh/control-delayed.tsv.schedule.tsv",
+        "bytes": 258459,
+        "sha256": "3b34537d72581e6cb5f8dde032a2608623eafd6c372decdbccbf9248c568598b"
+      },
+      {
+        "path": "fresh/control-journal.log",
+        "bytes": 337,
+        "sha256": "d08028ed89d08038e6434c00a9da4f5f231b167b701421deab6aa3bf2e4f7a4f"
+      },
+      {
+        "path": "fresh/control.log",
+        "bytes": 300349,
+        "sha256": "6fe86f8f375891c199c0861bff45424faddad915775d4c744af54aa023ae0bcc"
+      },
+      {
+        "path": "fresh/control.tsv",
+        "bytes": 34990,
+        "sha256": "84b59e84010ae8e75210ca773e3f545db3cc914f3f9c3c4e5b73e90dcc96cc54"
+      },
+      {
+        "path": "fresh/control.tsv.journal",
+        "bytes": 320994,
+        "sha256": "0d77a369836f060474a73f991a753d1cb12012e498125dce6cf5692e12c984f6"
+      },
+      {
+        "path": "fresh/control.tsv.schedule.tsv",
+        "bytes": 298508,
+        "sha256": "a64042725c0f8ce37312fc23a328a7083d51bc3a70cae6e78cf5df993f196685"
+      },
+      {
+        "path": "fresh/late-block-candidate-audit.journal",
+        "bytes": 313869,
+        "sha256": "4d3eb30ef29a31293a77de187604bdd7e9c327654c758fa638a0afbd14ca49d9"
+      },
+      {
+        "path": "fresh/late-block-candidate-journal.log",
+        "bytes": 337,
+        "sha256": "eb7db033782e2556c604a6be8aa160601977cf58aab598ae6384d1811aa7e10c"
+      },
+      {
+        "path": "fresh/late-block-candidate.log",
+        "bytes": 256658,
+        "sha256": "757c307dad29c98d4d97892e90ff22af9d27c3c7520018f960676ecd69a363ac"
+      },
+      {
+        "path": "fresh/late-block-candidate.tsv",
+        "bytes": 34999,
+        "sha256": "696ae6c6d7f9414e7244362c4afaff0247143d419eabfcca96a037f8e4921539"
+      },
+      {
+        "path": "fresh/late-block-candidate.tsv.journal",
+        "bytes": 313793,
+        "sha256": "2621fc2b52bac536b6c2db245df1b5627123d9be80020f219827677394ff31e3"
+      },
+      {
+        "path": "fresh/late-block-candidate.tsv.schedule.tsv",
+        "bytes": 174172,
+        "sha256": "9c7f8f34c51aa8bbc00d15d2d5127dc9810b15730e68bbdac1dcf85015882337"
+      },
+      {
+        "path": "fresh/late-block-control-audit.journal",
+        "bytes": 317962,
+        "sha256": "405d30f0f5b4345d4c94a44792eaef1ddaead89190fe4ef619287536acb1a1c8"
+      },
+      {
+        "path": "fresh/late-block-control-journal.log",
+        "bytes": 337,
+        "sha256": "744f74895831e100582633cf27b26154c81eb4c7d093c583cd5a669e2b144745"
+      },
+      {
+        "path": "fresh/late-block-control.log",
+        "bytes": 257978,
+        "sha256": "6633e188315d38132526c737e5b48042c21064e10cd1c45df78b115a5f93cc13"
+      },
+      {
+        "path": "fresh/late-block-control.tsv",
+        "bytes": 34983,
+        "sha256": "7fcc3c92c80c08665153052068654326898d8cccaa25d337b74b8fa56382ee61"
+      },
+      {
+        "path": "fresh/late-block-control.tsv.journal",
+        "bytes": 317886,
+        "sha256": "ade64f477fc67f0c0f6207207016b28a362b76afe22f60ae0f52213e5c71b804"
+      },
+      {
+        "path": "fresh/late-block-control.tsv.schedule.tsv",
+        "bytes": 162488,
+        "sha256": "29462854ca841c9c5faf4eb68d44733f95b3e1c2b3c54a5b931af71a31b892a8"
+      },
+      {
+        "path": "fresh/recovery.tsv",
+        "bytes": 15482,
+        "sha256": "28979e00bfd3e6d33b8b3fe81def159c2e5fbc0756e75edf17605a3e32ff0242"
+      },
+      {
+        "path": "fresh/recovery.tsv.journal",
+        "bytes": 229883,
+        "sha256": "abc45ef363230fb80779a0c9b0d41d4525d4202049be7f26f2595dbc19c41973"
+      },
+      {
+        "path": "fresh/summary.json",
+        "bytes": 11369,
+        "sha256": "2440e994a56f59091ee1a923b2f5e5334307304f110c85abcd019828eac61bc0"
+      },
+      {
+        "path": "fresh/late-block-src/LateBlockCompositionAudit.java",
+        "bytes": 16036,
+        "sha256": "fa1b459d2c4b52ed35819565eda74102a6a055e1da0ccfc6798c5ed2523386f6"
+      },
+      {
+        "path": "fresh/late-block-src/TransportProbe.java",
+        "bytes": 73300,
+        "sha256": "ab4b012d47b65baa79f667b5f9058f5f20f78770df37826052ecb9ec4e263afb"
+      },
+      {
+        "path": "fresh/baseline/adapter-compile.log",
+        "bytes": 110,
+        "sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+      },
+      {
+        "path": "fresh/baseline/core-compile.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "fresh/baseline/held-audit.journal",
+        "bytes": 322008,
+        "sha256": "bbd6663680d5b1a6c42e5392075a9af4cbda92f43ad436a816511957747f4652"
+      },
+      {
+        "path": "fresh/baseline/held-journal-audit.log",
+        "bytes": 337,
+        "sha256": "5332b629017633f7128dc5796b3ffb7346b17bce01597e1115ae90f78995936b"
+      },
+      {
+        "path": "fresh/baseline/held.log",
+        "bytes": 292305,
+        "sha256": "63536ed192c436d169736d0038e611140016f516ce8fc9e0abd0615706c0b420"
+      },
+      {
+        "path": "fresh/baseline/held.tsv",
+        "bytes": 34990,
+        "sha256": "4505029ff8f467cc13990a547783f09d17ceb01cd548d977cabb467ac26e9144"
+      },
+      {
+        "path": "fresh/baseline/held.tsv.journal",
+        "bytes": 321932,
+        "sha256": "d6bd969cb896563d94f2c36f06080bd183d456bffc3e3e860900874bad63dce8"
+      },
+      {
+        "path": "fresh/baseline/held.tsv.schedule.tsv",
+        "bytes": 182442,
+        "sha256": "09ccc326f0b19b74441518505c094d0ba4e03141fc21b5f9f2aacb6ae9cab303"
+      },
+      {
+        "path": "fresh/baseline/journal-audit-compile.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "fresh/baseline/receipt.json",
+        "bytes": 162357,
+        "sha256": "e63a5df174b614f4922459965f53dc5aabe76222c7c0706b63f5f1934d394a2a"
+      },
+      {
+        "path": "fresh/baseline/recovery.log",
+        "bytes": 207993,
+        "sha256": "25c5a940d623b2d4bb0d0093a11364f7b60a5f83803b7e9fd059fd58cdae1470"
+      },
+      {
+        "path": "fresh/baseline/recovery.tsv",
+        "bytes": 15482,
+        "sha256": "c3aed9ebf27860cf659a4f808a6111cd94dda9c58e9a06e1b42950b9fe3e3b98"
+      },
+      {
+        "path": "fresh/baseline/recovery.tsv.journal",
+        "bytes": 231163,
+        "sha256": "f6475dd37f7cac145fec5b6afd3839f37e891e5fdf19a389b21fb0d079148362"
+      },
+      {
+        "path": "v1/compile-candidate.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "v1/control.log",
+        "bytes": 293257,
+        "sha256": "40af88a8ac69fc937d8a0fd34a42bbc8de45c87918587af2f805877889db79b2"
+      },
+      {
+        "path": "v2/candidate-NativeLiftAccessAudit.log",
+        "bytes": 45291,
+        "sha256": "2082593f80e73ae677e4d4858b673cfd0dff798ae348362c285a07ae421844fd"
+      },
+      {
+        "path": "v2/candidate-NativePlayerCarrierAudit.log",
+        "bytes": 72045,
+        "sha256": "ffddba286c598316e3be3d670acd023726e4a5c923698f4f948edf84333040fe"
+      },
+      {
+        "path": "v2/candidate-NativeSharedCapacityAudit.log",
+        "bytes": 204213,
+        "sha256": "ab748a7e78df6364b0f28f714605aaccddac129d300ae922da53adbbbcf0b7e5"
+      },
+      {
+        "path": "v2/candidate-PlayerCarrierClientAudit.log",
+        "bytes": 160,
+        "sha256": "71ebe97c3eec849db9dd988f4acf61e2cc6cb872b6ca76b8eb0a2587fb81eab1"
+      },
+      {
+        "path": "v2/candidate-audit.journal",
+        "bytes": 315551,
+        "sha256": "0a40798080a43cbbcbf81ab5ae13f2ab601d7840e53b10e5e5fe28a952c6e913"
+      },
+      {
+        "path": "v2/candidate-delayed-audit.journal",
+        "bytes": 319600,
+        "sha256": "f6c17a5e04a2b8bd08c27e0190e81c37ed209f64a66a1631f62cfcdc9ca99293"
+      },
+      {
+        "path": "v2/candidate-delayed-journal.log",
+        "bytes": 337,
+        "sha256": "e3f000fadcb567f285544f106f76292ff58b1ed77d580ecb588a904e81bb8f57"
+      },
+      {
+        "path": "v2/candidate-delayed.log",
+        "bytes": 270370,
+        "sha256": "46bc57c1cfa26921abe1dbe62eb96032825591d1e5c6f0ca8b255a524d82ce13"
+      },
+      {
+        "path": "v2/candidate-delayed.tsv",
+        "bytes": 34986,
+        "sha256": "f0a466f85cdd1d31bec7e8a16a2d16fbdd182f309c9f03d9a7a6aa70fd208331"
+      },
+      {
+        "path": "v2/candidate-delayed.tsv.journal",
+        "bytes": 319524,
+        "sha256": "0729c848327f9194767175d94beef81a14c3f59ba628fcbd781afa47c70a8cc5"
+      },
+      {
+        "path": "v2/candidate-delayed.tsv.schedule.tsv",
+        "bytes": 162429,
+        "sha256": "5ac6b040730949d6939b5946b5c23bcd39196f424898a09cfbfa9a3687dc00e4"
+      },
+      {
+        "path": "v2/candidate-journal.log",
+        "bytes": 337,
+        "sha256": "1cbd9b25495672fe59975b6b6a8bac1d9390c24f3a041ab6693f0084b9d0c7cf"
+      },
+      {
+        "path": "v2/candidate-recovery-journal.log",
+        "bytes": 558,
+        "sha256": "a605629df9196611adf693061b73453c1186405a06afabd53561d3687743a47b"
+      },
+      {
+        "path": "v2/candidate-recovery.log",
+        "bytes": 201185,
+        "sha256": "45fdecf4fccc1e788b5e483bea939d9b9d4c077d77e78e200fc19cc39feb2631"
+      },
+      {
+        "path": "v2/candidate.log",
+        "bytes": 267005,
+        "sha256": "92403d94ecfd96ad26c2e293047adabf9197deb73795bc4b454902d558e0d2e9"
+      },
+      {
+        "path": "v2/candidate.tsv",
+        "bytes": 34985,
+        "sha256": "4dbd658e21c021f1522daf0e550aac985b03376db015c5a91b61a8e5c6dd8168"
+      },
+      {
+        "path": "v2/candidate.tsv.journal",
+        "bytes": 315475,
+        "sha256": "2ffcc553864954907e8fa250bacbebfb5b9b12f8eb93a409b760bedd988c1385"
+      },
+      {
+        "path": "v2/candidate.tsv.schedule.tsv",
+        "bytes": 157016,
+        "sha256": "55755f3b4cbd23fbdc1777d697796a4192630c77407334f182add1e0d53d022a"
+      },
+      {
+        "path": "v2/compile-candidate.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "v2/compile-late-block-fixture.log",
+        "bytes": 210,
+        "sha256": "9a13210a106bc6cff8f2e8573cae19bba9f99b5891c430a78afd450e5a3c90a2"
+      },
+      {
+        "path": "v2/compile-speed-control.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "v2/control-audit.journal",
+        "bytes": 321164,
+        "sha256": "8ce0de5211e79058a42fb41d858d0c0d967ff18f9848c35df2c67b35a0011625"
+      },
+      {
+        "path": "v2/control-delayed-audit.journal",
+        "bytes": 325268,
+        "sha256": "01e42fd8ea7a0475314dde27db3a3857a53105c5b751081afacbb6fd44a43fd8"
+      },
+      {
+        "path": "v2/control-delayed-journal.log",
+        "bytes": 337,
+        "sha256": "af20412c5fa9962d21914d641741316968a017760196b2dd157dd046f5e8c2bd"
+      },
+      {
+        "path": "v2/control-delayed.log",
+        "bytes": 292296,
+        "sha256": "d6417613ae719658ce02b52ab4f6167b1ad277201464e49fa8dd05f165911be3"
+      },
+      {
+        "path": "v2/control-delayed.tsv",
+        "bytes": 34987,
+        "sha256": "5920dd059d2b051653baad3378147854ceaceb7055cdfbdadd72b78056b65dcb"
+      },
+      {
+        "path": "v2/control-delayed.tsv.journal",
+        "bytes": 325192,
+        "sha256": "c21e320e0eaea0d4e201f5f3af1feebdcba604959630a3ea162ad65b9941642f"
+      },
+      {
+        "path": "v2/control-delayed.tsv.schedule.tsv",
+        "bytes": 176989,
+        "sha256": "b6b38703f14d0d664d39ded1f5c05808e0b06d87a7da1223c6a437da012bcab7"
+      },
+      {
+        "path": "v2/control-journal.log",
+        "bytes": 337,
+        "sha256": "ec92ef2675d35fea9db7903eca9c022de2c60797f773b210b9f4a939125eeeeb"
+      },
+      {
+        "path": "v2/control.log",
+        "bytes": 292326,
+        "sha256": "4a70041844825a625d8246a3e5742924df9f97c640d8d3e35b144c0b84a079c2"
+      },
+      {
+        "path": "v2/control.tsv",
+        "bytes": 34990,
+        "sha256": "7fa2624ba461a09456cdb9feed9070e497eb91b2f657588e92e5a4731b3d95fe"
+      },
+      {
+        "path": "v2/control.tsv.journal",
+        "bytes": 321088,
+        "sha256": "03f61eb90f0ec2fa1f01585690da72ad2a28479b3227d81b4b3319f93cb96224"
+      },
+      {
+        "path": "v2/control.tsv.schedule.tsv",
+        "bytes": 185004,
+        "sha256": "04348fe09572727f2e474ff376c703a2a1818d1d901a9f31380ee267560af069"
+      },
+      {
+        "path": "v2/late-block-candidate-audit.journal",
+        "bytes": 313918,
+        "sha256": "9448e3ceb5f0623c82cc87b34ca810161f373d313d3c4d518f09c891f93109aa"
+      },
+      {
+        "path": "v2/late-block-candidate-journal.log",
+        "bytes": 337,
+        "sha256": "3fc3e40c38940609bdd5209104b9667210fee9e23b9cfa8237f5ec4ca8ef18cf"
+      },
+      {
+        "path": "v2/late-block-candidate.log",
+        "bytes": 256617,
+        "sha256": "efc68fb315902f98e9d65ec598854b3161f868118dd5f19dcebc5f6d60d618be"
+      },
+      {
+        "path": "v2/late-block-candidate.tsv",
+        "bytes": 34999,
+        "sha256": "6d231dd9d281b7be4ade71c7365936dca7454234d82f62f3c1f8ce236455f7fd"
+      },
+      {
+        "path": "v2/late-block-candidate.tsv.journal",
+        "bytes": 313842,
+        "sha256": "2ee0fcc06bc949cc40dbb33f9449226ff4e59b9a0f8948491ad93b55bb8f5cb6"
+      },
+      {
+        "path": "v2/late-block-candidate.tsv.schedule.tsv",
+        "bytes": 156853,
+        "sha256": "c1ecbf89d12b1b8d6887c0f83e9f423103c7342d37a5893c2932ea8209f80a6a"
+      },
+      {
+        "path": "v2/late-block-control-audit.journal",
+        "bytes": 317966,
+        "sha256": "3cf2bfaf7127811637641dcabf6dba51b538c73f02ccdf7d5fc48c996f55f45e"
+      },
+      {
+        "path": "v2/late-block-control-journal.log",
+        "bytes": 337,
+        "sha256": "9fbcc552525e74ee3172b9bd3f19d7ef4fca400ad38a02c8243f1abcf1f2a0d8"
+      },
+      {
+        "path": "v2/late-block-control.log",
+        "bytes": 257984,
+        "sha256": "39e8ca06973212730ecf2cff2a18ef52c782aaed59370e2da015e7386f4c52a7"
+      },
+      {
+        "path": "v2/late-block-control.tsv",
+        "bytes": 34986,
+        "sha256": "7dad50f1c56b8b6a3eb3b93ced8dbdb476400115f6643d0f53ceea577154788e"
+      },
+      {
+        "path": "v2/late-block-control.tsv.journal",
+        "bytes": 317890,
+        "sha256": "431ebf4e461e96ed904f865aa78d063b26cb4d204c1db137c4be3e587174d6fa"
+      },
+      {
+        "path": "v2/late-block-control.tsv.schedule.tsv",
+        "bytes": 160175,
+        "sha256": "53be2a294582bad425df3bb69c87ca03827dc81c2ef932386b0d46b2451252e6"
+      },
+      {
+        "path": "v2/recovery.tsv",
+        "bytes": 15482,
+        "sha256": "6731469869cd52d733c588544c3c495f0a284cea9598a520337360709ce98565"
+      },
+      {
+        "path": "v2/recovery.tsv.journal",
+        "bytes": 229883,
+        "sha256": "3e0fc9ee04a52eda6aa67c9f034596a1f27f0dbeb1c261a6d2467872445a6af5"
+      },
+      {
+        "path": "v2/summary.json",
+        "bytes": 10910,
+        "sha256": "dd79522097719a2d60e802c69218e0be274cb15153137a805bc8cd3f5ce4683f"
+      },
+      {
+        "path": "v2/late-block-src/LateBlockCompositionAudit.java",
+        "bytes": 16036,
+        "sha256": "fa1b459d2c4b52ed35819565eda74102a6a055e1da0ccfc6798c5ed2523386f6"
+      },
+      {
+        "path": "v2/late-block-src/TransportProbe.java",
+        "bytes": 73300,
+        "sha256": "ab4b012d47b65baa79f667b5f9058f5f20f78770df37826052ecb9ec4e263afb"
+      },
+      {
+        "path": "final-reused/candidate-NativeLiftAccessAudit.log",
+        "bytes": 37713,
+        "sha256": "7c7d6b733fc444e5be48d46911d334038683e0e95c867f2ff292279cee000c04"
+      },
+      {
+        "path": "final-reused/candidate-NativePlayerCarrierAudit.log",
+        "bytes": 63830,
+        "sha256": "06cd1348f5b70fb02f023f4e9404edc523532f5c13b6d5201ca260902bbde0dc"
+      },
+      {
+        "path": "final-reused/candidate-NativeSharedCapacityAudit.log",
+        "bytes": 196467,
+        "sha256": "6bc3880d1e0c245db94dc612ae30086f54d6a28769ce35f59f080130e262561d"
+      },
+      {
+        "path": "final-reused/candidate-PlayerCarrierClientAudit.log",
+        "bytes": 73,
+        "sha256": "83fe0db8c7b9ab9b5631afa29a8eea91ccd906e0790e05aa0b6db5543628571c"
+      },
+      {
+        "path": "final-reused/candidate-audit.journal",
+        "bytes": 315576,
+        "sha256": "e5ee8ed253a584b4fd4f633628ab5a685acab5de7ffb882683d5478c35e35269"
+      },
+      {
+        "path": "final-reused/candidate-delayed-audit.journal",
+        "bytes": 319698,
+        "sha256": "50278bf4e3c10e734bb0dbbd0c5779bc7018fe049fc5792260afc1e9d13212d8"
+      },
+      {
+        "path": "final-reused/candidate-delayed-journal.log",
+        "bytes": 337,
+        "sha256": "3d26a0596e9e91ee97ccd3eb48b77207e7c5f1315d072f90950fed89efb0b0f3"
+      },
+      {
+        "path": "final-reused/candidate-delayed.log",
+        "bytes": 270392,
+        "sha256": "a94c96006317fc3f94a3347ccde0d6b18cc6451e9a793ab961c7ff5c036b509b"
+      },
+      {
+        "path": "final-reused/candidate-delayed.tsv",
+        "bytes": 34986,
+        "sha256": "595f45b93f2fdf3dc80ee7744ab0dea9cb6d38dd7d90bbf86246384ea1cb875c"
+      },
+      {
+        "path": "final-reused/candidate-delayed.tsv.journal",
+        "bytes": 319622,
+        "sha256": "00a84564b6c7438f85549024b4b6a40ab49141e764c117c3839c24fd2c87b854"
+      },
+      {
+        "path": "final-reused/candidate-delayed.tsv.schedule.tsv",
+        "bytes": 159057,
+        "sha256": "dc3fad5ba32ba7c66d9b3f255cae8ff0f2fa0a2640ce2819791ad2f073ecbbfe"
+      },
+      {
+        "path": "final-reused/candidate-journal.log",
+        "bytes": 337,
+        "sha256": "69c398aca0ddffc0b82d37fb44fcfdadcadb2aa6200f9ad8ac2095ead2bc3ea8"
+      },
+      {
+        "path": "final-reused/candidate-recovery-journal.log",
+        "bytes": 558,
+        "sha256": "a605629df9196611adf693061b73453c1186405a06afabd53561d3687743a47b"
+      },
+      {
+        "path": "final-reused/candidate-recovery.log",
+        "bytes": 200851,
+        "sha256": "902a30e33e7a1e922697854f5d78eecc4c5708eeeb285230f24b6d559ac5f68c"
+      },
+      {
+        "path": "final-reused/candidate.log",
+        "bytes": 267036,
+        "sha256": "03001aad58537edd2c1a8c59ae10d4f05380ffaae327025dcfe8a109939299e8"
+      },
+      {
+        "path": "final-reused/candidate.tsv",
+        "bytes": 34985,
+        "sha256": "b314256e5930a1509e067019d911523322669d04e1fbcda39c2487d42dd01c31"
+      },
+      {
+        "path": "final-reused/candidate.tsv.journal",
+        "bytes": 315500,
+        "sha256": "eadef891feb2004959ce6d3234ccea2fa8e0b8655337967c64705af0ae35692d"
+      },
+      {
+        "path": "final-reused/candidate.tsv.schedule.tsv",
+        "bytes": 193497,
+        "sha256": "b3dac9d29f5f1c0bc1cc5b2f7ea1a7382c48f7354a594004ce00934c37a04645"
+      },
+      {
+        "path": "final-reused/client-retry-boundary.log",
+        "bytes": 52,
+        "sha256": "4adeac8d57f4a34a62473f40c99741c8868d8a5ce338a0839a300bededd6611e"
+      },
+      {
+        "path": "final-reused/compile-candidate.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "final-reused/compile-late-block-fixture.log",
+        "bytes": 213,
+        "sha256": "9b55c2752d1b7d8d06c49003b43091bef23b83fc109140270530e2ade9aba650"
+      },
+      {
+        "path": "final-reused/compile-retry-boundary.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "final-reused/compile-speed-control.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "final-reused/control-audit.journal",
+        "bytes": 321145,
+        "sha256": "858f0b26c7c730542630373a042f601ff8020b4cd553360e87489fcff820c66d"
+      },
+      {
+        "path": "final-reused/control-delayed-audit.journal",
+        "bytes": 324927,
+        "sha256": "cdf047d7ea8ae21c55e26983c9d4414c8ddc71ea49b5185da4bfb0dfc73fff5f"
+      },
+      {
+        "path": "final-reused/control-delayed-journal.log",
+        "bytes": 337,
+        "sha256": "77d47cda6a3acf845134d85c21286beac4fe1461b1dee468107af80edea782b9"
+      },
+      {
+        "path": "final-reused/control-delayed.log",
+        "bytes": 292300,
+        "sha256": "8759427bc4c380e0cc9c3591f1b16150d708eb50c7aaeec5861209a0d2bc6470"
+      },
+      {
+        "path": "final-reused/control-delayed.tsv",
+        "bytes": 34990,
+        "sha256": "4bbb2c609e2d61cd60e420f01bb15e5e9225a1e68ff15a9f7ffd7ba5fe3799a2"
+      },
+      {
+        "path": "final-reused/control-delayed.tsv.journal",
+        "bytes": 324851,
+        "sha256": "10da8382453543fd4ec82f590e1634f6d2276cc87be349a3b95c4c616977f322"
+      },
+      {
+        "path": "final-reused/control-delayed.tsv.schedule.tsv",
+        "bytes": 181954,
+        "sha256": "477c336bdcbc01be04c7371ce27bf122583dfa907ef8de9e5e18f0a7fe7f0cf1"
+      },
+      {
+        "path": "final-reused/control-journal.log",
+        "bytes": 337,
+        "sha256": "0c7373309e0a57a0329ec5e5153fa58df65981c7e61da4c3085e06932f667e2c"
+      },
+      {
+        "path": "final-reused/control.log",
+        "bytes": 292302,
+        "sha256": "6f2fe7fbe1c69378ec3a134c688ff679a0ca47af1406e7bdc4fa5f486a66187c"
+      },
+      {
+        "path": "final-reused/control.tsv",
+        "bytes": 34989,
+        "sha256": "f4ea4beb5dbe675fd0fdf9334b9f2ebbedf6c3b804f9377bb20b836d7aedccb9"
+      },
+      {
+        "path": "final-reused/control.tsv.journal",
+        "bytes": 321069,
+        "sha256": "9d5698f121c823ecca3d2b0771758483036fde686236b9160eec1e36adcc5376"
+      },
+      {
+        "path": "final-reused/control.tsv.schedule.tsv",
+        "bytes": 199894,
+        "sha256": "7a6859a40b7938be2f1f805cb6d3e086631a853bb7812166b7aa817c4798ff22"
+      },
+      {
+        "path": "final-reused/late-block-candidate-audit.journal",
+        "bytes": 313838,
+        "sha256": "3c7f546802debdd3f19cdd6fe427f0de139d730e0064e687d72742bbed2401de"
+      },
+      {
+        "path": "final-reused/late-block-candidate-journal.log",
+        "bytes": 337,
+        "sha256": "e0578c6492b49180be67c32896ca80883f8a606d6856f5b073e678eef8155bb4"
+      },
+      {
+        "path": "final-reused/late-block-candidate.log",
+        "bytes": 256604,
+        "sha256": "c5120963100087803e466bda3738a2b707f7d219942a69a6070aefcd1d32247a"
+      },
+      {
+        "path": "final-reused/late-block-candidate.tsv",
+        "bytes": 34999,
+        "sha256": "a75d857d2372d46a6546011d4e360dc8bd005dfb4332a91ad85c64fd315ef2b2"
+      },
+      {
+        "path": "final-reused/late-block-candidate.tsv.journal",
+        "bytes": 313762,
+        "sha256": "1b6fd6dddf4bb3b227f4163cc72b83d489189a33e7ff8d973b3678a8dc5566a5"
+      },
+      {
+        "path": "final-reused/late-block-candidate.tsv.schedule.tsv",
+        "bytes": 163050,
+        "sha256": "35daa47b0eecd468a576b4832df9109e0be5efc506e43ad38f8c1ace31b93ba7"
+      },
+      {
+        "path": "final-reused/late-block-control-audit.journal",
+        "bytes": 317888,
+        "sha256": "1e4618dbcf18a372b77f65d830ac59dfd90d90b792c5221a149c8fab712e8266"
+      },
+      {
+        "path": "final-reused/late-block-control-journal.log",
+        "bytes": 337,
+        "sha256": "8feca02294f5a207521b7884a178be74f329d611c46fabe12eb3b9b93c26e97d"
+      },
+      {
+        "path": "final-reused/late-block-control.log",
+        "bytes": 257991,
+        "sha256": "f8f5f681c605d2fff3314d01fd296b45b54ba32d77f87fae205706efdd2f333a"
+      },
+      {
+        "path": "final-reused/late-block-control.tsv",
+        "bytes": 34983,
+        "sha256": "e060b0a50e7a6991cd0f36fe1544dcf11aa33aef9350bf87ac289da3cc639e22"
+      },
+      {
+        "path": "final-reused/late-block-control.tsv.journal",
+        "bytes": 317812,
+        "sha256": "562829cb96c9b3de41f0bb484a58f6e4319f84385a2253b3cd3ee293d7acecc2"
+      },
+      {
+        "path": "final-reused/late-block-control.tsv.schedule.tsv",
+        "bytes": 167140,
+        "sha256": "4da2885481cb0ab77b9245543395cfe57e426020863e37d0242d8e29344e6ab9"
+      },
+      {
+        "path": "final-reused/recovery.tsv",
+        "bytes": 15482,
+        "sha256": "c96cf3f837dbd07285ffb8836d7f6af5bb1e4b03c3558a943b9ca1823aaaec88"
+      },
+      {
+        "path": "final-reused/recovery.tsv.journal",
+        "bytes": 229883,
+        "sha256": "fdae8ab7a4d640e2f04f277c1479b641c46695eaeaf619c8c62e82be2ede815d"
+      },
+      {
+        "path": "final-reused/summary.json",
+        "bytes": 11222,
+        "sha256": "31755d33a54500d2dc8b24624f260ec69378606d9ae0b77aea217e071725f99a"
+      },
+      {
+        "path": "final-reused/late-block-src/LateBlockCompositionAudit.java",
+        "bytes": 16036,
+        "sha256": "fa1b459d2c4b52ed35819565eda74102a6a055e1da0ccfc6798c5ed2523386f6"
+      },
+      {
+        "path": "final-reused/late-block-src/TransportProbe.java",
+        "bytes": 73300,
+        "sha256": "ab4b012d47b65baa79f667b5f9058f5f20f78770df37826052ecb9ec4e263afb"
+      },
+      {
+        "path": "runner-history/make_candidate.py",
+        "bytes": 9814,
+        "sha256": "f9a140554b902b73387b3b702cfecdd1fb2d8adf46db6b48ed5ac999f5c2a923"
+      },
+      {
+        "path": "runner-history/make_runner.py",
+        "bytes": 8085,
+        "sha256": "56a2bd06eb0bd91eb90c3cb1347104bd4bf5ab80ac666fb8f9801a96d96bec7f"
+      },
+      {
+        "path": "runner-history/harden.py",
+        "bytes": 3751,
+        "sha256": "4e5dcf97b35d02e542df10df42aa73cfe49af32e7ac6436a8296d77ee06b27f8"
+      },
+      {
+        "path": "runner-history/run-v2.py",
+        "bytes": 14883,
+        "sha256": "d88892564c5f4310c4ec2b697df1a207f40eb94ad8479ee47c274e420d75e94f"
+      },
+      {
+        "path": "runner-history/response-first.log",
+        "bytes": 179,
+        "sha256": "aa4eac5369b1f2a22e36177734a6427ecdb020cee1d5c352a3ca72c367e30aae"
+      },
+      {
+        "path": "runner-history/response-v1.log",
+        "bytes": 1589,
+        "sha256": "760c8d0d300c05035abc06e52dc92d7daca090f01c83905744835b4467dcac9c"
+      },
+      {
+        "path": "runner-history/response-v2.log",
+        "bytes": 5966,
+        "sha256": "46f9834d93cb38730b56be4086ec4e49b1ecc8df04843f9d4b6c40e9d46c353a"
+      },
+      {
+        "path": "runner-history/response-final.log",
+        "bytes": 6081,
+        "sha256": "36de281baccfb3a110fce7e04e1cebde0482a31a7f524abce7b0204c859126e2"
+      },
+      {
+        "path": "runner-history/response-fresh.log",
+        "bytes": 6115,
+        "sha256": "1567d1783f15d45305b86c5d05e8e86b29c3464e399e3973d399a8160cecab5b"
+      },
+      {
+        "path": "fresh/candidate-sources/NativeCabinMotion.java",
+        "bytes": 18749,
+        "sha256": "7016dd5959ef9ed096612d64cf938c2505240521baf7abe96ed050e2c51558aa"
+      },
+      {
+        "path": "fresh/candidate-sources/NativeLiftAccess.java",
+        "bytes": 55715,
+        "sha256": "f049b6ebca90819768e1d97fc79277c633b79ff097a06679f283c5a0bdeacc26"
+      },
+      {
+        "path": "fresh/candidate-sources/NativePlayerCarrier.java",
+        "bytes": 10020,
+        "sha256": "af8df017e1fe2ad6356ee38c5975e09699a65cc08782773f40565ead3cd45a0e"
+      },
+      {
+        "path": "fresh/candidate-sources/PlayerCarrierClient.java",
+        "bytes": 6088,
+        "sha256": "ac921e902644f3452f8a2d01d5a28caee3a523fa13631594c98bdd1f9a29a859"
+      }
+    ]
+  }
+}

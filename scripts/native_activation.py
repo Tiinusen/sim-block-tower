@@ -5,9 +5,10 @@ from pathlib import Path, PurePosixPath
 import argparse, datetime as dt, gzip, hashlib, io, json, os, re, shutil, struct
 import subprocess, sys, time, uuid, zipfile, signal, codecs, stat, importlib
 from contextlib import contextmanager
+import active_source_identity as current_source
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNNER_FORMAT = 'sbt-native-activation-client-v13'
+RUNNER_FORMAT = 'sbt-native-activation-client-v14'
 # Standard Gradle user home is reused, as in the verified historical MDK runs.
 # Old project-owned cache is preserved but not used or repaired by this candidate.
 CACHE_POLICY = 'standard-gradle-home'
@@ -29,7 +30,7 @@ WRAPPER_SHA256 = {
     'gradle/wrapper/gradle-wrapper.jar': '423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9',
     'gradle/wrapper/gradle-wrapper.properties': 'ae9287ed83e55d3a7e1fc1475faaf03fe6cb6e216a976d64852b1c4312ae3559',
 }
-BUILD_FILES = WRAPPER_FILES + ('build.gradle', 'settings.gradle', 'gradle.properties', 'scripts/native_activation.py', 'scripts/ActivationDependencies.java', 'scripts/run_active_foundation.py', 'Makefile', '.vscode/tasks.json', 'scripts/activation_checks.py', 'scripts/operator-keybindings.json', '.vscode/settings.json', 'scripts/clean.py')
+BUILD_FILES = WRAPPER_FILES + ('build.gradle', 'settings.gradle', 'gradle.properties', 'scripts/native_activation.py', 'scripts/ActivationDependencies.java', 'scripts/run_active_foundation.py', 'Makefile', '.vscode/tasks.json', 'scripts/activation_checks.py', 'scripts/operator-keybindings.json', '.vscode/settings.json', 'scripts/clean.py', 'scripts/active_source_identity.py', current_source.LEDGER)
 
 
 def require(ok, message):
@@ -319,17 +320,7 @@ def classpath_artifact(name, roots):
 
 
 def source_members():
-    base=read_json(MAP/'activation-source-map.json')['members']
-    additions=read_json(MAP/'activation-composition-map.json')['additions']
-    expected={r['path']:r['active_sha256'] for r in base if r['path'].startswith('src/main/')}
-    require(len(expected)==119,'Unexpected frozen production membership')
-    require({r['path'] for r in additions}=={'src/main/java/com/simblocktower/neoforge/SimBlockTower.java','src/main/resources/META-INF/neoforge.mods.toml'},'Composition addition boundary')
-    for r in additions: expected[r['path']]=r['sha256']
-    actual={p.relative_to(ROOT).as_posix() for p in (ROOT/'src/main').rglob('*') if p.is_file()}
-    require(actual==set(expected),f'Production membership mismatch: {sorted(actual ^ set(expected))}')
-    for name,digest in expected.items():
-        p=ROOT/name
-        require(not redirect(p) and p.resolve().is_relative_to(ROOT/'src/main') and sha(p)==digest,f'Production source hash mismatch: {name}')
+    expected,_=current_source.verify_production(ROOT)
     return expected
 
 
@@ -339,10 +330,13 @@ CANDIDATE_RECIPES = {
     'boarding-opportunity': ('experiments/capacity-and-shared-support/diagnostics/boarding-opportunity/candidate.json',
                              'e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c'),
     'loaded-board-recovery': ('experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json',
-                              'adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004')
+                              'adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004'),
+    'mobility-response': ('experiments/capacity-and-shared-support/diagnostics/mobility-response/candidate.json',
+                          'b972c8de8afb1892ed9a4f4472bd38cae483943bc027b35cc2bde8306ee48a7a')
 }
 CANDIDATE_SCENARIOS = {'boarding-opportunity': frozenset(('capacity-control','capacity-held')),
-                       'loaded-board-recovery': frozenset(('loaded-board-recovery',))}
+                       'loaded-board-recovery': frozenset(('loaded-board-recovery',)),
+                       'mobility-response': frozenset(('mobility-playtest',))}
 
 
 def candidate_source_plan(candidate, baseline):
@@ -355,7 +349,8 @@ def candidate_source_plan(candidate, baseline):
     spec=json.loads(raw)
     changes=spec['changes']
     scopes={'boarding-opportunity':'disposable experimental candidate; not active production',
-            'loaded-board-recovery':'Experimental loaded stationary BOARD rejoin layered over exact native-held boarding-opportunity candidate; no canonical changes.'}
+            'loaded-board-recovery':'Experimental loaded stationary BOARD rejoin layered over exact native-held boarding-opportunity candidate; no canonical changes.',
+            'mobility-response':'Disposable combined mobility response candidate, exact Major 006 active sources; not canonical or native-accepted.'}
     require(spec['scope']==scopes[candidate] and len(changes)==4,'Unexpected candidate scope')
     expected=dict(baseline); overrides={}; delta={}
     for path,change in sorted(changes.items()):
@@ -492,7 +487,8 @@ SCENARIO_REGISTRY = {'lifecycle-smoke': 'native_scenarios.lifecycle_smoke',
                      'scaffold-only': 'native_scenarios.mobility_diagnostics',
                      'capacity-control': 'native_scenarios.mobility_diagnostics',
                      'capacity-held': 'native_scenarios.mobility_diagnostics',
-                     'loaded-board-recovery': 'native_scenarios.mobility_diagnostics'}
+                     'loaded-board-recovery': 'native_scenarios.mobility_diagnostics',
+                     'mobility-playtest': 'native_scenarios.mobility_diagnostics'}
 MANUAL_ROOT = 'scripts/native-manual'
 MANUAL_FILES = ('build.gradle', 'settings.gradle', 'CLIENT-OPTIONS.defaults.txt')
 
@@ -747,6 +743,12 @@ class Execution:
         print('Stage: preflight - source identities and JDK 25',flush=True)
         baseline=source_members()
         self.receipt['inputs']=baseline
+        declared,identity=current_source.expected(ROOT)
+        require(baseline=={p:h for p,h in declared.items() if p.startswith('src/main/')},'Current source revision changed during preflight')
+        self.receipt['active_source_identity']=identity
+        if self.mode=='test' and not hasattr(self,'scenario'): self.scenario,self.scenario_identity=load_scenario()
+        if self.mode=='test' and self.scenario_identity['id']=='mobility-playtest':
+            require(self.candidate_id=='mobility-response','Playtest requires its exact source candidate')
         if self.candidate_id is not None:
             require(self.mode=='test' and self.scenario_identity['id'] in CANDIDATE_SCENARIOS[self.candidate_id],
                     'Candidate requires explicit focused capacity Test')
@@ -1146,14 +1148,17 @@ def execute_fresh(mode,preflight_only=False,scenario_id=None,candidate_id=None):
     with run_lock():
         selected=load_scenario(scenario_id) if mode=='test' else None
         require(mode=='test' or scenario_id is None,'Scenario selection only valid for Test')
+        if selected and selected[1].get('id')=='mobility-playtest':
+            require(scenario_id=='mobility-playtest' and candidate_id=='mobility-response','Playtest requires its exact explicit source candidate')
         if candidate_id is not None:
             require(mode=='test' and scenario_id in CANDIDATE_SCENARIOS[candidate_id] and selected is not None,
                     'Candidate requires its exact explicit focused Test')
 
             # Reject bad selection and recipe before removing old output.
             candidate_source_plan(candidate_id,source_members())
-        require(scenario_id!='loaded-board-recovery' or candidate_id=='loaded-board-recovery',
-                'Recovery profile requires exact isolated recovery candidate')
+        if selected and selected[1].get('id')=='loaded-board-recovery' and candidate_id is None:
+            _,identity=current_source.verify_production(ROOT)
+            require(current_source.exact_recovery_revision(identity),'Recovery profile requires exact qualified current revision')
         clean_output()
         e=Execution(mode); status=1
         e.candidate_id=candidate_id

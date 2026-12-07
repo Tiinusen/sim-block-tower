@@ -7,7 +7,7 @@ version = '1'
 layout.buildDirectory.set(layout.projectDirectory.dir('dist/test/build'))
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 def arm = providers.gradleProperty('sbtDiagnosticArm').getOrElse('seed')
-if (!(arm in ['seed','capacity-control','capacity-held','transport','scaffold','capacity-recovery-checkpoint','capacity-recovery-resume'])) throw new GradleException('Unknown diagnostic arm')
+if (!(arm in ['seed','capacity-control','capacity-held','transport','scaffold','capacity-recovery-checkpoint','capacity-recovery-resume','mobility-playtest'])) throw new GradleException('Unknown diagnostic arm')
 neoForge {
     version = '26.3.0.103'
     mods { sbtk3probe { sourceSet sourceSets.main } }
@@ -21,6 +21,8 @@ neoForge {
             systemProperty 'sbt.diagnostic.total', providers.gradleProperty('sbtDiagnosticTotal').getOrElse('1')
             systemProperty 'sbt.test.transport', (arm == 'transport').toString()
             systemProperty 'sbt.test.capacity', arm.startsWith('capacity').toString()
+            systemProperty 'sbt.diagnostic.cadence', (arm == 'mobility-playtest' || providers.gradleProperty('sbtDiagnosticCompact').getOrElse('false') == 'true').toString()
+            systemProperty 'sbt.diagnostic.compactEgress', (arm == 'capacity-held' && providers.gradleProperty('sbtDiagnosticCompact').getOrElse('false') == 'true').toString()
             systemProperty 'sbt.diagnostic.diskHoldPosts', arm == 'capacity-held' ? '120' : '0'
             def request = project.file('../diag-' + arm + '/sbt-activation-control/request')
             if (request.isFile()) {

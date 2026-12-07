@@ -78,6 +78,28 @@ public final class LiftFleet {
     private final Map<UUID,Long> observationEpochs=new HashMap<>();
     private final Set<UUID> armed=new HashSet<>();
     private long order;
+    // A runtime boarding window counts actual unfenced ordinary Posts, not
+    // calendar catch-up. The Fleet owns the only expiry predicate.
+    private boolean runtimeBoarding;
+    private long availableBoardingPosts;
+    private final Map<UUID,Long> boardingStarts=new HashMap<>();
+    /** Called once from SimulationRoot's guarded normal Post, before the lane
+     * is pumped. Never read uninstalled state or grant credit for skipped Posts. */
+    public void normalBoardingPost(boolean available){
+        journal.checkThread();
+        runtimeBoarding=true;
+        if(available)availableBoardingPosts=Math.addExact(availableBoardingPosts,1);
+    }
+    /** A replayed BOARD has no current-session opportunity grant. Recover
+     * existing physical board proof first, otherwise use safe return/close.
+     * Direct synchronous logical operations keep their calendar policy. */
+    public boolean boardingExpired(Car c){
+        journal.requireHealthy();
+        if(c.phase()!=Phase.BOARD||!c.equals(cars.get(c.id())))throw new IllegalArgumentException("stale boarding window");
+        if(!runtimeBoarding)return now()>=c.due();
+        var start=boardingStarts.get(c.id());
+        return start==null||availableBoardingPosts-start>=requireService(c.service()).boardingWindowTicks();
+    }
     public LiftFleet(JournalEngine journal,PersonRegistry people,TripCoordinator trips,RouteNetwork network,CalendarTimeline calendar){
         this.journal=journal;this.people=people;this.trips=trips;this.network=network;this.calendar=calendar;
         health=new LiftHealth(journal);
@@ -411,7 +433,7 @@ public final class LiftFleet {
      * An inaccessible/stale queue head is not skipped within its direction; explicit safe cancellation is required. */
     public Transition<List<Ticket>> planOffer(Action a,AccessPolicy policy,EvidencePort port){
         journal.requirePlanning();var c=current(a,Phase.BOARD);if(c==null)throw new IllegalArgumentException("stale boarding window");var s=requireService(c.service());
-        if(now()>c.due()||!health.shaftReady(s.id())||!health.callReady(s.id(),c.station()))return Transition.done(List.of());
+        if((runtimeBoarding?boardingExpired(c):now()>c.due())||!health.shaftReady(s.id())||!health.callReady(s.id(),c.station()))return Transition.done(List.of());
         int free=s.capacity()-queue.custody(c.id()).size();var offers=new ArrayList<Ticket>();
         for(var t:queue.head(s,c.station(),c.direction(),free)){
             if(!eligible(t,policy)||!canAccept(c,t))break;
@@ -522,7 +544,10 @@ public final class LiftFleet {
     private void installService(Event e){Service s=decodeService(e);if(services.putIfAbsent(s.id(),s)!=null)throw new IllegalStateException("duplicate service");}
     private void installLayout(Event e){var s=requireService(UUID.fromString(e.fields().getFirst()));space.install(s,ShaftSpaceIndex.decode(e));}
     private void installCar(Event e){var c=decodeCar(e);if(cars.containsKey(c.id())||carIds(c.service()).size()>=64||space.layout(c.service()).isEmpty()&&!carIds(c.service()).isEmpty()||conflict(c).isPresent()||workConflict(c))throw new IllegalStateException("duplicate or overlapping car");cars.put(c.id(),c);carsForService.computeIfAbsent(c.service(),k->new TreeSet<>()).add(c.id());index(c);refreshCar(c.service());}
-    private void applyCar(Event e){var c=decodeCar(e);var old=requireCar(c.id());if(!old.service().equals(c.service())||c.revision()!=Math.addExact(old.revision(),1))throw new IllegalStateException("car revision");if(!legalCarStep(old,c)||conflict(c).isPresent()||workConflict(c))throw new IllegalStateException("invalid car step/envelope");unindex(old);cars.put(c.id(),c);index(c);refreshCar(c.service());}
+    private void applyCar(Event e){var c=decodeCar(e);var old=requireCar(c.id());if(!old.service().equals(c.service())||c.revision()!=Math.addExact(old.revision(),1))throw new IllegalStateException("car revision");if(!legalCarStep(old,c)||conflict(c).isPresent()||workConflict(c))throw new IllegalStateException("invalid car step/envelope");unindex(old);cars.put(c.id(),c);index(c);refreshCar(c.service());
+        if(runtimeBoarding&&old.phase()!=Phase.BOARD&&c.phase()==Phase.BOARD)boardingStarts.put(c.id(),availableBoardingPosts);
+        if(c.phase()!=Phase.BOARD)boardingStarts.remove(c.id());
+    }
     private boolean legalCarStep(Car old,Car next){
         if(space.layout(old.service()).isEmpty()&&(next.phase()==Phase.PARKING||next.phase()==Phase.DORMANT||next.phase()==Phase.RESTORING))return false;
         return switch(old.phase()){

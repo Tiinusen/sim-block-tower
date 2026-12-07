@@ -1,0 +1,650 @@
+{
+  "result": "EXACT_CURRENT_SOURCE_LANDING_LOCAL_PASS",
+  "native_reference": "evidence/native-board-return-pass-summary.json",
+  "active_identity": {
+    "ledger": "scripts/active-source-revisions.json",
+    "ledger_sha256": "21d5a547935e8decf09733eb62a3924116c2d92971013093e34352940199afbb",
+    "revisions": [
+      {
+        "id": "loaded-board-recovery",
+        "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+        "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+        "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+      }
+    ]
+  },
+  "current_production_member_count": 121,
+  "current_production_identity_set_sha256": "b0f32b224d8648a54046d28a59d2f02f436bce5d6c35fadaa2338676e6200b6a",
+  "changes": {
+    ".vscode/tasks.json": {
+      "before_sha256": "826d9b531cb7bb16452031ac6be1e73fcad1912fe3424f29dac718cd16cb9afb",
+      "after_sha256": "3d52024e8e8f4466d72c3b77361ed5a6dc146e060b8c3338f86ce30c2fe515bf"
+    },
+    "README.md": {
+      "before_sha256": "45bd7e07fa34786cc3958381f58a0252351908143db3cbe6784fef3661f63e1a",
+      "after_sha256": "6817a60de50c816abb978bcf16f2f8c3247e12d3a8f145c2262685711b8e9fae"
+    },
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/README.md": {
+      "before_sha256": "fea1f1ed65cac2c1c74742068935e9ec7ce8cf6479125d8fd4c61467fc3a5fc2",
+      "after_sha256": "ccba43fb49e456f5f3168fb6e3cbe63c8602bddb55e5420066882d8ce791aa0f"
+    },
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/run.py": {
+      "before_sha256": "fa026882e8f9acba0aa8b4d3e26677ccf09e5e062610871008d5dffc74b13992",
+      "after_sha256": "dca638ed42918f0162ccfe9f33dcfb14bb84d0382421d4977b971542018c14a6"
+    },
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/verify_native_profile_model.py": {
+      "before_sha256": "7eae7db8c42fa02d2ff4c54036dd0128d2e6002c4aef5e36ef12daa13623382b",
+      "after_sha256": "22ff10402a6c15571a020f33939e93ab8bbfc17381f75ebc11059b55b3ea7195"
+    },
+    "scripts/activation_checks.py": {
+      "before_sha256": "a12cfe7ad1f4683efab04d015a6cdb1c10f599569328740a31fd4f0d19746ca2",
+      "after_sha256": "edbae5b946c01869e2be9fe90b435027d7d4f8c9d1fb18276f6c50d08fd33e12"
+    },
+    "scripts/native_activation.py": {
+      "before_sha256": "79d4a0e0576fdbc879ef6e1015bda99353e1e7f9dda32bdd5ffec93010932bdc",
+      "after_sha256": "07a89a12d83092b2cc4874da4de429893694d7804d1cb262fd9832272a0cf7f1"
+    },
+    "scripts/native_scenarios/mobility_diagnostics.py": {
+      "before_sha256": "c2054a57507ee084c8be232515fa6dc6fbc9c2baf152f01c36d0484f5629d4a6",
+      "after_sha256": "75b6ce4878d623ddf67c816d3846f751a4a443192326ddd935987f23419ef4f8"
+    },
+    "scripts/run_active_foundation.py": {
+      "before_sha256": "3037a99ba89acb1f3fa05ce7e342825a40da7e76e69698dab9a3410d708ebf8c",
+      "after_sha256": "639dddaaa3193302e116486824f911d11055567cc01039bfa340ba83efa84c10"
+    },
+    "src/main/java/com/simblocktower/foundation/SimulationRoot.java": {
+      "before_sha256": "641c392766cd8ed1bf60b85033115d9d968680cbd01a6cab0200f4d03051f7eb",
+      "after_sha256": "c9303737a7e5f8e2ca41d2f228b1619df5f050afd9b896e1dad6c860c9397c3e"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+      "before_sha256": "f9cf0fa6d6552f1b26bed1b1ad7313c734ea3f31c0131cddf062d5465758fe0c",
+      "after_sha256": "c963baa1f40bb83b54603b4d110a8dd0cf38dea5290fc0da6b2ebdfb76fbe398"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/LiftStepper.java": {
+      "before_sha256": "9fde4d002552e59dae0401fe6726b1b648ecc2c56b7c21750bd18b5158f22737",
+      "after_sha256": "a901fca0e309d527957a8aa8781d26960db8d1f77bb0a9387d08c3c5130f8480"
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": {
+      "before_sha256": "0b3392a5f784fb6e07929970da53d9063e765db2e25676c286d43de773044a26",
+      "after_sha256": "ae13ba4cb5ed0beaa860b3a79402b09855b028750efb629b422bc8a29b11b922"
+    }
+  },
+  "foundation": {
+    "compile_exits": [
+      0,
+      0
+    ],
+    "all_invocations": [
+      {
+        "suite": "com.simblocktower.foundation.FoundationSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.FoundationStressSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.AsyncFoundationSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.DebtRegressionSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.CheckpointRetentionSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.TowerRegistrySuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.LandEconomySuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.CalendarTimelineSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.ConstructionSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.PersonTravelSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.LiftFleetSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.BusinessEconomySuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.ServiceVisitSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.HotelSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.CondoSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.MaintenanceSecuritySuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.SearchRecoverySuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.HazardSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.ProgressionSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.DriverRecoverySuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.HeadlessScaleSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.HeadlessIntegrationSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.HeadlessSaveSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.AutonomousOfficeSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.AutonomousCrewSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.WorksiteSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.LiftAutomationSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.SharedShaftSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.CrewOrderSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.LogicalBuildSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.CommissioningSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.BuildPaymentSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.ReceptionBootstrapSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.TransportRecoverySuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.ConstructionRecoverySuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.ApplicantArrivalSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.ServiceDemandSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.IncidentDriverSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.HousingDriverSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.OfficeLifecycleSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.HotelDemandSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.HotelVipSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.ProgressionDriverSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.ScheduledServiceSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.WasteSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.QuoteRetentionSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.ArrivalSourceSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.RuntimePostSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.RoomVolumeSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.RoomInputSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.RoomProfileBindingSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.RoomProfileLifecycleSuite",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.ArchitectureGate",
+        "exit": 0
+      },
+      {
+        "suite": "com.simblocktower.foundation.SourceMetrics",
+        "exit": 0
+      }
+    ],
+    "negative_architecture_control_rejected": true,
+    "exact_177_input_identities_verified": true,
+    "receipt_sha256": "127026de554fdf5b223ca9d1d130fbb2b26ce25d2bda01f37b96cb27d73bc843"
+  },
+  "host": {
+    "exit": 0,
+    "tests": 54,
+    "initial_53_tests_result": "three failures: old pre-landing candidate/binding expectations; revised checks now reconstruct the exact historical input in a disposable fixture, verify current identity, rejection of old recipes and current selected scope",
+    "parallel_54_tests_result": "three timing-sensitive failures (live output, manual startup, graceful timeout); concurrent compilation was inappropriate; sequential full run passed all 54 unchanged timing tests. The tool timeout also interrupted the first Foundation/profile execution; no result counted from partial runs."
+  },
+  "active_model": {
+    "result": "PASS_LOCAL_PROFILE_MODEL_NOT_NATIVE",
+    "candidate": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+    "source_mode": "active-current",
+    "inputs": {
+      "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+      "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/run.py": "dca638ed42918f0162ccfe9f33dcfb14bb84d0382421d4977b971542018c14a6",
+      "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/NativeBoardLifecycleModelAudit.java": "a487f33550472578760a08d649937bbd0bc2ee499668e7943109eb593429f156",
+      "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/verify_native_profile_model.py": "22ff10402a6c15571a020f33939e93ab8bbfc17381f75ebc11059b55b3ea7195",
+      "scripts/native_activation.py": "07a89a12d83092b2cc4874da4de429893694d7804d1cb262fd9832272a0cf7f1",
+      "scripts/native_scenarios/mobility_diagnostics.py": "75b6ce4878d623ddf67c816d3846f751a4a443192326ddd935987f23419ef4f8",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationClient.java": "78ce244388364c201944757d0e9e3fe2baae703cbcdb02913fa259110cadb2ad",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationSignals.java": "6aaa6ffa3a4de5a9aef7e7cb311991fa2b8ca12bce96a1737cad732a759ef883",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java": "b594a519d842f4cb147d7edddc1bea2d691635a5f2d17b2fc70f9ffdb11f7a37",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java": "2fcfa624635ec1cf70b03e96ba36c297df0bd41857c86874bbf928b4ddd43a3e",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportDeadline.java": "02c4cb60ee3d694317986ded69c31ccd46195b021ef60f793b0622ea4d641d0e",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportInputStress.java": "e1f584a10f782f6266ccb12b68ce1377e429f3de511c6ab1dfce6bfea0bebf75",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportProbe.java": "3065a6d2832bc13ab4adaa66147b95d418cbe4da7c3c119d396b4497beb56b9f",
+      "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportScenario.java": "efd9b1643be18731d5ccf0bb1934093764811145a3a5208ef82e01249f86de55"
+    },
+    "baseline_runs": [
+      {
+        "name": "core-compile",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "adapter-compile",
+        "exit": 0,
+        "log_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+      },
+      {
+        "name": "journal-audit-compile",
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "held",
+        "exit": 0,
+        "log_sha256": "1f23cd4a5a9e14c98f771b44f0b5cc991cd9d95cbd8770c5e0b5333735067e78"
+      },
+      {
+        "name": "held-journal-audit",
+        "exit": 0,
+        "log_sha256": "49c79ecdc4a270df371da481068654b6f7b0820648c6ea4d37133d5fa65d3fcd"
+      },
+      {
+        "name": "recovery",
+        "exit": 0,
+        "log_sha256": "5d6924fc1246dc72cfc0a04d16f51c92bfd78f0c9b5dc4aabbec74009a41c291"
+      }
+    ],
+    "profile_runs": [
+      {
+        "name": "baseline",
+        "exit": 0,
+        "log_sha256": "1323003674342b2c227e9762a6f4974222f50387846a7dc4bcd15d10a950fce1"
+      },
+      {
+        "name": "compile-exact-probe-model",
+        "exit": 0,
+        "log_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+      },
+      {
+        "name": "actual-profile-model",
+        "exit": 0,
+        "log_sha256": "60143abe43ff41e82159b6b532b10f9e30ba648554a0994ff4e5142c4b4640e0"
+      }
+    ],
+    "model_shims": {
+      "ServerPlayer.java": "173c8fa93930f1d1c2c7e05ae86c88db5fc39bcdc9b98721bfbf904b928eb64c",
+      "ServerLevel.java": "6c62e1b16acfd1ccd01d9f67d43ec0dd0609dfd92b777e4fc323041b691082e1",
+      "ProfileMovementModel.java": "24a1c46eff7154243b7d56bae8c08fbe67cdb08017d47f12aee95a87ea524bf5"
+    },
+    "independent_journal": {
+      "scope": "JVM model only; actual new probe methods, retained model world objects",
+      "checkpoint_seal": 214,
+      "reopen": 215,
+      "boot": 216,
+      "original_offers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "original_riders": [
+        1
+      ],
+      "returned_orders": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "retained_orders": [
+        1
+      ],
+      "overflow_order": 22,
+      "last_settlement": 271,
+      "closing": 272,
+      "verified_close": 274,
+      "moving": 276,
+      "verified_first_motion": 278,
+      "final_seal": 279
+    },
+    "negative_host_oracle_controls": [
+      {
+        "case": "wrong save identity",
+        "outcome": "REJECTED",
+        "reason": "Not the original sealed save/new session"
+      },
+      {
+        "case": "reused save session",
+        "outcome": "REJECTED",
+        "reason": "Not the original sealed save/new session"
+      },
+      {
+        "case": "unsettled offer",
+        "outcome": "REJECTED",
+        "reason": "Original outstanding offers did not safely settle"
+      },
+      {
+        "case": "changed ticket identity",
+        "outcome": "REJECTED",
+        "reason": "Original ticket identity/custody changed"
+      },
+      {
+        "case": "premature close",
+        "outcome": "REJECTED",
+        "reason": "Departure before all original offers settled"
+      },
+      {
+        "case": "missing door receipt",
+        "outcome": "REJECTED",
+        "reason": "Missing unique verified physical receipt"
+      }
+    ],
+    "first_journal_sha256": "6f3b3fd1185e21555a82347fffeb4e92058f33c031d0727945789d51012b5754",
+    "second_journal_sha256": "89b4d396ed5fd4bc110808d4be69aabf7c0fa5280c0268ce85d32fdc4d595fab",
+    "original_prefix_preserved": true,
+    "limits": [
+      "Model retains same MinecraftServer/ServerLevel and entity objects across actual journal stop/open; new modeled LocalPlayer. No native compile, actual vanilla world serialization, real player login or Windows execution.",
+      "Two model-only API compatibility shims and movement-loop extraction; actual source mode active-current.",
+      "Host audit negative cases are mutated parsed event views, not actual modified raw journal runs."
+    ]
+  },
+  "held_terminal": [
+    "M12_CAPACITY_COMPOSITION_MODEL_PASS steps=182 writes=742 bodies=21 passenger=21 overflow=1 steps=21 native=NOT_RUN",
+    "DIAG_GATE_RESULT requested=120 start=824 timedOut=false"
+  ],
+  "recovery_terminal": [
+    "NATIVE_QUEUE_POSE_MODEL_PASS order=2 safe original tile retained, hard blocker denied",
+    "LOADED_BOARD_REJOIN_MODEL_PASS checks=1372 returned=20 retained=1 originalBodies=20 overflowOrder=22 writesSinceRejoin=30 native=NOT_RUN"
+  ],
+  "preserved_witnesses_exit": 0,
+  "raw_local_archive": {
+    "name": "SBT-board-landing-local-evidence.zip",
+    "sha256": "107e66808cb84ee314bad36a4d1bb29ac7bf9cf101618eed7d7e92aedd03e4f9",
+    "bytes": 252173,
+    "members": {
+      "host/host-initial.log": {
+        "bytes": 13532,
+        "sha256": "a3415b287fc5e92c9a8acaa8e633706ff08f4cda1ff36507afaef84818246e02"
+      },
+      "host/host-final.log": {
+        "bytes": 12025,
+        "sha256": "a9b603a11b3137a7c5e336a2ddfc303a943dcbafd5d5ae0b6d22e01f66e97b31"
+      },
+      "host/host-sequential.log": {
+        "bytes": 9620,
+        "sha256": "f1152b4144d5363c165e512c293bf5d545e45c819942c911a5d32e948a54775b"
+      },
+      "host/foundation.log": {
+        "bytes": 188,
+        "sha256": "35d9d71360899dc21cfe2da1aff571f5847280eff2904d185211583f700fd608"
+      },
+      "host/foundation-final.log": {
+        "bytes": 1341,
+        "sha256": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b"
+      },
+      "host/profile.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "host/profile-final.log": {
+        "bytes": 133,
+        "sha256": "76f586a6ba5ded90d9f8050a224d3668d8bb22c76ca7f4ed7b8ca3220fb948f3"
+      },
+      "host/migration.log": {
+        "bytes": 1515,
+        "sha256": "f3a2d32f343b2340dc3234460aa129f837fafd3b0022f8c474881168583ddc4b"
+      },
+      "host/preserved-witnesses.log": {
+        "bytes": 3111,
+        "sha256": "3a4a71f3a174a52a269286183a4a08f254a362e6c4804fb2a2ae27c7dc3abeb3"
+      },
+      "foundation/receipt.json": {
+        "bytes": 129117,
+        "sha256": "127026de554fdf5b223ca9d1d130fbb2b26ce25d2bda01f37b96cb27d73bc843"
+      },
+      "foundation/interrupted-receipt.json": {
+        "bytes": 54000,
+        "sha256": "11a708dd835b94e030b678a1be77ebd39617961932c231827682a7cc12e3b142"
+      },
+      "model/summary.json": {
+        "bytes": 6637,
+        "sha256": "e1fc2e01eaf8f1084a87ae5580bb834f775cfcb458041a763b897d22c5d89fce"
+      },
+      "model/interrupted-baseline.log": {
+        "bytes": 191,
+        "sha256": "b81c848ca201664ab1695f634a31e6c89267daca4f9270c08d180e35bc982b96"
+      },
+      "model/interrupted-baseline-receipt.json": {
+        "bytes": 123655,
+        "sha256": "51223dad3213fe06728c246a62cb5dc6111e985ac9398e0de37b0d7d06a36d7f"
+      },
+      "model/actual-profile-model.log": {
+        "bytes": 200198,
+        "sha256": "60143abe43ff41e82159b6b532b10f9e30ba648554a0994ff4e5142c4b4640e0"
+      },
+      "model/baseline.log": {
+        "bytes": 376,
+        "sha256": "1323003674342b2c227e9762a6f4974222f50387846a7dc4bcd15d10a950fce1"
+      },
+      "model/compile-exact-probe-model.log": {
+        "bytes": 110,
+        "sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+      },
+      "model/baseline/adapter-compile.log": {
+        "bytes": 110,
+        "sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+      },
+      "model/baseline/core-compile.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "model/baseline/held-journal-audit.log": {
+        "bytes": 337,
+        "sha256": "49c79ecdc4a270df371da481068654b6f7b0820648c6ea4d37133d5fa65d3fcd"
+      },
+      "model/baseline/held.log": {
+        "bytes": 292299,
+        "sha256": "1f23cd4a5a9e14c98f771b44f0b5cc991cd9d95cbd8770c5e0b5333735067e78"
+      },
+      "model/baseline/held.tsv": {
+        "bytes": 34990,
+        "sha256": "f5ffb172a8ed7b9bfb42a147266cd4fa65ea66c9826d1300d2240e78ae749aa8"
+      },
+      "model/baseline/held.tsv.journal": {
+        "bytes": 321668,
+        "sha256": "9a1e8d8f8e47268cafe7b5c570af857933aa07a7840693f272dd2131833e6e07"
+      },
+      "model/baseline/held.tsv.schedule.tsv": {
+        "bytes": 186783,
+        "sha256": "7ce06e92941ea6d155dcd2c22df9fe8598a3673cb6d4e66bc1e1ae48e6d72573"
+      },
+      "model/baseline/journal-audit-compile.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "model/baseline/receipt.json": {
+        "bytes": 161596,
+        "sha256": "829a4f5fdec79304223f8c49a1d5addbbbe051869a49d5438817e7deab130e0c"
+      },
+      "model/baseline/recovery.log": {
+        "bytes": 207976,
+        "sha256": "5d6924fc1246dc72cfc0a04d16f51c92bfd78f0c9b5dc4aabbec74009a41c291"
+      },
+      "model/baseline/recovery.tsv": {
+        "bytes": 15482,
+        "sha256": "36c00313054e8e45a5ea6e0bc69fccbb36693c30e6b788954219e9e21d82a576"
+      },
+      "model/baseline/recovery.tsv.journal": {
+        "bytes": 231158,
+        "sha256": "99ebfc5a44f145ec7db6ca0422c599737eb1399de8a3453ca76de45a611e3338"
+      },
+      "model/world/first.journal": {
+        "bytes": 214777,
+        "sha256": "6f3b3fd1185e21555a82347fffeb4e92058f33c031d0727945789d51012b5754"
+      },
+      "model/world/second.journal": {
+        "bytes": 231158,
+        "sha256": "89b4d396ed5fd4bc110808d4be69aabf7c0fa5280c0268ce85d32fdc4d595fab"
+      },
+      "model/world/board-recovery.checkpoint": {
+        "bytes": 14432,
+        "sha256": "f091349a2a328bfecdc8a62a9b26e9f78a6e2117ce9aa595a7c9b19fdd3f6f75"
+      },
+      "model/world/first-evidence/boarding-schedule.tsv": {
+        "bytes": 179,
+        "sha256": "41761ee286ae70843411bd3eb8150e1718c5a5a8aa1529463cf69b4324ba2e28"
+      },
+      "model/world/first-evidence/events-e8f99acf-7557-451e-9944-7372071a06a8.tsv": {
+        "bytes": 22697,
+        "sha256": "1528457a2a594cf29ccc94b7d1078409673d098c383d176ada51827c8077f930"
+      },
+      "model/world/first-evidence/recovery-checkpoint.properties": {
+        "bytes": 14432,
+        "sha256": "f091349a2a328bfecdc8a62a9b26e9f78a6e2117ce9aa595a7c9b19fdd3f6f75"
+      },
+      "model/world/sbt-k3-evidence/events-d9f04e35-2b34-4074-963e-060df0e3566e.tsv": {
+        "bytes": 3565,
+        "sha256": "19977cc7e7ea39fd3aaf244e414e003536f8300ba709266c1b4fb1bf992acfee"
+      }
+    },
+    "retention": "Detached evidence only; not Git. Prior native raw return remains the operator attachment."
+  },
+  "limits": [
+    "No new native execution after canonical landing. All 121 current production bytes match exact actual native return inputs. v14 runner/current-source gate is locally qualified, not a new actual Windows lifecycle observation.",
+    "No held native rerun on final adapter bytes; exact active model held and prior timer-only native held PASS kept distinct.",
+    "No M1.2 acceptance, general moving/unloaded recovery, strict Windows offline durability, two-player, multi-worker, boarding speed or egress correction.",
+    "Existing current source ledger handles reviewed changes to existing production Java members; membership/test changes require an explicit reviewed extension, not automatic acceptance. Historical exact candidate runners recover from their own prior carriers."
+  ]
+}

@@ -6,6 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'experiments/preserved/frozen-baseline'
 sys.path.insert(0,str(BASE))
 from restore import frozen, content
+from active_source_identity import expected as expected_current_sources
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def run(cmd,cwd,timeout=180):
@@ -44,15 +45,13 @@ def main():
         assert wanted=={p.relative_to(ROOT).as_posix() for p in paths if p.relative_to(ROOT).as_posix() not in additions},prefix
     assert set(src.rglob('*.java'))==set(prod+adapters)
     assert len(prod)==94 and len(test)==56 and len(adapters)==23 and len(resources)==4
-    assert all(sha(p)==by[p.relative_to(ROOT).as_posix()]['sha256'] for p in prod)
-    mapped={r['path']:r['active_sha256'] for r in json.loads((ROOT/'experiments/preserved/foundation-regression/activation-source-map.json').read_text())['members']}
-    for p in test: assert sha(p)==mapped[p.relative_to(ROOT).as_posix()],p
-    for p in adapters+resources:
-        rel=p.relative_to(ROOT).as_posix()
-        if rel not in additions: assert sha(p)==by['adapter/'+rel]['sha256']
+    mapped,identity=expected_current_sources(ROOT)
+    assert set(mapped)=={p.relative_to(ROOT).as_posix() for p in prod+test+adapters+resources},'Current source membership mismatch'
+    for p in prod+test+adapters+resources:
+        assert not p.is_symlink() and p.resolve().is_relative_to(ROOT) and sha(p)==mapped[p.relative_to(ROOT).as_posix()],p
     classes=out/'foundation-classes'; tc=out/'test-classes'; empty=out/'empty-classpath'; tmp=out/'tmp'
     for p in (classes,tc,empty,tmp): p.mkdir()
-    receipt={'boundary':'Active source Foundation JVM only; native adapter source membership only, native compile NOT_RUN','runtime':run(['java','-version'],out),'javac':run(['javac','-version'],out),'inputs':[{'path':p.relative_to(ROOT).as_posix(),'sha256':sha(p)} for p in prod+test+adapters+resources],'compile':[],'results':[]}
+    receipt={'boundary':'Active source Foundation JVM only; native adapter source membership only, native compile NOT_RUN','active_source_identity':identity,'runtime':run(['java','-version'],out),'javac':run(['javac','-version'],out),'inputs':[{'path':p.relative_to(ROOT).as_posix(),'sha256':sha(p)} for p in prod+test+adapters+resources],'compile':[],'results':[]}
     def save(): (out/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
     def compile(files,dest,cp):
         # javac supports argument files; use slash paths and quote each argument to stay under Windows command-line limits.

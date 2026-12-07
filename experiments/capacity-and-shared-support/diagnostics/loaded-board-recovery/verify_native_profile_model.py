@@ -14,7 +14,9 @@ def once(text,old,new):
     assert text.count(old)==1,old
     return text.replace(old,new,1)
 
-def main(out,return_correction=False):
+def main(out,return_correction=False,active=False):
+    assert not (active and return_correction), "Select active or experimental recipe, not both"
+    if active:return_correction=True
     assert __debug__ and out.resolve().is_relative_to((ROOT/'dist/test').resolve())
     assert not (ROOT/'dist').is_symlink() and not (ROOT/'dist/test').is_symlink()
     out=out.resolve();out.mkdir(parents=True,exist_ok=False)
@@ -26,7 +28,7 @@ def main(out,return_correction=False):
         logs.append({'name':label,'exit':code,'log_sha256':api.sha(path)})
         print(label,code,flush=True)
         if code: raise RuntimeError(label+' failed; '+str(path))
-    execute('baseline',[sys.executable,'-B',HERE/'run.py','--output',stage,'--return-correction' if return_correction else '--diagnostic'],ROOT,480)
+    execute('baseline',[sys.executable,'-B',HERE/'run.py','--output',stage,'--active' if active else '--return-correction' if return_correction else '--diagnostic'],ROOT,480)
     core=stage/'core';adapter=stage/'adapter';cp=os.pathsep.join(map(str,(core,adapter)))
     model=stage/'fixture/stubs';overlay=out/'model-shims';overlay.mkdir()
     # Existing frozen model lacked a native ability-sync method and a flat
@@ -72,15 +74,16 @@ def main(out,return_correction=False):
     mutate('missing door receipt',lambda x:x['selected_events'].remove(next(e for e in x['selected_events'] if e['seq']==result['verified_close'] and e['kind']=='cell.group.phase.v1')))
     baseline=json.loads((stage/'receipt.json').read_text())
     inputs={p.relative_to(ROOT).as_posix():api.sha(p) for p in [HERE/('return-candidate.json' if return_correction else 'diagnostic-candidate.json'),HERE/'run.py',HERE/'NativeBoardLifecycleModelAudit.java',Path(__file__),ROOT/'scripts/native_activation.py',ROOT/'scripts/native_scenarios/mobility_diagnostics.py',*sorted(src.glob('*.java'))]}
-    summary={'result':'PASS_LOCAL_PROFILE_MODEL_NOT_NATIVE','candidate':baseline['candidate_recipe'],
+    summary={'result':'PASS_LOCAL_PROFILE_MODEL_NOT_NATIVE','candidate':baseline['candidate_recipe'],'source_mode':baseline['source_mode'],
         'inputs':inputs,'baseline_runs':[{k:r[k] for k in ('name','exit','log_sha256')} for r in baseline['runs']],
         'profile_runs':logs,'model_shims':{p.name:api.sha(p) for p in (player,level,movement)},
         'independent_journal':result,'negative_host_oracle_controls':tests,
         'first_journal_sha256':api.sha(first),'second_journal_sha256':api.sha(second),'original_prefix_preserved':True,
-        'limits':['Model retains same MinecraftServer/ServerLevel and entity objects across actual journal stop/open; new modeled LocalPlayer. No native compile, actual vanilla world serialization, real player login or Windows execution.','Two model-only API compatibility shims and movement-loop extraction; unchanged canonical source; isolated successor candidate.','Host audit negative cases are mutated parsed event views, not actual modified raw journal runs.']}
+        'limits':['Model retains same MinecraftServer/ServerLevel and entity objects across actual journal stop/open; new modeled LocalPlayer. No native compile, actual vanilla world serialization, real player login or Windows execution.','Two model-only API compatibility shims and movement-loop extraction; actual source mode '+baseline['source_mode']+'.','Host audit negative cases are mutated parsed event views, not actual modified raw journal runs.']}
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     print('PROFILE_MODEL_AND_HOST_ORACLE_PASS',len(tests),'negative controls; native=NOT_RUN')
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True)
     ap.add_argument('--return-correction',action='store_true')
-    args=ap.parse_args(); main(args.output,args.return_correction)
+    ap.add_argument('--active',action='store_true')
+    args=ap.parse_args(); main(args.output,args.return_correction,args.active)

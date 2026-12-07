@@ -1,0 +1,33 @@
+{
+  "scope": "Major 006 isolated physical exchange-step calibration. BOARD and EXIT only; keep queue/return limits, original custody and ACK. No canonical change.",
+  "changes": {
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": {
+      "before_sha256": "ae13ba4cb5ed0beaa860b3a79402b09855b028750efb629b422bc8a29b11b922",
+      "after_sha256": "b8754f1af2d9c6172fd4cd0a5bf51e5c5aab4853db381410d28a4c863a472ff6",
+      "replacements": [
+        [
+          "    enum Kind { QUEUE, BOARD, EXIT, RETURN }",
+          "    enum Kind { QUEUE, BOARD, EXIT, RETURN }\n    // Candidate physical target: 0.28 blocks per eligible movement update.\n    // Actual elapsed speed also depends on ACK, owner availability and clearance.\n    static final double EXCHANGE_STEP=.28;\n    static double playerStep(Kind kind){return kind==Kind.BOARD||kind==Kind.EXIT?EXCHANGE_STEP:.125;}\n    private static double npcDoorStep(Kind kind){return kind==Kind.BOARD||kind==Kind.EXIT?EXCHANGE_STEP:.18;}"
+        ],
+        [
+          "        dx=Math.copySign(Math.min(.18,Math.abs(dx)),dx);dz=Math.copySign(Math.min(.18,Math.abs(dz)),dz);",
+          "        double limit=npcDoorStep(t.kind());\n        dx=Math.copySign(Math.min(limit,Math.abs(dx)),dx);dz=Math.copySign(Math.min(limit,Math.abs(dz)),dz);"
+        ],
+        [
+          "        double x=Math.copySign(Math.min(Math.abs(dx),.125),dx),z=Math.copySign(Math.min(Math.abs(dz),.125),dz);",
+          "        double limit=playerStep(target.kind());\n        double x=Math.copySign(Math.min(Math.abs(dx),limit),dx),z=Math.copySign(Math.min(Math.abs(dz),limit),dz);"
+        ]
+      ]
+    },
+    "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java": {
+      "before_sha256": "af44f5bbe71f4cf9aa3d081dcabf762e2d2521cad59a6be8a51aef3b7ff8ee04",
+      "after_sha256": "b37817e3ad5de2903d3eae87d854efdae9af0752e8f7d9a4f9f10206d467b324",
+      "replacements": [
+        [
+          "        owner();var s=session(t);if(s==null||!ready(t,false)||!current(t)||!finite(dx,0,dz)||Math.abs(dx)+Math.abs(dz)>.126||dx!=0&&dz!=0)return false;",
+          "        owner();var s=session(t);if(s==null||s.goal==null||!ready(t,false)||!current(t)||!finite(dx,0,dz)||dx!=0&&dz!=0)return false;\n        if(Math.abs(dx)+Math.abs(dz)>NativeLiftAccess.playerStep(s.goal.kind())+.001)return false;"
+        ]
+      ]
+    }
+  }
+}

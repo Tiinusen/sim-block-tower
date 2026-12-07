@@ -1,0 +1,418 @@
+{
+  "result": "PASS_LOCAL_PROFILE_NOT_NATIVE",
+  "prior_stage_reused": true,
+  "baseline_receipt_sha256": "e63a5df174b614f4922459965f53dc5aabe76222c7c0706b63f5f1934d394a2a",
+  "source_inputs_checked": 255,
+  "recipe": {
+    "id": "mobility-response",
+    "recipe": "experiments/capacity-and-shared-support/diagnostics/mobility-response/candidate.json",
+    "recipe_sha256": "b972c8de8afb1892ed9a4f4472bd38cae483943bc027b35cc2bde8306ee48a7a",
+    "scope": "DISPOSABLE_TEST_ONLY_NOT_ACTIVE_PRODUCT",
+    "changes": {
+      "src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java": {
+        "before_sha256": "38bff41350de2024f4bad24f83376c43f3e8b05971f6136470d75312dc3f22e2",
+        "after_sha256": "7016dd5959ef9ed096612d64cf938c2505240521baf7abe96ed050e2c51558aa"
+      },
+      "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": {
+        "before_sha256": "ae13ba4cb5ed0beaa860b3a79402b09855b028750efb629b422bc8a29b11b922",
+        "after_sha256": "f049b6ebca90819768e1d97fc79277c633b79ff097a06679f283c5a0bdeacc26"
+      },
+      "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java": {
+        "before_sha256": "af44f5bbe71f4cf9aa3d081dcabf762e2d2521cad59a6be8a51aef3b7ff8ee04",
+        "after_sha256": "af8df017e1fe2ad6356ee38c5975e09699a65cc08782773f40565ead3cd45a0e"
+      },
+      "src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java": {
+        "before_sha256": "c55e9daf276385f6ed9dc51c6ddebd1f6601227405816dba62ee2b683956d5ce",
+        "after_sha256": "ac921e902644f3452f8a2d01d5a28caee3a523fa13631594c98bdd1f9a29a859"
+      }
+    }
+  },
+  "runs": [
+    {
+      "stage": "candidate-compile",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "observer-compile",
+      "exit": 0,
+      "log_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+    },
+    {
+      "stage": "held",
+      "exit": 0,
+      "log_sha256": "789bdc29327a0c5cc61dfb6e5aa2a8be92f8267df54491aee834a7b1ac64928a"
+    },
+    {
+      "stage": "held-independent",
+      "exit": 0,
+      "log_sha256": "36ea22134bae07973efe8accf9b0c9f39cc9d5cf0c68a6ac4b5a40a4e257fdc7"
+    },
+    {
+      "stage": "full",
+      "exit": 0,
+      "log_sha256": "db9bcc92c9241af0e882c328fc71055689708139c617f7c3103f3e4eaf369bb2"
+    },
+    {
+      "stage": "partial",
+      "exit": 0,
+      "log_sha256": "32032d8cdcab27742d75571b75a3f3c1b490e7b1444262850ebd085a6f9558e0"
+    }
+  ],
+  "results": {
+    "held": {
+      "terminal": "PASS_M12_SHARED_CAPACITY_SCOPED",
+      "exits": 21,
+      "gate_samples": 120,
+      "gate_pending": 119,
+      "distinct_gate_poses": 1,
+      "player_cell": [
+        1042,
+        66,
+        1041
+      ],
+      "npc_mean_slot_distance": 6,
+      "npc_max_slot_distance": 11,
+      "journal": {
+        "sha256": "b39a8b3518743fe7af92d07f250e3b9ba4e2e7da147591b3526ff2233f08cdc8",
+        "sequence": 471,
+        "events": [
+          {
+            "seq": 1,
+            "kind": "save.bind.v1",
+            "fields": [
+              "df42ea9a-5555-4e48-846b-2dba3836c178"
+            ]
+          },
+          {
+            "seq": 2,
+            "kind": "save.world.open.v1",
+            "fields": [
+              "df42ea9a-5555-4e48-846b-2dba3836c178",
+              "fe909ecc-7fe5-4f7a-9875-bf7ac5377d2b"
+            ]
+          },
+          {
+            "seq": 471,
+            "kind": "save.world.seal.v1",
+            "fields": [
+              "df42ea9a-5555-4e48-846b-2dba3836c178",
+              "fe909ecc-7fe5-4f7a-9875-bf7ac5377d2b",
+              "471",
+              "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ]
+          }
+        ]
+      },
+      "independent_oracle": "PASS"
+    },
+    "full": {
+      "disposition": "ROUND_TRIP_COLLECTED",
+      "player_rides": 3,
+      "directions": [
+        "DOWN",
+        "UP"
+      ],
+      "original_npc_count": 6,
+      "observed_npc_exits": 12,
+      "scope": "Physical observation/journal agreement; not rendered speed, user satisfaction or product acceptance",
+      "journal_sha256": "3ac67d50d9083503234edfaa81bb79bf1b5b228e9dacac0751349ab6c18c6391",
+      "frames": 728
+    },
+    "partial": {
+      "disposition": "PARTIAL_COLLECTED",
+      "player_rides": 0,
+      "directions": [],
+      "original_npc_count": 6,
+      "observed_npc_exits": 0,
+      "scope": "Physical observation/journal agreement; not rendered speed, user satisfaction or product acceptance",
+      "journal_sha256": "03b997a68e580a47405b2a9266192c7c5b8c628c4d533b07af9ca2cffd9592a3",
+      "frames": 126
+    }
+  },
+  "negative_controls": [
+    {
+      "case": "wrong call order",
+      "rejected": "Player queue identity mismatch"
+    },
+    {
+      "case": "wrong physical entity",
+      "rejected": "Physical EXIT observation disagrees"
+    },
+    {
+      "case": "missing ride",
+      "rejected": "Unfinished, cancelled or unobserved player ride"
+    },
+    {
+      "case": "duplicated ride",
+      "rejected": "Unfinished, cancelled or unobserved player ride"
+    },
+    {
+      "case": "wrong committed revision",
+      "rejected": "EXIT transaction car revision differs"
+    },
+    {
+      "case": "false terminal class",
+      "rejected": "Terminal overstates observed player journeys"
+    }
+  ],
+  "observer_inputs": {
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationClient.java": "78ce244388364c201944757d0e9e3fe2baae703cbcdb02913fa259110cadb2ad",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationSignals.java": "6aaa6ffa3a4de5a9aef7e7cb311991fa2b8ca12bce96a1737cad732a759ef883",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java": "b594a519d842f4cb147d7edddc1bea2d691635a5f2d17b2fc70f9ffdb11f7a37",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java": "ea9875ca46924927aeccf51f65c8d1acc5c15370173723448a840b7fbe153996",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportDeadline.java": "02c4cb60ee3d694317986ded69c31ccd46195b021ef60f793b0622ea4d641d0e",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportInputStress.java": "e1f584a10f782f6266ccb12b68ce1377e429f3de511c6ab1dfce6bfea0bebf75",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportProbe.java": "750e329c2f2ec618961f71858a31495aac4bb163b24ff869168981b6479e4914",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportScenario.java": "eec130d4e657790f77a59b2fb5fad761d22ea495e2df7124d74e32c8d8991232"
+  },
+  "model_inputs": {
+    "ProfileMovementModel.java": "24a1c46eff7154243b7d56bae8c08fbe67cdb08017d47f12aee95a87ea524bf5",
+    "InteractiveMobilityModelAudit.java": "8a71b57608c24f7afe3fd2c416c9d2a0e04ce1727dc5f4afaa408d49da684ed9",
+    "run.py": "0676ce14786fa278f601f94aa9be2ce304cdce3be4056bc61c88ea59d51bbafb"
+  },
+  "limits": [
+    "Retained API doubles and prior compiled core/adapter stage; candidate and actual observer freshly compiled. Model-only manual input, initial ground seeding and skipped native chunk warmup. No native build, loader, real latency, visual speed or product acceptance."
+  ],
+  "host_tests": {
+    "final": 56,
+    "passed": 56,
+    "failed_before_final": 1,
+    "failure": "Old cleanup test supplies a mocked selection without id; new guard corrected to use existing .get contract; final all pass."
+  },
+  "earlier_failures": [
+    "Actual observer model initial compile lacked current observer helper sources and two API-double signatures; corrected locally.",
+    "Initial model harness omitted clock parameters and read uncommitted journal while simulating free input; corrected harness, not product authority.",
+    "First complete host run: one cleanup mock schema KeyError; guard corrected, final 56/56."
+  ],
+  "earlier_compact_geometries": {
+    "far_first": {
+      "journal_sequence": 475,
+      "capacity": 21,
+      "npc_mean_slot_distance": 7,
+      "npc_max_slot_distance": 12
+    },
+    "near_first": {
+      "journal_sequence": 464,
+      "capacity": 21
+    },
+    "reference_before_compaction": {
+      "npc_mean_slot_distance": 8.5,
+      "npc_max_slot_distance": 14,
+      "scope": "Manhattan terminal slot distances from NPC corridor entry (1041,1040), not travel time."
+    }
+  },
+  "raw_archive": {
+    "name": "SBT-interactive-mobility-model-evidence.zip",
+    "sha256": "531baf4bd78ed4c061814272b986f04a617faadd2f6e4763d91d91da22b3e1cc",
+    "bytes": 413275,
+    "members": [
+      {
+        "path": "earlier/compact-source/TransportProbe.java",
+        "bytes": 73250,
+        "sha256": "2c49a48ca909c22b013a966d1436ad904383e27e00738024137b08b037f5d8d1"
+      },
+      {
+        "path": "earlier/compact.log",
+        "bytes": 254477,
+        "sha256": "a118ccfbe6bd9dd8c0bb26213a0e3f6013523d8d3901d0e69f2ed01b2bce2ed7"
+      },
+      {
+        "path": "earlier/compact.tsv",
+        "bytes": 34999,
+        "sha256": "9bf51d22eebec665ca9c50cd1de0884c36c4cebc85a421bf5ab447d6ea984b64"
+      },
+      {
+        "path": "earlier/compact.tsv.journal",
+        "bytes": 317126,
+        "sha256": "f0022ef409f0e6d2ecf593ee6ed1fbbed735c1adfac47f8d0eb789ecd5c37912"
+      },
+      {
+        "path": "earlier/compact.tsv.schedule.tsv",
+        "bytes": 156329,
+        "sha256": "862de8b3c27845c335faf6e54f21e3861fea22991b7090e7edd1ff6935915f68"
+      },
+      {
+        "path": "earlier/final.log",
+        "bytes": 269813,
+        "sha256": "f0e23455f9954366cb5a7f36dd2385af785c272fd686529836dd06b789a85fd3"
+      },
+      {
+        "path": "earlier/held.log",
+        "bytes": 243862,
+        "sha256": "d01d7ad7c4ab1d21a464cc2f572b2d9e9ec85543ab4118ec4d4a507645f7d8dd"
+      },
+      {
+        "path": "earlier/near-source/TransportProbe.java",
+        "bytes": 73225,
+        "sha256": "f9a9b3beb881de6e1a28f7f5dffe843854124ec0b30ebdb6680f7ab587ed6633"
+      },
+      {
+        "path": "earlier/near.log",
+        "bytes": 254505,
+        "sha256": "a7fb2a953f8dc07912c4396e74bd470a9e5920929e191f2f8414530ed41a9fc6"
+      },
+      {
+        "path": "earlier/near.tsv",
+        "bytes": 35021,
+        "sha256": "25e07a3f9fdd0fe38a65f893f65d1d7a0aeb780281a0117bf2126608fe6fbcc2"
+      },
+      {
+        "path": "earlier/near.tsv.journal",
+        "bytes": 316167,
+        "sha256": "ea03383fc378055d89fb4107d0b034e72b64c4fda6b033e31ce161bd89744b4f"
+      },
+      {
+        "path": "earlier/near.tsv.schedule.tsv",
+        "bytes": 166168,
+        "sha256": "db02bfc1e1e92f7396f081511a2f26748089e4d9ed4b8ee6a3e5c3af1eeb145d"
+      },
+      {
+        "path": "earlier/partial.log",
+        "bytes": 26889,
+        "sha256": "722c96c8a7de743feb2a4293a326ab6a62052c3ba0eab52bacc116402c428e77"
+      },
+      {
+        "path": "earlier/world1.log",
+        "bytes": 20594,
+        "sha256": "548ea587c8aee7a547954c03c0d31318c72a5693ce894a48ff2e845c1f58bd4a"
+      },
+      {
+        "path": "earlier/world2.log",
+        "bytes": 270174,
+        "sha256": "ec50bb2238ea7e6bff11ef2953d221c4e31f03f4a38e74ebe894786ea89f36b3"
+      },
+      {
+        "path": "final-run.log",
+        "bytes": 162,
+        "sha256": "6ed47211f9aee967a823188b18880679e0b008b00ce09015e1dec49449bc9a4c"
+      },
+      {
+        "path": "final/candidate-compile.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "final/full.log",
+        "bytes": 269168,
+        "sha256": "db9bcc92c9241af0e882c328fc71055689708139c617f7c3103f3e4eaf369bb2"
+      },
+      {
+        "path": "final/full/events-0a6173e6-870d-41c0-8a71-91ca53fc003d.tsv",
+        "bytes": 38104,
+        "sha256": "acae6901350faf4e3e16c007a6dda6d581ab53b6b024336581d50d85439c9ff7"
+      },
+      {
+        "path": "final/full/foundation-v1.journal",
+        "bytes": 458044,
+        "sha256": "3ac67d50d9083503234edfaa81bb79bf1b5b228e9dacac0751349ab6c18c6391"
+      },
+      {
+        "path": "final/full/terminal.txt",
+        "bytes": 67,
+        "sha256": "a002fddef49fa2e89b3da1e65d8f1569ea3615149566ccf84c38de4c35f2717d"
+      },
+      {
+        "path": "final/generated/NativeCabinMotion.java",
+        "bytes": 18749,
+        "sha256": "7016dd5959ef9ed096612d64cf938c2505240521baf7abe96ed050e2c51558aa"
+      },
+      {
+        "path": "final/generated/NativeLiftAccess.java",
+        "bytes": 55715,
+        "sha256": "f049b6ebca90819768e1d97fc79277c633b79ff097a06679f283c5a0bdeacc26"
+      },
+      {
+        "path": "final/generated/NativePlayerCarrier.java",
+        "bytes": 10020,
+        "sha256": "af8df017e1fe2ad6356ee38c5975e09699a65cc08782773f40565ead3cd45a0e"
+      },
+      {
+        "path": "final/generated/PlayerCarrierClient.java",
+        "bytes": 6088,
+        "sha256": "ac921e902644f3452f8a2d01d5a28caee3a523fa13631594c98bdd1f9a29a859"
+      },
+      {
+        "path": "final/generated/ServerLevel.java",
+        "bytes": 8318,
+        "sha256": "6c62e1b16acfd1ccd01d9f67d43ec0dd0609dfd92b777e4fc323041b691082e1"
+      },
+      {
+        "path": "final/generated/ServerPlayer.java",
+        "bytes": 1068,
+        "sha256": "173c8fa93930f1d1c2c7e05ae86c88db5fc39bcdc9b98721bfbf904b928eb64c"
+      },
+      {
+        "path": "final/held-independent.log",
+        "bytes": 337,
+        "sha256": "36ea22134bae07973efe8accf9b0c9f39cc9d5cf0c68a6ac4b5a40a4e257fdc7"
+      },
+      {
+        "path": "final/held.log",
+        "bytes": 243891,
+        "sha256": "789bdc29327a0c5cc61dfb6e5aa2a8be92f8267df54491aee834a7b1ac64928a"
+      },
+      {
+        "path": "final/held/boarding-schedule.tsv",
+        "bytes": 166229,
+        "sha256": "7fcfbea1014f03be327dd0e6affcf3a513d4643c39c491eb963b43ce52da5529"
+      },
+      {
+        "path": "final/held/events-21d06736-e18c-4d18-b94c-19a616958040.tsv",
+        "bytes": 112105,
+        "sha256": "75e2ae20494068f20dad3059fcd66787624747a5d9f01be1431873ec997f53e7"
+      },
+      {
+        "path": "final/held/foundation-v1.journal",
+        "bytes": 322135,
+        "sha256": "b39a8b3518743fe7af92d07f250e3b9ba4e2e7da147591b3526ff2233f08cdc8"
+      },
+      {
+        "path": "final/held/terminal.txt",
+        "bytes": 69,
+        "sha256": "2e216a96a22f05792bf8df390e2afda5c99078339827542e807e63a4085df360"
+      },
+      {
+        "path": "final/observer-compile.log",
+        "bytes": 110,
+        "sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+      },
+      {
+        "path": "final/partial.log",
+        "bytes": 27746,
+        "sha256": "32032d8cdcab27742d75571b75a3f3c1b490e7b1444262850ebd085a6f9558e0"
+      },
+      {
+        "path": "final/partial/events-a9043fe3-8b3e-450a-97e6-a7ed89dd6c38.tsv",
+        "bytes": 29127,
+        "sha256": "d457123ac56c4a124e9b51e365ef2e510539be238c8494291c895739b36c2caf"
+      },
+      {
+        "path": "final/partial/foundation-v1.journal",
+        "bytes": 187650,
+        "sha256": "03b997a68e580a47405b2a9266192c7c5b8c628c4d533b07af9ca2cffd9592a3"
+      },
+      {
+        "path": "final/partial/terminal.txt",
+        "bytes": 64,
+        "sha256": "7bd697264e7664097b5c6318625f14d1aba15a6ef295d19ae5b80aabbd443b9a"
+      },
+      {
+        "path": "final/summary.json",
+        "bytes": 7334,
+        "sha256": "737c9bf18953afc29b42493328d1e766b1c40121abcdf6c008c0134173cd0bdc"
+      },
+      {
+        "path": "host-checks-final.log",
+        "bytes": 9952,
+        "sha256": "aac60cad3279c0588da68d3594ea12db9f1c4f9f20bd698e696887dadb409229"
+      },
+      {
+        "path": "host-checks.log",
+        "bytes": 10264,
+        "sha256": "5d4cf0a280b166c12b382027056ea40389c79061432cc2a2ed635c2417427e87"
+      }
+    ],
+    "scope": "Detached raw evidence; not required for reproduction and not committed."
+  }
+}

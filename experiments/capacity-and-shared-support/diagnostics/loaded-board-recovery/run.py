@@ -10,7 +10,14 @@ from check_fixture_pool import HERE as FIX, materialize, read, safe, sha
 def replace_once(text,old,new):
     assert text.count(old)==1,old
     return text.replace(old,new,1)
-def main(out,diagnostic=False,return_correction=False):
+def main(out,diagnostic=False,return_correction=False,active=False):
+    if active:
+        assert not diagnostic and not return_correction, "Select active or experimental recipe, not both"
+        return_correction=True
+        sys.path.insert(0,str(ROOT/"scripts"))
+        import active_source_identity as identity
+        current,revision=identity.verify_production(ROOT)
+        assert identity.exact_recovery_revision(revision), "Current BOARD witness requires the exact landed revision"
     out=out.resolve()
     assert out.is_relative_to((ROOT/'dist/test').resolve())
     assert not (ROOT/'dist').is_symlink() and not (ROOT/'dist/test').is_symlink()
@@ -27,10 +34,15 @@ def main(out,diagnostic=False,return_correction=False):
         else:
             src=safe(ROOT,row['retained_path'])
         raw=src.read_bytes()
-        assert sha(raw)==row['sha256'] and len(raw)==row['bytes'],src
         rel=src.relative_to(ROOT).as_posix()
-        before=sha(raw)
-        if rel in candidate:
+        before=row['sha256']
+        if active and row['role']=='deferred-main':
+            assert sha(raw)==current[rel],src
+            if rel in candidate:
+                spec=candidate[rel];assert before==spec['before_sha256'] and sha(raw)==spec['after_sha256'];applied.add(rel)
+            else:assert sha(raw)==before and len(raw)==row['bytes'],src
+        else:assert sha(raw)==before and len(raw)==row['bytes'],src
+        if not active and rel in candidate:
             spec=candidate[rel];assert before==spec['before_sha256']
             text=raw.decode()
             for old,new in spec['replacements']:text=replace_once(text,old,new)
@@ -72,7 +84,7 @@ def main(out,diagnostic=False,return_correction=False):
             (HERE/'ReturnQueueRegression.java.inc').read_text()+'\n            // Fresh BOARD can acknowledge genuinely deep bodies;')
     (f/'audits/LoadedBoardRecoveryAudit.java').write_text(audit_source)
     core=out/'core';ad=out/'adapter';core.mkdir();ad.mkdir()
-    receipt={'inputs':records,'candidate_recipe':sha(recipe.read_bytes()),'fixture_profile':'I0.18zk','original_audit':sha(original.encode()),'instrumented_audit':sha(modified.encode()),'observer':sha((HERE.parent/'boarding-schedule/BoardingScheduleObservation.java').read_bytes()),'runner':sha(Path(__file__).read_bytes()),'runs':[]}
+    receipt={'source_mode':'active-current' if active else 'isolated-recipe','inputs':records,'candidate_recipe':sha(recipe.read_bytes()),'fixture_profile':'I0.18zk','original_audit':sha(original.encode()),'instrumented_audit':sha(modified.encode()),'observer':sha((HERE.parent/'boarding-schedule/BoardingScheduleObservation.java').read_bytes()),'runner':sha(Path(__file__).read_bytes()),'runs':[]}
     def run(name,args,timeout):
         start=time.monotonic();log=out/(name+'.log')
         cmd=list(map(str,args));print('STAGE',name,flush=True)
@@ -107,4 +119,5 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True)
     ap.add_argument('--diagnostic',action='store_true')
     ap.add_argument('--return-correction',action='store_true')
-    args=ap.parse_args();raise SystemExit(main(args.output,args.diagnostic,args.return_correction))
+    ap.add_argument('--active',action='store_true')
+    args=ap.parse_args();raise SystemExit(main(args.output,args.diagnostic,args.return_correction,args.active))

@@ -656,23 +656,77 @@ raise SystemExit(9)
             m.verify_loaded_output(proj,jar,folder,a)
 
     def test_explicit_candidate_exact_source_plan_and_dual_stage(self):
-        baseline=a.source_members()
-        expected,overrides,identity=a.candidate_source_plan('boarding-opportunity',baseline)
-        self.assertEqual(len(expected),121)
-        self.assertEqual(set(overrides),set(identity['changes']))
-        self.assertEqual(len(overrides),4)
-        self.assertEqual({k for k in baseline if baseline[k]!=expected[k]},set(overrides))
-        e=a.Execution('test');e.source_overrides=overrides
-        e.receipt['source_candidate']=identity;e.receipt['inputs']=expected
-        first=self.p/'ordinary';second=self.p/'diagnostic'
-        for path in expected:
-            e.materialize_source(path,first/path)
-            e.materialize_source(path,second/path)
-            self.assertEqual(a.sha(first/path),expected[path])
-            self.assertEqual((first/path).read_bytes(),(second/path).read_bytes())
+        # The old candidate remains an exact historical experiment, not a
+        # candidate that can be silently applied to the newly landed bytes.
+        from unittest.mock import patch
+        import shutil
+        baseline=a.source_members(); original=a.ROOT
+        base=json.loads((original/a.current_source.BASE/'activation-source-map.json').read_text())['members']
+        historical={r['path']:r['active_sha256'] for r in base if r['path'].startswith('src/main/')}
+        historical.update({r['path']:r['sha256'] for r in json.loads((original/a.current_source.BASE/'activation-composition-map.json').read_text())['additions']})
+        historic=self.p/'historical';historic.mkdir()
+        frozen={r['member'].removeprefix('adapter/'):r for r in json.loads((original/'experiments/preserved/frozen-baseline/source-manifest.json').read_text())['records']}
+        for path,h in historical.items():
+            src=original/path
+            if baseline[path]!=h:src=original/frozen[path]['path']
+            dst=historic/path;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst)
+            self.assertEqual(a.sha(dst),h)
+        recipe,_=a.CANDIDATE_RECIPES['boarding-opportunity'];dst=historic/recipe;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(original/recipe,dst)
+        with patch.object(a,'ROOT',historic):
+            expected,overrides,identity=a.candidate_source_plan('boarding-opportunity',historical)
+            self.assertEqual(len(expected),121)
+            self.assertEqual(set(overrides),set(identity['changes']))
+            self.assertEqual(len(overrides),4)
+            self.assertEqual({k for k in historical if historical[k]!=expected[k]},set(overrides))
+            e=a.Execution('test');e.source_overrides=overrides
+            e.receipt['source_candidate']=identity;e.receipt['inputs']=expected
+            first=historic/'ordinary';second=historic/'diagnostic'
+            for path in expected:
+                e.materialize_source(path,first/path)
+                e.materialize_source(path,second/path)
+                self.assertEqual(a.sha(first/path),expected[path])
+                self.assertEqual((first/path).read_bytes(),(second/path).read_bytes())
+            with self.assertRaisesRegex(RuntimeError,'already exists'):
+                e.materialize_source(next(iter(expected)),first/next(iter(expected)))
         self.assertEqual(a.source_members(),baseline)
-        with self.assertRaisesRegex(RuntimeError,'already exists'):
-            e.materialize_source(next(iter(expected)),first/next(iter(expected)))
+        with self.assertRaisesRegex(RuntimeError,'Candidate baseline differs'):
+            a.candidate_source_plan('boarding-opportunity',baseline)
+
+    def test_current_source_dual_stage_and_drift_guards(self):
+        import shutil
+        current=a.current_source; baseline,identity=current.verify_production(a.ROOT)
+        self.assertTrue(current.exact_recovery_revision(identity))
+        e=a.Execution('test');e.receipt['inputs']=baseline
+        first=self.p/'ordinary';second=self.p/'diagnostic'
+        for path,h in baseline.items():
+            e.materialize_source(path,first/path);e.materialize_source(path,second/path)
+            self.assertEqual(a.sha(first/path),h)
+            self.assertEqual((first/path).read_bytes(),(second/path).read_bytes())
+        root=self.p/'identity';root.mkdir()
+        for name in [current.LEDGER,current.RECOVERY_RECIPE,*[current.BASE+n for n in current.BASE_HASHES]]:
+            dst=root/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(a.ROOT/name,dst)
+        shutil.copytree(a.ROOT/'src/main',root/'src/main')
+        self.assertEqual(current.verify_production(root)[0],baseline)
+        path=root/next(iter(json.loads((root/current.RECOVERY_RECIPE).read_text())['changes']));raw=path.read_bytes()
+        path.write_bytes(raw+b'\n')
+        with self.assertRaisesRegex(RuntimeError,'Production source hash mismatch'):current.verify_production(root)
+        path.write_bytes(raw)
+        extra=root/'src/main/extra.txt';extra.write_text('undeclared')
+        with self.assertRaisesRegex(RuntimeError,'Production membership mismatch'):current.verify_production(root)
+        extra.unlink()
+        recipe=root/current.RECOVERY_RECIPE;original=recipe.read_bytes();recipe.write_bytes(original+b'\n')
+        with self.assertRaisesRegex(RuntimeError,'Active revision recipe identity mismatch'):current.expected(root)
+        recipe.write_bytes(original)
+        ledger=root/current.LEDGER;original=ledger.read_bytes();data=json.loads(original)
+        data['revisions'].append(dict(data['revisions'][0]));ledger.write_text(json.dumps(data))
+        with self.assertRaisesRegex(RuntimeError,'Duplicate or invalid revision identity'):current.expected(root)
+        data=json.loads(original);data['revisions'][0]['id']='different';ledger.write_text(json.dumps(data))
+        self.assertFalse(current.exact_recovery_revision(current.expected(root)[1]))
+        ledger.write_bytes(original)
+        base=root/current.BASE/'activation-source-map.json';original=base.read_bytes();base.write_bytes(original+b'\n')
+        with self.assertRaisesRegex(RuntimeError,'Immutable activation map identity mismatch'):current.expected(root)
+        base.write_bytes(original)
+        self.assertEqual(current.verify_production(root)[0],baseline)
 
     def test_candidate_bad_recipe_or_baseline_rejected(self):
         from unittest.mock import patch
@@ -701,31 +755,41 @@ raise SystemExit(9)
             self.assertEqual(identity['id'],arm)
             self.assertEqual(module.plan_for(arm),(arm,))
 
-    def test_candidate_keybinding_selects_exact_recovery_scope_only(self):
+    def test_keybinding_restores_ordinary_selected_current_source(self):
         tasks=json.loads((a.ROOT/'.vscode/tasks.json').read_text())['tasks']
         test=next(t for t in tasks if t['label']=='Run selected test')
         manual=next(t for t in tasks if t['label']=='Build main mod')
-        self.assertEqual(test['args'],['-B','scripts/native_activation.py','--mode','test','--scenario','loaded-board-recovery','--candidate','loaded-board-recovery','--expect-runner',a.RUNNER_FORMAT])
+        self.assertEqual(test['args'],['-B','scripts/native_activation.py','--mode','test','--expect-runner',a.RUNNER_FORMAT])
         self.assertNotIn('--candidate',manual['args'])
         self.assertEqual(a.load_scenario()[1]['id'],'transport-integration')
 
     def test_recovery_candidate_source_and_scope(self):
         from unittest.mock import patch
-        baseline=a.source_members()
-        expected,overrides,identity=a.candidate_source_plan('loaded-board-recovery',baseline)
-        self.assertEqual(len(overrides),4)
-        self.assertEqual(set(overrides),set(identity['changes']))
-        self.assertTrue(identity['recipe'].endswith('/return-candidate.json'))
-        self.assertEqual({k for k in baseline if baseline[k]!=expected[k]},set(overrides))
+        baseline,active=a.current_source.verify_production(a.ROOT)
+        self.assertTrue(a.current_source.exact_recovery_revision(active))
+        spec=json.loads((a.ROOT/a.current_source.RECOVERY_RECIPE).read_text())['changes']
+        self.assertEqual(len(spec),4)
+        self.assertTrue(all(baseline[k]==v['after_sha256'] for k,v in spec.items()))
+        with self.assertRaisesRegex(RuntimeError,'Candidate baseline differs'):
+            a.candidate_source_plan('loaded-board-recovery',baseline)
         module,identity=a.load_scenario('loaded-board-recovery')
         self.assertEqual(module.plan_for('loaded-board-recovery'),('capacity-recovery-checkpoint','capacity-recovery-resume'))
         with patch.object(a,'clean_output') as clean:
             for mode,scenario in [('manual',None),('build',None),('test',None),('test','capacity-held'),('test','transport-integration')]:
                 with self.assertRaisesRegex(RuntimeError,'Candidate requires its exact explicit focused Test'):
                     a.execute_fresh(mode,scenario_id=scenario,candidate_id='loaded-board-recovery')
-            with self.assertRaisesRegex(RuntimeError,'Recovery profile requires exact isolated recovery candidate'):
-                a.execute_fresh('test',scenario_id='loaded-board-recovery')
+            with self.assertRaisesRegex(RuntimeError,'Candidate baseline differs'):
+                a.execute_fresh('test',scenario_id='loaded-board-recovery',candidate_id='loaded-board-recovery')
+            with patch.object(a.current_source,'exact_recovery_revision',return_value=False):
+                with self.assertRaisesRegex(RuntimeError,'Recovery profile requires exact qualified current revision'):
+                    a.execute_fresh('test',scenario_id='loaded-board-recovery')
             clean.assert_not_called()
+        # The qualified current profile reaches cleanup only after its gate;
+        # stop deliberately at that boundary, never start Minecraft here.
+        with patch.object(a,'clean_output',side_effect=RuntimeError('test stop before cleanup')) as clean:
+            with self.assertRaisesRegex(RuntimeError,'test stop before cleanup'):
+                a.execute_fresh('test',scenario_id='loaded-board-recovery')
+            clean.assert_called_once()
 
     def test_grounded_capacity_evidence_must_be_real_later_ready(self):
         from native_scenarios import mobility_diagnostics as m
@@ -759,5 +823,34 @@ raise SystemExit(9)
             bad=copy.deepcopy(row);bad['boarding'][key]=value
             with self.assertRaisesRegex(RuntimeError,'intervention not established'):
                 m.require_candidate_success(('capacity-held',),bad,a)
+
+    def test_interactive_explicit_recipe_and_unchanged_default(self):
+        from unittest.mock import patch
+        module,identity=a.load_scenario('mobility-playtest')
+        self.assertEqual(module.plan_for(identity['id']),('seed','capacity-held','mobility-playtest'))
+        baseline=a.source_members();expected,overrides,recipe=a.candidate_source_plan('mobility-response',baseline)
+        self.assertEqual(len(overrides),4);self.assertEqual(len(expected),len(baseline))
+        self.assertEqual(recipe['id'],'mobility-response')
+        with patch.object(a,'clean_output') as clean:
+            for scenario,candidate in [('mobility-playtest',None),('mobility-playtest','loaded-board-recovery'),('transport-integration','mobility-response'),(None,'mobility-response')]:
+                with self.assertRaises(RuntimeError):a.execute_fresh('test',scenario_id=scenario,candidate_id=candidate)
+            clean.assert_not_called()
+        task=next(t for t in json.loads((a.ROOT/'.vscode/tasks.json').read_text())['tasks'] if t['label']=='Mobility playtest (candidate)')
+        self.assertEqual(task['args'][-4:],['--scenario','mobility-playtest','--candidate','mobility-response'])
+        self.assertEqual(a.load_scenario()[1]['id'],'transport-integration')
+
+    def test_interactive_gate_blocks_third_boot_on_failed_capacity(self):
+        from native_scenarios import mobility_diagnostics as m
+        from unittest.mock import patch, Mock
+        import types
+        e=types.SimpleNamespace(save=Mock(),run=self.p,evidence=self.p)
+        client=self.p/'seed-client';seed=client/'saves/World';seed.mkdir(parents=True)
+        (seed/'level.dat').write_bytes(b'seed')
+        rows=[({'state':'COLLECTED','world':'World'},client,self.p),
+              ({'state':'COLLECTED','name':'capacity-held','question_disposition':'SCOPED_PROBE_FAIL_OR_TIMEOUT'},self.p,self.p)]
+        with patch.object(m,'run_boot',side_effect=rows) as boot,patch.object(m,'classify_arm'):
+            with self.assertRaisesRegex(RuntimeError,'Candidate capacity oracle did not pass'):
+                m.collect_arms(e,a,self.p,'wrapper',m.plan_for('mobility-playtest'),None)
+            self.assertEqual(boot.call_count,2)
 
 if __name__=='__main__': unittest.main(verbosity=2)

@@ -5,7 +5,7 @@ from pathlib import Path
 import csv, json, os, re, shutil, subprocess, uuid, zipfile
 
 SCENARIO_ID = 'mobility-diagnostics'
-SCENARIO_IDS = (SCENARIO_ID, 'transport-integration', 'scaffold-only', 'capacity-control', 'capacity-held', 'loaded-board-recovery')
+SCENARIO_IDS = (SCENARIO_ID, 'transport-integration', 'scaffold-only', 'capacity-control', 'capacity-held', 'loaded-board-recovery', 'mobility-playtest')
 PASS_STATE = 'DIAGNOSTIC_COLLECTION_PASS_NOT_PRODUCT_ACCEPTANCE'
 OBSERVER_ROOT = 'scripts/native-diagnostic'
 OBSERVER_FILES = ('TEST-CLIENT-OPTIONS.defaults.txt', 'build.gradle', 'checks/CapacityJournalAudit.java', 'checks/DirectoryPublicationProbe.java', 'settings.gradle', 'src/main/java/com/simblocktower/transportprobe/ActivationClient.java', 'src/main/java/com/simblocktower/transportprobe/ActivationSignals.java', 'src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java', 'src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java', 'src/main/java/com/simblocktower/transportprobe/TransportDeadline.java', 'src/main/java/com/simblocktower/transportprobe/TransportInputStress.java', 'src/main/java/com/simblocktower/transportprobe/TransportProbe.java', 'src/main/java/com/simblocktower/transportprobe/TransportScenario.java', 'src/main/resources/META-INF/neoforge.mods.toml')
@@ -17,11 +17,13 @@ ARM_LABELS = {'seed':'Clean world template (no gameplay test)',
               'transport':'Transport integration + scaffold retreat/climb',
               'scaffold':'Independent scaffold retreat/climb',
               'capacity-recovery-checkpoint':'Original mixed BOARD checkpoint (one fresh world)',
-              'capacity-recovery-resume':'Reopen the exact stopped save (no fixture setup)'}
+              'capacity-recovery-resume':'Reopen the exact stopped save (no fixture setup)',
+              'mobility-playtest':'Interactive two-floor mobility (6 NPCs; up to 6 minutes)'}
 def plan_for(scenario):
     if scenario == SCENARIO_ID: return ('seed', *ARMS)
     if scenario == 'transport-integration': return ('transport',)
     if scenario == 'scaffold-only': return ('scaffold',)
+    if scenario == 'mobility-playtest': return ('seed','capacity-held','mobility-playtest')
     if scenario == 'loaded-board-recovery': return ('capacity-recovery-checkpoint','capacity-recovery-resume')
     if scenario in ('capacity-control','capacity-held'): return (scenario,)
     raise RuntimeError('Unknown diagnostic plan: '+str(scenario))
@@ -159,13 +161,15 @@ def run_boot(e, api, project, gradle, arm, world=None, seed=None, recovery_sourc
     cmd=list(map(str,[gradle,'--no-daemon','--no-build-cache','--console=plain','--project-cache-dir',
         'dist/test/project-cache','-Porg.gradle.java.installations.fromEnv=JAVA_HOME',
         '-PsbtDiagnosticArm='+arm,f'-PsbtDiagnosticOrdinal={ordinal}',
-        f'-PsbtDiagnosticTotal={len(plan)}','--stacktrace','runClient']))
+        f'-PsbtDiagnosticTotal={len(plan)}',
+        '-PsbtDiagnosticCompact='+str('mobility-playtest' in plan).lower(),'--stacktrace','runClient']))
     row={'name':arm,'ordinal':ordinal,'total':len(plan),'command':cmd,'token':token,'world':world,'state':'RUNNING'}
     e.receipt['diagnostic_native_arms'].append(row); e.save()
     print(progress,flush=True)
     if world is None:
         print('Create ONE new Creative Superflat world. Leave Minecraft focused.',flush=True)
         if len(plan)>1: print('Later isolated world(s) load automatically; recovery uses the same stopped save.',flush=True)
+    if arm=='mobility-playtest': print('Wait for PLAYTEST in chat. Walk onto the iron call pad to request a ride; obsidian finish pad ends the session. No flying or building.',flush=True)
     print('Automatic exit after this boot. '+('Final boot; no further Minecraft start.' if ordinal==len(plan)
           else f'{len(plan)-ordinal} planned boot(s) remain.'),flush=True)
     try:
@@ -225,6 +229,65 @@ def grounded_capacity_witness(events, api):
             'setup_row':setup_i+1,'ready_row':ready_i+1,'actual_ground_ready':True}
 
 
+PLAYTEST_KINDS=('lift.ticket.queue.v1','lift.ticket.state.v1','lift.player.exit.v1',
+                'lift.player.cancel.v1','lift.ticket.exit.v1','lift.ticket.cancel.v1',
+                'lift.ticket.withdraw.v1','lift.car.step.v1')
+
+
+def audit_interactive(events,journal,terminal,api):
+    """Independent exact trace-to-checked-frame agreement, not a native physics oracle.
+    A zero-ride user exit is valid collection, never a successful round trip."""
+    api.require(terminal in ('PLAYTEST_ROUND_TRIP_COLLECTED','PLAYTEST_PARTIAL_COLLECTED'),
+                'Interactive run failed or timed out')
+    checked=api.raw_boundaries(journal,PLAYTEST_KINDS)
+    result=interactive_witness(events,checked['selected_events'],terminal,api)
+    result['journal_sha256']=checked['sha256'];result['frames']=checked['sequence']
+    return result
+
+
+def interactive_witness(events,raw,terminal,api):
+    def fields(text):return dict(x.split('=',1) for x in text.split('; ') if '=' in x)
+    def records(kind):return [(i,fields(v[3])) for i,v in enumerate(events) if v[2]==kind]
+    ready=records('PLAYTEST_READY');api.require(len(ready)==1,'Expected one interactive ready')
+    player=ready[0][1]['player'];uuid.UUID(player)
+    body_pairs=re.findall(r'([0-9a-f-]{36})=([0-9a-f-]{36})',ready[0][1]['bodies'])
+    bodies=dict(body_pairs);api.require(len(body_pairs)==len(bodies)==len(set(bodies.values()))==6 and player not in bodies and player not in bodies.values(),'Original six NPC identities missing')
+    calls=records('PLAYTEST_CALL');rides=records('PLAYTEST_RIDE');proofs=records('PLAYTEST_EXIT_PROOF')
+    queues=[e for e in raw if e['kind']=='lift.ticket.queue.v1' and e['fields'][0]==player]
+    exits=[e for e in raw if e['kind']=='lift.player.exit.v1' and e['fields'][0]==player]
+    api.require(len(calls)==len(rides)==len(queues)==len(exits) and not any(e['kind']=='lift.player.cancel.v1' and e['fields'][0]==player for e in raw),'Unfinished, cancelled or unobserved player ride')
+    lower='00005342-544d-3132-0000-00000000000a';upper='00005342-544d-3132-0000-00000000000b'
+    directions=set();orders=set();last=ready[0][0];prior_seq=0
+    for (ci,c),(ri,r),q,x in zip(calls,rides,queues,exits):
+        f=q['fields'];order=c['order'];revision=int(r['revision']);api.require(len(f)==10 and f[-1]=='PLAYER' and f[0]==c['player']==player and f[1:3]==[c['trip'],c['leg']] and f[4:7]==[c['from'],c['to'],order] and f[7]=='WAITING','Player queue identity mismatch')
+        api.require(order not in orders and r['order']==order and r['from']==c['from'] and r['to']==c['to'] and r['released']=='true' and {c['from'],c['to']}=={lower,upper} and last<ci<ri and prior_seq<q['seq']<x['seq'],'Player ride identity/order mismatch')
+        candidates=[(pi,p) for pi,p in proofs if p['order']==order and p['revision']==r['revision']]
+        api.require(len(candidates)==1,'Missing unique original revision physical EXIT observation')
+        pi,p=candidates[0];api.require(ci<pi<ri and p['person']==p['entity']==player and p['station']==c['to'] and p['player']=='true' and p['ground']=='true' and p['gravityFence']=='false' and p['cell']==r['cell'],'Physical EXIT observation disagrees')
+        landing=re.fullmatch(r'CellKey\[dimension=minecraft:overworld, x=1042, y=(-?\d+), z=1041\]',p['cell'])
+        api.require(landing is not None,'Player did not use registered near landing')
+        fy=int(landing.group(1));anchor=ready[0][1]['lower' if c['to']==lower else 'upper'];api.require(f'y={fy},' in anchor,'Wrong landing floor')
+        box=list(map(float,p['aabb'].split(',')));api.require(len(box)==6 and 1042<=box[0]<box[3]<=1043 and 1041<=box[2]<box[5]<=1042 and abs(box[1]-fy)<.05 and 1.0<box[4]-box[1]<=2.05,'Player body not inside near landing')
+        states=[v for v in raw if v['kind']=='lift.ticket.state.v1' and v['fields'][:7]==f[:7] and q['seq']<v['seq']<x['seq']]
+        api.require(any(v['fields'][7]=='OFFERED' for v in states) and bool(states) and states[-1]['fields'][7]=='RIDING','No original offered and riding ticket')
+        api.require(x['fields']==f[:3]+[f[5]],'Player durable EXIT identity mismatch')
+        steps=[v for v in raw if v['kind']=='lift.car.step.v1' and v['seq']==x['seq']]
+        api.require(len(steps)==1 and steps[0]['fields'][0]==states[-1]['fields'][8] and steps[0]['fields'][2]==f[5] and int(steps[0]['fields'][6])==revision+1,'EXIT transaction car revision differs')
+        orders.add(order);directions.add('UP' if c['from']==lower else 'DOWN');last=ri;prior_seq=x['seq']
+    # NPC observations are reported only for original entities and durable exits;
+    # early manual finish can legitimately leave NPCs travelling.
+    npc_exits=[]
+    for e in raw:
+        if e['kind']!='lift.ticket.exit.v1':continue
+        f=e['fields'];qs=[q for q in raw if q['kind']=='lift.ticket.queue.v1' and q['fields'][:3]==f[:3] and q['seq']<e['seq']]
+        api.require(len(qs)==1 and f[0] in bodies and qs[0]['fields'][5]==f[3],'Unexpected NPC exit identity')
+        ps=[p for _,p in proofs if p['order']==qs[0]['fields'][6] and p['person']==f[0] and p['station']==f[3] and p['entity']==bodies[f[0]] and p['player']=='false']
+        api.require(bool(ps),'Missing original NPC physical EXIT witness');npc_exits.append(f[0])
+    disposition='ROUND_TRIP_COLLECTED' if directions=={'UP','DOWN'} else 'PARTIAL_COLLECTED'
+    api.require(terminal=='PLAYTEST_'+disposition,'Terminal overstates observed player journeys')
+    return {'disposition':disposition,'player_rides':len(rides),'directions':sorted(directions),'original_npc_count':len(bodies),'observed_npc_exits':len(npc_exits),'scope':'Physical observation/journal agreement; not rendered speed, user satisfaction or product acceptance'}
+
+
 def classify_arm(row,folder,api):
     if row['state']!='COLLECTED': return
     try:
@@ -250,6 +313,9 @@ def classify_arm(row,folder,api):
         marker=list((folder/'native-marker').rglob('*.dat'))
         api.require(len(marker)==1 and api.marker_payload(marker[0].read_bytes()).count(';'.join(seal).encode('ascii'))==1,'Native marker does not bind journal seal')
         row['journal']=journal;row['marker_sha256']=api.sha(marker[0])
+        if row['name']=='mobility-playtest':
+            row['playtest']=audit_interactive(events,folder/'foundation-v1.journal',lines[1],api)
+            row['question_disposition']=row['playtest']['disposition'];return
         departures=[v[3] for v in events if v[2]=='DIAG_DEPARTURE_MANIFEST']
         row['departure_manifest']=departures
         row['failed_departure_physical_step']=[v[3] for v in events if v[2]=='DIAG_FAILED_DEPARTURE_FIRST_STEP']
@@ -482,8 +548,11 @@ def audit_recovery_pair(first, second, api):
             'verified_close':closed,'moving':moving['seq'],'verified_first_motion':motion,'final_seal':second['sequence']}
 
 def collect_recovery(e,api,project,gradle,plan):
+    candidate=e.receipt.get('source_candidate')
+    active=e.receipt.get('active_source_identity',{})
     api.require(tuple(plan)==('capacity-recovery-checkpoint','capacity-recovery-resume') and
-                e.receipt.get('source_candidate',{}).get('id')=='loaded-board-recovery','Wrong recovery candidate/plan')
+                ((candidate is not None and candidate.get('id')=='loaded-board-recovery') or
+                 (candidate is None and api.current_source.exact_recovery_revision(active))), 'Wrong recovery candidate/current revision/plan')
     row,client,folder=run_boot(e,api,project,gradle,plan[0])
     try:
         first=recovery_boundary(row,folder,api)
@@ -539,6 +608,8 @@ def collect_arms(e,api,project,gradle,plan,audit):
                         if row.get('question_disposition')=='SCOPED_PROBE_PASS' and code!=0:row['state']='FAILED_OR_INCOMPLETE';row['audit_error']='Independent capacity oracle disagrees'
                 except Exception as exc:row['state']='FAILED_OR_INCOMPLETE';row['audit_error']=str(exc)
                 e.save()
+        if plan[-1]=='mobility-playtest' and arm=='capacity-held':
+            require_candidate_success(('capacity-held',),row,api)
 
 
 def require_candidate_success(plan, result, api):
@@ -616,5 +687,9 @@ def run(e, api):
     e.save()
     api.require(all(r['state']=='COLLECTED' for r in e.receipt['diagnostic_native_arms']),'One or more native arms incomplete; inspect individual evidence')
     if e.receipt.get('source_candidate') is not None and plan[0]!='capacity-recovery-checkpoint':
-        require_candidate_success(plan,e.receipt['diagnostic_native_arms'][0],api)
+        if plan[-1]=='mobility-playtest':
+            api.require(tuple(r['name'] for r in e.receipt['diagnostic_native_arms'])==plan,'Incomplete interactive plan')
+            require_candidate_success(('capacity-held',),e.receipt['diagnostic_native_arms'][1],api)
+            api.require(e.receipt['diagnostic_native_arms'][-1].get('question_disposition') in ('ROUND_TRIP_COLLECTED','PARTIAL_COLLECTED'),'Interactive result not collected')
+        else: require_candidate_success(plan,e.receipt['diagnostic_native_arms'][0],api)
     return PASS_STATE

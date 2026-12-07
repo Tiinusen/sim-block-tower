@@ -378,7 +378,10 @@ public final class SimulationRoot implements AutoCloseable {
         journal.checkThread();
         if(driver==null||postOrdinal<0||postOrdinal<=lastRuntimePost||advanceBudget<1)throw new IllegalArgumentException("driver, fresh normal Post and positive budget required");
         lastRuntimePost=postOrdinal;
-        if(journal.healthy())cash.normalPost();
+        if(journal.healthy()){
+            lifts.normalBoardingPost(!lane.metrics().inFlight());
+            cash.normalPost();
+        }
         return driver.pump(observedDayTime,advanceBudget);
     }
     /** Export only before enableRuntime, to a new path. No active-file rotation. */

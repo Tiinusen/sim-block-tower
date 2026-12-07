@@ -17,6 +17,9 @@ public final class LiftStepper {
      * without advancing the Fleet action. Retry/refusal remains WAITING or BLOCKED. */
     @FunctionalInterface public interface MotionPort {
         Optional<Transition<Result>> planMoving(Action action);
+        /** Optional preparation of fresh body authority for an unarmed car.
+         * No car arming or phase advancement here; Fleet still owns REJOIN proof. */
+        default Optional<Transition<Result>> planRejoin(Action action){return Optional.empty();}
         default Optional<Transition<Result>> planDock(Action action){return Optional.empty();}
         default Optional<Transition<Result>> planDockLifecycle(Action action){return Optional.empty();}
     }
@@ -36,7 +39,7 @@ public final class LiftStepper {
     private static boolean hasStops(Service s,TripCoordinator.Trip t){return s.stations().stream().anyMatch(x->x.node().equals(t.current().from()))&&s.stations().stream().anyMatch(x->x.node().equals(t.current().to()));}
     public Transition<Result> planCar(UUID id,Ports ports){
         journal.requirePlanning();var c=fleet.car(id).orElseThrow();var a=fleet.action(id).orElseThrow();
-        if(!fleet.reconciledCar(c.id()))return fleet.planReconcile(a,ports.evidence());
+        if(!fleet.reconciledCar(c.id()))return ports.motion().planRejoin(a).orElseGet(()->fleet.planReconcile(a,ports.evidence()));
         return switch(c.phase()){
             case IDLE -> fleet.planDispatch(a,ports.access(),ports.evidence());
             case MOVING -> ports.motion().planMoving(a).orElseGet(()->fleet.planArrive(a,ports.evidence()));
@@ -50,7 +53,6 @@ public final class LiftStepper {
         };
     }
     private Transition<Result> boarding(Car c,Action a,Ports p){
-        long now=calendar.state().orElseThrow().cursor();
         var offered=fleet.manifest(c.id()).stream().filter(t->t.state()==TicketState.OFFERED).map(Ticket::person).toList();
         if(!offered.isEmpty()){
             // One durable offer window, parallel physical paths. Confirm all ready together;
@@ -58,14 +60,14 @@ public final class LiftStepper {
             var batch=fleet.planBoard(a,offered,p.access(),p.evidence());
             if(batch.value().outcome()==Outcome.PROGRESSED)return batch;
             if(offered.size()>1)for(var person:offered){var one=fleet.planBoard(a,List.of(person),p.access(),p.evidence());if(one.value().outcome()==Outcome.PROGRESSED)return one;}
-            if(now<c.due())return batch;
+            if(!fleet.boardingExpired(c))return batch;
             // A timeout cannot erase custody; only the existing safe-return proof may do so.
             var returned=fleet.planReturnOffers(a,offered,p.evidence());
             if(returned.value().outcome()==Outcome.PROGRESSED)return returned;
             if(offered.size()>1)for(var person:offered){var one=fleet.planReturnOffers(a,List.of(person),p.evidence());if(one.value().outcome()==Outcome.PROGRESSED)return one;}
             return returned;
         }
-        if(now>=c.due())return fleet.planClose(a);
+        if(fleet.boardingExpired(c))return fleet.planClose(a);
         var settled=fleet.planCloseIfSettled(a);if(settled.isPresent())return settled.get();
         var offer=fleet.planOffer(a,p.access(),p.evidence());return map(offer,"OFFERED");
     }

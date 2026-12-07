@@ -1,0 +1,15 @@
+{
+  "format": "sbt-active-source-revisions-v1",
+  "base": {
+    "activation-source-map.json": "df9b69daee41cbd83a66d188d5f897a463cb045ec16b3506b232e10b9fde3260",
+    "activation-composition-map.json": "b235f61d350141a98c5251d0c29fbf6d2caea595d240af7eb675dd3a41664c75"
+  },
+  "revisions": [
+    {
+      "id": "loaded-board-recovery",
+      "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+      "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+      "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+    }
+  ]
+}

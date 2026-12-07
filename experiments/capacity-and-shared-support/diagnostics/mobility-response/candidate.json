@@ -1,0 +1,117 @@
+{
+  "scope": "Disposable combined mobility response candidate, exact Major 006 active sources; not canonical or native-accepted.",
+  "changes": {
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": {
+      "before_sha256": "ae13ba4cb5ed0beaa860b3a79402b09855b028750efb629b422bc8a29b11b922",
+      "after_sha256": "f049b6ebca90819768e1d97fc79277c633b79ff097a06679f283c5a0bdeacc26",
+      "replacements": [
+        [
+          "    enum Kind { QUEUE, BOARD, EXIT, RETURN }",
+          "    enum Kind { QUEUE, BOARD, EXIT, RETURN }\n    // Candidate physical target: 0.28 blocks per eligible movement update.\n    // Actual elapsed speed also depends on ACK, owner availability and clearance.\n    static final double EXCHANGE_STEP=.28;\n    static double playerStep(Kind kind){return kind==Kind.BOARD||kind==Kind.EXIT?EXCHANGE_STEP:.125;}\n    private static double npcDoorStep(Kind kind){return kind==Kind.BOARD||kind==Kind.EXIT?EXCHANGE_STEP:.18;}"
+        ],
+        [
+          "        dx=Math.copySign(Math.min(.18,Math.abs(dx)),dx);dz=Math.copySign(Math.min(.18,Math.abs(dz)),dz);",
+          "        double limit=npcDoorStep(t.kind());\n        dx=Math.copySign(Math.min(limit,Math.abs(dx)),dx);dz=Math.copySign(Math.min(limit,Math.abs(dz)),dz);"
+        ],
+        [
+          "        double x=Math.copySign(Math.min(Math.abs(dx),.125),dx),z=Math.copySign(Math.min(Math.abs(dz),.125),dz);",
+          "        double limit=playerStep(target.kind());\n        double x=Math.copySign(Math.min(Math.abs(dx),limit),dx),z=Math.copySign(Math.min(Math.abs(dz),limit),dz);"
+        ],
+        [
+          "        if(t.kind()==Kind.BOARD)return interior.contains(foot)||doors.containsKey(foot)||straddling?null:CabinGeometry.doorApproach(layout,t.feet(),false);",
+          "        if(t.kind()==Kind.BOARD){\n            if(interior.contains(foot)||doors.containsKey(foot)||straddling)return null;\n            var entry=CabinGeometry.doorApproach(layout,t.feet(),false);\n            // A temporarily unavailable dock invalidates the disposable grant.\n            // Do not demand a backward waypoint on regrant for an original,\n            // still-offered body already past the approach center in its lane.\n            // This selects the existing guide only; its swept clearance, body\n            // identity, current open dock and support checks remain mandatory.\n            if(sharedSeats&&!t.player()&&pastBoardApproach(t,v,foot,entry))return null;\n            return entry;\n        }"
+        ],
+        [
+          "    boolean pathCell(Target t,CellKey cell){",
+          "    private boolean pastBoardApproach(Target t,Entity v,CellKey foot,CellKey entry){\n        if(foot.y()!=entry.y()||across(foot)!=across(entry)||!pathCell(t,foot)||!v.onGround())return false;\n        var b=v.getBoundingBox();double x=(b.minX+b.maxX)/2,z=(b.minZ+b.maxZ)/2;\n        boolean zAxis=layout.axis()==Axis.Z_POS||layout.axis()==Axis.Z_NEG;\n        if(zAxis?(b.minX<entry.x()||b.maxX>entry.x()+1.0):(b.minZ<entry.z()||b.maxZ>entry.z()+1.0))return false;\n        double inward=switch(layout.axis()){\n            case Z_POS -> entry.z()+.5-z; case Z_NEG -> z-entry.z()-.5;\n            case X_POS -> entry.x()+.5-x; case X_NEG -> x-entry.x()-.5;\n        };\n        return inward>=0&&inward<=2.5;\n    }\n    boolean pathCell(Target t,CellKey cell){"
+        ],
+        [
+          "            var k=available.stream().filter(slot->walkReady(slot)&&egressAvailable(slot,v,transiting)).findFirst().orElse(null);",
+          "            // A station may explicitly provide a player-side landing just beyond\n            // the registered door-clearance waypoint. It is an egress reservation,\n            // not a through tile or a new release criterion. Keep the existing\n            // far-first packing for all NPC terminal landings and older layouts.\n            var preferred=t.player()&&sharedSeats?available.stream().filter(slot->across(slot)==2)\n                .filter(slot->walkReady(slot)&&egressAvailable(slot,v,transiting))\n                .min(Comparator.comparingLong(slot->distance(slot,CabinGeometry.doorApproach(layout,slot,true)))).orElse(null):null;\n            var k=preferred!=null?preferred:available.stream().filter(slot->walkReady(slot)&&egressAvailable(slot,v,transiting)).findFirst().orElse(null);"
+        ],
+        [
+          "    private boolean exited(Car c,Ticket t){",
+          "    private static long distance(CellKey a,CellKey b){return Math.abs((long)a.x()-b.x())+Math.abs((long)a.y()-b.y())+Math.abs((long)a.z()-b.z());}\n    private boolean exited(Car c,Ticket t){"
+        ]
+      ]
+    },
+    "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java": {
+      "before_sha256": "af44f5bbe71f4cf9aa3d081dcabf762e2d2521cad59a6be8a51aef3b7ff8ee04",
+      "after_sha256": "af8df017e1fe2ad6356ee38c5975e09699a65cc08782773f40565ead3cd45a0e",
+      "replacements": [
+        [
+          "        owner();var s=session(t);if(s==null||!ready(t,false)||!current(t)||!finite(dx,0,dz)||Math.abs(dx)+Math.abs(dz)>.126||dx!=0&&dz!=0)return false;",
+          "        owner();var s=session(t);if(s==null||s.goal==null||!ready(t,false)||!current(t)||!finite(dx,0,dz)||dx!=0&&dz!=0)return false;\n        if(Math.abs(dx)+Math.abs(dz)>NativeLiftAccess.playerStep(s.goal.kind())+.001)return false;"
+        ],
+        [
+          "private void retry(Session s){if(runtime.posts()-s.sentAt>=RETRY_POSTS){s.sentAt=runtime.posts();send(s);}}",
+          "private void retry(Session s){if(runtime.posts()-s.sentAt>=RETRY_POSTS){s.sentAt=runtime.posts();System.out.println(\"SBT_PLAYER_RETRY session=\"+s.id+\" ticket=\"+s.ticket+\" seq=\"+s.pending.sequence()+\" post=\"+runtime.posts());send(s);}}"
+        ],
+        [
+          "        if(!f.session().equals(ack.session())||f.ticket()!=ack.ticket()||f.sequence()!=ack.sequence()||f.armed()!=ack.armed()||!atFrame(sender,f)||!near(f.x(),f.y(),f.z(),ack.x(),ack.y(),ack.z(),CLIENT_TOLERANCE))return false;\n        s.acknowledged=true;System.out.println(\"SBT_PLAYER_ACK player=\"+sender.getUUID()+\" session=\"+f.session()+\" ticket=\"+f.ticket()+\" seq=\"+f.sequence()+\" armed=\"+f.armed());return true;",
+          "        if(!f.session().equals(ack.session())||f.ticket()!=ack.ticket()||f.sequence()!=ack.sequence()||f.armed()!=ack.armed())return false;\n        boolean serverMatch=atFrame(sender,f),clientMatch=near(f.x(),f.y(),f.z(),ack.x(),ack.y(),ack.z(),CLIENT_TOLERANCE);\n        if(!serverMatch||!clientMatch){System.out.println(\"SBT_PLAYER_ACK_WAIT session=\"+f.session()+\" ticket=\"+f.ticket()+\" seq=\"+f.sequence()+\" serverMatch=\"+serverMatch+\" clientMatch=\"+clientMatch+\" post=\"+runtime.posts());return false;}\n        s.acknowledged=true;System.out.println(\"SBT_PLAYER_ACK player=\"+sender.getUUID()+\" session=\"+f.session()+\" ticket=\"+f.ticket()+\" seq=\"+f.sequence()+\" armed=\"+f.armed()+\" post=\"+runtime.posts());return true;"
+        ],
+        [
+          "s.sentAt=runtime.posts();System.out.println(\"SBT_PLAYER_RETRY",
+          "s.sentAt=runtime.posts();if(Boolean.getBoolean(\"sbt.diagnostic.cadence\"))System.out.println(\"SBT_PLAYER_RETRY"
+        ],
+        [
+          "if(!serverMatch||!clientMatch){System.out.println(\"SBT_PLAYER_ACK_WAIT",
+          "if(!serverMatch||!clientMatch){if(Boolean.getBoolean(\"sbt.diagnostic.cadence\"))System.out.println(\"SBT_PLAYER_ACK_WAIT"
+        ]
+      ]
+    },
+    "src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java": {
+      "before_sha256": "c55e9daf276385f6ed9dc51c6ddebd1f6601227405816dba62ee2b683956d5ce",
+      "replacements": [
+        [
+          "    private static boolean originalGravity;",
+          "    private static boolean originalGravity;\n    // Same exact armed frame, bounded retries after native block synchronization.\n    // No new server authority, prediction or teleport. The server still checks\n    // both actual poses and the original ACK identity before the next effect.\n    private static final int LOCAL_RETRY_TICKS=8;\n    private static final double ACK_TOLERANCE=.22;\n    private static NativePlayerCarrier.Frame latest,unresolved;\n    private static int retryTicks;"
+        ],
+        [
+          "session=null;ticket=0;sequence=0;body=null;if(connectionChanged)",
+          "session=null;ticket=0;sequence=0;body=null;latest=unresolved=null;retryTicks=0;if(connectionChanged)"
+        ],
+        [
+          "        sequence=f.sequence();p.setNoGravity(f.armed()||originalGravity);p.setDeltaMovement(0,0,0);\n        if(length>1e-8)p.move(MoverType.SELF,new Vec3(dx,dy,dz));\n        p.setDeltaMovement(0,0,0);var seen=p.getBoundingBox();\n        ClientPacketDistributor.sendToServer(new PlayerCarrierNetwork.Observed(new NativePlayerCarrier.Ack(session,ticket,sequence,p.isNoGravity(),(seen.minX+seen.maxX)/2,seen.minY,(seen.minZ+seen.maxZ)/2)));",
+          "        // An identical retransmission is permitted; a conflicting payload for\n        // the same identity is not a new authorized movement target.\n        if(latest!=null&&f.sequence()==sequence&&!latest.equals(f))return;\n        latest=f;sequence=f.sequence();unresolved=null;retryTicks=0;\n        if(!observeMove(p,f,dx,dy,dz)&&f.armed()){\n            unresolved=f;retryTicks=LOCAL_RETRY_TICKS;\n            System.out.println(\"SBT_CLIENT_CARRIER_PENDING session=\"+session+\" ticket=\"+ticket+\" seq=\"+sequence);\n        }\n    }\n    private static boolean observeMove(LocalPlayer p,NativePlayerCarrier.Frame f,double dx,double dy,double dz){\n        p.setNoGravity(f.armed()||originalGravity);p.setDeltaMovement(0,0,0);\n        if(dx*dx+dy*dy+dz*dz>1e-8)p.move(MoverType.SELF,new Vec3(dx,dy,dz));\n        p.setDeltaMovement(0,0,0);var seen=p.getBoundingBox();\n        double x=(seen.minX+seen.maxX)/2,y=seen.minY,z=(seen.minZ+seen.maxZ)/2;\n        ClientPacketDistributor.sendToServer(new PlayerCarrierNetwork.Observed(new NativePlayerCarrier.Ack(session,ticket,sequence,p.isNoGravity(),x,y,z)));\n        double a=f.x()-x,b=f.y()-y,c=f.z()-z;\n        return a*a+b*b+c*c<=ACK_TOLERANCE*ACK_TOLERANCE;"
+        ],
+        [
+          "    @SubscribeEvent public void tick(ClientTickEvent.Post event){var p=Minecraft.getInstance().player;if(connectionPlayer!=p){reset(true);connectionPlayer=p;}}",
+          "    @SubscribeEvent public void tick(ClientTickEvent.Post event){\n        var p=Minecraft.getInstance().player;if(connectionPlayer!=p){reset(true);connectionPlayer=p;return;}\n        var f=unresolved;if(f==null||p==null||p!=body||session==null||!f.equals(latest)||retryTicks<=0)return;\n        var b=p.getBoundingBox();double dx=f.x()-(b.minX+b.maxX)/2,dy=f.y()-b.minY,dz=f.z()-(b.minZ+b.maxZ)/2;\n        double length=dx*dx+dy*dy+dz*dz;\n        if(!Double.isFinite(length)||length>1.25*1.25){unresolved=null;retryTicks=0;return;}\n        retryTicks--;\n        // Retry only the unaccepted-by-position observation. Native movement\n        // remains collision-limited; a real obstruction still cannot ACK.\n        boolean observed=observeMove(p,f,dx,dy,dz);\n        if(observed||retryTicks==0){\n            System.out.println(\"SBT_CLIENT_CARRIER_RETRY session=\"+session+\" ticket=\"+ticket+\" seq=\"+sequence+\" ticks=\"+(LOCAL_RETRY_TICKS-retryTicks)+\" observed=\"+observed);\n            unresolved=null;\n        }\n    }"
+        ],
+        [
+          "        var b=p.getBoundingBox();double dx=f.x()-(b.minX+b.maxX)/2,dy=f.y()-b.minY,dz=f.z()-(b.minZ+b.maxZ)/2;\n        double length=dx*dx+dy*dy+dz*dz;if(!Double.isFinite(length)||length>1.25*1.25)return;\n        if(session==null){if(f.sequence()!=1||p.isNoGravity())return;session=f.session();ticket=f.ticket();body=p;originalGravity=p.isNoGravity();}\n        // An identical retransmission is permitted; a conflicting payload for\n        // the same identity is not a new authorized movement target.\n        if(latest!=null&&f.sequence()==sequence&&!latest.equals(f))return;\n        latest=f;sequence=f.sequence();unresolved=null;retryTicks=0;",
+          "        // Reject changed payload for one observed identity. A newer frame of\n        // this authenticated session supersedes local retry even when the\n        // newer displacement is presently outside the permitted sweep.\n        if(latest!=null&&f.sequence()==sequence&&!latest.equals(f))return;\n        if(session!=null&&f.sequence()>sequence){latest=f;sequence=f.sequence();unresolved=null;retryTicks=0;}\n        var b=p.getBoundingBox();double dx=f.x()-(b.minX+b.maxX)/2,dy=f.y()-b.minY,dz=f.z()-(b.minZ+b.maxZ)/2;\n        double length=dx*dx+dy*dy+dz*dz;if(!Double.isFinite(length)||length>1.25*1.25)return;\n        if(session==null){if(f.sequence()!=1||p.isNoGravity())return;session=f.session();ticket=f.ticket();body=p;originalGravity=p.isNoGravity();}\n        latest=f;sequence=f.sequence();unresolved=null;retryTicks=0;"
+        ],
+        [
+          "            System.out.println(\"SBT_CLIENT_CARRIER_PENDING",
+          "            if(Boolean.getBoolean(\"sbt.diagnostic.cadence\"))System.out.println(\"SBT_CLIENT_CARRIER_PENDING"
+        ],
+        [
+          "            System.out.println(\"SBT_CLIENT_CARRIER_RETRY",
+          "            if(Boolean.getBoolean(\"sbt.diagnostic.cadence\"))System.out.println(\"SBT_CLIENT_CARRIER_RETRY"
+        ]
+      ],
+      "after_sha256": "ac921e902644f3452f8a2d01d5a28caee3a523fa13631594c98bdd1f9a29a859"
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java": {
+      "before_sha256": "38bff41350de2024f4bad24f83376c43f3e8b05971f6136470d75312dc3f22e2",
+      "replacements": [
+        [
+          "    @Override public Optional<Transition<LiftFleet.Result>> planMoving(Action action){\n        owner();var cursor=cursor(action);\n        if(cursor==null)return waiting(\"CARRIER_ITINERARY_OR_AUTHORITY_WAIT\");\n        if(cursor.destination())return destinationObserved(action)?Optional.empty():waiting(\"CARRIER_DESTINATION_READBACK_WAIT\");\n        return movingTransition(cursor.original()!=null&&cursor.original().phase()==WorldMutationGateway.Phase.QUARANTINED?reopen(action,cursor.pose()):planStep(action,cursor.pose()));\n    }",
+          "    private String lastCadence=\"\";\n    @Override public Optional<Transition<LiftFleet.Result>> planMoving(Action action){\n        owner();long began=System.nanoTime();var cursor=cursor(action);\n        Optional<Transition<LiftFleet.Result>> result;\n        if(cursor==null)result=waiting(\"CARRIER_ITINERARY_OR_AUTHORITY_WAIT\");\n        else if(cursor.destination())result=destinationObserved(action)?Optional.empty():waiting(\"CARRIER_DESTINATION_READBACK_WAIT\");\n        else result=movingTransition(cursor.original()!=null&&cursor.original().phase()==WorldMutationGateway.Phase.QUARANTINED?reopen(action,cursor.pose()):planStep(action,cursor.pose()));\n        var reason=result.map(t->t.value().reason()).orElse(\"DESTINATION_PROVEN\");\n        var key=action.car()+\":\"+action.revision()+\":\"+(cursor==null?\"unknown\":cursor.pose()+\":\"+(cursor.original()==null?\"new\":cursor.original().phase()))+\":\"+reason;\n        if(!key.equals(lastCadence)){lastCadence=key;System.out.println(\"SBT_CARRIER_PLAN car=\"+action.car()+\" revision=\"+action.revision()+\" cursor=\"+(cursor==null?\"unknown\":cursor.pose())+\" original=\"+(cursor==null||cursor.original()==null?\"none\":cursor.original().phase())+\" reason=\"+reason+\" post=\"+runtime.posts()+\" nanos=\"+(System.nanoTime()-began));}\n        return result;\n    }"
+        ],
+        [
+          "owner();long began=System.nanoTime();var cursor=cursor(action);",
+          "owner();boolean diagnose=Boolean.getBoolean(\"sbt.diagnostic.cadence\");long began=diagnose?System.nanoTime():0;var cursor=cursor(action);"
+        ],
+        [
+          "        var reason=result.map(t->t.value().reason()).orElse(\"DESTINATION_PROVEN\");",
+          "        if(!diagnose)return result;\n        var reason=result.map(t->t.value().reason()).orElse(\"DESTINATION_PROVEN\");"
+        ]
+      ],
+      "after_sha256": "7016dd5959ef9ed096612d64cf938c2505240521baf7abe96ed050e2c51558aa"
+    }
+  }
+}
