@@ -23,6 +23,8 @@ public final class DiagnosticSession {
             case "seed" -> "Clean world template (no gameplay test)";
             case "capacity-control" -> "Mixed capacity control (no disk hold)";
             case "capacity-held" -> "Mixed capacity: deliberate journal hold";
+            case "capacity-recovery-checkpoint" -> "Mixed BOARD checkpoint";
+            case "capacity-recovery-resume" -> "Reopen original mixed BOARD";
             case "transport" -> "Transport integration + scaffold";
             case "scaffold" -> "Independent scaffold";
             default -> throw new IllegalStateException("Unknown diagnostic arm");

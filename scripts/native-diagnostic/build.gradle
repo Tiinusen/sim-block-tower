@@ -7,7 +7,7 @@ version = '1'
 layout.buildDirectory.set(layout.projectDirectory.dir('dist/test/build'))
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 def arm = providers.gradleProperty('sbtDiagnosticArm').getOrElse('seed')
-if (!(arm in ['seed','capacity-control','capacity-held','transport','scaffold'])) throw new GradleException('Unknown diagnostic arm')
+if (!(arm in ['seed','capacity-control','capacity-held','transport','scaffold','capacity-recovery-checkpoint','capacity-recovery-resume'])) throw new GradleException('Unknown diagnostic arm')
 neoForge {
     version = '26.3.0.103'
     mods { sbtk3probe { sourceSet sourceSets.main } }

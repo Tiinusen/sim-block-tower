@@ -1,0 +1,184 @@
+{
+  "scope": "Replacement runtime replay: original syntax discriminator, exact old Parent rejection, and actual new standalone Reduction preflight with verified historical Project Parent.",
+  "runtime": {
+    "core": "0.63.0",
+    "composition": "71904c20c25e64d2b33ea034357d3ccd4db61b39ce7d130c7dfe45ca655f10f6"
+  },
+  "original_receipt": "002-1-reduction-source-preflight.json",
+  "actual_common_author": {
+    "exit": 1,
+    "response": {
+      "schema": "tiinex.portable.cli.error.v1",
+      "error": "portable.cli.author.parent.schema-revision-unqualified:tiinex.reduction.v1: A declared immutable Parent Current Schema target does not match the qualified current registered Parent schema authority. Verify exact historical schema bytes through the designated read-only historical-schema workflow; do not infer equivalence from the schema ID or child contract.",
+      "command": "author"
+    }
+  },
+  "source_context_controls": [
+    {
+      "qualified": true,
+      "findings": [],
+      "sourceCount": 1,
+      "gitSources": [
+        {
+          "repository": "Tiinusen/sim-block-tower",
+          "commit": "26a273deea5a67fdd98c7ac30c276f88e58887d8",
+          "path": ".topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md",
+          "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md",
+          "label": "001-1-authority-and-liveness.decision.trace.md",
+          "workspace": "sim-block-tower",
+          "integrity": {
+            "method": "sha256-base64url-c14n-v2",
+            "value": "WRpzfH9Qs2Qvc23Jc3Gf5Ku6ACE6l1gw9O8ViTgp08A"
+          }
+        }
+      ],
+      "gitTargets": [
+        "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md"
+      ],
+      "boundary": "Syntax validation only: does not fetch or re-hash published or carrier-only material, decide retention, validate semantic Source ownership, or authorize deletion."
+    },
+    {
+      "qualified": false,
+      "findings": [
+        "line-6-workspace-mismatch"
+      ],
+      "sourceCount": 1,
+      "gitSources": [
+        {
+          "repository": "Tiinusen/sim-block-tower",
+          "commit": "26a273deea5a67fdd98c7ac30c276f88e58887d8",
+          "path": ".topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md",
+          "permalink": "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md",
+          "label": "001-1-authority-and-liveness.decision.trace.md",
+          "workspace": "wrong-workspace",
+          "integrity": {
+            "method": "sha256-base64url-c14n-v2",
+            "value": "WRpzfH9Qs2Qvc23Jc3Gf5Ku6ACE6l1gw9O8ViTgp08A"
+          }
+        }
+      ],
+      "gitTargets": [
+        "https://github.com/Tiinusen/sim-block-tower/blob/26a273deea5a67fdd98c7ac30c276f88e58887d8/.topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md"
+      ],
+      "boundary": "Syntax validation only: does not fetch or re-hash published or carrier-only material, decide retention, validate semantic Source ownership, or authorize deletion."
+    },
+    {
+      "qualified": false,
+      "findings": [
+        "line-6-unrecognized-source",
+        "line-7-orphan-integrity",
+        "no-qualified-locators"
+      ],
+      "sourceCount": 0,
+      "gitSources": [],
+      "gitTargets": [
+        "https://github.com/Tiinusen/sim-block-tower/blob/main/.topics/specification/architecture/001-1-authority-and-liveness.decision.trace.md"
+      ],
+      "boundary": "Syntax validation only: does not fetch or re-hash published or carrier-only material, decide retention, validate semantic Source ownership, or authorize deletion."
+    }
+  ],
+  "historical_evidence_schema_verification": {
+    "status": "byte-equivalent",
+    "source": {
+      "schemaId": "tiinex.evidence.v1",
+      "repository": "Tiinex/docs",
+      "commit": "9ef3c2caed38152b1948c93cb45c985786660d91",
+      "path": ".topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md",
+      "target": "https://github.com/Tiinex/docs/blob/9ef3c2caed38152b1948c93cb45c985786660d91/.topics/.schemas/core/evidence/tiinex.evidence.v1.schema.md"
+    },
+    "localCurrentMaterial": {
+      "sha256": "2309a1a175540c1ed54b505ec021461123991cfa7cf8d2f68e6ff2cdeaf983cb",
+      "bytes": 13525,
+      "gitBlobSha": "d73eca4ef294d2450faa2513c64e137bcf08e497"
+    },
+    "historicalMaterial": {
+      "sha256": "2309a1a175540c1ed54b505ec021461123991cfa7cf8d2f68e6ff2cdeaf983cb",
+      "bytes": 13525,
+      "gitBlobSha": "d73eca4ef294d2450faa2513c64e137bcf08e497"
+    },
+    "boundary": {
+      "readOnly": true,
+      "sourceMutation": false,
+      "remoteWrite": false,
+      "permitsParentAuthoring": false,
+      "permitsHistoricalSchemaMigration": false,
+      "localMaterialIsNotHistoricalProof": true
+    }
+  },
+  "limits": "Original owner grammar fix verified in actual author preflight under legitimate Project parent with exact historical schema proof. Exact old Reduction-parent replay remains blocked by distinct historical schema revision. No artifact written, no schema migration, no destructive eligibility or retirement.",
+  "standalone_reduction_preflight": {
+    "exit": 0,
+    "status": "qualified-preflight",
+    "artifact": {
+      "path": ".topics/reductions/002-published-source-probe.trace.md",
+      "schemaId": "tiinex.reduction.v1",
+      "written": false,
+      "predecessor": {
+        "present": false,
+        "disposition": "absent"
+      },
+      "parentPath": ".topics/001-sim-block-tower.project.trace.md",
+      "parentSource": "",
+      "parentReference": "",
+      "parentSchemaReferenceAuthority": {
+        "state": "qualified",
+        "kind": "exact-target",
+        "schemaId": "tiinex.project.v1",
+        "target": "https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/coordination/project/tiinex.project.v1.schema.md",
+        "exactRevisionState": "declared-exact-reference",
+        "provenance": {
+          "state": "qualified",
+          "target": "https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/coordination/project/tiinex.project.v1.schema.md",
+          "evidenceKind": "accepted-repository-read-byte-equivalence",
+          "materialIdentity": {
+            "schema": "tiinex.site.schema-material-identity.v1",
+            "state": "qualified",
+            "schemaId": "tiinex.project.v1",
+            "sha256": "486f113245b7469607d6242928dda8d33fe857db9d3c0113676c8fabeb6689c0",
+            "sourceBlobSha": "43df2ca331239bdd83e1e46f900a4f260bae928a",
+            "bytes": 9955,
+            "sourceRepository": "Tiinex/docs",
+            "sourceCommit": "302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6",
+            "sourcePath": ".topics/.schemas/coordination/project/tiinex.project.v1.schema.md"
+          }
+        },
+        "boundary": "Historical Parent schema-reference authority is projected only at the exact strength carried by the supplied Parent bytes."
+      },
+      "selfIntegrity": "verified",
+      "preflight": true
+    },
+    "historical_project_schema": {
+      "status": "byte-equivalent",
+      "source": {
+        "schemaId": "tiinex.project.v1",
+        "repository": "Tiinex/docs",
+        "commit": "302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6",
+        "path": ".topics/.schemas/coordination/project/tiinex.project.v1.schema.md",
+        "target": "https://github.com/Tiinex/docs/blob/302506f90537dc23d6f88ad0bd0bb9c97c6cf9f6/.topics/.schemas/coordination/project/tiinex.project.v1.schema.md"
+      },
+      "localCurrentMaterial": {
+        "sha256": "486f113245b7469607d6242928dda8d33fe857db9d3c0113676c8fabeb6689c0",
+        "bytes": 9955,
+        "gitBlobSha": "43df2ca331239bdd83e1e46f900a4f260bae928a"
+      },
+      "historicalMaterial": {
+        "sha256": "486f113245b7469607d6242928dda8d33fe857db9d3c0113676c8fabeb6689c0",
+        "bytes": 9955,
+        "gitBlobSha": "43df2ca331239bdd83e1e46f900a4f260bae928a"
+      },
+      "boundary": {
+        "readOnly": true,
+        "sourceMutation": false,
+        "remoteWrite": false,
+        "permitsParentAuthoring": false,
+        "permitsHistoricalSchemaMigration": false,
+        "localMaterialIsNotHistoricalProof": true
+      }
+    }
+  },
+  "old_reduction_parent_schema": {
+    "historical_git_blob": "b22d1a9d000682102445465cacd41873ae34e088",
+    "current_git_blob": "74715c448cc88b60596f2b489d09524b6853cc56",
+    "disposition": "Distinct schema bytes; no equivalence claim or rewrite."
+  }
+}

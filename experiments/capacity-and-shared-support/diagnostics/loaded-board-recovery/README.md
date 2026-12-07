@@ -39,3 +39,38 @@ objects and modeled login placement cannot establish those facts. The prior
 native held PASS covers the previous timer recipe only. No canonical landing,
 native recovery acceptance, general waiting-body or unloaded recovery, or
 Windows managed durability waiver is implied.
+
+## Selected native verification (005-1-1 successor)
+
+`Ctrl+V` selects `loaded-board-recovery` with its exact isolated four-file
+candidate recipe. Ctrl+B remains the ordinary canonical product. This is
+one focused recovery question, not the broad regression suite. Create one
+new Creative Superflat world on the first boot and leave the client focused.
+The first boot stages original 22 requests, reaches actual mixed BOARD with
+the leading player already riding and at least one outstanding offer, records
+original ticket/body/car identities, stops the runtime, then exits normally.
+Only if terminal trace, raw journal, original mixed custody, saved native
+marker and level data all qualify will the host move the stopped save into
+the fresh second client directory and quick-load it. No third boot or retry.
+The second boot uses persisted geometry and the reviewed station profiles,
+no new fixture commands, teleport, body or ticket creation. It requires a
+new unarmed session, actual loaded original bodies, fresh rejoin, conservative
+offer settlement, original verified close and first physical motion. The
+host audits both raw journal boundaries, original prefix and exact compiled
+native class identity; a missed checkpoint, timeout, failure or incomplete
+shutdown stops the sequence. Return `dist/test/SBT-ACTIVATION-LATEST.zip`
+also on failure.
+
+Local reproducer (JDK 21, API doubles, not native JDK25):
+```
+python -B experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/verify_native_profile_model.py --output dist/test/board-recovery-profile-reproduce
+```
+The exact new native probe compiled against the staged candidate and retained
+API doubles with two explicitly model-only compatibility shims; the model
+executes the real checkpoint and resume methods. Both original model oracles
+and the new profile/journal oracle pass, including six host negative controls.
+See `evidence/native-profile-model-summary.json` for actual compact outcomes
+and identities. No new native compilation, Minecraft run or actual native
+serialization/reconnect proof has yet occurred. The selected native batch
+itself is the next verification gate; do not land product code based on this
+model. Ordinary product source bytes and previous model witnesses are unchanged.

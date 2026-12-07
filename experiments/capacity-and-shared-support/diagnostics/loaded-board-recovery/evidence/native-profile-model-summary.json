@@ -1,0 +1,297 @@
+{
+  "result": "PASS_LOCAL_PROFILE_MODEL_NOT_NATIVE",
+  "candidate": "e3ec28d662ba66c35a91e9e55fce529873b77ef72ef0da3e6f367dbc776d3eac",
+  "inputs": {
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/candidate.json": "e3ec28d662ba66c35a91e9e55fce529873b77ef72ef0da3e6f367dbc776d3eac",
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/NativeBoardLifecycleModelAudit.java": "a487f33550472578760a08d649937bbd0bc2ee499668e7943109eb593429f156",
+    "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/verify_native_profile_model.py": "68e622711cdd7d92b3e1c334c872f6d5d12736a77245c8fbe2a202c4b5924246",
+    "scripts/native_activation.py": "9c18513d273b0dda3db987d31cb218b945d3e0846e256743e3bfb8d9cc5d1b31",
+    "scripts/native_scenarios/mobility_diagnostics.py": "c2054a57507ee084c8be232515fa6dc6fbc9c2baf152f01c36d0484f5629d4a6",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationClient.java": "78ce244388364c201944757d0e9e3fe2baae703cbcdb02913fa259110cadb2ad",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/ActivationSignals.java": "6aaa6ffa3a4de5a9aef7e7cb311991fa2b8ca12bce96a1737cad732a759ef883",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java": "b594a519d842f4cb147d7edddc1bea2d691635a5f2d17b2fc70f9ffdb11f7a37",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java": "2fcfa624635ec1cf70b03e96ba36c297df0bd41857c86874bbf928b4ddd43a3e",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportDeadline.java": "02c4cb60ee3d694317986ded69c31ccd46195b021ef60f793b0622ea4d641d0e",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportInputStress.java": "e1f584a10f782f6266ccb12b68ce1377e429f3de511c6ab1dfce6bfea0bebf75",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportProbe.java": "f900b7d81ca2e63636d413aa99d3c39262e54f978fb0b0c3ce049209d44c7ea2",
+    "scripts/native-diagnostic/src/main/java/com/simblocktower/transportprobe/TransportScenario.java": "efd9b1643be18731d5ccf0bb1934093764811145a3a5208ef82e01249f86de55"
+  },
+  "baseline_runs": [
+    {
+      "name": "core-compile",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "adapter-compile",
+      "exit": 0,
+      "log_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+    },
+    {
+      "name": "journal-audit-compile",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "held",
+      "exit": 0,
+      "log_sha256": "3862c46d6fe8ace76296aebab973d7fe31091d9396a27b24248820abb239f8e8"
+    },
+    {
+      "name": "held-journal-audit",
+      "exit": 0,
+      "log_sha256": "111daef6ac3c400a42fd83da7b06ddf03983d090b4ace622364d02a592d9dedb"
+    },
+    {
+      "name": "recovery",
+      "exit": 0,
+      "log_sha256": "c44c624323ed938717d7db56f34525f0de6f97dc87431e10248d85c44a936223"
+    }
+  ],
+  "profile_runs": [
+    {
+      "name": "baseline",
+      "exit": 0,
+      "log_sha256": "1323003674342b2c227e9762a6f4974222f50387846a7dc4bcd15d10a950fce1"
+    },
+    {
+      "name": "compile-exact-probe-model",
+      "exit": 0,
+      "log_sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171"
+    },
+    {
+      "name": "actual-profile-model",
+      "exit": 0,
+      "log_sha256": "087cfc3ba01fb3b4bbad81a91b105d4eca92e6a596bafd70f10603a342eaa317"
+    }
+  ],
+  "model_shims": {
+    "ServerPlayer.java": "173c8fa93930f1d1c2c7e05ae86c88db5fc39bcdc9b98721bfbf904b928eb64c",
+    "ServerLevel.java": "6c62e1b16acfd1ccd01d9f67d43ec0dd0609dfd92b777e4fc323041b691082e1",
+    "ProfileMovementModel.java": "24a1c46eff7154243b7d56bae8c08fbe67cdb08017d47f12aee95a87ea524bf5"
+  },
+  "independent_journal": {
+    "scope": "JVM model only; actual new probe methods, retained model world objects",
+    "checkpoint_seal": 214,
+    "reopen": 215,
+    "boot": 216,
+    "original_offers": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "original_riders": [
+      1
+    ],
+    "returned_orders": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "retained_orders": [
+      1
+    ],
+    "overflow_order": 22,
+    "last_settlement": 281,
+    "closing": 282,
+    "verified_close": 284,
+    "moving": 286,
+    "verified_first_motion": 288,
+    "final_seal": 289
+  },
+  "negative_host_oracle_controls": [
+    {
+      "case": "wrong save identity",
+      "outcome": "REJECTED",
+      "reason": "Not the original sealed save/new session"
+    },
+    {
+      "case": "reused save session",
+      "outcome": "REJECTED",
+      "reason": "Not the original sealed save/new session"
+    },
+    {
+      "case": "unsettled offer",
+      "outcome": "REJECTED",
+      "reason": "Original outstanding offers did not safely settle"
+    },
+    {
+      "case": "changed ticket identity",
+      "outcome": "REJECTED",
+      "reason": "Original ticket identity/custody changed"
+    },
+    {
+      "case": "premature close",
+      "outcome": "REJECTED",
+      "reason": "Departure before all original offers settled"
+    },
+    {
+      "case": "missing door receipt",
+      "outcome": "REJECTED",
+      "reason": "Missing unique verified physical receipt"
+    }
+  ],
+  "first_journal_sha256": "0faf9d489f4bfb4d50e8652e74b12ec6ef9aab86188cef309a4d3d20ffcb24f2",
+  "second_journal_sha256": "4070301c748c38ee03d996b45ec2cf56e4d7088b2bf45cad1653ff121602d0e9",
+  "original_prefix_preserved": true,
+  "limits": [
+    "Model retains same MinecraftServer/ServerLevel and entity objects across actual journal stop/open; new modeled LocalPlayer. No native compile, actual vanilla world serialization, real player login or Windows execution.",
+    "Two model-only API compatibility shims and movement-loop extraction; unchanged canonical and candidate bytes.",
+    "Host audit negative cases are mutated parsed event views, not actual modified raw journal runs."
+  ],
+  "raw_archive": {
+    "name": "SBT-loaded-BOARD-profile-model-evidence.zip",
+    "sha256": "14c3db78ebf60dde808d724112520ecddb7b3649b9e093a6cfb3274a777d5fb8",
+    "bytes": 77617,
+    "members": {
+      "first.journal": {
+        "sha256": "0faf9d489f4bfb4d50e8652e74b12ec6ef9aab86188cef309a4d3d20ffcb24f2",
+        "bytes": 214777
+      },
+      "second.journal": {
+        "sha256": "4070301c748c38ee03d996b45ec2cf56e4d7088b2bf45cad1653ff121602d0e9",
+        "bytes": 232008
+      },
+      "profile.log.txt": {
+        "sha256": "087cfc3ba01fb3b4bbad81a91b105d4eca92e6a596bafd70f10603a342eaa317",
+        "bytes": 203406
+      },
+      "compile.log.txt": {
+        "sha256": "66bcca1c459c184393ca1ea31a078957c7f00ee39c306aba62c0f924af7bc171",
+        "bytes": 110
+      },
+      "baseline-summary.json": {
+        "sha256": "1ecfc3787236cabae231f9986de69581832080c95e8a05ed1747f08757bdb8de",
+        "bytes": 164206
+      },
+      "first/events.tsv": {
+        "sha256": "cd13d4f2b899ed02ce07bc82c68d618407e7c1c054929f47db875c377409c787",
+        "bytes": 22704
+      },
+      "second/events.tsv": {
+        "sha256": "95651fc66bf8503bc2294747b42496435f9a50afe5cb1ce22782377af0ea7c87",
+        "bytes": 1785
+      },
+      "checkpoint.properties": {
+        "sha256": "43552c5fe94fdd11e27a1b7fa2dfc3f0026a73bd31eb9c5cc0b0639a49bdfe3d",
+        "bytes": 14432
+      }
+    },
+    "retention": "Detached operator evidence reserve; not Git. Ordinary model reproduction from tracked input needs no archive. Archive retrieval requires retaining the delivered ZIP."
+  },
+  "initial_test_deviations": [
+    {
+      "case": "Exact new probe compile with frozen model stubs",
+      "result": "FAILED_MODEL_API_SURFACE",
+      "reason": "Existing native ServerPlayer.onUpdateAbilities() absent from old stub; added a model-only no-op shim. No native source changed to hide the failure."
+    },
+    {
+      "case": "Initial actual profile model",
+      "result": "PASS",
+      "independent_journal": {
+        "scope": "normal native loaded stationary mixed BOARD only",
+        "checkpoint_seal": 214,
+        "reopen": 215,
+        "boot": 216,
+        "original_offers": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "original_riders": [
+          1
+        ],
+        "returned_orders": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "retained_orders": [
+          1
+        ],
+        "overflow_order": 22,
+        "last_settlement": 281,
+        "closing": 282,
+        "verified_close": 284,
+        "moving": 286,
+        "verified_first_motion": 288,
+        "final_seal": 289
+      },
+      "native": "NOT_RUN",
+      "note": "Repeated once via final executable reproducer; only final raw witness retained, not duplicate output."
+    }
+  ],
+  "bootstrap": {
+    "core": "0.63.0",
+    "composition": "71904c20c25e64d2b33ea034357d3ccd4db61b39ce7d130c7dfe45ca655f10f6",
+    "carrier": "sim-block-tower-005-1-1.handoff-package.zip"
+  }
+}

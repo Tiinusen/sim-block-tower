@@ -337,9 +337,12 @@ def source_members():
 # required before this delta is considered. No caller-supplied path or digest.
 CANDIDATE_RECIPES = {
     'boarding-opportunity': ('experiments/capacity-and-shared-support/diagnostics/boarding-opportunity/candidate.json',
-                             'e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c')
+                             'e63c20037fb1d8db747f406aa311db171c96aacfcef7b12a232d0990131e238c'),
+    'loaded-board-recovery': ('experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/candidate.json',
+                              'e3ec28d662ba66c35a91e9e55fce529873b77ef72ef0da3e6f367dbc776d3eac')
 }
-CANDIDATE_SCENARIOS = frozenset(('capacity-control','capacity-held'))
+CANDIDATE_SCENARIOS = {'boarding-opportunity': frozenset(('capacity-control','capacity-held')),
+                       'loaded-board-recovery': frozenset(('loaded-board-recovery',))}
 
 
 def candidate_source_plan(candidate, baseline):
@@ -351,8 +354,9 @@ def candidate_source_plan(candidate, baseline):
     require(hashlib.sha256(raw).hexdigest()==digest,'Candidate recipe identity mismatch')
     spec=json.loads(raw)
     changes=spec['changes']
-    require(spec['scope']=='disposable experimental candidate; not active production'
-            and len(changes)==4,'Unexpected candidate scope')
+    scopes={'boarding-opportunity':'disposable experimental candidate; not active production',
+            'loaded-board-recovery':'Experimental loaded stationary BOARD rejoin layered over exact native-held boarding-opportunity candidate; no canonical changes.'}
+    require(spec['scope']==scopes[candidate] and len(changes)==4,'Unexpected candidate scope')
     expected=dict(baseline); overrides={}; delta={}
     for path,change in sorted(changes.items()):
         require(path in baseline and path.startswith('src/main/java/') and path.endswith('.java'),
@@ -487,7 +491,8 @@ SCENARIO_REGISTRY = {'lifecycle-smoke': 'native_scenarios.lifecycle_smoke',
                      'transport-integration': 'native_scenarios.mobility_diagnostics',
                      'scaffold-only': 'native_scenarios.mobility_diagnostics',
                      'capacity-control': 'native_scenarios.mobility_diagnostics',
-                     'capacity-held': 'native_scenarios.mobility_diagnostics'}
+                     'capacity-held': 'native_scenarios.mobility_diagnostics',
+                     'loaded-board-recovery': 'native_scenarios.mobility_diagnostics'}
 MANUAL_ROOT = 'scripts/native-manual'
 MANUAL_FILES = ('build.gradle', 'settings.gradle', 'CLIENT-OPTIONS.defaults.txt')
 
@@ -743,7 +748,7 @@ class Execution:
         baseline=source_members()
         self.receipt['inputs']=baseline
         if self.candidate_id is not None:
-            require(self.mode=='test' and self.scenario_identity['id'] in CANDIDATE_SCENARIOS,
+            require(self.mode=='test' and self.scenario_identity['id'] in CANDIDATE_SCENARIOS[self.candidate_id],
                     'Candidate requires explicit focused capacity Test')
             expected,self.source_overrides,identity=candidate_source_plan(self.candidate_id,baseline)
             self.receipt['inputs']=expected
@@ -1142,10 +1147,13 @@ def execute_fresh(mode,preflight_only=False,scenario_id=None,candidate_id=None):
         selected=load_scenario(scenario_id) if mode=='test' else None
         require(mode=='test' or scenario_id is None,'Scenario selection only valid for Test')
         if candidate_id is not None:
-            require(mode=='test' and scenario_id in CANDIDATE_SCENARIOS and selected is not None,
-                    'Candidate requires explicit focused capacity Test')
+            require(mode=='test' and scenario_id in CANDIDATE_SCENARIOS[candidate_id] and selected is not None,
+                    'Candidate requires its exact explicit focused Test')
+
             # Reject bad selection and recipe before removing old output.
             candidate_source_plan(candidate_id,source_members())
+        require(scenario_id!='loaded-board-recovery' or candidate_id=='loaded-board-recovery',
+                'Recovery profile requires exact isolated recovery candidate')
         clean_output()
         e=Execution(mode); status=1
         e.candidate_id=candidate_id
@@ -1186,7 +1194,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--mode',choices=('build','test','manual'),default='build',help='Strict verification, selected native Test, or ordinary manual client')
     p.add_argument('--scenario',help='Override configured native scenario for this Test only')
-    p.add_argument('--candidate',choices=tuple(CANDIDATE_RECIPES),help='Explicit disposable source delta (focused capacity Test only)')
+    p.add_argument('--candidate',choices=tuple(CANDIDATE_RECIPES),help='Explicit disposable source delta (matching focused Test only)')
     p.add_argument('--preflight-only',action='store_true',help='Diagnostic local toolchain/input check; never build or download')
     p.add_argument('--expect-runner',help='Reject mismatched VS Code task/runner versions before cleanup')
     a=p.parse_args()

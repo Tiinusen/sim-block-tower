@@ -57,6 +57,17 @@ public final class TransportProbe {
     private final boolean transportScenario=scenario==TransportScenario.TRANSPORT;
     private final boolean capacityScenario=scenario==TransportScenario.CAPACITY;
     private CapacityScenario capacity;
+    private final String RECOVERY_ARM=System.getProperty("sbt.diagnostic.arm","");
+    private final boolean RECOVERY_CHECKPOINT=RECOVERY_ARM.equals("capacity-recovery-checkpoint");
+    private final boolean RECOVERY_RESUME=RECOVERY_ARM.equals("capacity-recovery-resume");
+    private static final Path RECOVERY_INPUT=Path.of("board-recovery.checkpoint");
+    private Properties recovery;
+    private boolean recoveryComposed,recoveryArmed;
+    private long recoveryWrites;
+    private Car recoveryCar;
+    private List<Ticket> recoveryManifest=List.of();
+    private final Map<UUID,Body> recoveryBodies=new LinkedHashMap<>();
+    private Ticket recoveryOverflow;
     private record ExitObservation(long ticket,long revision,CellKey cell,String body){}
     private ExitObservation playerExit;
     private long playerOrder;
@@ -131,7 +142,13 @@ public final class TransportProbe {
         try{
             session=UUID.fromString(Files.readString(SESSION).trim()).toString();Files.writeString(CLAIM,session,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);
             var path=s.getWorldPath(LevelResource.ROOT).toRealPath();var saves=Path.of("saves").toRealPath();var dir=Path.of("sbt-k3-evidence");Files.createDirectories(dir);trace=dir.resolve("events-"+session+".tsv");log("SAVE",path.toString());heartbeat();
-            require(saves.equals(path.getParent())&&!Files.exists(path.resolve("simblocktower")),"new isolated disposable world required");
+            require(saves.equals(path.getParent()),"isolated disposable world required");
+            require(Files.exists(path.resolve("simblocktower"))==RECOVERY_RESUME,"wrong fresh/reopen save state");
+            if(RECOVERY_RESUME){
+                require(ActivationSignals.request().phase()==2&&Files.isRegularFile(RECOVERY_INPUT),"missing recovery continuation");
+                recovery=new Properties();try(var in=Files.newInputStream(RECOVERY_INPUT)){recovery.load(in);}
+            }else require(!Files.exists(RECOVERY_INPUT),"unexpected recovery continuation");
+            recoveryComposed=recoveryArmed=false;recoveryBodies.clear();
             require(s.overworld().getChunkSource().getGenerator().getClass().getSimpleName().toLowerCase(Locale.ROOT).contains("flat"),"Creative Superflat required");
             level=s.overworld();rt=ServerFoundationRuntime.openBound(s,this::permitsTransportMutation,real->real);
             var rules=s.getGameRules();var spawn=net.minecraft.world.level.gamerules.GameRules.SPAWN_MOBS;rules.set(spawn,false,s);require(!rules.get(spawn),"spawn rule");
@@ -139,7 +156,7 @@ public final class TransportProbe {
         }catch(Exception ex){startupError=ex.toString();ex.printStackTrace(System.err);}
     }
     @SubscribeEvent public void stop(ServerStoppingEvent e){if(server!=e.getServer())return;
-        try{try{BoardingNativeObservation.finish();}catch(Exception diagnosticFailure){log("DIAG_OBSERVATION_FAILED",diagnosticFailure.toString());diagnosticFailure.printStackTrace(System.err);}if(lift!=null)lift.close();if(rt!=null){rt.stop();log("STOP","journal drained");}}
+        try{try{if(rt!=null&&!RECOVERY_RESUME)BoardingNativeObservation.finish();}catch(Exception diagnosticFailure){log("DIAG_OBSERVATION_FAILED",diagnosticFailure.toString());diagnosticFailure.printStackTrace(System.err);}if(lift!=null)lift.close();if(rt!=null){rt.stop();log("STOP","journal drained");}}
         catch(Exception ex){log("STOP_FAILED",ex.toString());ex.printStackTrace(System.err);}finally{rt=null;server=null;}
     }
     @SubscribeEvent public void load(ChunkEvent.Load e){signal(e,true);}
@@ -151,6 +168,7 @@ public final class TransportProbe {
             var ps=server.getPlayerList().getPlayers();if(ps.isEmpty()){if(++joinWait>2400||System.nanoTime()-startAt>120*TransportDeadline.SECOND)finish("INCOMPLETE_TIMEOUT","no player");return;}
             if(player==null){player=ps.getFirst();startAt=System.nanoTime();}if(startupError!=null){finish("FAIL_START",startupError);return;}
             require(ps.size()==1&&player==ps.getFirst()&&player.isCreative()&&player.level()==level,"one unchanged Creative overworld player required");
+            if(RECOVERY_RESUME){resumeBoard();return;}
             BoardingNativeObservation.before(level,rt,this);
             rt.post();
             BoardingNativeObservation.after(level,rt,this);
@@ -176,6 +194,115 @@ public final class TransportProbe {
             }
             finish("FAIL","step="+index+"; "+ex+"; "+diagnostic());
         }
+    }
+    /** Checkpoint a real mixed BOARD before ordinary client exit. No next driver
+     * Post is allowed after this observation; normal seal and vanilla save follow.
+     * The external properties file describes expected identities, never grants them. */
+    private boolean checkpointBoard(){
+        var c=rt.root.lifts.car(CAR).orElseThrow();var held=rt.root.lifts.manifest(CAR);
+        if(c.phase()!=Phase.BOARD){
+            require(c.phase()!=Phase.CLOSING&&c.phase()!=Phase.MOVING,"mixed BOARD checkpoint missed");
+            return false;
+        }
+        if(held.stream().noneMatch(t->t.player()&&t.state()==TicketState.RIDING)||held.stream().noneMatch(t->t.state()==TicketState.OFFERED))return false;
+        require(held.size()==21&&rt.root.lifts.reconciledCar(CAR),"checkpoint requires full original mixed manifest");
+        var data=new Properties();
+        data.setProperty("car",c.toString());data.setProperty("actionSession",rt.root.lifts.action(CAR).orElseThrow().session().toString());
+        data.setProperty("sequence",Long.toString(rt.root.sequence()));data.setProperty("player",player.getUUID().toString());
+        data.setProperty("checkpointToken",session);
+        for(var t:held){
+            data.setProperty("ticket."+t.person(),t.toString());
+            if(!t.player()){
+                var person=rt.root.people.require(t.person());var v=capacity.npc(t.person());
+                require(v!=null&&v.isNoAi(),"missing original checkpoint body");
+                data.setProperty("body."+t.person(),person.body().toString());data.setProperty("pose."+t.person(),bodySample(v));
+            }
+        }
+        var overflow=rt.root.lifts.ticket(capacity.npcIds.getLast()).orElseThrow();
+        require(overflow.order()==22&&overflow.state()==TicketState.WAITING,"checkpoint overflow");
+        data.setProperty("overflow",overflow.toString());
+        data.setProperty("body."+overflow.person(),rt.root.people.require(overflow.person()).body().toString());
+        data.setProperty("playerPose",bodySample(player));
+        try(var out=Files.newOutputStream(Path.of("sbt-k3-evidence/recovery-checkpoint.properties"),StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE)){data.store(out,"Observed native checkpoint; not authorization");}
+        catch(java.io.IOException ex){throw new IllegalStateException(ex);}
+        log("RECOVERY_CHECKPOINT","sequence="+rt.root.sequence()+"; car="+c+"; manifest="+held+"; overflow="+overflow);
+        // Freeze at the observed durable boundary, not after another gameplay tick.
+        try{BoardingNativeObservation.finish();lift.close();lift=null;rt.stop();rt=null;log("STOP","journal drained at checkpoint");}
+        catch(Exception ex){throw new IllegalStateException("checkpoint seal",ex);}
+        finish("RECOVERY_CHECKPOINT_READY","actual mixed BOARD; normal client save required");
+        return true;
+    }
+    private void verifyOriginalBoard(){
+        var root=rt.root;
+        recoveryCar=root.lifts.car(CAR).orElseThrow();recoveryManifest=List.copyOf(root.lifts.manifest(CAR));
+        require(recoveryCar.phase()==Phase.BOARD&&recoveryCar.toString().equals(recovery.getProperty("car"))&&recoveryManifest.size()==21,"replayed car or manifest differs");
+        require(!root.lifts.reconciledCar(CAR)&&!root.lifts.action(CAR).orElseThrow().session().toString().equals(recovery.getProperty("actionSession")),"old car authority survived");
+        require(root.sequence()==Long.parseLong(recovery.getProperty("sequence"))+3,"unexpected durable stop/open/boot boundary");
+        require(player.getUUID().toString().equals(recovery.getProperty("player")),"different actual player");
+        require(!session.equals(recovery.getProperty("checkpointToken")),"old diagnostic session reused");
+        for(var t:recoveryManifest){
+            require(t.toString().equals(recovery.getProperty("ticket."+t.person())),"replayed ticket differs "+t.person());
+            if(!t.player()){
+                var b=root.people.require(t.person()).body();
+                require(b.toString().equals(recovery.getProperty("body."+t.person()))&&!root.people.authorizes(t.person(),b.entity(),b.generation()),"replayed NPC identity/authority differs");
+                recoveryBodies.put(t.person(),b);
+            }
+        }
+        recoveryOverflow=root.lifts.ticket(id(120)).orElseThrow();
+        require(recoveryOverflow.toString().equals(recovery.getProperty("overflow")),"replayed overflow differs");
+        var b=root.people.require(recoveryOverflow.person()).body();
+        require(b.toString().equals(recovery.getProperty("body."+recoveryOverflow.person())),"overflow body differs");
+        recoveryBodies.put(recoveryOverflow.person(),b);
+        log("RECOVERY_REPLAY","sequence="+root.sequence()+"; car="+recoveryCar+"; originalTickets="+recoveryManifest.size()+"; bodies="+recoveryBodies.size()+"; unarmed=true; player="+bodySample(player));
+    }
+    /** Recompose only session-local ports from persisted identity and reviewed
+     * arena configuration. No setup, paint, new tickets, spawning or teleport. */
+    private void resumeBoard(){
+        try{
+            if(++warmup>2400||System.nanoTime()-startAt>150*TransportDeadline.SECOND){finish("INCOMPLETE_TIMEOUT","BOARD recovery; "+diagnostic());return;}
+            if(!recoveryComposed){
+                rt.post();if(rt.lane.metrics().inFlight()||!readyChunks())return;
+                verifyOriginalBoard();capacity=new CapacityScenario();capacity.configure();
+                recoveryComposed=true;log("RECOVERY_REATTACHED","no setup steps; writes="+rt.port.writes());return;
+            }
+            if(!recoveryArmed){
+                // Entity load and the real brain/identity fences are part of the proof.
+                for(var entry:recoveryBodies.entrySet()){
+                    var b=entry.getValue();var v=level.getEntity(b.entity());
+                    if(!(v instanceof Villager npc)||!npc.isAlive()||!NativeStationPresence.marked(npc)||!npc.isNoAi())return;
+                }
+                if(!rt.root.hasRuntimeDriver()){
+                    rt.root.driver(new SimulationDriver.Ports(s->false,(o,p,t)->CashTypes.RevenueProof.UNKNOWN,motion,(p,t)->false,null,0,null,0,motion),Set.of(Mode.LIFT),64,null,0,null,null,capacity.ports);
+                    rt.enableDriverPosts(()->ServerFoundationRuntime.ordinaryDayTime(level),1000);
+                }
+            }
+            rt.post();if(rt.lane.metrics().inFlight())return;
+            var root=rt.root;var c=root.lifts.car(CAR).orElseThrow();
+            for(var entry:recoveryBodies.entrySet())require(root.people.require(entry.getKey()).body().equals(entry.getValue())&&level.getEntity(entry.getValue().entity()) instanceof Villager,"original NPC lost/replaced");
+            require(root.lifts.ticket(recoveryOverflow.person()).filter(recoveryOverflow::equals).isPresent(),"overflow request changed");
+            if(!recoveryArmed){
+                if(!root.lifts.reconciledCar(CAR)){
+                    require(c.equals(recoveryCar)&&root.lifts.manifest(CAR).equals(recoveryManifest)&&rt.port.writes()==recoveryWrites,"unarmed car advanced or wrote");
+                    return;
+                }
+                recoveryArmed=true;log("RECOVERY_REJOIN","post="+rt.posts()+"; sequence="+root.sequence()+"; car="+c);
+            }
+            if(c.phase()!=Phase.MOVING)return;
+            int returned=0,retained=0;
+            for(var old:recoveryManifest){
+                var t=root.lifts.ticket(old.person()).orElseThrow();
+                require(t.equals(old.withState(t.state())),"original ticket identity changed");
+                if(t.state()==TicketState.WAITING){require(old.state()==TicketState.OFFERED,"old rider returned");returned++;}
+                else {require(t.state()==TicketState.RIDING,"unsettled offer at departure");retained++;}
+            }
+            require(returned>0&&retained>0&&returned+retained==21,"non-discriminating recovery departure");
+            var close=StationDoor.id(new Action(CAR,c.revision()-2,root.lifts.action(CAR).orElseThrow().session(),root.lifts.action(CAR).orElseThrow().observationEpoch(),Phase.CLOSING));
+            require(root.world.group(close).filter(g->g.phase()==WorldMutationGateway.Phase.VERIFIED).isPresent(),"missing verified original close");
+            var first=CabinGeometry.stepId(CAR,c.revision(),new Pose(service.station(c.station()).height(),8));
+            if(root.world.group(first).filter(g->g.phase()==WorldMutationGateway.Phase.VERIFIED).isEmpty())return;
+            log("RECOVERY_RESULT","returned="+returned+"; retained="+retained+"; originalBodies="+recoveryBodies.size()+"; close="+close+"; firstMotion="+first);
+            finish("PASS_LOADED_BOARD_RECOVERY_SCOPED","same original mixed BOARD; verified close and first motion after fresh rejoin");
+        }catch(Exception ex){ex.printStackTrace(System.err);finish("FAIL_RECOVERY",ex+"; "+diagnostic());}
     }
     /** The original occupancy assertion already failed. Continue ordinary Posts
      * only to see whether its first carrier step really becomes VERIFIED and
@@ -369,7 +496,8 @@ public final class TransportProbe {
             return new NativeLiftAccess.StationAccess(n.id(),queue,egress,through,walk);
         }
         private void configure(){
-            int y=level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,cx,cz);var root=rt.root;
+            var root=rt.root;
+            int y=RECOVERY_RESUME?root.routes.node(id(10)).orElseThrow().anchor().y():level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,cx,cz);
             a=new Node(id(10),TOWER,cell(cx+2,y,cz+13),NodeKind.INTERIOR);b=new Node(id(11),TOWER,cell(cx+2,y+5,cz+13),NodeKind.INTERIOR);
             origin=new Node(id(9),TOWER,cell(cx+3,y,cz+13),NodeKind.INTERIOR);
             var review=new Edge(id(13),origin.id(),a.id(),Mode.WALK,1,1,true);var up=new Edge(id(14),a.id(),b.id(),Mode.LIFT,1,1,true);
@@ -385,6 +513,16 @@ public final class TransportProbe {
             var external=new LinkedHashMap<CellKey,String>();for(var n:List.of(origin,a))for(var k:List.of(n.anchor(),dy(n.anchor(),-1),dy(n.anchor(),1)))if(!k.equals(support))external.put(k,expected.get(k));
             var profile=new RoomVolumeReadback.Profile("m12-capacity-spawn-v1",section,external,List.of(origin,a),List.of(review),Map.of(review.id(),List.of(origin.anchor(),a.anchor())));
             rt.port.watchAll(expected.keySet());
+            if(RECOVERY_RESUME){
+                require(root.routes.node(a.id()).filter(a::equals).isPresent()&&root.routes.node(b.id()).filter(b::equals).isPresent()&&root.routes.node(origin.id()).filter(origin::equals).isPresent(),"restored route geometry mismatch");
+                require(root.routes.edge(review.id()).filter(review::equals).isPresent()&&root.routes.edge(up.id()).filter(up::equals).isPresent(),"restored edge mismatch");
+                require(root.lifts.service(SERVICE).filter(service::equals).isPresent()&&root.lifts.layout(SERVICE).filter(layout::equals).isPresent()&&root.builds.section(section.id()).filter(section::equals).isPresent(),"restored composition mismatch");
+                require(steps.isEmpty(),"resume must not schedule fixture setup");
+                rt.installStationPresence(List.of(profile));motion=rt.installMovement();carrier=rt.installPlayerCarrier(wire);
+                lift=rt.openLiftAccess(SERVICE,palette,List.of(lower,upper));ports=lift.ports(BOTH);
+                transportWritesEnabled=true;recoveryWrites=rt.port.writes();
+                return;
+            }
             step("fresh arena loaded",()->expected.keySet().stream().allMatch(k->rt.port.observe(k).availability()==WorldCellsPort.Availability.ENTITY_TICKING));
             action("paint initial capacity fixture only",()->{paintSurfaceFixture(y);prepareGroundedPlayer(a.anchor());log("CAPACITY_PLAYER_INITIAL",bodySample(player));});
             step("exact fixture readback",()->expected.entrySet().stream().allMatch(e->e.getValue().equals(rt.port.observe(e.getKey()).fingerprint())));
@@ -413,13 +551,14 @@ public final class TransportProbe {
                 step("actual spawn cleared for next NPC "+rank,()->npc(person)!=null&&spawnClear());
             }
             step("actual all 22 queue positions",()->{boolean ready=queued(player.getUUID(),player,0);for(int i=0;i<npcIds.size();i++){var v=npc(npcIds.get(i));ready=(v!=null&&queued(npcIds.get(i),v,i+1))&&ready;}return ready;});
-            action("introduce external future carrier obstruction",this::blockFutureStep);
+            if(!RECOVERY_CHECKPOINT)action("introduce external future carrier obstruction",this::blockFutureStep);
             // The staged queue is prepared with ordinary dispatch disabled. Do not
             // start the first boarding window at the stale initial calendar cursor.
             // Catch up through the existing observed-world-clock transition before
             // enabling the driver; never inject arbitrary time or extend a deadline.
             command("align staged calendar to observed world clock",()->root.calendar.planAdvance(ServerFoundationRuntime.ordinaryDayTime(level),10000,false),cursor->{var state=root.calendar.state().orElseThrow();long observed=state.anchor().elapsedTicks(ServerFoundationRuntime.ordinaryDayTime(level));require(cursor==state.cursor()&&observed>=cursor&&observed-cursor<=40,"calendar not aligned before dispatch: "+cursor+" vs "+observed);log("CAPACITY_CLOCK_ALIGNED","cursor="+cursor+"; observed="+observed);});
             action("start ordinary dispatch with full demand",()->{require(orders.size()==22&&root.lifts.queueHead(SERVICE,a.id(),Direction.UP,24).size()==22&&root.lifts.manifest(CAR).isEmpty(),"expected 22 original queued requests");log("CAPACITY_QUEUE","orders="+orders+"; originalBodies="+bodies);root.driver(new SimulationDriver.Ports(s->false,(o,p,t)->CashTypes.RevenueProof.UNKNOWN,motion,(p,t)->false,null,0,null,0,motion),Set.of(Mode.LIFT),64,null,0,null,null,ports);rt.enableDriverPosts(()->ServerFoundationRuntime.ordinaryDayTime(level),1000);});
+            if(RECOVERY_CHECKPOINT){step("actual mixed BOARD checkpoint",TransportProbe.this::checkpointBoard);return;}
             step("actual full mixed ride and distinct arrivals",this::observeRide);
             action("terminal capacity evidence",()->{verifyTerminal();finish("PASS_M12_SHARED_CAPACITY_SCOPED","full STANDARD one player and 20 NPCs, overflow retains original request; no full multi-player or general recovery acceptance");});
         }

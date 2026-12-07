@@ -5,7 +5,7 @@ from pathlib import Path
 import csv, json, os, re, shutil, subprocess, uuid, zipfile
 
 SCENARIO_ID = 'mobility-diagnostics'
-SCENARIO_IDS = (SCENARIO_ID, 'transport-integration', 'scaffold-only', 'capacity-control', 'capacity-held')
+SCENARIO_IDS = (SCENARIO_ID, 'transport-integration', 'scaffold-only', 'capacity-control', 'capacity-held', 'loaded-board-recovery')
 PASS_STATE = 'DIAGNOSTIC_COLLECTION_PASS_NOT_PRODUCT_ACCEPTANCE'
 OBSERVER_ROOT = 'scripts/native-diagnostic'
 OBSERVER_FILES = ('TEST-CLIENT-OPTIONS.defaults.txt', 'build.gradle', 'checks/CapacityJournalAudit.java', 'checks/DirectoryPublicationProbe.java', 'settings.gradle', 'src/main/java/com/simblocktower/transportprobe/ActivationClient.java', 'src/main/java/com/simblocktower/transportprobe/ActivationSignals.java', 'src/main/java/com/simblocktower/transportprobe/BoardingNativeObservation.java', 'src/main/java/com/simblocktower/transportprobe/DiagnosticSession.java', 'src/main/java/com/simblocktower/transportprobe/TransportDeadline.java', 'src/main/java/com/simblocktower/transportprobe/TransportInputStress.java', 'src/main/java/com/simblocktower/transportprobe/TransportProbe.java', 'src/main/java/com/simblocktower/transportprobe/TransportScenario.java', 'src/main/resources/META-INF/neoforge.mods.toml')
@@ -15,11 +15,14 @@ ARM_LABELS = {'seed':'Clean world template (no gameplay test)',
               'capacity-control':'Mixed capacity control (no disk hold)',
               'capacity-held':'Mixed capacity with deliberate 120-Post disk hold',
               'transport':'Transport integration + scaffold retreat/climb',
-              'scaffold':'Independent scaffold retreat/climb'}
+              'scaffold':'Independent scaffold retreat/climb',
+              'capacity-recovery-checkpoint':'Original mixed BOARD checkpoint (one fresh world)',
+              'capacity-recovery-resume':'Reopen the exact stopped save (no fixture setup)'}
 def plan_for(scenario):
     if scenario == SCENARIO_ID: return ('seed', *ARMS)
     if scenario == 'transport-integration': return ('transport',)
     if scenario == 'scaffold-only': return ('scaffold',)
+    if scenario == 'loaded-board-recovery': return ('capacity-recovery-checkpoint','capacity-recovery-resume')
     if scenario in ('capacity-control','capacity-held'): return (scenario,)
     raise RuntimeError('Unknown diagnostic plan: '+str(scenario))
 EXPECTED = {'capacity-control':'PASS_M12_SHARED_CAPACITY_SCOPED',
@@ -123,10 +126,28 @@ def verify_loaded_output(project, derived, folder, api):
     return {'mods':sorted(mods),'compiled_classes':len(names),'jar_sha256':api.sha(derived)}
 
 
-def run_boot(e, api, project, gradle, arm, world=None, seed=None):
+def run_boot(e, api, project, gradle, arm, world=None, seed=None, recovery_source=None):
     client=api.directory(e.run/('diag-'+arm))
     api.require(not list(client.iterdir()),'Diagnostic client must be fresh')
-    if seed is not None: copy_tree(seed,client/'saves'/world,api)
+    if recovery_source is not None:
+        api.require(arm=='capacity-recovery-resume' and seed is None and world is not None,'Invalid recovery continuation')
+        saved,first_folder=recovery_source
+        api.require(saved.is_dir() and not api.redirect(saved) and api.valid_world_name(world) and saved.name==world,'Unsafe stopped save')
+        for member in saved.rglob('*'):
+            api.require(not api.redirect(member) and (member.is_dir() or member.is_file()),'Unsafe saved world member')
+        journal=saved/'simblocktower/foundation-v1.journal'
+        api.require(api.safe_local_file(journal,saved) and api.sha(journal)==api.sha(first_folder/'foundation-v1.journal'),'Stopped journal differs from collected checkpoint')
+        api.require(api.sha(saved/'level.dat')==api.sha(first_folder/'level.dat'),'Stopped world level data changed')
+        checkpoint=first_folder/'sbt-k3-evidence/recovery-checkpoint.properties'
+        api.require(api.safe_local_file(checkpoint,first_folder),'Missing qualified checkpoint observation')
+        dest=api.directory(client/'saves')/world
+        # Same-volume rename transfers the actual stopped save, not a reseeded or
+        # reconstructed world. The first boot's evidence snapshot remains intact.
+        api.require(not dest.exists(),'Recovery destination already exists')
+        saved.rename(dest)
+        api.require(api.sha(dest/'simblocktower/foundation-v1.journal')==api.sha(first_folder/'foundation-v1.journal'),'Moved journal differs')
+        shutil.copy2(checkpoint,client/'board-recovery.checkpoint')
+    elif seed is not None: copy_tree(seed,client/'saves'/world,api)
     (client/'options.txt').write_text(api.client_options((project/OPTIONS_FILE).read_text(encoding='utf-8')),encoding='utf-8')
     token=prepare_arm_control(client,world,api)
     folder=api.directory(e.evidence/('native-'+arm))
@@ -144,7 +165,7 @@ def run_boot(e, api, project, gradle, arm, world=None, seed=None):
     print(progress,flush=True)
     if world is None:
         print('Create ONE new Creative Superflat world. Leave Minecraft focused.',flush=True)
-        if len(plan)>1: print('Later isolated worlds load automatically.',flush=True)
+        if len(plan)>1: print('Later isolated world(s) load automatically; recovery uses the same stopped save.',flush=True)
     print('Automatic exit after this boot. '+('Final boot; no further Minecraft start.' if ordinal==len(plan)
           else f'{len(plan)-ordinal} planned boot(s) remain.'),flush=True)
     try:
@@ -359,6 +380,137 @@ def headless_diagnostics(e, api, project):
     e.save()
 
 
+RECOVERY_KINDS=('job.boot.v1','lift.ticket.queue.v1','lift.ticket.state.v1','lift.car.step.v1',
+                'person.create.v1','person.update.v1','trip.start.v1','lift.ticket.exit.v1',
+                'lift.player.exit.v1','lift.ticket.cancel.v1','lift.player.cancel.v1',
+                'lift.ticket.withdraw.v1','cell.group.attempt.v1','cell.group.phase.v1')
+
+def recovery_boundary(row, folder, api, second=False):
+    """Check actual terminal, process, marker and raw frame closure before continuation."""
+    api.require(row['state']=='COLLECTED','Incomplete boot; no further client starts')
+    token=row['token']
+    status='PASS_LOADED_BOARD_RECOVERY_SCOPED' if second else 'RECOVERY_CHECKPOINT_READY'
+    api.require((folder/'k3-session.claimed').read_text(encoding='utf-8').strip()==token,'Recovery session claim mismatch')
+    api.require((folder/'k3-auto-exit.ready').read_text(encoding='utf-8').splitlines()==[token,status],'Recovery terminal not reached')
+    traces=list((folder/'sbt-k3-evidence').glob('events-*.tsv'))
+    api.require(len(traces)==1 and traces[0].name=='events-'+token+'.tsv','Missing exact recovery trace')
+    events=[l.split('\t',3) for l in traces[0].read_text(encoding='utf-8').splitlines()]
+    api.require(all(len(l)==4 and l[1]==token for l in events),'Malformed or foreign recovery trace')
+    def one(name):
+        values=[l[3] for l in events if l[2]==name]
+        api.require(len(values)==1,'Expected one '+name)
+        return values[0]
+    api.require(one('COMPLETE').startswith(status+';'),'Native result disagrees with trace')
+    one('STOP')
+    api.require(not any(l[2]=='STOP_FAILED' for l in events),'Abnormal runtime closure')
+    if second:
+        for name in ('RECOVERY_REPLAY','RECOVERY_REATTACHED','RECOVERY_REJOIN','RECOVERY_RESULT'):one(name)
+        api.require(not any(l[2] in ('FIXTURE','CAPACITY_BODY','CAPACITY_QUEUE','DIAG_GROUNDED_SETUP') for l in events),'Second boot repeated setup')
+    else:
+        one('RECOVERY_CHECKPOINT');row['grounded_setup']=grounded_capacity_witness(events,api)
+    journal=api.raw_boundaries(folder/'foundation-v1.journal',RECOVERY_KINDS)
+    ev=journal['events']; expected=['save.bind.v1','save.world.open.v1','save.world.seal.v1']
+    if second:expected+=['save.world.open.v1','save.world.seal.v1']
+    api.require([v['kind'] for v in ev]==expected and ev[-1]['seq']==journal['sequence'],'Unexpected save boundaries')
+    seal=ev[-1]['fields'];api.require(len(seal)==4 and seal[0]==ev[0]['fields'][0] and seal[:2]==ev[-2]['fields'] and seal[2]==str(journal['sequence']),'Recovery seal identity mismatch')
+    markers=list((folder/'native-marker').rglob('*.dat'))
+    api.require(len(markers)==1 and api.marker_payload(markers[0].read_bytes()).count(';'.join(seal).encode('ascii'))==1,'Native marker does not bind recovery seal')
+    api.require((folder/'level.dat').is_file(),'Native save level data missing')
+    row['transport_terminal']=status;row['trace_sha256']=api.sha(traces[0])
+    row['journal']={k:v for k,v in journal.items() if k!='selected_events'}
+    row['marker_sha256']=api.sha(markers[0]);row['level_sha256']=api.sha(folder/'level.dat')
+    return journal
+
+def audit_recovery_checkpoint(journal, api):
+    states={}; initial={}; car=None
+    for e in journal['selected_events']:
+        k,f=e['kind'],e['fields']
+        if k in ('lift.ticket.queue.v1','lift.ticket.state.v1'):
+            api.require(len(f) in (9,10),'Unexpected ticket encoding')
+            order=int(f[6]); identity=tuple(f[:7])+(f[9] if len(f)==10 else 'NPC',)
+            if k=='lift.ticket.queue.v1':
+                api.require(order not in initial and f[7]=='WAITING','Duplicate initial ticket')
+                initial[order]=identity
+            else:api.require(initial.get(order)==identity,'Ticket identity changed')
+            states[order]=f
+        elif k in ('lift.ticket.exit.v1','lift.player.exit.v1','lift.ticket.cancel.v1','lift.player.cancel.v1','lift.ticket.withdraw.v1'):
+            raise RuntimeError('Unexpected terminal ticket before checkpoint')
+        elif k=='lift.car.step.v1':car=f
+    api.require(set(states)==set(range(1,23)) and states[22][7]=='WAITING','Missing original demand or overflow')
+    offered={order for order,t in states.items() if t[7]=='OFFERED'}
+    riders={order for order,t in states.items() if t[7]=='RIDING'}
+    api.require(car is not None and car[5]=='BOARD' and offered and riders and 1 in riders and len(offered|riders)==21,'Missing discriminating original mixed BOARD')
+    api.require(all(states[o][8]==car[0] for o in offered|riders),'Original custody is not on one car')
+    return states,offered,riders,car
+
+def audit_recovery_pair(first, second, api):
+    before,offered,riders,car=audit_recovery_checkpoint(first,api)
+    split=first['sequence'];a=first['events'];b=second['events']
+    api.require(b[:len(a)]==a and b[-2]['seq']==split+1 and b[-2]['fields'][0]==a[0]['fields'][0] and b[-2]['fields'][1]!=a[1]['fields'][1],'Not the original sealed save/new session')
+    events=[e for e in second['selected_events'] if e['seq']>split]
+    boot=[e for e in events if e['kind']=='job.boot.v1']
+    api.require(len(boot)==1 and boot[0]['seq']==split+2,'Unexpected second boot generation')
+    states=dict(before); settled={}; closing=moving=None
+    for e in events:
+        k,f,s=e['kind'],e['fields'],e['seq']
+        api.require(k not in ('person.create.v1','person.update.v1','trip.start.v1','lift.ticket.queue.v1','lift.ticket.exit.v1','lift.player.exit.v1','lift.ticket.cancel.v1','lift.player.cancel.v1','lift.ticket.withdraw.v1'),'Original body/ticket replaced or retired after reopen')
+        if k=='lift.ticket.state.v1':
+            order=int(f[6]);old=before[order]
+            api.require(order in offered and order not in settled and old[:7]==f[:7] and old[9:]==f[9:],'Original ticket identity/custody changed')
+            api.require((f[7]=='WAITING' and not f[8]) or (f[7]=='RIDING' and f[8]==car[0]),'Unexpected offer settlement')
+            states[order]=f;settled[order]=s
+        elif k=='lift.car.step.v1':
+            api.require(f[0]==car[0],'Unexpected recovery car')
+            if f[5]=='CLOSING' and closing is None:closing=e
+            if f[5]=='MOVING' and moving is None:moving=e
+    returned=sorted(o for o in offered if states[o][7]=='WAITING')
+    api.require(set(settled)==offered and returned and all(states[o]==before[o] for o in set(before)-offered),'Original outstanding offers did not safely settle')
+    api.require(closing is not None and moving is not None and max(settled.values())<closing['seq']<moving['seq'],'Departure before all original offers settled')
+    def receipt(step,command=None):
+        f=step['fields'];groups=[e for e in events if e['kind']=='cell.group.attempt.v1' and e['seq']>step['seq'] and e['fields'][2]==car[0] and e['fields'][3]==f[6] and (command is None or e['fields'][6]==command)]
+        api.require(bool(groups),'Missing original physical attempt')
+        group=groups[0]
+        verified=[e['seq'] for e in events if e['kind']=='cell.group.phase.v1' and e['seq']>group['seq'] and e['fields'][:2]==[group['fields'][0],'VERIFIED']]
+        api.require(len(verified)==1,'Missing unique verified physical receipt')
+        return verified[0]
+    closed=receipt(closing,'station-door-v1'); motion=receipt(moving)
+    api.require(closing['seq']<closed<moving['seq']<motion,'Door/motion receipt order differs')
+    return {'scope':'normal native loaded stationary mixed BOARD only','checkpoint_seal':split,
+            'reopen':b[-2]['seq'],'boot':boot[0]['seq'],'original_offers':sorted(offered),
+            'original_riders':sorted(riders),'returned_orders':returned,'retained_orders':sorted((offered|riders)-set(returned)),
+            'overflow_order':22,'last_settlement':max(settled.values()),'closing':closing['seq'],
+            'verified_close':closed,'moving':moving['seq'],'verified_first_motion':motion,'final_seal':second['sequence']}
+
+def collect_recovery(e,api,project,gradle,plan):
+    api.require(tuple(plan)==('capacity-recovery-checkpoint','capacity-recovery-resume') and
+                e.receipt.get('source_candidate',{}).get('id')=='loaded-board-recovery','Wrong recovery candidate/plan')
+    row,client,folder=run_boot(e,api,project,gradle,plan[0])
+    try:
+        first=recovery_boundary(row,folder,api)
+        states,offered,riders,_=audit_recovery_checkpoint(first,api)
+        checkpoint=folder/'sbt-k3-evidence/recovery-checkpoint.properties'
+        api.require(api.safe_local_file(checkpoint,folder),'Missing recorded checkpoint')
+        row['checkpoint_sha256']=api.sha(checkpoint)
+        row['original_offers']=sorted(offered);row['original_riders']=sorted(riders)
+        row['question_disposition']='CHECKPOINT_QUALIFIED';e.save()
+    except Exception as exc:
+        row['state']='FAILED_OR_INCOMPLETE';row['audit_error']=str(exc);e.save();raise
+    # Second start is allowed only after terminal, seal, marker and original
+    # mixed custody have all qualified. No repeat or automatic third start.
+    nextrow,_,nextfolder=run_boot(e,api,project,gradle,plan[1],row['world'],
+                                  recovery_source=(client/'saves'/row['world'],folder))
+    try:
+        second=recovery_boundary(nextrow,nextfolder,api,True)
+        api.require((nextfolder/'foundation-v1.journal').read_bytes().startswith((folder/'foundation-v1.journal').read_bytes()),'Original sealed journal prefix rewritten')
+        api.require(row['loader']==nextrow['loader'],'Compiled native composition changed across boots')
+        result=audit_recovery_pair(first,second,api)
+        nextrow['independent_recovery_audit']=result
+        nextrow['question_disposition']='SCOPED_PROBE_PASS'
+        api.write_json(e.evidence/'loaded-board-recovery-audit.json',result)
+        e.save()
+    except Exception as exc:
+        nextrow['state']='FAILED_OR_INCOMPLETE';nextrow['audit_error']=str(exc);e.save();raise
+
 def collect_arms(e,api,project,gradle,plan,audit):
     world=seed=None
     for arm in plan:
@@ -450,16 +602,19 @@ def run(e, api):
     shutil.copy2(jars[0],e.evidence/'diagnostic-composition.jar');e.save()
     # Independent positive capacity oracle uses exact inspected Foundation classes.
     audit=None
-    if any(arm.startswith('capacity') for arm in plan):
+    if any(arm in ('capacity-control','capacity-held') for arm in plan):
         audit=api.directory(e.run/'capacity-audit')
         e.log_command('capacity-oracle-compile',[api.exe(e.jdk,'javac'),'--release','21','-cp',e.evidence/'candidate.jar','-d',audit,project/'checks/CapacityJournalAudit.java'],project,90)
-    collect_arms(e,api,project,gradle,plan,audit)
+    if plan[0]=='capacity-recovery-checkpoint':
+        collect_recovery(e,api,project,gradle,plan)
+    else:
+        collect_arms(e,api,project,gradle,plan,audit)
     e.receipt['native']='DIAGNOSTIC_COLLECTION_COMPLETE' if all(r['state']=='COLLECTED' for r in e.receipt['diagnostic_native_arms']) else 'DIAGNOSTIC_COLLECTION_PARTIAL'
     e.receipt['client']='MULTIPLE_ISOLATED_NATIVE_BOOTS' if len(plan)>1 else 'SINGLE_NATIVE_BOOT';e.save()
     print('Finite native plan finished. No more Minecraft starts. Exporting evidence.',flush=True)
     e.receipt['diagnostic_exclusions']=['ordinary product v10 two-boot regression','two distinct real online players','multi-worker floor takeover','general unloaded/reconnect recovery','power-loss durability','full strict Foundation and M1.2 acceptance']
     e.save()
     api.require(all(r['state']=='COLLECTED' for r in e.receipt['diagnostic_native_arms']),'One or more native arms incomplete; inspect individual evidence')
-    if e.receipt.get('source_candidate') is not None:
+    if e.receipt.get('source_candidate') is not None and plan[0]!='capacity-recovery-checkpoint':
         require_candidate_success(plan,e.receipt['diagnostic_native_arms'][0],api)
     return PASS_STATE
