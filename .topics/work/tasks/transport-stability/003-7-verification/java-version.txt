@@ -1,0 +1,10 @@
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)
+javac 21.0.12.1
+21.0.12.1
+total 16
+lrwxrwxrwx 1 root root  25 Aug  3  2024 default-java -> java-1.21.0-openjdk-amd64
+lrwxrwxrwx 1 root root  21 Jan 22  2026 java-1.21.0-openjdk-amd64 -> java-21-openjdk-amd64
+drwxr-xr-x 9 root root 176 Sep 11 22:04 java-21-openjdk-amd64
+drwxr-xr-x 2 root root  46 Sep 11 22:04 openjdk-21

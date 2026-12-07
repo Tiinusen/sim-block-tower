@@ -5,6 +5,7 @@ import com.simblocktower.foundation.journal.*;
 import com.simblocktower.foundation.person.*;
 import com.simblocktower.foundation.world.WorldCellsPort;
 import com.simblocktower.foundation.world.MutationIntent;
+import com.simblocktower.foundation.world.CellGroup;
 import java.util.*;
 
 /** Person-aware entrance to the existing build machinery. Assignment alone never means arrival or safety. */
@@ -33,7 +34,7 @@ public final class CrewWork {
         var p=people.require(token.builder());var body=p.body();
         if(body.state()!=PersonRegistry.BodyState.ACTIVE||!people.authorizes(p.id(),body.entity(),body.generation()))return CellWorkDriver.done(CellWorkDriver.Status.BLOCKED,"BODY_UNVERIFIED");
         if(!worksite.safeWorksite(p,token)||!people.authorizes(p.id(),body.entity(),body.generation()))return CellWorkDriver.done(CellWorkDriver.Status.BLOCKED,"WORKSITE_UNVERIFIED");
-        return executor.planStep(token,guarded(permit,world,worksite),guardedAccess(permit,worksite,access),(support,floor,observation)->worksite.safeFloorReplacement(p,token,support,floor,observation));
+        return executor.planCrewStep(token,guarded(permit,world,worksite),guardedAccess(permit,worksite,access),(support,floor,observation)->worksite.safeFloorReplacement(p,token,support,floor,observation));
     }
     private CellWorkDriver.AccessPort guardedAccess(Permit permit,WorksitePort site,CellWorkDriver.AccessPort access){
         return new CellWorkDriver.AccessPort(){
@@ -44,12 +45,23 @@ public final class CrewWork {
             }
         };
     }
-    /** Last owner-thread check immediately before the physical setter, in addition to the world's own fences. */
-    private WorldCellsPort guarded(Permit permit,WorldCellsPort delegate,WorksitePort worksite){
-        return WorldCellsPort.guarded(delegate,(intent,expected)->{
-            var task=permit.task();var p=people.require(task.builder());var body=p.body();
-            return p.jobGeneration()==permit.jobGeneration()&&people.isBuilder(p.id(),task.tower())&&assignments.valid(task)&&trips.trip(p.id()).isEmpty()
-                &&people.authorizes(p.id(),body.entity(),body.generation())&&worksite.safeWorksite(p,task)&&people.authorizes(p.id(),body.entity(),body.generation());
-        });
+    /** Last owner-thread check at each actual physical boundary, including the paired port.
+     * No detached wrapper can retain authority when the person, assignment or site changes. */
+    private boolean current(Permit permit,WorksitePort site){
+        var task=permit.task();var p=people.require(task.builder());var body=p.body();
+        return p.jobGeneration()==permit.jobGeneration()&&people.isBuilder(p.id(),task.tower())&&assignments.valid(task)&&trips.trip(p.id()).isEmpty()
+            &&people.authorizes(p.id(),body.entity(),body.generation())&&site.safeWorksite(p,task)&&people.authorizes(p.id(),body.entity(),body.generation());
+    }
+    private WorldCellsPort guarded(Permit permit,WorldCellsPort delegate,WorksitePort site){
+        if(!(delegate instanceof InitialDoorPlacement.Port paired))return WorldCellsPort.guarded(delegate,(intent,expected)->current(permit,site));
+        return new InitialDoorPlacement.Port(){
+            public Observation observe(CellKey c){return paired.observe(c);}
+            public boolean roomExposureAllowed(Collection<CellKey> cells){return current(permit,site)&&paired.roomExposureAllowed(cells);}
+            public WriteReadiness preflight(MutationIntent i,Observation o){return paired.preflight(i,o);}
+            public WriteResult compareWrite(MutationIntent i,Observation o){return current(permit,site)?paired.compareWrite(i,o):WriteResult.REFUSED_NO_WRITE;}
+            public boolean ready(CellGroup g,Map<CellKey,Observation> o){return current(permit,site)&&paired.ready(g,o);}
+            public WriteResult compareWrite(CellGroup g,Map<CellKey,Observation> o){return current(permit,site)?paired.compareWrite(g,o):WriteResult.REFUSED_NO_WRITE;}
+            public boolean currentPlaced(CellGroup g,Map<CellKey,Observation> o){return current(permit,site)&&paired.currentPlaced(g,o);}
+        };
     }
 }

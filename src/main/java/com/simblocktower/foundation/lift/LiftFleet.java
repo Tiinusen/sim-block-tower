@@ -196,6 +196,12 @@ public final class LiftFleet {
         people.installCarrierGuard(id->{var t=tickets.get(id);return t!=null&&t.state()!=TicketState.WAITING;});
         people.installPlayerIdentityGuard(id->{var t=tickets.get(id);return t!=null&&t.player();});
     }
+    /** Bounded first ordinary composition: exactly one existing service and one car.
+     * Not a physical or reconciliation receipt. */
+    public int serviceCount(){journal.requireHealthy();return services.size();}
+    public Optional<Car> soleCar(){
+        journal.requireHealthy();return services.size()==1&&cars.size()==1?Optional.of(cars.values().iterator().next()):Optional.empty();
+    }
     public Optional<Service> service(UUID id){journal.requireHealthy();return Optional.ofNullable(services.get(id));}
     public Optional<Car> car(UUID id){journal.requireHealthy();return Optional.ofNullable(cars.get(id));}
     public Optional<Ticket> ticket(UUID person){journal.requireHealthy();return Optional.ofNullable(tickets.get(person));}
@@ -354,9 +360,15 @@ public final class LiftFleet {
     }
     /** Geometry-aware commissioning is a separate explicit contract, never inferred from old stop coordinates. */
     public Transition<Boolean> planRegister(Service s,UUID car,UUID initial,ShaftSpaceIndex.Layout layout,GeometryPort port){
-        journal.requirePlanning();validateService(s);s.station(initial);Objects.requireNonNull(car);
-        if(services.containsKey(s.id())||cars.containsKey(car)||mixedLayoutTower(s,true)||!validLayout(s,layout)||!layoutOwned.test(s,layout.volume(s))||!space.available(s,layout)||!commissionClear.test(layout.volume(s))||!port.commissioned(s,layout,car,initial))throw new IllegalArgumentException("shaft geometry not commissioned or conflicts");
+        journal.requirePlanning();validateInitialGeometryProposal(s,car,initial,layout);
+        if(!port.commissioned(s,layout,car,initial))throw new IllegalArgumentException("shaft geometry not commissioned or conflicts");
         return Transition.of(true,serviceEvent("lift.service.v1",s),ShaftSpaceIndex.event("lift.layout.v1",s.id(),layout),carEvent("lift.car.create.v1",new Car(car,s.id(),initial,null,Direction.NONE,Phase.IDLE,1,0)));
+    }
+    /** Same logical checks before watch acquisition and again in the registration frame.
+     * Not a physical read or reservation. */
+    public void validateInitialGeometryProposal(Service s,UUID car,UUID initial,ShaftSpaceIndex.Layout layout){
+        journal.requireHealthy();validateService(s);s.station(initial);Objects.requireNonNull(car);
+        if(services.containsKey(s.id())||cars.containsKey(car)||mixedLayoutTower(s,true)||!validLayout(s,layout)||!layoutOwned.test(s,layout.volume(s))||!space.available(s,layout)||!commissionClear.test(layout.volume(s)))throw new IllegalArgumentException("shaft geometry not commissioned or conflicts");
     }
     /** Explicit single-service legacy upgrade only, after the old transport obligations are drained. */
     public Transition<Boolean> planAttachLayout(UUID service,ShaftSpaceIndex.Layout layout,GeometryPort proof){

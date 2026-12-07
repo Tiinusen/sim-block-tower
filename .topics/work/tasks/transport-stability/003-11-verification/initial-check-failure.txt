@@ -1,0 +1,11 @@
+PASS empty save stays lane-only
+PASS selection never creates Start
+PASS started tower without service stays lane-only
+PASS actual owner-backed shaft transfer
+PASS shaft alone does not attach station access
+Exception in thread "main" java.lang.IllegalArgumentException: profile observation bound
+	at com.simblocktower.foundation.business.RoomVolumeReadback$Profile.<init>(RoomVolumeReadback.java:42)
+	at com.simblocktower.foundation.business.RoomVolumeReadback$Profile.<init>(RoomVolumeReadback.java:37)
+	at com.simblocktower.foundation.CanonicalMobilityScopeCheck.buildRoom(CanonicalMobilityScopeCheck.java:68)
+	at com.simblocktower.foundation.CanonicalMobilityScopeCheck.qualify(CanonicalMobilityScopeCheck.java:85)
+	at com.simblocktower.foundation.CanonicalMobilityScopeCheck.main(CanonicalMobilityScopeCheck.java:141)

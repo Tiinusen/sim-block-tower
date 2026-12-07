@@ -50,5 +50,7 @@ public final class ResourceCoordinator {
     public Transition<Boolean> planReleaseVerifiedFence(CellKey cell,OperationId authority){journal.requirePlanning();thread();if(!authority.equals(physicalFences.get(cell)))return Transition.done(false);return Transition.of(true,event("safety.release.v1",cell,authority));}
     public Optional<OperationId> fenceAuthority(CellKey cell){thread();return Optional.ofNullable(physicalFences.get(cell));}
     public boolean hasFenceWithin(java.util.function.Predicate<CellKey> region){thread();return physicalFences.keySet().stream().anyMatch(region);}
+    /** Pre-frame durable fence only, including during replay. */
+    public boolean fencedForFrame(CellKey cell){journal.requireFrameValidation();return physicalFences.containsKey(cell);}
     public boolean fenced(CellKey cell){thread();return physicalFences.containsKey(cell);}
 }

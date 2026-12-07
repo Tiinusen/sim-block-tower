@@ -1,0 +1,28 @@
+PASS no-profile remains absent
+PASS denied commissioning does not write
+PASS stop order bound to service
+PASS stale/future route reference rejected
+PASS route direction rejected
+PASS STANDARD 21 exit geometry independent of capacity
+PASS missing door approach rejected
+PASS disconnected walk rejected
+PASS foreign estate rejected
+PASS partial registration frame rejected before append
+PASS duplicate stop frame rejected before append
+PASS negative controls leave journal unchanged
+PASS physical journal replay rejects partial profile
+PASS legacy journal reopens with no profile
+PASS full commissioned configuration appended
+PASS one profile frame plus boot event
+PASS exact geometry, ordering and palette installed
+PASS exact retry is no-op
+PASS retry does not append
+PASS conflicting replacement cannot overwrite immutable v1
+PASS registration does not reconcile cabin
+PASS complete exact journal replay
+PASS replay creates no physical authority
+PASS complete exact checkpoint replay
+PASS disabled route suppresses access profile
+PASS new route revision does not silently requalify stale geometry
+PASS stale profile remains unavailable after reopen without destroying existing service
+STATION_ACCESS_FOUNDATION_PASS checks=27; synthetic commissioning; NATIVE_NOT_RUN

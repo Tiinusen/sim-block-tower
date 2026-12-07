@@ -1,6 +1,7 @@
 package com.simblocktower.neoforge;
 
 import com.simblocktower.foundation.core.Ids.*;
+import com.simblocktower.foundation.construction.InitialDoorPlacement;
 import com.simblocktower.foundation.world.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,7 +23,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Predicate;
 
 /** Initial static-cell slice. No force loads, no general multiblock/body or permission certification. */
-public final class NeoForgeCellPort implements WorldCellsPort {
+public final class NeoForgeCellPort implements InitialDoorPlacement.Port {
     private static final String DIM="minecraft:overworld";
     private static final Map<String,BlockState> STATIC=Map.of("air",Blocks.AIR.defaultBlockState(),"stone",Blocks.STONE_BRICKS.defaultBlockState(),"iron",Blocks.IRON_BLOCK.defaultBlockState(),"glass",Blocks.GLASS.defaultBlockState(),"obsidian",Blocks.OBSIDIAN.defaultBlockState());
     /** Exact canonical iron door variants; never grant ordinary single-cell writes. */
@@ -257,6 +258,45 @@ public final class NeoForgeCellPort implements WorldCellsPort {
             writes++;if(!d.after().equals(observe(d.key()).fingerprint()))return WriteResult.UNKNOWN;
         }
         return WriteResult.APPLIED; // gateway independently reads every leaf and support
+    }
+    /** Initial paired placement only, under the construction group command. No ordinary
+     * independent half write and no Fleet registration is presumed. */
+    @Override public boolean ready(CellGroup group,Map<CellKey,Observation> before){
+        owner();return initialDoorObserved(group,before,0,true);
+    }
+    @Override public boolean currentPlaced(CellGroup group,Map<CellKey,Observation> after){
+        owner();return initialDoorObserved(group,after,2,false);
+    }
+    /** All three cells must stay in the same no-load observation generation, with exact
+     * intermediate states after the first setter. Any late failure is ambiguous. */
+    private boolean initialDoorObserved(CellGroup g,Map<CellKey,Observation> samples,int placed,boolean writing){
+        if(!InitialDoorPlacement.groupShape(g)||samples.size()!=3||!roomExposureAllowed(g.keys())||!noBlockEntities(g.keys()))return false;
+        for(int i=0;i<g.cells().size();i++){
+            var d=g.cells().get(i);var prior=samples.get(d.key());String expected=i>0&&i<=placed?d.after():d.before();
+            if(!initialDoorCellCurrent(d.key(),prior,expected))return false;
+            if(d.changes()&&writing&&(!permission.test(new MutationIntent(g.id(),g.tower(),d.key(),d.revision(),d.before(),d.after()))||!doorSweepEmpty(d.key())))return false;
+        }
+        return true;
+    }
+    private boolean initialDoorCellCurrent(CellKey c,Observation prior,String expected){
+        if(prior==null||prior.availability()!=Availability.ENTITY_TICKING||!level.isInWorldBounds(pos(c)))return false;
+        var actual=observe(c);if(actual.availability()!=Availability.ENTITY_TICKING||actual.generation()!=prior.generation()||!expected.equals(actual.fingerprint()))return false;
+        var k=key(c);
+        if(!level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.pack(k.x(),k.z()))||!level.isPositionEntityTicking(pos(c)))return false;
+        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)if(level.getChunkSource().getChunkNow(k.x()+dx,k.z()+dz)==null)return false;
+        return true;
+    }
+    @Override public WriteResult compareWrite(CellGroup g,Map<CellKey,Observation> before){
+        owner();if(!ready(g,before))return refuse("INITIAL_DOOR_PREFLIGHT");
+        // Sorted exact column: unchanged support, lower, upper. Use the same known-shape
+        // flags as Fleet doors; never guess rollback or claim REFUSED after a possible effect.
+        for(int i=1;i<=2;i++){
+            if(!initialDoorObserved(g,before,i-1,true))return i==1?refuse("INITIAL_DOOR_LATE_PREFLIGHT"):WriteResult.UNKNOWN;
+            var d=g.cells().get(i);int flags=Block.UPDATE_CLIENTS|Block.UPDATE_SUPPRESS_DROPS|Block.UPDATE_KNOWN_SHAPE;
+            if(!level.setBlock(pos(d.key()),DOORS.get(d.after()),flags))return WriteResult.UNKNOWN;
+            writes++;
+        }
+        return initialDoorObserved(g,before,2,true)?WriteResult.APPLIED:WriteResult.UNKNOWN;
     }
     private WriteResult refuse(String reason){lastRefusal=reason;refusals++;return WriteResult.REFUSED_NO_WRITE;}
 }

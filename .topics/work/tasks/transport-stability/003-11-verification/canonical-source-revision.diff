@@ -1,0 +1,560 @@
+--- /dev/null
++++ b/src/main/java/com/simblocktower/foundation/CanonicalMobilityScope.java
+@@ -0,0 +1,61 @@
++package com.simblocktower.foundation;
++
++import com.simblocktower.foundation.core.Ids.CellKey;
++import com.simblocktower.foundation.journal.Transition;
++import com.simblocktower.foundation.navigation.RouteNetwork.Leg;
++import com.simblocktower.foundation.lift.InitialShaftGeometry;
++import com.simblocktower.foundation.lift.LiftTypes.*;
++import com.simblocktower.foundation.lift.ShaftSpaceIndex.Layout;
++import com.simblocktower.foundation.world.*;
++import java.util.*;
++import java.util.function.Supplier;
++
++/** Select an already owner-backed first ordinary transport scope. No initialization,
++ * automatic Start, new room/service, physical proof or journal command. */
++public record CanonicalMobilityScope(Service service,UUID car,Layout layout,
++                                    StationAccessCommissioning.ObservationPlan stations,Set<CellKey> transferred){
++    public CanonicalMobilityScope{Objects.requireNonNull(service);Objects.requireNonNull(car);Objects.requireNonNull(layout);Objects.requireNonNull(stations);transferred=Set.copyOf(transferred);}
++    public static Optional<CanonicalMobilityScope> select(SimulationRoot root,WorldCellsPort world){
++        if(!root.towers.state().started()||root.calendar.state().isEmpty()||root.towers.activeCount()!=1)return Optional.empty();
++        var c=root.lifts.soleCar().orElse(null);if(c==null)return Optional.empty();
++        var s=root.lifts.service(c.service()).orElseThrow();var l=root.lifts.layout(s.id()).orElse(null);
++        if(!root.towers.activeTowers().getFirst().tower().equals(s.tower())||l==null||s.profile()!=Profile.STANDARD||!l.dimension().equals("minecraft:overworld")||s.capacity()>21)return Optional.empty();
++        return root.stationAccessCommissioning.reviewedPlan(s.id(),world).flatMap(p->owned(root,s,c,l,p));
++    }
++    private static Optional<CanonicalMobilityScope> owned(SimulationRoot root,Service s,Car car,Layout l,StationAccessCommissioning.ObservationPlan p){
++        Set<CellKey> exact;try{exact=InitialShaftGeometry.exclusive(s,l);}catch(IllegalArgumentException ex){return Optional.empty();}
++        var actual=root.builds.shaftTransferCells();
++        if(!actual.keySet().equals(exact)||actual.values().stream().anyMatch(id->!id.equals(s.id())))return Optional.empty();
++        // Bounded first native scope, no room observation mistaken for shaft ownership.
++        if(p.cells().size()>4096||p.cells().stream().anyMatch(exact::contains))return Optional.empty();
++        return Optional.of(new CanonicalMobilityScope(s,car.id(),l,p,exact));
++    }
++    public boolean current(SimulationRoot root,WorldCellsPort world){return select(root,world).filter(this::equals).isPresent();}
++    public boolean walkAllows(Leg leg,CellKey cell){
++        for(var stop:stations.access().stops()){
++            if(stop.onward().equals(leg))return stop.walk().contains(cell)&&!stop.queue().contains(cell);
++            if(stop.entry().equals(leg))return stations.rooms().stream().filter(r->r.section().id().equals(stop.room().section())).anyMatch(r->r.walks().getOrDefault(leg.edge(),List.of()).contains(cell));
++        }
++        return false;
++    }
++    public boolean anchorAllows(UUID node,CellKey cell){return stations.rooms().stream().flatMap(r->r.nodes().stream()).anyMatch(n->n.id().equals(node)&&n.anchor().equals(cell))&&stations.access().stops().stream().anyMatch(s->s.walk().contains(cell));}
++    public boolean owns(CellGroup g){return g.subject().equals(car)&&g.tower().equals(service.tower())&&transferred.containsAll(g.keys());}
++
++    /** One synchronous owner-thread permission window for an exact currently
++     * derived Fleet group. All physical checks and durable effects remain gateway/port owned. */
++    public static final class Effects {
++        private final Thread owner=Thread.currentThread();private final SimulationRoot root;private final CanonicalMobilityScope scope;
++        private CellGroup armed;
++        public Effects(SimulationRoot root,CanonicalMobilityScope scope){this.root=Objects.requireNonNull(root);this.scope=Objects.requireNonNull(scope);}
++        private void owner(){if(Thread.currentThread()!=owner)throw new IllegalStateException("mobility effect owner only");}
++        public boolean permits(MutationIntent i){
++            owner();var g=armed;if(g==null||!i.id().equals(g.id())||!i.tower().equals(g.tower()))return false;
++            return g.cells().stream().filter(CellGroup.Delta::changes).anyMatch(d->i.cell().equals(d.key())&&i.expectedRevision()==d.revision()&&i.before().equals(d.before())&&i.after().equals(d.after()));
++        }
++        public Transition<WorldMutationGateway.Result> execute(CellGroup g,boolean recovery,WorldCellsPort world,Supplier<Transition<WorldMutationGateway.Result>> command){
++            owner();if(armed!=null)throw new IllegalStateException("nested mobility effect");
++            if(!scope.owns(g)||!scope.current(root,world)||!root.fleetProjectionCurrent(g,recovery))return Transition.done(new WorldMutationGateway.Result(WorldMutationGateway.Code.PENDING,"ORDINARY_EFFECT_SCOPE_WAIT"));
++            armed=g;try{return command.get();}finally{armed=null;}
++        }
++    }
++}
+--- a/src/main/java/com/simblocktower/foundation/SimulationDriver.java
++++ b/src/main/java/com/simblocktower/foundation/SimulationDriver.java
+@@ -131,6 +131,15 @@
+     private boolean tripSweepComplete, alarmSweepComplete;
+     private EffectOutbox.Effect awaitingAck;
+     private String halt;
++    private java.util.function.BooleanSupplier runGuard=()->true;
++    private boolean runGuardInstalled;
++    /** Optional ordinary composition fence. Checked after ACK and again inside
++     * every queued plan; never used to manufacture domain evidence. */
++    public void installRunGuard(java.util.function.BooleanSupplier guard){
++        if(runGuardInstalled||latestObservedVanillaTick!=Long.MIN_VALUE)throw new IllegalStateException("run guard already installed or started");
++        runGuard=Objects.requireNonNull(guard);runGuardInstalled=true;
++    }
++
+     private long agenda,tripAttempts,tripArrivals,tripLegs,tripBlocked,advances,securityReceives,securityAcks;
+ 
+     SimulationDriver(SimulationRoot root,AsyncCommandLane lane,Ports ports,Set<Mode> modes,int routeBudget){this(root,lane,ports,modes,routeBudget,null,0);}
+@@ -193,6 +202,7 @@
+         // Some completion metrics require projections; finish only after the lane is idle.
+         if(!lane.idle())return result(State.WORKING,pending==null?"EXTERNAL_COMMAND_PENDING":"WAIT_DURABLE_ACK");
+         if(pending!=null&&!finish())return halt==null?result(State.WORKING,"WAIT_DURABLE_ACK"):result(State.HALTED,halt);
++        if(!runGuard.getAsBoolean())return stop("COMPOSITION_SCOPE_REVOKED");
+         committedRoomMaintenance.run();
+         var result=planNext(observedVanillaTick,advanceBudget);
+         // Only when the initial pump had no queued command to plan. One plan and
+@@ -546,7 +556,10 @@
+         return stop("UNREGISTERED_AGENDA_RULE:"+id);
+     }
+     private <T> Result submit(Work kind,Supplier<Transition<T>> command){
+-        var ticket=lane.submit(command);
++        var ticket=lane.submit(()->{
++            if(!runGuard.getAsBoolean())throw new IllegalStateException("COMPOSITION_SCOPE_REVOKED");
++            return command.get();
++        });
+         if(ticket.isEmpty())return stop("COMMAND_LANE_UNAVAILABLE");
+         pending=ticket.get();work=kind;return result(State.WORKING,kind.name());
+     }
+--- a/src/main/java/com/simblocktower/foundation/SimulationRoot.java
++++ b/src/main/java/com/simblocktower/foundation/SimulationRoot.java
+@@ -310,6 +310,11 @@
+         }
+         return Optional.of(new CellGroup(id,s.tower(),car.id(),car.revision(),a.session(),a.observationEpoch(),CabinGeometry.lifecycleCommand(p),deltas));
+     }
++    /** The ordinary native effect scope may ask the existing owner to rederive
++     * its exact group, never arm a construction command or grant physical proof. */
++    public boolean fleetProjectionCurrent(CellGroup g,boolean recovery){
++        return !InitialDoorPlacement.COMMAND.equals(g.command())&&projectionGroupCurrent(g,recovery);
++    }
+     private boolean projectionGroupCurrent(CellGroup g,boolean recovery){
+         if(InitialDoorPlacement.COMMAND.equals(g.command()))return !recovery&&initialDoors.current(g);
+         if(g.command().startsWith(CabinGeometry.DOCK_LIFECYCLE+":")){
+--- a/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java
++++ b/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java
+@@ -196,6 +196,11 @@
+         people.installCarrierGuard(id->{var t=tickets.get(id);return t!=null&&t.state()!=TicketState.WAITING;});
+         people.installPlayerIdentityGuard(id->{var t=tickets.get(id);return t!=null&&t.player();});
+     }
++    /** Bounded first ordinary composition: exactly one existing service and one car.
++     * Not a physical or reconciliation receipt. */
++    public Optional<Car> soleCar(){
++        journal.requireHealthy();return services.size()==1&&cars.size()==1?Optional.of(cars.values().iterator().next()):Optional.empty();
++    }
+     public Optional<Service> service(UUID id){journal.requireHealthy();return Optional.ofNullable(services.get(id));}
+     public Optional<Car> car(UUID id){journal.requireHealthy();return Optional.ofNullable(cars.get(id));}
+     public Optional<Ticket> ticket(UUID person){journal.requireHealthy();return Optional.ofNullable(tickets.get(person));}
+--- a/src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java
++++ b/src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java
+@@ -38,7 +38,7 @@
+     public Transition<WorldMutationGateway.Result> planStep(Action action,Pose from){
+         owner();if(closed||runtime.root.lifts.car(action.car()).filter(c->c.service().equals(service)).isEmpty())return pending("CARRIER_SCOPE_UNAVAILABLE");
+         var group=runtime.root.carrierGroup(action,from,palette).orElse(null);
+-        return group==null?pending("CARRIER_GROUP_AUTHORITY_WAIT"):runtime.root.world.planGroupAdvance(group,new StepPort(action,from));
++        return group==null?pending("CARRIER_GROUP_AUTHORITY_WAIT"):runtime.fleetGroup(group,false,new StepPort(action,from));
+     }
+     private static Transition<WorldMutationGateway.Result> pending(String reason){return Transition.done(new WorldMutationGateway.Result(WorldMutationGateway.Code.PENDING,reason));}
+     private static Optional<Transition<LiftFleet.Result>> waiting(String reason){return Optional.of(Transition.done(new LiftFleet.Result(LiftFleet.Outcome.WAITING,reason)));}
+@@ -95,11 +95,11 @@
+             public WriteResult compareWrite(CellGroup g,Map<CellKey,Observation> observed){
+                 if(!ready(g,observed))return WriteResult.REFUSED_NO_WRITE;
+                 var result=runtime.port.doorWrite(g,observed);
+-                System.out.println("SBT_STATION_DOOR operation="+g.id().value()+" car="+a.car()+" station="+car.station()+" phase="+a.phase()+" cells="+g.cells()+" result="+result+" post="+runtime.posts());
++                if(runtime.diagnostic())System.out.println("SBT_STATION_DOOR operation="+g.id().value()+" car="+a.car()+" station="+car.station()+" phase="+a.phase()+" cells="+g.cells()+" result="+result+" post="+runtime.posts());
+                 return result;
+             }
+         };
+-        return movingTransition(recovery?runtime.root.world.planReopenRestoredGroup(group,port):runtime.root.world.planGroupAdvance(group,port));
++        return movingTransition(runtime.fleetGroup(group,recovery,port));
+     }
+     /** Demand-driven removal/revival of an EMPTY car. Like a carrier step, this
+      * is one original group with durable intent, fresh preflight and final readback. */
+@@ -117,11 +117,11 @@
+             public WriteResult compareWrite(CellGroup g,Map<CellKey,Observation> observed){
+                 if(!ready(g,observed))return WriteResult.REFUSED_NO_WRITE;
+                 var result=runtime.port.carrierWrite(g,observed,deck,deck,()->true,()->read.lifecycleObserved(a,!park));
+-                System.out.println("SBT_DOCK_LIFECYCLE operation="+g.id().value()+" car="+a.car()+" station="+car.station()+" phase="+a.phase()+" cells="+g.cells().size()+" result="+result+" post="+runtime.posts());
++                if(runtime.diagnostic())System.out.println("SBT_DOCK_LIFECYCLE operation="+g.id().value()+" car="+a.car()+" station="+car.station()+" phase="+a.phase()+" cells="+g.cells().size()+" result="+result+" post="+runtime.posts());
+                 return result;
+             }
+         };
+-        return movingTransition(recovery?runtime.root.world.planReopenRestoredGroup(group,port):runtime.root.world.planGroupAdvance(group,port));
++        return movingTransition(runtime.fleetGroup(group,recovery,port));
+     }
+     boolean lifecycleObserved(Action a){
+         owner();var original=runtime.root.world.group(CabinGeometry.lifecycleId(a)).orElse(null);
+@@ -132,7 +132,7 @@
+     private Transition<WorldMutationGateway.Result> reopen(Action a,Pose from){
+         var g=runtime.root.carrierRecoveryGroup(a,from,palette).orElse(null);
+         if(g==null)return Transition.done(new WorldMutationGateway.Result(WorldMutationGateway.Code.QUARANTINED,"CARRIER_RECOVERY_AUTHORITY_WAIT"));
+-        return runtime.root.world.planReopenRestoredGroup(g,new StepPort(a,from));
++        return runtime.fleetGroup(g,true,new StepPort(a,from));
+     }
+     private static Optional<Transition<LiftFleet.Result>> movingTransition(Transition<WorldMutationGateway.Result> t){
+         // Only a new durable attempt or verified physical receipt is progress.
+@@ -168,7 +168,7 @@
+             if(Math.abs(dx)+Math.abs(dy)+Math.abs(dz)!=1||!clearTranslation(before,g,step,dx,dy,dz))return WriteResult.REFUSED_NO_WRITE;
+             var result=runtime.port.carrierWrite(g,observed,Math.toIntExact(a.minY()),Math.toIntExact(b.minY()),()->move(before,dx,dy,dz),()->confirmStep(before,step,dx,dy,dz));
+             if(result==WriteResult.APPLIED)publishPlayers(before);
+-            System.out.println("SBT_CARRIER_STEP operation="+g.id().value()+" car="+g.subject()+" revision="+g.revision()+" session="+g.session()+" epoch="+g.epoch()+" from="+from+" to="+step.after().pose()+" cells="+g.cells().size()+" riders="+before.riders().stream().map(r->r.person()+":"+r.entity()+":"+r.generation()+":"+r.epoch()).toList()+" result="+result+" post="+runtime.posts());
++            if(runtime.diagnostic())System.out.println("SBT_CARRIER_STEP operation="+g.id().value()+" car="+g.subject()+" revision="+g.revision()+" session="+g.session()+" epoch="+g.epoch()+" from="+from+" to="+step.after().pose()+" cells="+g.cells().size()+" riders="+before.riders().stream().map(r->r.person()+":"+r.entity()+":"+r.generation()+":"+r.epoch()).toList()+" result="+result+" post="+runtime.posts());
+             return result;
+         }
+     }
+--- a/src/main/java/com/simblocktower/neoforge/NativeCabinReadback.java
++++ b/src/main/java/com/simblocktower/neoforge/NativeCabinReadback.java
+@@ -45,7 +45,7 @@
+         lease=runtime.port.retainAll(keys);
+     }
+     private void owner(){if(Thread.currentThread()!=owner)throw new IllegalStateException("cabin observation owner only");}
+-    private boolean readable(){return !closed&&presence.movementAvailable()&&runtime.root.healthy()&&!runtime.lane.metrics().inFlight();}
++    private boolean readable(){return !closed&&presence.movementAvailable()&&runtime.root.healthy()&&!runtime.lane.metrics().inFlight()&&runtime.mobilityCurrent();}
+     private Car current(Action a){
+         if(!readable())return null;
+         var car=runtime.root.lifts.car(a.car()).orElse(null);
+--- a/src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java
++++ b/src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java
+@@ -77,16 +77,17 @@
+         motion=candidate;read=motion.observations();
+     }
+     private void owner(){if(Thread.currentThread()!=owner)throw new IllegalStateException("lift access owner only");}
+-    private boolean readable(){return !closed&&presence.movementAvailable()&&runtime.root.healthy()&&!runtime.lane.metrics().inFlight();}
++    private boolean readable(){return !closed&&presence.movementAvailable()&&runtime.root.healthy()&&!runtime.lane.metrics().inFlight()&&runtime.mobilityCurrent();}
+     public LiftStepper.Ports ports(AccessPolicy policy){owner();return new LiftStepper.Ports((p,t)->stations.containsKey(t.current().from())&&stations.containsKey(t.current().to())?Optional.of(service.id()):Optional.empty(),policy,this,this);}
+-    @Override public Optional<Transition<Result>> planMoving(Action a){return motion.planMoving(a);}
+-    @Override public Optional<Transition<Result>> planDock(Action a){return motion.planDock(a);}
+-    @Override public Optional<Transition<Result>> planDockLifecycle(Action a){return motion.planDockLifecycle(a);}
++    @Override public Optional<Transition<Result>> planMoving(Action a){return readable()?motion.planMoving(a):Optional.of(Transition.done(new Result(Outcome.WAITING,"ORDINARY_SCOPE_WAIT")));}
++    @Override public Optional<Transition<Result>> planDock(Action a){return readable()?motion.planDock(a):Optional.of(Transition.done(new Result(Outcome.WAITING,"ORDINARY_SCOPE_WAIT")));}
++    @Override public Optional<Transition<Result>> planDockLifecycle(Action a){return readable()?motion.planDockLifecycle(a):Optional.of(Transition.done(new Result(Outcome.WAITING,"ORDINARY_SCOPE_WAIT")));}
+     private static CellKey dy(CellKey c,int delta){return new CellKey(c.dimension(),c.x(),Math.addExact(c.y(),delta),c.z());}
+     private boolean fresh(CellKey cell,String value){
+         if(runtime.root.world.cellState(cell).filter(c->!c.quarantined()&&c.owner().equals(service.tower())&&c.expected().equals(value)).isEmpty()||runtime.root.world.activeOperation(cell).isPresent())return false;
+         var o=runtime.port.observe(cell);return o.availability()==Availability.ENTITY_TICKING&&value.equals(o.fingerprint())&&runtime.level().areEntitiesLoaded(ChunkPos.pack(cell.x()>>4,cell.z()>>4))&&runtime.level().isPositionEntityTicking(new BlockPos(cell.x(),cell.y(),cell.z()));
+     }
++    boolean ordinaryWalkReady(CellKey foot){return readable()&&stations.values().stream().anyMatch(s->s.walk().contains(foot))&&walkReady(foot);}
+     private boolean walkReady(CellKey foot){
+         var support=runtime.root.world.cellState(dy(foot,-1)).map(WorldMutationGateway.Cell::expected).orElse("");
+         return StationDoor.support(support)&&fresh(dy(foot,-1),support)&&fresh(foot,"air")&&fresh(dy(foot,1),"air")&&runtime.port.noBlockEntities(List.of(dy(foot,-1),foot,dy(foot,1)));
+@@ -308,7 +309,7 @@
+      * bodies only, in one no-write transition. The subsequent Fleet REJOIN must
+      * freshly prove the whole manifest; this does not arm a car or move a body. */
+     @Override public Optional<Transition<Result>> planRejoin(Action a){
+-        owner();if(!readable())return rejoinDenied("OBSERVATION_UNAVAILABLE",Optional.of(Transition.done(new Result(Outcome.WAITING,"REJOIN_OBSERVATION_WAIT"))));
++        owner();if(!readable()||!runtime.stationEffectsCurrent())return rejoinDenied("OBSERVATION_UNAVAILABLE",Optional.of(Transition.done(new Result(Outcome.WAITING,"REJOIN_OBSERVATION_WAIT"))));
+         var c=runtime.root.lifts.car(a.car()).orElse(null);
+         if(c==null||!c.service().equals(service.id())||c.phase()!=Phase.BOARD)return Optional.empty();
+         var sample=rejoinSample(a,c,runtime.root.lifts.manifest(c.id()));
+@@ -565,7 +566,7 @@
+     private boolean safeQueue(Ticket t){var s=stations.get(t.from());return queueAt(t,runtime.root.routes.node(t.from()).orElseThrow().anchor())||s.queue().stream().anyMatch(k->queueAt(t,k));}
+     private boolean doorReceipt(Action a,Car c,boolean open){return runtime.root.world.group(StationDoor.id(a)).filter(g->g.phase()==WorldMutationGateway.Phase.VERIFIED).isPresent()&&read.stationary(a).status()==NativeCabinReadback.Status.MATCH&&read.doorObserved(a,c.station(),open);}
+     @Override public Proof prove(Check check,Action a,Service s,Car intent,List<Ticket> affected,List<Ticket> custody){
+-        owner();if(!readable()||!service.equals(s)||!runtime.root.lifts.action(a.car()).filter(a::equals).isPresent()||(players()==null&&(affected.stream().anyMatch(Ticket::player)||custody.stream().anyMatch(Ticket::player))))return Proof.DENIED;
++        owner();if(!readable()||!runtime.stationEffectsCurrent()||!service.equals(s)||!runtime.root.lifts.action(a.car()).filter(a::equals).isPresent()||(players()==null&&(affected.stream().anyMatch(Ticket::player)||custody.stream().anyMatch(Ticket::player))))return Proof.DENIED;
+         var c=runtime.root.lifts.car(a.car()).orElseThrow();
+         // Explicit normal loaded slice; never turn a diagnostic or unsupported state into physical proof.
+         boolean result=switch(check){
+--- a/src/main/java/com/simblocktower/neoforge/NativeMovementController.java
++++ b/src/main/java/com/simblocktower/neoforge/NativeMovementController.java
+@@ -49,7 +49,7 @@
+     }
+     NativeMovementController(ServerFoundationRuntime runtime,NativeStationPresence presence){this.runtime=runtime;this.presence=presence;level=runtime.level();}
+     private void owner(){if(Thread.currentThread()!=owner)throw new IllegalStateException("movement owner only");}
+-    private boolean readable(){return !closed&&presence.movementAvailable()&&runtime.root.healthy()&&!runtime.lane.metrics().inFlight();}
++    private boolean readable(){return !closed&&presence.movementAvailable()&&runtime.root.healthy()&&!runtime.lane.metrics().inFlight()&&runtime.mobilityCurrent();}
+     private static BlockPos pos(CellKey c){return new BlockPos(c.x(),c.y(),c.z());}
+     /** A loaded two-block halo around a foot position, including entity-ticking state.
+      * Never request a chunk; vanilla search is not a force-load service. */
+@@ -75,6 +75,7 @@
+         // no fabricated arrival, no replan from an inferred position.
+         boolean recovery=root.trips.routeChanged(t);
+         if(!recovery&&root.trips.action(p.id()).isEmpty())return null;
++        if(!runtime.walkCell(p.id(),t.serial(),t.index(),(recovery?origin:target).anchor()))return null;
+         return new Goal(p.id(),t.serial(),t.index(),p.body().generation(),root.people.observationEpoch(p.id()),origin,recovery?origin:target,(recovery?origin:target).anchor(),t.current().mode(),recovery,null);
+     }
+     /** Actual current full-body support and destination fit, independent of path completion. */
+@@ -86,19 +87,19 @@
+         return g!=null&&g.lift()==null&&!g.recovery()&&g.target().equals(target)&&v!=null&&v.getBrain() instanceof BrainFence&&current(p,v)&&v.isNoAi()&&(scaffoldAccess==null||scaffoldAccess.arrivalAllowed(p,v,target))&&at(v,target.anchor());
+     }
+     @Override public boolean safeAt(Person p,Node anchor){
+-        owner();if(!readable()||!p.anchor().equals(anchor.id())||!runtime.root.routes.node(anchor.id()).filter(anchor::equals).isPresent()||runtime.root.lifts.ticket(p.id()).filter(t->t.state()!=com.simblocktower.foundation.lift.LiftTypes.TicketState.WAITING).isPresent())return false;
++        owner();if(!readable()||!runtime.anchorCell(anchor.id(),anchor.anchor())||!p.anchor().equals(anchor.id())||!runtime.root.routes.node(anchor.id()).filter(anchor::equals).isPresent()||runtime.root.lifts.ticket(p.id()).filter(t->t.state()!=com.simblocktower.foundation.lift.LiftTypes.TicketState.WAITING).isPresent())return false;
+         var v=presence.boundBody(p);return v!=null&&v.getBrain() instanceof BrainFence&&current(p,v)&&v.isNoAi()&&(scaffoldAccess==null||scaffoldAccess.arrivalAllowed(p,v,anchor))&&at(v,anchor.anchor());
+     }
+     private static void pause(Villager v){v.setNoAi(true);}
+     private static void stop(Villager v){v.getNavigation().stop();pause(v);}
+-    private void status(Villager v,Grant g,String state){if(!state.equals(g.status)){g.status=state;var b=v.getBoundingBox();System.out.println("SBT_MOVEMENT person="+g.goal.person()+" entity="+v.getUUID()+" trip="+g.goal.trip()+" leg="+g.goal.leg()+" binding="+g.goal.binding()+" epoch="+g.goal.epoch()+" target="+g.goal.target().id()+" feet="+g.goal.feet()+" pathTarget="+g.destination()+" lift="+(g.goal.lift()==null?"none":g.goal.lift().kind())+" recovery="+g.goal.recovery()+" status="+state+" post="+runtime.posts()+" box="+b.minX+","+b.minY+","+b.minZ+","+b.maxX+","+b.maxY+","+b.maxZ);}}
++    private void status(Villager v,Grant g,String state){if(!state.equals(g.status)){g.status=state;var b=v.getBoundingBox();if(runtime.diagnostic())System.out.println("SBT_MOVEMENT person="+g.goal.person()+" entity="+v.getUUID()+" trip="+g.goal.trip()+" leg="+g.goal.leg()+" binding="+g.goal.binding()+" epoch="+g.goal.epoch()+" target="+g.goal.target().id()+" feet="+g.goal.feet()+" pathTarget="+g.destination()+" lift="+(g.goal.lift()==null?"none":g.goal.lift().kind())+" recovery="+g.goal.recovery()+" status="+state+" post="+runtime.posts()+" box="+b.minX+","+b.minY+","+b.minZ+","+b.maxX+","+b.maxY+","+b.maxZ);}}
+     private void waitFor(Villager v,Grant g,long now,String reason){stop(v);g.path=null;g.aligning=false;g.retryAt=now+RETRY_POSTS;status(v,g,reason);}
+     /** Interior leg must remain in its registered estate. OUTDOOR may use normal terrain.
+      * Lift paths additionally stay within the registered station/door scope. */
+     private boolean allowed(Goal g,int x,int y,int z){
+         if(!loaded(x,y,z))return false;var key=new CellKey(DIM,x,y,z);
+         if(g.lift()!=null){var access=liftAccess.get(g.lift().service());return access!=null&&access.pathCell(g.lift(),key);}
+-        return g.mode()==Mode.OUTDOOR||runtime.root.towers.ownerAt(key).filter(g.origin().tower()::equals).isPresent();
++        return runtime.walkCell(g.person(),g.trip(),g.leg(),key)&&(g.mode()==Mode.OUTDOOR||runtime.root.towers.ownerAt(key).filter(g.origin().tower()::equals).isPresent());
+     }
+     private boolean validPath(Goal g,Path p,CellKey destination){
+         if(p==null||!p.canReach()||!p.getTarget().equals(pos(destination))||p.getNodeCount()<1||p.getNodeCount()>MAX_PATH_NODES)return false;
+--- a/src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java
++++ b/src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java
+@@ -78,7 +78,7 @@
+         s.body.setNoGravity(arm||s.originalGravity);s.body.setDeltaMovement(0,0,0);
+         s.pending=new Frame(s.id,s.ticket,seq,arm,x(b),b.minY,z(b));s.acknowledged=false;s.sentAt=runtime.posts();
+         send(s);
+-        System.out.println("SBT_PLAYER_FRAME player="+s.body.getUUID()+" "+s.pending);
++        if(runtime.diagnostic())System.out.println("SBT_PLAYER_FRAME player="+s.body.getUUID()+" "+s.pending);
+     }
+     private void send(Session s){try{wire.frame(s.body,s.pending);}catch(RuntimeException ex){System.err.println("SBT_PLAYER_WIRE_WAIT "+s.id+" seq="+s.pending.sequence()+" "+ex);}}
+     private void retry(Session s){if(runtime.posts()-s.sentAt>=RETRY_POSTS){s.sentAt=runtime.posts();send(s);}}
+@@ -89,7 +89,7 @@
+         var s=sessions.get(sender.getUUID());if(s==null||s.body!=sender||body(sender.getUUID())!=sender||s.pending==null||s.acknowledged)return false;
+         var f=s.pending;
+         if(!f.session().equals(ack.session())||f.ticket()!=ack.ticket()||f.sequence()!=ack.sequence()||f.armed()!=ack.armed()||!atFrame(sender,f)||!near(f.x(),f.y(),f.z(),ack.x(),ack.y(),ack.z(),CLIENT_TOLERANCE))return false;
+-        s.acknowledged=true;System.out.println("SBT_PLAYER_ACK player="+sender.getUUID()+" session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" armed="+f.armed());return true;
++        s.acknowledged=true;if(runtime.diagnostic())System.out.println("SBT_PLAYER_ACK player="+sender.getUUID()+" session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" armed="+f.armed());return true;
+     }
+     /** Disposable same-column approach grant. Reaching it once must not cause a
+      * player to walk backwards on the next Post just because the next cell is outside
+--- a/src/main/java/com/simblocktower/neoforge/NativeStationPresence.java
++++ b/src/main/java/com/simblocktower/neoforge/NativeStationPresence.java
+@@ -72,7 +72,7 @@
+     public static String bindingMarker(UUID save,UUID person,long generation){if(generation<1)throw new IllegalArgumentException("body generation");return Objects.requireNonNull(save)+":"+Objects.requireNonNull(person)+":"+generation;}
+     private static CellKey dy(CellKey c,int delta){return new CellKey(c.dimension(),c.x(),Math.addExact(c.y(),delta),c.z());}
+     private static boolean footprint(RoomVolumeReadback room,CellKey c){return DIM.equals(c.dimension())&&"air".equals(room.expected().get(c))&&"air".equals(room.expected().get(dy(c,1)))&&Set.of("stone","iron").contains(room.expected().getOrDefault(dy(c,-1),""));}
+-    private boolean atRecordedAnchor(Person p,Node node){return !closed&&!uncertain&&root.people.person(p.id()).filter(p::equals).isPresent()&&root.routes.node(node.id()).filter(node::equals).isPresent()&&p.anchor().equals(node.id())&&root.lifts.ticket(p.id()).isEmpty();}
++    private boolean atRecordedAnchor(Person p,Node node){return !closed&&!uncertain&&runtime.mobilityCurrent()&&root.people.person(p.id()).filter(p::equals).isPresent()&&root.routes.node(node.id()).filter(node::equals).isPresent()&&p.anchor().equals(node.id())&&root.lifts.ticket(p.id()).isEmpty();}
+     private boolean eligible(Person p,Node node){return atRecordedAnchor(p,node)&&root.trips.trip(p.id()).isEmpty();}
+     /** PopulationLifecycle admits a visitor and its first trip atomically. A first body may
+      * materialize at that trip's actual origin, but never after a virtual leg has completed. */
+@@ -154,7 +154,7 @@
+     }
+     private void report(SpawnRequest r,String reason,Villager v){
+         if(reason.equals(r.observation))return;r.observation=reason;
+-        System.out.println("SBT_BODY person="+r.original.id()+" entity="+r.entity()+" state="+r.state+" reason="+reason+" post="+runtime.posts()+" ground="+(v!=null&&v.onGround())+" noAI="+(v!=null&&v.isNoAi()));
++        if(runtime.diagnostic())System.out.println("SBT_BODY person="+r.original.id()+" entity="+r.entity()+" state="+r.state+" reason="+reason+" post="+runtime.posts()+" ground="+(v!=null&&v.onGround())+" noAI="+(v!=null&&v.isNoAi()));
+     }
+     @Override public boolean uniqueBodyAt(Person p,UUID entity,long generation,Node node){
+         owner();if(!bodyAnchorEligible(p,node))return false;var room=stations.get(node.id());if(room==null)return false;
+@@ -165,7 +165,7 @@
+     @Override public boolean uniqueCurrentBody(Person p,UUID entity,long generation){owner();var node=root.routes.node(p.anchor()).orElse(null);return node!=null&&uniqueBodyAt(p,entity,generation,node);}
+     @Override public boolean current(Person p,UUID node){owner();var b=p.body();return root.trips.trip(p.id()).isEmpty()&&p.anchor().equals(node)&&b.state()==BodyState.ACTIVE&&root.people.authorizes(p.id(),b.entity(),b.generation())&&uniqueCurrentBody(p,b.entity(),b.generation());}
+     /** One canonical section/profile readback for both station and business admission. */
+-    boolean qualified(Section section){owner();var room=sections.get(section.id());return !closed&&!uncertain&&room!=null&&room.completeCheck(section).matches();}
++    boolean qualified(Section section){owner();var room=sections.get(section.id());return !closed&&!uncertain&&runtime.mobilityCurrent()&&room!=null&&room.completeCheck(section).matches();}
+     boolean coversReception(ReceptionBook.Layout layout){owner();var room=sections.get(layout.section());return layout.distinctRentalApplicant()&&room!=null&&room.profile().section().tower().equals(layout.tower())&&layout.nodes().stream().allMatch(n->stations.get(n)==room);}
+     Villager confirmedAt(UUID person,UUID node){owner();var p=root.people.person(person).orElse(null);if(p==null||!current(p,node))return null;return body(p,p.body().entity(),p.body().generation());}
+     /** Bounded server-side proximity check for the candidate interaction; not a UI or path proof. */
+@@ -212,7 +212,7 @@
+     /** One rotating registered station per Post, only after opt-in to loaded movement.
+      * Logical admission stays in PopulationLifecycle/PersonRegistry. No scan or invented person. */
+     void advanceInitialDemand(){
+-        owner();if(movement==null||!movementAvailable()||!root.healthy()||runtime.lane.metrics().inFlight()||pending.size()>=MAX_NODES)return;
++        owner();if(movement==null||!movementAvailable()||!root.healthy()||runtime.lane.metrics().inFlight()||pending.size()>=MAX_NODES||!runtime.mobilityCurrent())return;
+         UUID station=stationOrder.get(stationCursor);stationCursor=(stationCursor+1)%stationOrder.size();
+         root.people.nextInitialBodyAt(station,initialAfter.get(station)).ifPresent(id->{initialAfter.put(station,id);requestInitialBody(id);});
+     }
+@@ -224,7 +224,7 @@
+         if(state==AsyncCommandLane.State.UNKNOWN){finish(r,SpawnState.AMBIGUOUS);return;}
+         if(state==AsyncCommandLane.State.REJECTED){finish(r,SpawnState.REJECTED);return;}
+         if(!root.healthy()){finish(r,SpawnState.AMBIGUOUS);return;}
+-        if(state!=AsyncCommandLane.State.SUCCEEDED||runtime.lane.metrics().inFlight())return;
++        if(state!=AsyncCommandLane.State.SUCCEEDED||runtime.lane.metrics().inFlight()||!runtime.mobilityCurrent())return;
+         if(r.state==SpawnState.CREATED||r.state==SpawnState.WAIT_CONFIRM_ACK){advanceConfirmation(r);return;}
+         var p=root.people.require(r.original.id());var reserved=r.ticket.value();
+         if(!p.body().equals(reserved.body())||!initialEligible(p,r.node)||p.body().state()!=BodyState.RESERVED||!p.body().entity().equals(r.entity())||uncertain){finish(r,SpawnState.AMBIGUOUS);return;}
+--- /dev/null
++++ b/src/main/java/com/simblocktower/neoforge/OrdinaryMobilityRuntime.java
+@@ -0,0 +1,94 @@
++package com.simblocktower.neoforge;
++
++import com.simblocktower.foundation.CanonicalMobilityScope;
++import com.simblocktower.foundation.core.Ids.CellKey;
++import com.simblocktower.foundation.navigation.RouteNetwork.Leg;
++import com.simblocktower.foundation.SimulationDriver;
++import com.simblocktower.foundation.business.CashTypes;
++import com.simblocktower.foundation.lift.LiftFleet;
++import com.simblocktower.foundation.lift.LiftTypes.Service;
++import com.simblocktower.foundation.navigation.RouteNetwork.Mode;
++import com.simblocktower.foundation.person.PersonRegistry.Person;
++import com.simblocktower.foundation.journal.Transition;
++import com.simblocktower.foundation.world.*;
++import java.util.*;
++
++/** Actual ordinary lifecycle for the first supported existing save. It is not a
++ * first-construction recipe. A missing/stale/unsupported profile grants nothing. */
++final class OrdinaryMobilityRuntime implements AutoCloseable {
++    private final ServerFoundationRuntime runtime;
++    private final NativePlayerCarrier.Wire wire;
++    private CanonicalMobilityScope selected;
++    private CanonicalMobilityScope.Effects effects;
++    private NativeLiftAccess lift;
++    private boolean installed,revoked,closed;
++    private long checkedSequence=-1;
++    OrdinaryMobilityRuntime(ServerFoundationRuntime runtime,NativePlayerCarrier.Wire wire){this.runtime=runtime;this.wire=Objects.requireNonNull(wire);}
++    /** Only after the real port Post, never in the journal replay or on a client packet. */
++    void advance(){
++        if(closed||revoked||installed||!runtime.root.healthy()||!runtime.lane.idle())return;
++        if(selected==null){
++            if(checkedSequence==runtime.root.sequence())return;
++            checkedSequence=runtime.root.sequence();
++            var candidate=CanonicalMobilityScope.select(runtime.root,runtime.port).orElse(null);
++            if(candidate!=null&&runtime.restoreStationAccess(candidate.service().id()))selected=candidate;
++            return;
++        }
++        if(!selected.current(runtime.root,runtime.port)){
++            runtime.closeStationPreparation();selected=null;checkedSequence=-1;return;
++        }
++        if(runtime.currentStationPlan().filter(selected.stations()::equals).isEmpty())return;
++        compose();
++    }
++    private void compose(){
++        var p=selected.stations();
++        var presence=runtime.installStationPresence(p.rooms());var movement=runtime.installMovement();
++        runtime.installPlayerCarrier(wire);
++        var stops=p.access().stops().stream().map(t->new NativeLiftAccess.StationAccess(t.station(),t.queue(),t.egress(),t.through(),t.walk())).toList();
++        lift=runtime.openLiftAccess(selected.service().id(),p.access().palette(),stops);
++        effects=new CanonicalMobilityScope.Effects(runtime.root,selected);
++        // Missing proof ports remain negative. No free build/payment path, no new
++        // population, no virtual mobility and no inferred revenue.
++        var driver=runtime.root.driver(new SimulationDriver.Ports(presence::qualified,(o,period,t)->CashTypes.RevenueProof.UNKNOWN,movement,(person,trip)->false,null,0,null,0,movement),Set.of(Mode.WALK,Mode.LIFT),64,null,0,null,null,lift.ports(accessPolicy()));
++        driver.installRunGuard(this::current);
++        runtime.installRoomInputProducer(driver,128);
++        runtime.closeStationPreparation();
++        checkedSequence=runtime.root.sequence();installed=true;
++        runtime.enableDriverPosts(()->ServerFoundationRuntime.ordinaryDayTime(runtime.level()),1000);
++    }
++    private LiftFleet.AccessPolicy accessPolicy(){
++        return new LiftFleet.AccessPolicy(){
++            public boolean allowed(Person person,Service s){return current()&&s.equals(selected.service());}
++            // Do not invent a public admission policy or a player interaction. The
++            // existing real ticket can retain its original custody, never a new one.
++            public boolean allowedPlayer(UUID player,Service s){return current()&&s.equals(selected.service())&&runtime.root.lifts.ticket(player).filter(t->t.player()&&t.service().equals(s.id())).isPresent();}
++        };
++    }
++    /** Logical configuration can be reused only within the installed journal
++     * sequence. Native body/block/chunk evidence is never cached here. */
++    boolean current(){
++        if(!installed||closed||revoked||!runtime.root.healthy()||runtime.lane.metrics().inFlight())return false;
++        if(checkedSequence!=runtime.root.sequence()){
++            checkedSequence=runtime.root.sequence();
++            if(!selected.current(runtime.root,runtime.port)){
++                halt();return false;
++            }
++        }
++        return true;
++    }
++    void halt(){if(!revoked){revoked=true;if(selected!=null)runtime.root.lifts.invalidateShaftObservation(selected.service().id());}}
++    boolean stationsCurrent(){return current()&&runtime.root.stationAccessCommissioning.currentPlan(selected.service().id(),runtime.port).filter(selected.stations()::equals).isPresent();}
++    boolean walkCell(UUID person,long trip,int leg,CellKey cell){
++        if(!current())return false;
++        var t=runtime.root.trips.trip(person).orElse(null);
++        return t!=null&&t.serial()==trip&&t.index()==leg&&t.current().mode()==Mode.WALK&&selected.walkAllows(new Leg(t.current().edge(),t.current().revision()),cell)&&lift.ordinaryWalkReady(cell);
++    }
++    boolean anchorCell(UUID node,CellKey cell){return current()&&selected.anchorAllows(node,cell)&&lift.ordinaryWalkReady(cell);}
++    boolean revoked(){return revoked||closed;}
++    boolean permits(MutationIntent i){return effects!=null&&current()&&effects.permits(i);}
++    Transition<WorldMutationGateway.Result> group(CellGroup g,boolean recovery,CellGroup.Port port){
++        if(!stationsCurrent())return Transition.done(new WorldMutationGateway.Result(WorldMutationGateway.Code.PENDING,"ORDINARY_PROFILE_WAIT"));
++        return effects.execute(g,recovery,runtime.port,()->recovery?runtime.root.world.planReopenRestoredGroup(g,port):runtime.root.world.planGroupAdvance(g,port));
++    }
++    @Override public void close(){if(closed)return;closed=true;if(lift!=null){lift.close();lift=null;}}
++}
+--- a/src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java
++++ b/src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java
+@@ -7,7 +7,7 @@
+ import com.simblocktower.foundation.StationAccessCommissioning;
+ import com.simblocktower.foundation.lift.StationAccessProfile;
+ import com.simblocktower.foundation.journal.*;
+-import com.simblocktower.foundation.world.MutationIntent;
++import com.simblocktower.foundation.world.*;
+ import net.minecraft.server.MinecraftServer;
+ import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.world.clock.WorldClocks;
+@@ -25,6 +25,7 @@
+     private final MinecraftServer server;private final Thread owner=Thread.currentThread();
+     private long posts,maxPumpNanos;
+     private StationAccessAttachment stationAttachment;
++    private OrdinaryMobilityRuntime ordinary;
+     private NativeInitialShaftRegistration shaftRegistration;
+     private RoomInputProducer roomProducer;private NativeStationPresence stationPresence;private NativeOfficeKeyCustody officeKeys;private NativeScaffoldAccess scaffoldAccess;private NativePlayerCarrier playerCarrier;
+     private java.util.List<RoomInputProducer.Restore> initialRoomRestore=java.util.List.of();
+@@ -35,6 +36,10 @@
+     /** Explicit native-world composition. Legacy journals cannot be silently claimed. */
+     public static ServerFoundationRuntime openBound(MinecraftServer server,Predicate<MutationIntent> permission,UnaryOperator<JournalStore> instrumentation)throws IOException{
+         return new ServerFoundationRuntime(server,permission,instrumentation,true);
++    }
++    public static ServerFoundationRuntime openOrdinary(MinecraftServer server,NativePlayerCarrier.Wire wire)throws IOException{
++        Objects.requireNonNull(wire);var runtime=openBound(server,intent->false,store->store);
++        runtime.ordinary=new OrdinaryMobilityRuntime(runtime,wire);return runtime;
+     }
+     private ServerFoundationRuntime(MinecraftServer server,Predicate<MutationIntent> permission,UnaryOperator<JournalStore> instrumentation,boolean bound)throws IOException{
+         this.server=Objects.requireNonNull(server);saveRoot=server.getWorldPath(LevelResource.ROOT).toRealPath();
+@@ -45,7 +50,16 @@
+         try{store=Objects.requireNonNull(instrumentation.apply(disk));}catch(RuntimeException e){disk.close();throw e;}
+         root=startup==null?new SimulationRoot(store):new SimulationRoot(store,java.util.random.RandomGenerator.getDefault(),null,startup.identity());
+         worldMarker=startup==null?null:startup.marker();try{if(startup!=null)startup.publish(server.overworld());}catch(RuntimeException ex){try{root.close();}catch(IOException close){ex.addSuppressed(close);}throw ex;}
+-        lane=root.enableRuntime(128);port=new NeoForgeCellPort(server.overworld(),root.chunks,i->permission.test(i)&&permitsOperationalProjection(i));
++        lane=root.enableRuntime(128);port=new NeoForgeCellPort(server.overworld(),root.chunks,i->(ordinary==null?permission.test(i):ordinary.permits(i))&&permitsOperationalProjection(i));
++    }
++    boolean mobilityCurrent(){checkOwner();return ordinary==null||ordinary.current();}
++    boolean stationEffectsCurrent(){checkOwner();return ordinary==null||ordinary.stationsCurrent();}
++    boolean walkCell(java.util.UUID person,long trip,int leg,com.simblocktower.foundation.core.Ids.CellKey cell){checkOwner();return ordinary==null||ordinary.walkCell(person,trip,leg,cell);}
++    boolean anchorCell(java.util.UUID node,com.simblocktower.foundation.core.Ids.CellKey cell){checkOwner();return ordinary==null||ordinary.anchorCell(node,cell);}
++    boolean diagnostic(){return ordinary==null;}
++    Transition<WorldMutationGateway.Result> fleetGroup(CellGroup g,boolean recovery,CellGroup.Port port){
++        checkOwner();if(ordinary!=null)return ordinary.group(g,recovery,port);
++        return recovery?root.world.planReopenRestoredGroup(g,port):root.world.planGroupAdvance(g,port);
+     }
+     /** A historical operational receipt is not a new native permit. Any still-pending
+      * original projection from it must pass the live barrier, including after boot/abort.
+@@ -180,11 +194,12 @@
+      * This seam does not register profiles, grant offscreen authority or scan the world. */
+     public void postObservedAtClock(ClockObservation observation){checkOwner();if(dayTime==null)throw new IllegalStateException("clock observation requires configured driver");postWithObservation(observation);}
+     private void postWithObservation(ClockObservation observation){
+-        checkOwner();long t=System.nanoTime();port.post();if(stationAttachment!=null)stationAttachment.post(posts+1);var clock=dayTime;long raw=clock==null?0:clock.getAsLong();
+-        if(roomProducer!=null&&clock!=null){roomProducer.reconcileCommittedProfiles();roomProducer.post(raw);}
++        checkOwner();long t=System.nanoTime();port.post();if(stationAttachment!=null)stationAttachment.post(posts+1);if(ordinary!=null)ordinary.advance();var clock=dayTime;long raw=clock==null?0:clock.getAsLong();
++        if(ordinary!=null&&clock!=null)ordinary.current();
++        if(roomProducer!=null&&clock!=null&&(ordinary==null||!ordinary.revoked())){roomProducer.reconcileCommittedProfiles();roomProducer.post(raw);}
+         Objects.requireNonNull(observation).sample(posts,raw);
+         if(playerCarrier!=null&&root.healthy()&&!lane.metrics().inFlight()){playerCarrier.retire();stationPresence.movementController().advancePlayers(onlinePlayers());}
+-        if(clock==null)lane.pump();else lastDriverResult=root.runtimePost(posts,raw,advanceBudget);
++        if(clock==null||ordinary!=null&&ordinary.revoked())lane.pump();else {lastDriverResult=root.runtimePost(posts,raw,advanceBudget);if(ordinary!=null&&lastDriverResult.state()==SimulationDriver.State.HALTED)ordinary.halt();}
+         if(stationPresence!=null){stationPresence.advanceInitialBody();stationPresence.advanceInitialDemand();}
+         if(officeKeys!=null)officeKeys.advance();
+         posts=Math.addExact(posts,1);maxPumpNanos=Math.max(maxPumpNanos,System.nanoTime()-t);
+@@ -196,7 +211,7 @@
+      * without a world step. Publish native marker only after the final seal ACK. Vanilla's actual
+      * subsequent native save is independent; a match at next startup is not chunk proof. */
+     public void stop()throws IOException{
+-        checkOwner();closeInitialShaft();closeStationPreparation();if(playerCarrier!=null)playerCarrier.close();if(officeKeys!=null)officeKeys.close();if(stationPresence!=null)stationPresence.close();if(scaffoldAccess!=null)scaffoldAccess.close();lane.cancelQueuedForShutdown();long deadline=System.nanoTime()+10_000_000_000L;drain(deadline);
++        checkOwner();if(ordinary!=null)ordinary.close();closeInitialShaft();closeStationPreparation();if(playerCarrier!=null)playerCarrier.close();if(officeKeys!=null)officeKeys.close();if(stationPresence!=null)stationPresence.close();if(scaffoldAccess!=null)scaffoldAccess.close();lane.cancelQueuedForShutdown();long deadline=System.nanoTime()+10_000_000_000L;drain(deadline);
+         try{
+             var evidence=worldMarker!=null&&roomProducer!=null&&root.healthy()?roomProducer.collectSealEvidence(Math.min(deadline-2_000_000_000L,System.nanoTime()+5_000_000_000L)):java.util.Map.<String,String>of();
+             if(roomProducer!=null&&root.healthy())roomProducer.close();
+--- a/src/main/java/com/simblocktower/neoforge/SimBlockTower.java
++++ b/src/main/java/com/simblocktower/neoforge/SimBlockTower.java
+@@ -13,7 +13,7 @@
+ import org.slf4j.Logger;
+ import java.util.UUID;
+ 
+-/** Ordinary mod composition, deliberately lane-only until owner-backed profiles are qualified. */
++/** Ordinary mod composition: existing owner-backed scope or lane-only. */
+ @Mod("simblocktower")
+ public final class SimBlockTower {
+     private static final Logger LOG = LogUtils.getLogger();
+@@ -21,8 +21,10 @@
+     // No published global runtime, packet authority, driver or test fixture.
+     private volatile ServerFoundationRuntime active;
+     private UUID save;
++    private final NativePlayerCarrier.Wire carrierWire;
+     public SimBlockTower(IEventBus bus) {
+         NativeScaffoldBlock.register(bus);
++        carrierWire=PlayerCarrierNetwork.register(bus,()->{var runtime=active;return runtime==null?null:runtime.playerCarrier();});
+         NeoForge.EVENT_BUS.register(this);
+         LOG.info("SBT_ACTIVATION mod_loaded");
+     }
+@@ -31,7 +33,7 @@
+         if (active != null) throw new IllegalStateException("SBT runtime already bound");
+         ServerFoundationRuntime candidate = null;
+         try {
+-            candidate = ServerFoundationRuntime.openBound(event.getServer(), intent -> false, store -> store);
++            candidate = ServerFoundationRuntime.openOrdinary(event.getServer(),carrierWire);
+             var identity = candidate.root.saveIdentity.identity().orElseThrow();
+             var matched = candidate.root.saveIdentity.matchedStartupBoundary();
+             long sequence = candidate.root.sequence();
+@@ -99,4 +101,9 @@
+             throw new IllegalStateException("SBT runtime stop failed", failure);
+         }
+     }
++    /** Client-only carrier input hook; diagnostics retain their own mod entry. */
++    @net.neoforged.fml.common.EventBusSubscriber(modid="simblocktower",value=net.neoforged.api.distmarker.Dist.CLIENT)
++    public static final class OrdinaryCarrierClient {
++        @SubscribeEvent public static void pre(net.neoforged.neoforge.client.event.ClientTickEvent.Pre event){PlayerCarrierClient.install();}
++    }
+ }

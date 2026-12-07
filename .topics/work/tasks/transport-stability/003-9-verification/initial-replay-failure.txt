@@ -1,0 +1,42 @@
+PASS three stops, exact 780-cell footprint and 378-cell mutable partition
+PASS missing construction scope rejected
+PASS pending dedicated sections rejected
+PASS all targets verified via actual ordinary construction/gateway commands in permissive test world
+PASS legacy readback cannot erase claims
+PASS full dedicated verified scope qualifies live readback
+PASS unload refuses handover
+PASS changed moving cell refuses handover
+PASS clearance independently required
+PASS queued handover rechecks availability before planning
+PASS naked release rejected
+PASS partial scope rejected
+PASS wrong recipient rejected
+PASS duplicate release rejected
+PASS wrong initial car station rejected by target geometry
+PASS all construction claims retained after negative frames
+PASS actual cross-owner registration committed
+PASS one journal transaction and no physical write during handover
+PASS all and only exclusive cells transferred to registered service
+PASS historical completion preserved, current construction ownership relinquished
+PASS static construction claims preserved
+PASS no physical movement or station access authority
+PASS new ordinary admission cannot reclaim external transferred door cell
+PASS ordinary gateway stage on transferred external door blocked
+PASS historical registration retry does not reacquire ownership
+PASS unchanged blocks cannot impersonate current construction receipt
+Exception in thread "main" java.lang.IllegalStateException: journal unavailable or commit pending
+	at com.simblocktower.foundation.journal.JournalEngine.requireHealthy(JournalEngine.java:121)
+	at com.simblocktower.foundation.resources.ResourceCoordinator.thread(ResourceCoordinator.java:28)
+	at com.simblocktower.foundation.resources.ResourceCoordinator.fenced(ResourceCoordinator.java:53)
+	at com.simblocktower.foundation.world.WorldMutationGateway.verifiedBaselineForFrame(WorldMutationGateway.java:116)
+	at com.simblocktower.foundation.construction.BuildPlanRegistry.shaftTransferTasksForFrame(BuildPlanRegistry.java:275)
+	at com.simblocktower.foundation.InitialShaftCommissioning.validateHandoverFrame(InitialShaftCommissioning.java:102)
+	at com.simblocktower.foundation.journal.JournalEngine.validateTransaction(JournalEngine.java:40)
+	at com.simblocktower.foundation.journal.JournalEngine.lambda$open$5(JournalEngine.java:108)
+	at com.simblocktower.foundation.journal.FileJournal.replayState(FileJournal.java:66)
+	at com.simblocktower.foundation.journal.JournalEngine.open(JournalEngine.java:87)
+	at com.simblocktower.foundation.SimulationRoot.<init>(SimulationRoot.java:184)
+	at com.simblocktower.foundation.SimulationRoot.<init>(SimulationRoot.java:101)
+	at com.simblocktower.foundation.SimulationRoot.<init>(SimulationRoot.java:100)
+	at com.simblocktower.foundation.SimulationRoot.<init>(SimulationRoot.java:99)
+	at com.simblocktower.foundation.ShaftConstructionHandoverCheck.main(ShaftConstructionHandoverCheck.java:123)

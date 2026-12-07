@@ -1,8 +1,13 @@
 package com.simblocktower.neoforge;
 import com.simblocktower.foundation.SimulationRoot;
 import com.simblocktower.foundation.SimulationDriver;
+import com.simblocktower.foundation.StationAccessAttachment;
+import com.simblocktower.foundation.InitialShaftCommissioning;
+import com.simblocktower.foundation.lift.InitialShaftGeometry;
+import com.simblocktower.foundation.StationAccessCommissioning;
+import com.simblocktower.foundation.lift.StationAccessProfile;
 import com.simblocktower.foundation.journal.*;
-import com.simblocktower.foundation.world.MutationIntent;
+import com.simblocktower.foundation.world.*;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.clock.WorldClocks;
@@ -19,6 +24,10 @@ public final class ServerFoundationRuntime {
     private final WorldSaveMarker worldMarker;
     private final MinecraftServer server;private final Thread owner=Thread.currentThread();
     private long posts,maxPumpNanos;
+    private StationAccessAttachment stationAttachment;
+    private OrdinaryMobilityRuntime ordinary;
+    private OrdinaryInitialCommissioning initialCommissioning;
+    private NativeInitialShaftRegistration shaftRegistration;
     private RoomInputProducer roomProducer;private NativeStationPresence stationPresence;private NativeOfficeKeyCustody officeKeys;private NativeScaffoldAccess scaffoldAccess;private NativePlayerCarrier playerCarrier;
     private java.util.List<RoomInputProducer.Restore> initialRoomRestore=java.util.List.of();
     private LongSupplier dayTime;private long advanceBudget;private SimulationDriver.Result lastDriverResult;
@@ -29,6 +38,10 @@ public final class ServerFoundationRuntime {
     public static ServerFoundationRuntime openBound(MinecraftServer server,Predicate<MutationIntent> permission,UnaryOperator<JournalStore> instrumentation)throws IOException{
         return new ServerFoundationRuntime(server,permission,instrumentation,true);
     }
+    public static ServerFoundationRuntime openOrdinary(MinecraftServer server,NativePlayerCarrier.Wire wire)throws IOException{
+        Objects.requireNonNull(wire);var runtime=openBound(server,intent->false,store->store);
+        runtime.ordinary=new OrdinaryMobilityRuntime(runtime,wire);return runtime;
+    }
     private ServerFoundationRuntime(MinecraftServer server,Predicate<MutationIntent> permission,UnaryOperator<JournalStore> instrumentation,boolean bound)throws IOException{
         this.server=Objects.requireNonNull(server);saveRoot=server.getWorldPath(LevelResource.ROOT).toRealPath();
         if(!Files.isDirectory(saveRoot))throw new IOException("not a save root");
@@ -38,7 +51,27 @@ public final class ServerFoundationRuntime {
         try{store=Objects.requireNonNull(instrumentation.apply(disk));}catch(RuntimeException e){disk.close();throw e;}
         root=startup==null?new SimulationRoot(store):new SimulationRoot(store,java.util.random.RandomGenerator.getDefault(),null,startup.identity());
         worldMarker=startup==null?null:startup.marker();try{if(startup!=null)startup.publish(server.overworld());}catch(RuntimeException ex){try{root.close();}catch(IOException close){ex.addSuppressed(close);}throw ex;}
-        lane=root.enableRuntime(128);port=new NeoForgeCellPort(server.overworld(),root.chunks,i->permission.test(i)&&permitsOperationalProjection(i));
+        lane=root.enableRuntime(128);port=new NeoForgeCellPort(server.overworld(),root.chunks,i->(ordinary==null?permission.test(i):ordinary.permits(i))&&permitsOperationalProjection(i));
+    }
+    /** Actual command source supplies the player, never a UUID or role from client text. */
+    public boolean startCommissioning(net.minecraft.server.level.ServerPlayer player,String declaration){
+        checkOwner();if(ordinary==null||initialCommissioning!=null||root.hasRuntimeDriver()||stationAttachment!=null||stationPresence!=null||shaftRegistration!=null||!lane.idle())return false;
+        var member=root.towers.membership(player.getUUID()).orElseThrow(()->new IllegalArgumentException("tower membership required"));
+        var plan=com.simblocktower.foundation.InitialMobilityPlan.parse(member.tower(),declaration);
+        initialCommissioning=new OrdinaryInitialCommissioning(this,player,plan);return true;
+    }
+    private void advanceOrdinary(){
+        if(initialCommissioning!=null){initialCommissioning.advance();if(initialCommissioning.finished()){initialCommissioning.close();initialCommissioning=null;}return;}
+        if(ordinary!=null)ordinary.advance();
+    }
+    boolean mobilityCurrent(){checkOwner();return ordinary==null||ordinary.current();}
+    boolean stationEffectsCurrent(){checkOwner();return ordinary==null||ordinary.stationsCurrent();}
+    boolean walkCell(java.util.UUID person,long trip,int leg,com.simblocktower.foundation.core.Ids.CellKey cell){checkOwner();return ordinary==null||ordinary.walkCell(person,trip,leg,cell);}
+    boolean anchorCell(java.util.UUID node,com.simblocktower.foundation.core.Ids.CellKey cell){checkOwner();return ordinary==null||ordinary.anchorCell(node,cell);}
+    boolean diagnostic(){return ordinary==null;}
+    Transition<WorldMutationGateway.Result> fleetGroup(CellGroup g,boolean recovery,CellGroup.Port port){
+        checkOwner();if(ordinary!=null)return ordinary.group(g,recovery,port);
+        return recovery?root.world.planReopenRestoredGroup(g,port):root.world.planGroupAdvance(g,port);
     }
     /** A historical operational receipt is not a new native permit. Any still-pending
      * original projection from it must pass the live barrier, including after boot/abort.
@@ -53,9 +86,42 @@ public final class ServerFoundationRuntime {
         var clock=level.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
         return level.clockManager().getInstance(clock).totalTicks();
     }
+    /** Bound idle save only. Acquisition observes no blocks and does not force-load.
+     * A future canonical initializer supplies the reviewed proposal or exact restored service. */
+    public java.util.Optional<NativeInitialShaftRegistration> prepareInitialShaft(InitialShaftGeometry.Proposal proposal){
+        checkStationPreparation();
+        var commissioning=new InitialShaftCommissioning(root);
+        var plan=commissioning.reviewedProposal(proposal).orElse(null);
+        if(plan==null)return java.util.Optional.empty();
+        shaftRegistration=new NativeInitialShaftRegistration(this,commissioning,plan);
+        return java.util.Optional.of(shaftRegistration);
+    }
+    public void closeInitialShaft(){checkOwner();if(shaftRegistration!=null){var prior=shaftRegistration;shaftRegistration=null;prior.close();}}
+    /** Bound idle save only. Acquisition observes no blocks and does not force-load. */
+    public boolean prepareStationAccess(StationAccessProfile proposal){
+        checkStationPreparation();
+        stationAttachment=StationAccessAttachment.propose(root,lane,port,proposal,this::retainStationScope,posts).orElse(null);
+        return stationAttachment!=null;
+    }
+    public boolean restoreStationAccess(java.util.UUID service){
+        checkStationPreparation();
+        stationAttachment=StationAccessAttachment.restore(root,lane,port,service,this::retainStationScope,posts).orElse(null);
+        return stationAttachment!=null;
+    }
+    private void checkStationPreparation(){
+        checkOwner();if(shaftRegistration!=null||stationAttachment!=null||stationPresence!=null||worldMarker==null||!lane.idle()||dayTime!=null||root.hasRuntimeDriver())throw new IllegalStateException("station preparation requires bound idle runtime before driver");
+    }
+    private StationAccessAttachment.Watch retainStationScope(java.util.Set<com.simblocktower.foundation.core.Ids.CellKey> cells){
+        var lease=port.retainAll(cells);return lease::close;
+    }
+    public java.util.Optional<StationAccessCommissioning.ObservationPlan> currentStationPlan(){
+        checkOwner();return stationAttachment==null?java.util.Optional.empty():stationAttachment.currentPlan();
+    }
+    /** Close only this preparation, not the durable station or any movement custody. */
+    public void closeStationPreparation(){checkOwner();if(stationAttachment!=null){var prior=stationAttachment;stationAttachment=null;prior.close();}}
     /** Explicit native physical-station composition; no positive offscreen/custody proof. */
     public NativeStationPresence installStationPresence(java.util.Collection<com.simblocktower.foundation.business.RoomVolumeReadback.Profile> profiles){
-        checkOwner();if(stationPresence!=null||worldMarker==null||!lane.idle()||dayTime!=null)throw new IllegalStateException("station presence requires a bound idle runtime");
+        checkOwner();if(shaftRegistration!=null||stationPresence!=null||worldMarker==null||!lane.idle()||dayTime!=null)throw new IllegalStateException("station presence requires a bound idle runtime without an initial shaft observation");
         return stationPresence=new NativeStationPresence(this,profiles);
     }
     /** Loaded walking ports for the existing driver. No implicit offscreen or fleet permission. */
@@ -106,7 +172,7 @@ public final class ServerFoundationRuntime {
     /** Explicit integration seam, NOT automatic activation of unproven production profiles.
      * Caller must install the root's one driver with actual evidence ports first. FND remains lane-only. */
     public void enableDriverPosts(LongSupplier authoritativeOrdinaryDayTime,long budget){
-        checkOwner();if(dayTime!=null||!root.hasRuntimeDriver()||budget<1)throw new IllegalStateException("driver not configured or already bound");
+        checkOwner();if(shaftRegistration!=null||dayTime!=null||!root.hasRuntimeDriver()||budget<1)throw new IllegalStateException("driver not configured or already bound");
         dayTime=Objects.requireNonNull(authoritativeOrdinaryDayTime);advanceBudget=budget;
     }
     /** One composition step binds the producer, inbox and resolver to this save's actual driver.
@@ -140,11 +206,12 @@ public final class ServerFoundationRuntime {
      * This seam does not register profiles, grant offscreen authority or scan the world. */
     public void postObservedAtClock(ClockObservation observation){checkOwner();if(dayTime==null)throw new IllegalStateException("clock observation requires configured driver");postWithObservation(observation);}
     private void postWithObservation(ClockObservation observation){
-        checkOwner();long t=System.nanoTime();port.post();var clock=dayTime;long raw=clock==null?0:clock.getAsLong();
-        if(roomProducer!=null&&clock!=null){roomProducer.reconcileCommittedProfiles();roomProducer.post(raw);}
+        checkOwner();long t=System.nanoTime();port.post();if(stationAttachment!=null)stationAttachment.post(posts+1);advanceOrdinary();var clock=dayTime;long raw=clock==null?0:clock.getAsLong();
+        if(ordinary!=null&&clock!=null)ordinary.current();
+        if(roomProducer!=null&&clock!=null&&(ordinary==null||!ordinary.revoked())){roomProducer.reconcileCommittedProfiles();roomProducer.post(raw);}
         Objects.requireNonNull(observation).sample(posts,raw);
         if(playerCarrier!=null&&root.healthy()&&!lane.metrics().inFlight()){playerCarrier.retire();stationPresence.movementController().advancePlayers(onlinePlayers());}
-        if(clock==null)lane.pump();else lastDriverResult=root.runtimePost(posts,raw,advanceBudget);
+        if(clock==null||ordinary!=null&&ordinary.revoked())lane.pump();else {lastDriverResult=root.runtimePost(posts,raw,advanceBudget);if(ordinary!=null&&lastDriverResult.state()==SimulationDriver.State.HALTED)ordinary.halt();}
         if(stationPresence!=null){stationPresence.advanceInitialBody();stationPresence.advanceInitialDemand();}
         if(officeKeys!=null)officeKeys.advance();
         posts=Math.addExact(posts,1);maxPumpNanos=Math.max(maxPumpNanos,System.nanoTime()-t);
@@ -156,7 +223,7 @@ public final class ServerFoundationRuntime {
      * without a world step. Publish native marker only after the final seal ACK. Vanilla's actual
      * subsequent native save is independent; a match at next startup is not chunk proof. */
     public void stop()throws IOException{
-        checkOwner();if(playerCarrier!=null)playerCarrier.close();if(officeKeys!=null)officeKeys.close();if(stationPresence!=null)stationPresence.close();if(scaffoldAccess!=null)scaffoldAccess.close();lane.cancelQueuedForShutdown();long deadline=System.nanoTime()+10_000_000_000L;drain(deadline);
+        checkOwner();if(initialCommissioning!=null){initialCommissioning.close();initialCommissioning=null;}if(ordinary!=null)ordinary.close();closeInitialShaft();closeStationPreparation();if(playerCarrier!=null)playerCarrier.close();if(officeKeys!=null)officeKeys.close();if(stationPresence!=null)stationPresence.close();if(scaffoldAccess!=null)scaffoldAccess.close();lane.cancelQueuedForShutdown();long deadline=System.nanoTime()+10_000_000_000L;drain(deadline);
         try{
             var evidence=worldMarker!=null&&roomProducer!=null&&root.healthy()?roomProducer.collectSealEvidence(Math.min(deadline-2_000_000_000L,System.nanoTime()+5_000_000_000L)):java.util.Map.<String,String>of();
             if(roomProducer!=null&&root.healthy())roomProducer.close();

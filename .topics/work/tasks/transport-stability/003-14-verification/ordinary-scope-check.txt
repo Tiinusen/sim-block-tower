@@ -1,0 +1,33 @@
+PASS empty save stays lane-only
+PASS selection never creates Start
+PASS started tower without service stays lane-only
+PASS actual owner-backed shaft transfer
+PASS shaft alone does not attach station access
+PASS exact canonical scope from three real reviewed owner records
+PASS logical selection is read-only and not cabin proof
+PASS entry bounded to reviewed route
+PASS onward accepts egress but not reserved queue
+PASS exact revision and anchor required
+PASS existing owner derives actual opening group
+PASS no effect authority outside gateway window
+PASS same footprint wrong operation refused
+PASS ordinary scope cannot arm initial door placement
+PASS exception clears armed window
+PASS exact permission preserves durable attempt before effect
+PASS attempt ACK cannot retain permission
+PASS exact group mutation permitted only during gateway effect
+PASS wrong revision refused
+PASS wrong target refused
+PASS foreign cell refused
+PASS actual gateway effect confirms four leaves in synthetic world
+PASS receipt retains logical scope but never native permission
+PASS old before-state cannot rearm completed group
+PASS actual journal replay selects same scope without cabin arming
+PASS startup waits for later actual Post
+PASS unloaded room prevents attachment
+PASS fresh full-volume room readback enables exact composition, no write
+PASS review suspension revokes old scope and releases preparation
+PASS revocation retains original durable Fleet state
+PASS driver queued owner command
+PASS revocation before queued planning prevents durable advance
+CANONICAL_MOBILITY_SCOPE_CHECKS=32

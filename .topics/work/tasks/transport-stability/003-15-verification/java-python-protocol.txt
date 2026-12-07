@@ -1,0 +1,5 @@
+SYNTHETIC_JAVA_PROTOCOL_ONLY phase=1 token=a56b99ea-35eb-4dd8-b276-3e5237108f44
+{'token': 'a56b99ea-35eb-4dd8-b276-3e5237108f44', 'command_negative': 'REGISTERED;CONSOLE_PLAYER_REQUIRED;UNAFFILIATED_PLAYER_REFUSED', 'client_input': 'ACCESSOR_PRESENT;NO_CARRIER_GRAVITY', 'seed_created_this_boot': True}
+SYNTHETIC_JAVA_PROTOCOL_ONLY phase=2 token=fc58cb32-fb7b-4f89-a286-d528c0aac4c0
+{'token': 'fc58cb32-fb7b-4f89-a286-d528c0aac4c0', 'command_negative': 'REGISTERED;CONSOLE_PLAYER_REQUIRED;UNAFFILIATED_PLAYER_REFUSED', 'client_input': 'ACCESSOR_PRESENT;NO_CARRIER_GRAVITY', 'seed_created_this_boot': False}
+PASS cross-language synthetic markers; native NOT_RUN

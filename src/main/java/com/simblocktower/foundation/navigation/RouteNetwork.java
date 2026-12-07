@@ -36,6 +36,8 @@ public final class RouteNetwork {
     }
     public Optional<Node> node(UUID id){journal.requireHealthy();return Optional.ofNullable(nodes.get(id));}
     public Optional<Edge> edge(UUID id){journal.requireHealthy();return Optional.ofNullable(edges.get(id));}
+    public Optional<Node> nodeForFrame(UUID id){journal.requireFrameValidation();return Optional.ofNullable(nodes.get(id));}
+    public Optional<Edge> edgeForFrame(UUID id){journal.requireFrameValidation();return Optional.ofNullable(edges.get(id));}
     public Optional<Edge> current(Leg leg){return edge(leg.edge()).filter(e->e.enabled()&&e.revision()==leg.revision());}
     /** Called by future actual commissioning owner, never a client-supplied geometry claim. */
     public Transition<Boolean> planNode(Node node){

@@ -1,0 +1,946 @@
+--- predecessor/.vscode/tasks.json
++++ current/.vscode/tasks.json
+@@ -11,7 +11,7 @@
+         "--mode",
+         "manual",
+         "--expect-runner",
+-        "sbt-native-activation-client-v14"
++        "sbt-native-activation-client-v15"
+       ],
+       "windows": {
+         "command": "python"
+@@ -38,7 +38,7 @@
+         "--mode",
+         "test",
+         "--expect-runner",
+-        "sbt-native-activation-client-v14"
++        "sbt-native-activation-client-v15"
+       ],
+       "windows": {
+         "command": "python"
+@@ -65,7 +65,7 @@
+         "--mode",
+         "test",
+         "--expect-runner",
+-        "sbt-native-activation-client-v14",
++        "sbt-native-activation-client-v15",
+         "--scenario",
+         "mobility-playtest",
+         "--candidate",
+--- predecessor/README.md
++++ current/README.md
+@@ -2,7 +2,7 @@
+ 
+ A Minecraft tower-management simulation inspired by SimTower.
+ 
+-Start with the [Project](.topics/001-sim-block-tower.project.trace.md), [Roles](.topics/roles/001-roles.trace.md) and [migration gate](.topics/specification/verification/001-2-migration-acceptance.condition.trace.md). The [engineering boundary](.topics/specification/engineering/001-1-build-output-boundary.decision.trace.md) defines the build and preservation layout. The [current operator workflow](.topics/specification/engineering/001-1-1-1-client-test-workflow.decision.trace.md) selects the integrated-client activation test.
++Start with the [Project](.topics/001-sim-block-tower.project.trace.md), [Roles](.topics/roles/001-roles.trace.md) and [migration gate](.topics/specification/verification/001-2-migration-acceptance.condition.trace.md). The [engineering boundary](.topics/specification/engineering/001-1-build-output-boundary.decision.trace.md) defines the build and preservation layout. The [current operator workflow](.topics/specification/engineering/001-1-1-1-1-1-1-1-1-test-play-playtest-contract.decision.trace.md) separates Test, Play and Playtest.
+ 
+ 
+ ## Topics organization
+@@ -18,21 +18,20 @@
+ 
+ Open the root in VS Code.
+ 
+-- **Ctrl+B** selects the current human play profile: ordinarily production, temporarily the exact `mobility-playtest --candidate mobility-response` for the current Forge-to-Sigma Handoff. That bounded profile includes the automatic capacity gate and free play; use the [playtest instructions](experiments/capacity-and-shared-support/diagnostics/interactive-mobility/README.md). Restore production as the default after audit unless another explicit playtest is selected.
+-- **Build main mod** (named VS Code task, `make build`, ordinary Ctrl+B when no playtest is selected) builds and inspects the ordinary production JAR, writes it into `dist/main/mod/`, and opens a separate Minecraft client using that exact JAR and preferred options. Play freely; close Minecraft normally when done. No test observer, test-control files, forced world creation, automatic exit or automatic restart. Manual worlds are disposable under `dist/main/`; the next default action deletes them. It runs only the currently activated production behavior, not all historical experiment profiles. Send `dist/main/SBT-MANUAL-LATEST.zip` if asked to verify the manual session (on either success or failure).
+-- **Ctrl+V** (default Run selected test task, `make test`) builds and inspects the same ordinary candidate, then executes exactly one scenario. The tracked selection in `scripts/selected-native-test.json` chooses the registered scenario; invalid/unknown IDs fail before cleanup. Forge owns the selection. For a one-off explicit invocation: `python -B scripts/native_activation.py --mode test --scenario lifecycle-smoke`. Each scenario owns its own isolated sources and oracle, never added to production. Register new independent scenarios in `SCENARIO_REGISTRY` and implement their entry under `scripts/native_scenarios/`; do not append every test to the default run.
+-- **Current selection:** `transport-integration` on the active source (runner v14). The temporary two-start loaded BOARD test has passed in native Minecraft and is no longer the default. Do not rerun it simply to reconfirm identical bytes. Forge selects the next actual operator profile when needed.
++- **Ctrl+Shift+B** (Build main mod, `make build`) builds and inspects the exact ordinary production JAR, writes it into `dist/main/mod/`, and opens a product-only Minecraft client. Play freely; close normally. No observer, automatic world creation, forced exit/restart or routine evidence archive. The client uses persistent local `<checkout>.sbt-play/client` beside the checkout; existing options and saves are retained. The owner marker binds that directory to the exact checkout path. Moving the checkout does not automatically migrate its saves. Ordinary logs stay there; failed launches can export diagnostics, not worlds. There is no current qualified Playtest profile.
++- **Ctrl+Shift+V** (Run selected test, `make test`) builds and inspects the same ordinary candidate, then executes exactly one scenario. The tracked selection in `scripts/selected-native-test.json` chooses the registered scenario; invalid/unknown IDs fail before cleanup. Forge owns the selection. Each scenario owns its own isolated sources and oracle, never added to production. Register new independent scenarios in `SCENARIO_REGISTRY` under `scripts/native_scenarios/`.
++- **Current selection:** `ordinary-mobility-gate` (runner v15). Run V once; do not create a world or interact with the client. The test automatically creates one isolated Creative Superflat save, probes actual ordinary startup, absence of commissioning authority, client carrier accessor and no carrier gravity, closes normally, then reopens that same save only after the first lifecycle and journal gates pass. It also prepares the exact product-only B launcher in disposable storage, without launching it or touching ordinary Play saves. Return the fresh `dist/test/SBT-ACTIVATION-LATEST.zip` even on failure, or the newly printed alternative path/export error. This is a technical Test, not a Playtest. Positive paid commissioning, loaded cabin motion/cadence/EXIT, call/menu and shared capacity are explicitly NOT_RUN because legitimate prepared product input is still missing. Historical explicit diagnostic profiles below are not current production proof and may require their original exact candidate.
+ - Optional **mobility-diagnostics** remains the explicit five-start plan: seed (no product runtime), capacity control, deliberate 120-Post hold, integrated transport, standalone scaffold. Terminal announces the full finite plan and progress; in-game messages identify the current boot. Closing before the required terminal stops the plan; no automatic retry. A properly collected gameplay FAIL may proceed to the next independent arm. Each arm uses byte-verified canonical production classes except the ordinary lane-only mod entry; never load the normal product and fixture runtime together. The original positive oracle remains unchanged. The negative underfill oracle independently checks ticket identities and the first durably verified physical step, without declaring the interrupted ride a pass. Two original managed-headless suites and the directory-publication probe run only in this broad profile.
+-- Optional focused **capacity-control** and **capacity-held** each run exactly one direct world and no unrelated Windows/headless checks. The boarding correction is not active production. Its exact four-file hash-bound recipe may only be explicitly selected for these two Test scopes via `--candidate boarding-opportunity --scenario capacity-held` (or `capacity-control`). The base source gate remains mandatory; both ordinary candidate JAR and diagnostic composition receive the same staged candidate bytes. A candidate held Test must pass the original full-ride and independent journal oracles and establish all 120 hold samples; collection-only success is insufficient. In the earlier bounded native handoff, Ctrl+V explicitly selected `capacity-held --candidate boarding-opportunity`; that historical selection is no longer active. The configured base profile remains `transport-integration` for ordinary explicit CLI use without candidate flags. See [candidate evidence and recovery/verification frontier](.topics/work/tasks/transport-stability/001-2-2-1-full-candidate-verification.evidence.trace.md). The disposable fixture now disables Creative flight and syncs abilities before initial player placement; actual on-ground/collision and ticket oracles remain unchanged. The target compile and physical test are still unverified until the returned native evidence.
+-- Original **lifecycle-smoke** is the explicit two-start save/load profile, retaining the v9 scope and v10 observer. The selected diagnostics are not full two-player exchange, multi-worker takeover, or M1.2 acceptance.
++- Optional focused **capacity-control** and **capacity-held** each run exactly one direct world and no unrelated Windows/headless checks. The boarding correction is not active production. Its exact four-file hash-bound recipe may only be explicitly selected for these two Test scopes via `--candidate boarding-opportunity --scenario capacity-held` (or `capacity-control`). The base source gate remains mandatory; both ordinary candidate JAR and diagnostic composition receive the same staged candidate bytes. A candidate held Test must pass the original full-ride and independent journal oracles and establish all 120 hold samples; collection-only success is insufficient. In the earlier bounded native handoff, Ctrl+V explicitly selected `capacity-held --candidate boarding-opportunity`; that historical selection is no longer active. `transport-integration` is an explicit historical scenario, not the current default. See [candidate evidence and recovery/verification frontier](.topics/work/tasks/transport-stability/001-2-2-1-full-candidate-verification.evidence.trace.md). The disposable fixture now disables Creative flight and syncs abilities before initial player placement; actual on-ground/collision and ticket oracles remain unchanged. The target compile and physical test are still unverified until the returned native evidence.
++- Original **lifecycle-smoke** is the explicit two-start save/load profile, retaining the historical manually prepared seed scope through the shared observer. The selected diagnostics are not full two-player exchange, multi-worker takeover, or M1.2 acceptance.
+ 
+ 
+-**Separate strict verification:** `make verify-product` (or `python -B scripts/native_activation.py --mode build`) runs the original full 54-invocation Foundation, historical replay and preservation checks before compiling/publishing the product JAR. Ctrl+B play profiles, ordinary manual play and Ctrl+V scoped Test deliberately do not execute that full suite; their receipts record NOT_RUN for the full Foundation regression. The selected mobility diagnostics explicitly run two isolated headless invocations without gating the native arms. All actions keep the exact product identity, JAR/dependency checks and actual compiled Foundation layer DAG. The two Windows managed-headless directory-force failures remain open; the Windows checkpoint correction passed in v3. Dedicated-server classloading and full activation/product acceptance remain open. See [current workflow decision](.topics/specification/engineering/001-1-1-1-1-1-1-1-manual-client-and-selected-test.decision.trace.md) and [implementation Task](.topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-selectable-tests-manual-client.task.trace.md).
++**Separate strict verification:** `make verify-product` (or `python -B scripts/native_activation.py --mode build`) runs the original full 54-invocation Foundation, historical replay and preservation checks before compiling/publishing the product JAR. Ctrl+Shift+B ordinary Play and Ctrl+Shift+V scoped Test deliberately do not execute that full suite; their receipts record NOT_RUN for the full Foundation regression. The selected mobility diagnostics explicitly run two isolated headless invocations without gating the native arms. All actions keep the exact product identity, JAR/dependency checks and actual compiled Foundation layer DAG. The two Windows managed-headless directory-force failures remain open; the Windows checkpoint correction passed in v3. Dedicated-server classloading and full activation/product acceptance remain open. See [current workflow decision](.topics/specification/engineering/001-1-1-1-1-1-1-1-manual-client-and-selected-test.decision.trace.md) and [implementation Task](.topics/work/tasks/source-activation/001-2-1-1-1-1-1-1-1-2-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-1-selectable-tests-manual-client.task.trace.md).
+ 
+-**Clean and visible execution:** Both default actions acquire the same host lock and remove all entries of `dist/` except explicitly owned unused legacy `dist/cache/`. Preserve any evidence or manual saves you want before starting another run. A second default action or `make clean` refuses to overlap. Cleanup retries transient filesystem failures five times with Windows extended paths. Persistent failure stops before new execution; never return stale output. Child console output is echoed live and recorded. Preparation/test stages have deadlines and heartbeats; after actual production-only window observation, manual play has no time limit. Closing the game normally exports the manual result. The runner announces its version and SHA-256, with matching expected version in VS Code.
++**Clean and visible execution:** Both default actions acquire the same host lock and remove all entries of `dist/` except explicitly owned unused legacy `dist/cache/`. Preserve previous Test evidence before another run. Cleanup refuses if a legacy manual save directory under `dist/main` contains files; move the old save out of disposable output before retrying. New Play saves remain outside `dist`. A second default action or `make clean` refuses to overlap. Cleanup retries transient filesystem failures five times with Windows extended paths. Persistent failure stops before new execution; never return stale output. Child console output is echoed live and recorded. Preparation/test stages have deadlines and heartbeats; after actual production-only window observation, manual play has no time limit. Closing normal Play retains the save and ordinary logs without exporting a ZIP. The runner announces its version and SHA-256, with matching expected version in VS Code.
+ 
+-**Standard Gradle environment:** The [build-method decision](.topics/specification/engineering/001-1-1-1-1-1-1-standard-gradle-home.decision.trace.md) restored the historical MDK mechanism after repeated incomplete-transform errors. Both default actions stage the stock Gradle 9.2.1 Wrapper and use the ordinary user Gradle home (`GRADLE_USER_HOME` if explicitly configured outside this repository, otherwise `~/.gradle`). The wrapper distribution is SHA-256 pinned; Gradle manages its standard shared dependencies, development artifacts, assets and toolchains. The runner does not delete or repair that home. Existing owned `dist/cache/` is preserved but unused; it is disposable when no action is running. No new custom persistent external storage. All project build output, evidence and worlds remain under `dist/`; `--no-build-cache` prevents reuse of cached project build results. Foojay 1.0.0 follows the recovered historical MDK settings; JDK 25 remains required for production/client, while Gradle may resolve or provision a helper JDK. No manual JDK install requested. The v9 product build took 13.346s, observer preparation 10.328s, both real client boots completed. v10 manual client passed on Windows; v11 broad native diagnostics collected the control and held capacity arms before operator interruption. v12 single-start and evidence export passed on Windows; the integrated probe stopped on a grounded-player precondition after two NPC journeys. The final v13 return-candidate compiled and passed the scoped native BOARD restart and complete settlement gate on Windows. v14 separates the reviewed active source revision chain from immutable migration source identities; the current production bytes exactly match all 121 native-tested inputs. The ordinary lifecycle entry and v14 host workflow have not been independently executed in native Minecraft after the landing.
++**Standard Gradle environment:** The [build-method decision](.topics/specification/engineering/001-1-1-1-1-1-1-standard-gradle-home.decision.trace.md) restored the historical MDK mechanism after repeated incomplete-transform errors. Both default actions stage the stock Gradle 9.2.1 Wrapper and use the ordinary user Gradle home (`GRADLE_USER_HOME` if explicitly configured outside this repository, otherwise `~/.gradle`). The wrapper distribution is SHA-256 pinned; Gradle manages its standard shared dependencies, development artifacts, assets and toolchains. The runner does not delete or repair that home. Existing owned `dist/cache/` is preserved but unused; it is disposable when no action is running. Build output, Test evidence and disposable Test worlds remain under `dist/`; ordinary Play uses the explicitly owned adjacent local directory described above; `--no-build-cache` prevents reuse of cached project build results. Foojay 1.0.0 follows the recovered historical MDK settings; JDK 25 remains required for production/client, while Gradle may resolve or provision a helper JDK. No manual JDK install requested. The v9 product build took 13.346s, observer preparation 10.328s, both real client boots completed. v10 manual client passed on Windows; v11 broad native diagnostics collected the control and held capacity arms before operator interruption. v12 single-start and evidence export passed on Windows; the integrated probe stopped on a grounded-player precondition after two NPC journeys. The final v13 return-candidate compiled and passed the scoped native BOARD restart and complete settlement gate on Windows. v14 separated the active source revision chain from immutable migration identities. The current 136-member canonical production revision and v15 automation have not yet been compiled or executed in native Minecraft; local Foundation and runner evidence are separate.
+ 
+-A verified per-run ZIP remains under the action's activation directory until the next default action. Latest file is updated only after the new ZIP is verified; if export fails, use the per-run file or raw diagnostic directory explicitly printed. `dist` is visible in VS Code but remains ignored by Git and excluded from search.
++A verified Test or failed-run ZIP remains under the action's activation directory until the next default action. Latest file is updated only after the new ZIP is verified; if export fails, use the per-run file or raw diagnostic directory explicitly printed. `dist` is visible in VS Code but remains ignored by Git and excluded from search.
+ 
+-Use your existing Ctrl+B / Ctrl+V mappings to default build/test tasks. VS Code's default keybindings differ; if needed see [operator bindings](scripts/operator-keybindings.json). Both tasks require Python 3.9+, JDK 25 (set `SBT_JDK25_HOME` if needed), internet access and an ordinary short workspace path. On Windows `python` must resolve to Python 3. `make test-active-foundation` runs the active-source JVM regression; `make test-historical EXPERIMENT=frozen-source` reconstructs the exact inactive source transfer for inspection (other historical experiments remain selectable). `make clean` removes disposable output while preserving `dist/cache/`. Do not commit generated files, result ZIPs, product/test JARs, caches or worlds. The small stock `gradle/wrapper/gradle-wrapper.jar` is the explicit infrastructure exception. The semantic model is adopted; begin with the qualified [source-activation work area](.topics/work/tasks/source-activation/001-source-activation.task.trace.md) and its actual execution scope.
++Use your existing Ctrl+Shift+B / Ctrl+Shift+V mappings to default build/test tasks. VS Code's default keybindings differ; if needed see [operator bindings](scripts/operator-keybindings.json). Both tasks require Python 3.9+, JDK 25 (set `SBT_JDK25_HOME` if needed), internet access and an ordinary short workspace path. On Windows `python` must resolve to Python 3. `make test-active-foundation` runs the active-source JVM regression; `make test-historical EXPERIMENT=frozen-source` reconstructs the exact inactive source transfer for inspection (other historical experiments remain selectable). `make clean` removes disposable output while preserving `dist/cache/`. Do not commit generated files, result ZIPs, product/test JARs, caches or worlds. The small stock `gradle/wrapper/gradle-wrapper.jar` is the explicit infrastructure exception. The semantic model is adopted; begin with the qualified [source-activation work area](.topics/work/tasks/source-activation/001-source-activation.task.trace.md) and its actual execution scope.
+--- predecessor/scripts/activation_checks.py
++++ current/scripts/activation_checks.py
+@@ -526,9 +526,13 @@
+         e.receipt.update(build='PASS_COMPILE_AND_INSPECTION',jar={'sha256':a.sha(jar)},
+                          manual_inputs=a.manual_members(),build_inputs=dict(a.WRAPPER_SHA256))
+         child=Mock(returncode=0); child.poll.return_value=0
+-        with patch.object(e,'log_command') as command, \
++        play=self.p/'play';play.mkdir()
++        def watch(proc,log,installed,live):
++            log.write_text(self.manual_log(installed));return {'startup_s':0.1,'elapsed_s':0.2}
++        with patch.object(a,'ordinary_play_client',return_value=play), \
++             patch.object(e,'log_command') as command, \
+              patch.object(a.subprocess,'Popen',return_value=child) as launch, \
+-             patch.object(a,'watch_manual',return_value={'startup_s':0.1,'elapsed_s':0.2}):
++             patch.object(a,'watch_manual',side_effect=watch):
+             e.manual()
+         installed=e.client_project/'product/simblocktower.jar'
+         self.assertEqual(installed.read_bytes(),jar.read_bytes())
+@@ -537,10 +541,28 @@
+         self.assertFalse((e.client/'saves').exists())
+         self.assertFalse((e.client/'mods').exists())
+         self.assertEqual(command.call_args.args[1][-1],'prepareClientRun')
++        self.assertIn('-PsbtPlayDirectory='+str(play),command.call_args.args[1])
++        self.assertIn('-PsbtPlayDirectory='+str(play),launch.call_args.args[0])
++        self.assertFalse((e.evidence/'client-options.txt').exists())
+         self.assertEqual(launch.call_args.args[0][-1],'runClient')
+         self.assertEqual(e.receipt['native'],'MANUAL_OBSERVATION_ONLY')
+         self.assertEqual(e.receipt['client'],'MANUAL_CLOSED_NORMALLY')
+         self.assertNotIn('observer_inputs',e.receipt)
++
++    def test_manual_failed_exit_collects_new_crash_not_old_and_keeps_world(self):
++        from unittest.mock import patch, Mock
++        e=a.Execution('manual');jar=self.p/'product.jar';jar.write_bytes(b'isolated product fixture');e.product_jar=jar
++        e.receipt.update(build='PASS_COMPILE_AND_INSPECTION',jar={'sha256':a.sha(jar)},manual_inputs=a.manual_members(),build_inputs=dict(a.WRAPPER_SHA256))
++        play=self.p/'play';world=play/'saves/one/level.dat';world.parent.mkdir(parents=True);world.write_bytes(b'ordinary world')
++        options=play/'options.txt';options.write_text('fullscreen:false\n');crashes=play/'crash-reports';crashes.mkdir();(crashes/'old.txt').write_text('old')
++        child=Mock(returncode=0);child.poll.return_value=0
++        def watch(proc,log,installed,live):
++            log.write_text(self.manual_log(installed));(crashes/'new.txt').write_text('new crash');return {'startup_s':.1,'elapsed_s':.2}
++        with patch.object(a,'ordinary_play_client',return_value=play),patch.object(e,'log_command'),patch.object(a.subprocess,'Popen',return_value=child),patch.object(a,'watch_manual',side_effect=watch):
++            with self.assertRaisesRegex(RuntimeError,'New crash report'):e.manual()
++        self.assertEqual(e.receipt['client'],'FAILED_OR_INCOMPLETE');self.assertEqual((e.evidence/'manual-crash-new.txt').read_text(),'new crash')
++        self.assertFalse((e.evidence/'manual-crash-old.txt').exists());self.assertEqual(world.read_bytes(),b'ordinary world');self.assertEqual(options.read_text(),'fullscreen:false\n')
++        self.assertFalse(any('level.dat'==p.name for p in e.evidence.rglob('*')))
+ 
+     def test_manual_export_and_no_test_selection(self):
+         from unittest.mock import patch
+@@ -559,10 +581,139 @@
+                 load.assert_not_called()
+                 f.manual.assert_called_once()
+                 f.smoke.assert_not_called()
++                f.export.assert_not_called()
++                f.save.assert_called_once()
++                f.receipt.update(native='NOT_RUN',client='NOT_RUN')
++                f.manual.side_effect=RuntimeError('synthetic manual launch failure')
++                self.assertEqual(a.execute_fresh('manual'),1)
++                f.export.assert_called_once()
++
++    def test_legacy_play_guard_before_any_cleanup(self):
++        from unittest.mock import patch
++        project=self.p/'project'; old=project/'dist/main/activation/abcd1234/client/saves/world/level.dat'
++        old.parent.mkdir(parents=True);old.write_bytes(b'old save')
++        other=project/'dist/test/previous.zip';other.parent.mkdir(parents=True);other.write_bytes(b'old test')
++        with patch.object(a,'ROOT',project):
++            with self.assertRaisesRegex(RuntimeError,'Legacy Play saves preserved'): a.clean_output()
++            self.assertEqual(old.read_bytes(),b'old save');self.assertEqual(other.read_bytes(),b'old test')
++            old.rename(self.p/'preserved-level.dat');old.parent.rmdir()
++            a.clean_output();self.assertFalse(other.exists())
++
++    def test_persistent_play_is_checkout_bound_and_survives_test_cleanup(self):
++        from unittest.mock import patch
++        project=self.p/'checkout';project.mkdir()
++        with patch.object(a,'ROOT',project):
++            client=a.ordinary_play_client();self.assertEqual(client,project.with_name('checkout.sbt-play')/'client')
++            world=client/'saves/one/level.dat';world.parent.mkdir(parents=True);world.write_bytes(b'ordinary world')
++            options=client/'options.txt';options.write_text('fullscreen:false\n')
++            logs=client/'logs';logs.mkdir();(logs/'latest.log').write_text('prior loader')
++            self.assertEqual(a.prepare_play_logs(client,'run1'),{})
++            self.assertFalse((logs/'latest.log').exists());self.assertEqual((logs/'run1-previous-latest.log').read_text(),'prior loader')
++            a.directory(project/'dist/test');a.clean_output()
++            self.assertEqual(a.ordinary_play_client(),client);self.assertEqual(world.read_bytes(),b'ordinary world');self.assertEqual(options.read_text(),'fullscreen:false\n')
++            (client/'mods').mkdir();(client/'mods/extra.jar').write_bytes(b'extra')
++            with self.assertRaisesRegex(RuntimeError,'Extra mods'): a.ordinary_play_client()
++            (client/'mods/extra.jar').unlink();(client/'sbt-activation-control').mkdir()
++            with self.assertRaisesRegex(RuntimeError,'Test state'): a.ordinary_play_client()
++            (client/'sbt-activation-control').rmdir();(client.parent/'owner.json').write_text('{}')
++            with self.assertRaisesRegex(RuntimeError,'Unowned or mismatched'): a.ordinary_play_client()
++            self.assertEqual(world.read_bytes(),b'ordinary world')
++        second=self.p/'different';second.mkdir()
++        with patch.object(a,'ROOT',second): self.assertNotEqual(a.ordinary_play_client(),client)
++
++    def test_gate_options_and_failure_marker(self):
++        defaults=a.ordinary_gate_options('fullscreen:true\npauseOnLostFocus:true\nfoo:bar\n')
++        self.assertEqual(defaults,'foo:bar\nfullscreen:false\npauseOnLostFocus:false\n')
++        with self.assertRaisesRegex(RuntimeError,'Duplicate'): a.ordinary_gate_options('fullscreen:true\nfullscreen:false\n')
++        control=self.p/'control';token=a.prepare_control(control,1)
++        self.signal(control,'client-ready',token,'READY');self.signal(control,'world-claimed',token,'World')
++        self.signal(control,'terminal',token,'READY_TO_STOP');self.signal(control,'client-failure',token,'Synthetic')
++        child=self.fake_client('raise SystemExit(0)')
++        with self.assertRaisesRegex(RuntimeError,'Client observer failed'):a.watch_client(child,control,token,startup=1,poll=.01)
++
++    def gate_journals(self):
++        first=frame(1,'save.bind.v1',[self.save])+frame(2,'save.world.open.v1',[self.save,self.s1])+frame(3,'job.boot.v1',['1'])+frame(4,'save.world.seal.v1',[self.save,self.s1,'4',self.digest])
++        second=first+frame(5,'save.world.open.v1',[self.save,self.s2])+frame(6,'job.boot.v1',['2'])+frame(7,'save.world.seal.v1',[self.save,self.s2,'7',self.digest])
++        return first,second
++
++    def test_empty_gate_rejects_unexpected_durable_product_state(self):
++        from native_scenarios import lifecycle_smoke as g
++        first,second=self.gate_journals();p=self.p/'gate.journal'
++        for index,raw in enumerate((first,second),1):
++            p.write_bytes(raw);g.verify_empty_world(a.raw_boundaries(p,all_events=True),index,a)
++        p.write_bytes(first+frame(5,'tower.start.v1',[]))
++        with self.assertRaisesRegex(RuntimeError,'Unexpected product'):g.verify_empty_world(a.raw_boundaries(p,all_events=True),1,a)
++        p.write_bytes(first.replace(b'job.boot.v1',b'job.bad_.v1'))
++        with self.assertRaisesRegex(RuntimeError,'digest mismatch'):a.raw_boundaries(p,all_events=True)
++
++    def test_ordinary_gate_complete_and_discriminating_first_boot(self):
++        from native_scenarios import lifecycle_smoke as g
++        from unittest.mock import Mock
++        from types import SimpleNamespace
++        first,second=self.gate_journals()
++        for fault in (None,'missing_command','wrong_jar','extra_mod','stale_token','failure','unexpected_journal','bad_marker','crash','second_token_reused'):
++            with self.subTest(fault=fault):
++                root=self.p/(fault or 'complete');root.mkdir();client=root/'client';client.mkdir();evidence=root/'evidence';evidence.mkdir()
++                jar=evidence/'candidate.jar';jar.write_bytes(b'product fixture')
++                e=SimpleNamespace(client=client,evidence=evidence,scenario_identity={'id':'ordinary-mobility-gate'},
++                                  receipt={'jar':{'sha256':a.sha(jar)},'stages':[]},save=Mock(),stage_selected_client=Mock(return_value=jar),prepare_ordinary_launcher_gate=Mock())
++                tokens=[str(uuid.uuid4()),str(uuid.uuid4())]
++                def boot(index,expected_world,ordinary_gate=False):
++                    self.assertTrue(ordinary_gate);self.assertEqual(expected_world,None if index==1 else g.GATE_WORLD)
++                    world=client/'saves'/g.GATE_WORLD;world.mkdir(parents=True,exist_ok=True);(world/'level.dat').write_bytes(b'world')
++                    folder=evidence/f'client-{index}';folder.mkdir();control=folder/'control';control.mkdir()
++                    token=tokens[0] if index==2 and fault=='second_token_reused' else tokens[index-1]
++                    e.receipt['stages'].append({'token':token})
++                    (control/'request').write_text(f'{token}\n{index}\n'+('-' if index==1 else g.GATE_WORLD)+'\n')
++                    signals={'test-profile':'ORDINARY_MOBILITY_GATE_V1','client-ready':'READY','world-claimed':g.GATE_WORLD,'terminal':'READY_TO_STOP','command-negative':g.COMMAND_RESULT,'client-input':g.INPUT_RESULT}
++                    if index==1: signals['seed-requested']=g.GATE_WORLD
++                    if fault=='missing_command':signals.pop('command-negative')
++                    if fault=='failure':signals['client-failure']='Synthetic'
++                    for key,value in signals.items(): self.signal(control,key,str(uuid.uuid4()) if fault=='stale_token' and key=='client-input' else token,value)
++                    life=self.life(3 if index==1 else 6,0 if index==1 else 4,'none' if index==1 else self.s1,4 if index==1 else 7)
++                    journal=first if index==1 else second
++                    if fault=='unexpected_journal': journal+=frame(5,'tower.start.v1',[])
++                    (folder/'foundation-v1.journal').write_bytes(journal);(folder/'level.dat').write_bytes(b'world')
++                    marker=folder/'native-marker'/'world_identity.dat';marker.parent.mkdir()
++                    binding=f"{self.save};{self.s1 if index==1 else self.s2};{4 if index==1 else 7};{self.digest}".encode()
++                    marker.write_bytes(b'binding'+(b'wrong' if fault=='bad_marker' else binding))
++                    log=self.manual_log(jar if fault!='wrong_jar' else root/'other.jar','\t\tActivation observer 1 (sbtactivationtest)\n'+('\t\tExtra 1 (extra)\n' if fault=='extra_mod' else ''))
++                    (folder/'latest.log').write_text(log)
++                    if fault=='crash':(folder/'crash.txt').write_text('Synthetic crash report')
++                    return life,g.GATE_WORLD
++                e.boot_client=Mock(side_effect=boot)
++                if fault is None:
++                    self.assertEqual(g.run(e,a),g.PASS_STATE);self.assertEqual(e.boot_client.call_count,2)
++                    e.prepare_ordinary_launcher_gate.assert_called_once_with(jar)
++                    self.assertEqual(e.receipt['native'],'PASS_SCOPED_ORDINARY_NEGATIVE_TWO_BOOTS')
++                    self.assertEqual(e.receipt['ordinary_gate']['positive_paid_commissioning'],'NOT_RUN_NO_LEGITIMATE_PREPARED_INPUT')
++                    self.assertEqual(e.receipt['ordinary_gate']['human_acceptance'],'NOT_RUN_NOT_A_PLAYTEST')
++                else:
++                    with self.assertRaises(RuntimeError):g.run(e,a)
++                    self.assertEqual(e.boot_client.call_count,2 if fault=='second_token_reused' else 1)
++                    self.assertNotIn('native',e.receipt)
++                    e.prepare_ordinary_launcher_gate.assert_not_called()
++
++    def test_gate_prepares_identical_product_only_launcher_without_play(self):
++        from unittest.mock import patch
++        from native_scenarios import lifecycle_smoke as g
++        e=a.Execution('test');e.scenario_identity={'id':'ordinary-mobility-gate'}
++        jar=e.evidence/'candidate.jar';jar.write_bytes(b'product fixture')
++        e.receipt.update(build='PASS_COMPILE_AND_INSPECTION',jar={'sha256':a.sha(jar)},manual_inputs=a.manual_members(),build_inputs=dict(a.WRAPPER_SHA256),ordinary_gate=g.initial_gate_receipt())
++        with patch.object(a,'ordinary_play_client') as persistent,patch.object(a.subprocess,'Popen') as launch,patch.object(e,'log_command') as command:
++            e.prepare_ordinary_launcher_gate(jar)
++        persistent.assert_not_called();launch.assert_not_called()
++        stage,args,project,limit=command.call_args.args
++        self.assertEqual(stage,'ordinary-play-launcher-prepare-only');self.assertEqual(args[-1],'prepareClientRun')
++        game=e.run/'play-launcher-probe/client';self.assertIn('-PsbtPlayDirectory='+str(game),args)
++        self.assertEqual((project/'product/simblocktower.jar').read_bytes(),jar.read_bytes());self.assertFalse((project/'src').exists())
++        self.assertEqual(e.receipt['ordinary_gate']['play_launcher_preparation'],'PASS_SCOPED_CONFIG_PREPARE_ONLY')
+ 
+     def test_selected_mobility_batch_and_unchanged_lifecycle(self):
+-        module,identity=a.load_scenario()
+-        self.assertEqual(identity['id'],'transport-integration')
++        gate,identity=a.load_scenario()
++        self.assertEqual(identity['id'],'ordinary-mobility-gate')
++        self.assertEqual(len(a.observer_members(gate)),7)
++        module,identity=a.load_scenario('transport-integration')
+         self.assertEqual(module.plan_for(identity['id']),('transport',))
+         self.assertEqual(a.load_scenario('scaffold-only')[0].plan_for('scaffold-only'),('scaffold',))
+         self.assertEqual(a.load_scenario('mobility-diagnostics')[0].plan_for('mobility-diagnostics'),('seed',*module.ARMS))
+@@ -903,7 +1054,7 @@
+         manual=next(t for t in tasks if t['label']=='Build main mod')
+         self.assertEqual(test['args'],['-B','scripts/native_activation.py','--mode','test','--expect-runner',a.RUNNER_FORMAT])
+         self.assertNotIn('--candidate',manual['args'])
+-        self.assertEqual(a.load_scenario()[1]['id'],'transport-integration')
++        self.assertEqual(a.load_scenario()[1]['id'],'ordinary-mobility-gate')
+ 
+     def test_recovery_candidate_source_and_scope(self):
+         from unittest.mock import patch
+@@ -989,7 +1140,7 @@
+         self.assertTrue(manual['group']['isDefault'])
+         bindings=json.loads((a.ROOT/'scripts/operator-keybindings.json').read_text())
+         self.assertEqual({b['key']:b['command'] for b in bindings},{'ctrl+shift+b':'workbench.action.tasks.build','ctrl+shift+v':'workbench.action.tasks.test'})
+-        self.assertEqual(a.load_scenario()[1]['id'],'transport-integration')
++        self.assertEqual(a.load_scenario()[1]['id'],'ordinary-mobility-gate')
+ 
+     def test_interactive_gate_blocks_third_boot_on_failed_capacity(self):
+         from native_scenarios import mobility_diagnostics as m
+--- predecessor/scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationClient.java
++++ current/scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationClient.java
+@@ -1,6 +1,17 @@
+ package com.simblocktower.activationtest;
+ 
+ import net.minecraft.client.Minecraft;
++import net.minecraft.client.gui.screens.TitleScreen;
++import net.minecraft.core.registries.Registries;
++import net.minecraft.world.level.GameType;
++import net.minecraft.world.level.LevelSettings;
++import net.minecraft.world.level.WorldDataConfiguration;
++import net.minecraft.world.level.levelgen.WorldOptions;
++import net.minecraft.world.level.levelgen.presets.WorldPresets;
++import net.neoforged.neoforge.client.event.ScreenEvent;
++import java.nio.file.Files;
++import java.nio.file.LinkOption;
++import java.nio.file.Path;
+ import net.neoforged.api.distmarker.Dist;
+ import net.neoforged.bus.api.SubscribeEvent;
+ import net.neoforged.fml.common.EventBusSubscriber;
+@@ -10,7 +21,44 @@
+ @EventBusSubscriber(modid = "sbtactivationtest", value = Dist.CLIENT)
+ public final class ActivationClient {
+     private static ActivationSignals.Request request;
+-    private static boolean initialized, exiting;
++    private static boolean initialized, exiting, ordinaryGate, seedRequested, inputObserved;
++    private static TitleScreen title;
++    /** Observe actual menu initialization; invoke world creation from a later client tick. */
++    @SubscribeEvent public static void screen(ScreenEvent.Init.Post event) {
++        title=event.getScreen() instanceof TitleScreen t?t:null;
++    }
++    private static void createSeed(Minecraft client) throws Exception {
++        if(seedRequested||title==null||client.player!=null||client.getSingleplayerServer()!=null)return;
++        var saves=Path.of("saves");
++        if(Files.exists(saves,LinkOption.NOFOLLOW_LINKS)) {
++            if(Files.isSymbolicLink(saves)||!Files.isDirectory(saves))throw new IllegalStateException("Unsafe seed directory");
++            try(var entries=Files.list(saves)){if(entries.findAny().isPresent())throw new IllegalStateException("Seed directory must be empty");}
++        }
++        seedRequested=true;
++        ActivationSignals.publish("seed-requested",request.token(),ActivationSignals.GATE_WORLD);
++        var settings=new LevelSettings(ActivationSignals.GATE_WORLD,GameType.CREATIVE,
++                LevelSettings.DifficultySettings.DEFAULT,true,WorldDataConfiguration.DEFAULT);
++        // Vanilla world creation: a new flat seed only. No product cells or journal are seeded.
++        client.createWorldOpenFlows().createFreshLevel(ActivationSignals.GATE_WORLD,settings,
++                new WorldOptions(0x534254L,false,false),
++                registries->registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),title);
++    }
++    private static void observeInput(Minecraft client) throws Exception {
++        var player=client.player;
++        if(player==null)return;
++        if(player.isNoGravity())throw new IllegalStateException("No-profile client unexpectedly has carrier gravity");
++        // Test observer has no compile-time dependency on any product class. The real loaded
++        // mixin interface must be present on the actual client input instance.
++        if(!hasCarrierAccessor(player.input.getClass()))
++            throw new IllegalStateException("Ordinary client carrier accessor not applied");
++        if(!inputObserved){ActivationSignals.publish("client-input",request.token(),ActivationSignals.INPUT_RESULT);inputObserved=true;}
++    }
++    private static boolean hasCarrierAccessor(Class<?> type){
++        if(type==null)return false;
++        if(type.getName().equals("com.simblocktower.neoforge.mixin.CarrierInputAccessor"))return true;
++        for(var iface:type.getInterfaces())if(hasCarrierAccessor(iface))return true;
++        return hasCarrierAccessor(type.getSuperclass());
++    }
+     private static int delay = -1;
+     private ActivationClient() {}
+     @SubscribeEvent public static void onTick(ClientTickEvent.Post event) {
+@@ -18,19 +66,26 @@
+         try {
+             if (!initialized) {
+                 request = ActivationSignals.request();
++                ordinaryGate=ActivationSignals.ordinaryGate(request);
+                 ActivationSignals.publish("client-ready", request.token(), "READY");
+                 initialized = true;
+             }
+             String stop = ActivationSignals.read("stop-request", request.token());
+             String terminal = ActivationSignals.read("terminal", request.token());
+             if (stop != null || "FAIL".equals(terminal)) delay = 0;
+-            else if ("READY_TO_STOP".equals(terminal) && delay < 0) delay = 20;
++            else if(ordinaryGate){
++                var client=Minecraft.getInstance();
++                if(request.phase()==1&&terminal==null)createSeed(client);
++                observeInput(client);
++            }
++            if (delay!=0&&"READY_TO_STOP".equals(terminal) && delay < 0) delay = 20;
+             if (delay == 0) {
+                 exiting = true;
+                 Minecraft.getInstance().stop();
+             } else if (delay > 0) delay--;
+         } catch (Exception e) {
+             e.printStackTrace(System.err);
++            if(request!=null)try{ActivationSignals.publish("client-failure",request.token(),e.getClass().getSimpleName());}catch(Exception ignored){}
+             exiting = true;
+             Minecraft.getInstance().stop();
+         }
+--- predecessor/scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationSignals.java
++++ current/scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationSignals.java
+@@ -9,6 +9,16 @@
+ /** Session-scoped filesystem protocol, used only inside the disposable client. */
+ final class ActivationSignals {
+     static final Path CONTROL = Path.of("sbt-activation-control");
++    static final String GATE = "ORDINARY_MOBILITY_GATE_V1";
++    static final String GATE_WORLD = "sbt-ordinary-gate";
++    static final String COMMAND_RESULT = "REGISTERED;CONSOLE_PLAYER_REQUIRED;UNAFFILIATED_PLAYER_REFUSED";
++    static final String INPUT_RESULT = "ACCESSOR_PRESENT;NO_CARRIER_GRAVITY";
++    static boolean ordinaryGate(Request request) throws IOException {
++        String profile=read("test-profile",request.token());
++        if(profile==null)return false;
++        if(!GATE.equals(profile))throw new IOException("Unknown test profile");
++        return true;
++    }
+     record Request(String token, int phase, String expectedWorld) {}
+     static Request request() throws IOException {
+         List<String> lines = Files.readAllLines(CONTROL.resolve("request"), StandardCharsets.UTF_8);
+--- predecessor/scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationTest.java
++++ current/scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationTest.java
+@@ -1,6 +1,10 @@
+ package com.simblocktower.activationtest;
+ 
+ import net.minecraft.server.MinecraftServer;
++import net.minecraft.server.level.ServerPlayer;
++import net.minecraft.commands.CommandSourceStack;
++import com.mojang.brigadier.CommandDispatcher;
++import com.mojang.brigadier.exceptions.CommandSyntaxException;
+ import net.minecraft.world.level.storage.LevelResource;
+ import net.neoforged.bus.api.IEventBus;
+ import net.neoforged.bus.api.SubscribeEvent;
+@@ -18,7 +22,24 @@
+     private MinecraftServer server;
+     private long started;
+     private int posts;
+-    private boolean finished;
++    private boolean finished, ordinaryGate;
++    private static final String COMMISSION="sbt commission 00000000-0000-0000-0000-000000005342 0 0 Z_POS 65 70 75 2 1 100";
++    private static void requireParsed(CommandDispatcher<CommandSourceStack> dispatcher,CommandSourceStack source){
++        var parse=dispatcher.parse(COMMISSION,source);
++        if(parse.getReader().canRead()||parse.getContext().getCommand()==null)throw new IllegalStateException("Ordinary commissioning command not registered or not executable");
++    }
++    /** Exercise the ordinary registered command callback with real sources, not a second runtime.
++     * This tests absence of authority only; it is not a successful paid commissioning proof. */
++    private void commandProbe(ServerPlayer player) throws Exception {
++        var dispatcher=server.getCommands().getDispatcher();
++        var console=server.createCommandSourceStack();requireParsed(dispatcher,console);
++        boolean denied=false;
++        try{dispatcher.execute(COMMISSION,console);}catch(CommandSyntaxException expected){denied=true;}
++        if(!denied)throw new IllegalStateException("Console must be refused as non-player");
++        var source=player.createCommandSourceStack();requireParsed(dispatcher,source);
++        if(dispatcher.execute(COMMISSION,source)!=0)throw new IllegalStateException("Unaffiliated player unexpectedly commissioned");
++        ActivationSignals.publish("command-negative",request.token(),ActivationSignals.COMMAND_RESULT);
++    }
+     public ActivationTest(IEventBus ignored) {
+         NeoForge.EVENT_BUS.register(this);
+     }
+@@ -29,11 +50,15 @@
+         started = System.nanoTime();
+         try {
+             request = ActivationSignals.request();
++            ordinaryGate=ActivationSignals.ordinaryGate(request);
+             if (!server.isSingleplayer()) throw new IllegalStateException("Singleplayer only");
+             var world = server.getWorldPath(LevelResource.ROOT).toRealPath();
+             if (!Path.of("saves").toRealPath().equals(world.getParent()))
+                 throw new IllegalStateException("Not an isolated local save");
+             var name = world.getFileName().toString();
++            if(ordinaryGate&&(!ActivationSignals.GATE_WORLD.equals(name)||
++                    request.phase()==1&&!ActivationSignals.GATE_WORLD.equals(ActivationSignals.read("seed-requested",request.token()))))
++                throw new IllegalStateException("Automatic seed identity missing or wrong");
+             if (request.phase() == 2 && !request.expectedWorld().equals(name))
+                 throw new IllegalStateException("Restart opened the wrong save");
+             if (!server.overworld().getChunkSource().getGenerator().getClass().getSimpleName()
+@@ -56,7 +81,14 @@
+             if (players.size() != 1 || !players.getFirst().isCreative()
+                     || players.getFirst().level() != server.overworld())
+                 throw new IllegalStateException("One Creative overworld player required");
+-            if (++posts == 200) {
++            ++posts;
++            if(ordinaryGate){
++                if(players.getFirst().isNoGravity())throw new IllegalStateException("No-profile server unexpectedly has carrier gravity");
++                if(posts==40)commandProbe(players.getFirst());
++                if(posts==200&&!ActivationSignals.INPUT_RESULT.equals(ActivationSignals.read("client-input",request.token())))
++                    throw new IllegalStateException("Actual client accessor observation missing");
++            }
++            if (posts == 200) {
+                 ActivationSignals.publish("terminal", request.token(), "READY_TO_STOP");
+                 finished = true;
+             }
+--- predecessor/scripts/native-manual/CLIENT-OPTIONS.defaults.txt
++++ current/scripts/native-manual/CLIENT-OPTIONS.defaults.txt
+@@ -1,4 +1,4 @@
+-# Isolated disposable manual client; never apply to normal .minecraft.
++# Isolated persistent ordinary Play client; defaults applied only once; never apply to normal .minecraft.
+ onboardAccessibility:false
+ narrator:0
+ narratorHotkey:false
+--- predecessor/scripts/native-manual/build.gradle
++++ current/scripts/native-manual/build.gradle
+@@ -12,7 +12,7 @@
+     runs {
+         client {
+             client()
+-            gameDirectory = project.file('../client')
++            gameDirectory = project.file(project.providers.gradleProperty('sbtPlayDirectory').get())
+             disableIdeRun()
+         }
+     }
+--- predecessor/scripts/native_activation.py
++++ current/scripts/native_activation.py
+@@ -1,5 +1,5 @@
+ """Build and inspect the ordinary NeoForge candidate; run one selected test or manual client.
+-Strict verification is independent of scoped development actions; all outputs are disposable.
++Strict verification is independent of scoped development actions; Play saves remain outside disposable output.
+ """
+ from pathlib import Path, PurePosixPath
+ import argparse, datetime as dt, gzip, hashlib, io, json, os, re, shutil, struct
+@@ -8,7 +8,7 @@
+ import active_source_identity as current_source
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+-RUNNER_FORMAT = 'sbt-native-activation-client-v14'
++RUNNER_FORMAT = 'sbt-native-activation-client-v15'
+ # Standard Gradle user home is reused, as in the verified historical MDK runs.
+ # Old project-owned cache is preserved but not used or repaired by this candidate.
+ CACHE_POLICY = 'standard-gradle-home'
+@@ -125,6 +125,72 @@
+         time.sleep(.5*(attempt+1))
+ 
+ 
++def guard_legacy_play_saves(out):
++    """Stop before cleanup if a formerly disposable manual save may contain user data."""
++    def checked(path):
++        require(not redirect(path),f'Refusing redirected legacy Play path: {path}')
++        require(not path.exists() or path.is_dir(),f'Invalid legacy Play path: {path}')
++        return path.is_dir()
++    main=out/'main'
++    if not checked(main): return
++    roots=[main/'client',main/'run']
++    activation=main/'activation'
++    if checked(activation):
++        for run in activation.iterdir():
++            if checked(run): roots.append(run/'client')
++    for client in roots:
++        if checked(client):
++            saves=client/'saves'
++            require(not checked(saves) or not any(saves.iterdir()),
++                    f'Legacy Play saves preserved; move them out of dist before retrying: {saves}')
++
++
++def ordinary_play_client():
++    """Separate checkout-bound save storage, never included in the disposable dist."""
++    checkout=ROOT.resolve(); root=checkout.with_name(checkout.name+'.sbt-play')
++    require(not redirect(root),f'Refusing redirected Play storage: {root}')
++    owner=root/'owner.json'; expected={'format':'sbt-ordinary-play-storage-v1','checkout':str(checkout)}
++    if not root.exists():
++        root.mkdir()
++        with owner.open('x',encoding='utf-8') as f: json.dump(expected,f)
++    require(root.is_dir() and safe_local_file(owner,root) and read_json(owner)==expected,
++            f'Unowned or mismatched Play storage; not touched: {root}')
++    client=directory(root/'client')
++    for name in ('saves','logs','mods','crash-reports'):
++        path=client/name
++        require(not redirect(path) and (not path.exists() or path.is_dir()),f'Unsafe Play path: {path}')
++    require(not (client/'mods').exists() or not any((client/'mods').iterdir()),'Extra mods in ordinary Play storage')
++    for name in ('sbt-activation-control','sbt-activation-control-phase1','k3-session.token'):
++        path=client/name
++        require(not path.exists() and not redirect(path),f'Test state in ordinary Play storage: {path}')
++    options=client/'options.txt'
++    require(not options.exists() and not redirect(options) or safe_local_file(options,client),'Unsafe Play options')
++    return client
++
++
++def prepare_play_logs(client,run_id):
++    """Do not let a previous loader log satisfy this launch's startup oracle."""
++    logs=directory(client/'logs')
++    for name in ('latest.log','debug.log'):
++        path=logs/name
++        if path.exists() or redirect(path):
++            require(safe_local_file(path,client),f'Unsafe Play log: {path}')
++            archived=logs/(run_id+'-previous-'+name)
++            require(not archived.exists() and not redirect(archived),'Play log rotation collision')
++            path.rename(archived)
++    return play_crashes(client)
++
++
++def play_crashes(client):
++    root=client/'crash-reports'
++    require(not redirect(root),'Unsafe Play crash directory')
++    return {p.name:(p.stat().st_mtime_ns,p.stat().st_size) for p in root.glob('*.txt') if safe_local_file(p,client)}
++
++
++def new_play_crashes(client,previous):
++    return [name for name,version in play_crashes(client).items() if previous.get(name)!=version]
++
++
+ def clean_output():
+     require(sys.version_info >= (3,9), 'Python 3.9+ required for safe cleanup')
+     # Reject a configured Gradle user home inside the repository before deleting anything.
+@@ -135,6 +201,7 @@
+         print('Fresh output: no previous dist.',flush=True)
+         return
+     require(out.is_dir(), 'Refusing non-directory dist')
++    guard_legacy_play_saves(out)
+     # Only the exact validated cache may survive. Do not silently adopt a legacy cache.
+     cache=out/'cache'
+     if cache.exists() or redirect(cache): validate_cache(cache)
+@@ -427,7 +494,7 @@
+     return {'checked_classes':len(seen),'rows':count,'unique_edges':len(edges)}
+ 
+ 
+-def raw_boundaries(path, event_kinds=()):
++def raw_boundaries(path, event_kinds=(), *, all_events=False):
+     # A NEW disposable smoke save cannot have a checkpoint. Verify every frame hash and ordinal.
+     raw=path.read_bytes(); stream=io.BytesIO(raw); sequence=0; events=[]; selected=[]
+     def take(n):
+@@ -448,12 +515,12 @@
+             if kind in ('save.bind.v1','save.world.open.v1','save.world.seal.v1'):
+                 require(n==1,'Save boundary must be isolated transaction')
+                 events.append({'seq':seq,'kind':kind,'fields':[v.decode('ascii') for v in fields]})
+-            if kind in event_kinds:
++            if all_events or kind in event_kinds:
+                 selected.append({'seq':seq,'kind':kind,'fields':[v.decode('ascii') for v in fields]})
+         require(b.tell()==len(body),'Extra journal event bytes')
+     require(sequence>0,'Empty journal')
+     result={'sha256':sha(path),'sequence':sequence,'events':events}
+-    if event_kinds: result['selected_events']=selected
++    if all_events or event_kinds: result['selected_events']=selected
+     return result
+ 
+ 
+@@ -490,6 +557,7 @@
+ # all-scenarios fallback is accepted.
+ SCENARIO_SELECTION = 'scripts/selected-native-test.json'
+ SCENARIO_REGISTRY = {'lifecycle-smoke': 'native_scenarios.lifecycle_smoke',
++                     'ordinary-mobility-gate': 'native_scenarios.lifecycle_smoke',
+                      'mobility-diagnostics': 'native_scenarios.mobility_diagnostics',
+                      'transport-integration': 'native_scenarios.mobility_diagnostics',
+                      'scaffold-only': 'native_scenarios.mobility_diagnostics',
+@@ -570,6 +638,14 @@
+     return '\n'.join(lines)+'\n'
+ 
+ 
++def ordinary_gate_options(defaults):
++    overrides={'fullscreen':'false','pauseOnLostFocus':'false'}
++    lines=defaults.splitlines()
++    require(len({line.split(':',1)[0] for line in lines})==len(lines),'Duplicate isolated option')
++    result=[line for line in lines if line.split(':',1)[0] not in overrides]
++    return '\n'.join(result+[key+':'+value for key,value in overrides.items()])+'\n'
++
++
+ def marker_payload(raw):
+     return gzip.decompress(raw) if raw.startswith(b'\x1f\x8b') else raw
+ 
+@@ -648,6 +724,8 @@
+             ready=read_signal(control,'client-ready',token)
+             claim=read_signal(control,'world-claimed',token)
+             terminal=read_signal(control,'terminal',token)
++            failure=read_signal(control,'client-failure',token)
++            require(failure is None,'Client observer failed: '+str(failure))
+             if ready is not None: require(ready=='READY','Unexpected client-ready status')
+             if claim is not None:
+                 require(valid_world_name(claim),'Invalid claimed world')
+@@ -723,7 +801,7 @@
+         self.run=ROOT/'dist'/('test' if mode=='test' else 'main')/'activation'/self.run_id[-8:]; self.run.mkdir()
+         self.evidence=self.run/'evidence'; self.evidence.mkdir()
+         self.env=clean_env()
+-        self.receipt={'run_id':self.run_id,'format':RUNNER_FORMAT,'runner_sha256':sha(Path(__file__)),'cache_policy':CACHE_POLICY,'mode':mode,'minecraft':MC,'neoforge':NEO,'gradle':GRADLE,'moddevgradle':PLUGIN,'gradle_zip_sha256':GRADLE_SHA,'state':'INCOMPLETE','native':'NOT_RUN','client':'NOT_RUN','foundation_disposition':'NOT_RUN','stages':[]}
++        self.receipt={'run_id':self.run_id,'format':RUNNER_FORMAT,'runner_sha256':sha(Path(__file__)),'cache_policy':CACHE_POLICY,'mode':mode,'minecraft':MC,'neoforge':NEO,'gradle':GRADLE,'moddevgradle':PLUGIN,'gradle_zip_sha256':GRADLE_SHA,'state':'INCOMPLETE','build':'NOT_RUN','native':'NOT_RUN','client':'NOT_RUN','foundation_disposition':'NOT_RUN','stages':[]}
+         self.save()
+     def save(self): write_json(self.evidence/'receipt.json',self.receipt)
+     def log_command(self,name,command,cwd,timeout,observe_nonzero=False):
+@@ -772,6 +850,7 @@
+                     'Selected native scenario changed before preflight')
+             self.receipt['selected_scenario']=self.scenario_identity
+             self.receipt['observer_inputs']=observer_members(self.scenario)
++            if self.scenario_identity['id']=='ordinary-mobility-gate': self.receipt['manual_inputs']=manual_members()
+         elif self.mode=='manual':
+             self.receipt['manual_inputs']=manual_members()
+         self.receipt['jdk_candidates']=[]
+@@ -911,9 +990,11 @@
+                             directory(dest.parent); shutil.copy2(marker,dest)
+         return folder
+ 
+-    def boot_client(self,index,expected_world=None):
++    def boot_client(self,index,expected_world=None,*,ordinary_gate=False):
+         control=self.client/'sbt-activation-control'
+         token=prepare_control(control,index,expected_world)
++        if ordinary_gate:
++            with (control/'test-profile').open('x',encoding='utf-8') as f: f.write(token+'\nORDINARY_MOBILITY_GATE_V1\n')
+         path=self.evidence/f'client-{index}-console.log'
+         command=list(map(str,[self.client_gradle,'--no-daemon','--no-build-cache','--console=plain','--project-cache-dir',
+                       'dist/test/project-cache','-Porg.gradle.java.installations.fromEnv=JAVA_HOME',
+@@ -923,7 +1004,8 @@
+         self.receipt['stages'].append(row); self.save()
+         print('Stage:',row['name'],flush=True)
+         if index==1:
+-            print('When Minecraft opens: create ONE new Creative Superflat world. Any name. Then leave the game focused; it will close automatically.',flush=True)
++            if ordinary_gate: print('Automatic fresh Creative Superflat seed. No operator input required.',flush=True)
++            else: print('Historical manual seed: create ONE new Creative Superflat world. Any name. Then leave the game focused; it will close automatically.',flush=True)
+         else:
+             print('Automatic restart of the same verified save. No operator input needed.',flush=True)
+         try:
+@@ -967,7 +1049,9 @@
+         installed=self.evidence/'candidate.jar'
+         require(sha(installed)==self.receipt['jar']['sha256'],'Candidate jar mismatch')
+         options=self.client_project/self.scenario.OPTIONS_FILE
+-        (self.client/'options.txt').write_text(client_options(options.read_text(encoding='utf-8')),encoding='utf-8')
++        defaults=client_options(options.read_text(encoding='utf-8'))
++        if self.scenario_identity['id']=='ordinary-mobility-gate': defaults=ordinary_gate_options(defaults)
++        (self.client/'options.txt').write_text(defaults,encoding='utf-8')
+         shutil.copy2(self.client/'options.txt',self.evidence/'client-options.txt')
+         # No client preparation reuses a prior game directory or normal .minecraft options.
+         self.log_command('observer-build',[self.client_gradle,'--no-daemon','--no-build-cache','--console=plain',
+@@ -981,32 +1065,53 @@
+                 'Selected native scenario module changed before execution')
+         return self.scenario.run(self,sys.modules[__name__])
+ 
++    def stage_manual_project(self,project,game,jar,mode):
++        """The identical product-only launcher for ordinary B and isolated V preparation.
++        The V probe never launches it or accesses persistent Play storage."""
++        require(mode in ('main','test'),'Unknown launcher preparation scope')
++        require(self.receipt.get('build')=='PASS_COMPILE_AND_INSPECTION','Manual launcher requires inspected build')
++        require(sha(jar)==self.receipt['jar']['sha256'],'Manual product JAR mismatch')
++        directory(project); require(not any(project.iterdir()),'Manual launcher project not empty')
++        for name,digest in self.receipt['manual_inputs'].items():
++            src=ROOT/name; dest=project/src.relative_to(ROOT/MANUAL_ROOT)
++            directory(dest.parent); shutil.copy2(src,dest)
++            require(sha(dest)==digest,'Staged manual launcher input changed')
++        shutil.copy2(ROOT/'gradle.properties',project/'gradle.properties')
++        gradle=stage_wrapper(project,self.receipt['build_inputs'])
++        installed=directory(project/'product')/'simblocktower.jar'
++        shutil.copy2(jar,installed)
++        require(sha(installed)==self.receipt['jar']['sha256'],'Staged manual product JAR mismatch')
++        common=('--no-daemon','--no-build-cache','--console=plain','--project-cache-dir',
++                'dist/'+mode+'/project-cache','-Porg.gradle.java.installations.fromEnv=JAVA_HOME','--stacktrace',
++                '-PsbtPlayDirectory='+str(game))
++        return installed,gradle,common
++
++    def prepare_ordinary_launcher_gate(self,jar):
++        require(self.mode=='test' and self.scenario_identity['id']=='ordinary-mobility-gate','Wrong ordinary launcher gate scope')
++        game=directory(self.run/'play-launcher-probe/client');project=self.run/'play-launcher-probe/project'
++        installed,gradle,common=self.stage_manual_project(project,game,jar,'test')
++        self.log_command('ordinary-play-launcher-prepare-only',[gradle,*common,'prepareClientRun'],project,1800)
++        require(sha(installed)==sha(jar)==self.receipt['jar']['sha256'],'Launcher probe JAR changed')
++        saves=game/'saves';control=game/'sbt-activation-control'
++        require(not redirect(saves) and (not saves.exists() or saves.is_dir() and not any(saves.iterdir())) and not control.exists() and not redirect(control),'Preparation unexpectedly created gameplay/test state')
++        self.receipt['ordinary_gate']['play_launcher_preparation']='PASS_SCOPED_CONFIG_PREPARE_ONLY'
++        self.save()
++
+     def manual(self):
+         require(self.receipt.get('build')=='PASS_COMPILE_AND_INSPECTION','Manual run requires inspected build')
+         require(sha(self.product_jar)==self.receipt['jar']['sha256'],'Manual product JAR mismatch')
+-        self.client=directory(self.run/'client')
+-        require(not list(self.client.iterdir()),'Manual client directory not empty')
+-        self.client_project=directory(self.run/'client-project')
+-        for name,digest in self.receipt['manual_inputs'].items():
+-            src=ROOT/name; dest=self.client_project/src.relative_to(ROOT/MANUAL_ROOT)
+-            directory(dest.parent); shutil.copy2(src,dest)
+-            require(sha(dest)==digest,'Staged manual launcher input changed')
+-        shutil.copy2(ROOT/'gradle.properties',self.client_project/'gradle.properties')
+-        self.client_gradle=stage_wrapper(self.client_project,self.receipt['build_inputs'])
+-        # Same JAR mechanism as the passed lifecycle smoke, but with no local mod sources.
+-        installed=directory(self.client_project/'product')/'simblocktower.jar'
+-        shutil.copy2(self.product_jar,installed)
+-        require(sha(installed)==self.receipt['jar']['sha256'],'Staged manual product JAR mismatch')
++        self.client=ordinary_play_client()
++        self.receipt['manual_save_directory']=str(self.client)
++        self.client_project=self.run/'client-project'
++        installed,self.client_gradle,common=self.stage_manual_project(self.client_project,self.client,self.product_jar,'main')
+         self.receipt['manual_jar']={'path':str(installed.relative_to(ROOT)), 'sha256':sha(installed)}
+         options=self.client_project/'CLIENT-OPTIONS.defaults.txt'
+-        (self.client/'options.txt').write_text(client_options(options.read_text(encoding='utf-8')),encoding='utf-8')
+-        shutil.copy2(self.client/'options.txt',self.evidence/'client-options.txt')
+-        common=('--no-daemon','--no-build-cache','--console=plain','--project-cache-dir',
+-                'dist/main/project-cache','-Porg.gradle.java.installations.fromEnv=JAVA_HOME','--stacktrace')
+-        self.log_command('manual-client-prepare',[self.client_gradle,*common,'prepareClientRun'],
+-                         self.client_project,1800)
++        if not (self.client/'options.txt').exists():
++            with (self.client/'options.txt').open('x',encoding='utf-8') as f: f.write(client_options(options.read_text(encoding='utf-8')))
++        self.log_command('manual-client-prepare',[self.client_gradle,*common,'prepareClientRun'],self.client_project,1800)
++        previous_crashes=prepare_play_logs(self.client,self.run_id)
+         self.receipt['client']='MANUAL_STARTED'; self.save()
+-        print('Manual production client: play freely and close Minecraft normally when done. No automatic exit or restart.',flush=True)
++        print('Manual production client: play freely and close Minecraft normally when done. No automatic exit or restart. Save storage: '+str(self.client),flush=True)
+         path=self.evidence/'manual-client-console.log'
+         command=list(map(str,[self.client_gradle,*common,'runClient']))
+         row={'name':'manual-client','command':command,'cwd':str(self.client_project),'exit':None,'state':'RUNNING'}
+@@ -1024,6 +1129,13 @@
+                     raise
+             require(sha(installed)==self.receipt['jar']['sha256'] and
+                     sha(self.product_jar)==self.receipt['jar']['sha256'],'Manual candidate changed during play')
++            require(not new_play_crashes(self.client,previous_crashes),'New crash report during ordinary Play')
++            log=self.client/'logs/latest.log'
++            require(safe_local_file(log,self.client),'Ordinary Play loader log missing or unsafe after exit')
++            # Initial loader provenance was already observed by watch_manual. Do not
++            # require startup lines to survive ordinary log rotation in a long play session.
++            with log.open(encoding='utf-8',errors='replace') as lines:
++                require(not any(re.search(r'SBT_ACTIVATION (?:bind_failed|post_failed|stop_failed)',line) for line in lines),'Ordinary runtime explicitly reported failure')
+             self.receipt['client']='MANUAL_CLOSED_NORMALLY'
+             self.receipt['native']='MANUAL_OBSERVATION_ONLY'
+         except BaseException as exc:
+@@ -1031,14 +1143,13 @@
+             self.receipt['client']='FAILED_OR_INCOMPLETE'
+             raise
+         finally:
+-            # Logs only; manual worlds may be arbitrary and are not exported automatically.
+-            for name in ('latest.log','debug.log'):
+-                src=self.client/'logs'/name
+-                if safe_local_file(src,self.client): shutil.copy2(src,self.evidence/('manual-'+name))
+-            crashes=self.client/'crash-reports'
+-            if crashes.is_dir() and not redirect(crashes):
+-                for src in crashes.glob('*.txt'):
+-                    if safe_local_file(src,self.client): shutil.copy2(src,self.evidence/('manual-crash-'+src.name))
++            # Successful Play has only ordinary local logs/save. Failure collection is explicit.
++            if self.receipt.get('client')!='MANUAL_CLOSED_NORMALLY':
++                for name in ('latest.log','debug.log'):
++                    src=self.client/'logs'/name
++                    if safe_local_file(src,self.client): shutil.copy2(src,self.evidence/('manual-'+name))
++                for name in new_play_crashes(self.client,previous_crashes):
++                    shutil.copy2(self.client/'crash-reports'/name,self.evidence/('manual-crash-'+name))
+             self.save()
+ 
+     def export(self):
+@@ -1172,6 +1283,8 @@
+         e.candidate_id=candidate_id
+         if selected:
+             e.scenario,e.scenario_identity=selected
++            if e.scenario_identity['id']=='ordinary-mobility-gate':
++                e.receipt['ordinary_gate']=e.scenario.initial_gate_receipt()
+             print('Selected native scenario:',e.scenario_identity['id'],flush=True)
+         print(f'Run {e.run_id}: {mode}; disposable output {e.run}',flush=True)
+         try:
+@@ -1195,7 +1308,11 @@
+             if e.receipt['client']=='STARTED': e.receipt['client']='FAILED_OR_INCOMPLETE'
+             print(e.receipt['error'],flush=True)
+         finally:
+-            try: e.export()
++            try:
++                if mode=='manual' and e.receipt.get('state')=='MANUAL_CLIENT_CLOSED_FOUNDATION_NOT_RUN':
++                    e.save()
++                    print('Ordinary Play closed normally; save retained, no evidence archive.',flush=True)
++                else: e.export()
+             except BaseException as exc:
+                 status=1
+                 print(f'New evidence ZIP export failed: {type(exc).__name__}: {exc}',flush=True)
+--- predecessor/scripts/native_scenarios/lifecycle_smoke.py
++++ current/scripts/native_scenarios/lifecycle_smoke.py
+@@ -1,7 +1,63 @@
+ """Selected lifecycle smoke: two real client boots, exact journal and save-boundary oracle.
+ This is one independently selectable scenario, not the default runner's global test suite.
+ """
++import os, re, uuid
++
+ SCENARIO_ID = 'lifecycle-smoke'
++SCENARIO_IDS = (SCENARIO_ID, 'ordinary-mobility-gate')
++GATE_WORLD = 'sbt-ordinary-gate'
++COMMAND_RESULT = 'REGISTERED;CONSOLE_PLAYER_REQUIRED;UNAFFILIATED_PLAYER_REFUSED'
++INPUT_RESULT = 'ACCESSOR_PRESENT;NO_CARRIER_GRAVITY'
++
++
++def initial_gate_receipt():
++    # Positive loaded commissioning and mobility cannot be tested without legitimate
++    # prepared product input. Never silently substitute the historical fixture.
++    return {'scope':'ordinary exact JAR, automatic empty world, negative authority and two native lifecycle boots',
++            'automatic_seed':'NOT_RUN','boot_1':'NOT_RUN','boot_2':'NOT_RUN','play_launcher_preparation':'NOT_RUN',
++            'positive_paid_commissioning':'NOT_RUN_NO_LEGITIMATE_PREPARED_INPUT',
++            'loaded_mobility_cadence_exit':'NOT_RUN_DEPENDENT',
++            'actual_call_menu_shared_capacity':'NOT_RUN_DEPENDENT',
++            'human_acceptance':'NOT_RUN_NOT_A_PLAYTEST'}
++
++
++def verify_gate_loader(text,installed,api):
++    # Existing real-loader log grammar; no guessing from staged files or observer presence.
++    lists=re.findall(r'Mod List:\s*Name Version \(Mod Id\)\s*\n((?:[ \t]+[^\r\n]+\r?\n)+)',text)
++    api.require(len(lists)==1,'Expected one actual loader mod list')
++    mods=re.findall(r'\(([a-z][a-z0-9_]+)\)\s*$',lists[0],re.M)
++    api.require(len(mods)==len(set(mods)) and set(mods)=={'minecraft','neoforge','simblocktower','sbtactivationtest'},'Unexpected ordinary-gate mods: '+str(mods))
++    paths=re.findall(r'^\s*- simblocktower \(jar\(([^\r\n]+)\)\)\s*$',text,re.M)
++    norm=lambda p:os.path.normcase(str(p).replace('\\','/'))
++    api.require(len(paths)==1 and norm(paths[0])==norm(installed),'Ordinary gate did not load inspected product JAR')
++    return {'mods':sorted(mods),'loaded_jar':paths[0],'sha256':api.sha(installed)}
++
++
++def verify_gate_signals(folder,index,world,api):
++    control=folder/'control'; path=control/'request'
++    api.require(api.safe_local_file(path,control),'Missing captured test request')
++    lines=path.read_text(encoding='utf-8').splitlines()
++    api.require(len(lines)==3 and lines[1:]==[str(index),'-' if index==1 else world],'Wrong captured test phase')
++    token=lines[0]
++    api.require(str(uuid.UUID(token))==token,'Invalid captured request token')
++    api.require(api.read_signal(control,'test-profile',token)=='ORDINARY_MOBILITY_GATE_V1','Wrong captured test profile')
++    api.require(api.read_signal(control,'client-ready',token)=='READY' and api.read_signal(control,'world-claimed',token)==world and api.read_signal(control,'terminal',token)=='READY_TO_STOP','Incomplete ordinary gate signals')
++    api.require(api.read_signal(control,'client-failure',token) is None and api.read_signal(control,'stop-request',token) is None,'Ordinary gate stopped with a failure/request')
++    api.require(api.read_signal(control,'seed-requested',token)==(GATE_WORLD if index==1 else None),'Automatic seed must occur on first boot only')
++    api.require(api.read_signal(control,'command-negative',token)==COMMAND_RESULT,'Actual command negative observation missing')
++    api.require(api.read_signal(control,'client-input',token)==INPUT_RESULT,'Actual carrier input observation missing')
++    return {'token':token,'command_negative':COMMAND_RESULT,'client_input':INPUT_RESULT,'seed_created_this_boot':index==1}
++
++
++def verify_empty_world(journal,index,api):
++    """The only allowed durable work is binding, scheduler boot and native seals.
++    Count every event; a denied command must not create product state."""
++    expected=['save.bind.v1','save.world.open.v1','job.boot.v1','save.world.seal.v1']
++    if index==2: expected+=['save.world.open.v1','job.boot.v1','save.world.seal.v1']
++    events=journal['selected_events']
++    api.require([e['kind'] for e in events]==expected and [e['seq'] for e in events]==list(range(1,len(expected)+1)) and journal['sequence']==len(expected),'Unexpected product or multi-event journal in empty world')
++    api.require([e['fields'] for e in events if e['kind']=='job.boot.v1']==[[str(i)] for i in range(1,index+1)],'Unexpected scheduler boot identity')
++
+ PASS_STATE = 'NATIVE_SMOKE_PASS_FOUNDATION_NOT_RUN'
+ OBSERVER_ROOT = 'scripts/native-client'
+ OBSERVER_FILES = (
+@@ -15,6 +71,9 @@
+ 
+ 
+ def run(e, api):
++    gate=e.scenario_identity['id']=='ordinary-mobility-gate'
++    if gate:
++        e.receipt.setdefault('ordinary_gate',initial_gate_receipt()); e.save()
+     installed=e.stage_selected_client()
+     prior=None; world_name=None; e.receipt['native_runs']=[]
+     for index in (1,2):
+@@ -25,13 +84,15 @@
+                     'Unexpected previous save')
+         else:
+             api.require(api.one_world(e.client)==world_name,'Restart save changed')
+-        life,observed_world=e.boot_client(index,world_name)
++        life,observed_world=e.boot_client(index,world_name,ordinary_gate=True) if gate else e.boot_client(index,world_name)
++        if gate: api.require(observed_world==GATE_WORLD,'Wrong automatic seed world')
+         api.require(api.one_world(e.client)==observed_world,'World claim differs from actual sole save')
+         api.require(world_name is None or observed_world==world_name,'Restart opened a different save')
+         world_name=observed_world
+         api.require(api.sha(installed)==e.receipt['jar']['sha256'],'Product jar changed during boot')
+         folder=e.evidence/f'client-{index}'
+-        journal_path=folder/'foundation-v1.journal'; j=api.raw_boundaries(journal_path)
++        journal_path=folder/'foundation-v1.journal'; j=api.raw_boundaries(journal_path,all_events=gate)
++        if gate: verify_empty_world(j,index,api)
+         verified=api.verify_boundary(life,j,prior)
+         if prior: api.require(journal_path.read_bytes().startswith((e.evidence/'client-1/foundation-v1.journal').read_bytes()),'Prior journal bytes were rewritten')
+         marker_files=list((folder/'native-marker').rglob('*.dat'))
+@@ -40,11 +101,21 @@
+         binding=f"{verified['save']};{verified['session']};{verified['seal']};{verified['digest']}".encode('ascii')
+         api.require(raw.count(binding)==1 and b'binding' in raw,'Native marker did not contain exact sealed identity')
+         api.require((folder/'level.dat').is_file(),'Native world level data missing')
+-        e.receipt['native_runs'].append({'world_folder':world_name,'lifecycle':verified,'journal':j,
+-            'marker_sha256':api.sha(marker_files[0]),'level_dat_sha256':api.sha(folder/'level.dat')})
++        row={'world_folder':world_name,'lifecycle':verified,'journal':j,
++            'marker_sha256':api.sha(marker_files[0]),'level_dat_sha256':api.sha(folder/'level.dat')}
++        if gate:
++            api.require(not any(folder.glob('*.txt')),'Native crash report in ordinary gate')
++            row['loader']=verify_gate_loader((folder/'latest.log').read_text(encoding='utf-8',errors='replace'),installed,api)
++            row['ordinary_gate']=verify_gate_signals(folder,index,world_name,api)
++            api.require(row['ordinary_gate']['token']==e.receipt['stages'][-1]['token'],'Captured request did not match launched process')
++            if index==2: api.require(row['ordinary_gate']['token']!=e.receipt['native_runs'][0]['ordinary_gate']['token'],'Restart reused first test token')
++            if index==1: e.receipt['ordinary_gate']['automatic_seed']='PASS_SCOPED_VANILLA_CREATION'
++            e.receipt['ordinary_gate']['boot_'+str(index)]='PASS_SCOPED_EMPTY_WORLD_NEGATIVE_AND_SEAL'
++        e.receipt['native_runs'].append(row)
+         e.save(); prior=verified
+         # Authorize second boot only after all first-stage terminal/raw/save checks pass.
+-    e.receipt['native']='PASS_SCOPED_INTEGRATED_TWO_BOOTS'
++    e.receipt['native']='PASS_SCOPED_ORDINARY_NEGATIVE_TWO_BOOTS' if gate else 'PASS_SCOPED_INTEGRATED_TWO_BOOTS'
+     e.receipt['client']='PASS_SCOPED_TWO_BOOTS'; e.save()
++    if gate: e.prepare_ordinary_launcher_gate(installed)
+ 
+     return PASS_STATE
+--- predecessor/scripts/selected-native-test.json
++++ current/scripts/selected-native-test.json
+@@ -1,3 +1,3 @@
+ {
+-  "scenario": "transport-integration"
++  "scenario": "ordinary-mobility-gate"
+ }

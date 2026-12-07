@@ -1,0 +1,506 @@
+--- /dev/null
++++ b/src/main/java/com/simblocktower/foundation/InitialShaftConstructionPlan.java
+@@ -0,0 +1,52 @@
++package com.simblocktower.foundation;
++
++import com.simblocktower.foundation.construction.BuildPlanRegistry.*;
++import static com.simblocktower.foundation.construction.BuildPlanRegistry.MAX_SECTION_CELLS;
++import com.simblocktower.foundation.construction.InitialDoorPlacement;
++import com.simblocktower.foundation.core.Ids.CellKey;
++import com.simblocktower.foundation.lift.InitialShaftGeometry;
++import com.simblocktower.foundation.lift.InitialShaftGeometry.Proposal;
++import com.simblocktower.foundation.lift.StationDoor;
++import java.nio.charset.StandardCharsets;
++import java.util.*;
++
++/** Deterministic initial construction sections for the same reviewed geometry used by
++ * the first-shaft readback. No direct writes, new owner, registration or positive proof. */
++public final class InitialShaftConstructionPlan {
++    private InitialShaftConstructionPlan(){}
++    private static final Comparator<CellKey> ORDER=Comparator.comparing(CellKey::dimension).thenComparingInt(CellKey::y).thenComparingInt(CellKey::x).thenComparingInt(CellKey::z);
++    public record Plan(InitialShaftGeometry.Plan geometry,List<Section> sections){
++        public Plan{sections=List.copyOf(sections);}
++    }
++    public static Plan derive(Proposal p){
++        var geometry=InitialShaftGeometry.derive(p);var moving=new HashSet<>(geometry.exclusive());var fixed=new HashSet<>(geometry.cells());fixed.removeAll(moving);
++        var doors=doorSections(geometry,moving);var sections=new ArrayList<>(split(geometry,fixed,Kind.TRANSIT,"fixed"));
++        var mutable=split(geometry,moving,Kind.SHAFT,"moving");
++        if(mutable.size()+doors.size()>128)throw new IllegalArgumentException("initial shaft handover section budget");
++        sections.addAll(mutable);sections.addAll(doors);return new Plan(geometry,sections);
++    }
++    private static List<Section> doorSections(InitialShaftGeometry.Plan geometry,Set<CellKey> remainder){
++        var p=geometry.proposal();var result=new ArrayList<Section>();
++        for(var station:p.service().stations()){
++            var door=StationDoor.shape(p.service(),p.layout(),station.node(),false);
++            for(var support:door.supports().stream().sorted(ORDER).toList()){
++                var lower=above(support,1);var upper=above(support,2);
++                if(!geometry.supports().contains(support)||!Objects.equals(door.leaves().get(lower),geometry.exact().get(lower))||!Objects.equals(door.leaves().get(upper),geometry.exact().get(upper)))throw new IllegalArgumentException("overlapping initial door geometry");
++                var section=InitialDoorPlacement.section(id(p,"door",result.size()),p.service().tower(),lower,door.leaves().get(lower),door.leaves().get(upper),"stone");
++                for(var spec:section.specs())if(!remainder.remove(spec.cell()))throw new IllegalArgumentException("duplicate initial door scope");
++                result.add(section);
++            }
++        }
++        return List.copyOf(result);
++    }
++    private static CellKey above(CellKey c,int delta){return new CellKey(c.dimension(),c.x(),Math.addExact(c.y(),delta),c.z());}
++    private static List<Section> split(InitialShaftGeometry.Plan geometry,Set<CellKey> cells,Kind kind,String role){
++        var ordered=cells.stream().sorted(ORDER).toList();var result=new ArrayList<Section>();
++        for(int i=0;i<ordered.size();i+=MAX_SECTION_CELLS){
++            var specs=ordered.subList(i,Math.min(i+MAX_SECTION_CELLS,ordered.size())).stream().map(c->new Spec(c,geometry.exact().get(c),List.of())).toList();
++            result.add(new Section(id(geometry.proposal(),role,result.size()),geometry.proposal().service().tower(),kind,Policy.STRICT,specs));
++        }
++        return List.copyOf(result);
++    }
++    private static UUID id(Proposal p,String role,int index){return UUID.nameUUIDFromBytes(("initial-shaft-construction-v1:"+p.service().id()+":"+role+":"+index).getBytes(StandardCharsets.UTF_8));}
++}
+--- a/src/main/java/com/simblocktower/foundation/SimulationRoot.java
++++ b/src/main/java/com/simblocktower/foundation/SimulationRoot.java
+@@ -58,6 +58,7 @@
+     public final BuildPlanRegistry builds;
+     public final BuildAssignments buildAssignments;
+     public final BuildExecutor buildExecutor;
++    public final InitialDoorPlacement initialDoors;
+     public final ScaffoldSupportRegistry scaffolds;
+     public final ScaffoldLifecycle scaffoldLifecycle;
+     public final RouteNetwork routes;
+@@ -116,7 +117,8 @@
+         scaffolds=new ScaffoldSupportRegistry(journal,towers,floors,preparation,world,resources,cellWork,builds);
+         resources.installFenceUseGuard(scaffolds::permitsFloorWrite);
+         scaffoldLifecycle=new ScaffoldLifecycle(journal,scaffolds,builds);
+-        buildExecutor=new BuildExecutor(journal,builds,buildAssignments,cellWork,scaffolds);
++        initialDoors=new InitialDoorPlacement(journal,builds,buildAssignments,world,this::initialDoorScopeFree);
++        buildExecutor=new BuildExecutor(journal,builds,buildAssignments,cellWork,scaffolds,initialDoors);
+         routes=new RouteNetwork(journal,towers,floors);
+         people=new PersonRegistry(journal,routes,towers);
+         trips=new TripCoordinator(journal,people,routes,calendar);
+@@ -146,7 +148,7 @@
+         progression=new ProgressionBook(journal,towers);progression.installVipEvidence(hotels::positiveVip);
+         worksites=new WorksiteBook(journal,builds,buildAssignments,people,trips,routes,()->calendar.state().map(com.simblocktower.foundation.calendar.CalendarTimeline.State::cursor).orElse(0L));
+         crewOrders=new CrewOrders(journal,towers,builds,people,trips,worksites,buildAssignments,t->reception.layout(t).map(ReceptionBook.Layout::returns));
+-        logicalBuilds=new LogicalBuildBook(journal,builds,worksites,people,trips,world,cellWork,scaffolds,resources,c->lifts.allowsOrdinaryWrite(c)&&builds.transferredServiceAt(c).isEmpty());
++        logicalBuilds=new LogicalBuildBook(journal,builds,worksites,people,trips,world,cellWork,scaffolds,resources,c->lifts.allowsOrdinaryWrite(c)&&builds.transferredServiceAt(c).isEmpty()&&!initialDoors.reservedLeaf(c));
+         commissioning=new RoomCommissioning(journal,builds,logicalBuilds,routes,reception,offices,services,hotels,condos);
+         crewOrders.installReceptionCommission((t,s)->reception.layout(t).filter(l->l.section().equals(s)).isPresent());
+         buildPayments=new BuildPayments(journal,crewOrders,builds,towers);logicalBuilds.connectPayments(buildPayments);
+@@ -235,12 +237,19 @@
+     }
+     /** All single-cell paths share the transferred-scope exclusion; group operations
+      * remain checked by their existing carrier/door owner-specific receipts. */
++    private boolean initialDoorScopeFree(BuildPlanRegistry.Section section){
++        return crewOrders.view(section.id()).isEmpty()&&section.specs().stream().allMatch(s->initialDoorCellFree(section,s.cell()));
++    }
++    private boolean initialDoorCellFree(BuildPlanRegistry.Section section,CellKey c){
++        return towers.ownerAt(c).filter(section.tower()::equals).isPresent()&&builds.transferredServiceAt(c).isEmpty()&&lifts.allowsOrdinaryWrite(c)&&!worksites.reservedCell(c)&&!scaffolds.hasActive(c)&&!logicalBuilds.hasActiveWithin(c::equals)&&repairs.damage(c).isEmpty()&&!world.hasPhysicalFence(c);
++    }
++    private boolean ordinaryConstructionCell(CellKey cell){return builds.transferredServiceAt(cell).isEmpty()&&!initialDoors.reservedLeaf(cell);}
+     private void connectWorldMutationGuards(CellWorkDriver cellWork){
+-        cellWork.installGuard(w->builds.transferredServiceAt(w.cell()).isEmpty()&&lifts.allowsWrite(w.operation(),w.tower(),w.cell())&&logicalBuilds.allowsWrite(w.operation(),w.cell())&&worksites.permitsTaskMutation(w.operation(),w.cell()));
++        cellWork.installGuard(w->ordinaryConstructionCell(w.cell())&&lifts.allowsWrite(w.operation(),w.tower(),w.cell())&&logicalBuilds.allowsWrite(w.operation(),w.cell())&&worksites.permitsTaskMutation(w.operation(),w.cell()));
+         world.installGroupGuard(g->projectionGroupCurrent(g,false));
+         world.installGroupRecoveryGuard(g->projectionGroupCurrent(g,true));
+-        world.installStageGuard(i->builds.transferredServiceAt(i.cell()).isEmpty()&&scaffolds.allowsGatewayStage(i)&&lifts.allowsWrite(i.id(),i.tower(),i.cell())&&logicalBuilds.allowsWrite(i.id(),i.cell())&&worksites.permitsTaskMutation(i.id(),i.cell()));
+-        world.installAdvanceGuard(id->repairs.allowsGatewayAdvance(id)&&scaffolds.allowsGatewayAdvance(id)&&world.operation(id).map(e->builds.transferredServiceAt(e.intent().cell()).isEmpty()&&lifts.allowsWrite(id,e.intent().tower(),e.intent().cell())&&logicalBuilds.allowsWrite(id,e.intent().cell())&&worksites.permitsTaskMutation(id,e.intent().cell())).orElse(true));
++        world.installStageGuard(i->ordinaryConstructionCell(i.cell())&&scaffolds.allowsGatewayStage(i)&&lifts.allowsWrite(i.id(),i.tower(),i.cell())&&logicalBuilds.allowsWrite(i.id(),i.cell())&&worksites.permitsTaskMutation(i.id(),i.cell()));
++        world.installAdvanceGuard(id->repairs.allowsGatewayAdvance(id)&&scaffolds.allowsGatewayAdvance(id)&&world.operation(id).map(e->ordinaryConstructionCell(e.intent().cell())&&lifts.allowsWrite(id,e.intent().tower(),e.intent().cell())&&logicalBuilds.allowsWrite(id,e.intent().cell())&&worksites.permitsTaskMutation(id,e.intent().cell())).orElse(true));
+     }
+     /** Assemble a physical projection request from the existing Fleet and cell owners.
+      * Actual port is still responsible for the complete before/after body and world observations. */
+@@ -302,6 +311,7 @@
+         return Optional.of(new CellGroup(id,s.tower(),car.id(),car.revision(),a.session(),a.observationEpoch(),CabinGeometry.lifecycleCommand(p),deltas));
+     }
+     private boolean projectionGroupCurrent(CellGroup g,boolean recovery){
++        if(InitialDoorPlacement.COMMAND.equals(g.command()))return !recovery&&initialDoors.current(g);
+         if(g.command().startsWith(CabinGeometry.DOCK_LIFECYCLE+":")){
+             var parts=g.command().split(":",-1);if(parts.length!=4||lifts.car(g.subject()).isEmpty())return false;
+             try{return dockLifecycleGroup(lifts.action(g.subject()).orElseThrow(),new CabinGeometry.Palette(parts[1],parts[2],parts[3]),recovery).filter(g::equals).isPresent();}
+--- a/src/main/java/com/simblocktower/foundation/construction/BuildAssignments.java
++++ b/src/main/java/com/simblocktower/foundation/construction/BuildAssignments.java
+@@ -22,6 +22,8 @@
+     private LeaseGuard guard=(b,s,c)->true;
+     public void installGuard(LeaseGuard guard){checkThread();this.guard=Objects.requireNonNull(guard);}
+     public boolean builderFree(UUID builder){checkThread();var t=builders.get(builder);return t==null||!current(t,clock.getAsLong());}
++    /** Read-only companion-cell exclusion; stale leases do not reserve future work. */
++    public boolean unassigned(CellKey cell){checkThread();var t=cells.get(cell);return t==null||!current(t,clock.getAsLong());}
+     public boolean free(UUID builder,CellKey cell){checkThread();long now=clock.getAsLong();var own=builders.get(builder);var other=cells.get(cell);return (own==null||!current(own,now))&&(other==null||!current(other,now));}
+     /** Builder/tower identity must come from server's future PersonRegistry, not client input. */
+     public Optional<Token> assign(UUID builder,TowerId tower,UUID section,CellKey cell,long ttl){
+--- a/src/main/java/com/simblocktower/foundation/construction/BuildExecutor.java
++++ b/src/main/java/com/simblocktower/foundation/construction/BuildExecutor.java
+@@ -11,7 +11,8 @@
+     private final BuildAssignments assignments;
+     private final CellWorkDriver driver;
+     private final ScaffoldSupportRegistry scaffolds;
+-    public BuildExecutor(JournalEngine journal,BuildPlanRegistry plans,BuildAssignments assignments,CellWorkDriver driver,ScaffoldSupportRegistry scaffolds){this.journal=journal;this.plans=plans;this.assignments=assignments;this.driver=driver;this.scaffolds=scaffolds;}
++    private final InitialDoorPlacement initialDoors;
++    public BuildExecutor(JournalEngine journal,BuildPlanRegistry plans,BuildAssignments assignments,CellWorkDriver driver,ScaffoldSupportRegistry scaffolds,InitialDoorPlacement initialDoors){this.journal=journal;this.plans=plans;this.assignments=assignments;this.driver=driver;this.scaffolds=scaffolds;this.initialDoors=initialDoors;}
+     private Transition<Step> planRecovery(BuildPlanRegistry.Task task,WorldCellsPort port,AccessPort access){
+         var cell=plans.recoveryCell(task);if(cell==null)return null;
+         var o=port.observe(task.spec().cell());if(!cell.expected().equals(o.fingerprint())||!driver.recoveryAllowed(task.work(),port,access,o))return null;
+@@ -24,6 +25,7 @@
+         journal.requirePlanning();
+         if(!assignments.valid(token))return done(Status.BLOCKED,"STALE_WORK_ASSIGNMENT");
+         var task=plans.task(token.section(),token.cell()).orElseThrow();
++        if(initialDoors.reservedLeaf(token.cell()))return world instanceof InitialDoorPlacement.Port paired?initialDoors.planStep(token,paired,access):done(Status.BLOCKED,"INITIAL_DOOR_PAIRED_PORT_REQUIRED");
+         if(!plans.physicalPrerequisites(task,world))return done(Status.BLOCKED,"PREREQUISITE_NOT_CURRENTLY_VERIFIED");
+         if(scaffolds.hasActive(task.spec().cell())){
+             var step=scaffolds.planFloorStep(task,world,access,floorProof);
+--- a/src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java
++++ b/src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java
+@@ -6,6 +6,7 @@
+ import com.simblocktower.foundation.tower.*;
+ import com.simblocktower.foundation.world.WorldMutationGateway;
+ import com.simblocktower.foundation.world.WorldCellsPort;
++import com.simblocktower.foundation.world.CellGroup;
+ import static com.simblocktower.foundation.construction.CellWorkDriver.*;
+ import com.simblocktower.foundation.world.WorldMutationGateway.Phase;
+ import java.util.*;
+@@ -82,6 +83,7 @@
+         this.journal=journal;this.towers=towers;this.floors=floors;this.preparation=preparation;this.world=world;this.resources=resources;
+         journal.registerModule(new CheckpointModule("build-plan-v1",Map.of("build.section.v1",this::installHeader,"build.task.v1",this::installTask,"build.phase.v1",this::applyPhase,"build.attempt.v1",this::applyAttempt,SHAFT_TRANSFER,this::installShaftTransfer),
+                 Map.of("snapshot.build.section.v1",this::installHeader,"snapshot.build.task.v1",this::installTask,"snapshot.build.attempt.v1",this::restoreAttempt,SNAP_SHAFT_TRANSFER,this::installShaftTransfer),this::snapshot));
++        journal.registerTransactionValidator(this::validateInitialDoorFrame);
+     }
+     public Optional<Task> claimAt(CellKey cell){journal.requireHealthy();return Optional.ofNullable(claims.get(cell));}
+     public Optional<Task> task(UUID section,CellKey cell){journal.requireHealthy();var record=sections.get(section);return record==null?Optional.empty():Optional.ofNullable(record.tasks.get(cell));}
+@@ -193,6 +195,45 @@
+             supersedeUnwritten(old,events);events.add(phaseEvent(old,State.SUPERSEDED));count++;}
+         return Transition.of(count,events);
+     }
++    private static Optional<InitialDoorPlacement.Shape> doorShape(Record r){
++        return r==null||r.kind!=Kind.SHAFT||r.size!=3||r.tasks.size()!=3?Optional.empty():InitialDoorPlacement.shape(r.original());
++    }
++    private static OperationId doorOperation(Record r,InitialDoorPlacement.Shape s){return InitialDoorPlacement.groupId(r.tasks.get(s.lower().cell()));}
++    private boolean doorGroupMatches(Record r,InitialDoorPlacement.Shape s,CellGroup g){
++        return InitialDoorPlacement.groupShape(g)&&g.id().equals(doorOperation(r,s))&&g.tower().equals(r.tower)&&g.subject().equals(r.id)&&g.keys().equals(s.cells())&&g.cells().stream().allMatch(d->r.tasks.get(d.key()).spec().target().equals(d.after()));
++    }
++    private boolean pairPending(Record r,InitialDoorPlacement.Shape s){
++        var lower=r.tasks.get(s.lower().cell());var upper=r.tasks.get(s.upper().cell());var support=r.tasks.get(s.support().cell());
++        return lower.state()==State.PENDING&&upper.state()==State.PENDING&&lower.attempt()==0&&upper.attempt()==0&&support.state()==State.VERIFIED&&List.of(lower,upper,support).stream().allMatch(t->t.equals(claims.get(t.spec().cell())));
++    }
++    private void validateInitialDoorFrame(List<Event> frame){
++        for(var e:frame){
++            if(e.kind().equals("cell.group.attempt.v1")&&e.fields().get(6).equals(InitialDoorPlacement.COMMAND))validateDoorAttempt(world.groupAttemptForFrame(e));
++            else if(e.kind().equals("build.phase.v1"))validateDoorPhase(e,frame);
++        }
++    }
++    private void validateDoorAttempt(CellGroup g){
++        var r=sections.get(g.subject());var s=doorShape(r).orElseThrow(()->new IllegalArgumentException("initial door section missing"));
++        if(!pairPending(r,s)||!doorGroupMatches(r,s,g))throw new IllegalArgumentException("initial door attempt scope");
++    }
++    private void validateDoorPhase(Event e,List<Event> frame){
++        var f=e.fields();var r=sections.get(UUID.fromString(f.getFirst()));var s=doorShape(r).orElse(null);
++        if(s==null||!s.leaf(key(f,1)))return;
++        var lower=r.tasks.get(s.lower().cell());var upper=r.tasks.get(s.upper().cell());var next=State.valueOf(f.get(5));
++        if(Collections.frequency(frame,phaseEvent(lower,next))!=1||Collections.frequency(frame,phaseEvent(upper,next))!=1)throw new IllegalArgumentException("initial door pair phase must be atomic");
++        var group=world.groupForFrame(doorOperation(r,s)).orElse(null);
++        if(next==State.SUPERSEDED){if(group!=null)throw new IllegalArgumentException("initial door effect history requires disposition before cancellation");return;}
++        if(!pairPending(r,s)||group==null||group.phase()!=Phase.VERIFIED||!doorGroupMatches(r,s,group.intent()))throw new IllegalArgumentException("initial door verified group required");
++        for(var d:group.intent().cells())if(!world.verifiedBaselineForFrame(d.key(),r.tower,d.after()))throw new IllegalArgumentException("initial door current baseline required");
++    }
++    private void validateRestoredDoor(Record r){
++        var s=doorShape(r).orElse(null);if(s==null)return;
++        var lower=r.tasks.get(s.lower().cell());var upper=r.tasks.get(s.upper().cell());var group=world.group(doorOperation(r,s)).orElse(null);
++        if(lower.state()!=upper.state()||lower.attempt()!=0||upper.attempt()!=0)throw new IllegalStateException("initial door pair restored phase");
++        if(group!=null&&!doorGroupMatches(r,s,group.intent()))throw new IllegalStateException("initial door restored group scope");
++        if(lower.state()==State.VERIFIED&&(group==null||group.phase()!=Phase.VERIFIED||r.tasks.get(s.support().cell()).state()!=State.VERIFIED))throw new IllegalStateException("initial door restored receipt missing");
++        if(lower.state()==State.SUPERSEDED&&group!=null)throw new IllegalStateException("initial door cancelled with effect history");
++    }
+     /** Internal executor only. Fresh no-write readback must have been checked in this same command. */
+     Event confirmation(Task task){
+         journal.requirePlanning();if(!task.equals(claims.get(task.spec().cell()))||task.state()!=State.PENDING)throw new IllegalStateException("stale task confirmation");
+@@ -283,7 +324,7 @@
+     }
+     public void validateRestored(){
+         journal.requireHealthy();for(var r:sections.values()){
+-            if(r.tasks.size()!=r.size)throw new IllegalStateException("incomplete build section");r.original();
++            if(r.tasks.size()!=r.size)throw new IllegalStateException("incomplete build section");r.original();validateRestoredDoor(r);
+             for(Task t:r.tasks.values()){
+                 requireBuildZone(t.tower(),t.spec().cell());
+                 if(t.attempt()>0&&!terminalAttempt(t.withAttempt(t.attempt()-1)))throw new IllegalStateException("missing retired build attempt");
+--- /dev/null
++++ b/src/main/java/com/simblocktower/foundation/construction/InitialDoorPlacement.java
+@@ -0,0 +1,160 @@
++package com.simblocktower.foundation.construction;
++
++import com.simblocktower.foundation.core.IronDoorFingerprint;
++import com.simblocktower.foundation.core.Ids.*;
++import com.simblocktower.foundation.journal.*;
++import com.simblocktower.foundation.world.*;
++import com.simblocktower.foundation.world.WorldCellsPort.*;
++import com.simblocktower.foundation.world.WorldMutationGateway.*;
++import java.nio.charset.StandardCharsets;
++import java.util.*;
++import java.util.function.Predicate;
++import static com.simblocktower.foundation.construction.BuildPlanRegistry.*;
++import static com.simblocktower.foundation.construction.CellWorkDriver.*;
++
++/** Initial paired physical effect for a dedicated three-cell STRICT SHAFT section.
++ * The build registry owns targets and completion, the shared gateway owns attempts,
++ * effects and fences. No Fleet or crew-work authority is inferred from this seam. */
++public final class InitialDoorPlacement {
++    public static final String COMMAND="initial-iron-door-v1";
++    public interface Port extends WorldCellsPort,CellGroup.Port {
++        /** Fresh physical after-state, including native support/observation checks. */
++        boolean currentPlaced(CellGroup group,Map<CellKey,Observation> after);
++    }
++    public record Shape(Spec support,Spec lower,Spec upper){
++        public Set<CellKey> cells(){return Set.of(support.cell(),lower.cell(),upper.cell());}
++        public boolean leaf(CellKey c){return lower.cell().equals(c)||upper.cell().equals(c);}
++    }
++    private record Pair(Section section,Shape shape,Task lower,Task upper) {
++        OperationId id(){return groupId(lower);}
++    }
++    static OperationId groupId(Task lower){return new OperationId(UUID.nameUUIDFromBytes((COMMAND+":"+lower.work().operation().value()).getBytes(StandardCharsets.UTF_8)));}
++    private final JournalEngine journal;
++    private final BuildPlanRegistry plans;
++    private final BuildAssignments assignments;
++    private final WorldMutationGateway world;
++    private final Predicate<Section> free;
++    private BuildAssignments.Token armed;
++    public InitialDoorPlacement(JournalEngine journal,BuildPlanRegistry plans,BuildAssignments assignments,WorldMutationGateway world,Predicate<Section> free){
++        this.journal=journal;this.plans=plans;this.assignments=assignments;this.world=world;this.free=free;
++    }
++    private static CellKey dy(CellKey c,int delta){return new CellKey(c.dimension(),c.x(),Math.addExact(c.y(),delta),c.z());}
++    /** Producer input is exact reviewed geometry, not independent half-block targets. */
++    public static Section section(UUID id,TowerId tower,CellKey lower,String lowerTarget,String upperTarget,String supportTarget){
++        var support=dy(lower,-1);var upper=dy(lower,1);
++        var section=new Section(id,tower,Kind.SHAFT,Policy.STRICT,List.of(new Spec(support,supportTarget,List.of()),new Spec(lower,lowerTarget,List.of(support)),new Spec(upper,upperTarget,List.of(support))));
++        if(shape(section).isEmpty())throw new IllegalArgumentException("closed iron door pair required");
++        return section;
++    }
++    public static Optional<Shape> shape(Section section){
++        if(section.kind()!=Kind.SHAFT||section.policy()!=Policy.STRICT||section.specs().size()!=3)return Optional.empty();
++        var s=section.specs().get(0);var l=section.specs().get(1);var u=section.specs().get(2);
++        if(!column(s.cell(),l.cell(),u.cell())||!IronDoorFingerprint.support(s.target())||!IronDoorFingerprint.closedPair(l.target(),u.target()))return Optional.empty();
++        if(!s.prerequisites().isEmpty()||!l.prerequisites().equals(List.of(s.cell()))||!u.prerequisites().equals(List.of(s.cell())))return Optional.empty();
++        return Optional.of(new Shape(s,l,u));
++    }
++    private static boolean column(CellKey s,CellKey l,CellKey u){
++        return sameColumn(s,l)&&sameColumn(l,u)&&(long)s.y()+1==l.y()&&(long)l.y()+1==u.y();
++    }
++    private static boolean sameColumn(CellKey a,CellKey b){return a.dimension().equals(b.dimension())&&a.x()==b.x()&&a.z()==b.z();}
++    /** Exact command vocabulary, also enforced independently by the physical adapter. */
++    public static boolean groupShape(CellGroup g){
++        if(!COMMAND.equals(g.command())||g.cells().size()!=3||g.revision()!=1)return false;
++        var s=g.cells().get(0);var l=g.cells().get(1);var u=g.cells().get(2);
++        return column(s.key(),l.key(),u.key())&&!s.changes()&&IronDoorFingerprint.support(s.before())&&l.before().equals("air")&&u.before().equals("air")&&IronDoorFingerprint.closedPair(l.after(),u.after());
++    }
++    public Optional<Shape> reviewed(UUID section){return plans.section(section).flatMap(InitialDoorPlacement::shape);}
++    public boolean reservedLeaf(CellKey c){return plans.claimAt(c).filter(t->t.state()==State.PENDING&&t.kind()==Kind.SHAFT&&t.spec().target().startsWith("lift-door:")).flatMap(t->reviewed(t.section())).filter(s->s.leaf(c)).isPresent();}
++    private boolean owns(Task t){return plans.claimAt(t.spec().cell()).filter(t::equals).isPresent();}
++    private Optional<Pair> pair(BuildAssignments.Token t){
++        if(!assignments.valid(t))return Optional.empty();
++        var section=plans.section(t.section()).orElseThrow();var shape=shape(section).orElse(null);
++        if(shape==null||!shape.lower().cell().equals(t.cell())||!free.test(section))return Optional.empty();
++        var lower=plans.task(section.id(),shape.lower().cell()).orElseThrow();var upper=plans.task(section.id(),shape.upper().cell()).orElseThrow();
++        var support=plans.task(section.id(),shape.support().cell()).orElseThrow();
++        if(!pending(lower)||!pending(upper)||support.state()!=State.VERIFIED||!owns(support))return Optional.empty();
++        if(!assignments.unassigned(upper.spec().cell())||!assignments.unassigned(support.spec().cell()))return Optional.empty();
++        return Optional.of(new Pair(section,shape,lower,upper));
++    }
++    private boolean pending(Task task){return task.state()==State.PENDING&&task.attempt()==0&&owns(task);}
++    private boolean available(CellKey key,Cell c,Pair pair,String expected){
++        return c!=null&&!c.quarantined()&&c.owner().equals(pair.section().tower())&&c.expected().equals(expected)&&!world.hasPhysicalFence(key)&&world.activeOperation(key).map(pair.id()::equals).orElse(true);
++    }
++    private Optional<CellGroup> request(Pair p,BuildAssignments.Token t){
++        var deltas=new ArrayList<CellGroup.Delta>();
++        for(var spec:p.section().specs()){
++            var key=spec.cell();var before=p.shape().leaf(key)?"air":spec.target();var c=world.cellState(key).orElse(null);
++            if(!available(key,c,p,before)||c.revision()==Long.MAX_VALUE)return Optional.empty();
++            deltas.add(new CellGroup.Delta(key,c.revision(),before,spec.target()));
++        }
++        return Optional.of(new CellGroup(p.id(),p.section().tower(),p.section().id(),1,t.session(),t.generation(),COMMAND,deltas));
++    }
++    /** Composition root's group guard: exact scope and assignment re-derived even at the last gateway check.
++     * A raw caller cannot arm this command by supplying a matching group. */
++    public boolean current(CellGroup g){return armed!=null&&pair(armed).flatMap(p->request(p,armed)).filter(g::equals).isPresent();}
++    public Transition<Step> planStep(BuildAssignments.Token t,Port port,AccessPort access){
++        journal.requirePlanning();var p=pair(t).orElse(null);
++        if(p==null)return done(Status.BLOCKED,"INITIAL_DOOR_SCOPE_OR_ASSIGNMENT_WAIT");
++        var old=world.group(p.id()).orElse(null);
++        if(old!=null&&old.phase()==Phase.QUARANTINED)return done(Status.BLOCKED,"INITIAL_DOOR_GROUP_QUARANTINED");
++        if(old!=null&&old.phase()==Phase.VERIFIED)return confirm(p,t,old.intent(),port,access);
++        var claim=claimMissing(p,port,access);if(claim!=null)return claim;
++        var g=request(p,t).orElse(null);
++        if(g==null)return done(Status.BLOCKED,"INITIAL_DOOR_CELL_AUTHORITY_WAIT");
++        if(armed!=null)throw new IllegalStateException("reentrant initial door planning");
++        armed=t;
++        try{return step(world.planGroupAdvance(g,guarded(p,port,access)));}finally{armed=null;}
++    }
++    private Transition<Step> claimMissing(Pair p,Port port,AccessPort access){
++        // Missing cells can only be claimed as freshly observed AIR; neither foreign doors nor
++        // an unknown previous write are adopted. Do not claim anything until support is current.
++        var s=p.shape().support();var support=world.cellState(s.cell()).orElse(null);
++        if(!available(s.cell(),support,p,s.target()))return done(Status.BLOCKED,"INITIAL_DOOR_SUPPORT_WAIT");
++        if(world.cellState(p.shape().lower().cell()).isPresent()&&world.cellState(p.shape().upper().cell()).isPresent())return null;
++        for(var spec:List.of(p.shape().lower(),p.shape().upper())){var old=world.cellState(spec.cell()).orElse(null);if(old!=null&&!available(spec.cell(),old,p,"air"))return done(Status.BLOCKED,"INITIAL_DOOR_CELL_AUTHORITY_WAIT");}
++        var seen=sample(p,port,false);if(seen.isEmpty()||!allowed(p,seen,access))return done(Status.BLOCKED,"INITIAL_DOOR_BASELINE_WAIT");
++        for(var spec:List.of(p.shape().lower(),p.shape().upper()))if(world.cellState(spec.cell()).isEmpty())
++            return step(world.planConfirmUnchanged(spec.cell(),p.section().tower(),"air",seen.get(spec.cell()),port));
++        return null;
++    }
++    private Map<CellKey,Observation> sample(Pair p,Port port,boolean placed){
++        if(!port.roomExposureAllowed(p.shape().cells()))return Map.of();
++        var seen=new LinkedHashMap<CellKey,Observation>();
++        for(var spec:p.section().specs()){
++            var o=port.observe(spec.cell());var expected=placed||!p.shape().leaf(spec.cell())?spec.target():"air";
++            if(o.availability()!=Availability.ENTITY_TICKING||!expected.equals(o.fingerprint()))return Map.of();
++            seen.put(spec.cell(),o);
++        }
++        return Map.copyOf(seen);
++    }
++    private static boolean allowed(Pair p,Map<CellKey,Observation> observed,AccessPort access){
++        return access.check(p.lower().work(),observed.get(p.lower().spec().cell()))==Access.ALLOW&&access.check(p.upper().work(),observed.get(p.upper().spec().cell()))==Access.ALLOW;
++    }
++    private CellGroup.Port guarded(Pair p,Port port,AccessPort access){
++        return new CellGroup.Port(){
++            public Observation observe(CellKey c){return port.observe(c);}
++            public boolean ready(CellGroup g,Map<CellKey,Observation> o){return current(g)&&allowed(p,o,access)&&port.ready(g,o);}
++            public WriteResult compareWrite(CellGroup g,Map<CellKey,Observation> o){return current(g)&&allowed(p,o,access)?port.compareWrite(g,o):WriteResult.REFUSED_NO_WRITE;}
++        };
++    }
++    private boolean matchesReceipt(Pair p,CellGroup g){
++        if(!groupShape(g)||!p.id().equals(g.id())||!p.section().id().equals(g.subject())||!p.section().tower().equals(g.tower())||!p.shape().cells().equals(g.keys()))return false;
++        for(var spec:p.section().specs()){
++            var key=spec.cell();var delta=g.cells().stream().filter(d->d.key().equals(key)).findFirst().orElseThrow();var c=world.cellState(key).orElse(null);
++            if(!spec.target().equals(delta.after())||!available(key,c,p,spec.target())||c.revision()!=delta.revision()+(delta.changes()?1:0)||world.activeOperation(key).isPresent())return false;
++        }
++        return true;
++    }
++    private Transition<Step> confirm(Pair p,BuildAssignments.Token t,CellGroup g,Port port,AccessPort access){
++        if(!matchesReceipt(p,g))return done(Status.BLOCKED,"INITIAL_DOOR_RECEIPT_SCOPE_WAIT");
++        var seen=sample(p,port,true);
++        if(seen.isEmpty()||!allowed(p,seen,access)||!port.currentPlaced(g,seen))return done(Status.BLOCKED,"INITIAL_DOOR_FRESH_READBACK_WAIT");
++        for(var spec:p.section().specs()){
++            var r=world.planConfirmUnchanged(spec.cell(),p.section().tower(),spec.target(),seen.get(spec.cell()),port);
++            if(r.value().code()!=Code.COMPLETED||!r.events().isEmpty())return done(Status.BLOCKED,"INITIAL_DOOR_FRESH_READBACK_WAIT");
++        }
++        if(pair(t).filter(p::equals).isEmpty()||!matchesReceipt(p,g)||!seen.equals(sample(p,port,true)))return done(Status.BLOCKED,"INITIAL_DOOR_SCOPE_CHANGED");
++        return Transition.of(new Step(Status.VERIFIED,"INITIAL_DOOR_PAIR_VERIFIED"),plans.confirmation(p.lower()),plans.confirmation(p.upper())).after(()->assignments.release(t));
++    }
++    private static Transition<Step> step(Transition<Result> r){return new Transition<>(r.events(),new Step(r.events().isEmpty()?Status.BLOCKED:Status.PROGRESS,r.value().reason()),r.afterInstall());}
++}
+--- /dev/null
++++ b/src/main/java/com/simblocktower/foundation/core/IronDoorFingerprint.java
+@@ -0,0 +1,19 @@
++package com.simblocktower.foundation.core;
++
++import java.util.Set;
++import java.util.List;
++
++/** Shared exact physical vocabulary for the bounded iron station-door palette.
++ * No build, world-write or Fleet authority. */
++public final class IronDoorFingerprint {
++    private IronDoorFingerprint(){}
++    public static String state(String facing,boolean left,boolean upper,boolean open){
++        return "lift-door:"+facing+":"+(left?"left":"right")+":"+(upper?"upper":"lower")+":"+(open?"open":"closed");
++    }
++    public static boolean support(String value){return value!=null&&Set.of("stone","iron","obsidian").contains(value);}
++    public static boolean closedPair(String lower,String upper){
++        for(var facing:List.of("north","south","west","east"))for(boolean left:new boolean[]{false,true})
++            if(state(facing,left,false,false).equals(lower)&&state(facing,left,true,false).equals(upper))return true;
++        return false;
++    }
++}
+--- a/src/main/java/com/simblocktower/foundation/lift/StationDoor.java
++++ b/src/main/java/com/simblocktower/foundation/lift/StationDoor.java
+@@ -1,6 +1,7 @@
+ package com.simblocktower.foundation.lift;
+ 
+ import com.simblocktower.foundation.core.Ids.*;
++import com.simblocktower.foundation.core.IronDoorFingerprint;
+ import java.nio.charset.StandardCharsets;
+ import java.util.*;
+ import static com.simblocktower.foundation.lift.LiftTypes.*;
+@@ -12,7 +13,7 @@
+     private StationDoor(){}
+     public static final String COMMAND="station-door-v1";
+     public static String state(String facing,boolean left,boolean upper,boolean open){
+-        return "lift-door:"+facing+":"+(left?"left":"right")+":"+(upper?"upper":"lower")+":"+(open?"open":"closed");
++        return IronDoorFingerprint.state(facing,left,upper,open);
+     }
+     public record Shape(Map<CellKey,String> leaves,Set<CellKey> supports){public Shape{leaves=Map.copyOf(leaves);supports=Set.copyOf(supports);}}
+     public static Shape shape(Service s,Layout l,UUID station,boolean open){
+@@ -29,5 +30,5 @@
+         return new Shape(leaves,supports);
+     }
+     public static OperationId id(Action a){return new OperationId(UUID.nameUUIDFromBytes((COMMAND+":"+a.car()+":"+a.revision()).getBytes(StandardCharsets.UTF_8)));}
+-    public static boolean support(String value){return Set.of("stone","iron","obsidian").contains(value);}
++    public static boolean support(String value){return IronDoorFingerprint.support(value);}
+ }
+--- a/src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java
++++ b/src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java
+@@ -258,6 +258,9 @@
+     /** Same composition root, recovery-only authorization for this original group. */
+     public void installGroupRecoveryGuard(java.util.function.Predicate<CellGroup> guard){if(groupRecoveryGuardInstalled)throw new IllegalStateException("group recovery guard already installed");groupRecoveryGuard=Objects.requireNonNull(guard);groupRecoveryGuardInstalled=true;}
+     public Optional<GroupEntry> group(OperationId id){j.requireHealthy();return Optional.ofNullable(groups.get(id));}
++    /** Historical pre-frame reads for paired construction validation; no physical proof. */
++    public Optional<GroupEntry> groupForFrame(OperationId id){j.requireFrameValidation();return Optional.ofNullable(groups.get(id));}
++    public CellGroup groupAttemptForFrame(Event e){j.requireFrameValidation();if(!e.kind().equals("cell.group.attempt.v1"))throw new IllegalArgumentException("group attempt event required");return decodeGroup(e).intent();}
+     private static Event groupEvent(String kind,GroupEntry entry){
+         var g=entry.intent();var data=new StringJoiner("\n");
+         for(var d:g.cells()){var k=d.key();data.add(String.join("\t",k.dimension(),""+k.x(),""+k.y(),""+k.z(),""+d.revision(),d.before(),d.after()));}
+--- a/src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java
++++ b/src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java
+@@ -1,6 +1,7 @@
+ package com.simblocktower.neoforge;
+ 
+ import com.simblocktower.foundation.core.Ids.*;
++import com.simblocktower.foundation.construction.InitialDoorPlacement;
+ import com.simblocktower.foundation.world.*;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.core.Direction;
+@@ -22,7 +23,7 @@
+ import java.util.function.Predicate;
+ 
+ /** Initial static-cell slice. No force loads, no general multiblock/body or permission certification. */
+-public final class NeoForgeCellPort implements WorldCellsPort {
++public final class NeoForgeCellPort implements InitialDoorPlacement.Port {
+     private static final String DIM="minecraft:overworld";
+     private static final Map<String,BlockState> STATIC=Map.of("air",Blocks.AIR.defaultBlockState(),"stone",Blocks.STONE_BRICKS.defaultBlockState(),"iron",Blocks.IRON_BLOCK.defaultBlockState(),"glass",Blocks.GLASS.defaultBlockState(),"obsidian",Blocks.OBSIDIAN.defaultBlockState());
+     /** Exact canonical iron door variants; never grant ordinary single-cell writes. */
+@@ -258,5 +259,44 @@
+         }
+         return WriteResult.APPLIED; // gateway independently reads every leaf and support
+     }
++    /** Initial paired placement only, under the construction group command. No ordinary
++     * independent half write and no Fleet registration is presumed. */
++    @Override public boolean ready(CellGroup group,Map<CellKey,Observation> before){
++        owner();return initialDoorObserved(group,before,0,true);
++    }
++    @Override public boolean currentPlaced(CellGroup group,Map<CellKey,Observation> after){
++        owner();return initialDoorObserved(group,after,2,false);
++    }
++    /** All three cells must stay in the same no-load observation generation, with exact
++     * intermediate states after the first setter. Any late failure is ambiguous. */
++    private boolean initialDoorObserved(CellGroup g,Map<CellKey,Observation> samples,int placed,boolean writing){
++        if(!InitialDoorPlacement.groupShape(g)||samples.size()!=3||!roomExposureAllowed(g.keys())||!noBlockEntities(g.keys()))return false;
++        for(int i=0;i<g.cells().size();i++){
++            var d=g.cells().get(i);var prior=samples.get(d.key());String expected=i>0&&i<=placed?d.after():d.before();
++            if(!initialDoorCellCurrent(d.key(),prior,expected))return false;
++            if(d.changes()&&writing&&(!permission.test(new MutationIntent(g.id(),g.tower(),d.key(),d.revision(),d.before(),d.after()))||!doorSweepEmpty(d.key())))return false;
++        }
++        return true;
++    }
++    private boolean initialDoorCellCurrent(CellKey c,Observation prior,String expected){
++        if(prior==null||prior.availability()!=Availability.ENTITY_TICKING||!level.isInWorldBounds(pos(c)))return false;
++        var actual=observe(c);if(actual.availability()!=Availability.ENTITY_TICKING||actual.generation()!=prior.generation()||!expected.equals(actual.fingerprint()))return false;
++        var k=key(c);
++        if(!level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.pack(k.x(),k.z()))||!level.isPositionEntityTicking(pos(c)))return false;
++        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)if(level.getChunkSource().getChunkNow(k.x()+dx,k.z()+dz)==null)return false;
++        return true;
++    }
++    @Override public WriteResult compareWrite(CellGroup g,Map<CellKey,Observation> before){
++        owner();if(!ready(g,before))return refuse("INITIAL_DOOR_PREFLIGHT");
++        // Sorted exact column: unchanged support, lower, upper. Use the same known-shape
++        // flags as Fleet doors; never guess rollback or claim REFUSED after a possible effect.
++        for(int i=1;i<=2;i++){
++            if(!initialDoorObserved(g,before,i-1,true))return i==1?refuse("INITIAL_DOOR_LATE_PREFLIGHT"):WriteResult.UNKNOWN;
++            var d=g.cells().get(i);int flags=Block.UPDATE_CLIENTS|Block.UPDATE_SUPPRESS_DROPS|Block.UPDATE_KNOWN_SHAPE;
++            if(!level.setBlock(pos(d.key()),DOORS.get(d.after()),flags))return WriteResult.UNKNOWN;
++            writes++;
++        }
++        return initialDoorObserved(g,before,2,true)?WriteResult.APPLIED:WriteResult.UNKNOWN;
++    }
+     private WriteResult refuse(String reason){lastRefusal=reason;refusals++;return WriteResult.REFUSED_NO_WRITE;}
+ }

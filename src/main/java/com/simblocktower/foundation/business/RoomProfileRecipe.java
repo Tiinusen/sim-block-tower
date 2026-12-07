@@ -22,9 +22,13 @@ record RoomProfileRecipe(String version,Map<CellKey,String> external,List<UUID> 
     }
     static RoomProfileRecipe of(RoomVolumeReadback.Profile p){return new RoomProfileRecipe(p.version(),p.external(),p.nodes().stream().map(RouteNetwork.Node::id).toList(),p.edges().stream().map(RouteNetwork.Edge::id).toList(),p.walks(),p.functionalStates());}
     Optional<RoomVolumeReadback.Profile> resolve(BuildPlanRegistry.Section section,RouteNetwork routes,String digest){
+        return resolve(section,routes::node,routes::edge,digest);
+    }
+    Optional<RoomVolumeReadback.Profile> resolveForFrame(BuildPlanRegistry.Section section,RouteNetwork routes,String digest){return resolve(section,routes::nodeForFrame,routes::edgeForFrame,digest);}
+    private Optional<RoomVolumeReadback.Profile> resolve(BuildPlanRegistry.Section section,java.util.function.Function<UUID,Optional<RouteNetwork.Node>> node,java.util.function.Function<UUID,Optional<RouteNetwork.Edge>> edge,String digest){
         var ns=new ArrayList<RouteNetwork.Node>();var es=new ArrayList<RouteNetwork.Edge>();
-        for(var id:nodes){var n=routes.node(id);if(n.isEmpty())return Optional.empty();ns.add(n.get());}
-        for(var id:edges){var e=routes.edge(id);if(e.isEmpty())return Optional.empty();es.add(e.get());}
+        for(var id:nodes){var n=node.apply(id);if(n.isEmpty())return Optional.empty();ns.add(n.get());}
+        for(var id:edges){var e=edge.apply(id);if(e.isEmpty())return Optional.empty();es.add(e.get());}
         try{var p=new RoomVolumeReadback.Profile(version,section,external,ns,es,walks,states);return RoomProfileDigest.of(p).equals(digest)?Optional.of(p):Optional.empty();}
         catch(IllegalArgumentException ex){return Optional.empty();}
     }

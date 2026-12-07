@@ -1,0 +1,39 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "598220895787469450813ae9e6f3ca2de0096dbd88264a393344ada9afc42d9a",
+  "changes": {
+    "src/main/java/com/simblocktower/foundation/SimulationRoot.java": {
+      "before_sha256": "70446ba8c8c27cc69f23df6f7060593cee74cf7986cbe5bd7051d7a9cec1c48b",
+      "after_sha256": "214e62822818612b0a8078e573798c38a102e41a25a71a7178dc8292826b7e5f"
+    },
+    "src/main/java/com/simblocktower/foundation/construction/BuildAssignments.java": {
+      "before_sha256": "b233be4c11522e3bc5e04c37e625f1bbfc14a9c02b738d93451b2c01a3ef3683",
+      "after_sha256": "060bd0834a1d3af9e1e37d26d9ab6f5b5283c5470e6ce0711e012bef838b5c61"
+    },
+    "src/main/java/com/simblocktower/foundation/construction/BuildExecutor.java": {
+      "before_sha256": "2bd2404c1d3705d4a787ebccef12312125c72bf5fe82f6b302edc310a0110d48",
+      "after_sha256": "aecfe262684aaeb3f2f6816ff3d1475aa1955bf79cc07ac347d5931f2161a115"
+    },
+    "src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java": {
+      "before_sha256": "76e0c1f7b5bf3733ef030f1b858e9e31dcb53625a20861f10e3f64b23a1f1698",
+      "after_sha256": "12ef19955a317bed480c7865316c74c73e5210be00aebe87f7f096fae6d35f56"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/StationDoor.java": {
+      "before_sha256": "33d11d5cfae1439fa398a41ecd402fa98bf83479c718c23f1d449ba7015ad5a7",
+      "after_sha256": "25fb47c567ab1ff2000e4e5a7979167a01be66ba90d4da5b87bf680fa6409a7d"
+    },
+    "src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java": {
+      "before_sha256": "f29659af458abd6a2ecfa4374ca402b4867ed95f84aa0b31b906d57de2676337",
+      "after_sha256": "1649d78ece463297ee42f87ecb5fb5977cdfe45d3a745e05c96fed3efd963573"
+    },
+    "src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java": {
+      "before_sha256": "4a461123105b8228e985b054726119cde1158f3f7d8c3ef8fc97acd8af8e2c87",
+      "after_sha256": "6e9d755b67824d0c3f35ce970d845258911e42cb4362f9e39e8cc4d278f2faa7"
+    }
+  },
+  "additions": {
+    "src/main/java/com/simblocktower/foundation/InitialShaftConstructionPlan.java": "5b0e010e05b8dd075d8159f23dc9faa1ef2bc1906f09af1af4237175360ca9d7",
+    "src/main/java/com/simblocktower/foundation/construction/InitialDoorPlacement.java": "ab5c51ec24177bba8fd213cb86abb339290089a22f2fbdedf226f134947396e2",
+    "src/main/java/com/simblocktower/foundation/core/IronDoorFingerprint.java": "c1b4a478be3fe2bae00a4f425c7f1cd4fff780d2e07e723830bcd52a035d07cb"
+  }
+}

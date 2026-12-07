@@ -1,0 +1,15 @@
+openjdk version "21.0.12.1" 2026-08-18
+OpenJDK Runtime Environment (build 21.0.12.1+1-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.12.1+1-1-deb13u1-Debian, mixed mode, sharing)
+javac 21.0.12.1
+default-java
+java-1.21.0-openjdk-amd64
+java-21-openjdk-amd64
+openjdk-21
+9:java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+Network probe: pinned Gradle distribution host (HEAD, no download)
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: services.gradle.org
+curl exit: 6

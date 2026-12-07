@@ -9,6 +9,16 @@ import java.util.UUID;
 /** Session-scoped filesystem protocol, used only inside the disposable client. */
 final class ActivationSignals {
     static final Path CONTROL = Path.of("sbt-activation-control");
+    static final String GATE = "ORDINARY_MOBILITY_GATE_V1";
+    static final String GATE_WORLD = "sbt-ordinary-gate";
+    static final String COMMAND_RESULT = "REGISTERED;CONSOLE_PLAYER_REQUIRED;UNAFFILIATED_PLAYER_REFUSED";
+    static final String INPUT_RESULT = "ACCESSOR_PRESENT;NO_CARRIER_GRAVITY";
+    static boolean ordinaryGate(Request request) throws IOException {
+        String profile=read("test-profile",request.token());
+        if(profile==null)return false;
+        if(!GATE.equals(profile))throw new IOException("Unknown test profile");
+        return true;
+    }
     record Request(String token, int phase, String expectedWorld) {}
     static Request request() throws IOException {
         List<String> lines = Files.readAllLines(CONTROL.resolve("request"), StandardCharsets.UTF_8);

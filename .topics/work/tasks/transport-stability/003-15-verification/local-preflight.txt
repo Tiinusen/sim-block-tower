@@ -1,0 +1,11 @@
+SBT runner: sbt-native-activation-client-v15 | SHA-256 7660b81e1516e0f9e39e9c4e54f27dbcc114dbac2251ec9a34df0e979aa0e777
+Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+Selected native scenario: ordinary-mobility-gate
+Run 20261207T222123Z-63195f86: test; disposable output /tmp/forge-next/native-gate-preflight-copy/dist/test/activation/63195f86
+Stage: preflight - source identities and JDK 25
+Checking JDK: /usr/lib/jvm/java-21-openjdk-amd64
+RuntimeError: No actual JDK 25 found. Set SBT_JDK25_HOME to the existing JDK 25 directory (not bin); no system changes were made.
+
+RETURN THIS FILE (also on failure):
+/tmp/forge-next/native-gate-preflight-copy/dist/test/SBT-ACTIVATION-LATEST.zip

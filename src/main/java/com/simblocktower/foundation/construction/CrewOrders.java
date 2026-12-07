@@ -67,8 +67,15 @@ public final class CrewOrders {
         j.registerModule(new CheckpointModule("crew-orders-v1",Map.of("crew.order.v1",this::install,"crew.join.v1",this::join,"crew.leave.v1",this::leave,"crew.close.v1",this::close),Map.of("snapshot.crew.order.v1",this::install,"snapshot.crew.member.v1",this::join),this::snapshot));
         j.registerTransactionValidator(this::validateFrame);
     }
+    public boolean drainedForShaftTransferFrame(UUID section){journal.requireFrameValidation();var r=orders.get(section);return r==null||r.closed;}
     public Optional<View> view(UUID section){journal.requireHealthy();return Optional.ofNullable(orders.get(section)).map(Record::view);}
     public Optional<Member> member(UUID id){journal.requireHealthy();return Optional.ofNullable(members.get(id));}
+    /** Historical paid scope; not evidence of physical arrival or a live lease. */
+    public boolean hasOrderForFrame(UUID section){journal.requireFrameValidation();return orders.containsKey(section);}
+    public Optional<UUID> paidMemberForFrame(WorksiteBook.Mandate mandate){
+        journal.requireFrameValidation();var r=orders.get(mandate.section());var m=members.get(mandate.builder());
+        return r!=null&&!r.closed&&!r.order.bootstrap()&&r.order.tower().equals(mandate.tower())&&m!=null&&m.section().equals(mandate.section())&&m.jobGeneration()==mandate.jobGeneration()?Optional.of(r.order.payment()):Optional.empty();
+    }
     public boolean busy(UUID id){return members.containsKey(id);}
     public boolean permitsTrip(UUID id){return !busy(id)||id.equals(returnScope);}
     public boolean permitsWork(UUID id,UUID section){
@@ -81,6 +88,7 @@ public final class CrewOrders {
     public Optional<UUID> next(UUID after){journal.requireHealthy();if(active.isEmpty())return Optional.empty();UUID n=after==null?active.first():active.higher(after);return Optional.of(n==null?active.first():n);}
     public Transition<View> planPurchase(TowerRegistry.Actor actor,Order order,BuildPlanRegistry.Section section,PaymentProof proof){
         var plan=planOrder(actor,order,section);
+        if(!plan.events().isEmpty()&&InitialDoorPlacement.shape(section).isPresent())throw new IllegalArgumentException("paired door requires durable BuildPayments receipt");
         if(!plan.events().isEmpty()&&!proof.consumed(order,section))throw new IllegalArgumentException("exclusive payment unverified");
         return plan;
     }

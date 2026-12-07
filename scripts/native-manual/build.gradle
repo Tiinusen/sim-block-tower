@@ -12,7 +12,7 @@ neoForge {
     runs {
         client {
             client()
-            gameDirectory = project.file('../client')
+            gameDirectory = project.file(project.providers.gradleProperty('sbtPlayDirectory').get())
             disableIdeRun()
         }
     }

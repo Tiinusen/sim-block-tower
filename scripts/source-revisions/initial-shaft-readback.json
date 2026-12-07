@@ -1,0 +1,19 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "75fc9326b42e5075448348e27acf846f3da32f2d6922a79c952953f6d641ccf8",
+  "changes": {
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+      "before_sha256": "8b7a759149c3601b740636217544a1622aca69acc8044a67f8016fcb311b5c3c",
+      "after_sha256": "10bb228962d18ebb793b61bdbb5ce385600f23dcfc3c5f0112de776270c661e1"
+    },
+    "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java": {
+      "before_sha256": "becab9b5689b7a0a7917aa74dc24de50dc106203b8fc508ed7820cc5759d1651",
+      "after_sha256": "fff5b604abf4ad8fb36ed6cbe321c10391835bf72915fd1c85273c567860bc9a"
+    }
+  },
+  "additions": {
+    "src/main/java/com/simblocktower/foundation/InitialShaftCommissioning.java": "c787a7239a6ceb855cabbd01ad2033abc87aab98593d7f01256267d83d319e6d",
+    "src/main/java/com/simblocktower/foundation/lift/InitialShaftGeometry.java": "3b2407c3a6226a46d824d60aed169b3819f7398981d493a65dbadc99bfbc99f1",
+    "src/main/java/com/simblocktower/neoforge/NativeInitialShaftRegistration.java": "e58b372d44c96a1cd23a575720f58cd1a136eeb521a3face54cae90de0bd5faf"
+  }
+}

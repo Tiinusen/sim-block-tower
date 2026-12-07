@@ -35,10 +35,15 @@ public final class StationAccessCommissioning {
     }
     /** Before the first registration: check the proposed configuration with the existing
      * Fleet owner and derive the watch footprint without observing or journaling anything. */
-    public Optional<ObservationPlan> reviewedProposal(StationAccessProfile profile,WorldCellsPort world){
+    public Optional<ObservationPlan> reviewedProposal(StationAccessProfile profile,WorldCellsPort world){return proposal(profile,world,false);}
+    /** Fresh readback after watch acquisition; not a journal commit or movement grant. */
+    public Optional<ObservationPlan> currentProposal(StationAccessProfile profile,WorldCellsPort world){return proposal(profile,world,true);}
+    private Optional<ObservationPlan> proposal(StationAccessProfile profile,WorldCellsPort world,boolean physical){
         if(!profile.roomBound())return Optional.empty();
         try{fleet.validateStationAccessProposal(profile);}catch(IllegalArgumentException ex){return Optional.empty();}
-        return resolve(fleet.service(profile.service()).orElseThrow(),profile,world).map(list->describe(profile,list));
+        var resolved=resolve(fleet.service(profile.service()).orElseThrow(),profile,world);
+        if(physical)resolved=resolved.filter(StationAccessCommissioning::physicallyCurrent);
+        return resolved.map(list->describe(profile,list));
     }
     /** Derive the exact observation footprint before acquiring watches; never observes blocks. */
     public Optional<ObservationPlan> reviewedPlan(UUID service,WorldCellsPort world){return plan(service,world,false);}

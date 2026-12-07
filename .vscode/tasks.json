@@ -11,7 +11,7 @@
         "--mode",
         "manual",
         "--expect-runner",
-        "sbt-native-activation-client-v14"
+        "sbt-native-activation-client-v15"
       ],
       "windows": {
         "command": "python"
@@ -38,7 +38,7 @@
         "--mode",
         "test",
         "--expect-runner",
-        "sbt-native-activation-client-v14"
+        "sbt-native-activation-client-v15"
       ],
       "windows": {
         "command": "python"
@@ -65,7 +65,7 @@
         "--mode",
         "test",
         "--expect-runner",
-        "sbt-native-activation-client-v14",
+        "sbt-native-activation-client-v15",
         "--scenario",
         "mobility-playtest",
         "--candidate",

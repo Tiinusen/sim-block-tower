@@ -1,0 +1,279 @@
+--- a/src/main/java/com/simblocktower/foundation/business/RoomCommissioning.java
++++ b/src/main/java/com/simblocktower/foundation/business/RoomCommissioning.java
+@@ -11,19 +11,21 @@
+ 
+ /** Durable blueprint-to-room registration. Physical qualification by default; explicitly reviewed candidate logical admission is separate from world receipts. */
+ public final class RoomCommissioning {
+-    public enum Kind { RECEPTION, OFFICE, SERVICE, HOTEL, CONDO }
++    public enum Kind { RECEPTION, OFFICE, SERVICE, HOTEL, CONDO, TRANSIT }
+     public enum Phase { WAITING, COMMISSIONED, CANCELLED }
+     public record Intent(UUID section,TowerId tower,UUID room,Kind kind,List<UUID> nodes,UUID operator,ServiceBook.Profile service,HotelBook.Profile hotel){
+         public Intent{Objects.requireNonNull(section);Objects.requireNonNull(tower);Objects.requireNonNull(room);Objects.requireNonNull(kind);nodes=List.copyOf(nodes);if(!shape(kind,nodes.size(),operator,service,hotel)||kind==Kind.RECEPTION&&!room.equals(tower.value()))throw new IllegalArgumentException("commission layout shape");}
+         private static boolean shape(Kind kind,int n,UUID op,ServiceBook.Profile s,HotelBook.Profile h){
+             if((kind==Kind.SERVICE)!=(s!=null)||(kind==Kind.HOTEL)!=(h!=null)||(kind==Kind.HOTEL)!=(op!=null))return false;
+-            return switch(kind){case RECEPTION->n==6||n==7;case OFFICE->n==1;case SERVICE->n>=4&&n<=19;case HOTEL,CONDO->n==2;};
++            return switch(kind){case RECEPTION->n==6||n==7;case OFFICE->n==1;case SERVICE->n>=4&&n<=19;case HOTEL,CONDO->n==2;case TRANSIT->n>=2&&n<=32;};
+         }
+         public static Intent reception(ReceptionBook.Layout l){return new Intent(l.section(),l.tower(),l.tower().value(),Kind.RECEPTION,l.nodes(),null,null,null);}
+         public static Intent office(OfficeBook.Layout l){return new Intent(l.section(),l.tower(),l.room(),Kind.OFFICE,List.of(l.anchor()),null,null,null);}
+         public static Intent service(ServiceBook.Layout l,ServiceBook.Profile p){var n=new ArrayList<>(List.of(l.managerAnchor(),l.corridor(),l.exit()));n.addAll(l.stations());return new Intent(l.section(),l.tower(),l.room(),Kind.SERVICE,n,null,p,null);}
+         public static Intent hotel(HotelBook.Layout l,HotelBook.Profile p){return new Intent(l.section(),l.tower(),l.room(),Kind.HOTEL,List.of(l.anchor(),l.exit()),l.operator(),null,p);}
+         public static Intent condo(CondoBook.Layout l){return new Intent(l.section(),l.tower(),l.room(),Kind.CONDO,List.of(l.anchor(),l.exit()),null,null,null);}
++        /** Reviewed public circulation, not a business room or economic operation. */
++        public static Intent transit(UUID section,TowerId tower,UUID room,List<UUID> nodes){return new Intent(section,tower,room,Kind.TRANSIT,nodes,null,null,null);}
+         public ReceptionBook.Layout reception(){return new ReceptionBook.Layout(tower,section,nodes.subList(0,4),nodes.get(4),nodes.get(5),nodes.size()==7?nodes.get(6):null);}
+         OfficeBook.Layout office(){return new OfficeBook.Layout(room,tower,section,nodes.getFirst());}
+         ServiceBook.Layout serviceLayout(){return new ServiceBook.Layout(room,tower,section,nodes.get(0),nodes.get(1),nodes.get(2),nodes.subList(3,nodes.size()));}
+@@ -63,7 +65,7 @@
+ 
+     public boolean permitsRegistration(UUID room,UUID section){var byRoom=roomSections.get(room);return permits(section)&&(byRoom==null||byRoom.equals(section)&&permits(byRoom));}
+     public boolean permitsReception(TowerId tower,UUID section){var byTower=receptionSections.get(tower);return permits(section)&&(byTower==null||byTower.equals(section)&&permits(byTower));}
+-    private boolean permits(UUID section){var v=entries.get(section);return v==null||v.phase()!=Phase.WAITING||section.equals(scope);}
++    private boolean permits(UUID section){var v=entries.get(section);return v==null||v.intent().kind()!=Kind.TRANSIT&&(v.phase()!=Phase.WAITING||section.equals(scope));}
+     public RoomCommissioning(JournalEngine j,BuildPlanRegistry builds,LogicalBuildBook logical,RouteNetwork routes,ReceptionBook reception,OfficeBook offices,ServiceBook services,HotelBook hotels,CondoBook condos){
+         journal=j;this.builds=builds;this.logical=logical;this.routes=routes;this.reception=reception;this.offices=offices;this.services=services;this.hotels=hotels;this.condos=condos;
+         j.registerModule(new CheckpointModule("room-commissioning-v1",Map.of("commission.declare.v1",this::install,"commission.declare.new.v1",this::install,"commission.phase.v1",this::phase,OPERATIONAL,this::installOperational),Map.of("snapshot.commission.v1",this::install,OPERATIONAL_SNAPSHOT,this::installOperational),this::snapshot));
+@@ -80,6 +82,17 @@
+         if(v==null||v.phase()!=Phase.WAITING||v.intent().kind()!=Kind.OFFICE||!v.intent().room().equals(room)||!v.intent().tower().equals(tower))return false;
+         return (frame.size()==3||frame.size()==4&&frame.stream().filter(e->e.kind().equals(OPERATIONAL)).count()==1)&&frame.stream().filter(e->registrationEvent(v.intent(),e)).count()==1&&frame.contains(Event.of("commission.phase.v1",section,Phase.COMMISSIONED));
+     }
++    Optional<Intent> transitIntentForFrame(UUID section){journal.requireFrameValidation();var v=entries.get(section);return v==null||v.phase()==Phase.CANCELLED||v.intent().kind()!=Kind.TRANSIT?Optional.empty():Optional.of(v.intent());}
++    List<Intent> committedTransit(){journal.requireHealthy();return entries.values().stream().filter(v->v.phase()==Phase.COMMISSIONED&&v.intent().kind()==Kind.TRANSIT).map(View::intent).toList();}
++    boolean matchesPendingTransitInputFrame(RoomProfileBindings.Binding b,List<Event> frame){
++        journal.requireFrameValidation();var v=entries.get(b.section());
++        return v!=null&&v.phase()==Phase.WAITING&&v.intent().kind()==Kind.TRANSIT&&v.intent().tower().equals(b.tower())&&v.intent().room().equals(b.room())&&frame.size()==2&&frame.contains(Event.of("commission.phase.v1",b.section(),Phase.COMMISSIONED))&&frame.contains(RoomProfileBindings.event(RoomProfileBindings.COMMISSION_BIND,b));
++    }
++    /** Only the existing reviewed-input owner can compose this with its exact profile binding. */
++    Event transitPhase(Intent i){
++        journal.requirePlanning();var v=entries.get(i.section());if(v==null||v.phase()!=Phase.WAITING||!v.intent().equals(i)||i.kind()!=Kind.TRANSIT)throw new IllegalArgumentException("pending transit commission required");
++        return Event.of("commission.phase.v1",i.section(),Phase.COMMISSIONED);
++    }
+     private java.util.function.Function<UUID,Optional<RoomVolumeReadback>> reviewedOffices;
+     @FunctionalInterface interface ReviewedBinding {Event bind(Intent intent,RoomVolumeReadback profile,boolean projected);}
+     private ReviewedBinding reviewedBinding;
+@@ -107,10 +120,12 @@
+     }
+     private boolean domainOwns(Intent i){return specialRoomGuard.test(i.section())||offices.office(i.room()).isPresent()||services.room(i.room()).isPresent()||hotels.room(i.room()).isPresent()||condos.unit(i.room()).isPresent()||offices.ownsSection(i.section())||services.ownsSection(i.section())||hotels.ownsSection(i.section())||condos.ownsSection(i.section());}
+     private void validateSection(Intent i){validateSectionShape(i,builds.section(i.section()).orElseThrow(()->new IllegalArgumentException("unknown commission section")));}
+-    private static void validateSectionShape(Intent i,BuildPlanRegistry.Section s){if(!s.tower().equals(i.tower())||s.kind()!=(i.kind()==Kind.RECEPTION?BuildPlanRegistry.Kind.RECEPTION:BuildPlanRegistry.Kind.ROOM))throw new IllegalArgumentException("wrong commission section");}
+-    private static void validateLayout(Intent i){switch(i.kind()){case RECEPTION->i.reception();case OFFICE->i.office();case SERVICE->i.serviceLayout();case HOTEL->i.hotelLayout();case CONDO->i.condo();}}
++    private static void validateSectionShape(Intent i,BuildPlanRegistry.Section s){if(!s.tower().equals(i.tower())||s.kind()!=sectionKind(i.kind())||i.kind()==Kind.TRANSIT&&s.policy()!=BuildPlanRegistry.Policy.STRICT)throw new IllegalArgumentException("wrong commission section");}
++    private static BuildPlanRegistry.Kind sectionKind(Kind kind){return switch(kind){case RECEPTION->BuildPlanRegistry.Kind.RECEPTION;case TRANSIT->BuildPlanRegistry.Kind.TRANSIT;default->BuildPlanRegistry.Kind.ROOM;};}
++    private static void validateLayout(Intent i){switch(i.kind()){case RECEPTION->i.reception();case OFFICE->i.office();case SERVICE->i.serviceLayout();case HOTEL->i.hotelLayout();case CONDO->i.condo();case TRANSIT->{if(new HashSet<>(i.nodes()).size()!=i.nodes().size())throw new IllegalArgumentException("duplicate transit anchor");}}}
+     public Transition<Step> planStep(UUID section,WorldCellsPort world,ReceptionBook.Qualification proof){
+         journal.requirePlanning();var v=entries.get(section);if(v==null||v.phase()!=Phase.WAITING)return waitFor("COMMISSION_NOT_WAITING");var i=v.intent();
++        if(i.kind()==Kind.TRANSIT)return waitFor("REVIEWED_TRANSIT_PROFILE_REQUIRED");
+         var summary=builds.summary(section);if(summary.superseded()>0||summary.skipped()>0)return waitFor("DESIGN_SUPERSEDED_OR_INCOMPLETE");
+ 
+         if(i.nodes().stream().anyMatch(n->routes.node(n).filter(x->x.tower().equals(i.tower())).isEmpty()))return waitFor("ROUTE_ANCHOR_PENDING");
+@@ -149,7 +164,7 @@
+     }
+     private Transition<Step> register(Intent i,ReceptionBook.Qualification proof){
+         Transition<?> t;
+-        scope=i.section();try{t=switch(i.kind()){case RECEPTION->reception.planRegister(i.reception(),proof);case OFFICE->offices.planRegister(i.office(),proof);case SERVICE->services.planRegister(i.serviceLayout(),i.service(),proof);case HOTEL->hotels.planRegister(i.hotelLayout(),i.hotel(),proof);case CONDO->condos.planRegister(i.condo(),proof);};}
++        scope=i.section();try{t=switch(i.kind()){case RECEPTION->reception.planRegister(i.reception(),proof);case OFFICE->offices.planRegister(i.office(),proof);case SERVICE->services.planRegister(i.serviceLayout(),i.service(),proof);case HOTEL->hotels.planRegister(i.hotelLayout(),i.hotel(),proof);case CONDO->condos.planRegister(i.condo(),proof);case TRANSIT->throw new IllegalArgumentException("explicit reviewed transit profile required");};}
+         catch(IllegalArgumentException e){return waitFor("ROOM_DOMAIN_REJECTED: "+e.getMessage());}finally{scope=null;}
+         if(t.events().isEmpty())return waitFor("REGISTRATION_ALREADY_OWNED_RECONCILE");
+         var events=new ArrayList<>(t.events());events.add(Event.of("commission.phase.v1",i.section(),Phase.COMMISSIONED));return new Transition<>(events,new Step(true,"ROOM_COMMISSIONED"),t.afterInstall());
+@@ -161,9 +176,13 @@
+     private void phase(Event e){var id=UUID.fromString(e.fields().getFirst());var v=entries.get(id);var p=Phase.valueOf(e.fields().get(1));if(v==null||v.phase()!=Phase.WAITING||p==Phase.WAITING)throw new IllegalStateException("commission phase");entries.put(id,new View(v.intent(),p));active.remove(id);if(p==Phase.CANCELLED){var i=v.intent();if(i.kind()==Kind.RECEPTION)receptionSections.remove(i.tower(),id);else roomSections.remove(i.room(),id);}}
+     private void validateFrame(List<Event> frame){for(var e:frame){
+         if(e.kind().equals(OPERATIONAL))validateOperationalFrame(frame,e);
+-        if(e.kind().equals("commission.phase.v1")&&e.fields().get(1).equals("COMMISSIONED")){var v=entries.get(UUID.fromString(e.fields().getFirst()));if(v==null||frame.stream().noneMatch(f->registrationEvent(v.intent(),f)))throw new IllegalArgumentException("commission requires same-frame room registration");}
++        if(e.kind().equals("commission.phase.v1")&&e.fields().get(1).equals("COMMISSIONED")){var v=entries.get(UUID.fromString(e.fields().getFirst()));if(v==null||!commissionRegistrationFrame(v.intent(),frame))throw new IllegalArgumentException("commission requires same-frame room registration");}
+         if(e.kind().equals("commission.declare.new.v1")){var v=decode(e);var i=v.intent();if(i.kind()!=Kind.RECEPTION||v.phase()!=Phase.WAITING||frame.stream().noneMatch(f->f.kind().equals("build.section.v1")&&f.fields().get(0).equals(i.section().toString())&&f.fields().get(1).equals(i.tower().value().toString())&&f.fields().get(2).equals("RECEPTION")))throw new IllegalArgumentException("new reception declaration requires same-frame section");}
+     }}
++    private boolean commissionRegistrationFrame(Intent i,List<Event> frame){
++        if(i.kind()!=Kind.TRANSIT)return frame.stream().anyMatch(f->registrationEvent(i,f));
++        return frame.stream().filter(f->f.kind().equals(RoomProfileBindings.COMMISSION_BIND)).map(RoomProfileBindings::decode).anyMatch(b->b.section().equals(i.section())&&matchesPendingTransitInputFrame(b,frame));
++    }
+     private void validateOperationalFrame(List<Event> frame,Event e){
+         var r=decodeOperational(e);var v=entries.get(r.section());if(v==null||v.phase()!=Phase.WAITING||v.intent().kind()!=Kind.OFFICE||operational.containsKey(r.section())||frame.size()!=4||!matchesPendingOfficeInputFrame(r.section(),v.intent().room(),v.intent().tower(),frame))throw new IllegalArgumentException("operational receipt requires same-frame pending commission");
+         if(frame.stream().filter(f->f.kind().equals(RoomProfileBindings.COMMISSION_BIND)).map(RoomProfileBindings::decode).filter(b->b.section().equals(r.section())&&b.digest().equals(r.profile())).count()!=1)throw new IllegalArgumentException("operational receipt requires matching reviewed profile");
+@@ -176,11 +195,11 @@
+         var originals=new HashSet<Long>();for(var part:f.get(2).split(",",-1))if(!originals.add(Long.parseLong(part)))throw new IllegalArgumentException("duplicate original receipt");
+         var r=new OperationalCommissionReceipt(UUID.fromString(f.getFirst()),f.get(1),originals);if(!operationalEvent(e.kind(),r).equals(e))throw new IllegalArgumentException("noncanonical operational receipt");return r;
+     }
+-    private static boolean registrationEvent(Intent i,Event e){String kind=switch(i.kind()){case RECEPTION->i.nodes().size()==7?"reception.layout.v2":"reception.layout.v1";case OFFICE->"office.create.v1";case SERVICE->"service.room.create.v1";case HOTEL->"hotel.create.v1";case CONDO->"condo.unit.v1";};if(!e.kind().equals(kind)||!e.fields().getFirst().equals(i.room().toString()))return false;
++    private static boolean registrationEvent(Intent i,Event e){String kind=switch(i.kind()){case RECEPTION->i.nodes().size()==7?"reception.layout.v2":"reception.layout.v1";case OFFICE->"office.create.v1";case SERVICE->"service.room.create.v1";case HOTEL->"hotel.create.v1";case CONDO->"condo.unit.v1";case TRANSIT->throw new IllegalArgumentException("transit has no business registration event");};if(!e.kind().equals(kind)||!e.fields().getFirst().equals(i.room().toString()))return false;
+         if(i.kind()==Kind.RECEPTION){var f=e.fields();return f.size()==2+i.nodes().size()&&f.get(1).equals(i.section().toString())&&f.subList(2,f.size()).equals(i.nodes().stream().map(UUID::toString).toList());}
+         return e.fields().get(1).equals(i.tower().value().toString())&&e.fields().get(2).equals(i.section().toString());}
+     public void validateRestored(){journal.requireHealthy();for(var v:entries.values()){var i=v.intent();validateSection(i);validateLayout(i);if(v.phase()==Phase.COMMISSIONED&&!registered(i))throw new IllegalStateException("commission without registered room");}for(var r:operational.values()){var v=entries.get(r.section());if(v==null||v.phase()!=Phase.COMMISSIONED||v.intent().kind()!=Kind.OFFICE||r.originals().size()>builds.section(r.section()).orElseThrow().specs().size())throw new IllegalStateException("invalid restored operational receipt");}}
+-    private boolean registered(Intent i){return switch(i.kind()){case RECEPTION->reception.layout(i.tower()).filter(i.reception()::equals).isPresent();case OFFICE->offices.office(i.room()).filter(r->r.layout().equals(i.office())).isPresent();case SERVICE->services.room(i.room()).filter(r->r.layout().equals(i.serviceLayout())&&r.profile().equals(i.service())).isPresent();case HOTEL->hotels.room(i.room()).filter(r->r.layout().equals(i.hotelLayout())&&r.profile().equals(i.hotel())).isPresent();case CONDO->condos.unit(i.room()).filter(r->r.layout().equals(i.condo())).isPresent();};}
++    private boolean registered(Intent i){return switch(i.kind()){case RECEPTION->reception.layout(i.tower()).filter(i.reception()::equals).isPresent();case OFFICE->offices.office(i.room()).filter(r->r.layout().equals(i.office())).isPresent();case SERVICE->services.room(i.room()).filter(r->r.layout().equals(i.serviceLayout())&&r.profile().equals(i.service())).isPresent();case HOTEL->hotels.room(i.room()).filter(r->r.layout().equals(i.hotelLayout())&&r.profile().equals(i.hotel())).isPresent();case CONDO->condos.unit(i.room()).filter(r->r.layout().equals(i.condo())).isPresent();case TRANSIT->true; /* RoomInputBook validates the required durable guard after restore. */};}
+     private static Event event(String kind,View v){var i=v.intent();var f=new ArrayList<String>();for(var o:List.of(i.section(),i.tower().value(),i.room(),i.kind(),v.phase(),i.nodes().size()))f.add(o.toString());i.nodes().forEach(n->f.add(n.toString()));f.add(i.operator()==null?"":i.operator().toString());if(i.service()!=null){var p=i.service();for(var o:List.of(p.kind(),p.open(),p.close(),p.internalCapacity(),p.corridorCapacity(),p.serviceTicks(),p.patience(),p.fee(),p.version()))f.add(o.toString());}if(i.hotel()!=null){var p=i.hotel();for(var o:List.of(p.kind(),p.stayTicks(),p.cleaningTicks(),p.infestationTicks(),p.fee(),p.version()))f.add(o.toString());}return new Event(kind,f);}
+     private static View decode(Event e){var f=e.fields();var k=Kind.valueOf(f.get(3));int n=Integer.parseInt(f.get(5)),p=6+n;var nodes=f.subList(6,p).stream().map(UUID::fromString).toList();UUID op=f.get(p).isEmpty()?null:UUID.fromString(f.get(p));p++;ServiceBook.Profile s=k==Kind.SERVICE?new ServiceBook.Profile(ServiceBook.Kind.valueOf(f.get(p)),num(f,p+1),num(f,p+2),Integer.parseInt(f.get(p+3)),Integer.parseInt(f.get(p+4)),num(f,p+5),num(f,p+6),num(f,p+7),f.get(p+8)):null;HotelBook.Profile h=k==Kind.HOTEL?new HotelBook.Profile(HotelBook.Kind.valueOf(f.get(p)),num(f,p+1),num(f,p+2),num(f,p+3),num(f,p+4),f.get(p+5)):null;return new View(new Intent(UUID.fromString(f.get(0)),new TowerId(UUID.fromString(f.get(1))),UUID.fromString(f.get(2)),k,nodes,op,s,h),Phase.valueOf(f.get(4)));}
+     private static long num(List<String> f,int i){return Long.parseLong(f.get(i));}
+--- a/src/main/java/com/simblocktower/foundation/business/RoomInputBook.java
++++ b/src/main/java/com/simblocktower/foundation/business/RoomInputBook.java
+@@ -47,6 +47,16 @@
+         if(ordered!=null&&!ordered.matchesRegisteredProfile(section.id(),binding.digest()))throw new IllegalArgumentException("different live observation profile");
+         bindings.validateNew(binding);return Transition.of(true,RoomProfileBindings.event(RoomProfileBindings.BIND,binding));
+     }
++    /** Physical-only transit commission: the actual complete static profile is the only
++     * registration witness, and its reviewed recipe and commissioned phase commit together. */
++    public Transition<RoomCommissioning.Step> planCommissionTransit(RoomVolumeReadback p,WorldCellsPort world){
++        journal.requirePlanning();var section=p.profile().section();var v=commissioning.view(section.id()).orElseThrow(()->new IllegalArgumentException("transit not declared"));
++        var i=v.intent();var phase=commissioning.transitPhase(i);
++        if(!p.boundToWorld(world)||!TransitRoomProfile.current(i,p.profile(),builds))return Transition.done(new RoomCommissioning.Step(false,"CURRENT_TRANSIT_OWNERSHIP_REQUIRED"));
++        Event binding;try{binding=commissionBinding(i,p,false);}catch(IllegalArgumentException ex){return Transition.done(new RoomCommissioning.Step(false,"REVIEWED_TRANSIT_PROFILE_REJECTED"));}
++        if(!p.current(section))return Transition.done(new RoomCommissioning.Step(false,"CURRENT_FULL_TRANSIT_PROOF_MISSING"));
++        return Transition.of(new RoomCommissioning.Step(true,"TRANSIT_COMMISSIONED"),phase,binding);
++    }
+     /** All offices in this explicitly composed runtime require a reviewed profile at commission.
+      * Missing or rejected profiles wait in the ordinary commission sweep; other room kinds and
+      * legacy test/runtime composition are unchanged. No observation fact or offscreen proof. */
+@@ -98,7 +108,7 @@
+     public Transition<Boolean> planReviewProfile(RoomVolumeReadback p,long expectedGeneration){
+         journal.requirePlanning();var i=scopeIntent(p);requireReviewedAnchors(i,p);var s=p.profile().section();var g=bindings.requireGeneration(s.id(),expectedGeneration);
+         var b=new RoomProfileBindings.Binding(s.id(),i.room(),s.tower(),p.profileIdentity(),p.expected().size(),RoomProfileRecipe.of(p.profile()));
+-        if(!p.logicalDependenciesCurrent(builds,routes,gateway,s))throw new IllegalArgumentException("review dependencies not current");
++        if(!p.logicalDependenciesCurrent(builds,routes,gateway,s)||i.kind()==RoomCommissioning.Kind.TRANSIT&&!TransitRoomProfile.current(i,p.profile(),builds))throw new IllegalArgumentException("review dependencies not current");
+         if(g.active()&&bindings.get(s.id()).filter(b::equals).isPresent())return Transition.done(false);
+         requireDetached(s.id());return Transition.of(true,bindings.reviewEvent(b,expectedGeneration));
+     }
+@@ -117,7 +127,10 @@
+     public Optional<RoomVolumeReadback> resolveBoundProfile(UUID section,WorldCellsPort port){
+         journal.requireHealthy();var b=bindings.get(section).orElse(null);if(b==null)return Optional.empty();var s=builds.section(section).orElseThrow();
+         var resolved=b.recipe().resolve(s,routes,b.digest()).map(p->new RoomVolumeReadback(p,builds,routes,gateway,port));
+-        return resolved.filter(p->p.expected().size()==b.cells()&&p.logicalDependenciesCurrent(builds,routes,gateway,s));
++        return resolved.filter(p->p.expected().size()==b.cells()&&p.logicalDependenciesCurrent(builds,routes,gateway,s)&&transitCurrent(p));
++    }
++    private boolean transitCurrent(RoomVolumeReadback p){
++        var i=commissioning.view(p.profile().section().id()).orElseThrow().intent();return i.kind()!=RoomCommissioning.Kind.TRANSIT||TransitRoomProfile.current(i,p.profile(),builds);
+     }
+     public int retainedFacts(){journal.requireHealthy();return facts.size();}
+     /** Must be planned at the current owner-thread observation, never from a captured boolean.
+@@ -238,12 +251,22 @@
+     }
+     private void validateCommissionBinding(List<Event> events,Event e){
+         var b=RoomProfileBindings.decode(e);bindings.validateNew(b);
+-        if(facts.containsKey(b.section())||!commissioning.matchesPendingOfficeInputFrame(b.section(),b.room(),b.tower(),events))throw new IllegalArgumentException("profile binding requires same-frame office commission");
++        if(facts.containsKey(b.section()))throw new IllegalArgumentException("preexisting room fact");
++        var transit=commissioning.transitIntentForFrame(b.section());
++        if(transit.isPresent()){
++            if(!commissioning.matchesPendingTransitInputFrame(b,events))throw new IllegalArgumentException("profile binding requires same-frame transit commission");
++            validateTransitProfileForFrame(transit.orElseThrow(),b);
++        }else if(!commissioning.matchesPendingOfficeInputFrame(b.section(),b.room(),b.tower(),events))throw new IllegalArgumentException("profile binding requires same-frame office commission");
++    }
++    private void validateTransitProfileForFrame(RoomCommissioning.Intent i,RoomProfileBindings.Binding b){
++        var section=builds.verifiedSectionForFrame(b.section()).orElseThrow(()->new IllegalArgumentException("transit section not verified"));
++        var p=b.recipe().resolveForFrame(section,routes,b.digest()).orElseThrow(()->new IllegalArgumentException("transit reviewed route/digest mismatch"));
++        if(section.specs().size()+b.recipe().external().size()!=b.cells()||!TransitRoomProfile.forFrame(i,p,builds))throw new IllegalArgumentException("transit canonical scope not verified");
+     }
+     private void validateLifecycleFrame(List<Event> events,Event e){
+         if(events.size()!=1)throw new IllegalArgumentException("profile lifecycle must be isolated");
+         if(e.kind().equals(RoomProfileBindings.SUSPEND)){var g=bindings.validateSuspend(e);requireCommittedScope(g.section(),g.room(),g.tower());requireDetached(g.section());}
+-        else{var b=bindings.validateReview(e);requireCommittedScope(b.section(),b.room(),b.tower());requireDetached(b.section());}
++        else{var b=bindings.validateReview(e);requireCommittedScope(b.section(),b.room(),b.tower());requireDetached(b.section());commissioning.transitIntentForFrame(b.section()).ifPresent(i->validateTransitProfileForFrame(i,b));}
+     }
+     private void requireCommittedScope(UUID section,UUID room,TowerId tower){if(!commissioning.matchesCommittedInputScope(section,room,tower))throw new IllegalArgumentException("invalid profile lifecycle scope");}
+     private void validateBindingFrame(List<Event> events,Event e){
+@@ -262,12 +285,21 @@
+     private void install(Event e){var f=decode(e);validateNext(f);facts.put(f.section(),f);}
+     private void restore(Event e){var f=decode(e);if(facts.putIfAbsent(f.section(),f)!=null)throw new IllegalStateException("duplicate room input snapshot");}
+     public void validateRestored(){journal.requireHealthy();validateBindingsRestored();for(var f:facts.values()){var v=commissioning.view(f.section()).orElseThrow();if(v.phase()!=RoomCommissioning.Phase.COMMISSIONED||!v.intent().room().equals(f.room())||!v.intent().tower().equals(f.tower())||f.acceptedAt()>calendar.state().orElseThrow().cursor())throw new IllegalStateException("invalid restored room input scope");}}
+-    private void validateBindingsRestored(){for(var g:bindings.guards()){
++    private void validateBindingsRestored(){
++        validateCommittedTransitGuards();
++        for(var g:bindings.guards()){
+         var v=commissioning.view(g.section()).orElseThrow();var f=facts.get(g.section());if(v.phase()!=RoomCommissioning.Phase.COMMISSIONED||!v.intent().room().equals(g.room())||!v.intent().tower().equals(g.tower())||f!=null&&!f.profile().equals(g.digest()))throw new IllegalStateException("invalid restored profile guard");
+     }for(var b:bindings.values()){
+         var v=commissioning.view(b.section()).orElseThrow();var s=builds.section(b.section()).orElseThrow();var f=facts.get(b.section());
+         if(v.phase()!=RoomCommissioning.Phase.COMMISSIONED||!v.intent().room().equals(b.room())||!s.tower().equals(b.tower())||s.specs().size()+b.recipe().external().size()!=b.cells()||f!=null&&!f.profile().equals(b.digest()))throw new IllegalStateException("invalid restored profile binding");
++        validateRestoredTransitBinding(v.intent(),b);
+     }}
++    private void validateCommittedTransitGuards(){
++        for(var i:commissioning.committedTransit())if(bindings.guard(i.section()).filter(g->g.room().equals(i.room())&&g.tower().equals(i.tower())).isEmpty())throw new IllegalStateException("committed transit without reviewed profile guard");
++    }
++    private static void validateRestoredTransitBinding(RoomCommissioning.Intent i,RoomProfileBindings.Binding b){
++        if(i.kind()==RoomCommissioning.Kind.TRANSIT&&(!Set.copyOf(i.nodes()).equals(Set.copyOf(b.recipe().nodes()))||!b.recipe().states().isEmpty()))throw new IllegalStateException("invalid restored transit scope");
++    }
+     private static Event event(String kind,Fact f){return Event.of(kind,f.section(),f.room(),f.tower().value(),f.profile(),f.revision(),f.acceptedAt(),f.observedVanillaTick(),f.condition());}
+     private static Fact decode(Event e){var f=e.fields();return new Fact(UUID.fromString(f.get(0)),UUID.fromString(f.get(1)),new TowerId(UUID.fromString(f.get(2))),f.get(3),Long.parseLong(f.get(4)),Long.parseLong(f.get(5)),Long.parseLong(f.get(6)),Condition.valueOf(f.get(7)));}
+     private Stream<Event> snapshot(){return Stream.concat(bindings.snapshot(),facts.values().stream().map(f->event(SNAP,f)));}
+--- a/src/main/java/com/simblocktower/foundation/business/RoomProfileRecipe.java
++++ b/src/main/java/com/simblocktower/foundation/business/RoomProfileRecipe.java
+@@ -22,9 +22,13 @@
+     }
+     static RoomProfileRecipe of(RoomVolumeReadback.Profile p){return new RoomProfileRecipe(p.version(),p.external(),p.nodes().stream().map(RouteNetwork.Node::id).toList(),p.edges().stream().map(RouteNetwork.Edge::id).toList(),p.walks(),p.functionalStates());}
+     Optional<RoomVolumeReadback.Profile> resolve(BuildPlanRegistry.Section section,RouteNetwork routes,String digest){
++        return resolve(section,routes::node,routes::edge,digest);
++    }
++    Optional<RoomVolumeReadback.Profile> resolveForFrame(BuildPlanRegistry.Section section,RouteNetwork routes,String digest){return resolve(section,routes::nodeForFrame,routes::edgeForFrame,digest);}
++    private Optional<RoomVolumeReadback.Profile> resolve(BuildPlanRegistry.Section section,java.util.function.Function<UUID,Optional<RouteNetwork.Node>> node,java.util.function.Function<UUID,Optional<RouteNetwork.Edge>> edge,String digest){
+         var ns=new ArrayList<RouteNetwork.Node>();var es=new ArrayList<RouteNetwork.Edge>();
+-        for(var id:nodes){var n=routes.node(id);if(n.isEmpty())return Optional.empty();ns.add(n.get());}
+-        for(var id:edges){var e=routes.edge(id);if(e.isEmpty())return Optional.empty();es.add(e.get());}
++        for(var id:nodes){var n=node.apply(id);if(n.isEmpty())return Optional.empty();ns.add(n.get());}
++        for(var id:edges){var e=edge.apply(id);if(e.isEmpty())return Optional.empty();es.add(e.get());}
+         try{var p=new RoomVolumeReadback.Profile(version,section,external,ns,es,walks,states);return RoomProfileDigest.of(p).equals(digest)?Optional.of(p):Optional.empty();}
+         catch(IllegalArgumentException ex){return Optional.empty();}
+     }
+--- /dev/null
++++ b/src/main/java/com/simblocktower/foundation/business/TransitRoomProfile.java
+@@ -0,0 +1,33 @@
++package com.simblocktower.foundation.business;
++
++import com.simblocktower.foundation.construction.BuildPlanRegistry;
++import com.simblocktower.foundation.core.Ids.CellKey;
++import com.simblocktower.foundation.navigation.RouteNetwork;
++import java.util.*;
++import java.util.function.BiPredicate;
++
++/** First supported circulation profile: exact static same-owner support and clearance.
++ * No business registration, physical witness, mutation or movement authority. */
++final class TransitRoomProfile {
++    private TransitRoomProfile(){}
++    static boolean current(RoomCommissioning.Intent i,RoomVolumeReadback.Profile p,BuildPlanRegistry builds){
++        return valid(i,p,(c,target)->builds.claimAt(c).filter(t->t.tower().equals(i.tower())&&t.spec().target().equals(target)&&builds.verifiedTaskOwnershipCurrent(t)).isPresent());
++    }
++    static boolean forFrame(RoomCommissioning.Intent i,RoomVolumeReadback.Profile p,BuildPlanRegistry builds){
++        return valid(i,p,(c,target)->builds.verifiedClaimForFrame(c,i.tower(),target));
++    }
++    private static boolean valid(RoomCommissioning.Intent i,RoomVolumeReadback.Profile p,BiPredicate<CellKey,String> verified){
++        if(i.kind()!=RoomCommissioning.Kind.TRANSIT||!i.section().equals(p.section().id())||!i.tower().equals(p.section().tower())||p.section().kind()!=BuildPlanRegistry.Kind.TRANSIT||p.section().policy()!=BuildPlanRegistry.Policy.STRICT||!p.functionalStates().isEmpty())return false;
++        if(!anchors(i,p))return false;
++        var expected=new HashMap<>(p.external());p.section().specs().forEach(s->expected.put(s.cell(),s.target()));
++        return p.walks().values().stream().flatMap(Collection::stream).allMatch(c->footprint(expected,c))&&expected.entrySet().stream().allMatch(e->verified.test(e.getKey(),e.getValue()));
++    }
++    private static boolean anchors(RoomCommissioning.Intent i,RoomVolumeReadback.Profile p){
++        var used=new HashSet<UUID>();p.edges().forEach(e->{used.add(e.from());used.add(e.to());});
++        var nodes=p.nodes().stream().map(RouteNetwork.Node::id).collect(java.util.stream.Collectors.toSet());return nodes.equals(Set.copyOf(i.nodes()))&&used.equals(nodes);
++    }
++    private static boolean footprint(Map<CellKey,String> e,CellKey c){
++        var below=new CellKey(c.dimension(),c.x(),Math.addExact(c.y(),-1),c.z());var above=new CellKey(c.dimension(),c.x(),Math.addExact(c.y(),1),c.z());
++        return "air".equals(e.get(c))&&"air".equals(e.get(above))&&("stone".equals(e.get(below))||"iron".equals(e.get(below)));
++    }
++}
+--- a/src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java
++++ b/src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java
+@@ -89,6 +89,17 @@
+     public Optional<Task> task(UUID section,CellKey cell){journal.requireHealthy();var record=sections.get(section);return record==null?Optional.empty():Optional.ofNullable(record.tasks.get(cell));}
+     public Optional<Section> section(UUID id){journal.requireHealthy();var r=sections.get(id);return r==null?Optional.empty():Optional.of(r.original());}
+     public Summary summary(UUID section){journal.requireHealthy();return requireSection(section).summary();}
++    /** Exact canonical section and claim reads for reviewed transit frame validation.
++     * These are pre-frame ledger facts, never current physical evidence. */
++    public Optional<Section> verifiedSectionForFrame(UUID id){
++        journal.requireFrameValidation();var r=sections.get(id);
++        if(r==null||r.tasks.size()!=r.size||!r.summary().allSpecifiedCellsVerified())return Optional.empty();
++        return r.tasks.values().stream().allMatch(t->t.equals(claims.get(t.spec().cell()))&&world.verifiedBaselineForFrame(t.spec().cell(),t.tower(),t.spec().target()))?Optional.of(r.original()):Optional.empty();
++    }
++    public boolean verifiedClaimForFrame(CellKey key,TowerId tower,String target){
++        journal.requireFrameValidation();var task=claims.get(key);
++        return task!=null&&task.state()==State.VERIFIED&&task.tower().equals(tower)&&task.spec().target().equals(target)&&world.verifiedBaselineForFrame(key,tower,target);
++    }
+     Optional<Task> pendingForFrame(UUID section,CellKey cell,TowerId tower){journal.requireFrameValidation();var task=claims.get(cell);return task!=null&&task.section().equals(section)&&task.tower().equals(tower)&&task.state()==State.PENDING?Optional.of(task):Optional.empty();}
+     /** Exact pending tasks at the pre-frame boundary; no physical claim. */
+     List<Task> commissionPending(UUID section,TowerId tower){
+--- a/src/main/java/com/simblocktower/foundation/navigation/RouteNetwork.java
++++ b/src/main/java/com/simblocktower/foundation/navigation/RouteNetwork.java
+@@ -36,6 +36,8 @@
+     }
+     public Optional<Node> node(UUID id){journal.requireHealthy();return Optional.ofNullable(nodes.get(id));}
+     public Optional<Edge> edge(UUID id){journal.requireHealthy();return Optional.ofNullable(edges.get(id));}
++    public Optional<Node> nodeForFrame(UUID id){journal.requireFrameValidation();return Optional.ofNullable(nodes.get(id));}
++    public Optional<Edge> edgeForFrame(UUID id){journal.requireFrameValidation();return Optional.ofNullable(edges.get(id));}
+     public Optional<Edge> current(Leg leg){return edge(leg.edge()).filter(e->e.enabled()&&e.revision()==leg.revision());}
+     /** Called by future actual commissioning owner, never a client-supplied geometry claim. */
+     public Transition<Boolean> planNode(Node node){

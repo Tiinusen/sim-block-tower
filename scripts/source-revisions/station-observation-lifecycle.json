@@ -1,0 +1,21 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "d1ba051bbc99237a40bf5fe26d7bc1725e081af09db8233cd2aa3573bee2e0a0",
+  "changes": {
+    "src/main/java/com/simblocktower/foundation/StationAccessCommissioning.java": {
+      "before_sha256": "81d759ac22511b7ff2f708cfa98520c5bd3cfe1d8160c30d727b2f1711ccc93a",
+      "after_sha256": "ce9a11fdc6917ff2a03f16134f0ce61f3611a10a286e9b425a6cb0c20aadb1e2"
+    },
+    "src/main/java/com/simblocktower/neoforge/SimBlockTower.java": {
+      "before_sha256": "217589abd19c0960a97a43abdb4ba523fe45aabf2f5888931696aadf0360e5d1",
+      "after_sha256": "6c46537c8ff278fdcf1ae6ae271620e7f5b6a144d5a75747e4d51b51b48a2064"
+    },
+    "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java": {
+      "before_sha256": "0c4a7b66b78782e31d9c56c313c59f53661e8a4ae887d6aff1ff162c7ad29ed9",
+      "after_sha256": "becab9b5689b7a0a7917aa74dc24de50dc106203b8fc508ed7820cc5759d1651"
+    }
+  },
+  "additions": {
+    "src/main/java/com/simblocktower/foundation/StationAccessAttachment.java": "bc6238aecc449afc47bde63fcdffeb9d55e7c8e53d6f2c1356dc50d91934ec24"
+  }
+}

@@ -1,0 +1,45 @@
+PASS actual canonical shaft construction handover
+PASS generic positive qualification cannot commission transit floor 0
+PASS pending section cannot commission floor 0
+PASS phase-only frame rejected floor 0
+PASS unmanaged external dependency denied floor 0
+PASS unloaded walk denied floor 0
+PASS blocked walk denied floor 0
+PASS foreign observation port denied floor 0
+PASS actual reviewed transit commission and binding one frame floor 0
+PASS durable exact profile floor 0
+PASS no invented business or observation fact floor 0
+PASS generic positive qualification cannot commission transit floor 1
+PASS pending section cannot commission floor 1
+PASS phase-only frame rejected floor 1
+PASS unmanaged external dependency denied floor 1
+PASS unloaded walk denied floor 1
+PASS blocked walk denied floor 1
+PASS foreign observation port denied floor 1
+PASS actual reviewed transit commission and binding one frame floor 1
+PASS durable exact profile floor 1
+PASS no invented business or observation fact floor 1
+PASS generic positive qualification cannot commission transit floor 2
+PASS pending section cannot commission floor 2
+PASS phase-only frame rejected floor 2
+PASS unmanaged external dependency denied floor 2
+PASS unloaded walk denied floor 2
+PASS blocked walk denied floor 2
+PASS foreign observation port denied floor 2
+PASS actual reviewed transit commission and binding one frame floor 2
+PASS durable exact profile floor 2
+PASS no invented business or observation fact floor 2
+PASS commissions alone do not grant Fleet station access
+PASS exact ordinary mobility scope from three actual transit commissions, no cabin proof
+PASS all three current volumes qualify existing station owner
+PASS persisted exact two-event transit commission
+PASS replay rejects forged reviewed route digest
+PASS replay rejects phase without reviewed transit binding
+PASS journal restores exact scope without movement authority
+PASS checkpoint restores transit commission and reviewed guard
+PASS external observation loss blocks station current plan
+PASS route revision invalidates exact transit scope without automatic reprofile
+PASS explicit review updates transit recipe under existing lifecycle
+PASS old Fleet binding cannot inherit reviewed transit generation
+PASS replay retains stale Fleet identity and no automatic access
+TRANSIT_COMMISSIONING_CHECKS=44

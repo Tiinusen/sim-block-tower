@@ -47,6 +47,7 @@ public final class RepairBook {
         j.registerModule(new CheckpointModule("repair-book-v1",Map.of("repair.damage.v1",this::apply,"repair.done.v1",this::finish,"repair.release.v1",this::release),Map.of("snapshot.repair.damage.v1",this::restore),this::snapshot));
         j.registerTransactionValidator(RepairBook::validateFrame);
     }
+    public boolean damageForFrame(CellKey cell){journal.requireFrameValidation();return damages.containsKey(cell);}
     public Optional<Damage> damage(CellKey cell){journal.requireHealthy();return Optional.ofNullable(damages.get(cell));}
     public int activeCount(){journal.requireHealthy();return damages.size();}
     /** Scoped priority: registered AIR clearance candidates. Exact corridor classification requires spatial templates. */

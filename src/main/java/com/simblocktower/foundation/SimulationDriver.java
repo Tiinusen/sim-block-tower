@@ -131,6 +131,15 @@ public final class SimulationDriver {
     private boolean tripSweepComplete, alarmSweepComplete;
     private EffectOutbox.Effect awaitingAck;
     private String halt;
+    private java.util.function.BooleanSupplier runGuard=()->true;
+    private boolean runGuardInstalled;
+    /** Optional ordinary composition fence. Checked after ACK and again inside
+     * every queued plan; never used to manufacture domain evidence. */
+    public void installRunGuard(java.util.function.BooleanSupplier guard){
+        if(runGuardInstalled||latestObservedVanillaTick!=Long.MIN_VALUE)throw new IllegalStateException("run guard already installed or started");
+        runGuard=Objects.requireNonNull(guard);runGuardInstalled=true;
+    }
+
     private long agenda,tripAttempts,tripArrivals,tripLegs,tripBlocked,advances,securityReceives,securityAcks;
 
     SimulationDriver(SimulationRoot root,AsyncCommandLane lane,Ports ports,Set<Mode> modes,int routeBudget){this(root,lane,ports,modes,routeBudget,null,0);}
@@ -193,6 +202,7 @@ public final class SimulationDriver {
         // Some completion metrics require projections; finish only after the lane is idle.
         if(!lane.idle())return result(State.WORKING,pending==null?"EXTERNAL_COMMAND_PENDING":"WAIT_DURABLE_ACK");
         if(pending!=null&&!finish())return halt==null?result(State.WORKING,"WAIT_DURABLE_ACK"):result(State.HALTED,halt);
+        if(!runGuard.getAsBoolean())return stop("COMPOSITION_SCOPE_REVOKED");
         committedRoomMaintenance.run();
         var result=planNext(observedVanillaTick,advanceBudget);
         // Only when the initial pump had no queued command to plan. One plan and
@@ -546,7 +556,10 @@ public final class SimulationDriver {
         return stop("UNREGISTERED_AGENDA_RULE:"+id);
     }
     private <T> Result submit(Work kind,Supplier<Transition<T>> command){
-        var ticket=lane.submit(command);
+        var ticket=lane.submit(()->{
+            if(!runGuard.getAsBoolean())throw new IllegalStateException("COMPOSITION_SCOPE_REVOKED");
+            return command.get();
+        });
         if(ticket.isEmpty())return stop("COMMAND_LANE_UNAVAILABLE");
         pending=ticket.get();work=kind;return result(State.WORKING,kind.name());
     }

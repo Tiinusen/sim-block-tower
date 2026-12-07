@@ -1,0 +1,40 @@
+PASS three stops, exact 780-cell footprint and 378-cell mutable partition
+PASS missing construction scope rejected
+PASS pending dedicated sections rejected
+PASS all targets verified via actual ordinary construction/gateway commands in permissive test world
+PASS legacy readback cannot erase claims
+PASS full dedicated verified scope qualifies live readback
+PASS unload refuses handover
+PASS changed moving cell refuses handover
+PASS clearance independently required
+PASS queued handover rechecks availability before planning
+PASS naked release rejected
+PASS partial scope rejected
+PASS wrong recipient rejected
+PASS duplicate release rejected
+PASS wrong initial car station rejected by target geometry
+PASS all construction claims retained after negative frames
+PASS actual cross-owner registration committed
+PASS one journal transaction and no physical write during handover
+PASS all and only exclusive cells transferred to registered service
+PASS historical completion preserved, current construction ownership relinquished
+PASS static construction claims preserved
+PASS no physical movement or station access authority
+PASS new ordinary admission cannot reclaim external transferred door cell
+PASS ordinary gateway stage on transferred external door blocked
+PASS historical registration retry does not reacquire ownership
+PASS unchanged blocks cannot impersonate current construction receipt
+PASS all and only exclusive cells transferred to registered service
+PASS historical completion preserved, current construction ownership relinquished
+PASS static construction claims preserved
+PASS no physical movement or station access authority
+PASS all and only exclusive cells transferred to registered service
+PASS historical completion preserved, current construction ownership relinquished
+PASS static construction claims preserved
+PASS no physical movement or station access authority
+PASS replay rejects incomplete transfer frame
+PASS unknown journal result fences runtime, no physical write (persisted=false)
+PASS reopen resolves whole ownership frame or none (persisted=false)
+PASS unknown journal result fences runtime, no physical write (persisted=true)
+PASS reopen resolves whole ownership frame or none (persisted=true)
+SHAFT_CONSTRUCTION_HANDOVER_CHECKS=39

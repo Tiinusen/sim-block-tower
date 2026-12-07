@@ -1,0 +1,31 @@
+PASS complete volume plus front, exact mutable partition
+PASS empty travel sweep and real starting dock
+PASS fixed side and unserved frontage
+PASS closed upper door and observed support
+PASS axis and upper initial pose Z_POS
+PASS axis and upper initial pose Z_NEG
+PASS axis and upper initial pose X_POS
+PASS axis and upper initial pose X_NEG
+PASS unsupported material rejected
+PASS logical plan before Fleet without journal or world read
+PASS unowned cells cannot commission
+PASS full owned readback qualifies proposed initial car
+PASS unloaded moving air rejected
+PASS missing frontage rejected
+PASS missing upper door rejected
+PASS solid travel lane obstruction rejected
+PASS native clearance is independent necessary condition
+PASS native exposure fence rejects
+PASS queued registration rechecks changed load before planning
+PASS foreign or outside estate rejected before observation
+PASS actual atomic Fleet registration via owner command
+PASS one durable service layout car frame
+PASS registration never grants cabin/station movement or writes world
+PASS duplicate proposal refused
+PASS journal replay preserves registration without physical authority
+PASS verified static construction may retain its claim
+PASS real construction retains verified mutable claim
+PASS exact verified mutable claim blocks registration
+PASS no ownership bypass or partial Fleet frame
+PASS foreign gateway claim blocks exact estate-owned footprint
+INITIAL_SHAFT_CHECKS=30

@@ -1,0 +1,449 @@
+--- a/src/main/java/com/simblocktower/foundation/InitialShaftCommissioning.java
++++ b/src/main/java/com/simblocktower/foundation/InitialShaftCommissioning.java
+@@ -2,16 +2,18 @@
+ 
+ import com.simblocktower.foundation.core.Ids.CellKey;
+ import com.simblocktower.foundation.journal.Transition;
++import com.simblocktower.foundation.journal.Event;
++import com.simblocktower.foundation.construction.BuildPlanRegistry;
+ import com.simblocktower.foundation.lift.InitialShaftGeometry;
+ import com.simblocktower.foundation.lift.InitialShaftGeometry.*;
+ import com.simblocktower.foundation.lift.StationDoor;
+ import com.simblocktower.foundation.world.WorldCellsPort;
+ import java.util.*;
+ 
+-/** First-shaft readback via existing owners. No new durable state, construction
+- * authority, cell claim, world write, or passenger/movement authorization. */
++/** First-shaft readback and atomic transfer through existing durable owners.
++ * No physical writer or passenger/movement authorization. */
+ public final class InitialShaftCommissioning {
+-    public enum Status { READY, INVALID_PROPOSAL, ESTATE_OR_SHAFT, CELL_UNOWNED, CELL_CONFLICT, BUILD_CLAIM, PHYSICAL_FENCE, UNLOADED, MISMATCH, BODY_OR_BLOCK_ENTITY }
++    public enum Status { READY, INVALID_PROPOSAL, ESTATE_OR_SHAFT, CELL_UNOWNED, CELL_CONFLICT, BUILD_CLAIM, PHYSICAL_FENCE, UNLOADED, MISMATCH, BODY_OR_BLOCK_ENTITY, HANDOVER_SCOPE }
+     public record Result(Status status,CellKey cell){}
+     @FunctionalInterface public interface Clearance { boolean clear(Plan plan); }
+     private final SimulationRoot root;
+@@ -29,22 +31,22 @@
+     public Result inspect(Proposal p,WorldCellsPort world,Clearance clearance){
+         var plan=reviewedProposal(p).orElse(null);
+         if(plan==null)return new Result(Status.INVALID_PROPOSAL,null);
+-        return inspectPlan(plan,world,clearance);
++        return inspectPlan(plan,world,clearance,Set.of());
+     }
+-    private Result inspectPlan(Plan plan,WorldCellsPort world,Clearance clearance){
++    private Result inspectPlan(Plan plan,WorldCellsPort world,Clearance clearance,Set<UUID> sections){
+         var cells=plan.cells();
+         if(root.scaffolds.hasActiveWithin(cells::contains)||root.logicalBuilds.hasActiveWithin(cells::contains))return new Result(Status.PHYSICAL_FENCE,null);
+-        for(var cell:cells){var status=logicalCell(plan,cell);if(status!=Status.READY)return new Result(status,cell);}
++        for(var cell:cells){var status=logicalCell(plan,cell,sections);if(status!=Status.READY)return new Result(status,cell);}
+         if(!world.roomExposureAllowed(cells))return new Result(Status.PHYSICAL_FENCE,null);
+         for(var cell:cells){var status=physicalCell(cell,world);if(status!=Status.READY)return new Result(status,cell);}
+         return new Result(clearance.clear(plan)?Status.READY:Status.BODY_OR_BLOCK_ENTITY,null);
+     }
+-    private Status logicalCell(Plan p,CellKey cell){
++    private Status logicalCell(Plan p,CellKey cell,Set<UUID> sections){
+         var tower=p.proposal().service().tower();
+-        if(root.towers.ownerAt(cell).filter(tower::equals).isEmpty()||!root.lifts.allowsOrdinaryWrite(cell))return Status.ESTATE_OR_SHAFT;
++        if(root.towers.ownerAt(cell).filter(tower::equals).isEmpty()||!root.lifts.allowsOrdinaryWrite(cell)||root.builds.transferredServiceAt(cell).isPresent())return Status.ESTATE_OR_SHAFT;
+         if(root.world.activeOperation(cell).isPresent()||root.world.hasPhysicalFence(cell)||root.worksites.reservedCell(cell))return Status.PHYSICAL_FENCE;
+         var claim=root.builds.claimAt(cell).orElse(null);
+-        if(claim!=null&&(p.exclusive().contains(cell)||!root.builds.verifiedTaskOwnershipCurrent(claim)))return Status.BUILD_CLAIM;
++        if(claim!=null&&(!root.builds.verifiedTaskOwnershipCurrent(claim)||p.exclusive().contains(cell)&&!sections.contains(claim.section())))return Status.BUILD_CLAIM;
+         var owned=root.world.cellState(cell).orElse(null);
+         if(owned==null)return Status.CELL_UNOWNED;
+         if(owned.quarantined()||!owned.owner().equals(tower)||!expected(p,cell,owned.expected()))return Status.CELL_CONFLICT;
+@@ -56,6 +58,74 @@
+         if(sample.availability()!=WorldCellsPort.Availability.ENTITY_TICKING)return Status.UNLOADED;
+         return root.world.cellState(cell).orElseThrow().expected().equals(sample.fingerprint())?Status.READY:Status.MISMATCH;
+     }
++    /** Full scope from completed dedicated construction sections. Static walls remain ordinary
++     * verified construction. No partial release, ordinary room transfer, or inherited repair. */
++    private Set<UUID> handoverSections(Plan plan){
++        var sections=new HashSet<UUID>();
++        for(var cell:plan.exclusive()){
++            var task=root.builds.claimAt(cell).orElseThrow(()->new IllegalArgumentException("missing dedicated shaft claim"));
++            sections.add(task.section());
++            if(root.repairs.damage(cell).isPresent())throw new IllegalArgumentException("active shaft repair");
++        }
++        if(sections.isEmpty()||sections.size()>128)throw new IllegalArgumentException("shaft section count");
++        var cells=new HashSet<CellKey>();
++        for(var section:sections){
++            if(root.crewOrders.view(section).filter(v->!v.closed()).isPresent())throw new IllegalArgumentException("shaft crew not returned");
++            for(var task:root.builds.shaftTransferTasks(section)){
++                if(!task.tower().equals(plan.proposal().service().tower())||!cells.add(task.spec().cell()))throw new IllegalArgumentException("shaft transfer owner/duplicate");
++            }
++        }
++        if(!cells.equals(plan.exclusive()))throw new IllegalArgumentException("whole dedicated sections must equal exclusive shaft scope");
++        return Set.copyOf(sections);
++    }
++    public Result inspectConstructionHandover(Proposal p,WorldCellsPort world,Clearance clearance){
++        var plan=reviewedProposal(p).orElse(null);if(plan==null)return new Result(Status.INVALID_PROPOSAL,null);
++        Set<UUID> sections;try{sections=handoverSections(plan);}catch(IllegalArgumentException ex){return new Result(Status.HANDOVER_SCOPE,null);}
++        return inspectPlan(plan,world,clearance,sections);
++    }
++    /** The only construction handover producer. One durable frame, no world write or movement grant. */
++    public Transition<Boolean> planRegisterConstruction(Proposal p,WorldCellsPort world,Clearance clearance){
++        var plan=reviewedProposal(p).orElseThrow(()->new IllegalArgumentException("invalid shaft proposal"));
++        var sections=handoverSections(plan);
++        var registration=root.lifts.planRegister(p.service(),p.car(),p.station(),p.layout(),(s,l,c,i)->inspectPlan(plan,world,clearance,sections).status()==Status.READY);
++        var events=new ArrayList<>(registration.events());
++        sections.stream().sorted().forEach(section->events.add(root.builds.shaftTransferEvent(section,p.service().id())));
++        return new Transition<>(events,registration.value(),registration.afterInstall());
++    }
++    /** Cross-owner frame checks apply on live planning and replay. No positive physical inference. */
++    void validateHandoverFrame(List<Event> events){
++        if(events.stream().noneMatch(e->e.kind().equals(BuildPlanRegistry.SHAFT_TRANSFER)))return;
++        var registration=InitialShaftGeometry.registrationPrefix(events);
++        if(events.size()<4||events.size()>131)throw new IllegalArgumentException("shaft transfer frame bound");
++        var targets=new HashMap<CellKey,String>();var sections=new HashSet<UUID>();
++        for(var e:events.subList(3,events.size())){
++            var tasks=root.builds.shaftTransferTasksForFrame(e);
++            var section=UUID.fromString(e.fields().getFirst());
++            if(!e.fields().get(1).equals(registration.service().id().toString())||!sections.add(section)||!root.crewOrders.drainedForShaftTransferFrame(section))throw new IllegalArgumentException("shaft transfer scope/crew identity");
++            for(var t:tasks)collectTransferTarget(registration,targets,t);
++        }
++        if(!InitialShaftGeometry.initialTargetsMatch(registration,targets)||root.logicalBuilds.activeWithinForFrame(targets::containsKey))throw new IllegalArgumentException("incomplete/incorrect shaft targets or active logical work");
++    }
++    private void collectTransferTarget(InitialShaftGeometry.Registration registration,Map<CellKey,String> targets,BuildPlanRegistry.Task task){
++        var cell=task.spec().cell();
++        if(!task.tower().equals(registration.service().tower())||targets.putIfAbsent(cell,task.spec().target())!=null)throw new IllegalArgumentException("shaft transfer cell owner/duplicate");
++        if(root.worksites.reservedForFrame(cell)||root.scaffolds.activeForFrame(cell)||root.repairs.damageForFrame(cell))throw new IllegalArgumentException("outstanding construction obligations");
++    }
++    /** Snapshot restore is not a new physical read. Cross-check the conserved owner scope. */
++    void validateRestoredHandover(){
++        for(var section:root.builds.shaftTransferredSections())if(root.crewOrders.view(section).filter(v->!v.closed()).isPresent())throw new IllegalStateException("restored undrained shaft crew");
++        var groups=new HashMap<UUID,Set<CellKey>>();
++        for(var entry:root.builds.shaftTransferCells().entrySet())groups.computeIfAbsent(entry.getValue(),k->new HashSet<>()).add(entry.getKey());
++        for(var entry:groups.entrySet()){
++            var service=root.lifts.service(entry.getKey()).orElseThrow();var layout=root.lifts.layout(entry.getKey()).orElseThrow();
++            if(!entry.getValue().equals(InitialShaftGeometry.exclusive(service,layout)))throw new IllegalStateException("incomplete restored shaft transfer");
++            if(root.scaffolds.hasActiveWithin(entry.getValue()::contains)||root.logicalBuilds.hasActiveWithin(entry.getValue()::contains))throw new IllegalStateException("restored shaft construction work conflict");
++            for(var cell:entry.getValue())if(!restoredCellOwner(cell,service.tower()))throw new IllegalStateException("restored shaft owner conflict");
++        }
++    }
++    private boolean restoredCellOwner(CellKey cell,com.simblocktower.foundation.core.Ids.TowerId tower){
++        return root.builds.claimAt(cell).isEmpty()&&root.world.cellState(cell).filter(c->c.owner().equals(tower)).isPresent()&&!root.worksites.reservedCell(cell)&&root.repairs.damage(cell).isEmpty();
++    }
+     /** Trusted server lane command. Repeat all live checks at planning; Fleet retains
+      * its original atomic service/layout/car registration. No direct fixture claim. */
+     public Transition<Boolean> planRegister(Proposal p,WorldCellsPort world,Clearance clearance){
+--- a/src/main/java/com/simblocktower/foundation/SimulationRoot.java
++++ b/src/main/java/com/simblocktower/foundation/SimulationRoot.java
+@@ -146,7 +146,7 @@
+         progression=new ProgressionBook(journal,towers);progression.installVipEvidence(hotels::positiveVip);
+         worksites=new WorksiteBook(journal,builds,buildAssignments,people,trips,routes,()->calendar.state().map(com.simblocktower.foundation.calendar.CalendarTimeline.State::cursor).orElse(0L));
+         crewOrders=new CrewOrders(journal,towers,builds,people,trips,worksites,buildAssignments,t->reception.layout(t).map(ReceptionBook.Layout::returns));
+-        logicalBuilds=new LogicalBuildBook(journal,builds,worksites,people,trips,world,cellWork,scaffolds,resources,lifts::allowsOrdinaryWrite);
++        logicalBuilds=new LogicalBuildBook(journal,builds,worksites,people,trips,world,cellWork,scaffolds,resources,c->lifts.allowsOrdinaryWrite(c)&&builds.transferredServiceAt(c).isEmpty());
+         commissioning=new RoomCommissioning(journal,builds,logicalBuilds,routes,reception,offices,services,hotels,condos);
+         crewOrders.installReceptionCommission((t,s)->reception.layout(t).filter(l->l.section().equals(s)).isPresent());
+         buildPayments=new BuildPayments(journal,crewOrders,builds,towers);logicalBuilds.connectPayments(buildPayments);
+@@ -178,8 +178,10 @@
+         connectMovementGuards();
+         trips.installReplacementGuard(id->!hotels.requiresCleaningRoute(id));
+         population.installRetirementEvents(this::retirementEvents);
++        var initialShaft=new InitialShaftCommissioning(this);
++        journal.registerTransactionValidator(initialShaft::validateHandoverFrame);
+         SimulationManifest.configure(journal);
+-        try{journal.open();towers.validateRestored();floors.validateRestored();land.validateRestored();preparation.validateRestored();builds.validateRestored();scaffolds.validateRestored();routes.validateRestored();people.validateRestored();trips.validateRestored();schedules.validateRestored();lifts.validateRestored();reception.validateRestored();offices.validateRestored();services.validateRestored();visits.validateRestored();hotels.validateRestored();condos.validateRestored();housingLedger.validateRestored(condos::ownsLiability);cash.validateRestored();treasuryAccess.validateRestored();repairs.validateRestored();searches.validateRestored();hazards.validateRestored();progression.validateRestored();worksites.validateRestored();crewOrders.validateRestored();logicalBuilds.validateRestored();commissioning.validateRestored();validateBootstrapDeclarations();buildPayments.validateRestored();applicantArrivals.validateRestored();serviceDemand.validateRestored();waste.validateRestored();arrivalSources.validateRestored();roomInputs.validateRestored();if(calendar.state().isPresent()&&!towers.state().started())throw new IllegalStateException("calendar without Start");if(nativeBoundary==null)saveIdentity.verifyOrBind(expectedSave);else{if(expectedSave!=null)throw new IllegalArgumentException("choose one save identity source");saveIdentity.startWorldSession(nativeBoundary);}scheduler.startBoot();}catch(IOException|RuntimeException e){try{journal.close();}catch(IOException close){e.addSuppressed(close);}throw e;}
++        try{journal.open();towers.validateRestored();floors.validateRestored();land.validateRestored();preparation.validateRestored();builds.validateRestored();scaffolds.validateRestored();routes.validateRestored();people.validateRestored();trips.validateRestored();schedules.validateRestored();lifts.validateRestored();initialShaft.validateRestoredHandover();reception.validateRestored();offices.validateRestored();services.validateRestored();visits.validateRestored();hotels.validateRestored();condos.validateRestored();housingLedger.validateRestored(condos::ownsLiability);cash.validateRestored();treasuryAccess.validateRestored();repairs.validateRestored();searches.validateRestored();hazards.validateRestored();progression.validateRestored();worksites.validateRestored();crewOrders.validateRestored();logicalBuilds.validateRestored();commissioning.validateRestored();validateBootstrapDeclarations();buildPayments.validateRestored();applicantArrivals.validateRestored();serviceDemand.validateRestored();waste.validateRestored();arrivalSources.validateRestored();roomInputs.validateRestored();if(calendar.state().isPresent()&&!towers.state().started())throw new IllegalStateException("calendar without Start");if(nativeBoundary==null)saveIdentity.verifyOrBind(expectedSave);else{if(expectedSave!=null)throw new IllegalArgumentException("choose one save identity source");saveIdentity.startWorldSession(nativeBoundary);}scheduler.startBoot();}catch(IOException|RuntimeException e){try{journal.close();}catch(IOException close){e.addSuppressed(close);}throw e;}
+     }
+     /** Trusted server initial reception command; never a player purchase. One durable frame, no world write. */
+     public Transition<CrewOrders.View> planReceptionBootstrap(TowerRegistry.Actor host,CrewOrders.Order order,BuildPlanRegistry.Section section,String name,ReceptionBook.Layout layout){
+@@ -223,17 +225,22 @@
+         reception.installCommissionGuard(commissioning::permitsReception);offices.installCommissionGuard(commissioning::permitsRegistration);services.installCommissionGuard(commissioning::permitsRegistration);hotels.installCommissionGuard(commissioning::permitsRegistration);condos.installCommissionGuard(commissioning::permitsRegistration);
+     }
+     private void connectConstructionGuards(CellWorkDriver cellWork){
+-        lifts.installCommissionGuard(box->!world.hasActiveWithin(box::contains)&&!resources.hasFenceWithin(box::contains)&&!scaffolds.hasActiveWithin(box::contains)&&!logicalBuilds.hasActiveWithin(box::contains));
+-        scaffolds.installAdmissionGuard(c->lifts.allowsOrdinaryWrite(c)&&logicalBuilds.allowsOrdinaryCell(c));
++        lifts.installCommissionGuard(box->!builds.hasTransferredWithin(box::contains)&&!world.hasActiveWithin(box::contains)&&!resources.hasFenceWithin(box::contains)&&!scaffolds.hasActiveWithin(box::contains)&&!logicalBuilds.hasActiveWithin(box::contains));
++        scaffolds.installAdmissionGuard(c->builds.transferredServiceAt(c).isEmpty()&&lifts.allowsOrdinaryWrite(c)&&logicalBuilds.allowsOrdinaryCell(c));
+         crewOrders.installLogicalCompletion(logicalBuilds::workFinished);
+         worksites.installWorkNeeded(logicalBuilds::needsWork);
+         worksites.installSiteEligibility(logicalBuilds::prerequisitesReady);
+         crewDispatch.installLogical(logicalBuilds);
+-        cellWork.installGuard(w->lifts.allowsWrite(w.operation(),w.tower(),w.cell())&&logicalBuilds.allowsWrite(w.operation(),w.cell())&&worksites.permitsTaskMutation(w.operation(),w.cell()));
++        connectWorldMutationGuards(cellWork);
++    }
++    /** All single-cell paths share the transferred-scope exclusion; group operations
++     * remain checked by their existing carrier/door owner-specific receipts. */
++    private void connectWorldMutationGuards(CellWorkDriver cellWork){
++        cellWork.installGuard(w->builds.transferredServiceAt(w.cell()).isEmpty()&&lifts.allowsWrite(w.operation(),w.tower(),w.cell())&&logicalBuilds.allowsWrite(w.operation(),w.cell())&&worksites.permitsTaskMutation(w.operation(),w.cell()));
+         world.installGroupGuard(g->projectionGroupCurrent(g,false));
+         world.installGroupRecoveryGuard(g->projectionGroupCurrent(g,true));
+-        world.installStageGuard(i->scaffolds.allowsGatewayStage(i)&&lifts.allowsWrite(i.id(),i.tower(),i.cell())&&logicalBuilds.allowsWrite(i.id(),i.cell())&&worksites.permitsTaskMutation(i.id(),i.cell()));
+-        world.installAdvanceGuard(id->repairs.allowsGatewayAdvance(id)&&scaffolds.allowsGatewayAdvance(id)&&world.operation(id).map(e->lifts.allowsWrite(id,e.intent().tower(),e.intent().cell())&&logicalBuilds.allowsWrite(id,e.intent().cell())&&worksites.permitsTaskMutation(id,e.intent().cell())).orElse(true));
++        world.installStageGuard(i->builds.transferredServiceAt(i.cell()).isEmpty()&&scaffolds.allowsGatewayStage(i)&&lifts.allowsWrite(i.id(),i.tower(),i.cell())&&logicalBuilds.allowsWrite(i.id(),i.cell())&&worksites.permitsTaskMutation(i.id(),i.cell()));
++        world.installAdvanceGuard(id->repairs.allowsGatewayAdvance(id)&&scaffolds.allowsGatewayAdvance(id)&&world.operation(id).map(e->builds.transferredServiceAt(e.intent().cell()).isEmpty()&&lifts.allowsWrite(id,e.intent().tower(),e.intent().cell())&&logicalBuilds.allowsWrite(id,e.intent().cell())&&worksites.permitsTaskMutation(id,e.intent().cell())).orElse(true));
+     }
+     /** Assemble a physical projection request from the existing Fleet and cell owners.
+      * Actual port is still responsible for the complete before/after body and world observations. */
+@@ -251,13 +258,13 @@
+         var deltas=new ArrayList<CellGroup.Delta>();
+         for(var e:plan.expected().entrySet()){
+             var cell=e.getKey();var state=world.cellState(cell).orElse(null);
+-            if(!carrierCellAvailable(state,service.tower(),cell,key,e.getValue(),recovery))return Optional.empty();
++            if(!carrierCellAvailable(state,service.id(),service.tower(),cell,key,e.getValue(),recovery))return Optional.empty();
+             deltas.add(new CellGroup.Delta(cell,state.revision(),e.getValue(),plan.target().get(cell)));
+         }
+         return Optional.of(new CellGroup(key,service.tower(),car.id(),car.revision(),action.session(),action.observationEpoch(),CabinGeometry.command(from,palette),deltas));
+     }
+-    private boolean carrierCellAvailable(WorldMutationGateway.Cell state,com.simblocktower.foundation.core.Ids.TowerId owner,com.simblocktower.foundation.core.Ids.CellKey cell,com.simblocktower.foundation.core.Ids.OperationId id,String expected,boolean recovery){
+-        if(state==null||!state.owner().equals(owner)||state.quarantined()!=recovery||!state.expected().equals(expected)||builds.claimAt(cell).isPresent()||worksites.reservedCell(cell))return false;
++    private boolean carrierCellAvailable(WorldMutationGateway.Cell state,UUID service,com.simblocktower.foundation.core.Ids.TowerId owner,com.simblocktower.foundation.core.Ids.CellKey cell,com.simblocktower.foundation.core.Ids.OperationId id,String expected,boolean recovery){
++        if(builds.transferredServiceAt(cell).filter(id0->!id0.equals(service)).isPresent()||state==null||!state.owner().equals(owner)||state.quarantined()!=recovery||!state.expected().equals(expected)||builds.claimAt(cell).isPresent()||worksites.reservedCell(cell))return false;
+         return !recovery||world.activeOperation(cell).filter(id::equals).isPresent();
+     }
+     /** Door and support claims are outside the moving shaft; enforce estate ownership and
+@@ -274,7 +281,7 @@
+         if(scaffolds.hasActiveWithin(expected::containsKey)||logicalBuilds.hasActiveWithin(expected::containsKey))return Optional.empty();
+         var deltas=new ArrayList<CellGroup.Delta>();
+         for(var e:expected.entrySet()){
+-            var cell=e.getKey();if(towers.ownerAt(cell).filter(s.tower()::equals).isEmpty()||!lifts.allowsOrdinaryWrite(cell)||!carrierCellAvailable(world.cellState(cell).orElse(null),s.tower(),cell,id,e.getValue(),recovery))return Optional.empty();
++            var cell=e.getKey();if(towers.ownerAt(cell).filter(s.tower()::equals).isEmpty()||!lifts.allowsOrdinaryWrite(cell)||!carrierCellAvailable(world.cellState(cell).orElse(null),s.id(),s.tower(),cell,id,e.getValue(),recovery))return Optional.empty();
+             deltas.add(new CellGroup.Delta(cell,world.cellState(cell).orElseThrow().revision(),e.getValue(),target.get(cell)));
+         }
+         return Optional.of(new CellGroup(id,s.tower(),car.id(),car.revision(),a.session(),a.observationEpoch(),StationDoor.COMMAND,deltas));
+@@ -289,7 +296,7 @@
+         var deltas=new ArrayList<CellGroup.Delta>();
+         for(var e:before.entrySet()){
+             var cell=e.getKey();var state=world.cellState(cell).orElse(null);
+-            if(!carrierCellAvailable(state,s.tower(),cell,id,e.getValue(),recovery))return Optional.empty();
++            if(!carrierCellAvailable(state,s.id(),s.tower(),cell,id,e.getValue(),recovery))return Optional.empty();
+             deltas.add(new CellGroup.Delta(cell,state.revision(),e.getValue(),after.get(cell)));
+         }
+         return Optional.of(new CellGroup(id,s.tower(),car.id(),car.revision(),a.session(),a.observationEpoch(),CabinGeometry.lifecycleCommand(p),deltas));
+--- a/src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java
++++ b/src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java
+@@ -15,7 +15,7 @@
+  * Admission is a trusted approved section, not a player purchase, construction quote or room certificate. */
+ public final class BuildPlanRegistry {
+     public static final int MAX_SECTION_CELLS=128;
+-    public enum Kind { SHELL, ROOM, TRANSIT, RECEPTION }
++    public enum Kind { SHELL, ROOM, TRANSIT, RECEPTION, SHAFT }
+     public enum Policy { STRICT, SKIP_CLAIMED, TAKE_PLANNED_SHELL }
+     public enum State { PENDING, VERIFIED, SUPERSEDED, SKIPPED }
+     public record Spec(CellKey cell,String target,List<CellKey> prerequisites){
+@@ -70,13 +70,18 @@
+     public void installRegistrationGuard(java.util.function.Predicate<UUID> guard){journal.checkThread();registrationGuard=Objects.requireNonNull(guard);}
+     private final Map<UUID,Record> sections=new LinkedHashMap<>();
+     private final Map<CellKey,Task> claims=new HashMap<>();
++    // Historical VERIFIED tasks are retained; only their exclusive construction claim is surrendered.
++    private final Map<UUID,UUID> shaftTransfers=new LinkedHashMap<>();
++    private final Map<CellKey,UUID> transferredCells=new HashMap<>();
++    public static final String SHAFT_TRANSFER="build.shaft.transfer.v1";
++    private static final String SNAP_SHAFT_TRANSFER="snapshot.build.shaft.transfer.v1";
+     private static final Comparator<CellKey> CELL_ORDER=Comparator.comparing(CellKey::dimension).thenComparingInt(CellKey::y).thenComparingInt(CellKey::x).thenComparingInt(CellKey::z);
+     private final Map<TowerId,NavigableMap<CellKey,Task>> pendingByTower=new HashMap<>();
+ 
+     public BuildPlanRegistry(JournalEngine journal,TowerRegistry towers,FloorRegistry floors,LandPreparation preparation,WorldMutationGateway world,ResourceCoordinator resources){
+         this.journal=journal;this.towers=towers;this.floors=floors;this.preparation=preparation;this.world=world;this.resources=resources;
+-        journal.registerModule(new CheckpointModule("build-plan-v1",Map.of("build.section.v1",this::installHeader,"build.task.v1",this::installTask,"build.phase.v1",this::applyPhase,"build.attempt.v1",this::applyAttempt),
+-                Map.of("snapshot.build.section.v1",this::installHeader,"snapshot.build.task.v1",this::installTask,"snapshot.build.attempt.v1",this::restoreAttempt),this::snapshot));
++        journal.registerModule(new CheckpointModule("build-plan-v1",Map.of("build.section.v1",this::installHeader,"build.task.v1",this::installTask,"build.phase.v1",this::applyPhase,"build.attempt.v1",this::applyAttempt,SHAFT_TRANSFER,this::installShaftTransfer),
++                Map.of("snapshot.build.section.v1",this::installHeader,"snapshot.build.task.v1",this::installTask,"snapshot.build.attempt.v1",this::restoreAttempt,SNAP_SHAFT_TRANSFER,this::installShaftTransfer),this::snapshot));
+     }
+     public Optional<Task> claimAt(CellKey cell){journal.requireHealthy();return Optional.ofNullable(claims.get(cell));}
+     public Optional<Task> task(UUID section,CellKey cell){journal.requireHealthy();var record=sections.get(section);return record==null?Optional.empty():Optional.ofNullable(record.tasks.get(cell));}
+@@ -129,9 +134,9 @@
+     }
+     /** Current ownership of one canonical, physically VERIFIED task; not a world read. */
+     public boolean verifiedTaskOwnershipCurrent(Task task){
+-        journal.requireHealthy();return task.state()==State.VERIFIED&&task(task.section(),task.spec().cell()).filter(task::equals).isPresent()&&ownedCurrent(task,world.cellState(task.spec().cell()).orElse(null));
+-    }
+-    private boolean ownedCurrent(Task t,WorldMutationGateway.Cell c){var key=t.spec().cell();return c!=null&&!c.quarantined()&&c.owner().equals(t.tower())&&c.expected().equals(t.spec().target())&&!resources.fenced(key)&&world.activeOperation(key).isEmpty();}
++        journal.requireHealthy();return task.state()==State.VERIFIED&&task.equals(claims.get(task.spec().cell()))&&ownedCurrent(task,world.cellState(task.spec().cell()).orElse(null));
++    }
++    private boolean ownedCurrent(Task t,WorldMutationGateway.Cell c){var key=t.spec().cell();return t.equals(claims.get(key))&&c!=null&&!c.quarantined()&&c.owner().equals(t.tower())&&c.expected().equals(t.spec().target())&&!resources.fenced(key)&&world.activeOperation(key).isEmpty();}
+     boolean physicalPrerequisites(Task task,com.simblocktower.foundation.world.WorldCellsPort world){
+         for(var cell:task.spec().prerequisites()){
+             var p=task(task.section(),cell).orElseThrow();if(p.state()!=State.VERIFIED)return false;
+@@ -151,6 +156,7 @@
+         Set<CellKey> omitted=new HashSet<>();
+         for(Spec spec:section.specs()){
+             requireBuildZone(section.tower(),spec.cell());
++            if(transferredCells.containsKey(spec.cell()))throw new IllegalArgumentException("cell handed to shaft; no ordinary construction admission");
+             if(spec.prerequisites().stream().anyMatch(omitted::contains))throw new IllegalArgumentException("dependency skipped by overlap policy");
+             State state=resolveOverlap(section,spec,events);
+             if(state==State.SKIPPED){skipped++;omitted.add(spec.cell());}
+@@ -199,7 +205,7 @@
+         if(r.tasks.size()>=r.size||r.tasks.putIfAbsent(key,t)!=null)throw new IllegalStateException("duplicate/extra build task");
+         r.count(t.state(),1);
+         if(t.state()==State.PENDING){r.pending.put(key,t);pendingByTower.computeIfAbsent(t.tower(),k->new TreeMap<>(CELL_ORDER)).put(key,t);}
+-        if(t.state()==State.PENDING||t.state()==State.VERIFIED)if(claims.putIfAbsent(key,t)!=null)throw new IllegalStateException("duplicate spatial claim");
++        if(t.state()==State.PENDING||t.state()==State.VERIFIED)if(transferredCells.containsKey(key)||claims.putIfAbsent(key,t)!=null)throw new IllegalStateException("duplicate spatial claim");
+     }
+     private void applyPhase(Event e){
+         var f=e.fields();var r=requireSection(UUID.fromString(f.get(0)));var key=key(f,1);var old=r.tasks.get(key);State next=State.valueOf(f.get(5));
+@@ -248,6 +254,32 @@
+         var t=old.withAttempt(next);var key=t.spec().cell();r.tasks.put(key,t);
+         if(t.state()==State.PENDING){r.pending.put(key,t);pendingByTower.get(t.tower()).put(key,t);}
+         if(t.state()==State.PENDING||t.state()==State.VERIFIED)claims.put(key,t);
++    }
++    public Optional<UUID> transferredServiceAt(CellKey cell){journal.requireHealthy();return Optional.ofNullable(transferredCells.get(cell));}
++    public boolean hasTransferredWithin(java.util.function.Predicate<CellKey> region){journal.requireHealthy();return transferredCells.keySet().stream().anyMatch(region);}
++    public Map<CellKey,UUID> shaftTransferCells(){journal.requireHealthy();return Map.copyOf(transferredCells);}
++    public Set<UUID> shaftTransferredSections(){journal.requireHealthy();return Set.copyOf(shaftTransfers.keySet());}
++    /** Only complete, dedicated SHAFT sections with live current claims are eligible. No generic release API. */
++    public List<Task> shaftTransferTasks(UUID section){journal.requireHealthy();return transferable(section);}
++    private List<Task> transferable(UUID section){
++        var r=requireSection(section);
++        if(r.kind!=Kind.SHAFT||r.policy!=Policy.STRICT||r.tasks.size()!=r.size||!r.summary().allSpecifiedCellsVerified()||shaftTransfers.containsKey(section))throw new IllegalArgumentException("shaft section not completely verified or already transferred");
++        for(var t:r.tasks.values())if(!t.equals(claims.get(t.spec().cell()))||transferredCells.containsKey(t.spec().cell()))throw new IllegalArgumentException("shaft claim not current");
++        return List.copyOf(r.tasks.values());
++    }
++    public Event shaftTransferEvent(UUID section,UUID service){journal.requirePlanning();transferable(section);return Event.of(SHAFT_TRANSFER,section,service);}
++    /** Frame-bound read for cross-owner validation, including ordinary journal replay. */
++    public List<Task> shaftTransferTasksForFrame(Event e){
++        journal.requireFrameValidation();if(!e.kind().equals(SHAFT_TRANSFER)||e.fields().size()!=2)throw new IllegalArgumentException("shaft transfer shape");
++        var tasks=transferable(UUID.fromString(e.fields().getFirst()));
++        for(var t:tasks)if(!world.verifiedBaselineForFrame(t.spec().cell(),t.tower(),t.spec().target()))throw new IllegalArgumentException("shaft transfer baseline not current");
++        return tasks;
++    }
++    private void installShaftTransfer(Event e){
++        if(e.fields().size()!=2)throw new IllegalArgumentException("shaft transfer shape");
++        var section=UUID.fromString(e.fields().getFirst());var service=UUID.fromString(e.fields().get(1));var tasks=transferable(section);
++        shaftTransfers.put(section,service);
++        for(var t:tasks){var cell=t.spec().cell();claims.remove(cell);transferredCells.put(cell,service);}
+     }
+     public void validateRestored(){
+         journal.requireHealthy();for(var r:sections.values()){
+@@ -272,5 +304,5 @@
+         for(CellKey p:t.spec().prerequisites()){fields.add(Integer.toString(p.x()));fields.add(Integer.toString(p.y()));fields.add(Integer.toString(p.z()));}
+         return new Event(kind,fields);
+     }
+-    private Stream<Event> snapshot(){return sections.values().stream().flatMap(r->Stream.concat(Stream.of(header("snapshot.build.section.v1",r.original())),r.tasks.values().stream().flatMap(t->t.attempt()==0?Stream.of(taskEvent("snapshot.build.task.v1",t)):Stream.of(taskEvent("snapshot.build.task.v1",t),attemptEvent("snapshot.build.attempt.v1",t,t.attempt())))));}
++    private Stream<Event> snapshot(){return Stream.concat(sections.values().stream().flatMap(r->Stream.concat(Stream.of(header("snapshot.build.section.v1",r.original())),r.tasks.values().stream().flatMap(t->t.attempt()==0?Stream.of(taskEvent("snapshot.build.task.v1",t)):Stream.of(taskEvent("snapshot.build.task.v1",t),attemptEvent("snapshot.build.attempt.v1",t,t.attempt()))))),shaftTransfers.entrySet().stream().map(e->Event.of(SNAP_SHAFT_TRANSFER,e.getKey(),e.getValue())));}
+ }
+--- a/src/main/java/com/simblocktower/foundation/construction/CrewOrders.java
++++ b/src/main/java/com/simblocktower/foundation/construction/CrewOrders.java
+@@ -67,6 +67,7 @@
+         j.registerModule(new CheckpointModule("crew-orders-v1",Map.of("crew.order.v1",this::install,"crew.join.v1",this::join,"crew.leave.v1",this::leave,"crew.close.v1",this::close),Map.of("snapshot.crew.order.v1",this::install,"snapshot.crew.member.v1",this::join),this::snapshot));
+         j.registerTransactionValidator(this::validateFrame);
+     }
++    public boolean drainedForShaftTransferFrame(UUID section){journal.requireFrameValidation();var r=orders.get(section);return r==null||r.closed;}
+     public Optional<View> view(UUID section){journal.requireHealthy();return Optional.ofNullable(orders.get(section)).map(Record::view);}
+     public Optional<Member> member(UUID id){journal.requireHealthy();return Optional.ofNullable(members.get(id));}
+     public boolean busy(UUID id){return members.containsKey(id);}
+--- a/src/main/java/com/simblocktower/foundation/construction/LogicalBuildBook.java
++++ b/src/main/java/com/simblocktower/foundation/construction/LogicalBuildBook.java
+@@ -80,6 +80,7 @@
+     public boolean workFinished(UUID section){return builds.pending(section).stream().noneMatch(t->needsWork(section,t.spec().cell()));}
+     public int activeCount(){journal.requireHealthy();return active.size();}
+     public Optional<Receipt> next(long after){journal.requireHealthy();if(active.isEmpty())return Optional.empty();var e=active.higherEntry(after);return Optional.of((e==null?active.firstEntry():e).getValue());}
++    public boolean activeWithinForFrame(Predicate<CellKey> volume){journal.requireFrameValidation();return active.values().stream().anyMatch(r->volume.test(r.key().cell()));}
+     public boolean hasActiveWithin(Predicate<CellKey> volume){journal.requireHealthy();return active.values().stream().anyMatch(r->volume.test(r.key().cell()));}
+     public boolean allowsOrdinaryCell(CellKey cell){var t=builds.claimAt(cell).orElse(null);return t==null||needsWork(t.section(),cell);}
+     public boolean allowsWrite(OperationId operation,CellKey cell){
+--- a/src/main/java/com/simblocktower/foundation/construction/ScaffoldSupportRegistry.java
++++ b/src/main/java/com/simblocktower/foundation/construction/ScaffoldSupportRegistry.java
+@@ -51,6 +51,7 @@
+     public Optional<UUID> nextActive(UUID after){journal.requireHealthy();if(activeIds.isEmpty())return Optional.empty();var next=after==null?activeIds.first():activeIds.higher(after);return Optional.of(next==null?activeIds.first():next);}
+     private java.util.function.Predicate<CellKey> admission=c->true;
+     public void installAdmissionGuard(java.util.function.Predicate<CellKey> guard){journal.checkThread();admission=Objects.requireNonNull(guard);}
++    public boolean activeForFrame(CellKey cell){journal.requireFrameValidation();return active.containsKey(cell);}
+     public boolean hasActiveWithin(java.util.function.Predicate<CellKey> region){journal.requireHealthy();return active.keySet().stream().anyMatch(region);}
+     public boolean hasActive(CellKey cell){journal.requireHealthy();return active.containsKey(cell);}
+     public Optional<View> activeAt(CellKey cell){journal.requireHealthy();var id=active.get(cell);return id==null?Optional.empty():Optional.of(record(id).view());}
+--- a/src/main/java/com/simblocktower/foundation/construction/WorksiteBook.java
++++ b/src/main/java/com/simblocktower/foundation/construction/WorksiteBook.java
+@@ -56,6 +56,7 @@
+     public void installReleaseGuard(java.util.function.Predicate<Mandate> guard){journal.checkThread();releaseGuard=Objects.requireNonNull(guard);}
+     public void installSiteEligibility(java.util.function.Predicate<BuildPlanRegistry.Task> guard){journal.checkThread();eligible=Objects.requireNonNull(guard);}
+     public void installWorkNeeded(java.util.function.BiPredicate<UUID,CellKey> guard){journal.checkThread();needsWork=Objects.requireNonNull(guard);}
++    public boolean reservedForFrame(CellKey cell){journal.requireFrameValidation();return byCell.containsKey(cell);}
+     public boolean reservedCell(CellKey cell){journal.requireHealthy();return byCell.containsKey(cell);}
+     private java.util.function.Predicate<UUID> requiresMandate=b->false;
+     public void installMandateRequirement(java.util.function.Predicate<UUID> requirement){journal.checkThread();requiresMandate=Objects.requireNonNull(requirement);}
+--- a/src/main/java/com/simblocktower/foundation/lift/InitialShaftGeometry.java
++++ b/src/main/java/com/simblocktower/foundation/lift/InitialShaftGeometry.java
+@@ -2,6 +2,7 @@
+ 
+ import com.simblocktower.foundation.core.Ids.CellKey;
+ import java.util.*;
++import com.simblocktower.foundation.journal.Event;
+ import static com.simblocktower.foundation.lift.LiftTypes.*;
+ import static com.simblocktower.foundation.lift.ShaftSpaceIndex.*;
+ 
+@@ -15,6 +16,28 @@
+     public record Plan(Proposal proposal,Map<CellKey,String> exact,Set<CellKey> exclusive,Set<CellKey> supports,Box volume){
+         public Plan{exact=Map.copyOf(exact);exclusive=Set.copyOf(exclusive);supports=Set.copyOf(supports);}
+         public Set<CellKey> cells(){var keys=new HashSet<>(exact.keySet());keys.addAll(supports);return Set.copyOf(keys);}
++    }
++    public record Registration(Service service,Layout layout,Car car){}
++    /** Decode only the existing exact three-event initial registration prefix. No new Fleet event. */
++    public static Registration registrationPrefix(List<Event> events){
++        if(events.size()<3||!events.get(0).kind().equals("lift.service.v1")||!events.get(1).kind().equals("lift.layout.v1")||!events.get(2).kind().equals("lift.car.create.v1"))throw new IllegalArgumentException("shaft transfer requires initial Fleet registration");
++        var service=LiftCodec.decodeService(events.get(0));var layout=ShaftSpaceIndex.decode(events.get(1));var car=LiftCodec.decodeCar(events.get(2));
++        if(!events.get(1).fields().getFirst().equals(service.id().toString())||!car.equals(new Car(car.id(),service.id(),car.station(),null,Direction.NONE,Phase.IDLE,1,0)))throw new IllegalArgumentException("shaft transfer Fleet identity");
++        service.station(car.station());return new Registration(service,layout,car);
++    }
++    /** Exclusive cell partition does not depend on initial car palette or station. */
++    public static Set<CellKey> exclusive(Service service,Layout layout){
++        return derive(new Proposal(service,layout,service.id(),service.stations().getFirst().node(),new CabinGeometry.Palette("iron","iron","glass"))).exclusive();
++    }
++    /** Historical construction targets must describe the initial car, not just its scope.
++     * Infer the three palette roles from the canonical dock geometry; no extra owner or profile. */
++    public static boolean initialTargetsMatch(Registration r,Map<CellKey,String> targets){
++        var l=r.layout();int y=r.service().station(r.car().station()).height();
++        try{
++            var palette=new CabinGeometry.Palette(targets.get(l.cell(1,y-1,8)),targets.get(l.cell(1,y+3,8)),targets.get(l.cell(1,y,8)));
++            var plan=derive(new Proposal(r.service(),l,r.car().id(),r.car().station(),palette));
++            return targets.keySet().equals(plan.exclusive())&&targets.entrySet().stream().allMatch(e->plan.supports().contains(e.getKey())?StationDoor.support(e.getValue()):Objects.equals(plan.exact().get(e.getKey()),e.getValue()));
++        }catch(NullPointerException|IllegalArgumentException|ArithmeticException e){return false;}
+     }
+     /** Bounded first loaded slice only: full three-lane span, stone side walls,
+      * one docked car, all other moving cells AIR, closed stone frontage
+--- a/src/main/java/com/simblocktower/foundation/maintenance/RepairBook.java
++++ b/src/main/java/com/simblocktower/foundation/maintenance/RepairBook.java
+@@ -47,6 +47,7 @@
+         j.registerModule(new CheckpointModule("repair-book-v1",Map.of("repair.damage.v1",this::apply,"repair.done.v1",this::finish,"repair.release.v1",this::release),Map.of("snapshot.repair.damage.v1",this::restore),this::snapshot));
+         j.registerTransactionValidator(RepairBook::validateFrame);
+     }
++    public boolean damageForFrame(CellKey cell){journal.requireFrameValidation();return damages.containsKey(cell);}
+     public Optional<Damage> damage(CellKey cell){journal.requireHealthy();return Optional.ofNullable(damages.get(cell));}
+     public int activeCount(){journal.requireHealthy();return damages.size();}
+     /** Scoped priority: registered AIR clearance candidates. Exact corridor classification requires spatial templates. */
+--- a/src/main/java/com/simblocktower/foundation/resources/ResourceCoordinator.java
++++ b/src/main/java/com/simblocktower/foundation/resources/ResourceCoordinator.java
+@@ -50,5 +50,7 @@
+     public Transition<Boolean> planReleaseVerifiedFence(CellKey cell,OperationId authority){journal.requirePlanning();thread();if(!authority.equals(physicalFences.get(cell)))return Transition.done(false);return Transition.of(true,event("safety.release.v1",cell,authority));}
+     public Optional<OperationId> fenceAuthority(CellKey cell){thread();return Optional.ofNullable(physicalFences.get(cell));}
+     public boolean hasFenceWithin(java.util.function.Predicate<CellKey> region){thread();return physicalFences.keySet().stream().anyMatch(region);}
++    /** Pre-frame durable fence only, including during replay. */
++    public boolean fencedForFrame(CellKey cell){journal.requireFrameValidation();return physicalFences.containsKey(cell);}
+     public boolean fenced(CellKey cell){thread();return physicalFences.containsKey(cell);}
+ }
+--- a/src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java
++++ b/src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java
+@@ -111,6 +111,10 @@
+     public CellInputWatch.Metrics inputWatchMetrics(){return inputWatches.metrics();}
+     /** Pre-frame identity for a logical receipt before any physical attempt. No native read. */
+     public boolean unusedBaselineForFrame(CellKey key,TowerId tower,long revision,String before,OperationId operation){j.requireFrameValidation();var c=cells.get(key);return c!=null&&!c.quarantined()&&c.owner().equals(tower)&&c.revision()==revision&&c.expected().equals(before)&&!active.containsKey(key)&&!operations.containsKey(operation);}
++    /** Historical frame validation only; not a loaded-world observation. */
++    public boolean verifiedBaselineForFrame(CellKey key,TowerId owner,String expected){
++        j.requireFrameValidation();var c=cells.get(key);return c!=null&&!c.quarantined()&&c.owner().equals(owner)&&c.expected().equals(expected)&&!active.containsKey(key)&&!resources.fencedForFrame(key);
++    }
+     public Optional<Cell> cellState(CellKey key){j.requireHealthy();return Optional.ofNullable(cells.get(key));}
+     private static Transition<Result> done(Code c,String s){return Transition.done(result(c,s));}
+     private static Transition<Result> change(Code c,String s,Event... events){return Transition.of(result(c,s),events);}
+--- a/src/main/java/com/simblocktower/neoforge/NativeInitialShaftRegistration.java
++++ b/src/main/java/com/simblocktower/neoforge/NativeInitialShaftRegistration.java
+@@ -25,12 +25,15 @@
+     private void owner(){if(Thread.currentThread()!=owner)throw new IllegalStateException("shaft registration owner only");}
+     /** Explicit single submission after a real later Post. Failed or closed scopes
+      * require caller disposition; no permanent positive receipt is cached. */
+-    public Optional<AsyncCommandLane.Ticket<Boolean>> tryRegister(){
++    public Optional<AsyncCommandLane.Ticket<Boolean>> tryRegister(){return tryRegister(false);}
++    public Optional<AsyncCommandLane.Ticket<Boolean>> tryRegisterFromConstruction(){return tryRegister(true);}
++    private Optional<AsyncCommandLane.Ticket<Boolean>> tryRegister(boolean construction){
+         owner();if(closed||ticket!=null||runtime.posts()<=prepared||!runtime.lane.idle()||!watch.allMayReadEntityCells())return Optional.empty();
+-        if(commissioning.inspect(plan.proposal(),runtime.port,this::clear).status()!=InitialShaftCommissioning.Status.READY)return Optional.empty();
++        var result=construction?commissioning.inspectConstructionHandover(plan.proposal(),runtime.port,this::clear):commissioning.inspect(plan.proposal(),runtime.port,this::clear);
++        if(result.status()!=InitialShaftCommissioning.Status.READY)return Optional.empty();
+         var submitted=runtime.lane.submit(()->{
+             if(closed)throw new IllegalStateException("first shaft observation closed");
+-            return commissioning.planRegister(plan.proposal(),runtime.port,this::clear);
++            return construction?commissioning.planRegisterConstruction(plan.proposal(),runtime.port,this::clear):commissioning.planRegister(plan.proposal(),runtime.port,this::clear);
+         });
+         submitted.ifPresent(t->ticket=t);return submitted;
+     }

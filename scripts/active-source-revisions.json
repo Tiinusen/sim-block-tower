@@ -22,6 +22,54 @@
       "recipe": "scripts/source-revisions/station-room-commissioning.json",
       "sha256": "2d166b5139b9c19f37540fe0428872598d71760285174de2c596676c6af62efb",
       "evidence": ".topics/work/tasks/transport-stability/003-6-station-room-commissioning.trace.md"
+    },
+    {
+      "id": "station-observation-lifecycle",
+      "recipe": "scripts/source-revisions/station-observation-lifecycle.json",
+      "sha256": "1c9e96ecd7bdb682a49d927493debc6e7d48f09fec40d9693cf135bd31af2d30",
+      "evidence": ".topics/work/tasks/transport-stability/003-7-station-observation-lifecycle.trace.md"
+    },
+    {
+      "id": "initial-shaft-readback",
+      "recipe": "scripts/source-revisions/initial-shaft-readback.json",
+      "sha256": "cec353e648f55d730c6beac954a10bc44e54a54ff13e221b9e2a8e637fce4269",
+      "evidence": ".topics/work/tasks/transport-stability/003-8-initial-shaft-readback.trace.md"
+    },
+    {
+      "id": "shaft-construction-handover",
+      "recipe": "scripts/source-revisions/shaft-construction-handover.json",
+      "sha256": "65fcf2e29e0bafe9695cbbfae5b6a854234e07f8afb5f4e9f65d2c1514739abd",
+      "evidence": ".topics/work/tasks/transport-stability/003-9-shaft-construction-handover.trace.md"
+    },
+    {
+      "id": "initial-door-construction",
+      "recipe": "scripts/source-revisions/initial-door-construction.json",
+      "sha256": "bd0a4812732874941618e2d16905005b64bc97bb1eb0828d0dd2e631d4e4d669",
+      "evidence": ".topics/work/tasks/transport-stability/003-10-initial-door-construction.trace.md"
+    },
+    {
+      "id": "ordinary-mobility-attachment",
+      "recipe": "scripts/source-revisions/ordinary-mobility-attachment.json",
+      "sha256": "5d12cef3766e35042cbd6244798075ffc6e8acce2cbb0cafac1b4f85b3e43eb1",
+      "evidence": ".topics/work/tasks/transport-stability/003-11-ordinary-mobility-attachment.trace.md"
+    },
+    {
+      "id": "paid-door-crew",
+      "recipe": "scripts/source-revisions/paid-door-crew.json",
+      "sha256": "f5b7b61bb706346c85f682f79182083a848ef5e526e3606cfdb2c260a91dc77c",
+      "evidence": ".topics/work/tasks/transport-stability/003-12-paid-door-crew.trace.md"
+    },
+    {
+      "id": "transit-commissioning",
+      "recipe": "scripts/source-revisions/transit-commissioning.json",
+      "sha256": "929a8460e79fc315c95e0936bf7602c8ddb597c25c782a6997feec543756cc67",
+      "evidence": ".topics/work/tasks/transport-stability/003-13-transit-commissioning.trace.md"
+    },
+    {
+      "id": "initial-mobility-commissioning",
+      "recipe": "scripts/source-revisions/initial-mobility-commissioning.json",
+      "sha256": "9faa24296cd76afa5a4364b2b87b6d62cd67d75c6f5dba878c4bb8d46487a001",
+      "evidence": ".topics/work/tasks/transport-stability/003-14-initial-mobility-commissioning.trace.md"
     }
   ]
 }

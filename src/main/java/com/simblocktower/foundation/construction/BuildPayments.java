@@ -48,7 +48,7 @@ public final class BuildPayments {
     public Optional<View> view(UUID payment){journal.requireHealthy();return Optional.ofNullable(entries.get(payment)).map(this::view);}
     /** Durable debit admission, not physical currency custody. Exact section index. */
     public Optional<UUID> consumedPayment(UUID section,TowerId tower){journal.requireHealthy();return consumed(section,tower);}
-    Optional<UUID> consumedPaymentForFrame(UUID section,TowerId tower){journal.requireFrameValidation();return consumed(section,tower);}
+    public Optional<UUID> consumedPaymentForFrame(UUID section,TowerId tower){journal.requireFrameValidation();return consumed(section,tower);}
     private Optional<UUID> consumed(UUID section,TowerId tower){var id=sections.get(section);var e=entries.get(id);return e!=null&&e.phase==Phase.CONSUMED&&e.order.section().equals(section)&&e.order.tower().equals(tower)?Optional.of(id):Optional.empty();}
     public long retainedQuoteSpecs(){journal.requireHealthy();return entries.values().stream().mapToLong(e->e.specs.size()).sum();}
     private Quote quote(Entry e){

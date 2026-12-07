@@ -45,7 +45,7 @@ public final class NativeCabinReadback implements AutoCloseable {
         lease=runtime.port.retainAll(keys);
     }
     private void owner(){if(Thread.currentThread()!=owner)throw new IllegalStateException("cabin observation owner only");}
-    private boolean readable(){return !closed&&presence.movementAvailable()&&runtime.root.healthy()&&!runtime.lane.metrics().inFlight();}
+    private boolean readable(){return !closed&&presence.movementAvailable()&&runtime.root.healthy()&&!runtime.lane.metrics().inFlight()&&runtime.mobilityCurrent();}
     private Car current(Action a){
         if(!readable())return null;
         var car=runtime.root.lifts.car(a.car()).orElse(null);

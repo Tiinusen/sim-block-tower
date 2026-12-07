@@ -1,5 +1,5 @@
 """Build and inspect the ordinary NeoForge candidate; run one selected test or manual client.
-Strict verification is independent of scoped development actions; all outputs are disposable.
+Strict verification is independent of scoped development actions; Play saves remain outside disposable output.
 """
 from pathlib import Path, PurePosixPath
 import argparse, datetime as dt, gzip, hashlib, io, json, os, re, shutil, struct
@@ -8,7 +8,7 @@ from contextlib import contextmanager
 import active_source_identity as current_source
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNNER_FORMAT = 'sbt-native-activation-client-v14'
+RUNNER_FORMAT = 'sbt-native-activation-client-v15'
 # Standard Gradle user home is reused, as in the verified historical MDK runs.
 # Old project-owned cache is preserved but not used or repaired by this candidate.
 CACHE_POLICY = 'standard-gradle-home'
@@ -125,6 +125,72 @@ def remove_disposable(path, attempts=5):
         time.sleep(.5*(attempt+1))
 
 
+def guard_legacy_play_saves(out):
+    """Stop before cleanup if a formerly disposable manual save may contain user data."""
+    def checked(path):
+        require(not redirect(path),f'Refusing redirected legacy Play path: {path}')
+        require(not path.exists() or path.is_dir(),f'Invalid legacy Play path: {path}')
+        return path.is_dir()
+    main=out/'main'
+    if not checked(main): return
+    roots=[main/'client',main/'run']
+    activation=main/'activation'
+    if checked(activation):
+        for run in activation.iterdir():
+            if checked(run): roots.append(run/'client')
+    for client in roots:
+        if checked(client):
+            saves=client/'saves'
+            require(not checked(saves) or not any(saves.iterdir()),
+                    f'Legacy Play saves preserved; move them out of dist before retrying: {saves}')
+
+
+def ordinary_play_client():
+    """Separate checkout-bound save storage, never included in the disposable dist."""
+    checkout=ROOT.resolve(); root=checkout.with_name(checkout.name+'.sbt-play')
+    require(not redirect(root),f'Refusing redirected Play storage: {root}')
+    owner=root/'owner.json'; expected={'format':'sbt-ordinary-play-storage-v1','checkout':str(checkout)}
+    if not root.exists():
+        root.mkdir()
+        with owner.open('x',encoding='utf-8') as f: json.dump(expected,f)
+    require(root.is_dir() and safe_local_file(owner,root) and read_json(owner)==expected,
+            f'Unowned or mismatched Play storage; not touched: {root}')
+    client=directory(root/'client')
+    for name in ('saves','logs','mods','crash-reports'):
+        path=client/name
+        require(not redirect(path) and (not path.exists() or path.is_dir()),f'Unsafe Play path: {path}')
+    require(not (client/'mods').exists() or not any((client/'mods').iterdir()),'Extra mods in ordinary Play storage')
+    for name in ('sbt-activation-control','sbt-activation-control-phase1','k3-session.token'):
+        path=client/name
+        require(not path.exists() and not redirect(path),f'Test state in ordinary Play storage: {path}')
+    options=client/'options.txt'
+    require(not options.exists() and not redirect(options) or safe_local_file(options,client),'Unsafe Play options')
+    return client
+
+
+def prepare_play_logs(client,run_id):
+    """Do not let a previous loader log satisfy this launch's startup oracle."""
+    logs=directory(client/'logs')
+    for name in ('latest.log','debug.log'):
+        path=logs/name
+        if path.exists() or redirect(path):
+            require(safe_local_file(path,client),f'Unsafe Play log: {path}')
+            archived=logs/(run_id+'-previous-'+name)
+            require(not archived.exists() and not redirect(archived),'Play log rotation collision')
+            path.rename(archived)
+    return play_crashes(client)
+
+
+def play_crashes(client):
+    root=client/'crash-reports'
+    require(not redirect(root),'Unsafe Play crash directory')
+    return {p.name:(p.stat().st_mtime_ns,p.stat().st_size) for p in root.glob('*.txt') if safe_local_file(p,client)}
+
+
+def new_play_crashes(client,previous):
+    return [name for name,version in play_crashes(client).items() if previous.get(name)!=version]
+
+
 def clean_output():
     require(sys.version_info >= (3,9), 'Python 3.9+ required for safe cleanup')
     # Reject a configured Gradle user home inside the repository before deleting anything.
@@ -135,6 +201,7 @@ def clean_output():
         print('Fresh output: no previous dist.',flush=True)
         return
     require(out.is_dir(), 'Refusing non-directory dist')
+    guard_legacy_play_saves(out)
     # Only the exact validated cache may survive. Do not silently adopt a legacy cache.
     cache=out/'cache'
     if cache.exists() or redirect(cache): validate_cache(cache)
@@ -427,7 +494,7 @@ def inspect_dependencies(text, classes):
     return {'checked_classes':len(seen),'rows':count,'unique_edges':len(edges)}
 
 
-def raw_boundaries(path, event_kinds=()):
+def raw_boundaries(path, event_kinds=(), *, all_events=False):
     # A NEW disposable smoke save cannot have a checkpoint. Verify every frame hash and ordinal.
     raw=path.read_bytes(); stream=io.BytesIO(raw); sequence=0; events=[]; selected=[]
     def take(n):
@@ -448,12 +515,12 @@ def raw_boundaries(path, event_kinds=()):
             if kind in ('save.bind.v1','save.world.open.v1','save.world.seal.v1'):
                 require(n==1,'Save boundary must be isolated transaction')
                 events.append({'seq':seq,'kind':kind,'fields':[v.decode('ascii') for v in fields]})
-            if kind in event_kinds:
+            if all_events or kind in event_kinds:
                 selected.append({'seq':seq,'kind':kind,'fields':[v.decode('ascii') for v in fields]})
         require(b.tell()==len(body),'Extra journal event bytes')
     require(sequence>0,'Empty journal')
     result={'sha256':sha(path),'sequence':sequence,'events':events}
-    if event_kinds: result['selected_events']=selected
+    if all_events or event_kinds: result['selected_events']=selected
     return result
 
 
@@ -490,6 +557,7 @@ def verify_boundary(life, journal, prior=None):
 # all-scenarios fallback is accepted.
 SCENARIO_SELECTION = 'scripts/selected-native-test.json'
 SCENARIO_REGISTRY = {'lifecycle-smoke': 'native_scenarios.lifecycle_smoke',
+                     'ordinary-mobility-gate': 'native_scenarios.lifecycle_smoke',
                      'mobility-diagnostics': 'native_scenarios.mobility_diagnostics',
                      'transport-integration': 'native_scenarios.mobility_diagnostics',
                      'scaffold-only': 'native_scenarios.mobility_diagnostics',
@@ -570,6 +638,14 @@ def client_options(defaults):
     return '\n'.join(lines)+'\n'
 
 
+def ordinary_gate_options(defaults):
+    overrides={'fullscreen':'false','pauseOnLostFocus':'false'}
+    lines=defaults.splitlines()
+    require(len({line.split(':',1)[0] for line in lines})==len(lines),'Duplicate isolated option')
+    result=[line for line in lines if line.split(':',1)[0] not in overrides]
+    return '\n'.join(result+[key+':'+value for key,value in overrides.items()])+'\n'
+
+
 def marker_payload(raw):
     return gzip.decompress(raw) if raw.startswith(b'\x1f\x8b') else raw
 
@@ -648,6 +724,8 @@ def watch_client(proc,control,token,expected_world=None,*,startup=1200,world_wai
             ready=read_signal(control,'client-ready',token)
             claim=read_signal(control,'world-claimed',token)
             terminal=read_signal(control,'terminal',token)
+            failure=read_signal(control,'client-failure',token)
+            require(failure is None,'Client observer failed: '+str(failure))
             if ready is not None: require(ready=='READY','Unexpected client-ready status')
             if claim is not None:
                 require(valid_world_name(claim),'Invalid claimed world')
@@ -723,7 +801,7 @@ class Execution:
         self.run=ROOT/'dist'/('test' if mode=='test' else 'main')/'activation'/self.run_id[-8:]; self.run.mkdir()
         self.evidence=self.run/'evidence'; self.evidence.mkdir()
         self.env=clean_env()
-        self.receipt={'run_id':self.run_id,'format':RUNNER_FORMAT,'runner_sha256':sha(Path(__file__)),'cache_policy':CACHE_POLICY,'mode':mode,'minecraft':MC,'neoforge':NEO,'gradle':GRADLE,'moddevgradle':PLUGIN,'gradle_zip_sha256':GRADLE_SHA,'state':'INCOMPLETE','native':'NOT_RUN','client':'NOT_RUN','foundation_disposition':'NOT_RUN','stages':[]}
+        self.receipt={'run_id':self.run_id,'format':RUNNER_FORMAT,'runner_sha256':sha(Path(__file__)),'cache_policy':CACHE_POLICY,'mode':mode,'minecraft':MC,'neoforge':NEO,'gradle':GRADLE,'moddevgradle':PLUGIN,'gradle_zip_sha256':GRADLE_SHA,'state':'INCOMPLETE','build':'NOT_RUN','native':'NOT_RUN','client':'NOT_RUN','foundation_disposition':'NOT_RUN','stages':[]}
         self.save()
     def save(self): write_json(self.evidence/'receipt.json',self.receipt)
     def log_command(self,name,command,cwd,timeout,observe_nonzero=False):
@@ -772,6 +850,7 @@ class Execution:
                     'Selected native scenario changed before preflight')
             self.receipt['selected_scenario']=self.scenario_identity
             self.receipt['observer_inputs']=observer_members(self.scenario)
+            if self.scenario_identity['id']=='ordinary-mobility-gate': self.receipt['manual_inputs']=manual_members()
         elif self.mode=='manual':
             self.receipt['manual_inputs']=manual_members()
         self.receipt['jdk_candidates']=[]
@@ -911,9 +990,11 @@ class Execution:
                             directory(dest.parent); shutil.copy2(marker,dest)
         return folder
 
-    def boot_client(self,index,expected_world=None):
+    def boot_client(self,index,expected_world=None,*,ordinary_gate=False):
         control=self.client/'sbt-activation-control'
         token=prepare_control(control,index,expected_world)
+        if ordinary_gate:
+            with (control/'test-profile').open('x',encoding='utf-8') as f: f.write(token+'\nORDINARY_MOBILITY_GATE_V1\n')
         path=self.evidence/f'client-{index}-console.log'
         command=list(map(str,[self.client_gradle,'--no-daemon','--no-build-cache','--console=plain','--project-cache-dir',
                       'dist/test/project-cache','-Porg.gradle.java.installations.fromEnv=JAVA_HOME',
@@ -923,7 +1004,8 @@ class Execution:
         self.receipt['stages'].append(row); self.save()
         print('Stage:',row['name'],flush=True)
         if index==1:
-            print('When Minecraft opens: create ONE new Creative Superflat world. Any name. Then leave the game focused; it will close automatically.',flush=True)
+            if ordinary_gate: print('Automatic fresh Creative Superflat seed. No operator input required.',flush=True)
+            else: print('Historical manual seed: create ONE new Creative Superflat world. Any name. Then leave the game focused; it will close automatically.',flush=True)
         else:
             print('Automatic restart of the same verified save. No operator input needed.',flush=True)
         try:
@@ -967,7 +1049,9 @@ class Execution:
         installed=self.evidence/'candidate.jar'
         require(sha(installed)==self.receipt['jar']['sha256'],'Candidate jar mismatch')
         options=self.client_project/self.scenario.OPTIONS_FILE
-        (self.client/'options.txt').write_text(client_options(options.read_text(encoding='utf-8')),encoding='utf-8')
+        defaults=client_options(options.read_text(encoding='utf-8'))
+        if self.scenario_identity['id']=='ordinary-mobility-gate': defaults=ordinary_gate_options(defaults)
+        (self.client/'options.txt').write_text(defaults,encoding='utf-8')
         shutil.copy2(self.client/'options.txt',self.evidence/'client-options.txt')
         # No client preparation reuses a prior game directory or normal .minecraft options.
         self.log_command('observer-build',[self.client_gradle,'--no-daemon','--no-build-cache','--console=plain',
@@ -981,32 +1065,53 @@ class Execution:
                 'Selected native scenario module changed before execution')
         return self.scenario.run(self,sys.modules[__name__])
 
+    def stage_manual_project(self,project,game,jar,mode):
+        """The identical product-only launcher for ordinary B and isolated V preparation.
+        The V probe never launches it or accesses persistent Play storage."""
+        require(mode in ('main','test'),'Unknown launcher preparation scope')
+        require(self.receipt.get('build')=='PASS_COMPILE_AND_INSPECTION','Manual launcher requires inspected build')
+        require(sha(jar)==self.receipt['jar']['sha256'],'Manual product JAR mismatch')
+        directory(project); require(not any(project.iterdir()),'Manual launcher project not empty')
+        for name,digest in self.receipt['manual_inputs'].items():
+            src=ROOT/name; dest=project/src.relative_to(ROOT/MANUAL_ROOT)
+            directory(dest.parent); shutil.copy2(src,dest)
+            require(sha(dest)==digest,'Staged manual launcher input changed')
+        shutil.copy2(ROOT/'gradle.properties',project/'gradle.properties')
+        gradle=stage_wrapper(project,self.receipt['build_inputs'])
+        installed=directory(project/'product')/'simblocktower.jar'
+        shutil.copy2(jar,installed)
+        require(sha(installed)==self.receipt['jar']['sha256'],'Staged manual product JAR mismatch')
+        common=('--no-daemon','--no-build-cache','--console=plain','--project-cache-dir',
+                'dist/'+mode+'/project-cache','-Porg.gradle.java.installations.fromEnv=JAVA_HOME','--stacktrace',
+                '-PsbtPlayDirectory='+str(game))
+        return installed,gradle,common
+
+    def prepare_ordinary_launcher_gate(self,jar):
+        require(self.mode=='test' and self.scenario_identity['id']=='ordinary-mobility-gate','Wrong ordinary launcher gate scope')
+        game=directory(self.run/'play-launcher-probe/client');project=self.run/'play-launcher-probe/project'
+        installed,gradle,common=self.stage_manual_project(project,game,jar,'test')
+        self.log_command('ordinary-play-launcher-prepare-only',[gradle,*common,'prepareClientRun'],project,1800)
+        require(sha(installed)==sha(jar)==self.receipt['jar']['sha256'],'Launcher probe JAR changed')
+        saves=game/'saves';control=game/'sbt-activation-control'
+        require(not redirect(saves) and (not saves.exists() or saves.is_dir() and not any(saves.iterdir())) and not control.exists() and not redirect(control),'Preparation unexpectedly created gameplay/test state')
+        self.receipt['ordinary_gate']['play_launcher_preparation']='PASS_SCOPED_CONFIG_PREPARE_ONLY'
+        self.save()
+
     def manual(self):
         require(self.receipt.get('build')=='PASS_COMPILE_AND_INSPECTION','Manual run requires inspected build')
         require(sha(self.product_jar)==self.receipt['jar']['sha256'],'Manual product JAR mismatch')
-        self.client=directory(self.run/'client')
-        require(not list(self.client.iterdir()),'Manual client directory not empty')
-        self.client_project=directory(self.run/'client-project')
-        for name,digest in self.receipt['manual_inputs'].items():
-            src=ROOT/name; dest=self.client_project/src.relative_to(ROOT/MANUAL_ROOT)
-            directory(dest.parent); shutil.copy2(src,dest)
-            require(sha(dest)==digest,'Staged manual launcher input changed')
-        shutil.copy2(ROOT/'gradle.properties',self.client_project/'gradle.properties')
-        self.client_gradle=stage_wrapper(self.client_project,self.receipt['build_inputs'])
-        # Same JAR mechanism as the passed lifecycle smoke, but with no local mod sources.
-        installed=directory(self.client_project/'product')/'simblocktower.jar'
-        shutil.copy2(self.product_jar,installed)
-        require(sha(installed)==self.receipt['jar']['sha256'],'Staged manual product JAR mismatch')
+        self.client=ordinary_play_client()
+        self.receipt['manual_save_directory']=str(self.client)
+        self.client_project=self.run/'client-project'
+        installed,self.client_gradle,common=self.stage_manual_project(self.client_project,self.client,self.product_jar,'main')
         self.receipt['manual_jar']={'path':str(installed.relative_to(ROOT)), 'sha256':sha(installed)}
         options=self.client_project/'CLIENT-OPTIONS.defaults.txt'
-        (self.client/'options.txt').write_text(client_options(options.read_text(encoding='utf-8')),encoding='utf-8')
-        shutil.copy2(self.client/'options.txt',self.evidence/'client-options.txt')
-        common=('--no-daemon','--no-build-cache','--console=plain','--project-cache-dir',
-                'dist/main/project-cache','-Porg.gradle.java.installations.fromEnv=JAVA_HOME','--stacktrace')
-        self.log_command('manual-client-prepare',[self.client_gradle,*common,'prepareClientRun'],
-                         self.client_project,1800)
+        if not (self.client/'options.txt').exists():
+            with (self.client/'options.txt').open('x',encoding='utf-8') as f: f.write(client_options(options.read_text(encoding='utf-8')))
+        self.log_command('manual-client-prepare',[self.client_gradle,*common,'prepareClientRun'],self.client_project,1800)
+        previous_crashes=prepare_play_logs(self.client,self.run_id)
         self.receipt['client']='MANUAL_STARTED'; self.save()
-        print('Manual production client: play freely and close Minecraft normally when done. No automatic exit or restart.',flush=True)
+        print('Manual production client: play freely and close Minecraft normally when done. No automatic exit or restart. Save storage: '+str(self.client),flush=True)
         path=self.evidence/'manual-client-console.log'
         command=list(map(str,[self.client_gradle,*common,'runClient']))
         row={'name':'manual-client','command':command,'cwd':str(self.client_project),'exit':None,'state':'RUNNING'}
@@ -1024,6 +1129,13 @@ class Execution:
                     raise
             require(sha(installed)==self.receipt['jar']['sha256'] and
                     sha(self.product_jar)==self.receipt['jar']['sha256'],'Manual candidate changed during play')
+            require(not new_play_crashes(self.client,previous_crashes),'New crash report during ordinary Play')
+            log=self.client/'logs/latest.log'
+            require(safe_local_file(log,self.client),'Ordinary Play loader log missing or unsafe after exit')
+            # Initial loader provenance was already observed by watch_manual. Do not
+            # require startup lines to survive ordinary log rotation in a long play session.
+            with log.open(encoding='utf-8',errors='replace') as lines:
+                require(not any(re.search(r'SBT_ACTIVATION (?:bind_failed|post_failed|stop_failed)',line) for line in lines),'Ordinary runtime explicitly reported failure')
             self.receipt['client']='MANUAL_CLOSED_NORMALLY'
             self.receipt['native']='MANUAL_OBSERVATION_ONLY'
         except BaseException as exc:
@@ -1031,14 +1143,13 @@ class Execution:
             self.receipt['client']='FAILED_OR_INCOMPLETE'
             raise
         finally:
-            # Logs only; manual worlds may be arbitrary and are not exported automatically.
-            for name in ('latest.log','debug.log'):
-                src=self.client/'logs'/name
-                if safe_local_file(src,self.client): shutil.copy2(src,self.evidence/('manual-'+name))
-            crashes=self.client/'crash-reports'
-            if crashes.is_dir() and not redirect(crashes):
-                for src in crashes.glob('*.txt'):
-                    if safe_local_file(src,self.client): shutil.copy2(src,self.evidence/('manual-crash-'+src.name))
+            # Successful Play has only ordinary local logs/save. Failure collection is explicit.
+            if self.receipt.get('client')!='MANUAL_CLOSED_NORMALLY':
+                for name in ('latest.log','debug.log'):
+                    src=self.client/'logs'/name
+                    if safe_local_file(src,self.client): shutil.copy2(src,self.evidence/('manual-'+name))
+                for name in new_play_crashes(self.client,previous_crashes):
+                    shutil.copy2(self.client/'crash-reports'/name,self.evidence/('manual-crash-'+name))
             self.save()
 
     def export(self):
@@ -1172,6 +1283,8 @@ def execute_fresh(mode,preflight_only=False,scenario_id=None,candidate_id=None):
         e.candidate_id=candidate_id
         if selected:
             e.scenario,e.scenario_identity=selected
+            if e.scenario_identity['id']=='ordinary-mobility-gate':
+                e.receipt['ordinary_gate']=e.scenario.initial_gate_receipt()
             print('Selected native scenario:',e.scenario_identity['id'],flush=True)
         print(f'Run {e.run_id}: {mode}; disposable output {e.run}',flush=True)
         try:
@@ -1195,7 +1308,11 @@ def execute_fresh(mode,preflight_only=False,scenario_id=None,candidate_id=None):
             if e.receipt['client']=='STARTED': e.receipt['client']='FAILED_OR_INCOMPLETE'
             print(e.receipt['error'],flush=True)
         finally:
-            try: e.export()
+            try:
+                if mode=='manual' and e.receipt.get('state')=='MANUAL_CLIENT_CLOSED_FOUNDATION_NOT_RUN':
+                    e.save()
+                    print('Ordinary Play closed normally; save retained, no evidence archive.',flush=True)
+                else: e.export()
             except BaseException as exc:
                 status=1
                 print(f'New evidence ZIP export failed: {type(exc).__name__}: {exc}',flush=True)

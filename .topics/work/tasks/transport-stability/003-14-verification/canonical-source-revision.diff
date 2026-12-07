@@ -1,0 +1,335 @@
+--- /dev/null
++++ b/src/main/java/com/simblocktower/foundation/InitialMobilityCommissioning.java
+@@ -0,0 +1,104 @@
++package com.simblocktower.foundation;
++
++import com.simblocktower.foundation.business.*;
++import com.simblocktower.foundation.construction.BuildPlanRegistry.*;
++import com.simblocktower.foundation.journal.Transition;
++import com.simblocktower.foundation.lift.LiftTypes.*;
++import com.simblocktower.foundation.world.WorldCellsPort;
++import java.util.*;
++
++/** Actual first commissioning command sequence. No durable cursor or new owner:
++ * repeat exact commands from the existing paid/route/commission/Fleet facts. No writes
++ * to Minecraft, purchase, recruitment, Start, synthetic authority or implicit migration. */
++public final class InitialMobilityCommissioning {
++    public enum State { PROGRESS, WAIT, COMPLETE, REFUSED }
++    public record Step(State state,String reason){}
++    private final SimulationRoot root;private final InitialMobilityPlan plan;
++    public InitialMobilityCommissioning(SimulationRoot root,InitialMobilityPlan plan){this.root=Objects.requireNonNull(root);this.plan=Objects.requireNonNull(plan);}
++    private static Transition<Step> done(State s,String why){return Transition.done(new Step(s,why));}
++    private static Transition<Step> advance(Transition<?> t,String why){return new Transition<>(t.events(),new Step(t.events().isEmpty()?State.WAIT:State.PROGRESS,why),t.afterInstall());}
++    public boolean administrator(UUID actor){var tower=plan.shaft().service().tower();return root.towers.state().started()&&root.towers.activeCount()==1&&root.towers.administrator(tower).filter(actor::equals).isPresent()&&root.towers.membership(actor).filter(m->m.tower().equals(tower)).isPresent();}
++    /** Exact already-paid and finished scope; no raw plan registration here. */
++    public boolean paidSection(Section section){
++        if(root.builds.section(section.id()).filter(section::equals).isEmpty())return false;
++        var order=root.crewOrders.view(section.id()).orElse(null);
++        return order!=null&&order.closed()&&order.members().isEmpty()&&!order.order().bootstrap()&&root.buildPayments.consumedPayment(section.id(),section.tower()).filter(order.order().payment()::equals).isPresent();
++    }
++    private boolean paidAndOwned(Section section){return paidSection(section)&&root.builds.verifiedOwnershipCurrent(section.id());}
++    private boolean registeredExact(){
++        var p=plan.shaft();var c=root.lifts.soleCar().orElse(null);
++        return c!=null&&c.id().equals(p.car())&&c.service().equals(p.service().id())&&root.lifts.service(p.service().id()).filter(p.service()::equals).isPresent()&&root.lifts.layout(p.service().id()).filter(p.layout()::equals).isPresent()&&transferredExact();
++    }
++    private boolean transferredExact(){var cells=root.builds.shaftTransferCells();return cells.keySet().equals(com.simblocktower.foundation.lift.InitialShaftGeometry.exclusive(plan.shaft().service(),plan.shaft().layout()))&&cells.values().stream().allMatch(plan.shaft().service().id()::equals);}
++    public Transition<Step> planStep(UUID actor,WorldCellsPort world,InitialShaftCommissioning.Clearance clearance){
++        if(!administrator(actor)||root.hasRuntimeDriver())return done(State.REFUSED,"CURRENT_ADMIN_BEFORE_DRIVER_REQUIRED");
++        if(root.reception.layout(plan.shaft().service().tower()).isEmpty())return done(State.WAIT,"RECEPTION_REQUIRED");
++        boolean registered=root.lifts.serviceCount()!=0;
++        if(registered&&!registeredExact())return done(State.REFUSED,"DIFFERENT_EXISTING_SERVICE");
++        if(!identityCompatible())return done(State.REFUSED,"EXISTING_DECLARATION_CHANGED");
++        if(!plan.sections().stream().allMatch(this::paidSection))return done(State.WAIT,"EXACT_PAID_CLOSED_SECTIONS_REQUIRED");
++        if(!registered&&!plan.shaftSections().stream().allMatch(this::paidAndOwned))return done(State.WAIT,"VERIFIED_SHAFT_CONSTRUCTION_REQUIRED");
++        for(var room:plan.rooms()){
++            var next=roomStep(room,world);if(next!=null)return next;
++        }
++        if(!registered)return shaftStep(world,clearance);
++        return finishStations(world);
++    }
++    /** Reject known identity conflicts before doing any additional journal work. */
++    private boolean identityCompatible(){
++        for(var room:plan.rooms()){
++            if(root.routes.node(room.station().id()).filter(n->!n.equals(room.station())).isPresent()||root.routes.node(room.corridor().id()).filter(n->!n.equals(room.corridor())).isPresent())return false;
++            if(root.commissioning.view(room.section().id()).filter(v->!v.intent().equals(room.intent())).isPresent()||!edgeCompatible(room.entry())||!edgeCompatible(room.onward()))return false;
++        }
++        return plan.lifts().stream().allMatch(this::edgeCompatible);
++    }
++    private boolean edgeCompatible(com.simblocktower.foundation.navigation.RouteNetwork.Edge e){return root.routes.edge(e.id()).filter(old->!old.equals(e)).isEmpty();}
++    private Transition<Step> finishStations(WorldCellsPort world){
++        var access=plan.access(root,world);var existing=root.lifts.stationAccess(access.service());
++        if(existing.isPresent()&&!existing.get().equals(access))return done(State.REFUSED,"DIFFERENT_EXISTING_STATION_ACCESS");
++        // Install routes while still lane-only. The station profile is the last commit
++        // that makes ordinary scope selection possible, even across a crash/restart.
++        if(existing.isEmpty()&&root.stationAccessCommissioning.currentProposal(access,world).isEmpty())return done(State.WAIT,"CURRENT_STATION_PROPOSAL_REQUIRED");
++        for(var edge:plan.lifts()){
++            var old=root.routes.edge(edge.id());if(old.isEmpty()){
++                if(existing.isPresent())return done(State.REFUSED,"EXISTING_PROFILE_WITH_MISSING_LIFT_ROUTE");
++                return advance(root.routes.planEdge(edge),"LIFT_ROUTE_REGISTERED");
++            }
++            if(!old.get().equals(edge))return done(State.REFUSED,"LIFT_ROUTE_CHANGED");
++        }
++        if(existing.isEmpty())return accessStep(access,world);
++        if(root.stationAccessCommissioning.currentPlan(access.service(),world).isEmpty())return done(State.WAIT,"CURRENT_STATIONS_REQUIRED");
++        return done(State.COMPLETE,"COMMISSIONED_NOT_MOVEMENT_PROOF");
++    }
++    private Transition<Step> shaftStep(WorldCellsPort world,InitialShaftCommissioning.Clearance clearance){
++        var c=new InitialShaftCommissioning(root);var inspected=c.inspectConstructionHandover(plan.shaft(),world,clearance);
++        if(inspected.status()!=InitialShaftCommissioning.Status.READY)return done(State.WAIT,"SHAFT_"+inspected.status());
++        return advance(c.planRegisterConstruction(plan.shaft(),world,clearance),"SHAFT_REGISTERED");
++    }
++    private Transition<Step> accessStep(com.simblocktower.foundation.lift.StationAccessProfile access,WorldCellsPort world){
++        if(root.stationAccessCommissioning.currentProposal(access,world).isEmpty())return done(State.WAIT,"CURRENT_STATION_PROPOSAL_REQUIRED");
++        return advance(root.stationAccessCommissioning.planRegister(access,world),"STATIONS_REGISTERED");
++    }
++    private boolean currentRoomConstruction(InitialMobilityPlan.Room room,WorldCellsPort world){
++        var profile=new RoomVolumeReadback(room.profile(),root.builds,root.routes,root.world,world);
++        return paidAndOwned(room.section())&&paidAndOwned(room.floor())&&world.roomExposureAllowed(profile.expected().keySet())&&root.builds.physicallyCurrent(room.section().id(),world)&&root.builds.physicallyCurrent(room.floor().id(),world);
++    }
++    private Transition<Step> roomStep(InitialMobilityPlan.Room room,WorldCellsPort world){
++        if(!currentRoomConstruction(room,world))return done(State.WAIT,"CURRENT_TRANSIT_CONSTRUCTION_REQUIRED");
++        for(var node:List.of(room.station(),room.corridor())){
++            var old=root.routes.node(node.id());if(old.isEmpty())return advance(root.routes.planNode(node),"STATION_NODE_REGISTERED");
++            if(!old.get().equals(node))return done(State.REFUSED,"STATION_NODE_CHANGED");
++        }
++        for(var edge:List.of(room.entry(),room.onward())){
++            var old=root.routes.edge(edge.id());if(old.isEmpty())return advance(root.routes.planEdge(edge),"WALK_ROUTE_REGISTERED");
++            if(!old.get().equals(edge))return done(State.REFUSED,"WALK_ROUTE_CHANGED");
++        }
++        var v=root.commissioning.view(room.section().id());
++        if(v.isEmpty())return advance(root.commissioning.planDeclare(room.intent()),"TRANSIT_DECLARED");
++        if(!v.get().intent().equals(room.intent()))return done(State.REFUSED,"TRANSIT_INTENT_CHANGED");
++        var read=new RoomVolumeReadback(room.profile(),root.builds,root.routes,root.world,world);
++        if(v.get().phase()==RoomCommissioning.Phase.WAITING)return advance(root.roomInputs.planCommissionTransit(read,world),"TRANSIT_COMMISSIONED");
++        if(v.get().phase()!=RoomCommissioning.Phase.COMMISSIONED||root.roomInputs.profileState(room.section().id()).filter(p->p.active()&&p.generation()==1&&p.identity().equals(read.profileIdentity())).isEmpty())return done(State.REFUSED,"TRANSIT_PROFILE_CHANGED");
++        return null;
++    }
++}
+--- /dev/null
++++ b/src/main/java/com/simblocktower/foundation/InitialMobilityPlan.java
+@@ -0,0 +1,72 @@
++package com.simblocktower.foundation;
++
++import com.simblocktower.foundation.business.*;
++import com.simblocktower.foundation.construction.BuildPlanRegistry.*;
++import com.simblocktower.foundation.core.Ids.*;
++import com.simblocktower.foundation.lift.*;
++import com.simblocktower.foundation.lift.InitialShaftGeometry.Proposal;
++import com.simblocktower.foundation.lift.LiftTypes.*;
++import com.simblocktower.foundation.lift.ShaftSpaceIndex.*;
++import com.simblocktower.foundation.navigation.RouteNetwork.*;
++import com.simblocktower.foundation.world.WorldCellsPort;
++import java.nio.charset.StandardCharsets;
++import java.util.*;
++
++/** First supported three-stop declarative commissioning geometry. No registration,
++ * purchase, construction, world read, Start or positive physical proof here. */
++public record InitialMobilityPlan(Proposal shaft,List<Section> shaftSections,List<Room> rooms,List<Edge> lifts){
++    public InitialMobilityPlan{shaftSections=List.copyOf(shaftSections);rooms=List.copyOf(rooms);lifts=List.copyOf(lifts);}
++    public record Room(Section section,Section floor,UUID room,Node station,Node corridor,Edge entry,Edge onward,List<CellKey> path,Set<CellKey> walk,List<CellKey> queue,List<CellKey> egress,Set<CellKey> through){
++        public Room{path=List.copyOf(path);walk=Set.copyOf(walk);queue=List.copyOf(queue);egress=List.copyOf(egress);through=Set.copyOf(through);}
++        public RoomCommissioning.Intent intent(){return RoomCommissioning.Intent.transit(section.id(),section.tower(),room,List.of(station.id(),corridor.id()));}
++        public RoomVolumeReadback.Profile profile(){return new RoomVolumeReadback.Profile("initial-mobility-transit-v1",section,floor.specs().stream().collect(java.util.stream.Collectors.toUnmodifiableMap(Spec::cell,Spec::target)),List.of(station,corridor),List.of(entry,onward),Map.of(entry.id(),path,onward.id(),path.reversed()));}
++        public StationAccessProfile.Stop stop(SimulationRoot root,WorldCellsPort world){
++            var read=new RoomVolumeReadback(profile(),root.builds,root.routes,root.world,world);
++            return new StationAccessProfile.Stop(station.id(),queue,egress,through,walk,new Leg(entry.id(),1),new Leg(onward.id(),1),new StationAccessProfile.RoomBinding(section.id(),room,read.profileIdentity(),1));
++        }
++    }
++    private static UUID id(UUID service,String role){return UUID.nameUUIDFromBytes(("initial-mobility-v1:"+service+":"+role).getBytes(StandardCharsets.UTF_8));}
++    /** Command grammar is intentionally exact, not a balance default. Heights are standing feet. */
++    public static InitialMobilityPlan parse(TowerId tower,String text){
++        if(text==null||text.length()>256)throw new IllegalArgumentException("commission arguments bound");
++        var a=text.strip().split(" +",-1);if(a.length!=10)throw new IllegalArgumentException("service-uuid x z axis y0 y1 y2 capacity ticks-per-block boarding-window");
++        return derive(tower,UUID.fromString(a[0]),Integer.parseInt(a[1]),Integer.parseInt(a[2]),Axis.valueOf(a[3]),List.of(Integer.parseInt(a[4]),Integer.parseInt(a[5]),Integer.parseInt(a[6])),Integer.parseInt(a[7]),Long.parseLong(a[8]),Long.parseLong(a[9]));
++    }
++    public static InitialMobilityPlan derive(TowerId tower,UUID service,int x,int z,Axis axis,List<Integer> heights,int capacity,long ticks,long window){
++        validateBounds(heights,capacity,ticks,window);
++        var layout=new Layout("minecraft:overworld",x,z,axis,4,5,VerticalReference.STANDING_FEET);
++        var stations=new ArrayList<Station>();var rooms=new ArrayList<Room>();
++        for(int i=0;i<3;i++){var r=room(tower,service,layout,heights.get(i),i);rooms.add(r);stations.add(new Station(r.station().id(),heights.get(i)));}
++        var s=new Service(service,tower,Profile.STANDARD,capacity,ticks,window,stations);var proposal=new Proposal(s,layout,id(service,"car"),stations.getFirst().node(),new CabinGeometry.Palette("iron","iron","glass"));
++        var shaft=InitialShaftConstructionPlan.derive(proposal);var edges=new ArrayList<Edge>();
++        for(int i=0;i<3;i++)for(int j=0;j<3;j++)if(i!=j)edges.add(new Edge(id(service,"lift:"+i+":"+j),stations.get(i).node(),stations.get(j).node(),Mode.LIFT,Math.multiplyExact(Math.abs((long)heights.get(i)-heights.get(j)),ticks),1,true));
++        var all=new HashSet<>(shaft.geometry().cells());for(var r:rooms)for(var section:List.of(r.floor(),r.section()))for(var spec:section.specs())if(!all.add(spec.cell()))throw new IllegalArgumentException("overlapping commissioning cells");
++        return new InitialMobilityPlan(proposal,shaft.sections(),rooms,edges);
++    }
++    private static void validateBounds(List<Integer> heights,int capacity,long ticks,long window){
++        if(heights.size()!=3||capacity<1||capacity>21||ticks<1||ticks>100||window<1||window>12000)throw new IllegalArgumentException("bounded three-stop service");
++        if((long)heights.get(1)-heights.get(0)<5||(long)heights.get(2)-heights.get(1)<5||(long)heights.get(2)-heights.get(0)>60)throw new IllegalArgumentException("bounded separated floors");
++    }
++    private static Room room(TowerId tower,UUID service,Layout l,int y,int i){
++        var specs=new ArrayList<Spec>();var floorSpecs=new ArrayList<Spec>();var walk=new HashSet<CellKey>();var queue=new ArrayList<CellKey>();var egress=new ArrayList<CellKey>();var through=new HashSet<CellKey>();
++        for(int dy=-1;dy<=1;dy++)for(int x=0;x<7;x++)for(int z=13;z<=18;z++)(dy==-1?floorSpecs:specs).add(new Spec(cell(l,x,Math.addExact(y,dy),z),dy==-1?"stone":"air",List.of()));
++        for(int x=0;x<7;x++)for(int z=13;z<=18;z++){var c=cell(l,x,y,z);walk.add(c);if(z>=16)egress.add(c);if(x>=1&&x<=2&&z<=15)through.add(c);if(x>=4&&z==13)queue.add(c);}
++        var section=new Section(id(service,"section:"+i),tower,Kind.TRANSIT,Policy.STRICT,specs);
++        var floor=new Section(id(service,"floor:"+i),tower,Kind.TRANSIT,Policy.STRICT,floorSpecs);
++        var station=new Node(id(service,"station:"+i),tower,cell(l,3,y,13),NodeKind.INTERIOR);var corridor=new Node(id(service,"corridor:"+i),tower,cell(l,3,y,15),NodeKind.INTERIOR);
++        var entry=new Edge(id(service,"entry:"+i),corridor.id(),station.id(),Mode.WALK,2,1,true);var onward=new Edge(id(service,"onward:"+i),station.id(),corridor.id(),Mode.WALK,2,1,true);
++        return new Room(section,floor,id(service,"room:"+i),station,corridor,entry,onward,List.of(corridor.anchor(),cell(l,3,y,14),station.anchor()),walk,queue,egress,through);
++    }
++    private static CellKey cell(Layout l,int across,int y,int depth){
++        int a=Math.addExact(l.x(),across),b=Math.addExact(l.z(),across);
++        return switch(l.axis()){
++            case Z_POS->new CellKey(l.dimension(),a,y,Math.addExact(l.z(),depth));
++            case Z_NEG->new CellKey(l.dimension(),a,y,Math.subtractExact(l.z(),depth));
++            case X_POS->new CellKey(l.dimension(),Math.addExact(l.x(),depth),y,b);
++            case X_NEG->new CellKey(l.dimension(),Math.subtractExact(l.x(),depth),y,b);
++        };
++    }
++    public List<Section> sections(){var all=new ArrayList<>(shaftSections);rooms.forEach(r->{all.add(r.floor());all.add(r.section());});return List.copyOf(all);}
++    public Set<CellKey> cells(){var all=new HashSet<CellKey>();sections().forEach(s->s.specs().forEach(t->all.add(t.cell())));return Set.copyOf(all);}
++    public StationAccessProfile access(SimulationRoot root,WorldCellsPort world){return new StationAccessProfile(shaft.service().id(),shaft.palette(),rooms.stream().map(r->r.stop(root,world)).toList());}
++}
+--- a/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java
++++ b/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java
+@@ -198,6 +198,7 @@
+     }
+     /** Bounded first ordinary composition: exactly one existing service and one car.
+      * Not a physical or reconciliation receipt. */
++    public int serviceCount(){journal.requireHealthy();return services.size();}
+     public Optional<Car> soleCar(){
+         journal.requireHealthy();return services.size()==1&&cars.size()==1?Optional.of(cars.values().iterator().next()):Optional.empty();
+     }
+--- a/src/main/java/com/simblocktower/neoforge/NativeInitialShaftRegistration.java
++++ b/src/main/java/com/simblocktower/neoforge/NativeInitialShaftRegistration.java
+@@ -38,7 +38,10 @@
+         submitted.ifPresent(t->ticket=t);return submitted;
+     }
+     private boolean clear(Plan current){
+-        if(closed||!plan.equals(current)||!watch.allMayReadEntityCells()||!runtime.port.noBlockEntities(current.cells()))return false;
++        return !closed&&plan.equals(current)&&watch.allMayReadEntityCells()&&clearLoaded(runtime,current);
++    }
++    static boolean clearLoaded(ServerFoundationRuntime runtime,Plan current){
++        if(!runtime.port.noBlockEntities(current.cells()))return false;
+         var b=current.volume();
+         // Include the complete observed door cells and a small body-contact margin.
+         double minX=b.minX(),minZ=b.minZ(),maxX=b.maxX(),maxZ=b.maxZ();
+--- /dev/null
++++ b/src/main/java/com/simblocktower/neoforge/OrdinaryInitialCommissioning.java
+@@ -0,0 +1,56 @@
++package com.simblocktower.neoforge;
++
++import com.simblocktower.foundation.InitialMobilityPlan;
++import com.simblocktower.foundation.InitialMobilityCommissioning;
++import com.simblocktower.foundation.journal.AsyncCommandLane;
++import com.simblocktower.foundation.journal.Transition;
++import net.minecraft.network.chat.Component;
++import net.minecraft.server.level.ServerPlayer;
++import java.util.UUID;
++
++/** Explicit online tower-administrator commissioning, not a Test overlay or builder.
++ * One disposable no-load scope and the existing lane; no autonomous Start, payment,
++ * body creation, terrain mutation, driver, or command permission bypass. */
++final class OrdinaryInitialCommissioning implements AutoCloseable {
++    private final ServerFoundationRuntime runtime;private final InitialMobilityCommissioning commissioning;
++    private final java.util.Set<com.simblocktower.foundation.core.Ids.CellKey> planCells;
++    private final UUID actor;private final NeoForgeCellPort.WatchLease watch;private final long started;
++    private AsyncCommandLane.Ticket<InitialMobilityCommissioning.Step> ticket;
++    private long next;private boolean closed,finished;
++    OrdinaryInitialCommissioning(ServerFoundationRuntime runtime,ServerPlayer player,InitialMobilityPlan plan){
++        this.runtime=runtime;actor=player.getUUID();commissioning=new InitialMobilityCommissioning(runtime.root,plan);
++        if(!authorized(player))throw new IllegalArgumentException("current tower administrator in overworld required");
++        planCells=plan.cells();watch=runtime.port.retainAll(planCells);started=runtime.posts();next=Math.addExact(started,1);
++    }
++    private ServerPlayer player(){return runtime.onlinePlayers().stream().filter(p->p.getUUID().equals(actor)).findFirst().orElse(null);}
++    private boolean authorized(ServerPlayer p){return p!=null&&p.level()==runtime.level()&&p.isAlive()&&commissioning.administrator(actor);}
++    private void report(String text){var p=player();if(p!=null)p.sendSystemMessage(Component.literal(text));}
++    /** After actual port Post. Stop if authority revoked or a required condition is absent;
++     * the user may resume by reissuing the exact command, not rewriting the journal. */
++    void advance(){
++        if(closed||finished||!runtime.root.healthy())return;
++        if(ticket!=null){
++            switch(ticket.state()){
++                case QUEUED,PERSISTING->{return;}
++                case REJECTED,UNKNOWN->{finish("Commissioning stopped: "+ticket.reason());return;}
++                case SUCCEEDED->{var step=ticket.value();ticket=null;if(step.state()!=InitialMobilityCommissioning.State.PROGRESS){finish("Commissioning: "+step.reason());return;}}
++            }
++        }
++        if(!runtime.lane.idle()||runtime.posts()<next)return;
++        if(!authorized(player())){finish("Commissioning stopped: administrator unavailable");return;}
++        if(!watch.allMayReadEntityCells()){
++            if(runtime.posts()-started>=600)finish("Commissioning paused: required chunks unavailable");
++            return;
++        }
++        ticket=runtime.lane.submit(()->{
++            if(closed||!authorized(player())||!watch.allMayReadEntityCells())return Transition.done(new InitialMobilityCommissioning.Step(InitialMobilityCommissioning.State.REFUSED,"AUTHORITY_OR_CHUNKS_CHANGED"));
++            if(!runtime.port.noBlockEntities(planCells))return Transition.done(new InitialMobilityCommissioning.Step(InitialMobilityCommissioning.State.WAIT,"BLOCK_ENTITY_OR_SCOPE_UNAVAILABLE"));
++            return commissioning.planStep(actor,runtime.port,p->watch.allMayReadEntityCells()&&NativeInitialShaftRegistration.clearLoaded(runtime,p));
++        }).orElse(null);
++        if(ticket==null)finish("Commissioning paused: command lane unavailable");
++        next=Math.addExact(runtime.posts(),1);
++    }
++    private void finish(String reason){finished=true;report(reason);close();}
++    boolean finished(){return finished||closed;}
++    @Override public void close(){if(!closed){closed=true;watch.close();}}
++}
+--- a/src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java
++++ b/src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java
+@@ -26,6 +26,7 @@
+     private long posts,maxPumpNanos;
+     private StationAccessAttachment stationAttachment;
+     private OrdinaryMobilityRuntime ordinary;
++    private OrdinaryInitialCommissioning initialCommissioning;
+     private NativeInitialShaftRegistration shaftRegistration;
+     private RoomInputProducer roomProducer;private NativeStationPresence stationPresence;private NativeOfficeKeyCustody officeKeys;private NativeScaffoldAccess scaffoldAccess;private NativePlayerCarrier playerCarrier;
+     private java.util.List<RoomInputProducer.Restore> initialRoomRestore=java.util.List.of();
+@@ -51,6 +52,17 @@
+         root=startup==null?new SimulationRoot(store):new SimulationRoot(store,java.util.random.RandomGenerator.getDefault(),null,startup.identity());
+         worldMarker=startup==null?null:startup.marker();try{if(startup!=null)startup.publish(server.overworld());}catch(RuntimeException ex){try{root.close();}catch(IOException close){ex.addSuppressed(close);}throw ex;}
+         lane=root.enableRuntime(128);port=new NeoForgeCellPort(server.overworld(),root.chunks,i->(ordinary==null?permission.test(i):ordinary.permits(i))&&permitsOperationalProjection(i));
++    }
++    /** Actual command source supplies the player, never a UUID or role from client text. */
++    public boolean startCommissioning(net.minecraft.server.level.ServerPlayer player,String declaration){
++        checkOwner();if(ordinary==null||initialCommissioning!=null||root.hasRuntimeDriver()||stationAttachment!=null||stationPresence!=null||shaftRegistration!=null||!lane.idle())return false;
++        var member=root.towers.membership(player.getUUID()).orElseThrow(()->new IllegalArgumentException("tower membership required"));
++        var plan=com.simblocktower.foundation.InitialMobilityPlan.parse(member.tower(),declaration);
++        initialCommissioning=new OrdinaryInitialCommissioning(this,player,plan);return true;
++    }
++    private void advanceOrdinary(){
++        if(initialCommissioning!=null){initialCommissioning.advance();if(initialCommissioning.finished()){initialCommissioning.close();initialCommissioning=null;}return;}
++        if(ordinary!=null)ordinary.advance();
+     }
+     boolean mobilityCurrent(){checkOwner();return ordinary==null||ordinary.current();}
+     boolean stationEffectsCurrent(){checkOwner();return ordinary==null||ordinary.stationsCurrent();}
+@@ -194,7 +206,7 @@
+      * This seam does not register profiles, grant offscreen authority or scan the world. */
+     public void postObservedAtClock(ClockObservation observation){checkOwner();if(dayTime==null)throw new IllegalStateException("clock observation requires configured driver");postWithObservation(observation);}
+     private void postWithObservation(ClockObservation observation){
+-        checkOwner();long t=System.nanoTime();port.post();if(stationAttachment!=null)stationAttachment.post(posts+1);if(ordinary!=null)ordinary.advance();var clock=dayTime;long raw=clock==null?0:clock.getAsLong();
++        checkOwner();long t=System.nanoTime();port.post();if(stationAttachment!=null)stationAttachment.post(posts+1);advanceOrdinary();var clock=dayTime;long raw=clock==null?0:clock.getAsLong();
+         if(ordinary!=null&&clock!=null)ordinary.current();
+         if(roomProducer!=null&&clock!=null&&(ordinary==null||!ordinary.revoked())){roomProducer.reconcileCommittedProfiles();roomProducer.post(raw);}
+         Objects.requireNonNull(observation).sample(posts,raw);
+@@ -211,7 +223,7 @@
+      * without a world step. Publish native marker only after the final seal ACK. Vanilla's actual
+      * subsequent native save is independent; a match at next startup is not chunk proof. */
+     public void stop()throws IOException{
+-        checkOwner();if(ordinary!=null)ordinary.close();closeInitialShaft();closeStationPreparation();if(playerCarrier!=null)playerCarrier.close();if(officeKeys!=null)officeKeys.close();if(stationPresence!=null)stationPresence.close();if(scaffoldAccess!=null)scaffoldAccess.close();lane.cancelQueuedForShutdown();long deadline=System.nanoTime()+10_000_000_000L;drain(deadline);
++        checkOwner();if(initialCommissioning!=null){initialCommissioning.close();initialCommissioning=null;}if(ordinary!=null)ordinary.close();closeInitialShaft();closeStationPreparation();if(playerCarrier!=null)playerCarrier.close();if(officeKeys!=null)officeKeys.close();if(stationPresence!=null)stationPresence.close();if(scaffoldAccess!=null)scaffoldAccess.close();lane.cancelQueuedForShutdown();long deadline=System.nanoTime()+10_000_000_000L;drain(deadline);
+         try{
+             var evidence=worldMarker!=null&&roomProducer!=null&&root.healthy()?roomProducer.collectSealEvidence(Math.min(deadline-2_000_000_000L,System.nanoTime()+5_000_000_000L)):java.util.Map.<String,String>of();
+             if(roomProducer!=null&&root.healthy())roomProducer.close();
+--- a/src/main/java/com/simblocktower/neoforge/SimBlockTower.java
++++ b/src/main/java/com/simblocktower/neoforge/SimBlockTower.java
+@@ -27,6 +27,21 @@
+         carrierWire=PlayerCarrierNetwork.register(bus,()->{var runtime=active;return runtime==null?null:runtime.playerCarrier();});
+         NeoForge.EVENT_BUS.register(this);
+         LOG.info("SBT_ACTIVATION mod_loaded");
++    }
++
++    /** First bounded commissioning input; intentionally not a Core/Start/payment bypass. */
++    @SubscribeEvent public void commands(net.neoforged.neoforge.event.RegisterCommandsEvent event){
++        event.getDispatcher().register(net.minecraft.commands.Commands.literal("sbt")
++            .then(net.minecraft.commands.Commands.literal("commission")
++                .then(net.minecraft.commands.Commands.argument("layout",com.mojang.brigadier.arguments.StringArgumentType.greedyString())
++                    .executes(ctx->{
++                        var player=ctx.getSource().getPlayerOrException();var runtime=active;
++                        if(runtime==null||!runtime.belongsTo(ctx.getSource().getServer()))return 0;
++                        try{
++                            if(!runtime.startCommissioning(player,com.mojang.brigadier.arguments.StringArgumentType.getString(ctx,"layout"))){player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Commissioning unavailable: runtime busy or already attached"));return 0;}
++                            player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Commissioning requested; checking exact paid construction and loaded world"));return 1;
++                        }catch(IllegalArgumentException|ArithmeticException|IllegalStateException ex){player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Commissioning refused: "+ex.getMessage()));return 0;}
++                    }))));
+     }
+ 
+     @SubscribeEvent public void start(ServerStartedEvent event) {

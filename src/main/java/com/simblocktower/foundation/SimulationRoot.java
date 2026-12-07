@@ -20,6 +20,7 @@ import com.simblocktower.foundation.lift.StationDoor;
 import java.util.LinkedHashMap;
 import com.simblocktower.foundation.lift.LiftTypes.Action;
 import com.simblocktower.foundation.core.Ids.CellKey;
+import com.simblocktower.foundation.core.Ids.OperationId;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.util.Set;
@@ -58,6 +59,7 @@ public final class SimulationRoot implements AutoCloseable {
     public final BuildPlanRegistry builds;
     public final BuildAssignments buildAssignments;
     public final BuildExecutor buildExecutor;
+    public final InitialDoorPlacement initialDoors;
     public final ScaffoldSupportRegistry scaffolds;
     public final ScaffoldLifecycle scaffoldLifecycle;
     public final RouteNetwork routes;
@@ -116,7 +118,8 @@ public final class SimulationRoot implements AutoCloseable {
         scaffolds=new ScaffoldSupportRegistry(journal,towers,floors,preparation,world,resources,cellWork,builds);
         resources.installFenceUseGuard(scaffolds::permitsFloorWrite);
         scaffoldLifecycle=new ScaffoldLifecycle(journal,scaffolds,builds);
-        buildExecutor=new BuildExecutor(journal,builds,buildAssignments,cellWork,scaffolds);
+        initialDoors=new InitialDoorPlacement(journal,builds,buildAssignments,world,this::initialDoorAuthority);
+        buildExecutor=new BuildExecutor(journal,builds,buildAssignments,cellWork,scaffolds,initialDoors);
         routes=new RouteNetwork(journal,towers,floors);
         people=new PersonRegistry(journal,routes,towers);
         trips=new TripCoordinator(journal,people,routes,calendar);
@@ -146,7 +149,7 @@ public final class SimulationRoot implements AutoCloseable {
         progression=new ProgressionBook(journal,towers);progression.installVipEvidence(hotels::positiveVip);
         worksites=new WorksiteBook(journal,builds,buildAssignments,people,trips,routes,()->calendar.state().map(com.simblocktower.foundation.calendar.CalendarTimeline.State::cursor).orElse(0L));
         crewOrders=new CrewOrders(journal,towers,builds,people,trips,worksites,buildAssignments,t->reception.layout(t).map(ReceptionBook.Layout::returns));
-        logicalBuilds=new LogicalBuildBook(journal,builds,worksites,people,trips,world,cellWork,scaffolds,resources,lifts::allowsOrdinaryWrite);
+        logicalBuilds=new LogicalBuildBook(journal,builds,worksites,people,trips,world,cellWork,scaffolds,resources,c->lifts.allowsOrdinaryWrite(c)&&builds.transferredServiceAt(c).isEmpty()&&!initialDoors.reservedLeaf(c));
         commissioning=new RoomCommissioning(journal,builds,logicalBuilds,routes,reception,offices,services,hotels,condos);
         crewOrders.installReceptionCommission((t,s)->reception.layout(t).filter(l->l.section().equals(s)).isPresent());
         buildPayments=new BuildPayments(journal,crewOrders,builds,towers);logicalBuilds.connectPayments(buildPayments);
@@ -178,8 +181,11 @@ public final class SimulationRoot implements AutoCloseable {
         connectMovementGuards();
         trips.installReplacementGuard(id->!hotels.requiresCleaningRoute(id));
         population.installRetirementEvents(this::retirementEvents);
+        var initialShaft=new InitialShaftCommissioning(this);
+        journal.registerTransactionValidator(initialShaft::validateHandoverFrame);
+        journal.registerTransactionValidator(this::validatePaidDoorFrame);
         SimulationManifest.configure(journal);
-        try{journal.open();towers.validateRestored();floors.validateRestored();land.validateRestored();preparation.validateRestored();builds.validateRestored();scaffolds.validateRestored();routes.validateRestored();people.validateRestored();trips.validateRestored();schedules.validateRestored();lifts.validateRestored();reception.validateRestored();offices.validateRestored();services.validateRestored();visits.validateRestored();hotels.validateRestored();condos.validateRestored();housingLedger.validateRestored(condos::ownsLiability);cash.validateRestored();treasuryAccess.validateRestored();repairs.validateRestored();searches.validateRestored();hazards.validateRestored();progression.validateRestored();worksites.validateRestored();crewOrders.validateRestored();logicalBuilds.validateRestored();commissioning.validateRestored();validateBootstrapDeclarations();buildPayments.validateRestored();applicantArrivals.validateRestored();serviceDemand.validateRestored();waste.validateRestored();arrivalSources.validateRestored();roomInputs.validateRestored();if(calendar.state().isPresent()&&!towers.state().started())throw new IllegalStateException("calendar without Start");if(nativeBoundary==null)saveIdentity.verifyOrBind(expectedSave);else{if(expectedSave!=null)throw new IllegalArgumentException("choose one save identity source");saveIdentity.startWorldSession(nativeBoundary);}scheduler.startBoot();}catch(IOException|RuntimeException e){try{journal.close();}catch(IOException close){e.addSuppressed(close);}throw e;}
+        try{journal.open();towers.validateRestored();floors.validateRestored();land.validateRestored();preparation.validateRestored();builds.validateRestored();scaffolds.validateRestored();routes.validateRestored();people.validateRestored();trips.validateRestored();schedules.validateRestored();lifts.validateRestored();initialShaft.validateRestoredHandover();reception.validateRestored();offices.validateRestored();services.validateRestored();visits.validateRestored();hotels.validateRestored();condos.validateRestored();housingLedger.validateRestored(condos::ownsLiability);cash.validateRestored();treasuryAccess.validateRestored();repairs.validateRestored();searches.validateRestored();hazards.validateRestored();progression.validateRestored();worksites.validateRestored();crewOrders.validateRestored();logicalBuilds.validateRestored();commissioning.validateRestored();validateBootstrapDeclarations();buildPayments.validateRestored();applicantArrivals.validateRestored();serviceDemand.validateRestored();waste.validateRestored();arrivalSources.validateRestored();roomInputs.validateRestored();if(calendar.state().isPresent()&&!towers.state().started())throw new IllegalStateException("calendar without Start");if(nativeBoundary==null)saveIdentity.verifyOrBind(expectedSave);else{if(expectedSave!=null)throw new IllegalArgumentException("choose one save identity source");saveIdentity.startWorldSession(nativeBoundary);}scheduler.startBoot();}catch(IOException|RuntimeException e){try{journal.close();}catch(IOException close){e.addSuppressed(close);}throw e;}
     }
     /** Trusted server initial reception command; never a player purchase. One durable frame, no world write. */
     public Transition<CrewOrders.View> planReceptionBootstrap(TowerRegistry.Actor host,CrewOrders.Order order,BuildPlanRegistry.Section section,String name,ReceptionBook.Layout layout){
@@ -223,17 +229,68 @@ public final class SimulationRoot implements AutoCloseable {
         reception.installCommissionGuard(commissioning::permitsReception);offices.installCommissionGuard(commissioning::permitsRegistration);services.installCommissionGuard(commissioning::permitsRegistration);hotels.installCommissionGuard(commissioning::permitsRegistration);condos.installCommissionGuard(commissioning::permitsRegistration);
     }
     private void connectConstructionGuards(CellWorkDriver cellWork){
-        lifts.installCommissionGuard(box->!world.hasActiveWithin(box::contains)&&!resources.hasFenceWithin(box::contains)&&!scaffolds.hasActiveWithin(box::contains)&&!logicalBuilds.hasActiveWithin(box::contains));
-        scaffolds.installAdmissionGuard(c->lifts.allowsOrdinaryWrite(c)&&logicalBuilds.allowsOrdinaryCell(c));
+        lifts.installCommissionGuard(box->!builds.hasTransferredWithin(box::contains)&&!world.hasActiveWithin(box::contains)&&!resources.hasFenceWithin(box::contains)&&!scaffolds.hasActiveWithin(box::contains)&&!logicalBuilds.hasActiveWithin(box::contains));
+        scaffolds.installAdmissionGuard(c->builds.transferredServiceAt(c).isEmpty()&&lifts.allowsOrdinaryWrite(c)&&logicalBuilds.allowsOrdinaryCell(c));
         crewOrders.installLogicalCompletion(logicalBuilds::workFinished);
         worksites.installWorkNeeded(logicalBuilds::needsWork);
         worksites.installSiteEligibility(logicalBuilds::prerequisitesReady);
         crewDispatch.installLogical(logicalBuilds);
-        cellWork.installGuard(w->lifts.allowsWrite(w.operation(),w.tower(),w.cell())&&logicalBuilds.allowsWrite(w.operation(),w.cell())&&worksites.permitsTaskMutation(w.operation(),w.cell()));
+        connectWorldMutationGuards(cellWork);
+    }
+    /** All single-cell paths share the transferred-scope exclusion; group operations
+     * remain checked by their existing carrier/door owner-specific receipts. */
+    private Optional<InitialDoorPlacement.Authority> initialDoorAuthority(BuildPlanRegistry.Section section,BuildAssignments.Token token,boolean crew){
+        var order=crewOrders.view(section.id()).orElse(null);
+        if(order==null){
+            if(crew||section.specs().stream().anyMatch(s->!initialDoorCellFree(section,s.cell(),null)))return Optional.empty();
+            return Optional.of(new InitialDoorPlacement.Authority(token.session(),token.generation()));
+        }
+        if(!crew||!paidDoorOrder(order,token))return Optional.empty();
+        var mandate=worksites.mandate(token.builder()).orElse(null);
+        if(mandate==null||!paidDoorMandate(mandate,token)||section.specs().stream().anyMatch(s->!initialDoorCellFree(section,s.cell(),mandate)))return Optional.empty();
+        var body=people.require(token.builder()).body();
+        if(!people.authorizes(token.builder(),body.entity(),body.generation()))return Optional.empty();
+        // Same boot, same durable workplace and body generation across fresh microstep leases.
+        // A new mandate or body cannot inherit the prior group's pre-write observation.
+        var session=UUID.nameUUIDFromBytes((token.session()+":"+mandate.serial()+":"+body.entity()+":"+body.generation()+":"+people.observationEpoch(token.builder())).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        return Optional.of(new InitialDoorPlacement.Authority(session,mandate.serial()));
+    }
+    private boolean paidDoorOrder(CrewOrders.View order,BuildAssignments.Token t){
+        return !order.closed()&&!order.order().bootstrap()&&crewOrders.permitsWork(t.builder(),t.section())&&buildPayments.consumedPayment(t.section(),t.tower()).filter(order.order().payment()::equals).isPresent();
+    }
+    private boolean paidDoorMandate(WorksiteBook.Mandate m,BuildAssignments.Token t){
+        return m.section().equals(t.section())&&m.cell().equals(t.cell())&&m.tower().equals(t.tower())&&worksites.current(m)&&worksites.progress(m).filter(WorksiteBook.WorkProgress::complete).isPresent()&&people.require(t.builder()).anchor().equals(m.anchor())&&trips.trip(t.builder()).isEmpty();
+    }
+    private boolean initialDoorCellFree(BuildPlanRegistry.Section section,CellKey c,WorksiteBook.Mandate mandate){
+        return towers.ownerAt(c).filter(section.tower()::equals).isPresent()&&builds.transferredServiceAt(c).isEmpty()&&lifts.allowsOrdinaryWrite(c)&&java.util.Objects.equals(worksites.mandateAt(c).orElse(null),mandate)&&!scaffolds.hasActive(c)&&!logicalBuilds.hasActiveWithin(c::equals)&&repairs.damage(c).isEmpty()&&!world.hasPhysicalFence(c);
+    }
+    private void validatePaidDoorFrame(List<Event> events){
+        for(var e:events){
+            if(e.kind().equals("cell.group.attempt.v1")&&e.fields().get(6).equals(InitialDoorPlacement.COMMAND)){
+                validatePaidGroup(world.groupAttemptForFrame(e));
+            }else if(e.kind().equals("cell.group.phase.v1")&&e.fields().get(1).equals("VERIFIED")){
+                world.groupForFrame(new OperationId(UUID.fromString(e.fields().getFirst()))).map(WorldMutationGateway.GroupEntry::intent).filter(g->InitialDoorPlacement.COMMAND.equals(g.command())).ifPresent(this::validatePaidGroup);
+            }else if(e.kind().equals("build.phase.v1")){
+                builds.doorConfirmationForFrame(e).ifPresent(lower->{var section=UUID.fromString(e.fields().getFirst());if(crewOrders.hasOrderForFrame(section))requirePaidDoorFrame(section,lower,0);});
+            }
+        }
+    }
+    private void validatePaidGroup(CellGroup group){
+        if(!crewOrders.hasOrderForFrame(group.subject()))return;
+        if(group.epoch()<1)throw new IllegalArgumentException("paid door epoch required");
+        requirePaidDoorFrame(group.subject(),group.cells().get(1).key(),group.epoch());
+    }
+    private void requirePaidDoorFrame(UUID section,CellKey lower,long epoch){
+        var m=worksites.paidDoorForFrame(section,lower).orElseThrow(()->new IllegalArgumentException("paid door requires earned worksite"));
+        if(crewOrders.paidMemberForFrame(m).filter(id->buildPayments.consumedPaymentForFrame(section,m.tower()).filter(id::equals).isPresent()).isEmpty()||epoch!=0&&m.serial()!=epoch)throw new IllegalArgumentException("paid door mandate identity");
+    }
+    private boolean ordinaryConstructionCell(CellKey cell){return builds.transferredServiceAt(cell).isEmpty()&&!initialDoors.reservedLeaf(cell);}
+    private void connectWorldMutationGuards(CellWorkDriver cellWork){
+        cellWork.installGuard(w->ordinaryConstructionCell(w.cell())&&lifts.allowsWrite(w.operation(),w.tower(),w.cell())&&logicalBuilds.allowsWrite(w.operation(),w.cell())&&worksites.permitsTaskMutation(w.operation(),w.cell()));
         world.installGroupGuard(g->projectionGroupCurrent(g,false));
         world.installGroupRecoveryGuard(g->projectionGroupCurrent(g,true));
-        world.installStageGuard(i->scaffolds.allowsGatewayStage(i)&&lifts.allowsWrite(i.id(),i.tower(),i.cell())&&logicalBuilds.allowsWrite(i.id(),i.cell())&&worksites.permitsTaskMutation(i.id(),i.cell()));
-        world.installAdvanceGuard(id->repairs.allowsGatewayAdvance(id)&&scaffolds.allowsGatewayAdvance(id)&&world.operation(id).map(e->lifts.allowsWrite(id,e.intent().tower(),e.intent().cell())&&logicalBuilds.allowsWrite(id,e.intent().cell())&&worksites.permitsTaskMutation(id,e.intent().cell())).orElse(true));
+        world.installStageGuard(i->ordinaryConstructionCell(i.cell())&&scaffolds.allowsGatewayStage(i)&&lifts.allowsWrite(i.id(),i.tower(),i.cell())&&logicalBuilds.allowsWrite(i.id(),i.cell())&&worksites.permitsTaskMutation(i.id(),i.cell()));
+        world.installAdvanceGuard(id->repairs.allowsGatewayAdvance(id)&&scaffolds.allowsGatewayAdvance(id)&&world.operation(id).map(e->ordinaryConstructionCell(e.intent().cell())&&lifts.allowsWrite(id,e.intent().tower(),e.intent().cell())&&logicalBuilds.allowsWrite(id,e.intent().cell())&&worksites.permitsTaskMutation(id,e.intent().cell())).orElse(true));
     }
     /** Assemble a physical projection request from the existing Fleet and cell owners.
      * Actual port is still responsible for the complete before/after body and world observations. */
@@ -251,13 +308,13 @@ public final class SimulationRoot implements AutoCloseable {
         var deltas=new ArrayList<CellGroup.Delta>();
         for(var e:plan.expected().entrySet()){
             var cell=e.getKey();var state=world.cellState(cell).orElse(null);
-            if(!carrierCellAvailable(state,service.tower(),cell,key,e.getValue(),recovery))return Optional.empty();
+            if(!carrierCellAvailable(state,service.id(),service.tower(),cell,key,e.getValue(),recovery))return Optional.empty();
             deltas.add(new CellGroup.Delta(cell,state.revision(),e.getValue(),plan.target().get(cell)));
         }
         return Optional.of(new CellGroup(key,service.tower(),car.id(),car.revision(),action.session(),action.observationEpoch(),CabinGeometry.command(from,palette),deltas));
     }
-    private boolean carrierCellAvailable(WorldMutationGateway.Cell state,com.simblocktower.foundation.core.Ids.TowerId owner,com.simblocktower.foundation.core.Ids.CellKey cell,com.simblocktower.foundation.core.Ids.OperationId id,String expected,boolean recovery){
-        if(state==null||!state.owner().equals(owner)||state.quarantined()!=recovery||!state.expected().equals(expected)||builds.claimAt(cell).isPresent()||worksites.reservedCell(cell))return false;
+    private boolean carrierCellAvailable(WorldMutationGateway.Cell state,UUID service,com.simblocktower.foundation.core.Ids.TowerId owner,com.simblocktower.foundation.core.Ids.CellKey cell,com.simblocktower.foundation.core.Ids.OperationId id,String expected,boolean recovery){
+        if(builds.transferredServiceAt(cell).filter(id0->!id0.equals(service)).isPresent()||state==null||!state.owner().equals(owner)||state.quarantined()!=recovery||!state.expected().equals(expected)||builds.claimAt(cell).isPresent()||worksites.reservedCell(cell))return false;
         return !recovery||world.activeOperation(cell).filter(id::equals).isPresent();
     }
     /** Door and support claims are outside the moving shaft; enforce estate ownership and
@@ -274,7 +331,7 @@ public final class SimulationRoot implements AutoCloseable {
         if(scaffolds.hasActiveWithin(expected::containsKey)||logicalBuilds.hasActiveWithin(expected::containsKey))return Optional.empty();
         var deltas=new ArrayList<CellGroup.Delta>();
         for(var e:expected.entrySet()){
-            var cell=e.getKey();if(towers.ownerAt(cell).filter(s.tower()::equals).isEmpty()||!lifts.allowsOrdinaryWrite(cell)||!carrierCellAvailable(world.cellState(cell).orElse(null),s.tower(),cell,id,e.getValue(),recovery))return Optional.empty();
+            var cell=e.getKey();if(towers.ownerAt(cell).filter(s.tower()::equals).isEmpty()||!lifts.allowsOrdinaryWrite(cell)||!carrierCellAvailable(world.cellState(cell).orElse(null),s.id(),s.tower(),cell,id,e.getValue(),recovery))return Optional.empty();
             deltas.add(new CellGroup.Delta(cell,world.cellState(cell).orElseThrow().revision(),e.getValue(),target.get(cell)));
         }
         return Optional.of(new CellGroup(id,s.tower(),car.id(),car.revision(),a.session(),a.observationEpoch(),StationDoor.COMMAND,deltas));
@@ -289,12 +346,18 @@ public final class SimulationRoot implements AutoCloseable {
         var deltas=new ArrayList<CellGroup.Delta>();
         for(var e:before.entrySet()){
             var cell=e.getKey();var state=world.cellState(cell).orElse(null);
-            if(!carrierCellAvailable(state,s.tower(),cell,id,e.getValue(),recovery))return Optional.empty();
+            if(!carrierCellAvailable(state,s.id(),s.tower(),cell,id,e.getValue(),recovery))return Optional.empty();
             deltas.add(new CellGroup.Delta(cell,state.revision(),e.getValue(),after.get(cell)));
         }
         return Optional.of(new CellGroup(id,s.tower(),car.id(),car.revision(),a.session(),a.observationEpoch(),CabinGeometry.lifecycleCommand(p),deltas));
     }
+    /** The ordinary native effect scope may ask the existing owner to rederive
+     * its exact group, never arm a construction command or grant physical proof. */
+    public boolean fleetProjectionCurrent(CellGroup g,boolean recovery){
+        return !InitialDoorPlacement.COMMAND.equals(g.command())&&projectionGroupCurrent(g,recovery);
+    }
     private boolean projectionGroupCurrent(CellGroup g,boolean recovery){
+        if(InitialDoorPlacement.COMMAND.equals(g.command()))return !recovery&&initialDoors.current(g);
         if(g.command().startsWith(CabinGeometry.DOCK_LIFECYCLE+":")){
             var parts=g.command().split(":",-1);if(parts.length!=4||lifts.car(g.subject()).isEmpty())return false;
             try{return dockLifecycleGroup(lifts.action(g.subject()).orElseThrow(),new CabinGeometry.Palette(parts[1],parts[2],parts[3]),recovery).filter(g::equals).isPresent();}

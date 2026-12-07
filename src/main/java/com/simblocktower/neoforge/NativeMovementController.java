@@ -49,7 +49,7 @@ public final class NativeMovementController implements TripCoordinator.ArrivalPo
     }
     NativeMovementController(ServerFoundationRuntime runtime,NativeStationPresence presence){this.runtime=runtime;this.presence=presence;level=runtime.level();}
     private void owner(){if(Thread.currentThread()!=owner)throw new IllegalStateException("movement owner only");}
-    private boolean readable(){return !closed&&presence.movementAvailable()&&runtime.root.healthy()&&!runtime.lane.metrics().inFlight();}
+    private boolean readable(){return !closed&&presence.movementAvailable()&&runtime.root.healthy()&&!runtime.lane.metrics().inFlight()&&runtime.mobilityCurrent();}
     private static BlockPos pos(CellKey c){return new BlockPos(c.x(),c.y(),c.z());}
     /** A loaded two-block halo around a foot position, including entity-ticking state.
      * Never request a chunk; vanilla search is not a force-load service. */
@@ -75,6 +75,7 @@ public final class NativeMovementController implements TripCoordinator.ArrivalPo
         // no fabricated arrival, no replan from an inferred position.
         boolean recovery=root.trips.routeChanged(t);
         if(!recovery&&root.trips.action(p.id()).isEmpty())return null;
+        if(!runtime.walkCell(p.id(),t.serial(),t.index(),(recovery?origin:target).anchor()))return null;
         return new Goal(p.id(),t.serial(),t.index(),p.body().generation(),root.people.observationEpoch(p.id()),origin,recovery?origin:target,(recovery?origin:target).anchor(),t.current().mode(),recovery,null);
     }
     /** Actual current full-body support and destination fit, independent of path completion. */
@@ -86,19 +87,19 @@ public final class NativeMovementController implements TripCoordinator.ArrivalPo
         return g!=null&&g.lift()==null&&!g.recovery()&&g.target().equals(target)&&v!=null&&v.getBrain() instanceof BrainFence&&current(p,v)&&v.isNoAi()&&(scaffoldAccess==null||scaffoldAccess.arrivalAllowed(p,v,target))&&at(v,target.anchor());
     }
     @Override public boolean safeAt(Person p,Node anchor){
-        owner();if(!readable()||!p.anchor().equals(anchor.id())||!runtime.root.routes.node(anchor.id()).filter(anchor::equals).isPresent()||runtime.root.lifts.ticket(p.id()).filter(t->t.state()!=com.simblocktower.foundation.lift.LiftTypes.TicketState.WAITING).isPresent())return false;
+        owner();if(!readable()||!runtime.anchorCell(anchor.id(),anchor.anchor())||!p.anchor().equals(anchor.id())||!runtime.root.routes.node(anchor.id()).filter(anchor::equals).isPresent()||runtime.root.lifts.ticket(p.id()).filter(t->t.state()!=com.simblocktower.foundation.lift.LiftTypes.TicketState.WAITING).isPresent())return false;
         var v=presence.boundBody(p);return v!=null&&v.getBrain() instanceof BrainFence&&current(p,v)&&v.isNoAi()&&(scaffoldAccess==null||scaffoldAccess.arrivalAllowed(p,v,anchor))&&at(v,anchor.anchor());
     }
     private static void pause(Villager v){v.setNoAi(true);}
     private static void stop(Villager v){v.getNavigation().stop();pause(v);}
-    private void status(Villager v,Grant g,String state){if(!state.equals(g.status)){g.status=state;var b=v.getBoundingBox();System.out.println("SBT_MOVEMENT person="+g.goal.person()+" entity="+v.getUUID()+" trip="+g.goal.trip()+" leg="+g.goal.leg()+" binding="+g.goal.binding()+" epoch="+g.goal.epoch()+" target="+g.goal.target().id()+" feet="+g.goal.feet()+" pathTarget="+g.destination()+" lift="+(g.goal.lift()==null?"none":g.goal.lift().kind())+" recovery="+g.goal.recovery()+" status="+state+" post="+runtime.posts()+" box="+b.minX+","+b.minY+","+b.minZ+","+b.maxX+","+b.maxY+","+b.maxZ);}}
+    private void status(Villager v,Grant g,String state){if(!state.equals(g.status)){g.status=state;var b=v.getBoundingBox();if(runtime.diagnostic())System.out.println("SBT_MOVEMENT person="+g.goal.person()+" entity="+v.getUUID()+" trip="+g.goal.trip()+" leg="+g.goal.leg()+" binding="+g.goal.binding()+" epoch="+g.goal.epoch()+" target="+g.goal.target().id()+" feet="+g.goal.feet()+" pathTarget="+g.destination()+" lift="+(g.goal.lift()==null?"none":g.goal.lift().kind())+" recovery="+g.goal.recovery()+" status="+state+" post="+runtime.posts()+" box="+b.minX+","+b.minY+","+b.minZ+","+b.maxX+","+b.maxY+","+b.maxZ);}}
     private void waitFor(Villager v,Grant g,long now,String reason){stop(v);g.path=null;g.aligning=false;g.retryAt=now+RETRY_POSTS;status(v,g,reason);}
     /** Interior leg must remain in its registered estate. OUTDOOR may use normal terrain.
      * Lift paths additionally stay within the registered station/door scope. */
     private boolean allowed(Goal g,int x,int y,int z){
         if(!loaded(x,y,z))return false;var key=new CellKey(DIM,x,y,z);
         if(g.lift()!=null){var access=liftAccess.get(g.lift().service());return access!=null&&access.pathCell(g.lift(),key);}
-        return g.mode()==Mode.OUTDOOR||runtime.root.towers.ownerAt(key).filter(g.origin().tower()::equals).isPresent();
+        return runtime.walkCell(g.person(),g.trip(),g.leg(),key)&&(g.mode()==Mode.OUTDOOR||runtime.root.towers.ownerAt(key).filter(g.origin().tower()::equals).isPresent());
     }
     private boolean validPath(Goal g,Path p,CellKey destination){
         if(p==null||!p.canReach()||!p.getTarget().equals(pos(destination))||p.getNodeCount()<1||p.getNodeCount()>MAX_PATH_NODES)return false;

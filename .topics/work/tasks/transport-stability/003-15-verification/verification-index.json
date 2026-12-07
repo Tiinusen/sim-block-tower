@@ -1,0 +1,155 @@
+{
+  "boundary": "Local exact canonical Foundation JVM and actual empty journal model; local runner falsification and actual Java helper protocol with synthetic stimuli; actual selected preflight blocks at JDK 25; native NOT_RUN",
+  "predecessor_workspace_archive_sha256": "c780adba18b37885fbeebddcdbd113408b78dec84735dec5bec259fe9545ed98",
+  "predecessor_files": 2713,
+  "production_count": 136,
+  "production_map_sha256": "4addc194b729d8f4c7feb90d942991342238d975234f674ac4c4bde54aa3e177",
+  "historical_test_count": 56,
+  "unchanged_predecessor_production_count": 136,
+  "changed_paths": {
+    ".vscode/tasks.json": {
+      "before": "f054e22fcf2f8e000b3bec37f7a0b61ad65e3d719725eed678fb1d3786d2db8b",
+      "after": "a8dd9171d36abcd41816c1415de460b68d244a004f38ebc702fb19910c41983c"
+    },
+    "README.md": {
+      "before": "2e1958499d409114c17ab97242c7cd0abeaba3c56771066043ad3a5e0ecb6249",
+      "after": "a8ee2da1cde5dfdcd3089ec54b189dad2c7d172e364238796151f1441bc44825"
+    },
+    "scripts/activation_checks.py": {
+      "before": "7c62489d5bb9e269a00e1bac51ec772c32f7c778e448173f05721b328f95033f",
+      "after": "77d27a28bd15f7bf195344044f7bb5bfdd7c879fb807f40556c405971b0419dc"
+    },
+    "scripts/native_activation.py": {
+      "before": "24635e692bf356793acb4debd7f8665e02e1d7969e079abb56868d9bb48b7d27",
+      "after": "7660b81e1516e0f9e39e9c4e54f27dbcc114dbac2251ec9a34df0e979aa0e777"
+    },
+    "scripts/native_scenarios/lifecycle_smoke.py": {
+      "before": "79ca590992bc4307e8ba3a1fdac234dabac5348f1aaf4d2e6072fdef55266818",
+      "after": "d79e287a2decf279028d4e615cef8fd251485e9dcc857bd3d69f41736a05e4a1"
+    },
+    "scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationClient.java": {
+      "before": "ab923079b67616c1047ceeb34a2649659ec71894acf4fcfd6424c6577f6ad9ee",
+      "after": "429450bd3a0c039c4df75c82acd20e3a914e65adb16b7dda8b82f8c0af592a15"
+    },
+    "scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationSignals.java": {
+      "before": "4d93cea3696a022ce5541a7e0617d9b761279184232dbd79bb0869764c27c2cc",
+      "after": "ac5c91999a3113a05c67740084c94996813529444fda67c7fc695baa43ba453d"
+    },
+    "scripts/native-client/src/main/java/com/simblocktower/activationtest/ActivationTest.java": {
+      "before": "a482d4a544a4013a559689763df255f690d23c9b3b6b3c8170d19c2e13a1a533",
+      "after": "3e0fc36e57ba00ea5a8dead5fa1edcd67236a881c0d0a76d346b2a26a73f331e"
+    },
+    "scripts/native-manual/build.gradle": {
+      "before": "225f29c27927285fcd8f241057652be3f5e5038f7b6e86c965add3739367107c",
+      "after": "47632eeb7e1f0de8e9b3ed031fe4ae237dc421da616ca819630b4dc4f4f67363"
+    },
+    "scripts/native-manual/CLIENT-OPTIONS.defaults.txt": {
+      "before": "c11f423cd0f9ed4b9b324905d06ba59174ceb41cba2e7c340d1333d83655f628",
+      "after": "2a8b97b827b20abe6089678f6ad3f84466225ef4b39172e702c874fd4decf1f8"
+    },
+    "scripts/selected-native-test.json": {
+      "before": "4c84a341ce5a525ffc20c3bce6f88d6f45684383ec5576dfae05aa198a278680",
+      "after": "b3a1132511bbc7b9015d763c08a24753707f2d2fd2dafe148ebf54cfbe0a719a"
+    }
+  },
+  "source_identity": {
+    "ledger": "scripts/active-source-revisions.json",
+    "ledger_sha256": "3162cf154c3622d4c559ac4b4619a14b3307a8477d4bdec6435a9a517fa475c1",
+    "revisions": [
+      {
+        "id": "loaded-board-recovery",
+        "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+        "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+        "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+      },
+      {
+        "id": "station-access-registration",
+        "recipe": "scripts/source-revisions/station-access-registration.json",
+        "sha256": "cd29836ff9537627e5ce4db3379d88ac668b562b2f696a6c365ffc0e4f02bd1a",
+        "evidence": ".topics/work/tasks/transport-stability/003-5-station-access-registration-and-replay.trace.md"
+      },
+      {
+        "id": "station-room-commissioning",
+        "recipe": "scripts/source-revisions/station-room-commissioning.json",
+        "sha256": "2d166b5139b9c19f37540fe0428872598d71760285174de2c596676c6af62efb",
+        "evidence": ".topics/work/tasks/transport-stability/003-6-station-room-commissioning.trace.md"
+      },
+      {
+        "id": "station-observation-lifecycle",
+        "recipe": "scripts/source-revisions/station-observation-lifecycle.json",
+        "sha256": "1c9e96ecd7bdb682a49d927493debc6e7d48f09fec40d9693cf135bd31af2d30",
+        "evidence": ".topics/work/tasks/transport-stability/003-7-station-observation-lifecycle.trace.md"
+      },
+      {
+        "id": "initial-shaft-readback",
+        "recipe": "scripts/source-revisions/initial-shaft-readback.json",
+        "sha256": "cec353e648f55d730c6beac954a10bc44e54a54ff13e221b9e2a8e637fce4269",
+        "evidence": ".topics/work/tasks/transport-stability/003-8-initial-shaft-readback.trace.md"
+      },
+      {
+        "id": "shaft-construction-handover",
+        "recipe": "scripts/source-revisions/shaft-construction-handover.json",
+        "sha256": "65fcf2e29e0bafe9695cbbfae5b6a854234e07f8afb5f4e9f65d2c1514739abd",
+        "evidence": ".topics/work/tasks/transport-stability/003-9-shaft-construction-handover.trace.md"
+      },
+      {
+        "id": "initial-door-construction",
+        "recipe": "scripts/source-revisions/initial-door-construction.json",
+        "sha256": "bd0a4812732874941618e2d16905005b64bc97bb1eb0828d0dd2e631d4e4d669",
+        "evidence": ".topics/work/tasks/transport-stability/003-10-initial-door-construction.trace.md"
+      },
+      {
+        "id": "ordinary-mobility-attachment",
+        "recipe": "scripts/source-revisions/ordinary-mobility-attachment.json",
+        "sha256": "5d12cef3766e35042cbd6244798075ffc6e8acce2cbb0cafac1b4f85b3e43eb1",
+        "evidence": ".topics/work/tasks/transport-stability/003-11-ordinary-mobility-attachment.trace.md"
+      },
+      {
+        "id": "paid-door-crew",
+        "recipe": "scripts/source-revisions/paid-door-crew.json",
+        "sha256": "f5b7b61bb706346c85f682f79182083a848ef5e526e3606cfdb2c260a91dc77c",
+        "evidence": ".topics/work/tasks/transport-stability/003-12-paid-door-crew.trace.md"
+      },
+      {
+        "id": "transit-commissioning",
+        "recipe": "scripts/source-revisions/transit-commissioning.json",
+        "sha256": "929a8460e79fc315c95e0936bf7602c8ddb597c25c782a6997feec543756cc67",
+        "evidence": ".topics/work/tasks/transport-stability/003-13-transit-commissioning.trace.md"
+      },
+      {
+        "id": "initial-mobility-commissioning",
+        "recipe": "scripts/source-revisions/initial-mobility-commissioning.json",
+        "sha256": "9faa24296cd76afa5a4364b2b87b6d62cd67d75c6f5dba878c4bb8d46487a001",
+        "evidence": ".topics/work/tasks/transport-stability/003-14-initial-mobility-commissioning.trace.md"
+      }
+    ]
+  },
+  "results": {
+    "foundation_suites_passed": 54,
+    "architecture_negative_passed": true,
+    "activation_tests_passed": 66,
+    "model_empty_world_boundaries_passed": 2,
+    "java_python_synthetic_protocol_phases_passed": 2,
+    "local_preflight_exit": 1,
+    "native_compile": "NOT_RUN",
+    "native_execution": "NOT_RUN",
+    "prior_focused_checks_unchanged_source_not_rerun": 364
+  },
+  "sha256": {
+    ".topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java": "42113bd45df1bbd4633bb34e305cf5b146e2e8a4843da7cde76363a09f909c3f",
+    ".topics/work/tasks/transport-stability/003-15-verification/EmptyWorldBoundaryCheck.java": "0fd3a7703bdb86a43697278e2e77fe483a6c320e018b0eca1be1362a990b0cc3",
+    ".topics/work/tasks/transport-stability/003-15-verification/activation-checks.txt": "b5b7832b1a1987148386a9eadbbe14a49f03e5d82a34f8b33f8feaccd364ba94",
+    ".topics/work/tasks/transport-stability/003-15-verification/boot-1.foundation-journal.hex": "609ce4f8501f4f782f0bbdd39fa4abf4f9d21c320b8670ee6bca7f723d3b93ff",
+    ".topics/work/tasks/transport-stability/003-15-verification/boot-1.model-log.txt": "47bae212cbaf43d24b02570446a72c688c97bcda113465da038171dbaaf1292b",
+    ".topics/work/tasks/transport-stability/003-15-verification/boot-2.foundation-journal.hex": "91259b03758c44a2a000f973cb90d48eb3f3f41d22d738c76d776266ac3d3361",
+    ".topics/work/tasks/transport-stability/003-15-verification/boot-2.model-log.txt": "e49ebafa9e5b56d280924ba031f8577e137bee089f73684a9ca490130f9158cc",
+    ".topics/work/tasks/transport-stability/003-15-verification/empty-world-model-check.txt": "2d2d024999348a022f2327d2dd7a2c7af4b4ab30b4e8a74076fbe160b5d1242e",
+    ".topics/work/tasks/transport-stability/003-15-verification/foundation-receipt.json": "7e19b5bbf2e4fddd55128b4eba900bbf8652a243f0fda5d0d2928c6ad541f777",
+    ".topics/work/tasks/transport-stability/003-15-verification/foundation.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b",
+    ".topics/work/tasks/transport-stability/003-15-verification/java-python-protocol.txt": "89244a1f7991703134a285d6478396f1ba91eef3b097c7c322e40e432582e2dc",
+    ".topics/work/tasks/transport-stability/003-15-verification/local-preflight-receipt.json": "55adb619402b52abee72eb68ea5bd336314d33477e65ae8e6825981eb2bb8b53",
+    ".topics/work/tasks/transport-stability/003-15-verification/local-preflight.txt": "4834a1103e48d6e1abdb1aa0426ebdd120550399a105e07b3292d1d7a9544e43",
+    ".topics/work/tasks/transport-stability/003-15-verification/local-toolchain.txt": "c14e3cf874d94c4fe538d23e4846dbd4f26a82df90b8572d271e6825eb8b4fd2",
+    ".topics/work/tasks/transport-stability/003-15-verification/runner-revision.diff": "e815f2b35266f1bb994e238fd9ed63022c713ba4abdc135a853d6ea283014f65"
+  }
+}

@@ -22,6 +22,8 @@ public final class BuildAssignments {
     private LeaseGuard guard=(b,s,c)->true;
     public void installGuard(LeaseGuard guard){checkThread();this.guard=Objects.requireNonNull(guard);}
     public boolean builderFree(UUID builder){checkThread();var t=builders.get(builder);return t==null||!current(t,clock.getAsLong());}
+    /** Read-only companion-cell exclusion; stale leases do not reserve future work. */
+    public boolean unassigned(CellKey cell){checkThread();var t=cells.get(cell);return t==null||!current(t,clock.getAsLong());}
     public boolean free(UUID builder,CellKey cell){checkThread();long now=clock.getAsLong();var own=builders.get(builder);var other=cells.get(cell);return (own==null||!current(own,now))&&(other==null||!current(other,now));}
     /** Builder/tower identity must come from server's future PersonRegistry, not client input. */
     public Optional<Token> assign(UUID builder,TowerId tower,UUID section,CellKey cell,long ttl){

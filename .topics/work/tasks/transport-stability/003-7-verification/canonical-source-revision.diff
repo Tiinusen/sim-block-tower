@@ -1,0 +1,220 @@
+--- /dev/null
++++ b/src/main/java/com/simblocktower/foundation/StationAccessAttachment.java
+@@ -0,0 +1,92 @@
++package com.simblocktower.foundation;
++
++import com.simblocktower.foundation.StationAccessCommissioning.ObservationPlan;
++import com.simblocktower.foundation.core.Ids.CellKey;
++import com.simblocktower.foundation.journal.AsyncCommandLane;
++import com.simblocktower.foundation.journal.Transition;
++import com.simblocktower.foundation.lift.StationAccessProfile;
++import com.simblocktower.foundation.world.WorldCellsPort;
++import java.util.*;
++
++/** Save-local preparation of one exact station observation scope. No world writes,
++ * body/cabin authorization, driver or independent command pump. Caller supplies a
++ * no-load watch lease and invokes post only after the actual world observation Post. */
++public final class StationAccessAttachment implements AutoCloseable {
++    public interface Watch extends AutoCloseable { @Override void close(); }
++    @FunctionalInterface public interface Watches { Watch retain(Set<CellKey> cells); }
++    public enum State { OBSERVING, WAIT_ACK, REGISTERED, FAILED, CLOSED }
++    private final Thread owner=Thread.currentThread();
++    private final SimulationRoot root;
++    private final AsyncCommandLane lane;
++    private final WorldCellsPort world;
++    private final ObservationPlan exact;
++    private final Watch watch;
++    private AsyncCommandLane.Ticket<Boolean> ticket;
++    private State state;
++    private long lastPost, after;
++    private boolean released;
++
++    private StationAccessAttachment(SimulationRoot root,AsyncCommandLane lane,WorldCellsPort world,
++                                    ObservationPlan exact,Watches watches,long ordinal,boolean proposal){
++        this.root=root;this.lane=lane;this.world=world;this.exact=exact;
++        lastPost=after=ordinal;state=proposal?State.OBSERVING:State.REGISTERED;
++        watch=Objects.requireNonNull(watches.retain(exact.cells()));
++    }
++    public static Optional<StationAccessAttachment> propose(SimulationRoot root,AsyncCommandLane lane,WorldCellsPort world,
++                                                           StationAccessProfile proposal,Watches watches,long ordinal){
++        if(!root.healthy()||!lane.idle())return Optional.empty();
++        return root.stationAccessCommissioning.reviewedProposal(proposal,world)
++                .map(p->new StationAccessAttachment(root,lane,world,p,watches,ordinal,true));
++    }
++    public static Optional<StationAccessAttachment> restore(SimulationRoot root,AsyncCommandLane lane,WorldCellsPort world,
++                                                           UUID service,Watches watches,long ordinal){
++        if(!root.healthy()||!lane.idle())return Optional.empty();
++        return root.stationAccessCommissioning.reviewedPlan(service,world)
++                .map(p->new StationAccessAttachment(root,lane,world,p,watches,ordinal,false));
++    }
++    private void owner(){if(Thread.currentThread()!=owner)throw new IllegalStateException("station attachment owner only");}
++    public State state(){owner();return state;}
++    /** One later actual observation Post, before the owning runtime pumps the lane. */
++    public void post(long ordinal){
++        owner();if(state==State.CLOSED||state==State.FAILED)return;
++        if(ordinal<=lastPost)throw new IllegalArgumentException("station observation Post must advance");
++        lastPost=ordinal;
++        if(!root.healthy()){fail();return;}
++        if(state==State.WAIT_ACK){acknowledge(ordinal);return;}
++        if(!lane.idle())return;
++        if(!logicalCurrent()){fail();return;}
++        if(state==State.OBSERVING&&root.stationAccessCommissioning.currentProposal(exact.access(),world).filter(exact::equals).isPresent()){
++            var submitted=lane.submit(this::registerCurrent);
++            if(submitted.isPresent()){ticket=submitted.orElseThrow();state=State.WAIT_ACK;}
++            else fail();
++        }
++    }
++    private boolean logicalCurrent(){
++        var c=root.stationAccessCommissioning;
++        var plan=state==State.OBSERVING?c.reviewedProposal(exact.access(),world):c.reviewedPlan(exact.access().service(),world);
++        return plan.filter(exact::equals).isPresent();
++    }
++    private Transition<Boolean> registerCurrent(){
++        // A queued command must not survive closure or a changed observation scope.
++        if(state!=State.WAIT_ACK||!root.stationAccessCommissioning.currentProposal(exact.access(),world).filter(exact::equals).isPresent())
++            throw new IllegalStateException("station proposal no longer current");
++        return root.stationAccessCommissioning.planRegister(exact.access(),world);
++    }
++    private void acknowledge(long ordinal){
++        switch(ticket.state()){
++            case QUEUED,PERSISTING -> { }
++            case REJECTED,UNKNOWN -> fail();
++            case SUCCEEDED -> {state=State.REGISTERED;after=ordinal;ticket=null;}
++        }
++    }
++    /** Fresh physical room readback only, not a retained positive proof. Re-observe
++     * on every call; never release movement authority from this result alone. */
++    public Optional<ObservationPlan> currentPlan(){
++        owner();if(state!=State.REGISTERED||lastPost<=after||!root.healthy()||!lane.idle())return Optional.empty();
++        if(!logicalCurrent()){fail();return Optional.empty();}
++        return root.stationAccessCommissioning.currentPlan(exact.access().service(),world).filter(exact::equals);
++    }
++    private void release(){if(!released){released=true;watch.close();}}
++    private void fail(){state=State.FAILED;release();}
++    @Override public void close(){owner();state=State.CLOSED;release();}
++}
+--- a/src/main/java/com/simblocktower/foundation/StationAccessCommissioning.java
++++ b/src/main/java/com/simblocktower/foundation/StationAccessCommissioning.java
+@@ -35,10 +35,15 @@
+     }
+     /** Before the first registration: check the proposed configuration with the existing
+      * Fleet owner and derive the watch footprint without observing or journaling anything. */
+-    public Optional<ObservationPlan> reviewedProposal(StationAccessProfile profile,WorldCellsPort world){
++    public Optional<ObservationPlan> reviewedProposal(StationAccessProfile profile,WorldCellsPort world){return proposal(profile,world,false);}
++    /** Fresh readback after watch acquisition; not a journal commit or movement grant. */
++    public Optional<ObservationPlan> currentProposal(StationAccessProfile profile,WorldCellsPort world){return proposal(profile,world,true);}
++    private Optional<ObservationPlan> proposal(StationAccessProfile profile,WorldCellsPort world,boolean physical){
+         if(!profile.roomBound())return Optional.empty();
+         try{fleet.validateStationAccessProposal(profile);}catch(IllegalArgumentException ex){return Optional.empty();}
+-        return resolve(fleet.service(profile.service()).orElseThrow(),profile,world).map(list->describe(profile,list));
++        var resolved=resolve(fleet.service(profile.service()).orElseThrow(),profile,world);
++        if(physical)resolved=resolved.filter(StationAccessCommissioning::physicallyCurrent);
++        return resolved.map(list->describe(profile,list));
+     }
+     /** Derive the exact observation footprint before acquiring watches; never observes blocks. */
+     public Optional<ObservationPlan> reviewedPlan(UUID service,WorldCellsPort world){return plan(service,world,false);}
+--- a/src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java
++++ b/src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java
+@@ -1,6 +1,9 @@
+ package com.simblocktower.neoforge;
+ import com.simblocktower.foundation.SimulationRoot;
+ import com.simblocktower.foundation.SimulationDriver;
++import com.simblocktower.foundation.StationAccessAttachment;
++import com.simblocktower.foundation.StationAccessCommissioning;
++import com.simblocktower.foundation.lift.StationAccessProfile;
+ import com.simblocktower.foundation.journal.*;
+ import com.simblocktower.foundation.world.MutationIntent;
+ import net.minecraft.server.MinecraftServer;
+@@ -19,6 +22,7 @@
+     private final WorldSaveMarker worldMarker;
+     private final MinecraftServer server;private final Thread owner=Thread.currentThread();
+     private long posts,maxPumpNanos;
++    private StationAccessAttachment stationAttachment;
+     private RoomInputProducer roomProducer;private NativeStationPresence stationPresence;private NativeOfficeKeyCustody officeKeys;private NativeScaffoldAccess scaffoldAccess;private NativePlayerCarrier playerCarrier;
+     private java.util.List<RoomInputProducer.Restore> initialRoomRestore=java.util.List.of();
+     private LongSupplier dayTime;private long advanceBudget;private SimulationDriver.Result lastDriverResult;
+@@ -53,6 +57,29 @@
+         var clock=level.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
+         return level.clockManager().getInstance(clock).totalTicks();
+     }
++    /** Bound idle save only. Acquisition observes no blocks and does not force-load.
++     * A future canonical initializer supplies the reviewed proposal or exact restored service. */
++    public boolean prepareStationAccess(StationAccessProfile proposal){
++        checkStationPreparation();
++        stationAttachment=StationAccessAttachment.propose(root,lane,port,proposal,this::retainStationScope,posts).orElse(null);
++        return stationAttachment!=null;
++    }
++    public boolean restoreStationAccess(java.util.UUID service){
++        checkStationPreparation();
++        stationAttachment=StationAccessAttachment.restore(root,lane,port,service,this::retainStationScope,posts).orElse(null);
++        return stationAttachment!=null;
++    }
++    private void checkStationPreparation(){
++        checkOwner();if(stationAttachment!=null||stationPresence!=null||worldMarker==null||!lane.idle()||dayTime!=null||root.hasRuntimeDriver())throw new IllegalStateException("station preparation requires bound idle runtime before driver");
++    }
++    private StationAccessAttachment.Watch retainStationScope(java.util.Set<com.simblocktower.foundation.core.Ids.CellKey> cells){
++        var lease=port.retainAll(cells);return lease::close;
++    }
++    public java.util.Optional<StationAccessCommissioning.ObservationPlan> currentStationPlan(){
++        checkOwner();return stationAttachment==null?java.util.Optional.empty():stationAttachment.currentPlan();
++    }
++    /** Close only this preparation, not the durable station or any movement custody. */
++    public void closeStationPreparation(){checkOwner();if(stationAttachment!=null){var prior=stationAttachment;stationAttachment=null;prior.close();}}
+     /** Explicit native physical-station composition; no positive offscreen/custody proof. */
+     public NativeStationPresence installStationPresence(java.util.Collection<com.simblocktower.foundation.business.RoomVolumeReadback.Profile> profiles){
+         checkOwner();if(stationPresence!=null||worldMarker==null||!lane.idle()||dayTime!=null)throw new IllegalStateException("station presence requires a bound idle runtime");
+@@ -140,7 +167,7 @@
+      * This seam does not register profiles, grant offscreen authority or scan the world. */
+     public void postObservedAtClock(ClockObservation observation){checkOwner();if(dayTime==null)throw new IllegalStateException("clock observation requires configured driver");postWithObservation(observation);}
+     private void postWithObservation(ClockObservation observation){
+-        checkOwner();long t=System.nanoTime();port.post();var clock=dayTime;long raw=clock==null?0:clock.getAsLong();
++        checkOwner();long t=System.nanoTime();port.post();if(stationAttachment!=null)stationAttachment.post(posts+1);var clock=dayTime;long raw=clock==null?0:clock.getAsLong();
+         if(roomProducer!=null&&clock!=null){roomProducer.reconcileCommittedProfiles();roomProducer.post(raw);}
+         Objects.requireNonNull(observation).sample(posts,raw);
+         if(playerCarrier!=null&&root.healthy()&&!lane.metrics().inFlight()){playerCarrier.retire();stationPresence.movementController().advancePlayers(onlinePlayers());}
+@@ -156,7 +183,7 @@
+      * without a world step. Publish native marker only after the final seal ACK. Vanilla's actual
+      * subsequent native save is independent; a match at next startup is not chunk proof. */
+     public void stop()throws IOException{
+-        checkOwner();if(playerCarrier!=null)playerCarrier.close();if(officeKeys!=null)officeKeys.close();if(stationPresence!=null)stationPresence.close();if(scaffoldAccess!=null)scaffoldAccess.close();lane.cancelQueuedForShutdown();long deadline=System.nanoTime()+10_000_000_000L;drain(deadline);
++        checkOwner();closeStationPreparation();if(playerCarrier!=null)playerCarrier.close();if(officeKeys!=null)officeKeys.close();if(stationPresence!=null)stationPresence.close();if(scaffoldAccess!=null)scaffoldAccess.close();lane.cancelQueuedForShutdown();long deadline=System.nanoTime()+10_000_000_000L;drain(deadline);
+         try{
+             var evidence=worldMarker!=null&&roomProducer!=null&&root.healthy()?roomProducer.collectSealEvidence(Math.min(deadline-2_000_000_000L,System.nanoTime()+5_000_000_000L)):java.util.Map.<String,String>of();
+             if(roomProducer!=null&&root.healthy())roomProducer.close();
+--- a/src/main/java/com/simblocktower/neoforge/SimBlockTower.java
++++ b/src/main/java/com/simblocktower/neoforge/SimBlockTower.java
+@@ -8,6 +8,8 @@
+ import net.neoforged.neoforge.event.server.ServerStartedEvent;
+ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+ import net.neoforged.neoforge.event.tick.ServerTickEvent;
++import net.neoforged.neoforge.event.level.ChunkEvent;
++import net.minecraft.server.level.ServerLevel;
+ import org.slf4j.Logger;
+ import java.util.UUID;
+ 
+@@ -17,7 +19,7 @@
+     private static final Logger LOG = LogUtils.getLogger();
+     // Server lifecycle events and Posts are delivered on the owning server thread.
+     // No published global runtime, packet authority, driver or test fixture.
+-    private ServerFoundationRuntime active;
++    private volatile ServerFoundationRuntime active;
+     private UUID save;
+     public SimBlockTower(IEventBus bus) {
+         NativeScaffoldBlock.register(bus);
+@@ -46,6 +48,16 @@
+             }
+             LOG.error("SBT_ACTIVATION bind_failed", failure);
+             throw new IllegalStateException("SBT runtime binding failed", failure);
++        }
++    }
++
++    // Only the existing watch counters are touched; callbacks may be off the owner thread.
++    @SubscribeEvent public void load(ChunkEvent.Load event) { signal(event,true); }
++    @SubscribeEvent public void unload(ChunkEvent.Unload event) { signal(event,false); }
++    private void signal(ChunkEvent event,boolean load) {
++        var runtime=active;
++        if(runtime!=null&&event.getLevel() instanceof ServerLevel level){
++            var pos=event.getChunk().getPos();runtime.port.signal(level,pos.x(),pos.z(),load);
+         }
+     }
+ 

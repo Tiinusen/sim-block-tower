@@ -1,6 +1,7 @@
 package com.simblocktower.foundation.lift;
 
 import com.simblocktower.foundation.core.Ids.*;
+import com.simblocktower.foundation.core.IronDoorFingerprint;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import static com.simblocktower.foundation.lift.LiftTypes.*;
@@ -12,7 +13,7 @@ public final class StationDoor {
     private StationDoor(){}
     public static final String COMMAND="station-door-v1";
     public static String state(String facing,boolean left,boolean upper,boolean open){
-        return "lift-door:"+facing+":"+(left?"left":"right")+":"+(upper?"upper":"lower")+":"+(open?"open":"closed");
+        return IronDoorFingerprint.state(facing,left,upper,open);
     }
     public record Shape(Map<CellKey,String> leaves,Set<CellKey> supports){public Shape{leaves=Map.copyOf(leaves);supports=Set.copyOf(supports);}}
     public static Shape shape(Service s,Layout l,UUID station,boolean open){
@@ -29,5 +30,5 @@ public final class StationDoor {
         return new Shape(leaves,supports);
     }
     public static OperationId id(Action a){return new OperationId(UUID.nameUUIDFromBytes((COMMAND+":"+a.car()+":"+a.revision()).getBytes(StandardCharsets.UTF_8)));}
-    public static boolean support(String value){return Set.of("stone","iron","obsidian").contains(value);}
+    public static boolean support(String value){return IronDoorFingerprint.support(value);}
 }

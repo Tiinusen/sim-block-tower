@@ -1,0 +1,29 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "2c96df320f579ea8750b1308da6427823c819ea54b2b23fc9141651af2b5704a",
+  "changes": {
+    "src/main/java/com/simblocktower/foundation/business/RoomCommissioning.java": {
+      "before_sha256": "9ade695fb515dc2515af203351b62f5d63151887727b4dff508be643df965e28",
+      "after_sha256": "478530b895fab335702187ab5fddd46cb7af49b4da4eacf2ad18c46f13f336c9"
+    },
+    "src/main/java/com/simblocktower/foundation/business/RoomInputBook.java": {
+      "before_sha256": "3c07f1044634e687daaea45a865dc9f8c70f49a0a3e2d02602d3e27cc2ada9df",
+      "after_sha256": "f0081c364c190bc9bc379e1e0400354e87999913caaf405fc88f1e7b796a1c7f"
+    },
+    "src/main/java/com/simblocktower/foundation/business/RoomProfileRecipe.java": {
+      "before_sha256": "e64114459577c4aaa61b881a6ebe077e7930c3df9afa052ec723d3444f503041",
+      "after_sha256": "39f32fd64b31f7098404cc09881ee8b3bb8c86a9a6f8c4f1b25ba32dba53c24a"
+    },
+    "src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java": {
+      "before_sha256": "412495658662613f8b96de522212c00e1a2d805eda9f147af8be7788a104ce2e",
+      "after_sha256": "9c6eb8c8495ed49307be2152e21124ecbbeff501703fb57ea7911cf1e6db3bff"
+    },
+    "src/main/java/com/simblocktower/foundation/navigation/RouteNetwork.java": {
+      "before_sha256": "beff8825e78c642ca00145719d9ca8512ce064d51fe748ca231d7c4c12624378",
+      "after_sha256": "fcc43eb572dabee6b147828933b6c02a6cd2aaabedffc9751befd52374c6185d"
+    }
+  },
+  "additions": {
+    "src/main/java/com/simblocktower/foundation/business/TransitRoomProfile.java": "405ac9163af95d88fb03da92be982967492b1223385a889a318f158ca739e8a1"
+  }
+}

@@ -76,6 +76,8 @@ public final class CrewDispatch {
     }
     private Transition<Selection> earnWork(PersonRegistry.Person p,WorksiteBook.Mandate m,BuildPlanRegistry.Task task,WorldCellsPort world,WorksiteBook.SitePort locations,LogicalBuildBook.Proof logicalProof){
         var availability=world.observe(m.cell()).availability();var body=p.body();
+        var scope=plans.worksiteCells(m.section(),m.cell());
+        if(scope.size()>1&&(scope.stream().anyMatch(c->world.observe(c).availability()!=WorldCellsPort.Availability.ENTITY_TICKING)||!plans.physicalPrerequisites(task,world)))return blocked(1,"PAIR_WORK_TIME_OBSERVATION_MISSING");
         boolean observed=switch(availability){
             case ENTITY_TICKING -> body.state()==PersonRegistry.BodyState.ACTIVE&&people.authorizes(p.id(),body.entity(),body.generation());
             case UNAVAILABLE -> logicalProof!=null&&body.state()==PersonRegistry.BodyState.NONE;
@@ -89,7 +91,7 @@ public final class CrewDispatch {
         int inspected=0;var cursor=cursors.get(p.id());CellKey after=cursor!=null&&cursor.tower().equals(tower)?cursor.cell():null;
         for(var task:candidates(p.id(),tower,after,budget)){
             var cell=task.spec().cell();cursors.put(p.id(),new Cursor(tower,cell));inspected++;
-            if(!logical.needsWork(task.section(),cell)||!logical.prerequisitesReady(task)||!orders.permitsWork(p.id(),task.section())||!worksites.available(p.id(),cell))continue;
+            if(!plans.selectableWorksite(task)||!logical.needsWork(task.section(),cell)||!logical.prerequisitesReady(task)||!orders.permitsWork(p.id(),task.section())||!worksites.available(p.id(),cell))continue;
             var anchor=locations.candidate(p,task);if(anchor.isEmpty())continue;
             try{var plan=worksites.planAssign(p.id(),tower,task.section(),cell,anchor.get(),modes,routeBudget,locations);
                 return new Transition<>(plan.events(),new Selection(Optional.of(cell),inspected,new CellWorkDriver.Step(CellWorkDriver.Status.PROGRESS,"WORKSITE_ASSIGNED")),plan.afterInstall());
@@ -102,7 +104,7 @@ public final class CrewDispatch {
         var cursor=cursors.get(p.id());CellKey after=cursor!=null&&cursor.tower().equals(tower)?cursor.cell():null;
         for(var task:candidates(p.id(),tower,after,budget)){
             var cell=task.spec().cell();cursors.put(p.id(),new Cursor(tower,cell));inspected++;
-            if(!logical.needsWork(task.section(),cell)||!logical.prerequisitesReady(task)||!orders.permitsWork(p.id(),task.section())||!ready.current(p,task))continue;
+            if(!plans.selectableWorksite(task)||!logical.needsWork(task.section(),cell)||!logical.prerequisitesReady(task)||!orders.permitsWork(p.id(),task.section())||!ready.current(p,task))continue;
             if(world.observe(cell).availability()!=WorldCellsPort.Availability.ENTITY_TICKING)continue;
             var assigned=assignments.assignFresh(p.id(),tower,task.section(),cell,ttl);if(assigned.isEmpty())continue;
             var token=assigned.get();

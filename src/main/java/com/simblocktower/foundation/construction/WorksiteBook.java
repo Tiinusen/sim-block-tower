@@ -56,6 +56,7 @@ public final class WorksiteBook {
     public void installReleaseGuard(java.util.function.Predicate<Mandate> guard){journal.checkThread();releaseGuard=Objects.requireNonNull(guard);}
     public void installSiteEligibility(java.util.function.Predicate<BuildPlanRegistry.Task> guard){journal.checkThread();eligible=Objects.requireNonNull(guard);}
     public void installWorkNeeded(java.util.function.BiPredicate<UUID,CellKey> guard){journal.checkThread();needsWork=Objects.requireNonNull(guard);}
+    public boolean reservedForFrame(CellKey cell){journal.requireFrameValidation();return byCell.containsKey(cell);}
     public boolean reservedCell(CellKey cell){journal.requireHealthy();return byCell.containsKey(cell);}
     private java.util.function.Predicate<UUID> requiresMandate=b->false;
     public void installMandateRequirement(java.util.function.Predicate<UUID> requirement){journal.checkThread();requiresMandate=Objects.requireNonNull(requirement);}
@@ -70,22 +71,32 @@ public final class WorksiteBook {
     public int activeCount(){journal.requireHealthy();return byBuilder.size();}
     public Optional<Mandate> next(UUID after){journal.requireHealthy();if(builders.isEmpty())return Optional.empty();UUID id=after==null?builders.first():builders.higher(after);return Optional.of(byBuilder.get(id==null?builders.first():id));}
     public boolean busy(UUID builder){return byBuilder.containsKey(builder);}
-    public boolean available(UUID builder,CellKey cell){return !byBuilder.containsKey(builder)&&!byCell.containsKey(cell)&&leases.free(builder,cell);}
+    public boolean available(UUID builder,CellKey cell){
+        if(byBuilder.containsKey(builder)||byCell.containsKey(cell)||!leases.free(builder,cell))return false;
+        var task=builds.claimAt(cell).orElse(null);
+        if(task==null)return true;
+        return builds.selectableWorksite(task)&&builds.worksiteCells(task.section(),cell).stream().allMatch(c->!byCell.containsKey(c)&&leases.free(builder,c));
+    }
     /** Raw future-work leases cannot circumvent an existing workplace reservation. */
     public boolean permitsLease(UUID builder,UUID section,CellKey cell){
         var own=byBuilder.get(builder);var other=byCell.get(cell);
         if(!crewGuard.test(builder,section)||!needsWork.test(section,cell))return false;
-        return own==null?other==null&&!requiresMandate.test(builder):own.equals(other)&&own.section().equals(section)&&current(own)&&workEarned(own)&&people.require(builder).anchor().equals(own.anchor())&&trips.trip(builder).isEmpty();
+        return own==null?other==null&&!requiresMandate.test(builder):own.equals(other)&&own.cell().equals(cell)&&own.section().equals(section)&&current(own)&&workEarned(own)&&people.require(builder).anchor().equals(own.anchor())&&trips.trip(builder).isEmpty();
     }
-    public boolean current(Mandate m){return needsWork.test(m.section(),m.cell())&&crewGuard.test(m.builder(),m.section())&&people.isBuilder(m.builder(),m.tower())&&people.require(m.builder()).jobGeneration()==m.jobGeneration()&&builds.task(m.section(),m.cell()).filter(t->t.state()==BuildPlanRegistry.State.PENDING&&t.tower().equals(m.tower())&&eligible.test(t)).isPresent();}
+    public boolean current(Mandate m){return needsWork.test(m.section(),m.cell())&&crewGuard.test(m.builder(),m.section())&&people.isBuilder(m.builder(),m.tower())&&people.require(m.builder()).jobGeneration()==m.jobGeneration()&&builds.task(m.section(),m.cell()).filter(t->t.state()==BuildPlanRegistry.State.PENDING&&t.tower().equals(m.tower())&&eligible.test(t)&&builds.selectableWorksite(t)).isPresent();}
     public Transition<Mandate> planAssign(UUID builder,TowerId tower,UUID section,CellKey cell,UUID anchor,Set<RouteNetwork.Mode> modes,int budget,SitePort proof){
         journal.requirePlanning();var p=people.require(builder);var t=builds.task(section,cell).orElseThrow();
-        if(!needsWork.test(section,cell)||!crewGuard.test(builder,section)||!people.isBuilder(builder,tower)||t.state()!=BuildPlanRegistry.State.PENDING||!eligible.test(t)||!t.tower().equals(tower)||!available(builder,cell)||trips.trip(builder).isPresent())throw new Unavailable("worksite unavailable");
+        if(!needsWork.test(section,cell)||!crewGuard.test(builder,section)||!people.isBuilder(builder,tower)||t.state()!=BuildPlanRegistry.State.PENDING||!eligible.test(t)||!builds.selectableWorksite(t)||!t.tower().equals(tower)||!available(builder,cell)||trips.trip(builder).isPresent())throw new Unavailable("worksite unavailable");
         var n=routes.node(anchor).orElseThrow(()->new Unavailable("unknown worksite anchor"));if(!n.tower().equals(tower)||!n.anchor().dimension().equals(cell.dimension())||!proof.candidate(p,t).filter(anchor::equals).isPresent())throw new Unavailable("worksite anchor not verified");
         var m=new Mandate(Math.addExact(admitted,1),builder,p.jobGeneration(),tower,section,cell,anchor);
         var events=new ArrayList<Event>();if(!p.anchor().equals(anchor)){tripScope=builder;try{events.addAll(trips.planStart(builder,p.revision(),anchor,modes,budget).events());}finally{tripScope=null;}}events.add(event("worksite.assign.v1",m));
-        long required=duration(p,t,proof);if(required>0)events.add(progressEvent("worksite.work.v1",new WorkProgress(m.serial(),required,0,-1)));
+        long required=requiredDuration(m,p,t,proof);if(required>0)events.add(progressEvent("worksite.work.v1",new WorkProgress(m.serial(),required,0,-1)));
         return Transition.of(m,events);
+    }
+    private long requiredDuration(Mandate m,PersonRegistry.Person p,BuildPlanRegistry.Task task,SitePort proof){
+        long required=duration(p,task,proof);
+        if(requiresMandate.test(m.builder())&&builds.worksiteCells(m.section(),m.cell()).size()>1&&required==0)throw new Unavailable("paid door requires configured work time");
+        return required;
     }
     public Optional<WorkProgress> progress(Mandate m){journal.requireHealthy();return Optional.ofNullable(progress.get(m.serial()));}
     /** Pre-frame witness of the exact completed, still-held timed mandate. No legacy untimed credit. */
@@ -93,6 +104,15 @@ public final class WorksiteBook {
         journal.requireFrameValidation();var m=byBuilder.get(builder);if(m==null||m.serial()!=serial||!m.section().equals(section)||!m.cell().equals(cell)||!m.tower().equals(tower)||m.jobGeneration()!=jobGeneration)return Optional.empty();
         var p=people.forFrameValidation(builder);if(p.body().state()!=PersonRegistry.BodyState.NONE||p.jobGeneration()!=jobGeneration||!p.anchor().equals(m.anchor())||p.job().type()!=PersonRegistry.Employment.TOWER||!tower.equals(p.job().tower())||!Set.of("BUILDER","FOREMAN").contains(p.job().role())||trips.hasTripForFrameValidation(builder))return Optional.empty();
         return Optional.ofNullable(progress.get(serial)).filter(WorkProgress::complete);
+    }
+    /** Durable paid-pair obligation for replay validation. Live body/worksite observations
+     * remain separate and must be obtained by CrewWork at execution. */
+    public Optional<Mandate> paidDoorForFrame(UUID section,CellKey lower){
+        journal.requireFrameValidation();var m=byCell.get(lower);
+        if(m==null||!m.section().equals(section)||!m.cell().equals(lower)||!builds.worksiteCells(section,lower).stream().allMatch(c->m.equals(byCell.get(c))))return Optional.empty();
+        var credit=progress.get(m.serial());var p=people.forFrameValidation(m.builder());
+        if(credit==null||!credit.complete()||!p.anchor().equals(m.anchor())||p.jobGeneration()!=m.jobGeneration()||trips.hasTripForFrameValidation(m.builder()))return Optional.empty();
+        return p.body().state()==PersonRegistry.BodyState.ACTIVE&&p.job().type()==PersonRegistry.Employment.TOWER&&m.tower().equals(p.job().tower())&&Set.of("BUILDER","FOREMAN").contains(p.job().role())?Optional.of(m):Optional.empty();
     }
     public boolean workEarned(Mandate m){var p=progress.get(m.serial());return p==null||p.complete();}
     public OptionalLong nextFutureWorkDue(long now){journal.requireHealthy();var due=workDeadlines.higherKey(now);return due==null?OptionalLong.empty():OptionalLong.of(due);}
@@ -133,8 +153,12 @@ public final class WorksiteBook {
     }
     private void apply(Event e){var m=decode(e);if(m.serial()!=Math.addExact(admitted,1))throw new IllegalStateException("worksite serial");admitted=m.serial();install(m);}
     private void restore(Event e){var m=decode(e);if(m.serial()>admitted)throw new IllegalStateException("worksite beyond watermark");install(m);}
-    private void install(Mandate m){if(byBuilder.putIfAbsent(m.builder(),m)!=null||byCell.putIfAbsent(m.cell(),m)!=null)throw new IllegalStateException("duplicate worksite reservation");builders.add(m.builder());if(!activeSerials.add(m.serial()))throw new IllegalStateException("duplicate worksite serial");}
-    private void release(Event e){var m=decode(e);if(!byBuilder.remove(m.builder(),m)||!byCell.remove(m.cell(),m))throw new IllegalStateException("stale worksite release");builders.remove(m.builder());activeSerials.remove(m.serial());updateDeadline(progress.remove(m.serial()),-1); }
+    private void install(Mandate m){
+        var cells=builds.worksiteCells(m.section(),m.cell());
+        if(byBuilder.containsKey(m.builder())||cells.stream().anyMatch(byCell::containsKey))throw new IllegalStateException("duplicate worksite reservation");
+        byBuilder.put(m.builder(),m);cells.forEach(c->byCell.put(c,m));builders.add(m.builder());if(!activeSerials.add(m.serial()))throw new IllegalStateException("duplicate worksite serial");
+    }
+    private void release(Event e){var m=decode(e);if(!byBuilder.remove(m.builder(),m))throw new IllegalStateException("stale worksite release");for(var cell:builds.worksiteCells(m.section(),m.cell()))if(!byCell.remove(cell,m))throw new IllegalStateException("stale worksite cell release");builders.remove(m.builder());activeSerials.remove(m.serial());updateDeadline(progress.remove(m.serial()),-1); }
     private static Event progressEvent(String kind,WorkProgress p){return Event.of(kind,p.mandate(),p.required(),p.earned(),p.through());}
     private static WorkProgress decodeProgress(Event e){var f=e.fields();return new WorkProgress(Long.parseLong(f.get(0)),Long.parseLong(f.get(1)),Long.parseLong(f.get(2)),Long.parseLong(f.get(3)));}
     private void installProgress(Event e){var next=decodeProgress(e);var old=progress.get(next.mandate());

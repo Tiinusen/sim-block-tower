@@ -51,6 +51,7 @@ public final class ScaffoldSupportRegistry {
     public Optional<UUID> nextActive(UUID after){journal.requireHealthy();if(activeIds.isEmpty())return Optional.empty();var next=after==null?activeIds.first():activeIds.higher(after);return Optional.of(next==null?activeIds.first():next);}
     private java.util.function.Predicate<CellKey> admission=c->true;
     public void installAdmissionGuard(java.util.function.Predicate<CellKey> guard){journal.checkThread();admission=Objects.requireNonNull(guard);}
+    public boolean activeForFrame(CellKey cell){journal.requireFrameValidation();return active.containsKey(cell);}
     public boolean hasActiveWithin(java.util.function.Predicate<CellKey> region){journal.requireHealthy();return active.keySet().stream().anyMatch(region);}
     public boolean hasActive(CellKey cell){journal.requireHealthy();return active.containsKey(cell);}
     public Optional<View> activeAt(CellKey cell){journal.requireHealthy();var id=active.get(cell);return id==null?Optional.empty():Optional.of(record(id).view());}

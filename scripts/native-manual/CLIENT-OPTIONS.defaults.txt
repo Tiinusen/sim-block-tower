@@ -1,4 +1,4 @@
-# Isolated disposable manual client; never apply to normal .minecraft.
+# Isolated persistent ordinary Play client; defaults applied only once; never apply to normal .minecraft.
 onboardAccessibility:false
 narrator:0
 narratorHotkey:false

@@ -1,0 +1,97 @@
+{
+  "boundary": "Local exact Foundation JVM proof with real durable owners and FileJournal; synthetic paired physical port and fault injection, native NOT_RUN",
+  "predecessor_workspace_archive_sha256": "90aa3de112f27fa7a3fc51f8084e322bc8d7feba2fdbadcd6f7e1a106529f794",
+  "predecessor_production_map_sha256": "598220895787469450813ae9e6f3ca2de0096dbd88264a393344ada9afc42d9a",
+  "production_map_sha256": "06882e91075fd2658384c7364a1a66a5b96e9a20351c71d8a1df0085aea4a37e",
+  "production_count": 130,
+  "unchanged_predecessor_production_count": 120,
+  "historical_test_count": 56,
+  "changed_or_added_production": {
+    "src/main/java/com/simblocktower/foundation/InitialShaftConstructionPlan.java": "5b0e010e05b8dd075d8159f23dc9faa1ef2bc1906f09af1af4237175360ca9d7",
+    "src/main/java/com/simblocktower/foundation/SimulationRoot.java": "214e62822818612b0a8078e573798c38a102e41a25a71a7178dc8292826b7e5f",
+    "src/main/java/com/simblocktower/foundation/construction/BuildAssignments.java": "060bd0834a1d3af9e1e37d26d9ab6f5b5283c5470e6ce0711e012bef838b5c61",
+    "src/main/java/com/simblocktower/foundation/construction/BuildExecutor.java": "aecfe262684aaeb3f2f6816ff3d1475aa1955bf79cc07ac347d5931f2161a115",
+    "src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java": "12ef19955a317bed480c7865316c74c73e5210be00aebe87f7f096fae6d35f56",
+    "src/main/java/com/simblocktower/foundation/construction/InitialDoorPlacement.java": "ab5c51ec24177bba8fd213cb86abb339290089a22f2fbdedf226f134947396e2",
+    "src/main/java/com/simblocktower/foundation/core/IronDoorFingerprint.java": "c1b4a478be3fe2bae00a4f425c7f1cd4fff780d2e07e723830bcd52a035d07cb",
+    "src/main/java/com/simblocktower/foundation/lift/StationDoor.java": "25fb47c567ab1ff2000e4e5a7979167a01be66ba90d4da5b87bf680fa6409a7d",
+    "src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java": "1649d78ece463297ee42f87ecb5fb5977cdfe45d3a745e05c96fed3efd963573",
+    "src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java": "6e9d755b67824d0c3f35ce970d845258911e42cb4362f9e39e8cc4d278f2faa7"
+  },
+  "source_identity": {
+    "ledger": "scripts/active-source-revisions.json",
+    "ledger_sha256": "5bb2a79f9fd1fef0c2e99470c7e8cd867c780044559cc401b40ada12502d7ee4",
+    "revisions": [
+      {
+        "id": "loaded-board-recovery",
+        "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+        "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+        "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+      },
+      {
+        "id": "station-access-registration",
+        "recipe": "scripts/source-revisions/station-access-registration.json",
+        "sha256": "cd29836ff9537627e5ce4db3379d88ac668b562b2f696a6c365ffc0e4f02bd1a",
+        "evidence": ".topics/work/tasks/transport-stability/003-5-station-access-registration-and-replay.trace.md"
+      },
+      {
+        "id": "station-room-commissioning",
+        "recipe": "scripts/source-revisions/station-room-commissioning.json",
+        "sha256": "2d166b5139b9c19f37540fe0428872598d71760285174de2c596676c6af62efb",
+        "evidence": ".topics/work/tasks/transport-stability/003-6-station-room-commissioning.trace.md"
+      },
+      {
+        "id": "station-observation-lifecycle",
+        "recipe": "scripts/source-revisions/station-observation-lifecycle.json",
+        "sha256": "1c9e96ecd7bdb682a49d927493debc6e7d48f09fec40d9693cf135bd31af2d30",
+        "evidence": ".topics/work/tasks/transport-stability/003-7-station-observation-lifecycle.trace.md"
+      },
+      {
+        "id": "initial-shaft-readback",
+        "recipe": "scripts/source-revisions/initial-shaft-readback.json",
+        "sha256": "cec353e648f55d730c6beac954a10bc44e54a54ff13e221b9e2a8e637fce4269",
+        "evidence": ".topics/work/tasks/transport-stability/003-8-initial-shaft-readback.trace.md"
+      },
+      {
+        "id": "shaft-construction-handover",
+        "recipe": "scripts/source-revisions/shaft-construction-handover.json",
+        "sha256": "65fcf2e29e0bafe9695cbbfae5b6a854234e07f8afb5f4e9f65d2c1514739abd",
+        "evidence": ".topics/work/tasks/transport-stability/003-9-shaft-construction-handover.trace.md"
+      },
+      {
+        "id": "initial-door-construction",
+        "recipe": "scripts/source-revisions/initial-door-construction.json",
+        "sha256": "bd0a4812732874941618e2d16905005b64bc97bb1eb0828d0dd2e631d4e4d669",
+        "evidence": ".topics/work/tasks/transport-stability/003-10-initial-door-construction.trace.md"
+      }
+    ]
+  },
+  "results": {
+    "foundation_suites_passed": 54,
+    "architecture_negative_passed": true,
+    "activation_tests_passed": 59,
+    "native": "NOT_RUN",
+    "initial-door-check": 55,
+    "shaft-handover-check": 46,
+    "initial-shaft-check": 30,
+    "station-access-v1-check": 27,
+    "station-room-check": 34,
+    "station-attachment-check": 23
+  },
+  "sha256": {
+    ".topics/work/tasks/transport-stability/003-10-verification/InitialDoorConstructionCheck.java": "6f2c7ed16ab97c7c238218998ec62cbb8538de52f2d522ccd9c4708e9ca1c477",
+    ".topics/work/tasks/transport-stability/003-10-verification/activation-checks.txt": "c8fe8776f14d6ece833f734b0d213845b84effe9a6d4410bee52b42f627d59de",
+    ".topics/work/tasks/transport-stability/003-10-verification/canonical-source-revision.diff": "a4a90f4695b10583d6bb96ed7a6c69c46b04af6cd4b74fc26e51267a9c1761ef",
+    ".topics/work/tasks/transport-stability/003-10-verification/foundation-receipt.json": "5f44ac256e1f9a198a4d3b4403d31d00d5c08b530feb2e09e91b0ffc75a4d61d",
+    ".topics/work/tasks/transport-stability/003-10-verification/foundation.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b",
+    ".topics/work/tasks/transport-stability/003-10-verification/initial-check-failure.txt": "d7905a1ed9f99004252d44da86cc48bf18e908571afd37f8c830026bcf800b80",
+    ".topics/work/tasks/transport-stability/003-10-verification/initial-door-check.txt": "c1e1fcbb4365539c783404ed5e4786fdb5039ad15c5d0cfb7ddd9bfcf924f3db",
+    ".topics/work/tasks/transport-stability/003-10-verification/initial-shaft-check.txt": "9aff867039fec24052d960d7d87eaa8879f0bd3d482f72a053044a0f4ab93f6f",
+    ".topics/work/tasks/transport-stability/003-10-verification/java-version.txt": "1e80fcb0a5daf6c7876878ee37c8df651e5cb00d5dbfb2187f11e9fb9c9344b7",
+    ".topics/work/tasks/transport-stability/003-10-verification/preliminary-foundation.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b",
+    ".topics/work/tasks/transport-stability/003-10-verification/shaft-handover-check.txt": "e2be4152a06c991deada17bf8f4ae8e2ff3530e32d0425983fb60b16bc906318",
+    ".topics/work/tasks/transport-stability/003-10-verification/station-access-v1-check.txt": "9fd851606ba2ed76a7aeaee6de5d93eb17d0352d83732e98cac4dd07ab1308c6",
+    ".topics/work/tasks/transport-stability/003-10-verification/station-attachment-check.txt": "fdb69f7038b0948aa33396d586af4804e2f11b290d9ed4968352c41325f92652",
+    ".topics/work/tasks/transport-stability/003-10-verification/station-room-check.txt": "3a7b3830b0f480c417cea074f74a54b446734f1a3239eb35ae5690d7d7b70535"
+  }
+}

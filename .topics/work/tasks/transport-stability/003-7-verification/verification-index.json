@@ -1,0 +1,66 @@
+{
+  "boundary": "Local exact Foundation JVM evidence; synthetic physical world, watches and initial shaft proof; native adapter source membership only, native NOT_RUN",
+  "predecessor_workspace_archive_sha256": "ebc88c4b463d8619cc61472a8ec843311305a5715aa451be7205851fc5b559c0",
+  "predecessor_production_map_sha256": "d1ba051bbc99237a40bf5fe26d7bc1725e081af09db8233cd2aa3573bee2e0a0",
+  "production_map_sha256": "75fc9326b42e5075448348e27acf846f3da32f2d6922a79c952953f6d641ccf8",
+  "production_count": 124,
+  "unchanged_production_count": 120,
+  "historical_test_count": 56,
+  "changed_or_added_production": {
+    "src/main/java/com/simblocktower/foundation/StationAccessAttachment.java": "bc6238aecc449afc47bde63fcdffeb9d55e7c8e53d6f2c1356dc50d91934ec24",
+    "src/main/java/com/simblocktower/foundation/StationAccessCommissioning.java": "ce9a11fdc6917ff2a03f16134f0ce61f3611a10a286e9b425a6cb0c20aadb1e2",
+    "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java": "becab9b5689b7a0a7917aa74dc24de50dc106203b8fc508ed7820cc5759d1651",
+    "src/main/java/com/simblocktower/neoforge/SimBlockTower.java": "6c46537c8ff278fdcf1ae6ae271620e7f5b6a144d5a75747e4d51b51b48a2064"
+  },
+  "source_identity": {
+    "ledger": "scripts/active-source-revisions.json",
+    "ledger_sha256": "e2fea339004691e14c98b3131cda1b60eb31a48c384afe2158282b806eced4da",
+    "revisions": [
+      {
+        "id": "loaded-board-recovery",
+        "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+        "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+        "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+      },
+      {
+        "id": "station-access-registration",
+        "recipe": "scripts/source-revisions/station-access-registration.json",
+        "sha256": "cd29836ff9537627e5ce4db3379d88ac668b562b2f696a6c365ffc0e4f02bd1a",
+        "evidence": ".topics/work/tasks/transport-stability/003-5-station-access-registration-and-replay.trace.md"
+      },
+      {
+        "id": "station-room-commissioning",
+        "recipe": "scripts/source-revisions/station-room-commissioning.json",
+        "sha256": "2d166b5139b9c19f37540fe0428872598d71760285174de2c596676c6af62efb",
+        "evidence": ".topics/work/tasks/transport-stability/003-6-station-room-commissioning.trace.md"
+      },
+      {
+        "id": "station-observation-lifecycle",
+        "recipe": "scripts/source-revisions/station-observation-lifecycle.json",
+        "sha256": "1c9e96ecd7bdb682a49d927493debc6e7d48f09fec40d9693cf135bd31af2d30",
+        "evidence": ".topics/work/tasks/transport-stability/003-7-station-observation-lifecycle.trace.md"
+      }
+    ]
+  },
+  "results": {
+    "foundation_suites_passed": 54,
+    "architecture_negative_passed": true,
+    "activation_exit": 0,
+    "activation_tests_passed": 59,
+    "station_attachment_checks_passed": 23,
+    "station_room_checks_passed": 34,
+    "station_access_v1_checks_passed": 27,
+    "native": "NOT_RUN"
+  },
+  "sha256": {
+    ".topics/work/tasks/transport-stability/003-7-verification/StationAttachmentCheck.java": "981b80d9ba0300afe1c398eaeb9ad2ecd278ea89f63bec96577e6b3371bdd5f5",
+    ".topics/work/tasks/transport-stability/003-7-verification/activation-checks.txt": "72275fe3920dc9837be3071658e223008a404a92c73bff74be0ff91c4ea34bf3",
+    ".topics/work/tasks/transport-stability/003-7-verification/canonical-source-revision.diff": "10d3d4bed24c3bdb18d6bfb313c3ce5953be43f9d81d7f4208ebd15dcb0cb839",
+    ".topics/work/tasks/transport-stability/003-7-verification/foundation-receipt.json": "4c0da9d756ca5189a93c21eb0ce3cf70be963025225cad759394e430923bb989",
+    ".topics/work/tasks/transport-stability/003-7-verification/foundation.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b",
+    ".topics/work/tasks/transport-stability/003-7-verification/java-version.txt": "4576569d85fcea08882dfe278885a5e63419cea8aed0630b059830bbe4ad1826",
+    ".topics/work/tasks/transport-stability/003-7-verification/station-access-v1-check.txt": "9fd851606ba2ed76a7aeaee6de5d93eb17d0352d83732e98cac4dd07ab1308c6",
+    ".topics/work/tasks/transport-stability/003-7-verification/station-attachment-check.txt": "fdb69f7038b0948aa33396d586af4804e2f11b290d9ed4968352c41325f92652",
+    ".topics/work/tasks/transport-stability/003-7-verification/station-room-check.txt": "3a7b3830b0f480c417cea074f74a54b446734f1a3239eb35ae5690d7d7b70535"
+  }
+}

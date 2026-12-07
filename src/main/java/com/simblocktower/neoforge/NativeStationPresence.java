@@ -72,7 +72,7 @@ public final class NativeStationPresence implements BodyPort, ReceptionBook.Pres
     public static String bindingMarker(UUID save,UUID person,long generation){if(generation<1)throw new IllegalArgumentException("body generation");return Objects.requireNonNull(save)+":"+Objects.requireNonNull(person)+":"+generation;}
     private static CellKey dy(CellKey c,int delta){return new CellKey(c.dimension(),c.x(),Math.addExact(c.y(),delta),c.z());}
     private static boolean footprint(RoomVolumeReadback room,CellKey c){return DIM.equals(c.dimension())&&"air".equals(room.expected().get(c))&&"air".equals(room.expected().get(dy(c,1)))&&Set.of("stone","iron").contains(room.expected().getOrDefault(dy(c,-1),""));}
-    private boolean atRecordedAnchor(Person p,Node node){return !closed&&!uncertain&&root.people.person(p.id()).filter(p::equals).isPresent()&&root.routes.node(node.id()).filter(node::equals).isPresent()&&p.anchor().equals(node.id())&&root.lifts.ticket(p.id()).isEmpty();}
+    private boolean atRecordedAnchor(Person p,Node node){return !closed&&!uncertain&&runtime.mobilityCurrent()&&root.people.person(p.id()).filter(p::equals).isPresent()&&root.routes.node(node.id()).filter(node::equals).isPresent()&&p.anchor().equals(node.id())&&root.lifts.ticket(p.id()).isEmpty();}
     private boolean eligible(Person p,Node node){return atRecordedAnchor(p,node)&&root.trips.trip(p.id()).isEmpty();}
     /** PopulationLifecycle admits a visitor and its first trip atomically. A first body may
      * materialize at that trip's actual origin, but never after a virtual leg has completed. */
@@ -154,7 +154,7 @@ public final class NativeStationPresence implements BodyPort, ReceptionBook.Pres
     }
     private void report(SpawnRequest r,String reason,Villager v){
         if(reason.equals(r.observation))return;r.observation=reason;
-        System.out.println("SBT_BODY person="+r.original.id()+" entity="+r.entity()+" state="+r.state+" reason="+reason+" post="+runtime.posts()+" ground="+(v!=null&&v.onGround())+" noAI="+(v!=null&&v.isNoAi()));
+        if(runtime.diagnostic())System.out.println("SBT_BODY person="+r.original.id()+" entity="+r.entity()+" state="+r.state+" reason="+reason+" post="+runtime.posts()+" ground="+(v!=null&&v.onGround())+" noAI="+(v!=null&&v.isNoAi()));
     }
     @Override public boolean uniqueBodyAt(Person p,UUID entity,long generation,Node node){
         owner();if(!bodyAnchorEligible(p,node))return false;var room=stations.get(node.id());if(room==null)return false;
@@ -165,7 +165,7 @@ public final class NativeStationPresence implements BodyPort, ReceptionBook.Pres
     @Override public boolean uniqueCurrentBody(Person p,UUID entity,long generation){owner();var node=root.routes.node(p.anchor()).orElse(null);return node!=null&&uniqueBodyAt(p,entity,generation,node);}
     @Override public boolean current(Person p,UUID node){owner();var b=p.body();return root.trips.trip(p.id()).isEmpty()&&p.anchor().equals(node)&&b.state()==BodyState.ACTIVE&&root.people.authorizes(p.id(),b.entity(),b.generation())&&uniqueCurrentBody(p,b.entity(),b.generation());}
     /** One canonical section/profile readback for both station and business admission. */
-    boolean qualified(Section section){owner();var room=sections.get(section.id());return !closed&&!uncertain&&room!=null&&room.completeCheck(section).matches();}
+    boolean qualified(Section section){owner();var room=sections.get(section.id());return !closed&&!uncertain&&runtime.mobilityCurrent()&&room!=null&&room.completeCheck(section).matches();}
     boolean coversReception(ReceptionBook.Layout layout){owner();var room=sections.get(layout.section());return layout.distinctRentalApplicant()&&room!=null&&room.profile().section().tower().equals(layout.tower())&&layout.nodes().stream().allMatch(n->stations.get(n)==room);}
     Villager confirmedAt(UUID person,UUID node){owner();var p=root.people.person(person).orElse(null);if(p==null||!current(p,node))return null;return body(p,p.body().entity(),p.body().generation());}
     /** Bounded server-side proximity check for the candidate interaction; not a UI or path proof. */
@@ -212,7 +212,7 @@ public final class NativeStationPresence implements BodyPort, ReceptionBook.Pres
     /** One rotating registered station per Post, only after opt-in to loaded movement.
      * Logical admission stays in PopulationLifecycle/PersonRegistry. No scan or invented person. */
     void advanceInitialDemand(){
-        owner();if(movement==null||!movementAvailable()||!root.healthy()||runtime.lane.metrics().inFlight()||pending.size()>=MAX_NODES)return;
+        owner();if(movement==null||!movementAvailable()||!root.healthy()||runtime.lane.metrics().inFlight()||pending.size()>=MAX_NODES||!runtime.mobilityCurrent())return;
         UUID station=stationOrder.get(stationCursor);stationCursor=(stationCursor+1)%stationOrder.size();
         root.people.nextInitialBodyAt(station,initialAfter.get(station)).ifPresent(id->{initialAfter.put(station,id);requestInitialBody(id);});
     }
@@ -224,7 +224,7 @@ public final class NativeStationPresence implements BodyPort, ReceptionBook.Pres
         if(state==AsyncCommandLane.State.UNKNOWN){finish(r,SpawnState.AMBIGUOUS);return;}
         if(state==AsyncCommandLane.State.REJECTED){finish(r,SpawnState.REJECTED);return;}
         if(!root.healthy()){finish(r,SpawnState.AMBIGUOUS);return;}
-        if(state!=AsyncCommandLane.State.SUCCEEDED||runtime.lane.metrics().inFlight())return;
+        if(state!=AsyncCommandLane.State.SUCCEEDED||runtime.lane.metrics().inFlight()||!runtime.mobilityCurrent())return;
         if(r.state==SpawnState.CREATED||r.state==SpawnState.WAIT_CONFIRM_ACK){advanceConfirmation(r);return;}
         var p=root.people.require(r.original.id());var reserved=r.ticket.value();
         if(!p.body().equals(reserved.body())||!initialEligible(p,r.node)||p.body().state()!=BodyState.RESERVED||!p.body().entity().equals(r.entity())||uncertain){finish(r,SpawnState.AMBIGUOUS);return;}

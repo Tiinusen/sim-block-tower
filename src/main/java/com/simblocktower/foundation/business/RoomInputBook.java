@@ -47,6 +47,16 @@ public final class RoomInputBook {
         if(ordered!=null&&!ordered.matchesRegisteredProfile(section.id(),binding.digest()))throw new IllegalArgumentException("different live observation profile");
         bindings.validateNew(binding);return Transition.of(true,RoomProfileBindings.event(RoomProfileBindings.BIND,binding));
     }
+    /** Physical-only transit commission: the actual complete static profile is the only
+     * registration witness, and its reviewed recipe and commissioned phase commit together. */
+    public Transition<RoomCommissioning.Step> planCommissionTransit(RoomVolumeReadback p,WorldCellsPort world){
+        journal.requirePlanning();var section=p.profile().section();var v=commissioning.view(section.id()).orElseThrow(()->new IllegalArgumentException("transit not declared"));
+        var i=v.intent();var phase=commissioning.transitPhase(i);
+        if(!p.boundToWorld(world)||!TransitRoomProfile.current(i,p.profile(),builds))return Transition.done(new RoomCommissioning.Step(false,"CURRENT_TRANSIT_OWNERSHIP_REQUIRED"));
+        Event binding;try{binding=commissionBinding(i,p,false);}catch(IllegalArgumentException ex){return Transition.done(new RoomCommissioning.Step(false,"REVIEWED_TRANSIT_PROFILE_REJECTED"));}
+        if(!p.current(section))return Transition.done(new RoomCommissioning.Step(false,"CURRENT_FULL_TRANSIT_PROOF_MISSING"));
+        return Transition.of(new RoomCommissioning.Step(true,"TRANSIT_COMMISSIONED"),phase,binding);
+    }
     /** All offices in this explicitly composed runtime require a reviewed profile at commission.
      * Missing or rejected profiles wait in the ordinary commission sweep; other room kinds and
      * legacy test/runtime composition are unchanged. No observation fact or offscreen proof. */
@@ -98,7 +108,7 @@ public final class RoomInputBook {
     public Transition<Boolean> planReviewProfile(RoomVolumeReadback p,long expectedGeneration){
         journal.requirePlanning();var i=scopeIntent(p);requireReviewedAnchors(i,p);var s=p.profile().section();var g=bindings.requireGeneration(s.id(),expectedGeneration);
         var b=new RoomProfileBindings.Binding(s.id(),i.room(),s.tower(),p.profileIdentity(),p.expected().size(),RoomProfileRecipe.of(p.profile()));
-        if(!p.logicalDependenciesCurrent(builds,routes,gateway,s))throw new IllegalArgumentException("review dependencies not current");
+        if(!p.logicalDependenciesCurrent(builds,routes,gateway,s)||i.kind()==RoomCommissioning.Kind.TRANSIT&&!TransitRoomProfile.current(i,p.profile(),builds))throw new IllegalArgumentException("review dependencies not current");
         if(g.active()&&bindings.get(s.id()).filter(b::equals).isPresent())return Transition.done(false);
         requireDetached(s.id());return Transition.of(true,bindings.reviewEvent(b,expectedGeneration));
     }
@@ -117,7 +127,10 @@ public final class RoomInputBook {
     public Optional<RoomVolumeReadback> resolveBoundProfile(UUID section,WorldCellsPort port){
         journal.requireHealthy();var b=bindings.get(section).orElse(null);if(b==null)return Optional.empty();var s=builds.section(section).orElseThrow();
         var resolved=b.recipe().resolve(s,routes,b.digest()).map(p->new RoomVolumeReadback(p,builds,routes,gateway,port));
-        return resolved.filter(p->p.expected().size()==b.cells()&&p.logicalDependenciesCurrent(builds,routes,gateway,s));
+        return resolved.filter(p->p.expected().size()==b.cells()&&p.logicalDependenciesCurrent(builds,routes,gateway,s)&&transitCurrent(p));
+    }
+    private boolean transitCurrent(RoomVolumeReadback p){
+        var i=commissioning.view(p.profile().section().id()).orElseThrow().intent();return i.kind()!=RoomCommissioning.Kind.TRANSIT||TransitRoomProfile.current(i,p.profile(),builds);
     }
     public int retainedFacts(){journal.requireHealthy();return facts.size();}
     /** Must be planned at the current owner-thread observation, never from a captured boolean.
@@ -238,12 +251,22 @@ public final class RoomInputBook {
     }
     private void validateCommissionBinding(List<Event> events,Event e){
         var b=RoomProfileBindings.decode(e);bindings.validateNew(b);
-        if(facts.containsKey(b.section())||!commissioning.matchesPendingOfficeInputFrame(b.section(),b.room(),b.tower(),events))throw new IllegalArgumentException("profile binding requires same-frame office commission");
+        if(facts.containsKey(b.section()))throw new IllegalArgumentException("preexisting room fact");
+        var transit=commissioning.transitIntentForFrame(b.section());
+        if(transit.isPresent()){
+            if(!commissioning.matchesPendingTransitInputFrame(b,events))throw new IllegalArgumentException("profile binding requires same-frame transit commission");
+            validateTransitProfileForFrame(transit.orElseThrow(),b);
+        }else if(!commissioning.matchesPendingOfficeInputFrame(b.section(),b.room(),b.tower(),events))throw new IllegalArgumentException("profile binding requires same-frame office commission");
+    }
+    private void validateTransitProfileForFrame(RoomCommissioning.Intent i,RoomProfileBindings.Binding b){
+        var section=builds.verifiedSectionForFrame(b.section()).orElseThrow(()->new IllegalArgumentException("transit section not verified"));
+        var p=b.recipe().resolveForFrame(section,routes,b.digest()).orElseThrow(()->new IllegalArgumentException("transit reviewed route/digest mismatch"));
+        if(section.specs().size()+b.recipe().external().size()!=b.cells()||!TransitRoomProfile.forFrame(i,p,builds))throw new IllegalArgumentException("transit canonical scope not verified");
     }
     private void validateLifecycleFrame(List<Event> events,Event e){
         if(events.size()!=1)throw new IllegalArgumentException("profile lifecycle must be isolated");
         if(e.kind().equals(RoomProfileBindings.SUSPEND)){var g=bindings.validateSuspend(e);requireCommittedScope(g.section(),g.room(),g.tower());requireDetached(g.section());}
-        else{var b=bindings.validateReview(e);requireCommittedScope(b.section(),b.room(),b.tower());requireDetached(b.section());}
+        else{var b=bindings.validateReview(e);requireCommittedScope(b.section(),b.room(),b.tower());requireDetached(b.section());commissioning.transitIntentForFrame(b.section()).ifPresent(i->validateTransitProfileForFrame(i,b));}
     }
     private void requireCommittedScope(UUID section,UUID room,TowerId tower){if(!commissioning.matchesCommittedInputScope(section,room,tower))throw new IllegalArgumentException("invalid profile lifecycle scope");}
     private void validateBindingFrame(List<Event> events,Event e){
@@ -262,12 +285,21 @@ public final class RoomInputBook {
     private void install(Event e){var f=decode(e);validateNext(f);facts.put(f.section(),f);}
     private void restore(Event e){var f=decode(e);if(facts.putIfAbsent(f.section(),f)!=null)throw new IllegalStateException("duplicate room input snapshot");}
     public void validateRestored(){journal.requireHealthy();validateBindingsRestored();for(var f:facts.values()){var v=commissioning.view(f.section()).orElseThrow();if(v.phase()!=RoomCommissioning.Phase.COMMISSIONED||!v.intent().room().equals(f.room())||!v.intent().tower().equals(f.tower())||f.acceptedAt()>calendar.state().orElseThrow().cursor())throw new IllegalStateException("invalid restored room input scope");}}
-    private void validateBindingsRestored(){for(var g:bindings.guards()){
+    private void validateBindingsRestored(){
+        validateCommittedTransitGuards();
+        for(var g:bindings.guards()){
         var v=commissioning.view(g.section()).orElseThrow();var f=facts.get(g.section());if(v.phase()!=RoomCommissioning.Phase.COMMISSIONED||!v.intent().room().equals(g.room())||!v.intent().tower().equals(g.tower())||f!=null&&!f.profile().equals(g.digest()))throw new IllegalStateException("invalid restored profile guard");
     }for(var b:bindings.values()){
         var v=commissioning.view(b.section()).orElseThrow();var s=builds.section(b.section()).orElseThrow();var f=facts.get(b.section());
         if(v.phase()!=RoomCommissioning.Phase.COMMISSIONED||!v.intent().room().equals(b.room())||!s.tower().equals(b.tower())||s.specs().size()+b.recipe().external().size()!=b.cells()||f!=null&&!f.profile().equals(b.digest()))throw new IllegalStateException("invalid restored profile binding");
+        validateRestoredTransitBinding(v.intent(),b);
     }}
+    private void validateCommittedTransitGuards(){
+        for(var i:commissioning.committedTransit())if(bindings.guard(i.section()).filter(g->g.room().equals(i.room())&&g.tower().equals(i.tower())).isEmpty())throw new IllegalStateException("committed transit without reviewed profile guard");
+    }
+    private static void validateRestoredTransitBinding(RoomCommissioning.Intent i,RoomProfileBindings.Binding b){
+        if(i.kind()==RoomCommissioning.Kind.TRANSIT&&(!Set.copyOf(i.nodes()).equals(Set.copyOf(b.recipe().nodes()))||!b.recipe().states().isEmpty()))throw new IllegalStateException("invalid restored transit scope");
+    }
     private static Event event(String kind,Fact f){return Event.of(kind,f.section(),f.room(),f.tower().value(),f.profile(),f.revision(),f.acceptedAt(),f.observedVanillaTick(),f.condition());}
     private static Fact decode(Event e){var f=e.fields();return new Fact(UUID.fromString(f.get(0)),UUID.fromString(f.get(1)),new TowerId(UUID.fromString(f.get(2))),f.get(3),Long.parseLong(f.get(4)),Long.parseLong(f.get(5)),Long.parseLong(f.get(6)),Condition.valueOf(f.get(7)));}
     private Stream<Event> snapshot(){return Stream.concat(bindings.snapshot(),facts.values().stream().map(f->event(SNAP,f)));}

@@ -78,7 +78,7 @@ public final class NativePlayerCarrier implements AutoCloseable {
         s.body.setNoGravity(arm||s.originalGravity);s.body.setDeltaMovement(0,0,0);
         s.pending=new Frame(s.id,s.ticket,seq,arm,x(b),b.minY,z(b));s.acknowledged=false;s.sentAt=runtime.posts();
         send(s);
-        System.out.println("SBT_PLAYER_FRAME player="+s.body.getUUID()+" "+s.pending);
+        if(runtime.diagnostic())System.out.println("SBT_PLAYER_FRAME player="+s.body.getUUID()+" "+s.pending);
     }
     private void send(Session s){try{wire.frame(s.body,s.pending);}catch(RuntimeException ex){System.err.println("SBT_PLAYER_WIRE_WAIT "+s.id+" seq="+s.pending.sequence()+" "+ex);}}
     private void retry(Session s){if(runtime.posts()-s.sentAt>=RETRY_POSTS){s.sentAt=runtime.posts();send(s);}}
@@ -89,7 +89,7 @@ public final class NativePlayerCarrier implements AutoCloseable {
         var s=sessions.get(sender.getUUID());if(s==null||s.body!=sender||body(sender.getUUID())!=sender||s.pending==null||s.acknowledged)return false;
         var f=s.pending;
         if(!f.session().equals(ack.session())||f.ticket()!=ack.ticket()||f.sequence()!=ack.sequence()||f.armed()!=ack.armed()||!atFrame(sender,f)||!near(f.x(),f.y(),f.z(),ack.x(),ack.y(),ack.z(),CLIENT_TOLERANCE))return false;
-        s.acknowledged=true;System.out.println("SBT_PLAYER_ACK player="+sender.getUUID()+" session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" armed="+f.armed());return true;
+        s.acknowledged=true;if(runtime.diagnostic())System.out.println("SBT_PLAYER_ACK player="+sender.getUUID()+" session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" armed="+f.armed());return true;
     }
     /** Disposable same-column approach grant. Reaching it once must not cause a
      * player to walk backwards on the next Post just because the next cell is outside

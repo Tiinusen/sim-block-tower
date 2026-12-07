@@ -1,0 +1,27 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "30192762e5fb9e7943b9ca573129d22dc2c2b13b9a73e2e458b61e2e2412a3a3",
+  "changes": {
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+      "before_sha256": "d910e0bb6a751f91ca3d3f6a0dcec96241a9a7620e7fc5dcd6d6a04ee0990113",
+      "after_sha256": "8de5980bdd29637cff8821b04ba134b9b39821a9ec3c9a1c7fca90f9f7308a26"
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeInitialShaftRegistration.java": {
+      "before_sha256": "73afd2a0ef6387cd6183c1d0cde76395f13b452d13fc5acdf602ead7bff69659",
+      "after_sha256": "7461239ab0709776a4779e5369701d91d2dcdf7e8dc729c42953bb8c24687d3f"
+    },
+    "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java": {
+      "before_sha256": "9bad264889cd72373a5a8f8cb3bd492929259e5bc8ecad84eca928a5b693e9db",
+      "after_sha256": "8b9b52a574b00ecef30c63d59a09a3980be14ee02e89ba5bafd6ae841ee74a34"
+    },
+    "src/main/java/com/simblocktower/neoforge/SimBlockTower.java": {
+      "before_sha256": "dd5ced0f6f5fe7428e8232ff251a6ab38c1d5fb76a0d5e3e43ff99cf0b716c76",
+      "after_sha256": "f18f08f00a35d61a002b0943cd49e6a30f2d1a48c3f8f1c94236ab4c8a7a603f"
+    }
+  },
+  "additions": {
+    "src/main/java/com/simblocktower/foundation/InitialMobilityCommissioning.java": "3a61df4782f932f26b83b9c31810542f1bce7caded042c41fbb4738f4fb3813e",
+    "src/main/java/com/simblocktower/foundation/InitialMobilityPlan.java": "1a0f8c413abc3597663db21b3c1c7bd848f3b331d366cff3311a4edd5ff9d6d9",
+    "src/main/java/com/simblocktower/neoforge/OrdinaryInitialCommissioning.java": "47359f96ab6913ce77dcf9e70c1f099315d3ae87de6b2cc00a6a90be6c968727"
+  }
+}

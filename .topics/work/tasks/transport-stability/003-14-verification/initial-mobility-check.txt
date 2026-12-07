@@ -1,0 +1,56 @@
+PASS deterministic exact declaration
+PASS 780 shaft plus 378 station cells and six directed lift legs
+PASS exact non-overlapping plan Z_POS
+PASS exact non-overlapping plan Z_NEG
+PASS exact non-overlapping plan X_POS
+PASS exact non-overlapping plan X_NEG
+PASS invalid declaration rejected
+PASS invalid declaration rejected
+PASS invalid declaration rejected
+PASS invalid declaration rejected
+PASS empty world never starts or writes
+PASS host not automatically tower administrator
+PASS administrator alone cannot admit unpaid construction
+PASS direct trusted build registration cannot masquerade as paid order
+PASS conflict detected before other commands
+PASS consumed payment alone cannot qualify open crew order
+BUILT_SECTION 1/19
+BUILT_SECTION 2/19
+BUILT_SECTION 3/19
+BUILT_SECTION 4/19
+BUILT_SECTION 5/19
+BUILT_SECTION 6/19
+BUILT_SECTION 7/19
+BUILT_SECTION 8/19
+BUILT_SECTION 9/19
+BUILT_SECTION 10/19
+BUILT_SECTION 11/19
+BUILT_SECTION 12/19
+BUILT_SECTION 13/19
+BUILT_SECTION 14/19
+BUILT_SECTION 15/19
+BUILT_SECTION 16/19
+BUILT_SECTION 17/19
+BUILT_SECTION 18/19
+BUILT_SECTION 19/19
+PASS all exact sections paid and completed through existing crew, six grouped doors
+PASS all paid obligations drained before commissioning
+PASS loaded readback required before first route
+PASS partial station route/commission journal cannot activate ordinary runtime
+PASS all rooms commissioned after restart but independent shaft clearance denies registration
+PASS same initial commissioning registers actual Fleet transfer
+PASS shaft alone does not attach ordinary runtime
+PASS lift route staged before station commit 0
+PASS lift route staged before station commit 1
+PASS lift route staged before station commit 2
+PASS changed station physical state pauses partial resume
+PASS remaining route/profile commit LIFT_ROUTE_REGISTERED
+PASS remaining route/profile commit LIFT_ROUTE_REGISTERED
+PASS remaining route/profile commit LIFT_ROUTE_REGISTERED
+PASS remaining route/profile commit STATIONS_REGISTERED
+PASS all six directed lift routes before ordinary profile selection
+PASS completion is derived idempotently; no extra owner/cursor
+PASS ordinary scope ready for live attachment, no physical write or movement granted during commissioning
+PASS checkpoint is logical scope, no new physical proof
+PASS exact completed declaration retries without mutation
+INITIAL_MOBILITY_COMMISSIONING_CHECKS=36

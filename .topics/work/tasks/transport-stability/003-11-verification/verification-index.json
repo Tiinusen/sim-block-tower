@@ -1,0 +1,107 @@
+{
+  "boundary": "Local exact Foundation JVM evidence; actual owner commands and FileJournal, synthetic physical port and access policy; ordinary NeoForge composition source only; native NOT_RUN",
+  "predecessor_workspace_archive_sha256": "af880bfc2433c2daca65fa9e6561eace35caa44559ae516e440014d2ec73437e",
+  "predecessor_production_map_sha256": "06882e91075fd2658384c7364a1a66a5b96e9a20351c71d8a1df0085aea4a37e",
+  "production_map_sha256": "b7b2926e8f3d90469394c1cb282d6aca2bdb22ead78a6c1750e857fea82e855b",
+  "production_count": 132,
+  "unchanged_predecessor_production_count": 119,
+  "historical_test_count": 56,
+  "changed_or_added_production": {
+    "src/main/java/com/simblocktower/foundation/CanonicalMobilityScope.java": "ef614e76f8cc8dc484f31ae5bd8519e7f94f7c14433d1c6b6be279e358f64d35",
+    "src/main/java/com/simblocktower/foundation/SimulationDriver.java": "346436eb3c4af44c7617157055a92d441cd6b82bba1d45359c6605193ee5df1b",
+    "src/main/java/com/simblocktower/foundation/SimulationRoot.java": "bf2d64be632d5ffffa4b688592255da8e0ae37ed964046434fd3d80429e45bda",
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": "d910e0bb6a751f91ca3d3f6a0dcec96241a9a7620e7fc5dcd6d6a04ee0990113",
+    "src/main/java/com/simblocktower/neoforge/NativeCabinMotion.java": "b654c7a296c58ed48aa50ee7da0ffbe20059e032d0c1e53f8f81f6b41240f4ea",
+    "src/main/java/com/simblocktower/neoforge/NativeCabinReadback.java": "76dfe6e5f41199fadf706185674daca8c7c17c796f99b1d9b8203f6ed8425d32",
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": "a969037b8cca5a48fc9d2d7e14651732bf16f305ac74fbb91f5fa3b1fb039d6e",
+    "src/main/java/com/simblocktower/neoforge/NativeMovementController.java": "8560ab277ed0e7dd39d29820c1d2977dcbe79c7c2d4958c5ec09f7ed79e64cfd",
+    "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java": "9d7b5fab4fda46ed02d07f384278b25942eb05416b90c74ed2c1723e527c4f2b",
+    "src/main/java/com/simblocktower/neoforge/NativeStationPresence.java": "1889c5f5627af0f3729d3d300cfb421805052a6eb9630e3094ee426f59411415",
+    "src/main/java/com/simblocktower/neoforge/OrdinaryMobilityRuntime.java": "fae3b38d9767d715cf0a65de14a4d0b5144df78dfff4587c0a1d5e5ff4dc99bc",
+    "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java": "9bad264889cd72373a5a8f8cb3bd492929259e5bc8ecad84eca928a5b693e9db",
+    "src/main/java/com/simblocktower/neoforge/SimBlockTower.java": "dd5ced0f6f5fe7428e8232ff251a6ab38c1d5fb76a0d5e3e43ff99cf0b716c76"
+  },
+  "source_identity": {
+    "ledger": "scripts/active-source-revisions.json",
+    "ledger_sha256": "3b912fde7419615d1161003ac737cbc4626164d40272fdf68e0b2d76dc7dee03",
+    "revisions": [
+      {
+        "id": "loaded-board-recovery",
+        "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+        "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+        "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+      },
+      {
+        "id": "station-access-registration",
+        "recipe": "scripts/source-revisions/station-access-registration.json",
+        "sha256": "cd29836ff9537627e5ce4db3379d88ac668b562b2f696a6c365ffc0e4f02bd1a",
+        "evidence": ".topics/work/tasks/transport-stability/003-5-station-access-registration-and-replay.trace.md"
+      },
+      {
+        "id": "station-room-commissioning",
+        "recipe": "scripts/source-revisions/station-room-commissioning.json",
+        "sha256": "2d166b5139b9c19f37540fe0428872598d71760285174de2c596676c6af62efb",
+        "evidence": ".topics/work/tasks/transport-stability/003-6-station-room-commissioning.trace.md"
+      },
+      {
+        "id": "station-observation-lifecycle",
+        "recipe": "scripts/source-revisions/station-observation-lifecycle.json",
+        "sha256": "1c9e96ecd7bdb682a49d927493debc6e7d48f09fec40d9693cf135bd31af2d30",
+        "evidence": ".topics/work/tasks/transport-stability/003-7-station-observation-lifecycle.trace.md"
+      },
+      {
+        "id": "initial-shaft-readback",
+        "recipe": "scripts/source-revisions/initial-shaft-readback.json",
+        "sha256": "cec353e648f55d730c6beac954a10bc44e54a54ff13e221b9e2a8e637fce4269",
+        "evidence": ".topics/work/tasks/transport-stability/003-8-initial-shaft-readback.trace.md"
+      },
+      {
+        "id": "shaft-construction-handover",
+        "recipe": "scripts/source-revisions/shaft-construction-handover.json",
+        "sha256": "65fcf2e29e0bafe9695cbbfae5b6a854234e07f8afb5f4e9f65d2c1514739abd",
+        "evidence": ".topics/work/tasks/transport-stability/003-9-shaft-construction-handover.trace.md"
+      },
+      {
+        "id": "initial-door-construction",
+        "recipe": "scripts/source-revisions/initial-door-construction.json",
+        "sha256": "bd0a4812732874941618e2d16905005b64bc97bb1eb0828d0dd2e631d4e4d669",
+        "evidence": ".topics/work/tasks/transport-stability/003-10-initial-door-construction.trace.md"
+      },
+      {
+        "id": "ordinary-mobility-attachment",
+        "recipe": "scripts/source-revisions/ordinary-mobility-attachment.json",
+        "sha256": "5d12cef3766e35042cbd6244798075ffc6e8acce2cbb0cafac1b4f85b3e43eb1",
+        "evidence": ".topics/work/tasks/transport-stability/003-11-ordinary-mobility-attachment.trace.md"
+      }
+    ]
+  },
+  "results": {
+    "foundation_suites_passed": 54,
+    "architecture_negative_passed": true,
+    "activation_tests_passed": 59,
+    "native": "NOT_RUN",
+    "ordinary-scope-check": 32,
+    "initial-door-check": 55,
+    "shaft-handover-check": 46,
+    "initial-shaft-check": 30,
+    "station-access-v1-check": 27,
+    "station-room-check": 34,
+    "station-attachment-check": 23
+  },
+  "sha256": {
+    ".topics/work/tasks/transport-stability/003-11-verification/CanonicalMobilityScopeCheck.java": "acd499fb026441bcef7038e9befbbc60d956e8ca9d8055f422b38c23dde1da71",
+    ".topics/work/tasks/transport-stability/003-11-verification/activation-checks.txt": "b0dc82d38cccdfaa34d055cd29cde48d6c29d114580c0732fad50394899367e0",
+    ".topics/work/tasks/transport-stability/003-11-verification/canonical-source-revision.diff": "fef81ad98cb00529b1e4f800e8011c21a42e63db2a1497271c763e4dd81f6927",
+    ".topics/work/tasks/transport-stability/003-11-verification/foundation-receipt.json": "5f5d4ff08662e41ab7a4a0db040edf523584458ad41d5af9e1a4f2209de87f5f",
+    ".topics/work/tasks/transport-stability/003-11-verification/foundation.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b",
+    ".topics/work/tasks/transport-stability/003-11-verification/initial-check-failure.txt": "51efb15ebba6d13e9c5c87fec1c6ba268cb7a4687ce218a424432e92edb9bdbc",
+    ".topics/work/tasks/transport-stability/003-11-verification/initial-door-check.txt": "c1e1fcbb4365539c783404ed5e4786fdb5039ad15c5d0cfb7ddd9bfcf924f3db",
+    ".topics/work/tasks/transport-stability/003-11-verification/initial-shaft-check.txt": "9aff867039fec24052d960d7d87eaa8879f0bd3d482f72a053044a0f4ab93f6f",
+    ".topics/work/tasks/transport-stability/003-11-verification/java-version.txt": "068457e86c3734f8890f4ef88e575da255cfa86038bfad91e3c2b5614a38cab3",
+    ".topics/work/tasks/transport-stability/003-11-verification/ordinary-scope-check.txt": "55f54c1926c7dca2296b11db3c8b07d18dce5e3b6729aaaf0d119e64d60a0d73",
+    ".topics/work/tasks/transport-stability/003-11-verification/shaft-handover-check.txt": "e2be4152a06c991deada17bf8f4ae8e2ff3530e32d0425983fb60b16bc906318",
+    ".topics/work/tasks/transport-stability/003-11-verification/station-access-v1-check.txt": "9fd851606ba2ed76a7aeaee6de5d93eb17d0352d83732e98cac4dd07ab1308c6",
+    ".topics/work/tasks/transport-stability/003-11-verification/station-attachment-check.txt": "fdb69f7038b0948aa33396d586af4804e2f11b290d9ed4968352c41325f92652",
+    ".topics/work/tasks/transport-stability/003-11-verification/station-room-check.txt": "3a7b3830b0f480c417cea074f74a54b446734f1a3239eb35ae5690d7d7b70535"
+  }
+}

@@ -111,6 +111,10 @@ public final class WorldMutationGateway {
     public CellInputWatch.Metrics inputWatchMetrics(){return inputWatches.metrics();}
     /** Pre-frame identity for a logical receipt before any physical attempt. No native read. */
     public boolean unusedBaselineForFrame(CellKey key,TowerId tower,long revision,String before,OperationId operation){j.requireFrameValidation();var c=cells.get(key);return c!=null&&!c.quarantined()&&c.owner().equals(tower)&&c.revision()==revision&&c.expected().equals(before)&&!active.containsKey(key)&&!operations.containsKey(operation);}
+    /** Historical frame validation only; not a loaded-world observation. */
+    public boolean verifiedBaselineForFrame(CellKey key,TowerId owner,String expected){
+        j.requireFrameValidation();var c=cells.get(key);return c!=null&&!c.quarantined()&&c.owner().equals(owner)&&c.expected().equals(expected)&&!active.containsKey(key)&&!resources.fencedForFrame(key);
+    }
     public Optional<Cell> cellState(CellKey key){j.requireHealthy();return Optional.ofNullable(cells.get(key));}
     private static Transition<Result> done(Code c,String s){return Transition.done(result(c,s));}
     private static Transition<Result> change(Code c,String s,Event... events){return Transition.of(result(c,s),events);}
@@ -254,6 +258,9 @@ public final class WorldMutationGateway {
     /** Same composition root, recovery-only authorization for this original group. */
     public void installGroupRecoveryGuard(java.util.function.Predicate<CellGroup> guard){if(groupRecoveryGuardInstalled)throw new IllegalStateException("group recovery guard already installed");groupRecoveryGuard=Objects.requireNonNull(guard);groupRecoveryGuardInstalled=true;}
     public Optional<GroupEntry> group(OperationId id){j.requireHealthy();return Optional.ofNullable(groups.get(id));}
+    /** Historical pre-frame reads for paired construction validation; no physical proof. */
+    public Optional<GroupEntry> groupForFrame(OperationId id){j.requireFrameValidation();return Optional.ofNullable(groups.get(id));}
+    public CellGroup groupAttemptForFrame(Event e){j.requireFrameValidation();if(!e.kind().equals("cell.group.attempt.v1"))throw new IllegalArgumentException("group attempt event required");return decodeGroup(e).intent();}
     private static Event groupEvent(String kind,GroupEntry entry){
         var g=entry.intent();var data=new StringJoiner("\n");
         for(var d:g.cells()){var k=d.key();data.add(String.join("\t",k.dimension(),""+k.x(),""+k.y(),""+k.z(),""+d.revision(),d.before(),d.after()));}

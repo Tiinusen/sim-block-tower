@@ -80,6 +80,7 @@ public final class LogicalBuildBook {
     public boolean workFinished(UUID section){return builds.pending(section).stream().noneMatch(t->needsWork(section,t.spec().cell()));}
     public int activeCount(){journal.requireHealthy();return active.size();}
     public Optional<Receipt> next(long after){journal.requireHealthy();if(active.isEmpty())return Optional.empty();var e=active.higherEntry(after);return Optional.of((e==null?active.firstEntry():e).getValue());}
+    public boolean activeWithinForFrame(Predicate<CellKey> volume){journal.requireFrameValidation();return active.values().stream().anyMatch(r->volume.test(r.key().cell()));}
     public boolean hasActiveWithin(Predicate<CellKey> volume){journal.requireHealthy();return active.values().stream().anyMatch(r->volume.test(r.key().cell()));}
     public boolean allowsOrdinaryCell(CellKey cell){var t=builds.claimAt(cell).orElse(null);return t==null||needsWork(t.section(),cell);}
     public boolean allowsWrite(OperationId operation,CellKey cell){

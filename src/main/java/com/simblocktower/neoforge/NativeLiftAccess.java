@@ -77,16 +77,17 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         motion=candidate;read=motion.observations();
     }
     private void owner(){if(Thread.currentThread()!=owner)throw new IllegalStateException("lift access owner only");}
-    private boolean readable(){return !closed&&presence.movementAvailable()&&runtime.root.healthy()&&!runtime.lane.metrics().inFlight();}
+    private boolean readable(){return !closed&&presence.movementAvailable()&&runtime.root.healthy()&&!runtime.lane.metrics().inFlight()&&runtime.mobilityCurrent();}
     public LiftStepper.Ports ports(AccessPolicy policy){owner();return new LiftStepper.Ports((p,t)->stations.containsKey(t.current().from())&&stations.containsKey(t.current().to())?Optional.of(service.id()):Optional.empty(),policy,this,this);}
-    @Override public Optional<Transition<Result>> planMoving(Action a){return motion.planMoving(a);}
-    @Override public Optional<Transition<Result>> planDock(Action a){return motion.planDock(a);}
-    @Override public Optional<Transition<Result>> planDockLifecycle(Action a){return motion.planDockLifecycle(a);}
+    @Override public Optional<Transition<Result>> planMoving(Action a){return readable()?motion.planMoving(a):Optional.of(Transition.done(new Result(Outcome.WAITING,"ORDINARY_SCOPE_WAIT")));}
+    @Override public Optional<Transition<Result>> planDock(Action a){return readable()?motion.planDock(a):Optional.of(Transition.done(new Result(Outcome.WAITING,"ORDINARY_SCOPE_WAIT")));}
+    @Override public Optional<Transition<Result>> planDockLifecycle(Action a){return readable()?motion.planDockLifecycle(a):Optional.of(Transition.done(new Result(Outcome.WAITING,"ORDINARY_SCOPE_WAIT")));}
     private static CellKey dy(CellKey c,int delta){return new CellKey(c.dimension(),c.x(),Math.addExact(c.y(),delta),c.z());}
     private boolean fresh(CellKey cell,String value){
         if(runtime.root.world.cellState(cell).filter(c->!c.quarantined()&&c.owner().equals(service.tower())&&c.expected().equals(value)).isEmpty()||runtime.root.world.activeOperation(cell).isPresent())return false;
         var o=runtime.port.observe(cell);return o.availability()==Availability.ENTITY_TICKING&&value.equals(o.fingerprint())&&runtime.level().areEntitiesLoaded(ChunkPos.pack(cell.x()>>4,cell.z()>>4))&&runtime.level().isPositionEntityTicking(new BlockPos(cell.x(),cell.y(),cell.z()));
     }
+    boolean ordinaryWalkReady(CellKey foot){return readable()&&stations.values().stream().anyMatch(s->s.walk().contains(foot))&&walkReady(foot);}
     private boolean walkReady(CellKey foot){
         var support=runtime.root.world.cellState(dy(foot,-1)).map(WorldMutationGateway.Cell::expected).orElse("");
         return StationDoor.support(support)&&fresh(dy(foot,-1),support)&&fresh(foot,"air")&&fresh(dy(foot,1),"air")&&runtime.port.noBlockEntities(List.of(dy(foot,-1),foot,dy(foot,1)));
@@ -308,7 +309,7 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
      * bodies only, in one no-write transition. The subsequent Fleet REJOIN must
      * freshly prove the whole manifest; this does not arm a car or move a body. */
     @Override public Optional<Transition<Result>> planRejoin(Action a){
-        owner();if(!readable())return rejoinDenied("OBSERVATION_UNAVAILABLE",Optional.of(Transition.done(new Result(Outcome.WAITING,"REJOIN_OBSERVATION_WAIT"))));
+        owner();if(!readable()||!runtime.stationEffectsCurrent())return rejoinDenied("OBSERVATION_UNAVAILABLE",Optional.of(Transition.done(new Result(Outcome.WAITING,"REJOIN_OBSERVATION_WAIT"))));
         var c=runtime.root.lifts.car(a.car()).orElse(null);
         if(c==null||!c.service().equals(service.id())||c.phase()!=Phase.BOARD)return Optional.empty();
         var sample=rejoinSample(a,c,runtime.root.lifts.manifest(c.id()));
@@ -565,7 +566,7 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
     private boolean safeQueue(Ticket t){var s=stations.get(t.from());return queueAt(t,runtime.root.routes.node(t.from()).orElseThrow().anchor())||s.queue().stream().anyMatch(k->queueAt(t,k));}
     private boolean doorReceipt(Action a,Car c,boolean open){return runtime.root.world.group(StationDoor.id(a)).filter(g->g.phase()==WorldMutationGateway.Phase.VERIFIED).isPresent()&&read.stationary(a).status()==NativeCabinReadback.Status.MATCH&&read.doorObserved(a,c.station(),open);}
     @Override public Proof prove(Check check,Action a,Service s,Car intent,List<Ticket> affected,List<Ticket> custody){
-        owner();if(!readable()||!service.equals(s)||!runtime.root.lifts.action(a.car()).filter(a::equals).isPresent()||(players()==null&&(affected.stream().anyMatch(Ticket::player)||custody.stream().anyMatch(Ticket::player))))return Proof.DENIED;
+        owner();if(!readable()||!runtime.stationEffectsCurrent()||!service.equals(s)||!runtime.root.lifts.action(a.car()).filter(a::equals).isPresent()||(players()==null&&(affected.stream().anyMatch(Ticket::player)||custody.stream().anyMatch(Ticket::player))))return Proof.DENIED;
         var c=runtime.root.lifts.car(a.car()).orElseThrow();
         // Explicit normal loaded slice; never turn a diagnostic or unsupported state into physical proof.
         boolean result=switch(check){

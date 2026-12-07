@@ -1,0 +1,40 @@
+PASS deterministic exact declaration
+PASS 780 shaft plus 378 station cells and six directed lift legs
+PASS exact non-overlapping plan Z_POS
+PASS exact non-overlapping plan Z_NEG
+PASS exact non-overlapping plan X_POS
+PASS exact non-overlapping plan X_NEG
+PASS invalid declaration rejected
+PASS invalid declaration rejected
+PASS invalid declaration rejected
+PASS invalid declaration rejected
+PASS empty world never starts or writes
+PASS host not automatically tower administrator
+PASS administrator alone cannot admit unpaid construction
+PASS direct trusted build registration cannot masquerade as paid order
+PASS conflict detected before other commands
+PASS consumed payment alone cannot qualify open crew order
+BUILT_SECTION 1/16
+BUILT_SECTION 2/16
+BUILT_SECTION 3/16
+BUILT_SECTION 4/16
+BUILT_SECTION 5/16
+BUILT_SECTION 6/16
+BUILT_SECTION 7/16
+BUILT_SECTION 8/16
+BUILT_SECTION 9/16
+BUILT_SECTION 10/16
+BUILT_SECTION 11/16
+BUILT_SECTION 12/16
+BUILT_SECTION 13/16
+BUILT_SECTION 14/16
+BUILT_SECTION 15/16
+BUILT_SECTION 16/16
+PASS all exact sections paid and completed through existing crew, six grouped doors
+PASS all paid obligations drained before commissioning
+Exception in thread "main" java.lang.AssertionError: command REJECTED: java.lang.IllegalArgumentException: profile observation bound
+	at com.simblocktower.foundation.BusinessEconomySuite.ok(BusinessEconomySuite.java:39)
+	at com.simblocktower.foundation.BusinessEconomySuite$H.run(BusinessEconomySuite.java:46)
+	at com.simblocktower.foundation.InitialMobilityCommissioningCheck.step(InitialMobilityCommissioningCheck.java:90)
+	at com.simblocktower.foundation.InitialMobilityCommissioningCheck.buildAll(InitialMobilityCommissioningCheck.java:117)
+	at com.simblocktower.foundation.InitialMobilityCommissioningCheck.main(InitialMobilityCommissioningCheck.java:148)

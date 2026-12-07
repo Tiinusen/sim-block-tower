@@ -526,9 +526,13 @@ raise SystemExit(9)
         e.receipt.update(build='PASS_COMPILE_AND_INSPECTION',jar={'sha256':a.sha(jar)},
                          manual_inputs=a.manual_members(),build_inputs=dict(a.WRAPPER_SHA256))
         child=Mock(returncode=0); child.poll.return_value=0
-        with patch.object(e,'log_command') as command, \
+        play=self.p/'play';play.mkdir()
+        def watch(proc,log,installed,live):
+            log.write_text(self.manual_log(installed));return {'startup_s':0.1,'elapsed_s':0.2}
+        with patch.object(a,'ordinary_play_client',return_value=play), \
+             patch.object(e,'log_command') as command, \
              patch.object(a.subprocess,'Popen',return_value=child) as launch, \
-             patch.object(a,'watch_manual',return_value={'startup_s':0.1,'elapsed_s':0.2}):
+             patch.object(a,'watch_manual',side_effect=watch):
             e.manual()
         installed=e.client_project/'product/simblocktower.jar'
         self.assertEqual(installed.read_bytes(),jar.read_bytes())
@@ -537,10 +541,28 @@ raise SystemExit(9)
         self.assertFalse((e.client/'saves').exists())
         self.assertFalse((e.client/'mods').exists())
         self.assertEqual(command.call_args.args[1][-1],'prepareClientRun')
+        self.assertIn('-PsbtPlayDirectory='+str(play),command.call_args.args[1])
+        self.assertIn('-PsbtPlayDirectory='+str(play),launch.call_args.args[0])
+        self.assertFalse((e.evidence/'client-options.txt').exists())
         self.assertEqual(launch.call_args.args[0][-1],'runClient')
         self.assertEqual(e.receipt['native'],'MANUAL_OBSERVATION_ONLY')
         self.assertEqual(e.receipt['client'],'MANUAL_CLOSED_NORMALLY')
         self.assertNotIn('observer_inputs',e.receipt)
+
+    def test_manual_failed_exit_collects_new_crash_not_old_and_keeps_world(self):
+        from unittest.mock import patch, Mock
+        e=a.Execution('manual');jar=self.p/'product.jar';jar.write_bytes(b'isolated product fixture');e.product_jar=jar
+        e.receipt.update(build='PASS_COMPILE_AND_INSPECTION',jar={'sha256':a.sha(jar)},manual_inputs=a.manual_members(),build_inputs=dict(a.WRAPPER_SHA256))
+        play=self.p/'play';world=play/'saves/one/level.dat';world.parent.mkdir(parents=True);world.write_bytes(b'ordinary world')
+        options=play/'options.txt';options.write_text('fullscreen:false\n');crashes=play/'crash-reports';crashes.mkdir();(crashes/'old.txt').write_text('old')
+        child=Mock(returncode=0);child.poll.return_value=0
+        def watch(proc,log,installed,live):
+            log.write_text(self.manual_log(installed));(crashes/'new.txt').write_text('new crash');return {'startup_s':.1,'elapsed_s':.2}
+        with patch.object(a,'ordinary_play_client',return_value=play),patch.object(e,'log_command'),patch.object(a.subprocess,'Popen',return_value=child),patch.object(a,'watch_manual',side_effect=watch):
+            with self.assertRaisesRegex(RuntimeError,'New crash report'):e.manual()
+        self.assertEqual(e.receipt['client'],'FAILED_OR_INCOMPLETE');self.assertEqual((e.evidence/'manual-crash-new.txt').read_text(),'new crash')
+        self.assertFalse((e.evidence/'manual-crash-old.txt').exists());self.assertEqual(world.read_bytes(),b'ordinary world');self.assertEqual(options.read_text(),'fullscreen:false\n')
+        self.assertFalse(any('level.dat'==p.name for p in e.evidence.rglob('*')))
 
     def test_manual_export_and_no_test_selection(self):
         from unittest.mock import patch
@@ -559,10 +581,139 @@ raise SystemExit(9)
                 load.assert_not_called()
                 f.manual.assert_called_once()
                 f.smoke.assert_not_called()
+                f.export.assert_not_called()
+                f.save.assert_called_once()
+                f.receipt.update(native='NOT_RUN',client='NOT_RUN')
+                f.manual.side_effect=RuntimeError('synthetic manual launch failure')
+                self.assertEqual(a.execute_fresh('manual'),1)
+                f.export.assert_called_once()
+
+    def test_legacy_play_guard_before_any_cleanup(self):
+        from unittest.mock import patch
+        project=self.p/'project'; old=project/'dist/main/activation/abcd1234/client/saves/world/level.dat'
+        old.parent.mkdir(parents=True);old.write_bytes(b'old save')
+        other=project/'dist/test/previous.zip';other.parent.mkdir(parents=True);other.write_bytes(b'old test')
+        with patch.object(a,'ROOT',project):
+            with self.assertRaisesRegex(RuntimeError,'Legacy Play saves preserved'): a.clean_output()
+            self.assertEqual(old.read_bytes(),b'old save');self.assertEqual(other.read_bytes(),b'old test')
+            old.rename(self.p/'preserved-level.dat');old.parent.rmdir()
+            a.clean_output();self.assertFalse(other.exists())
+
+    def test_persistent_play_is_checkout_bound_and_survives_test_cleanup(self):
+        from unittest.mock import patch
+        project=self.p/'checkout';project.mkdir()
+        with patch.object(a,'ROOT',project):
+            client=a.ordinary_play_client();self.assertEqual(client,project.with_name('checkout.sbt-play')/'client')
+            world=client/'saves/one/level.dat';world.parent.mkdir(parents=True);world.write_bytes(b'ordinary world')
+            options=client/'options.txt';options.write_text('fullscreen:false\n')
+            logs=client/'logs';logs.mkdir();(logs/'latest.log').write_text('prior loader')
+            self.assertEqual(a.prepare_play_logs(client,'run1'),{})
+            self.assertFalse((logs/'latest.log').exists());self.assertEqual((logs/'run1-previous-latest.log').read_text(),'prior loader')
+            a.directory(project/'dist/test');a.clean_output()
+            self.assertEqual(a.ordinary_play_client(),client);self.assertEqual(world.read_bytes(),b'ordinary world');self.assertEqual(options.read_text(),'fullscreen:false\n')
+            (client/'mods').mkdir();(client/'mods/extra.jar').write_bytes(b'extra')
+            with self.assertRaisesRegex(RuntimeError,'Extra mods'): a.ordinary_play_client()
+            (client/'mods/extra.jar').unlink();(client/'sbt-activation-control').mkdir()
+            with self.assertRaisesRegex(RuntimeError,'Test state'): a.ordinary_play_client()
+            (client/'sbt-activation-control').rmdir();(client.parent/'owner.json').write_text('{}')
+            with self.assertRaisesRegex(RuntimeError,'Unowned or mismatched'): a.ordinary_play_client()
+            self.assertEqual(world.read_bytes(),b'ordinary world')
+        second=self.p/'different';second.mkdir()
+        with patch.object(a,'ROOT',second): self.assertNotEqual(a.ordinary_play_client(),client)
+
+    def test_gate_options_and_failure_marker(self):
+        defaults=a.ordinary_gate_options('fullscreen:true\npauseOnLostFocus:true\nfoo:bar\n')
+        self.assertEqual(defaults,'foo:bar\nfullscreen:false\npauseOnLostFocus:false\n')
+        with self.assertRaisesRegex(RuntimeError,'Duplicate'): a.ordinary_gate_options('fullscreen:true\nfullscreen:false\n')
+        control=self.p/'control';token=a.prepare_control(control,1)
+        self.signal(control,'client-ready',token,'READY');self.signal(control,'world-claimed',token,'World')
+        self.signal(control,'terminal',token,'READY_TO_STOP');self.signal(control,'client-failure',token,'Synthetic')
+        child=self.fake_client('raise SystemExit(0)')
+        with self.assertRaisesRegex(RuntimeError,'Client observer failed'):a.watch_client(child,control,token,startup=1,poll=.01)
+
+    def gate_journals(self):
+        first=frame(1,'save.bind.v1',[self.save])+frame(2,'save.world.open.v1',[self.save,self.s1])+frame(3,'job.boot.v1',['1'])+frame(4,'save.world.seal.v1',[self.save,self.s1,'4',self.digest])
+        second=first+frame(5,'save.world.open.v1',[self.save,self.s2])+frame(6,'job.boot.v1',['2'])+frame(7,'save.world.seal.v1',[self.save,self.s2,'7',self.digest])
+        return first,second
+
+    def test_empty_gate_rejects_unexpected_durable_product_state(self):
+        from native_scenarios import lifecycle_smoke as g
+        first,second=self.gate_journals();p=self.p/'gate.journal'
+        for index,raw in enumerate((first,second),1):
+            p.write_bytes(raw);g.verify_empty_world(a.raw_boundaries(p,all_events=True),index,a)
+        p.write_bytes(first+frame(5,'tower.start.v1',[]))
+        with self.assertRaisesRegex(RuntimeError,'Unexpected product'):g.verify_empty_world(a.raw_boundaries(p,all_events=True),1,a)
+        p.write_bytes(first.replace(b'job.boot.v1',b'job.bad_.v1'))
+        with self.assertRaisesRegex(RuntimeError,'digest mismatch'):a.raw_boundaries(p,all_events=True)
+
+    def test_ordinary_gate_complete_and_discriminating_first_boot(self):
+        from native_scenarios import lifecycle_smoke as g
+        from unittest.mock import Mock
+        from types import SimpleNamespace
+        first,second=self.gate_journals()
+        for fault in (None,'missing_command','wrong_jar','extra_mod','stale_token','failure','unexpected_journal','bad_marker','crash','second_token_reused'):
+            with self.subTest(fault=fault):
+                root=self.p/(fault or 'complete');root.mkdir();client=root/'client';client.mkdir();evidence=root/'evidence';evidence.mkdir()
+                jar=evidence/'candidate.jar';jar.write_bytes(b'product fixture')
+                e=SimpleNamespace(client=client,evidence=evidence,scenario_identity={'id':'ordinary-mobility-gate'},
+                                  receipt={'jar':{'sha256':a.sha(jar)},'stages':[]},save=Mock(),stage_selected_client=Mock(return_value=jar),prepare_ordinary_launcher_gate=Mock())
+                tokens=[str(uuid.uuid4()),str(uuid.uuid4())]
+                def boot(index,expected_world,ordinary_gate=False):
+                    self.assertTrue(ordinary_gate);self.assertEqual(expected_world,None if index==1 else g.GATE_WORLD)
+                    world=client/'saves'/g.GATE_WORLD;world.mkdir(parents=True,exist_ok=True);(world/'level.dat').write_bytes(b'world')
+                    folder=evidence/f'client-{index}';folder.mkdir();control=folder/'control';control.mkdir()
+                    token=tokens[0] if index==2 and fault=='second_token_reused' else tokens[index-1]
+                    e.receipt['stages'].append({'token':token})
+                    (control/'request').write_text(f'{token}\n{index}\n'+('-' if index==1 else g.GATE_WORLD)+'\n')
+                    signals={'test-profile':'ORDINARY_MOBILITY_GATE_V1','client-ready':'READY','world-claimed':g.GATE_WORLD,'terminal':'READY_TO_STOP','command-negative':g.COMMAND_RESULT,'client-input':g.INPUT_RESULT}
+                    if index==1: signals['seed-requested']=g.GATE_WORLD
+                    if fault=='missing_command':signals.pop('command-negative')
+                    if fault=='failure':signals['client-failure']='Synthetic'
+                    for key,value in signals.items(): self.signal(control,key,str(uuid.uuid4()) if fault=='stale_token' and key=='client-input' else token,value)
+                    life=self.life(3 if index==1 else 6,0 if index==1 else 4,'none' if index==1 else self.s1,4 if index==1 else 7)
+                    journal=first if index==1 else second
+                    if fault=='unexpected_journal': journal+=frame(5,'tower.start.v1',[])
+                    (folder/'foundation-v1.journal').write_bytes(journal);(folder/'level.dat').write_bytes(b'world')
+                    marker=folder/'native-marker'/'world_identity.dat';marker.parent.mkdir()
+                    binding=f"{self.save};{self.s1 if index==1 else self.s2};{4 if index==1 else 7};{self.digest}".encode()
+                    marker.write_bytes(b'binding'+(b'wrong' if fault=='bad_marker' else binding))
+                    log=self.manual_log(jar if fault!='wrong_jar' else root/'other.jar','\t\tActivation observer 1 (sbtactivationtest)\n'+('\t\tExtra 1 (extra)\n' if fault=='extra_mod' else ''))
+                    (folder/'latest.log').write_text(log)
+                    if fault=='crash':(folder/'crash.txt').write_text('Synthetic crash report')
+                    return life,g.GATE_WORLD
+                e.boot_client=Mock(side_effect=boot)
+                if fault is None:
+                    self.assertEqual(g.run(e,a),g.PASS_STATE);self.assertEqual(e.boot_client.call_count,2)
+                    e.prepare_ordinary_launcher_gate.assert_called_once_with(jar)
+                    self.assertEqual(e.receipt['native'],'PASS_SCOPED_ORDINARY_NEGATIVE_TWO_BOOTS')
+                    self.assertEqual(e.receipt['ordinary_gate']['positive_paid_commissioning'],'NOT_RUN_NO_LEGITIMATE_PREPARED_INPUT')
+                    self.assertEqual(e.receipt['ordinary_gate']['human_acceptance'],'NOT_RUN_NOT_A_PLAYTEST')
+                else:
+                    with self.assertRaises(RuntimeError):g.run(e,a)
+                    self.assertEqual(e.boot_client.call_count,2 if fault=='second_token_reused' else 1)
+                    self.assertNotIn('native',e.receipt)
+                    e.prepare_ordinary_launcher_gate.assert_not_called()
+
+    def test_gate_prepares_identical_product_only_launcher_without_play(self):
+        from unittest.mock import patch
+        from native_scenarios import lifecycle_smoke as g
+        e=a.Execution('test');e.scenario_identity={'id':'ordinary-mobility-gate'}
+        jar=e.evidence/'candidate.jar';jar.write_bytes(b'product fixture')
+        e.receipt.update(build='PASS_COMPILE_AND_INSPECTION',jar={'sha256':a.sha(jar)},manual_inputs=a.manual_members(),build_inputs=dict(a.WRAPPER_SHA256),ordinary_gate=g.initial_gate_receipt())
+        with patch.object(a,'ordinary_play_client') as persistent,patch.object(a.subprocess,'Popen') as launch,patch.object(e,'log_command') as command:
+            e.prepare_ordinary_launcher_gate(jar)
+        persistent.assert_not_called();launch.assert_not_called()
+        stage,args,project,limit=command.call_args.args
+        self.assertEqual(stage,'ordinary-play-launcher-prepare-only');self.assertEqual(args[-1],'prepareClientRun')
+        game=e.run/'play-launcher-probe/client';self.assertIn('-PsbtPlayDirectory='+str(game),args)
+        self.assertEqual((project/'product/simblocktower.jar').read_bytes(),jar.read_bytes());self.assertFalse((project/'src').exists())
+        self.assertEqual(e.receipt['ordinary_gate']['play_launcher_preparation'],'PASS_SCOPED_CONFIG_PREPARE_ONLY')
 
     def test_selected_mobility_batch_and_unchanged_lifecycle(self):
-        module,identity=a.load_scenario()
-        self.assertEqual(identity['id'],'transport-integration')
+        gate,identity=a.load_scenario()
+        self.assertEqual(identity['id'],'ordinary-mobility-gate')
+        self.assertEqual(len(a.observer_members(gate)),7)
+        module,identity=a.load_scenario('transport-integration')
         self.assertEqual(module.plan_for(identity['id']),('transport',))
         self.assertEqual(a.load_scenario('scaffold-only')[0].plan_for('scaffold-only'),('scaffold',))
         self.assertEqual(a.load_scenario('mobility-diagnostics')[0].plan_for('mobility-diagnostics'),('seed',*module.ARMS))
@@ -903,7 +1054,7 @@ raise SystemExit(9)
         manual=next(t for t in tasks if t['label']=='Build main mod')
         self.assertEqual(test['args'],['-B','scripts/native_activation.py','--mode','test','--expect-runner',a.RUNNER_FORMAT])
         self.assertNotIn('--candidate',manual['args'])
-        self.assertEqual(a.load_scenario()[1]['id'],'transport-integration')
+        self.assertEqual(a.load_scenario()[1]['id'],'ordinary-mobility-gate')
 
     def test_recovery_candidate_source_and_scope(self):
         from unittest.mock import patch
@@ -989,7 +1140,7 @@ raise SystemExit(9)
         self.assertTrue(manual['group']['isDefault'])
         bindings=json.loads((a.ROOT/'scripts/operator-keybindings.json').read_text())
         self.assertEqual({b['key']:b['command'] for b in bindings},{'ctrl+shift+b':'workbench.action.tasks.build','ctrl+shift+v':'workbench.action.tasks.test'})
-        self.assertEqual(a.load_scenario()[1]['id'],'transport-integration')
+        self.assertEqual(a.load_scenario()[1]['id'],'ordinary-mobility-gate')
 
     def test_interactive_gate_blocks_third_boot_on_failed_capacity(self):
         from native_scenarios import mobility_diagnostics as m

@@ -38,7 +38,7 @@ public final class NativeCabinMotion implements LiftStepper.MotionPort, AutoClos
     public Transition<WorldMutationGateway.Result> planStep(Action action,Pose from){
         owner();if(closed||runtime.root.lifts.car(action.car()).filter(c->c.service().equals(service)).isEmpty())return pending("CARRIER_SCOPE_UNAVAILABLE");
         var group=runtime.root.carrierGroup(action,from,palette).orElse(null);
-        return group==null?pending("CARRIER_GROUP_AUTHORITY_WAIT"):runtime.root.world.planGroupAdvance(group,new StepPort(action,from));
+        return group==null?pending("CARRIER_GROUP_AUTHORITY_WAIT"):runtime.fleetGroup(group,false,new StepPort(action,from));
     }
     private static Transition<WorldMutationGateway.Result> pending(String reason){return Transition.done(new WorldMutationGateway.Result(WorldMutationGateway.Code.PENDING,reason));}
     private static Optional<Transition<LiftFleet.Result>> waiting(String reason){return Optional.of(Transition.done(new LiftFleet.Result(LiftFleet.Outcome.WAITING,reason)));}
@@ -95,11 +95,11 @@ public final class NativeCabinMotion implements LiftStepper.MotionPort, AutoClos
             public WriteResult compareWrite(CellGroup g,Map<CellKey,Observation> observed){
                 if(!ready(g,observed))return WriteResult.REFUSED_NO_WRITE;
                 var result=runtime.port.doorWrite(g,observed);
-                System.out.println("SBT_STATION_DOOR operation="+g.id().value()+" car="+a.car()+" station="+car.station()+" phase="+a.phase()+" cells="+g.cells()+" result="+result+" post="+runtime.posts());
+                if(runtime.diagnostic())System.out.println("SBT_STATION_DOOR operation="+g.id().value()+" car="+a.car()+" station="+car.station()+" phase="+a.phase()+" cells="+g.cells()+" result="+result+" post="+runtime.posts());
                 return result;
             }
         };
-        return movingTransition(recovery?runtime.root.world.planReopenRestoredGroup(group,port):runtime.root.world.planGroupAdvance(group,port));
+        return movingTransition(runtime.fleetGroup(group,recovery,port));
     }
     /** Demand-driven removal/revival of an EMPTY car. Like a carrier step, this
      * is one original group with durable intent, fresh preflight and final readback. */
@@ -117,11 +117,11 @@ public final class NativeCabinMotion implements LiftStepper.MotionPort, AutoClos
             public WriteResult compareWrite(CellGroup g,Map<CellKey,Observation> observed){
                 if(!ready(g,observed))return WriteResult.REFUSED_NO_WRITE;
                 var result=runtime.port.carrierWrite(g,observed,deck,deck,()->true,()->read.lifecycleObserved(a,!park));
-                System.out.println("SBT_DOCK_LIFECYCLE operation="+g.id().value()+" car="+a.car()+" station="+car.station()+" phase="+a.phase()+" cells="+g.cells().size()+" result="+result+" post="+runtime.posts());
+                if(runtime.diagnostic())System.out.println("SBT_DOCK_LIFECYCLE operation="+g.id().value()+" car="+a.car()+" station="+car.station()+" phase="+a.phase()+" cells="+g.cells().size()+" result="+result+" post="+runtime.posts());
                 return result;
             }
         };
-        return movingTransition(recovery?runtime.root.world.planReopenRestoredGroup(group,port):runtime.root.world.planGroupAdvance(group,port));
+        return movingTransition(runtime.fleetGroup(group,recovery,port));
     }
     boolean lifecycleObserved(Action a){
         owner();var original=runtime.root.world.group(CabinGeometry.lifecycleId(a)).orElse(null);
@@ -132,7 +132,7 @@ public final class NativeCabinMotion implements LiftStepper.MotionPort, AutoClos
     private Transition<WorldMutationGateway.Result> reopen(Action a,Pose from){
         var g=runtime.root.carrierRecoveryGroup(a,from,palette).orElse(null);
         if(g==null)return Transition.done(new WorldMutationGateway.Result(WorldMutationGateway.Code.QUARANTINED,"CARRIER_RECOVERY_AUTHORITY_WAIT"));
-        return runtime.root.world.planReopenRestoredGroup(g,new StepPort(a,from));
+        return runtime.fleetGroup(g,true,new StepPort(a,from));
     }
     private static Optional<Transition<LiftFleet.Result>> movingTransition(Transition<WorldMutationGateway.Result> t){
         // Only a new durable attempt or verified physical receipt is progress.
@@ -168,7 +168,7 @@ public final class NativeCabinMotion implements LiftStepper.MotionPort, AutoClos
             if(Math.abs(dx)+Math.abs(dy)+Math.abs(dz)!=1||!clearTranslation(before,g,step,dx,dy,dz))return WriteResult.REFUSED_NO_WRITE;
             var result=runtime.port.carrierWrite(g,observed,Math.toIntExact(a.minY()),Math.toIntExact(b.minY()),()->move(before,dx,dy,dz),()->confirmStep(before,step,dx,dy,dz));
             if(result==WriteResult.APPLIED)publishPlayers(before);
-            System.out.println("SBT_CARRIER_STEP operation="+g.id().value()+" car="+g.subject()+" revision="+g.revision()+" session="+g.session()+" epoch="+g.epoch()+" from="+from+" to="+step.after().pose()+" cells="+g.cells().size()+" riders="+before.riders().stream().map(r->r.person()+":"+r.entity()+":"+r.generation()+":"+r.epoch()).toList()+" result="+result+" post="+runtime.posts());
+            if(runtime.diagnostic())System.out.println("SBT_CARRIER_STEP operation="+g.id().value()+" car="+g.subject()+" revision="+g.revision()+" session="+g.session()+" epoch="+g.epoch()+" from="+from+" to="+step.after().pose()+" cells="+g.cells().size()+" riders="+before.riders().stream().map(r->r.person()+":"+r.entity()+":"+r.generation()+":"+r.epoch()).toList()+" result="+result+" post="+runtime.posts());
             return result;
         }
     }

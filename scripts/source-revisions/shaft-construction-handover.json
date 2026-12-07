@@ -1,0 +1,55 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "e90e6b997afb5926114625324fe93e7eb09851df0cd166450629bcd5b54464c0",
+  "changes": {
+    "src/main/java/com/simblocktower/foundation/InitialShaftCommissioning.java": {
+      "before_sha256": "c787a7239a6ceb855cabbd01ad2033abc87aab98593d7f01256267d83d319e6d",
+      "after_sha256": "6a219e8011c682091658958755247f48721ede074392dac91e5afdc0ab9067ca"
+    },
+    "src/main/java/com/simblocktower/foundation/SimulationRoot.java": {
+      "before_sha256": "2f20a7ce9d9e1985c7c438b42497aade9e1f04637196f085678a54e43463bdbb",
+      "after_sha256": "70446ba8c8c27cc69f23df6f7060593cee74cf7986cbe5bd7051d7a9cec1c48b"
+    },
+    "src/main/java/com/simblocktower/foundation/construction/BuildPlanRegistry.java": {
+      "before_sha256": "8a02c3c75c4c7464c58d2fc6602aa7ecca3c0f3cac0dacb68c405f82403faaab",
+      "after_sha256": "76e0c1f7b5bf3733ef030f1b858e9e31dcb53625a20861f10e3f64b23a1f1698"
+    },
+    "src/main/java/com/simblocktower/foundation/construction/CrewOrders.java": {
+      "before_sha256": "47bd86f64a67546f1a4cc37c11470033a27d0150f17ee601a81120beab200197",
+      "after_sha256": "306d0f4778778be03a3a4c8e94ce8e89532cd2005dfa6974b684d6d3ecaac241"
+    },
+    "src/main/java/com/simblocktower/foundation/construction/LogicalBuildBook.java": {
+      "before_sha256": "c5fd2ec5bc4b6d495c004c4cc366910a5c2c75c5d7e549a138ec403e1f89a431",
+      "after_sha256": "a99937f4c45967a0690f87e145058c0ed5d4a31b8a25df6526e21d3907b344e8"
+    },
+    "src/main/java/com/simblocktower/foundation/construction/ScaffoldSupportRegistry.java": {
+      "before_sha256": "869998c40b0f0c4dc9580d03e95d3f3e7b5b0893681220f7d09e14fa61687a6c",
+      "after_sha256": "5d6f8e812e67ec66025359910171d0eff9fde394656d035d833bbc99dddfca30"
+    },
+    "src/main/java/com/simblocktower/foundation/construction/WorksiteBook.java": {
+      "before_sha256": "cf861f1a0cbde6e5054a47d7a4946d8b9516ea6e5c22370d8ec865059bb396e2",
+      "after_sha256": "3e7c8bec6e5cb76497f9381c2ac04ace05d5edbe3cde55d49cd83a82456a0290"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/InitialShaftGeometry.java": {
+      "before_sha256": "3b2407c3a6226a46d824d60aed169b3819f7398981d493a65dbadc99bfbc99f1",
+      "after_sha256": "0fc92b6750e022419cc10823079b8373700eefeb604cc81d6921e20e7b0df919"
+    },
+    "src/main/java/com/simblocktower/foundation/maintenance/RepairBook.java": {
+      "before_sha256": "f3b1c9caac9d2f6c0f726b5c2ebaf34282535754128758f5842dd2d0aebd6f2d",
+      "after_sha256": "7f87ea58d5d8d6aa0ee69a2309ba3710fbf79f057a7dc3d29ee7eb36cec62352"
+    },
+    "src/main/java/com/simblocktower/foundation/resources/ResourceCoordinator.java": {
+      "before_sha256": "577a087f5e561ba4becf2380f0b3c02f28572fe08cbf4d6717c7d2491e0d107d",
+      "after_sha256": "9dc358a3b1344c4c00eb82ba14cf6d05f772337b4fb17406fa26c59c70c8a80b"
+    },
+    "src/main/java/com/simblocktower/foundation/world/WorldMutationGateway.java": {
+      "before_sha256": "8fd39a8f3eaf8e806893fdacd0f54ee0ecaacdf61f9a13d3761c7bce291a4011",
+      "after_sha256": "f29659af458abd6a2ecfa4374ca402b4867ed95f84aa0b31b906d57de2676337"
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeInitialShaftRegistration.java": {
+      "before_sha256": "e58b372d44c96a1cd23a575720f58cd1a136eeb521a3face54cae90de0bd5faf",
+      "after_sha256": "73afd2a0ef6387cd6183c1d0cde76395f13b452d13fc5acdf602ead7bff69659"
+    }
+  },
+  "additions": {}
+}
