@@ -24,6 +24,14 @@ public final class CarrierAckWindow {
     public static boolean serverMatches(Frame frame,Pose sample){return frame.pose().armed()==sample.armed()&&near(frame.pose(),sample,SERVER_TOLERANCE);}
     public static boolean dualMatch(Frame frame,Pose server,Pose client){return serverMatches(frame,server)&&clientMatches(frame,client);}
     public static boolean boundedMove(Frame frame,Pose sample){return near(frame.pose(),sample,MAX_DELTA);}
+    /** Do not start a knowingly partial horizontal armed translation into a
+     * stale/blocked client sweep. A source already intersected by the newly
+     * shifted cabin wall, vertical movement, and ordinary guided walking retain
+     * their existing collision-resolution path. This is a WAIT only, never a
+     * positive pose, clearance or movement receipt. */
+    public static boolean waitForHorizontalClearance(Frame frame,Pose actual,boolean sourceClear,boolean sweptClear){
+        var target=frame.pose();return sourceClear&&!sweptClear&&actual.armed()&&target.armed()&&boundedMove(frame,actual)&&Math.abs(actual.y()-target.y())<=.001&&Math.hypot(actual.x()-target.x(),actual.z()-target.z())>.05;
+    }
     /** Only the client uses this retry window. Exact same frame can repeat a
      * current observation even after the client has matched; never move back to
      * an older frame after that local match, or after a newer frame supersedes it. */

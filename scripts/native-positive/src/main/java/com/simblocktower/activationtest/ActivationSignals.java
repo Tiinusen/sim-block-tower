@@ -9,7 +9,7 @@ import java.util.UUID;
 /** Session-scoped filesystem protocol, used only inside the disposable client. */
 final class ActivationSignals {
     static final Path CONTROL = Path.of("sbt-activation-control");
-    static final String GATE = "POSITIVE_MOBILITY_V1";
+    static final String GATE = "POSITIVE_MOBILITY_V2";
     static final String GATE_WORLD = "sbt-positive-mobility";
     static final String COMMAND_RESULT = "REGISTERED;CONSOLE_PLAYER_REQUIRED;UNAFFILIATED_PLAYER_REFUSED";
     static final String INPUT_RESULT = "ACCESSOR_PRESENT;NO_CARRIER_GRAVITY";

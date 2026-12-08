@@ -81,7 +81,7 @@ public final class NativePlayerCarrier implements AutoCloseable {
         s.body.setNoGravity(arm||s.originalGravity);s.body.setDeltaMovement(0,0,0);
         s.pending=new Frame(s.id,s.ticket,seq,arm,x(b),b.minY,z(b));s.acknowledged=false;s.sentAt=runtime.posts();
         send(s);
-        if(runtime.diagnostic())System.out.println("SBT_PLAYER_FRAME player="+s.body.getUUID()+" "+s.pending);
+        if(runtime.diagnostic()||Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_PLAYER_FRAME post="+runtime.posts()+" player="+s.body.getUUID()+" "+s.pending);
     }
     private void send(Session s){try{wire.frame(s.body,s.pending);}catch(RuntimeException ex){System.err.println("SBT_PLAYER_WIRE_WAIT "+s.id+" seq="+s.pending.sequence()+" "+ex);}}
     private void retry(Session s){if(runtime.posts()-s.sentAt>=RETRY_POSTS){s.sentAt=runtime.posts();send(s);}}
@@ -94,10 +94,10 @@ public final class NativePlayerCarrier implements AutoCloseable {
         if(!f.session().equals(ack.session())||f.ticket()!=ack.ticket()||f.sequence()!=ack.sequence()||f.armed()!=ack.armed())return false;
         var expected=observation(f);var server=actual(sender);var client=new CarrierAckWindow.Pose(ack.armed(),ack.x(),ack.y(),ack.z());
         if(!CarrierAckWindow.dualMatch(expected,server,client)){
-            if(runtime.diagnostic()||Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_PLAYER_ACK_WAIT session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" serverMatch="+CarrierAckWindow.serverMatches(expected,server)+" clientMatch="+CarrierAckWindow.clientMatches(expected,client)+" post="+runtime.posts());
+            if(runtime.diagnostic()||Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_PLAYER_ACK_WAIT session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" serverMatch="+CarrierAckWindow.serverMatches(expected,server)+" clientMatch="+CarrierAckWindow.clientMatches(expected,client)+" post="+runtime.posts()+" expected="+expected.pose()+" server="+server+" client="+client);
             return false;
         }
-        s.acknowledged=true;if(runtime.diagnostic())System.out.println("SBT_PLAYER_ACK player="+sender.getUUID()+" session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" armed="+f.armed());return true;
+        s.acknowledged=true;if(runtime.diagnostic()||Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_PLAYER_ACK post="+runtime.posts()+" player="+sender.getUUID()+" session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" armed="+f.armed());return true;
     }
     /** Disposable same-column approach grant. Reaching it once must not cause a
      * player to walk backwards on the next Post just because the next cell is outside

@@ -1,6 +1,8 @@
 package com.simblocktower.activationtest;
 
 import net.minecraft.client.Minecraft;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -37,10 +39,19 @@ public final class ActivationClient {
     @SubscribeEvent public static void screen(ScreenEvent.Init.Post e){title=e.getScreen() instanceof TitleScreen t?t:null;}
     private static void publish(String name,String value)throws Exception{ActivationSignals.publish(name,request.token(),value);}
     private static String signal(String name)throws Exception{return ActivationSignals.read(name,request.token());}
+    private static MouseButtonEvent leftClick(Button button){return new MouseButtonEvent(button.getX()+button.getWidth()/2.0,button.getY()+button.getHeight()/2.0,new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT,0));}
+    private static void inputContract()throws Exception{
+        int[] calls={0};var b=Button.builder(Component.literal("Observer input preflight"),ignored->calls[0]++).bounds(0,0,20,20).build();
+        PositiveFixture.require(InputConstants.MOUSE_BUTTON_LEFT==1,"unexpected SDL left button identity");
+        b.mouseClicked(new MouseButtonEvent(10,10,new MouseButtonInfo(0,0)),false);
+        PositiveFixture.require(calls[0]==0,"legacy button unexpectedly invoked callback");
+        PositiveFixture.require(b.mouseClicked(leftClick(b),false)&&calls[0]==1,"actual native Button callback not invoked exactly once");
+        publish("input-contract","SDL_LEFT_1_CALLBACK_ONCE");
+    }
     private static void createSeed(Minecraft client)throws Exception{
         if(seedRequested||title==null||client.player!=null||client.getSingleplayerServer()!=null)return;
         var saves=Path.of("saves");if(Files.exists(saves,LinkOption.NOFOLLOW_LINKS)){if(Files.isSymbolicLink(saves)||!Files.isDirectory(saves))throw new IllegalStateException("unsafe seed directory");try(var entries=Files.list(saves)){if(entries.findAny().isPresent())throw new IllegalStateException("seed directory must be empty");}}
-        seedRequested=true;publish("seed-requested",ActivationSignals.GATE_WORLD);
+        inputContract();seedRequested=true;publish("seed-requested",ActivationSignals.GATE_WORLD);
         var settings=new LevelSettings(ActivationSignals.GATE_WORLD,GameType.CREATIVE,LevelSettings.DifficultySettings.DEFAULT,true,WorldDataConfiguration.DEFAULT);
         client.createWorldOpenFlows().createFreshLevel(ActivationSignals.GATE_WORLD,settings,new WorldOptions(0x534254L,false,false),registries->registries.lookupOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),title);
     }
@@ -51,7 +62,8 @@ public final class ActivationClient {
             var labels=new TreeSet<String>();Button target=null;
             for(var widget:screen.children())if(widget instanceof Button b&&b.active&&b.visible&&b.getMessage().getString().startsWith("Floor ")){labels.add(b.getMessage().getString());if(b.getMessage().getString().equals("Floor 2  (Y 75)"))target=b;}
             PositiveFixture.require(labels.equals(Set.of("Floor 1  (Y 70)","Floor 2  (Y 75)"))&&target!=null,"unexpected ordinary destination menu "+labels);
-            PositiveFixture.require(screen.mouseClicked(new MouseButtonEvent(target.getX()+target.getWidth()/2.0,target.getY()+target.getHeight()/2.0,new MouseButtonInfo(0,0)),false),"ordinary destination button not consumed");
+            PositiveFixture.require(screen.mouseClicked(leftClick(target),false),"ordinary destination button not consumed");
+            PositiveFixture.require(mc.gui.screen()!=screen,"destination callback did not close the ordinary screen");
             selected=true;publish("menu-selection","Floor 1  (Y 70);Floor 2  (Y 75);SELECTED=2");return;
         }
         // Stimulus may survive the slight displacement actually observed in the
@@ -67,7 +79,7 @@ public final class ActivationClient {
         if(samples==null)samples=Files.newBufferedWriter(ActivationSignals.CONTROL.resolve("client-poses.tsv"),StandardOpenOption.CREATE_NEW);
         samples.write(ticks+"\tplayer\t"+p.getUUID()+"\t"+p.getX()+"\t"+p.getY()+"\t"+p.getZ()+"\t"+p.onGround()+"\t"+p.isNoGravity()+"\n");if(ticks%20==0)samples.flush();
         if(request.phase()==2)interact(mc);
-        if(!arrived&&(request.phase()==3||selected)&&p.onGround()&&!p.isNoGravity()&&Math.abs(p.getY()-75)<.03&&p.getX()>=40&&p.getX()<47&&p.getZ()>=16&&p.getZ()<19){arrived=true;publish("client-arrival","UPPER_EGRESS_GROUNDED");}
+        if(!arrived&&(request.phase()==3||selected&&signal("menu-ack")!=null)&&p.onGround()&&!p.isNoGravity()&&Math.abs(p.getY()-75)<.03&&p.getX()>=40&&p.getX()<47&&p.getZ()>=16&&p.getZ()<19){arrived=true;publish("client-arrival","UPPER_EGRESS_GROUNDED");}
     }
     private static void stop()throws Exception{exiting=true;if(samples!=null)samples.close();Minecraft.getInstance().stop();}
     @SubscribeEvent public static void onTick(ClientTickEvent.Post e){

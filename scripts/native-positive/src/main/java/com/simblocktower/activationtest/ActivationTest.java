@@ -29,7 +29,7 @@ public final class ActivationTest {
     private PositiveFixture fixture;
     private BufferedWriter samples;
     private long started;
-    private int posts,callStage,stable,callReadyPost,selectionPost;
+    private int posts,callStage,stable,callReadyPost,selectionPost,ackPost;
     private boolean finished,commissionIssued;
     public ActivationTest(IEventBus ignored){NeoForge.EVENT_BUS.register(this);}
     private static void require(boolean value,String reason){PositiveFixture.require(value,reason);}
@@ -83,9 +83,10 @@ public final class ActivationTest {
         if(callStage==2&&selectionPost==0&&signal("menu-selection")==null)require(posts-callReadyPost<300,"automatic call did not reach menu selection; do not intervene");
         if(callStage==2&&signal("menu-selection")!=null){
             if(selectionPost==0)selectionPost=posts;
-            require(posts-selectionPost<1400,"automatic selected journey did not complete; do not intervene");
+            if(signal("menu-ack")==null)require(posts-selectionPost<300,"no correlated durable call ACK; do not intervene");
+            else {if(ackPost==0)ackPost=posts;require(posts-ackPost<1400,"acknowledged journey did not complete; do not intervene");}
         }
-        if(callStage==2&&signal("menu-selection")!=null&&upperEgress(p)&&corridor(n)&&"UPPER_EGRESS_GROUNDED".equals(signal("client-arrival"))){
+        if(callStage==2&&ackPost>0&&upperEgress(p)&&corridor(n)&&"UPPER_EGRESS_GROUNDED".equals(signal("client-arrival"))){
             if(++stable>=120){publish("server-arrival",n.getUUID().toString());finish();}
         }else stable=0;
     }

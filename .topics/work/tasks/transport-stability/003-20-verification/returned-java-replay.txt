@@ -1,0 +1,5 @@
+POSITIVE_DIAGNOSTIC_REPLAY paid=19 rooms=3 services=1 transfer=378 quarantined=0 fenced=0 active=0 reconciled=false
+POSITIVE_DIAGNOSTIC_CAR Car[id=cf644441-5ab5-34c6-9f13-9acec76247a0, service=00000000-0000-07ef-0000-000000000004, station=8475266b-d1ac-38d4-ba20-478aa0090fc0, target=null, direction=UP, phase=ALIGHT, revision=38, due=1502, parkingFor=null]
+POSITIVE_DIAGNOSTIC_PLAYER Ticket[person=380df991-f603-344c-a090-369bad2a924a, trip=3, leg=0, service=00000000-0000-07ef-0000-000000000004, from=435d557e-510f-351e-afba-11f132a59292, to=8475266b-d1ac-38d4-ba20-478aa0090fc0, order=3, state=RIDING, car=cf644441-5ab5-34c6-9f13-9acec76247a0, kind=PLAYER]
+POSITIVE_DIAGNOSTIC_NPC NONE anchor=e049403c-e57d-3e9a-9840-96b75052a4da body=64bbace2-1cc1-4419-94fc-7e2096f6d0a9 body_match=true generation=1 state=ACTIVE active_trip=false
+POSITIVE_DIAGNOSTIC_REPLAY_COMPLETE native=NOT_INFERRED rejoin_authorized=false

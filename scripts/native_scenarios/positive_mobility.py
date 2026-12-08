@@ -2,13 +2,14 @@
 No success is inferred from a fixture, observer terminal marker or a JAR build alone.
 One V execution, at most three isolated boots; a failed stage never authorizes the next.
 """
-import collections, gzip, hashlib, math, os, re, shutil, struct, uuid
+import collections, gzip, hashlib, math, os, re, shutil, struct, uuid, time
 from pathlib import Path
 
 SCENARIO_ID='positive-mobility'
 PASS_STATE='NATIVE_POSITIVE_MOBILITY_PASS_FOUNDATION_NOT_RUN'
 WORLD='sbt-positive-mobility'
-PROFILE='POSITIVE_MOBILITY_V1'
+PROFILE='POSITIVE_MOBILITY_V2'
+MENU_SELECTION='Floor 1  (Y 70);Floor 2  (Y 75);SELECTED=2'
 OBSERVER_ROOT='scripts/native-positive'
 OPTIONS_FILE='TEST-CLIENT-OPTIONS.defaults.txt'
 OBSERVER_FILES=('build.gradle','settings.gradle',OPTIONS_FILE,'fixture/PositiveMobilitySeed.java','fixture/PositiveMobilityAudit.java',
@@ -62,22 +63,83 @@ def verify_boundary(folder,life,journal,api,prior=None):
     return m
 
 
+def call_records(text,player,api):
+    """Only complete lines from this single actual console. Duplicate/foreign or
+    wrong-target callbacks are failure evidence, never normalized into success."""
+    kinds={'CHOOSE':('post','player','nonce','to'),'ACK':('post','player','nonce','service','from','to','order')}
+    result={}
+    for line in text.splitlines(keepends=True):
+        if not line.endswith('\n'):continue
+        match=re.search(r'SBT_LIFT_CALL_(CHOOSE|ACK) (.*)$',line.rstrip('\r\n'))
+        if not match:continue
+        kind,raw=match.groups();pairs=[part.split('=',1) for part in raw.split(' ')]
+        api.require(all(len(p)==2 for p in pairs) and tuple(p[0] for p in pairs)==kinds[kind] and kind not in result,'Malformed or duplicate call diagnostic '+kind)
+        row=dict(pairs);api.require(row['player']==player and row['to']==TO and canonical_uuid(row['nonce']) and row['post'].isdigit() and 0<int(row['post'])<=6000,'Wrong actual call actor/destination/post')
+        row['post']=int(row['post'])
+        if kind=='ACK':
+            c=result.get('CHOOSE');api.require(c is not None and row['nonce']==c['nonce'] and row['post']>=c['post'] and row['service']==SERVICE and row['from']==FROM and row['order']=='2','Uncorrelated or wrong durable call ACK')
+            row['order']=2
+        result[kind]=row
+    return result
+
+
+def ack_value(row):return ';'.join(str(row[k]) for k in ('post','player','nonce','service','from','to','order'))
+
+
+def parse_ack(value,api):
+    f=(value or '').split(';');api.require(len(f)==7 and f[0].isdigit() and 0<int(f[0])<=6000 and canonical_uuid(f[1]) and canonical_uuid(f[2]) and f[3:]==[SERVICE,FROM,TO,'2'],'Missing or malformed correlated call ACK')
+    return dict(zip(('post','player','nonce','service','from','to','order'),[int(f[0]),*f[1:6],2]))
+
+
+class CallMonitor:
+    """Host-side test observation only. No live journal read, payload or mutation.
+    The ACK comes from the actual successful command-lane ticket; after shutdown
+    it must independently match the captured durable queue event."""
+    def __init__(self,path,control,token,player,api):
+        self.path,self.control,self.token,self.player,self.api=path,control,token,player,api
+        self.started=None;self.report={}
+    def __call__(self):
+        a=self.api;read=lambda n:a.read_signal(self.control,n,self.token)
+        a.require(a.safe_local_file(self.path,self.path.parent) and self.path.stat().st_size<=8_000_000,'Missing or overbudget live console')
+        records=call_records(self.path.read_text(encoding='utf-8',errors='replace'),self.player,a);self.report=records
+        selected=read('menu-selection');published=read('menu-ack')
+        if selected is None:
+            a.require(published is None,'ACK marker before actual GUI selection');return
+        a.require(selected==MENU_SELECTION,'Wrong ordinary menu selection marker')
+        if self.started is None:self.started=time.monotonic()
+        ack=records.get('ACK')
+        if ack:
+            value=ack_value(ack)
+            if published is None:
+                temp=self.control/'menu-ack.tmp'
+                with temp.open('x',encoding='utf-8') as out:out.write(self.token+'\n'+value+'\n')
+                temp.rename(self.control/'menu-ack')
+            else:a.require(published==value,'Call ACK marker changed')
+        else:a.require(published is None and time.monotonic()-self.started<15,'Actual menu selection has no matching durable call ACK')
+
+
+def correlate_ack(ack,events,player,api):
+    queue=[r for r in events if r['kind']=='lift.ticket.queue.v1' and r['fields'][0]==player]
+    api.require(ack['player']==player and len(queue)==1 and queue[0]['fields'][3:7]==[ack['service'],ack['from'],ack['to'],str(ack['order'])] and queue[0]['fields'][9:]==['PLAYER'],'Actual call ACK does not match sole durable player queue receipt')
+    return queue[0]['seq']
+
+
 def signals(folder,index,token,api):
     control=folder/'control';read=lambda name:api.read_signal(control,name,token)
     api.require((control/'request').read_text(encoding='utf-8').splitlines()==[token,str(index),'-' if index==1 else WORLD],'Captured request mismatch')
     api.require(read('test-profile')==PROFILE and read('client-ready')=='READY' and read('world-claimed')==WORLD and read('terminal')=='READY_TO_STOP' and read('client-failure') is None and read('stop-request') is None,'Incomplete or failed positive observer')
     api.require(read('seed-requested')==(WORLD if index==1 else None),'Wrong world creation phase')
     if index==1:
-        raw=read('seed-player');api.require(raw is not None,'Missing authenticated seed player');player,day=raw.split(';');api.require(canonical_uuid(player) and day.isdigit(),'Invalid seed player/clock');return {'player':player,'day':int(day)}
+        api.require(read('input-contract')=='SDL_LEFT_1_CALLBACK_ONCE','Native Button input contract not proven');raw=read('seed-player');api.require(raw is not None,'Missing authenticated seed player');player,day=raw.split(';');api.require(canonical_uuid(player) and day.isdigit(),'Invalid seed player/clock');return {'player':player,'day':int(day)}
     api.require(read('client-arrival')=='UPPER_EGRESS_GROUNDED','Missing actual client arrival')
     if index==2:
-        expected={'seed-installed':'TEST_ONLY_EXACT_1159_CELLS','admin-staged':'TEST_ONLY_BEFORE_COMMISSION','commission-issued':'ORDINARY_ADMIN_COMMAND_ACCEPTED','player-staged':'TEST_ONLY_BEFORE_CALL','call-ready':'SOURCE_ANCHOR_GROUNDED','call-request':'VANILLA_USE_ITEM_ON','menu-selection':'Floor 1  (Y 70);Floor 2  (Y 75);SELECTED=2'}
+        expected={'seed-installed':'TEST_ONLY_EXACT_1159_CELLS','admin-staged':'TEST_ONLY_BEFORE_COMMISSION','commission-issued':'ORDINARY_ADMIN_COMMAND_ACCEPTED','player-staged':'TEST_ONLY_BEFORE_CALL','call-ready':'SOURCE_ANCHOR_GROUNDED','call-request':'VANILLA_USE_ITEM_ON','menu-selection':MENU_SELECTION}
         api.require(all(read(k)==v for k,v in expected.items()),'Missing actual commissioning/call/menu signal')
-        body=read('server-arrival')
+        body=read('server-arrival');ack=parse_ack(read('menu-ack'),api)
     else:
-        api.require(all(read(k) is None for k in ('seed-installed','admin-staged','commission-issued','player-staged','call-ready','call-request','menu-selection')),'Restart repeated a fixture stimulus')
+        api.require(all(read(k) is None for k in ('seed-installed','admin-staged','commission-issued','player-staged','call-ready','call-request','menu-selection','menu-ack','input-contract')),'Restart repeated a fixture stimulus')
         body=read('restart-arrival')
-    api.require(body is not None and canonical_uuid(body),'Missing exact NPC body identity');return {'body':body}
+    api.require(body is not None and canonical_uuid(body),'Missing exact NPC body identity');return {'body':body,**({'ack':ack} if index==2 else {})}
 
 
 def properties(path,api):
@@ -159,14 +221,18 @@ def physical(folder,index,player,body,api):
     return result
 
 
-def positive_journal(events,player,body,api):
-    by=collections.defaultdict(list)
-    for row in events:by[row['kind']].append(row)
+def commissioned(by,api):
     services=by['lift.service.v1'];api.require(len(services)==1 and services[0]['fields'][:6]==[SERVICE,TOWER,'STANDARD','2','1','400'] and services[0]['fields'][6].split(';')[0]==FROM+',65' and services[0]['fields'][6].split(';')[-1]==TO+',75','Positive service identity/capacity')
     api.require(len(by['lift.layout.v1'])==1 and by['lift.layout.v1'][0]['fields'][0]==SERVICE and len(by['lift.car.create.v1'])==1 and by['lift.car.create.v1'][0]['fields'][:3]==[CAR,SERVICE,FROM],'Positive layout/car identity')
     transfers=by['build.shaft.transfer.v1'];api.require(transfers and all(r['seq']==services[0]['seq'] and r['fields'][1]==SERVICE for r in transfers),'Missing atomic shaft transfer')
     access=by['lift.station.access.v2'];api.require(len(access)==3 and len({r['fields'][1] for r in access})==3 and len({r['seq'] for r in access})==1 and all(r['fields'][0]==SERVICE for r in access) and {FROM,TO}<={r['fields'][1] for r in access},'Missing exact three-stop room-bound access')
     rooms=by['commission.phase.v1'];api.require(len(rooms)==3 and all(r['fields'][1]=='COMMISSIONED' for r in rooms) and max(r['seq'] for r in rooms)<access[0]['seq'],'Missing actual transit commissioning')
+    return {'rooms':len(rooms),'stations':len(access),'shaft_transfer_sections':len(transfers),'capacity':2}
+
+def positive_journal(events,player,body,api):
+    by=collections.defaultdict(list)
+    for row in events:by[row['kind']].append(row)
+    commission=commissioned(by,api);access=by['lift.station.access.v2']
     queue=by['lift.ticket.queue.v1'];api.require(len(queue)==2 and [r['fields'][0] for r in queue]==[NPC,player] and all(r['fields'][3:6]==[SERVICE,FROM,TO] and r['fields'][7:9]==['WAITING',''] for r in queue) and len(queue[0]['fields'])==9 and queue[1]['fields'][9:]==['PLAYER'] and int(queue[0]['fields'][6])<int(queue[1]['fields'][6]) and queue[0]['seq']>access[0]['seq'],'Mixed queue order or scope')
     api.require(not any(by[k] for k in ('lift.player.cancel.v1','lift.ticket.cancel.v1','lift.ticket.withdraw.v1','lift.leg.cancel.v1','trip.cancel.v1')),'Unexpected cancellation')
     riding={};groups={};phases={};steps=[];motion=[];exits={};offered=set()
@@ -189,7 +255,149 @@ def positive_journal(events,player,body,api):
     api.require(offered=={NPC,player} and steps==list(range(65,75)) and motion==expected_motion and set(exits)=={NPC,player},'Missing shared-capacity transit or exact 26 verified carrier steps')
     onward=[r for r in by['person.update.v1'] if r['fields'][0]==NPC and r['fields'][3]==CORRIDOR and r['fields'][7:10]==['1',body,'ACTIVE'] and r['seq']>exits[NPC]]
     api.require(onward and any(r['fields'][:3]==[NPC,'1','1'] and r['seq']>=onward[0]['seq'] for r in by['trip.step.v1']),'Missing actual onward WALK completion')
-    return {'shared_carrier_steps':motion,'shared_vertical_steps':steps,'queue_orders':[int(r['fields'][6]) for r in queue],'terminal_sequences':exits,'onward_sequence':onward[0]['seq'],'commissioned_rooms':3,'capacity':2,'shaft_transfer_sections':len(transfers)}
+    return {'shared_carrier_steps':motion,'shared_vertical_steps':steps,'queue_orders':[int(r['fields'][6]) for r in queue],'terminal_sequences':exits,'onward_sequence':onward[0]['seq'],'commissioned_rooms':3,'capacity':2,'shaft_transfer_sections':commission['shaft_transfer_sections']}
+
+
+def partial_journal(events,player,api):
+    """Independent diagnostic facts, never a substitute for the strict oracle.
+    Qualify the envelope separately; report custody, not inferred completed rides."""
+    by=collections.defaultdict(list)
+    for r in events:by[r['kind']].append(r)
+    result={'strict_gate':'NOT_AUTHORIZED','commissioning':{'state':'UNQUALIFIED'}}
+    try:result['commissioning']={'state':'MATCHED',**commissioned(by,api)}
+    except Exception as ex:result['commissioning']['reason']=str(ex)
+    tickets={};open_tickets={};attempts={};phases={};motion=[];exit_rows=[]
+    for r in events:
+        f=r['fields'];kind=r['kind']
+        if kind=='lift.ticket.queue.v1':
+            key=tuple(f[:3]);api.require(len(f)>=9 and key not in tickets and f[0] in (NPC,player) and f[3]==SERVICE and f[7:9]==['WAITING',''] and f[9:]==(['PLAYER'] if f[0]==player else []),'Unexpected partial queue identity')
+            row={'person':f[0],'trip':f[1],'leg':f[2],'service':f[3],'from':f[4],'to':f[5],'order':int(f[6]),'queue_sequence':r['seq'],'state':'WAITING'};tickets[key]=row;open_tickets[key]=row
+        elif kind=='lift.ticket.state.v1':
+            key=tuple(f[:3]);row=open_tickets.get(key);api.require(row is not None and f[3:7]==[row['service'],row['from'],row['to'],str(row['order'])] and f[8]==CAR,'Unexpected partial ticket state identity')
+            row['state']=f[7];row[f[7].lower()+'_sequence']=r['seq']
+        elif kind in ('lift.player.exit.v1','lift.ticket.exit.v1'):
+            key=tuple(f[:3]);row=open_tickets.get(key);api.require(row is not None and row['state']=='RIDING' and f[3]==row['to'] and (kind=='lift.player.exit.v1')==(f[0]==player),'Unexpected partial exit identity')
+            row['state']='EXIT_RECEIPT';row['exit_sequence']=r['seq'];exit_rows.append(row);open_tickets.pop(key)
+        elif kind=='cell.group.attempt.v1':
+            attempts[f[0]]=f;phases[f[0]]='ATTEMPTED'
+        elif kind=='cell.group.phase.v1':
+            api.require(f[0] in attempts,'Partial group phase without attempt');phases[f[0]]=f[1];g=attempts[f[0]]
+            if g[2]==CAR and re.fullmatch(r'\d+:\d+:iron:iron:glass',g[6]) and f[1]=='VERIFIED':
+                motion.append({'sequence':r['seq'],'position':g[6],'riders':sorted(v['person'] for v in open_tickets.values() if v['state']=='RIDING')})
+    cancel=[r for r in events if r['kind'] in ('lift.player.cancel.v1','lift.ticket.cancel.v1','lift.ticket.withdraw.v1','lift.leg.cancel.v1','trip.cancel.v1')]
+    result.update(tickets=list(tickets.values()),open_ticket_receipts=list(open_tickets.values()),cancellation_events=cancel,custody_summary='REQUIRES_OWNER_REPLAY' if cancel else 'JOURNAL_EVENTS_ONLY',group_phase_counts=dict(collections.Counter(phases.values())),verified_motion=motion,shared_motion_count=sum(set(m['riders'])=={NPC,player} for m in motion))
+    npc_exits=[v['exit_sequence'] for v in exit_rows if v['person']==NPC and v['to']==TO]
+    onward=[r for r in by['person.update.v1'] if npc_exits and r['seq']>max(npc_exits) and r['fields'][0]==NPC and r['fields'][3]==CORRIDOR and r['fields'][7]=='1' and r['fields'][9]=='ACTIVE' and canonical_uuid(r['fields'][8])]
+    result['npc_onward']=[{'sequence':r['seq'],'body':r['fields'][8]} for r in onward if any(t['fields'][:3]==[NPC,'1','1'] and t['seq']>=r['seq'] for t in by['trip.step.v1'])]
+    return result
+
+
+def partial_poses(folder,player,body,api):
+    control=folder/'control';server=read_poses(control/'server-poses.tsv',('player','npc'),api);client=read_poses(control/'client-poses.tsv',('player',),api)['player']
+    api.require(server['player'][0][1]==client[0][1]==player and body is not None and server['npc'][0][1]==body,'Partial pose actor identity mismatch')
+    def egress(rows,y):
+        hits=[p for p in rows if p[5] and not p[6] and abs(p[3]-y)<.03 and 40<=p[2]<47 and 16<=p[4]<19]
+        return {'count':len(hits),'first':hits[0] if hits else None,'last':hits[-1] if hits else None}
+    inside=lambda p:41<=p[2]<43 and 65.5<=p[3]<=74.5 and 1<=p[4]<3
+    npc={p[0]:p for p in server['npc'] if inside(p)};shared=[p for p in server['player'] if inside(p) and p[0] in npc and abs(p[3]-npc[p[0]][3])<.05]
+    return {'samples':{'server_player':len(server['player']),'server_npc':len(server['npc']),'client_player':len(client)},'final':{'server_player':server['player'][-1],'server_npc':server['npc'][-1],'client_player':client[-1]},'grounded_egress':{str(y):{'server':egress(server['player'],y),'client':egress(client,y)} for y in (65,70,75)},'shared_cabin_samples':len(shared)}
+
+
+def cadence(folder,journal,api):
+    """Quantify actual unit pose changes, not configured speed or wall time.
+    Only correlate a role if all expected journal-derived unit steps match in
+    chronological order. Rebounds are a separate observation, not a cause claim."""
+    server=read_poses(folder/'control/server-poses.tsv',('player','npc'),api)
+    results={};motion=journal['verified_motion']
+    def axis(a,b):
+        if a[0]==b[0] and abs(a[1]-b[1])==1:return 'z+' if b[1]>a[1] else 'z-'
+        if a[1]==b[1] and abs(a[0]-b[0])==1:return 'y+' if b[0]>a[0] else 'y-'
+        raise ValueError('Non-unit journal motion')
+    for role,rows in server.items():
+        actor=NPC if role=='npc' else rows[0][1]
+        expected=[]
+        for ticket in (t for t in journal['tickets'] if t['person']==actor):
+            steps=[m for m in motion if actor in m['riders'] and ticket.get('riding_sequence',10**20)<=m['sequence']<ticket.get('exit_sequence',10**20)]
+            if not steps:continue
+            points=[tuple(map(int,m['position'].split(':')[:2])) for m in steps]
+            # Terminal outgoing offset, even if the exit itself was not acknowledged.
+            # If no complete outgoing path is present, leave cadence unqualified.
+            if points[-1][1]!=7:continue
+            points.append((points[-1][0],8));expected.append({'order':ticket['order'],'axes':[axis(a,b) for a,b in zip(points,points[1:])]})
+        observed=[]
+        for a,b in zip(rows,rows[1:]):
+            if b[0]!=a[0]+1 or not all(41<=p[2]<43 and 65<=p[3]<=75 and 1<=p[4]<=11 for p in (a,b)) or (role=='player' and not (a[6] and b[6])):continue
+            dx,dy,dz=(b[i]-a[i] for i in (2,3,4))
+            if abs(dx)>.001:continue
+            if abs(dy)<.001 and abs(abs(dz)-1)<.001:observed.append(('z+' if dz>0 else 'z-',b[0]))
+            elif abs(dz)<.001 and abs(abs(dy)-1)<.001:observed.append(('y+' if dy>0 else 'y-',b[0]))
+        signature=[a for t in expected for a in t['axes']]
+        if not signature or signature!=[a for a,_ in observed]:
+            results[role]={'state':'UNQUALIFIED','expected_unit_steps':len(signature),'observed_unit_steps':len(observed)};continue
+        rides=[];off=0
+        for t in expected:
+            segment=observed[off:off+len(t['axes'])];off+=len(segment);spans={}
+            for i,(direction,post) in enumerate(segment):
+                span=spans.setdefault(direction,{'count':0,'first_post':post,'last_post':post,'interstep_posts':[]});span['count']+=1
+                if i and segment[i-1][0]==direction:span['interstep_posts'].append(post-segment[i-1][1])
+                span['last_post']=post
+            # Same-role actual backward displacement between consecutive outward
+            # unit observations. No inference that a particular packet caused it.
+            outgoing=spans.get('z+');recoil=[]
+            if outgoing:
+                for a,b in zip(rows,rows[1:]):
+                    if outgoing['first_post']<=a[0]<b[0]<=outgoing['last_post'] and b[0]==a[0]+1 and abs(b[3]-a[3])<.001 and .2<a[4]-b[4]<.999:
+                        recoil.append(round(a[4]-b[4],3))
+            rides.append({'order':t['order'],'observed_unit_steps':len(segment),'first_to_last_posts':segment[-1][1]-segment[0][1],'axes':spans,'outward_backward_samples':recoil})
+        results[role]={'state':'MATCHED_UNIT_SIGNATURE','rides':rides}
+    return results
+
+
+def failed_phase_audit(folder,prior,previous,player,api,loader_check,token=None,profile=None):
+    result={'disposition':'FAILED_PHASE_DIAGNOSTICS_ONLY','rejoin_authorized':False}
+    try:
+        if token is not None:
+            control=folder/'control';read=lambda name:api.read_signal(control,name,token)
+            api.require((control/'request').read_text(encoding='utf-8').splitlines()==[token,'2',WORLD],'Failed-phase request mismatch')
+            api.require(read('test-profile')==profile and read('client-ready')=='READY' and read('world-claimed')==WORLD,'Failed-phase observer identity mismatch')
+            result['observer']={'token':token,'profile':profile,'terminal':read('terminal'),'failure':read('client-failure'),'stop_request':read('stop-request')}
+        api.require(not list(folder.glob('*.txt')),'Native crash report')
+        text=(folder/'latest.log').read_text(encoding='utf-8',errors='replace');result['loader']=loader_check(text);life=api.parse_lifecycle(text)
+        path=folder/'foundation-v1.journal';j=api.raw_boundaries(path,all_events=True);bound=verify_boundary(folder,life,j,api,prior)
+        api.require(path.read_bytes().startswith(previous.read_bytes()),'Failed-phase journal prefix changed')
+        result.update(boundary=bound,lifecycle=life,journal_sha256=j['sha256'],sequence=j['sequence'])
+    except Exception as ex:result['envelope_error']=str(ex);return result
+    appended=[r for r in j['selected_events'] if r['seq']>prior['seal']]
+    try:result['journal']=partial_journal(appended,player,api)
+    except Exception as ex:result['journal_error']=str(ex)
+    try:
+        bodies={r['fields'][8] for r in appended if r['kind']=='person.update.v1' and r['fields'][0]==NPC and r['fields'][7]=='1' and r['fields'][9]=='ACTIVE'}
+        api.require(len(bodies)==1,'No unique actual NPC active body');result['poses']=partial_poses(folder,player,next(iter(bodies)),api)
+        if 'journal' in result:
+            try:result['cadence']=cadence(folder,result['journal'],api)
+            except Exception as ex:result['cadence_error']=str(ex)
+    except Exception as ex:result['pose_error']=str(ex)
+    return result
+
+
+def record_failed_phase(e,installed,player,prior,previous,api):
+    # Never allow diagnostic collection to replace the primary failure or grant rejoin.
+    try:
+        stage=next(row for row in e.receipt['stages'] if row.get('name')=='client-2')
+        result=failed_phase_audit(e.evidence/'client-2',prior,previous,player,api,lambda text:api.verify_ordinary_loader(text,installed,api),stage['token'],PROFILE)
+        if 'boundary' in result and 'poses' in result:
+            path=e.evidence/'client-2/foundation-v1.journal';copy=e.run/'positive-failed-audit.journal';before=api.sha(path)
+            try:
+                api.require(not copy.exists(),'Diagnostic audit copy already exists');shutil.copy2(path,copy)
+                body=result['poses']['final']['server_npc'][1]
+                e.log_command('positive-failed-replay-audit',[api.exe(e.jdk,'java'),'-cp',str(e.run/'positive-seed-classes')+os.pathsep+str(installed),'com.simblocktower.testfixture.PositiveMobilityAudit',copy,player,body,result['boundary']['binding'],'--diagnostic'],e.run,120)
+                result['owner_replay']='OBSERVED_RESTORED_CUSTODY_ONLY'
+            except Exception as ex:result['owner_replay_error']=str(ex)
+            finally:copy.unlink(missing_ok=True)
+            api.require(api.sha(path)==before,'Diagnostic replay changed captured journal')
+        e.receipt['positive_mobility']['failed_phase2_audit']=result;e.save()
+    except Exception as ex:
+        e.receipt['positive_mobility']['failed_phase2_audit']={'disposition':'UNQUALIFIED','reason':str(ex),'rejoin_authorized':False};e.save()
 
 
 def replay_audit(e,installed,path,index,player,body,boundary,api):
@@ -211,26 +419,35 @@ def run(e,api):
     for index in (1,2,3):
         api.require(api.sha(installed)==e.receipt['jar']['sha256'],'Product JAR changed')
         if index>1:api.require(api.one_world(e.client)==WORLD,'Wrong sole isolated world')
-        life,world=e.boot_client(index,None if index==1 else WORLD,positive=True)
-        api.require(world==WORLD and api.one_world(e.client)==WORLD and api.sha(installed)==e.receipt['jar']['sha256'],'Positive boot identity changed')
-        folder=e.evidence/f'client-{index}';token=e.receipt['stages'][-1]['token']
-        api.require(all(old['token']!=token for old in e.receipt['native_runs']),'Positive boot reused test token')
-        sig=signals(folder,index,token,api)
-        api.require(not list(folder.glob('*.txt')),'Native crash report')
-        loader=api.verify_ordinary_loader((folder/'latest.log').read_text(encoding='utf-8',errors='replace'),installed,api)
-        path=folder/'foundation-v1.journal';j=api.raw_boundaries(path,all_events=True);bound=verify_boundary(folder,life,j,api,prior)
-        if previous:api.require(path.read_bytes().startswith(previous.read_bytes()),'Native journal prefix changed')
-        row={'world_folder':world,'token':token,'loader':loader,'lifecycle':life,'boundary':bound,'journal_sha256':j['sha256'],'sequence':j['sequence'],'signals':sig}
-        if index==1:
-            api.verify_empty_world(j,1,api);player=sig['player'];e.receipt['native_runs'].append(row);e.save()
-            seed=install_seed(e,installed,folder,bound,api);e.receipt['positive_mobility']['synthetic_seed']=seed;e.save();prior=seed;previous=e.evidence/'positive-fixture/seed.journal';continue
-        appended=[r for r in j['selected_events'] if r['seq']>prior['seal']]
-        if index==2:
-            body=sig['body'];row['journal_disposition']=positive_journal(appended,player,body,api);row['physical']=physical(folder,index,player,body,api)
-        else:
-            api.require(sig['body']==body,'Restart changed exact body UUID')
-            api.require(not any(r['kind'].startswith(('lift.ticket.','lift.player.','lift.service.','lift.layout.','lift.car.create','lift.station.access','build.shaft.transfer','commission.phase','cell.group.attempt')) for r in appended),'Restart repeated product commissioning, ticket or physical effect')
-            row['physical']=physical(folder,index,player,body,api)
-        row['owner_replay']=replay_audit(e,installed,path,index,player,body,bound,api)
-        e.receipt['native_runs'].append(row);e.save();prior=bound;previous=path
+        try:
+            life,world=e.boot_client(index,None if index==1 else WORLD,positive=True)
+            api.require(world==WORLD and api.one_world(e.client)==WORLD and api.sha(installed)==e.receipt['jar']['sha256'],'Positive boot identity changed')
+            folder=e.evidence/f'client-{index}';token=e.receipt['stages'][-1]['token']
+            api.require(all(old['token']!=token for old in e.receipt['native_runs']),'Positive boot reused test token')
+            sig=signals(folder,index,token,api)
+            api.require(not list(folder.glob('*.txt')),'Native crash report')
+            loader=api.verify_ordinary_loader((folder/'latest.log').read_text(encoding='utf-8',errors='replace'),installed,api)
+            path=folder/'foundation-v1.journal';j=api.raw_boundaries(path,all_events=True);bound=verify_boundary(folder,life,j,api,prior)
+            if previous:api.require(path.read_bytes().startswith(previous.read_bytes()),'Native journal prefix changed')
+            row={'world_folder':world,'token':token,'loader':loader,'lifecycle':life,'boundary':bound,'journal_sha256':j['sha256'],'sequence':j['sequence'],'signals':sig}
+            if index==1:
+                api.verify_empty_world(j,1,api);player=sig['player'];e.receipt['native_runs'].append(row);e.save()
+                seed=install_seed(e,installed,folder,bound,api);e.receipt['positive_mobility']['synthetic_seed']=seed;e.save();prior=seed;previous=e.evidence/'positive-fixture/seed.journal';continue
+            appended=[r for r in j['selected_events'] if r['seq']>prior['seal']]
+            if index==2:
+                body=sig['body']
+                row['journal_disposition']=positive_journal(appended,player,body,api);row['physical']=physical(folder,index,player,body,api)
+                row['call_ack_sequence']=correlate_ack(sig['ack'],appended,player,api)
+                try:row['cadence']=cadence(folder,partial_journal(appended,player,api),api)
+                except Exception as ex:row['cadence_error']=str(ex)
+                api.require(sig['ack']==e.receipt['stages'][-1].get('call_monitor',{}).get('ACK'),'Captured ACK differs from host observation')
+            else:
+                api.require(sig['body']==body,'Restart changed exact body UUID')
+                api.require(not any(r['kind'].startswith(('lift.ticket.','lift.player.','lift.service.','lift.layout.','lift.car.create','lift.station.access','build.shaft.transfer','commission.phase','cell.group.attempt')) for r in appended),'Restart repeated product commissioning, ticket or physical effect')
+                row['physical']=physical(folder,index,player,body,api)
+            row['owner_replay']=replay_audit(e,installed,path,index,player,body,bound,api)
+            e.receipt['native_runs'].append(row);e.save();prior=bound;previous=path
+        except Exception:
+            if index==2:record_failed_phase(e,installed,player,prior,previous,api)
+            raise
     e.receipt['native']='PASS_SCOPED_POSITIVE_MOBILITY_WITH_SYNTHETIC_CONSTRUCTION';e.receipt['client']='PASS_SCOPED_ORDINARY_CALL_MENU_AND_GROUNDED_EXIT';e.save();return PASS_STATE

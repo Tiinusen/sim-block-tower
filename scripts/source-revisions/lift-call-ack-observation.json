@@ -1,0 +1,23 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "544e597c7e041319f3a8a4cba0dc5d12c452b4286e12ef8845dda1f2e0db8fc0",
+  "changes": {
+    "src/main/java/com/simblocktower/neoforge/NativeLiftCalls.java": {
+      "before_sha256": "8a7a01be056d8e575e3bd59a3e26405e432193edf8897763516866e0891bb0a7",
+      "after_sha256": "c978a433964b309df00e02ddb2da0d2a42f3e5445cac5b9ea4735299fe3b2d00"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/CarrierAckWindow.java": {
+      "before_sha256": "24b54e56665004c5756598c2c48785d0ad8f07007b9c99f07110ff2777beb039",
+      "after_sha256": "b8b4c82011b149a23627cdd6111dc872dc664ee4ef3fbd8216be73d197798a6c"
+    },
+    "src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java": {
+      "before_sha256": "2b304846e830d62a6c8b97fb2b1b140189bd9ee51b77c6239bcaee558f2c88bf",
+      "after_sha256": "d911297aa18eef2a7701cbecac665170ecd90fc2cf9b0de18253f0c474ac8f26"
+    },
+    "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java": {
+      "before_sha256": "0ce7936608faa23c002cfadbeff428df54e18ff3e76a3bc5179d45f5c917965e",
+      "after_sha256": "acd0ea220916638e049f0091dd6fde223c9084948d143cca139ca20d2fcc9118"
+    }
+  },
+  "additions": {}
+}

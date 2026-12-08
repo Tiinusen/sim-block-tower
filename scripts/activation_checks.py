@@ -1247,19 +1247,66 @@ raise SystemExit(9)
             write(fault)
             with self.assertRaises(RuntimeError):p.physical(folder,2,player,body,a)
 
+    def test_positive_exact_call_callback_and_ack(self):
+        from native_scenarios import positive_mobility as p
+        player,nonce=str(uuid.uuid4()),str(uuid.uuid4());prefix='[Server thread/INFO] [STDOUT/]: '
+        choose=prefix+f'SBT_LIFT_CALL_CHOOSE post=177 player={player} nonce={nonce} to={p.TO}\n'
+        ack=prefix+f'SBT_LIFT_CALL_ACK post=181 player={player} nonce={nonce} service={p.SERVICE} from={p.FROM} to={p.TO} order=2\n'
+        rows=p.call_records(choose+ack,player,a);self.assertEqual(rows['ACK'],p.parse_ack(p.ack_value(rows['ACK']),a));self.assertEqual(p.call_records(choose+ack[:-1],player,a),{'CHOOSE':rows['CHOOSE']})
+        for fault in (ack,choose+choose+ack,choose+ack+ack,choose.replace(p.TO,p.FROM)+ack,choose+ack.replace(nonce,str(uuid.uuid4())),choose+ack.replace('order=2','order=3'),choose+ack.replace('post=181','post=176'),choose+ack.replace(player,str(uuid.uuid4())),choose+ack.replace(p.FROM,p.TO)):
+            with self.assertRaises(RuntimeError):p.call_records(fault,player,a)
+        events=self.positive_events(player,str(uuid.uuid4()));self.assertEqual(p.correlate_ack(rows['ACK'],events,player,a),next(r['seq'] for r in events if r['kind']=='lift.ticket.queue.v1' and r['fields'][0]==player))
+        for fault in ('missing','duplicate','wrong_target','wrong_order'):
+            import copy
+            bad=copy.deepcopy(events);q=next(r for r in bad if r['kind']=='lift.ticket.queue.v1' and r['fields'][0]==player)
+            if fault=='missing':bad.remove(q)
+            elif fault=='duplicate':bad.append(q)
+            elif fault=='wrong_target':q['fields'][5]=p.FROM
+            else:q['fields'][6]='3'
+            with self.assertRaises(RuntimeError):p.correlate_ack(rows['ACK'],bad,player,a)
+
+    def test_positive_live_call_monitor_requires_real_correlated_ack(self):
+        from native_scenarios import positive_mobility as p
+        from unittest.mock import patch
+        control=self.p/'control';control.mkdir();token=str(uuid.uuid4());player,nonce=str(uuid.uuid4()),str(uuid.uuid4());log=self.p/'console';log.write_text('')
+        choose=f'SBT_LIFT_CALL_CHOOSE post=177 player={player} nonce={nonce} to={p.TO}\n';ack=f'SBT_LIFT_CALL_ACK post=180 player={player} nonce={nonce} service={p.SERVICE} from={p.FROM} to={p.TO} order=2\n'
+        m=p.CallMonitor(log,control,token,player,a);m();self.assertIsNone(a.read_signal(control,'menu-ack',token));log.write_text(choose+ack);m();self.assertIsNone(a.read_signal(control,'menu-ack',token))
+        (control/'menu-selection').write_text(token+'\n'+p.MENU_SELECTION+'\n');log.write_text(choose+ack[:-1]);m();self.assertIsNone(a.read_signal(control,'menu-ack',token));log.write_text(choose+ack);m();m();self.assertEqual(a.read_signal(control,'menu-ack',token),p.ack_value(m.report['ACK']))
+        (control/'menu-ack').unlink();log.write_text(choose);m=p.CallMonitor(log,control,token,player,a)
+        with patch.object(p.time,'monotonic',return_value=100):m()
+        with patch.object(p.time,'monotonic',return_value=116):
+            with self.assertRaisesRegex(RuntimeError,'no matching durable call ACK'):m()
+        self.assertIsNone(a.read_signal(control,'menu-ack',token));log.write_text(choose+ack.replace('order=2','order=3'))
+        with self.assertRaises(RuntimeError):m()
+        self.assertIsNone(a.read_signal(control,'menu-ack',token))
+
+    def test_positive_partial_audit_keeps_open_custody_and_not_authorized(self):
+        from native_scenarios import positive_mobility as p
+        player,body=str(uuid.uuid4()),str(uuid.uuid4());rows=self.positive_events(player,body)
+        # Synthetic fixture uses trip=1 for player queue; align with actual owner grammar.
+        for r in rows:
+            if r['kind'].startswith('lift.ticket.') and r['fields'][0]==player:r['fields'][1]='2'
+        rows=[r for r in rows if r['kind']!='lift.player.exit.v1']
+        result=p.partial_journal(rows,player,a);self.assertEqual(result['strict_gate'],'NOT_AUTHORIZED');self.assertEqual(result['commissioning']['state'],'MATCHED');self.assertEqual(result['shared_motion_count'],26);self.assertEqual(result['open_ticket_receipts'][0]['state'],'RIDING');self.assertEqual(result['npc_onward'][0]['body'],body)
+        with self.assertRaises(RuntimeError):p.positive_journal(rows,player,body,a)
+        # No envelope means no assertion of a successful journal or physical observation.
+        out=p.failed_phase_audit(self.p,{},self.p/'missing',player,a,lambda text:{});self.assertFalse(out['rejoin_authorized']);self.assertIn('envelope_error',out);self.assertNotIn('journal',out)
+
     def test_positive_orchestration_never_rejoins_failed_motion_or_replay(self):
         from native_scenarios import positive_mobility as p
         from types import SimpleNamespace
         from unittest.mock import patch,Mock
-        for fault in (None,'seed','motion','physical','replay'):
+        for fault in (None,'seed','boot','signals','motion','physical','ack','replay'):
             with self.subTest(fault=fault):
                 root=self.p/(fault or 'complete');root.mkdir();client=root/'client';evidence=root/'evidence';evidence.mkdir();world=client/'saves'/p.WORLD;world.mkdir(parents=True);(world/'level.dat').write_bytes(b'world')
                 jar=evidence/'candidate.jar';jar.write_bytes(b'jar');e=SimpleNamespace(client=client,evidence=evidence,receipt={'jar':{'sha256':a.sha(jar)},'stages':[]},save=Mock(),stage_selected_client=Mock(return_value=jar))
-                player,body=str(uuid.uuid4()),str(uuid.uuid4());data=b''
+                player,body=str(uuid.uuid4()),str(uuid.uuid4());data=b'';ack={'player':player}
                 def boot(index,expected_world,positive=False):
                     nonlocal data
                     self.assertTrue(positive);self.assertEqual(expected_world,None if index==1 else p.WORLD)
-                    folder=evidence/f'client-{index}';folder.mkdir();(folder/'latest.log').write_text('synthetic');data+=bytes([index]);(folder/'foundation-v1.journal').write_bytes(data);e.receipt['stages'].append({'token':str(uuid.uuid4())});return {'seal':index},p.WORLD
+                    folder=evidence/f'client-{index}';folder.mkdir();(folder/'latest.log').write_text('synthetic');data+=bytes([index]);(folder/'foundation-v1.journal').write_bytes(data);e.receipt['stages'].append({'token':str(uuid.uuid4()),'call_monitor':{'ACK':ack}})
+                    if index==2 and fault=='boot':raise RuntimeError('boot fault')
+                    return {'seal':index},p.WORLD
                 e.boot_client=Mock(side_effect=boot)
                 def seed(*args):
                     if fault=='seed':raise RuntimeError('seed fault')
@@ -1267,10 +1314,13 @@ raise SystemExit(9)
                 def verify(sig):
                     if fault==sig:raise RuntimeError(sig+' fault')
                     return {'verified':sig}
-                with patch.object(p,'signals',side_effect=lambda folder,index,*args:{'player':player,'day':1} if index==1 else {'body':body}),patch.object(a,'verify_ordinary_loader',return_value={}),patch.object(a,'raw_boundaries',side_effect=lambda path,**kw:{'sha256':a.sha(path),'sequence':len(path.read_bytes()),'selected_events':[]}),patch.object(a,'verify_empty_world'),patch.object(p,'verify_boundary',side_effect=lambda folder,life,*args:life),patch.object(p,'install_seed',side_effect=seed),patch.object(p,'positive_journal',side_effect=lambda *args:verify('motion')),patch.object(p,'physical',side_effect=lambda *args:verify('physical')),patch.object(p,'replay_audit',side_effect=lambda *args:verify('replay')):
+                def fake_signals(folder,index,*args):
+                    if index==2 and fault=='signals':raise RuntimeError('signals fault')
+                    return {'player':player,'day':1} if index==1 else {'body':body,'ack':ack}
+                with patch.object(p,'signals',side_effect=fake_signals),patch.object(a,'verify_ordinary_loader',return_value={}),patch.object(a,'raw_boundaries',side_effect=lambda path,**kw:{'sha256':a.sha(path),'sequence':len(path.read_bytes()),'selected_events':[]}),patch.object(a,'verify_empty_world'),patch.object(p,'verify_boundary',side_effect=lambda folder,life,*args:life),patch.object(p,'install_seed',side_effect=seed),patch.object(p,'positive_journal',side_effect=lambda *args:verify('motion')),patch.object(p,'physical',side_effect=lambda *args:verify('physical')),patch.object(p,'replay_audit',side_effect=lambda *args:verify('replay')),patch.object(p,'correlate_ack',side_effect=lambda *args:verify('ack')),patch.object(p,'record_failed_phase') as diagnostic:
                     if fault is None:self.assertEqual(p.run(e,a),p.PASS_STATE);self.assertEqual(e.boot_client.call_count,3)
                     else:
                         with self.assertRaises(RuntimeError):p.run(e,a)
-                        self.assertEqual(e.boot_client.call_count,1 if fault=='seed' else 2);self.assertNotIn('native',e.receipt)
+                        self.assertEqual(e.boot_client.call_count,1 if fault=='seed' else 2);self.assertNotIn('native',e.receipt);self.assertEqual(diagnostic.call_count,0 if fault=='seed' else 1)
 
 if __name__=='__main__': unittest.main(verbosity=2)

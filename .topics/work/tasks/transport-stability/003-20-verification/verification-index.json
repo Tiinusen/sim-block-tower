@@ -1,0 +1,190 @@
+{
+  "boundary": "Actual returned native result audited against exact predecessor; current modified source Foundation/host proof only; corrected native NOT_RUN",
+  "predecessor_workspace_archive_sha256": "2633e0164595a69ca0df8bcd582ed64fb7b6dbb9ea21781bd6185518e276df20",
+  "production_count": 148,
+  "production_map_sha256": "fa4578ed24826bd46a02c9a6546bf822ddd010c6f7900ae37e3e615ea2a1c6ac",
+  "unchanged_predecessor_production": 144,
+  "historical_test_count": 56,
+  "source_identity": {
+    "ledger": "scripts/active-source-revisions.json",
+    "ledger_sha256": "ab7cb2350aef3287b21ac6dc8f5ca103d139981e3353bcff301c0eb905813c97",
+    "revisions": [
+      {
+        "id": "loaded-board-recovery",
+        "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+        "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+        "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+      },
+      {
+        "id": "station-access-registration",
+        "recipe": "scripts/source-revisions/station-access-registration.json",
+        "sha256": "cd29836ff9537627e5ce4db3379d88ac668b562b2f696a6c365ffc0e4f02bd1a",
+        "evidence": ".topics/work/tasks/transport-stability/003-5-station-access-registration-and-replay.trace.md"
+      },
+      {
+        "id": "station-room-commissioning",
+        "recipe": "scripts/source-revisions/station-room-commissioning.json",
+        "sha256": "2d166b5139b9c19f37540fe0428872598d71760285174de2c596676c6af62efb",
+        "evidence": ".topics/work/tasks/transport-stability/003-6-station-room-commissioning.trace.md"
+      },
+      {
+        "id": "station-observation-lifecycle",
+        "recipe": "scripts/source-revisions/station-observation-lifecycle.json",
+        "sha256": "1c9e96ecd7bdb682a49d927493debc6e7d48f09fec40d9693cf135bd31af2d30",
+        "evidence": ".topics/work/tasks/transport-stability/003-7-station-observation-lifecycle.trace.md"
+      },
+      {
+        "id": "initial-shaft-readback",
+        "recipe": "scripts/source-revisions/initial-shaft-readback.json",
+        "sha256": "cec353e648f55d730c6beac954a10bc44e54a54ff13e221b9e2a8e637fce4269",
+        "evidence": ".topics/work/tasks/transport-stability/003-8-initial-shaft-readback.trace.md"
+      },
+      {
+        "id": "shaft-construction-handover",
+        "recipe": "scripts/source-revisions/shaft-construction-handover.json",
+        "sha256": "65fcf2e29e0bafe9695cbbfae5b6a854234e07f8afb5f4e9f65d2c1514739abd",
+        "evidence": ".topics/work/tasks/transport-stability/003-9-shaft-construction-handover.trace.md"
+      },
+      {
+        "id": "initial-door-construction",
+        "recipe": "scripts/source-revisions/initial-door-construction.json",
+        "sha256": "bd0a4812732874941618e2d16905005b64bc97bb1eb0828d0dd2e631d4e4d669",
+        "evidence": ".topics/work/tasks/transport-stability/003-10-initial-door-construction.trace.md"
+      },
+      {
+        "id": "ordinary-mobility-attachment",
+        "recipe": "scripts/source-revisions/ordinary-mobility-attachment.json",
+        "sha256": "5d12cef3766e35042cbd6244798075ffc6e8acce2cbb0cafac1b4f85b3e43eb1",
+        "evidence": ".topics/work/tasks/transport-stability/003-11-ordinary-mobility-attachment.trace.md"
+      },
+      {
+        "id": "paid-door-crew",
+        "recipe": "scripts/source-revisions/paid-door-crew.json",
+        "sha256": "f5b7b61bb706346c85f682f79182083a848ef5e526e3606cfdb2c260a91dc77c",
+        "evidence": ".topics/work/tasks/transport-stability/003-12-paid-door-crew.trace.md"
+      },
+      {
+        "id": "transit-commissioning",
+        "recipe": "scripts/source-revisions/transit-commissioning.json",
+        "sha256": "929a8460e79fc315c95e0936bf7602c8ddb597c25c782a6997feec543756cc67",
+        "evidence": ".topics/work/tasks/transport-stability/003-13-transit-commissioning.trace.md"
+      },
+      {
+        "id": "initial-mobility-commissioning",
+        "recipe": "scripts/source-revisions/initial-mobility-commissioning.json",
+        "sha256": "9faa24296cd76afa5a4364b2b87b6d62cd67d75c6f5dba878c4bb8d46487a001",
+        "evidence": ".topics/work/tasks/transport-stability/003-14-initial-mobility-commissioning.trace.md"
+      },
+      {
+        "id": "ordinary-call-and-carrier-observation",
+        "recipe": "scripts/source-revisions/ordinary-call-and-carrier-observation.json",
+        "sha256": "1146f29906a6f9a218fb9a235069ebfd5f0181d02a43ce73a98257e91a800226",
+        "evidence": ".topics/work/tasks/transport-stability/003-16-ordinary-call-and-carrier-observation.trace.md"
+      },
+      {
+        "id": "lift-call-gui-compatibility",
+        "recipe": "scripts/source-revisions/lift-call-gui-compatibility.json",
+        "sha256": "066da2339aec5e34633db44ab97e9ebeb290414493f3626dcfd4657b6dc71dfb",
+        "evidence": ".topics/work/tasks/transport-stability/003-18-lift-call-gui-compatibility.trace.md"
+      },
+      {
+        "id": "occupied-lift-call",
+        "recipe": "scripts/source-revisions/occupied-lift-call.json",
+        "sha256": "c2e628c3c139755fb4a815b9a1983919f690bd2a50bf17e4e6f90df5bc628a9f",
+        "evidence": ".topics/work/tasks/transport-stability/003-19-occupied-lift-call.trace.md"
+      },
+      {
+        "id": "lift-call-ack-observation",
+        "recipe": "scripts/source-revisions/lift-call-ack-observation.json",
+        "sha256": "68ea3d138020d66251161668b0d18faba6a67e7d8c4cd51ab5a2a65241794f41",
+        "evidence": ".topics/work/tasks/transport-stability/003-20-native-call-observer-and-return-audit.trace.md"
+      }
+    ]
+  },
+  "results": {
+    "foundation_suites_passed": 54,
+    "architecture_negative_passed": true,
+    "activation_tests_passed": 74,
+    "new_late_shared_call": 18,
+    "new_carrier_clearance_wait": 33,
+    "rerun_initial_mobility": 36,
+    "rerun_occupied_lift_call": 33,
+    "rerun_lift_call_selection": 42,
+    "rerun_carrier_ack_window": 30,
+    "native_current_revision": "NOT_RUN",
+    "return_native_shared_motion_count": 0,
+    "return_open_player_ticket": "RIDING",
+    "return_third_boot": "NOT_RUN"
+  },
+  "sha256": {
+    ".topics/work/tasks/transport-stability/003-20-verification/CarrierClearanceWaitCheck.java": "7bb5140990d8a9bbf78476d64e6a1d2894d43104eb527fabd332b0bfdee02849",
+    ".topics/work/tasks/transport-stability/003-20-verification/LateSharedCallCheck.java": "c49d299b369d1e29c7634729ab3b5548a84801dc1a654b3d4d10f525f11fbb4f",
+    ".topics/work/tasks/transport-stability/003-20-verification/activation-checks.txt": "041b16dc401ec9236ed0c929047eec9ccc9c0cc194374ca260f7b498612e78ed",
+    ".topics/work/tasks/transport-stability/003-20-verification/audit-return.py": "c03db3ba8085a91f44262e99369635857f37902357556d4a5a3fe9fcc90cb4f2",
+    ".topics/work/tasks/transport-stability/003-20-verification/canonical-source-and-host.diff": "e7c410ba8541d9352d008141913c0e82bf2b72916eae514cc8696d8d3773b3d6",
+    ".topics/work/tasks/transport-stability/003-20-verification/carrier-ack-window-check.txt": "569343f4c65eade5645771e5b608d59162a0229da4bf548fd210fb22775a8096",
+    ".topics/work/tasks/transport-stability/003-20-verification/carrier-clearance-wait-check.txt": "4c868da5c29091581f16442217acb9eda11a9c0c8566972e2db2fa17a8890eb1",
+    ".topics/work/tasks/transport-stability/003-20-verification/focused-invocation-correction.txt": "b3b0cd8c36c7e52ce68e61baba65138321c24dee91535d0495caea721f6d1938",
+    ".topics/work/tasks/transport-stability/003-20-verification/foundation-receipt.json": "cfb69993259677ef051418d5bd17cda8f1fe267ae36d3797ee7809d1cd82b19a",
+    ".topics/work/tasks/transport-stability/003-20-verification/foundation.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b",
+    ".topics/work/tasks/transport-stability/003-20-verification/initial-focused-compile-failure.txt": "74753e8dcb018d751a5e4ca5ff7ca5ff3d6489898be94f21410c734aee09e3c6",
+    ".topics/work/tasks/transport-stability/003-20-verification/initial-mobility-check.txt": "c8e722f6ca7385e02088fbb6d6bf73b1a027ca2cedf335f35feefd26e7e409b2",
+    ".topics/work/tasks/transport-stability/003-20-verification/java-version.txt": "bf61371a588e139353579c26bedbc9693004380fe8e053aa012cb6f7d2c43f20",
+    ".topics/work/tasks/transport-stability/003-20-verification/late-shared-call-check.txt": "9dbcc2a48a8641c82e6e2d6c2cd3cb6347443167514b32a4a008b08df894a021",
+    ".topics/work/tasks/transport-stability/003-20-verification/lift-call-selection-check.txt": "da4cea07e05eadd27adefadb42eb0e6500a36a35f25b63f2e2be2756d1158ebe",
+    ".topics/work/tasks/transport-stability/003-20-verification/occupied-lift-call-check.txt": "4195ab34c231e61fab3cba591045e6d70d972bc3ee5a8db21477b949f9f8c620",
+    ".topics/work/tasks/transport-stability/003-20-verification/previous-return-partial-regression.json": "10d4d9c81602475a2b9574b5aea238212ae51d4adf9a3e8f7859ef1e3a7ccacb",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-audit.json": "796eb7591fdc53daa47598fd55cc5f6dfd4d3f95add308ef05ccae18176fac92",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-export-index.json": "5a1f6815fa0a16b3c08f849bf11b285a082ffea1164c30616a4bd3cfe907cec3",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-java-replay.txt": "221d4fc723c6763577df08b7dfd5f199ac3a33a531a7f3b8d5c0543b7357f9b6",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1/control/client-ready": "fd93aba5f6de04f9551b18704367c03ce1cabd90ab0fbb7de28175b644f86237",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1/control/request": "6f83dab581fe7d968032df35cd79fa8c0a7a888e716b2a914afc49a14d0309d8",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1/control/seed-player": "139df08f8ee040eeb550bf927b1a4570074642cd899d81f1919c6e86e61458a1",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1/control/seed-requested": "f9c9ed5bf774fade92ecd350eea5db6ab294376e167de8b167a29eb8c5a7cb70",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1/control/terminal": "4594ad0ef17dcc545f8e01fc39318e4636ad229cf5ec8fdd6531b8409b1c861a",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1/control/test-profile": "5914e31e1f955fc882f2bec5be156f94bca1a1669a7d06cdc76c4616b9897f61",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1/control/world-claimed": "f9c9ed5bf774fade92ecd350eea5db6ab294376e167de8b167a29eb8c5a7cb70",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1/debug.log.txt": "2738aeabdb6bd19ac5b486211cefa5da12eabb5b5e014e6e2d1e91a51c3ede96",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1/foundation-v1.journal": "7efdc3758e0059193c33ab9fd7704a78dffe98d37940767adb6b0db4fb163a91",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1/latest.log.txt": "2738aeabdb6bd19ac5b486211cefa5da12eabb5b5e014e6e2d1e91a51c3ede96",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1/level.dat": "ae3247492dcb8ed53503ac533767b9618cf77bbc458d581e863916b56648d2ed",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1/native-marker/dimensions/minecraft/overworld/data/simblocktower/world_identity.dat": "bcbb9a23df09d4ff8ad0c9ee58d8fe9660e36a78c1f53f93a113275d1665c043",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-1-console.log.txt": "f327d15f2ff761532e444c26a873531bb1ea49d044193eff3c5a13181f609fbb",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/admin-staged": "79e7cd37915b35de17b63a6f6f73ec386f441fd83e062645e19c2062cd360911",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/call-ready": "2da546d9726e91cef07692110af1c7d83acaea81b2082aeec14c609dffae4059",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/call-request": "90f231ccfc1fac01fa9e6d6a75d8f1b9752e19895a46f7eb9a3bcd78f264bcdc",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/client-poses.tsv": "366986bb09f29bb80e3e6cd152eb2a07effeb0519f9972fd4a4f239683393fde",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/client-ready": "1abea90fd4d8b7ad678d6533bcfd630a40d2ba6025a1a14eb4ae62abfe663b13",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/commission-issued": "a6579dabde6f7d91788c1e69c9bbbcb80410761db1d5bfd984e03accec6ab5db",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/menu-selection": "6c39e84e9b61cbde96017071b6bb5e85e2fcd8ad1491b97df051cc31ec608297",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/player-staged": "c575340e40827ff195babefaef1984e5b4505626b93f4ead0b56ee7ec49fcee1",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/request": "bd6d2a29723033c4e03f458fef5b9b63507c55bd46240c96b96e28ecb10ea1fd",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/seed-installed": "84e2018c0cdaec1befdd3b96cbddf8f66dfea6fadd5c835a7531b9cb47a10001",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/server-poses.tsv": "ddac9cdcd800cf58faf1c714eb89b28759e8dbd46a020f8e28818ef3387929db",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/stop-request": "169555679f8290bc0bc26ff2546b7b9b2300c5b9542b09dd259f4677bb382d0f",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/terminal": "1fa7daee8ccbd18c09e9b617b4d72cdabd2ea007e7a6ffe307e6d02c3104aab8",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/test-profile": "cb346c50df0de7f9cba4135dacc6e7670ad23545ab73e407c74ce0bcc63bb133",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/control/world-claimed": "bc6f9bdb50c238b6078a494a1500c3ca3b5c89ecbad8971a443669b7391517c1",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/debug.log.txt": "6fc4f15851e474648e8e960bb51b0508e8be3f24f1f5aca20e219af08808e586",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/foundation-v1.journal": "d53d57bd153dfc3f1d411d604f13ae2d0a917dcfc491a4008fad08bfc4f96130",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/latest.log.txt": "6fc4f15851e474648e8e960bb51b0508e8be3f24f1f5aca20e219af08808e586",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/level.dat": "1adcdfdf7432ec903d728124d046e6be3013800fd9cd6b07710c200de78c96dd",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2/native-marker/dimensions/minecraft/overworld/data/simblocktower/world_identity.dat": "c9555cb63c910fa270b1c028b1b0465bec007b3313e797f173ccfa3545ffeaac",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-2-console.log.txt": "8a63cca2618fd10384dec727624879ddfff863da48d7a77e8c626b7702adbae7",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/client-options.txt": "97627444de2eda713b61ff603d81ed7921950b8f7f629cf4f5857ba8a14f3c11",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/compile-native-architecture-gate.log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/compiled-dependencies.log.txt": "36c754db28ae6221aed1db35238d3b0b9d7ffe5185b80dcb01832660b9f9efda",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/dependency-graph.txt": "73177856a41ece7187b26f678fc573d36886bc94081dccd01bab502021be3867",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/gradle-build.log.txt": "5b2a2c0c290c34df3546677f7da2bf3290d1707324fdf72e5f47580cb80d8e65",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/gradle-version.log.txt": "61078745a7710af65af824c685d4f3d2f2cb9f5a333b1eb2eb49ced0031ffc58",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/native-foundation-dag.log.txt": "78e791b207fcc4d5d17e4a124e012f11b08657e177f7f0d8ee643333b73269ad",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/observer-build.log.txt": "5f1415ea22cc022e239273c79a6f1f4f45a038f743e3c709b4e8d4ae7af81c40",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/positive-fixture/cells.tsv": "7e0930bc88182377d6cc3d83d3fffe5a5e9ea6e5d0246be20ce0628df863067c",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/positive-fixture/seed.journal": "bb68e46bf43f3ee667439ca7e4e7b48eee28c973aad367a8b80f6cb3f46a6f78",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/positive-fixture/seed.properties": "cc0da3c6930f3d69ab9448e3f8e77662140d0597453b2e204e1c0301b6c8db5d",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/positive-fixture/world_identity.dat": "f5310c7627da7ddda3490794ce902e27342e4ad26d25a487ee7a3252b38bf31f",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/positive-seed-compile.log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/positive-seed-owners.log.txt": "b4334ddc824b8b6dcd4b30a73d354efda8a3407195f7855b49eab302a5f62cde",
+    ".topics/work/tasks/transport-stability/003-20-verification/returned-material/receipt.json": "3d246ed6b084d5fe8d32a6eefa61af1d96b1dc3ded096cedcad11f36af061fa3"
+  }
+}

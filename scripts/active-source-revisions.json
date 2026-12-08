@@ -88,6 +88,12 @@
       "recipe": "scripts/source-revisions/occupied-lift-call.json",
       "sha256": "c2e628c3c139755fb4a815b9a1983919f690bd2a50bf17e4e6f90df5bc628a9f",
       "evidence": ".topics/work/tasks/transport-stability/003-19-occupied-lift-call.trace.md"
+    },
+    {
+      "id": "lift-call-ack-observation",
+      "recipe": "scripts/source-revisions/lift-call-ack-observation.json",
+      "sha256": "68ea3d138020d66251161668b0d18faba6a67e7d8c4cd51ab5a2a65241794f41",
+      "evidence": ".topics/work/tasks/transport-stability/003-20-native-call-observer-and-return-audit.trace.md"
     }
   ]
 }

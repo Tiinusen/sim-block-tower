@@ -17,7 +17,7 @@ final class NativeLiftCalls implements AutoCloseable {
     private static final int LIMIT=64;
     private static final long TTL=600;
     private record Menu(ServerPlayer body,UUID nonce,long opened,LiftCallSelection.Offer offer){}
-    private record Pending(ServerPlayer body,AsyncCommandLane.Ticket<Ticket> ticket){}
+    private record Pending(ServerPlayer body,UUID nonce,AsyncCommandLane.Ticket<Ticket> ticket){}
     private record Opening(ServerPlayer body,long requested,AsyncCommandLane.Ticket<Optional<LiftCallSelection.Offer>> ticket){}
     private final ServerFoundationRuntime runtime;private final NativeLiftAccess lift;private final LiftCallSelection selection;
     private final Map<UUID,Menu> menus=new HashMap<>();private final Map<UUID,Pending> pending=new HashMap<>();
@@ -60,6 +60,7 @@ final class NativeLiftCalls implements AutoCloseable {
     }
     void choose(ServerPlayer p,UUID nonce,UUID destination){
         if(closed)return;var id=p.getUUID();var menu=menus.get(id);
+        if(Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_LIFT_CALL_CHOOSE post="+runtime.posts()+" player="+id+" nonce="+nonce+" to="+destination);
         if(menu==null||menu.body()!=p||!menu.nonce().equals(nonce)||!valid(menu)||pending.containsKey(id)||pending.size()>=LIMIT){message(p,"Lift selection expired. Use the call button again.");return;}
         menus.remove(id);
         var ticket=runtime.lane.submit(()->{
@@ -67,15 +68,20 @@ final class NativeLiftCalls implements AutoCloseable {
             return selection.planChoose(menu.offer(),destination,runtime.port,s->at(p,s),lift);
         }).orElse(null);
         if(ticket==null){message(p,"Lift busy. Use the call button again.");return;}
-        pending.put(id,new Pending(p,ticket));
+        pending.put(id,new Pending(p,nonce,ticket));
     }
     void advance(){
         if(closed)return;menus.values().removeIf(m->!valid(m));advanceOpening();
         for(var p:List.copyOf(pending.values()))switch(p.ticket().state()){
             case QUEUED,PERSISTING->{}
-            case SUCCEEDED->{if(currentBody(p.body()))message(p.body(),"Lift call accepted. Follow the queue.");pending.remove(p.body().getUUID());}
+            case SUCCEEDED->{acknowledged(p);pending.remove(p.body().getUUID());}
             case REJECTED,UNKNOWN->{if(Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_LIFT_CALL_REJECT post="+runtime.posts()+" state="+p.ticket().state()+" reason="+p.ticket().reason());if(currentBody(p.body()))message(p.body(),"Lift call unavailable. Use the call button again.");pending.remove(p.body().getUUID());}
         }
+    }
+    private void acknowledged(Pending p){
+        var t=p.ticket().value();
+        if(Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_LIFT_CALL_ACK post="+runtime.posts()+" player="+t.person()+" nonce="+p.nonce()+" service="+t.service()+" from="+t.from()+" to="+t.to()+" order="+t.order());
+        if(currentBody(p.body()))message(p.body(),"Lift call accepted. Follow the queue.");
     }
     @Override public void close(){closed=true;menus.clear();opening.clear();pending.clear();}
 }

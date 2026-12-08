@@ -1,0 +1,2 @@
+Error: Could not find or load main class com.simblocktower.foundation.CarrierClearanceWaitCheck
+Caused by: java.lang.ClassNotFoundException: com.simblocktower.foundation.CarrierClearanceWaitCheck

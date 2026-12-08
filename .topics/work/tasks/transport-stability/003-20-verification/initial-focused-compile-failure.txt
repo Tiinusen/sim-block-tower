@@ -1,0 +1,76 @@
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:7: error: cannot find symbol
+        var r=ActivationSignals.request();need(r.phase()==Integer.parseInt(args[0]),"phase");
+              ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:8: error: cannot find symbol
+        need(ActivationSignals.ordinaryGate(r),"test profile");
+             ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:9: error: cannot find symbol
+        need(r.expectedWorld().equals(r.phase()==1?"-":ActivationSignals.GATE_WORLD),"world identity");
+                                                       ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:10: error: cannot find symbol
+        if(r.phase()==1)ActivationSignals.publish("seed-requested",r.token(),ActivationSignals.GATE_WORLD);
+                                                                             ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:10: error: cannot find symbol
+        if(r.phase()==1)ActivationSignals.publish("seed-requested",r.token(),ActivationSignals.GATE_WORLD);
+                        ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:11: error: cannot find symbol
+        ActivationSignals.publish("client-ready",r.token(),"READY");
+        ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:12: error: cannot find symbol
+        ActivationSignals.publish("world-claimed",r.token(),ActivationSignals.GATE_WORLD);
+                                                            ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:12: error: cannot find symbol
+        ActivationSignals.publish("world-claimed",r.token(),ActivationSignals.GATE_WORLD);
+        ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:13: error: cannot find symbol
+        ActivationSignals.publish("command-negative",r.token(),ActivationSignals.COMMAND_RESULT);
+                                                               ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:13: error: cannot find symbol
+        ActivationSignals.publish("command-negative",r.token(),ActivationSignals.COMMAND_RESULT);
+        ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:14: error: cannot find symbol
+        ActivationSignals.publish("client-input",r.token(),ActivationSignals.INPUT_RESULT);
+                                                           ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:14: error: cannot find symbol
+        ActivationSignals.publish("client-input",r.token(),ActivationSignals.INPUT_RESULT);
+        ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:15: error: cannot find symbol
+        ActivationSignals.publish("terminal",r.token(),"READY_TO_STOP");
+        ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:16: error: cannot find symbol
+        need("READY_TO_STOP".equals(ActivationSignals.read("terminal",r.token())),"terminal readback");
+                                    ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+.topics/work/tasks/transport-stability/003-15-verification/ActivationProtocolCheck.java:17: error: cannot find symbol
+        boolean denied=false;try{ActivationSignals.read("terminal",java.util.UUID.randomUUID().toString());}catch(java.io.IOException expected){denied=true;}
+                                 ^
+  symbol:   variable ActivationSignals
+  location: class ActivationProtocolCheck
+15 errors

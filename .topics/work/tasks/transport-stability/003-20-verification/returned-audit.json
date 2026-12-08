@@ -1,0 +1,1016 @@
+{
+  "disposition": "FAILED_PHASE_DIAGNOSTICS_ONLY",
+  "rejoin_authorized": false,
+  "observer": {
+    "token": "f213dd49-bd9b-4793-8a90-9e82cdba3637",
+    "profile": "POSITIVE_MOBILITY_V1",
+    "terminal": "FAIL",
+    "failure": null,
+    "stop_request": "TIMEOUT_OR_FAILURE"
+  },
+  "loader": {
+    "mods": [
+      "minecraft",
+      "neoforge",
+      "sbtactivationtest",
+      "simblocktower"
+    ],
+    "loaded_jar": "C:/Users/micro/Documents/Repos/Tiinusen/sim-block-tower/dist/test/activation/eacc5ea2/evidence/candidate.jar",
+    "sha256": "be3949010d9e835be1944fb51b24da9567014eb174cfe7825d16b3598314e0be"
+  },
+  "boundary": {
+    "save": "2db18295-4b0b-4ca3-b0f6-10c37da3383b",
+    "session": "049c1b94-045f-46f3-a26c-33a0ba8e1b84",
+    "seal": 7307,
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scopes": [],
+    "binding": "2db18295-4b0b-4ca3-b0f6-10c37da3383b;049c1b94-045f-46f3-a26c-33a0ba8e1b84;7307;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "lifecycle": {
+    "save": "2db18295-4b0b-4ca3-b0f6-10c37da3383b",
+    "start": 6555,
+    "matched": 6553,
+    "matched_session": "ecc31bb3-2fab-4316-ab84-0f1eee5bd121",
+    "seal": 7307,
+    "posts": 1577
+  },
+  "journal_sha256": "d53d57bd153dfc3f1d411d604f13ae2d0a917dcfc491a4008fad08bfc4f96130",
+  "sequence": 7307,
+  "journal": {
+    "strict_gate": "NOT_AUTHORIZED",
+    "commissioning": {
+      "state": "MATCHED",
+      "rooms": 3,
+      "stations": 3,
+      "shaft_transfer_sections": 9,
+      "capacity": 2
+    },
+    "tickets": [
+      {
+        "person": "00000000-0000-07ef-0000-000000001388",
+        "trip": "1",
+        "leg": "0",
+        "service": "00000000-0000-07ef-0000-000000000004",
+        "from": "2a135c9c-5dbf-304c-b28c-1c186e3b3e1a",
+        "to": "8475266b-d1ac-38d4-ba20-478aa0090fc0",
+        "order": 1,
+        "queue_sequence": 6582,
+        "state": "EXIT_RECEIPT",
+        "offered_sequence": 6592,
+        "riding_sequence": 6632,
+        "exit_sequence": 6735
+      },
+      {
+        "person": "380df991-f603-344c-a090-369bad2a924a",
+        "trip": "2",
+        "leg": "0",
+        "service": "00000000-0000-07ef-0000-000000000004",
+        "from": "2a135c9c-5dbf-304c-b28c-1c186e3b3e1a",
+        "to": "435d557e-510f-351e-afba-11f132a59292",
+        "order": 2,
+        "queue_sequence": 6902,
+        "state": "EXIT_RECEIPT",
+        "offered_sequence": 6958,
+        "riding_sequence": 6991,
+        "exit_sequence": 7088
+      },
+      {
+        "person": "380df991-f603-344c-a090-369bad2a924a",
+        "trip": "3",
+        "leg": "0",
+        "service": "00000000-0000-07ef-0000-000000000004",
+        "from": "435d557e-510f-351e-afba-11f132a59292",
+        "to": "8475266b-d1ac-38d4-ba20-478aa0090fc0",
+        "order": 3,
+        "queue_sequence": 7159,
+        "state": "RIDING",
+        "offered_sequence": 7178,
+        "riding_sequence": 7210
+      }
+    ],
+    "open_ticket_receipts": [
+      {
+        "person": "380df991-f603-344c-a090-369bad2a924a",
+        "trip": "3",
+        "leg": "0",
+        "service": "00000000-0000-07ef-0000-000000000004",
+        "from": "435d557e-510f-351e-afba-11f132a59292",
+        "to": "8475266b-d1ac-38d4-ba20-478aa0090fc0",
+        "order": 3,
+        "queue_sequence": 7159,
+        "state": "RIDING",
+        "offered_sequence": 7178,
+        "riding_sequence": 7210
+      }
+    ],
+    "cancellation_events": [],
+    "custody_summary": "JOURNAL_EVENTS_ONLY",
+    "group_phase_counts": {
+      "VERIFIED": 97
+    },
+    "verified_motion": [
+      {
+        "sequence": 6639,
+        "position": "65:8:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6642,
+        "position": "65:7:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6644,
+        "position": "65:6:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6647,
+        "position": "65:5:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6649,
+        "position": "65:4:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6652,
+        "position": "65:3:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6654,
+        "position": "65:2:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6657,
+        "position": "65:1:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6659,
+        "position": "65:0:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6662,
+        "position": "66:0:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6664,
+        "position": "67:0:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6667,
+        "position": "68:0:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6669,
+        "position": "69:0:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6672,
+        "position": "70:0:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6674,
+        "position": "71:0:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6677,
+        "position": "72:0:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6679,
+        "position": "73:0:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6682,
+        "position": "74:0:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6684,
+        "position": "75:0:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6687,
+        "position": "75:1:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6689,
+        "position": "75:2:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6692,
+        "position": "75:3:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6694,
+        "position": "75:4:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6697,
+        "position": "75:5:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6699,
+        "position": "75:6:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6702,
+        "position": "75:7:iron:iron:glass",
+        "riders": [
+          "00000000-0000-07ef-0000-000000001388"
+        ]
+      },
+      {
+        "sequence": 6909,
+        "position": "75:8:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6911,
+        "position": "75:7:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6914,
+        "position": "75:6:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6916,
+        "position": "75:5:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6919,
+        "position": "75:4:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6921,
+        "position": "74:4:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6924,
+        "position": "73:4:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6926,
+        "position": "72:4:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6929,
+        "position": "71:4:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6931,
+        "position": "70:4:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6934,
+        "position": "69:4:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6936,
+        "position": "68:4:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6939,
+        "position": "67:4:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6941,
+        "position": "66:4:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6944,
+        "position": "65:4:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6946,
+        "position": "65:5:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6949,
+        "position": "65:6:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6951,
+        "position": "65:7:iron:iron:glass",
+        "riders": []
+      },
+      {
+        "sequence": 6998,
+        "position": "65:8:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7001,
+        "position": "65:7:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7003,
+        "position": "65:6:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7006,
+        "position": "65:5:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7008,
+        "position": "65:4:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7011,
+        "position": "65:3:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7013,
+        "position": "65:2:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7016,
+        "position": "65:1:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7018,
+        "position": "65:0:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7021,
+        "position": "66:0:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7023,
+        "position": "67:0:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7026,
+        "position": "68:0:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7028,
+        "position": "69:0:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7031,
+        "position": "70:0:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7034,
+        "position": "70:1:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7037,
+        "position": "70:2:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7040,
+        "position": "70:3:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7043,
+        "position": "70:4:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7046,
+        "position": "70:5:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7049,
+        "position": "70:6:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7052,
+        "position": "70:7:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7217,
+        "position": "70:8:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7220,
+        "position": "70:7:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7222,
+        "position": "70:6:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7225,
+        "position": "70:5:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7227,
+        "position": "70:4:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7230,
+        "position": "70:3:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7232,
+        "position": "70:2:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7235,
+        "position": "70:1:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7237,
+        "position": "70:0:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7240,
+        "position": "71:0:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7242,
+        "position": "72:0:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7245,
+        "position": "73:0:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7247,
+        "position": "74:0:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7250,
+        "position": "75:0:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7253,
+        "position": "75:1:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7256,
+        "position": "75:2:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7259,
+        "position": "75:3:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7262,
+        "position": "75:4:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7265,
+        "position": "75:5:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7268,
+        "position": "75:6:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      },
+      {
+        "sequence": 7271,
+        "position": "75:7:iron:iron:glass",
+        "riders": [
+          "380df991-f603-344c-a090-369bad2a924a"
+        ]
+      }
+    ],
+    "shared_motion_count": 0,
+    "npc_onward": [
+      {
+        "sequence": 6754,
+        "body": "64bbace2-1cc1-4419-94fc-7e2096f6d0a9"
+      }
+    ]
+  },
+  "poses": {
+    "samples": {
+      "server_player": 1577,
+      "server_npc": 1463,
+      "client_player": 1574
+    },
+    "final": {
+      "server_player": [
+        1577,
+        "380df991-f603-344c-a090-369bad2a924a",
+        40.5,
+        75.0,
+        16.194658951681806,
+        false,
+        false
+      ],
+      "server_npc": [
+        1577,
+        "64bbace2-1cc1-4419-94fc-7e2096f6d0a9",
+        43.3835214436002,
+        75.0,
+        15.52271850112966,
+        true,
+        false
+      ],
+      "client_player": [
+        1574,
+        "380df991-f603-344c-a090-369bad2a924a",
+        40.5,
+        75.0,
+        16.069658951681806,
+        false,
+        false
+      ]
+    },
+    "grounded_egress": {
+      "65": {
+        "server": {
+          "count": 0,
+          "first": null,
+          "last": null
+        },
+        "client": {
+          "count": 0,
+          "first": null,
+          "last": null
+        }
+      },
+      "70": {
+        "server": {
+          "count": 96,
+          "first": [
+            1114,
+            "380df991-f603-344c-a090-369bad2a924a",
+            40.5,
+            70.0,
+            16.0,
+            true,
+            false
+          ],
+          "last": [
+            1212,
+            "380df991-f603-344c-a090-369bad2a924a",
+            40.780296419398304,
+            70.0,
+            16.04860609874957,
+            true,
+            false
+          ]
+        },
+        "client": {
+          "count": 94,
+          "first": [
+            1114,
+            "380df991-f603-344c-a090-369bad2a924a",
+            40.5,
+            70.0,
+            16.125,
+            true,
+            false
+          ],
+          "last": [
+            1209,
+            "380df991-f603-344c-a090-369bad2a924a",
+            40.780296419398304,
+            70.0,
+            16.04860609874957,
+            true,
+            false
+          ]
+        }
+      },
+      "75": {
+        "server": {
+          "count": 1,
+          "first": [
+            1576,
+            "380df991-f603-344c-a090-369bad2a924a",
+            40.5,
+            75.0,
+            16.069658951681806,
+            true,
+            false
+          ],
+          "last": [
+            1576,
+            "380df991-f603-344c-a090-369bad2a924a",
+            40.5,
+            75.0,
+            16.069658951681806,
+            true,
+            false
+          ]
+        },
+        "client": {
+          "count": 0,
+          "first": null,
+          "last": null
+        }
+      }
+    },
+    "shared_cabin_samples": 0
+  },
+  "cadence": {
+    "player": {
+      "state": "MATCHED_UNIT_SIGNATURE",
+      "rides": [
+        {
+          "order": 2,
+          "observed_unit_steps": 21,
+          "first_to_last_posts": 75,
+          "axes": {
+            "z-": {
+              "count": 8,
+              "first_post": 949,
+              "last_post": 971,
+              "interstep_posts": [
+                4,
+                2,
+                4,
+                2,
+                4,
+                2,
+                4
+              ]
+            },
+            "y+": {
+              "count": 5,
+              "first_post": 973,
+              "last_post": 985,
+              "interstep_posts": [
+                4,
+                2,
+                4,
+                2
+              ]
+            },
+            "z+": {
+              "count": 8,
+              "first_post": 989,
+              "last_post": 1024,
+              "interstep_posts": [
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            }
+          },
+          "outward_backward_samples": [
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8,
+            0.8
+          ]
+        },
+        {
+          "order": 3,
+          "observed_unit_steps": 21,
+          "first_to_last_posts": 75,
+          "axes": {
+            "z-": {
+              "count": 8,
+              "first_post": 1405,
+              "last_post": 1427,
+              "interstep_posts": [
+                4,
+                2,
+                4,
+                2,
+                4,
+                2,
+                4
+              ]
+            },
+            "y+": {
+              "count": 5,
+              "first_post": 1429,
+              "last_post": 1441,
+              "interstep_posts": [
+                4,
+                2,
+                4,
+                2
+              ]
+            },
+            "z+": {
+              "count": 8,
+              "first_post": 1445,
+              "last_post": 1480,
+              "interstep_posts": [
+                5,
+                5,
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            }
+          },
+          "outward_backward_samples": [
+            0.87,
+            0.87,
+            0.87,
+            0.87,
+            0.87,
+            0.87,
+            0.87
+          ]
+        }
+      ]
+    },
+    "npc": {
+      "state": "MATCHED_UNIT_SIGNATURE",
+      "rides": [
+        {
+          "order": 1,
+          "observed_unit_steps": 26,
+          "first_to_last_posts": 76,
+          "axes": {
+            "z-": {
+              "count": 8,
+              "first_post": 266,
+              "last_post": 288,
+              "interstep_posts": [
+                4,
+                2,
+                4,
+                2,
+                4,
+                2,
+                4
+              ]
+            },
+            "y+": {
+              "count": 10,
+              "first_post": 290,
+              "last_post": 318,
+              "interstep_posts": [
+                4,
+                2,
+                4,
+                2,
+                4,
+                2,
+                4,
+                2,
+                4
+              ]
+            },
+            "z+": {
+              "count": 8,
+              "first_post": 320,
+              "last_post": 342,
+              "interstep_posts": [
+                4,
+                2,
+                4,
+                2,
+                4,
+                2,
+                4
+              ]
+            }
+          },
+          "outward_backward_samples": []
+        }
+      ]
+    }
+  },
+  "return_sha256": "e3048851e6f37ff0a234bd3945b933a6a62238a3dbff1d3719384024df2b0c49",
+  "input_counts": {
+    "inputs": 148,
+    "build_inputs": 18,
+    "observer_inputs": 10
+  },
+  "run": "20261208T004820Z-eacc5ea2",
+  "overall": "BLOCKED_OR_FAILED",
+  "error": "RuntimeError: Observer reported FAIL",
+  "synthetic_seed": {
+    "save": "2db18295-4b0b-4ca3-b0f6-10c37da3383b",
+    "session": "ecc31bb3-2fab-4316-ab84-0f1eee5bd121",
+    "seal": 6553,
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binding": "2db18295-4b0b-4ca3-b0f6-10c37da3383b;ecc31bb3-2fab-4316-ab84-0f1eee5bd121;6553;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "journal_sha256": "bb68e46bf43f3ee667439ca7e4e7b48eee28c973aad367a8b80f6cb3f46a6f78",
+    "cells_sha256": "7e0930bc88182377d6cc3d83d3fffe5a5e9ea6e5d0246be20ce0628df863067c",
+    "properties_sha256": "cc0da3c6930f3d69ab9448e3f8e77662140d0597453b2e204e1c0301b6c8db5d",
+    "scope": "TEST_ONLY_SYNTHETIC_CONSTRUCTION",
+    "player": "380df991-f603-344c-a090-369bad2a924a"
+  },
+  "first_boundary": {
+    "save": "2db18295-4b0b-4ca3-b0f6-10c37da3383b",
+    "session": "46ad498e-78e5-4861-84b8-0dd08a142c39",
+    "seal": 4,
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scopes": [],
+    "binding": "2db18295-4b0b-4ca3-b0f6-10c37da3383b;46ad498e-78e5-4861-84b8-0dd08a142c39;4;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "third_boot": "NOT_RUN",
+  "player": "380df991-f603-344c-a090-369bad2a924a",
+  "actual_marker": "Floor 1  (Y 70);Floor 2  (Y 75);SELECTED=2"
+}

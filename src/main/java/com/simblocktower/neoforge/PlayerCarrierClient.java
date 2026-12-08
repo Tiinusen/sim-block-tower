@@ -49,12 +49,23 @@ public final class PlayerCarrierClient {
             case OBSERVE->observe(p,frame);
         }
     }
+    private static boolean horizontalClearanceWait(LocalPlayer p,CarrierAckWindow.Frame f,CarrierAckWindow.Pose pose,double dx,double dy,double dz){
+        if(!pose.armed()||!f.pose().armed()||Math.abs(dy)>.001||Math.hypot(dx,dz)<=.05)return false;
+        var b=p.getBoundingBox();var swept=new AABB(Math.min(b.minX,b.minX+dx),Math.min(b.minY,b.minY+dy),Math.min(b.minZ,b.minZ+dz),Math.max(b.maxX,b.maxX+dx),Math.max(b.maxY,b.maxY+dy),Math.max(b.maxZ,b.maxZ+dz));
+        return CarrierAckWindow.waitForHorizontalClearance(f,pose,p.level().noCollision(p,b),p.level().noCollision(p,swept));
+    }
     private static void moveAndObserve(LocalPlayer p,CarrierAckWindow.Frame f){
         var pose=actual(p);if(!CarrierAckWindow.boundedMove(f,pose))return;var target=f.pose();
         double dx=target.x()-pose.x(),dy=target.y()-pose.y(),dz=target.z()-pose.z();
+        if(horizontalClearanceWait(p,f,pose,dx,dy,dz)){
+            if(Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_PLAYER_CLIENT_CLEARANCE_WAIT session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" actual="+pose+" target="+target);
+            observe(p,f);return;
+        }
         p.setNoGravity(target.armed()||originalGravity);p.setDeltaMovement(0,0,0);
         if(dx*dx+dy*dy+dz*dz>1e-8)p.move(MoverType.SELF,new Vec3(dx,dy,dz));
-        p.setDeltaMovement(0,0,0);if(!target.armed())settleLocal(p,target.y());observe(p,f);
+        p.setDeltaMovement(0,0,0);if(!target.armed())settleLocal(p,target.y());
+        if(Boolean.getBoolean("sbt.diagnostic.cadence")&&target.armed()&&!CarrierAckWindow.clientMatches(f,actual(p)))System.out.println("SBT_PLAYER_CLIENT_MOVE_MISMATCH session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" before="+pose+" target="+target+" after="+actual(p));
+        observe(p,f);
     }
     /** Local collision contact only. No teleport or client ground flag setter. */
     private static void settleLocal(LocalPlayer p,double y){

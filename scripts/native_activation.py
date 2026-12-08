@@ -732,7 +732,7 @@ def request_stop(control,token):
     temp.rename(path)
 
 
-def watch_client(proc,control,token,expected_world=None,*,startup=1200,world_wait=300,run_wait=120,shutdown=90,grace=60,poll=0.5,log=None,heartbeat=10):
+def watch_client(proc,control,token,expected_world=None,*,startup=1200,world_wait=300,run_wait=120,shutdown=90,grace=60,poll=0.5,log=None,heartbeat=10,probe=None):
     """Wait for independently bounded client, world, observer and shutdown stages.
     Timeout requests ordinary Minecraft.stop; a forced termination is never PASS.
     """
@@ -755,6 +755,7 @@ def watch_client(proc,control,token,expected_world=None,*,startup=1200,world_wai
                 require(expected_world is None or claim==expected_world,'Wrong restart world')
                 require(world is None or world==claim,'World claim changed')
                 world=claim
+            if probe is not None and world is not None:probe()
             if terminal is not None: require(terminal=='READY_TO_STOP','Observer reported '+terminal)
             if state=='client startup' and ready=='READY':
                 timings['client_ready_s']=round(time.monotonic()-started,3)
@@ -1018,7 +1019,7 @@ class Execution:
         require(not positive or (not ordinary_gate and self.scenario_identity['id']=='positive-mobility'),'Wrong positive boot scope')
         token=prepare_control(control,index,expected_world,positive=True) if positive else prepare_control(control,index,expected_world)
         if positive:
-            with (control/'test-profile').open('x',encoding='utf-8') as f: f.write(token+'\nPOSITIVE_MOBILITY_V1\n')
+            with (control/'test-profile').open('x',encoding='utf-8') as f: f.write(token+'\n'+self.scenario.PROFILE+'\n')
         if ordinary_gate:
             with (control/'test-profile').open('x',encoding='utf-8') as f: f.write(token+'\nORDINARY_MOBILITY_GATE_V1\n')
         path=self.evidence/f'client-{index}-console.log'
@@ -1034,12 +1035,13 @@ class Execution:
             else: print('Historical manual seed: create ONE new Creative Superflat world. Any name. Then leave the game focused; it will close automatically.',flush=True)
         else:
             print('Automatic restart of the same verified save. No operator input needed.',flush=True)
+        monitor=self.scenario.CallMonitor(path,control,token,self.receipt['positive_mobility']['synthetic_seed']['player'],sys.modules[__name__]) if positive and index==2 else None
         try:
             with path.open('wb') as out:
                 proc=subprocess.Popen(host_command(command),cwd=self.client_project,env=self.env,
                                       stdout=out,stderr=subprocess.STDOUT, **process_group())
                 try:
-                    row.update(watch_client(proc,control,token,expected_world,log=LiveLog(path),**({"run_wait":420} if positive else {})))
+                    row.update(watch_client(proc,control,token,expected_world,log=LiveLog(path),probe=monitor,**({"run_wait":420} if positive else {})))
                     row['exit']=proc.returncode
                     row['state']='EXITED'
                 except BaseException:
@@ -1056,7 +1058,9 @@ class Execution:
             try: self.client_snapshot(index)
             except Exception as capture_error: row['snapshot_error']=str(capture_error)
             raise
-        finally: self.save()
+        finally:
+            if monitor is not None:row['call_monitor']=monitor.report
+            self.save()
 
     def stage_selected_client(self):
         require(self.receipt.get('build')=='PASS_COMPILE_AND_INSPECTION','Native run requires prior successful build')
