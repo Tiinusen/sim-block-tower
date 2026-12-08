@@ -8,7 +8,7 @@ from contextlib import contextmanager
 import active_source_identity as current_source
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNNER_FORMAT = 'sbt-native-activation-client-v15'
+RUNNER_FORMAT = 'sbt-native-activation-client-v16'
 # Standard Gradle user home is reused, as in the verified historical MDK runs.
 # Old project-owned cache is preserved but not used or repaired by this candidate.
 CACHE_POLICY = 'standard-gradle-home'
@@ -1035,7 +1035,7 @@ class Execution:
             else: print('Historical manual seed: create ONE new Creative Superflat world. Any name. Then leave the game focused; it will close automatically.',flush=True)
         else:
             print('Automatic restart of the same verified save. No operator input needed.',flush=True)
-        monitor=self.scenario.CallMonitor(path,control,token,self.receipt['positive_mobility']['synthetic_seed']['player'],sys.modules[__name__]) if positive and index==2 else None
+        monitor=self.scenario.CallMonitor(path,control,token,self.receipt['positive_mobility']['synthetic_seed']['player'],sys.modules[__name__],index) if positive and index>1 else None
         try:
             with path.open('wb') as out:
                 proc=subprocess.Popen(host_command(command),cwd=self.client_project,env=self.env,

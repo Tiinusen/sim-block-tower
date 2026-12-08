@@ -1,0 +1,4 @@
+Exception in thread "main" java.lang.IllegalStateException: car did not settle at destination
+	at com.simblocktower.testfixture.PositiveMobilityAudit.require(PositiveMobilityAudit.java:19)
+	at com.simblocktower.testfixture.PositiveMobilityAudit.main(PositiveMobilityAudit.java:32)
+EXIT=1

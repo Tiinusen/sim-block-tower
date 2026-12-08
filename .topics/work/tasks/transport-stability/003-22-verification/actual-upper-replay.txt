@@ -1,0 +1,2 @@
+POSITIVE_REPLAY_AUDIT_OK rooms=3 transfer=378 car=IDLE npc=ACTIVE ticket=NONE native=NOT_INFERRED destination=8475266b-d1ac-38d4-ba20-478aa0090fc0
+EXIT=0

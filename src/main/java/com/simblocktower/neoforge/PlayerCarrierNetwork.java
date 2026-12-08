@@ -19,18 +19,19 @@ public final class PlayerCarrierNetwork {
     private PlayerCarrierNetwork(){}
     private static void uuid(RegistryFriendlyByteBuf b,UUID id){b.writeLong(id.getMostSignificantBits());b.writeLong(id.getLeastSignificantBits());}
     private static UUID uuid(RegistryFriendlyByteBuf b){return new UUID(b.readLong(),b.readLong());}
+    private static boolean flag(RegistryFriendlyByteBuf b){byte value=b.readByte();if(value!=0&&value!=1)throw new IllegalArgumentException("carrier flag");return value==1;}
     public record Sync(Frame frame) implements CustomPacketPayload {
         public static final Type<Sync> TYPE=new Type<>(Identifier.fromNamespaceAndPath("simblocktower","carrier_sync"));
         public static final StreamCodec<RegistryFriendlyByteBuf,Sync> CODEC=StreamCodec.of((b,p)->{
-            var f=p.frame();uuid(b,f.session());b.writeLong(f.ticket());b.writeLong(f.sequence());b.writeByte(f.armed()?1:0);b.writeDouble(f.x());b.writeDouble(f.y());b.writeDouble(f.z());
-        },b->new Sync(new Frame(uuid(b),b.readLong(),b.readLong(),b.readByte()==1,b.readDouble(),b.readDouble(),b.readDouble())));
+            var f=p.frame();uuid(b,f.session());b.writeLong(f.ticket());b.writeLong(f.sequence());b.writeByte(f.armed()?1:0);b.writeDouble(f.x());b.writeDouble(f.y());b.writeDouble(f.z());b.writeByte(f.landing()?1:0);
+        },b->new Sync(new Frame(uuid(b),b.readLong(),b.readLong(),flag(b),b.readDouble(),b.readDouble(),b.readDouble(),flag(b))));
         @Override public Type<? extends CustomPacketPayload> type(){return TYPE;}
     }
     public record Observed(Ack ack) implements CustomPacketPayload {
         public static final Type<Observed> TYPE=new Type<>(Identifier.fromNamespaceAndPath("simblocktower","carrier_observed"));
         public static final StreamCodec<RegistryFriendlyByteBuf,Observed> CODEC=StreamCodec.of((b,p)->{
-            var f=p.ack();uuid(b,f.session());b.writeLong(f.ticket());b.writeLong(f.sequence());b.writeByte(f.armed()?1:0);b.writeDouble(f.x());b.writeDouble(f.y());b.writeDouble(f.z());
-        },b->new Observed(new Ack(uuid(b),b.readLong(),b.readLong(),b.readByte()==1,b.readDouble(),b.readDouble(),b.readDouble())));
+            var f=p.ack();uuid(b,f.session());b.writeLong(f.ticket());b.writeLong(f.sequence());b.writeByte(f.armed()?1:0);b.writeDouble(f.x());b.writeDouble(f.y());b.writeDouble(f.z());b.writeByte(f.contact()?1:0);
+        },b->new Observed(new Ack(uuid(b),b.readLong(),b.readLong(),flag(b),b.readDouble(),b.readDouble(),b.readDouble(),flag(b))));
         @Override public Type<? extends CustomPacketPayload> type(){return TYPE;}
     }
     public record Release(UUID session,long ticket) implements CustomPacketPayload {
@@ -41,7 +42,7 @@ public final class PlayerCarrierNetwork {
     /** Register on the mod bus at startup, and install the client input hook on
      * the physical client. Caller supplies the currently owned save's carrier. */
     public static Wire register(IEventBus bus,Supplier<NativePlayerCarrier> carrier){
-        bus.addListener((RegisterPayloadHandlersEvent event)->event.registrar("1")
+        bus.addListener((RegisterPayloadHandlersEvent event)->event.registrar("2")
             .playToServer(Observed.TYPE,Observed.CODEC,(p,context)->{
                 var c=carrier.get();if(c!=null&&context.player() instanceof ServerPlayer player)c.acknowledge(player,p.ack());
             })

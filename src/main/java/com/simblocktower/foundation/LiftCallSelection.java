@@ -16,12 +16,12 @@ import java.util.function.Predicate;
  * Source button, membership, commissioned scope and exact route revisions are checked
  * both for presentation and in the eventual Fleet command. Presentation does not reserve a seat. Body evidence remains native. */
 public final class LiftCallSelection {
-    private final SimulationRoot root;private final CanonicalMobilityScope scope;
+    private final SimulationRoot root;private final CanonicalMobilityScope scope;private final int guidedLimit;
     public record Choice(UUID station,int floor,int height,Leg route){}
     public record Offer(UUID player,UUID service,UUID from,StationCallButton button,long membershipGeneration,List<Choice> choices){
         public Offer{choices=List.copyOf(choices);}
     }
-    public LiftCallSelection(SimulationRoot root,CanonicalMobilityScope scope){this.root=Objects.requireNonNull(root);this.scope=Objects.requireNonNull(scope);}
+    public LiftCallSelection(SimulationRoot root,CanonicalMobilityScope scope){this.root=Objects.requireNonNull(root);this.scope=Objects.requireNonNull(scope);guidedLimit=PairedPlayerDock.reviewed(scope.service(),scope.layout(),scope.stations().access()).isPresent()?2:1;}
     public boolean member(UUID player){return root.people.externalPlayerIdentity(player)&&root.towers.membership(player).filter(m->m.tower().equals(scope.service().tower())).isPresent();}
     private boolean buttonCurrent(StationCallButton button,WorldCellsPort world){
         var task=root.builds.claimAt(button.cell()).orElse(null);
@@ -32,7 +32,7 @@ public final class LiftCallSelection {
         return scope.current(root,world)&&root.stationAccessCommissioning.currentPlan(scope.service().id(),world).filter(scope.stations()::equals).isPresent()&&member(player);
     }
     private boolean admissionReady(UUID player){
-        return root.lifts.reconciled(scope.service().id())&&root.lifts.ticket(player).isEmpty()&&!root.lifts.hasPlayerDemand(scope.service().id());
+        return root.lifts.reconciled(scope.service().id())&&root.lifts.ticket(player).isEmpty()&&root.lifts.playerDemandCount(scope.service().id())<guidedLimit;
     }
     private Optional<Station> origin(CellKey at){return scope.service().stations().stream().filter(s->StationCallButton.at(scope.service(),scope.layout(),s.node()).cell().equals(at)).findFirst();}
     private List<Choice> choices(UUID from){

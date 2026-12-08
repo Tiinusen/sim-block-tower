@@ -13,10 +13,10 @@ import java.util.*;
  * This is the disposable v75.3.2 server/client observation handshake, not a second trip,
  * pose, or movement scheduler. A client ACK never substitutes for server collision/readback. */
 public final class NativePlayerCarrier implements AutoCloseable {
-    public record Frame(UUID session,long ticket,long sequence,boolean armed,double x,double y,double z) {
-        public Frame {Objects.requireNonNull(session);if(ticket<1||sequence<1||!finite(x,y,z))throw new IllegalArgumentException("carrier frame");}
+    public record Frame(UUID session,long ticket,long sequence,boolean armed,double x,double y,double z,boolean landing) {
+        public Frame {Objects.requireNonNull(session);if(ticket<1||sequence<1||!finite(x,y,z)||landing&&armed)throw new IllegalArgumentException("carrier frame");}
     }
-    public record Ack(UUID session,long ticket,long sequence,boolean armed,double x,double y,double z){}
+    public record Ack(UUID session,long ticket,long sequence,boolean armed,double x,double y,double z,boolean contact){}
     public interface Wire {
         boolean available(ServerPlayer player);
         void frame(ServerPlayer player,Frame frame);
@@ -43,7 +43,7 @@ public final class NativePlayerCarrier implements AutoCloseable {
         if(!finite(x,y,z)||!finite(xx,yy,zz))return false;
         double dx=x-xx,dy=y-yy,dz=z-zz;return dx*dx+dy*dy+dz*dz<=tolerance*tolerance;
     }
-    static CarrierAckWindow.Frame observation(Frame f){return new CarrierAckWindow.Frame(f.session(),f.ticket(),f.sequence(),new CarrierAckWindow.Pose(f.armed(),f.x(),f.y(),f.z()));}
+    static CarrierAckWindow.Frame observation(Frame f){return new CarrierAckWindow.Frame(f.session(),f.ticket(),f.sequence(),new CarrierAckWindow.Pose(f.armed(),f.x(),f.y(),f.z()),f.landing());}
     private static CarrierAckWindow.Pose actual(ServerPlayer p){var b=p.getBoundingBox();return new CarrierAckWindow.Pose(p.isNoGravity(),x(b),b.minY,z(b));}
     private static boolean atFrame(ServerPlayer p,Frame f){var b=p.getBoundingBox();return near(x(b),b.minY,z(b),f.x(),f.y(),f.z(),SERVER_TOLERANCE);}
     private ServerPlayer rawBody(UUID id){
@@ -76,10 +76,11 @@ public final class NativePlayerCarrier implements AutoCloseable {
         if(s.pending.armed()!=arm){if(safeToStart)publish(s,arm);return false;}
         return ready(t,arm);
     }
-    private void publish(Session s,boolean arm){
+    private void publish(Session s,boolean arm){publish(s,arm,false);}
+    private void publish(Session s,boolean arm,boolean landing){
         var b=s.body.getBoundingBox();long seq=s.pending==null?1:Math.addExact(s.pending.sequence(),1);
         s.body.setNoGravity(arm||s.originalGravity);s.body.setDeltaMovement(0,0,0);
-        s.pending=new Frame(s.id,s.ticket,seq,arm,x(b),b.minY,z(b));s.acknowledged=false;s.sentAt=runtime.posts();
+        s.pending=new Frame(s.id,s.ticket,seq,arm,x(b),b.minY,z(b),landing);s.acknowledged=false;s.sentAt=runtime.posts();
         send(s);
         if(runtime.diagnostic()||Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_PLAYER_FRAME post="+runtime.posts()+" player="+s.body.getUUID()+" "+s.pending);
     }
@@ -91,13 +92,20 @@ public final class NativePlayerCarrier implements AutoCloseable {
         owner();if(closed||sender==null||ack==null)return false;
         var s=sessions.get(sender.getUUID());if(s==null||s.body!=sender||body(sender.getUUID())!=sender||s.pending==null||s.acknowledged)return false;
         var f=s.pending;
-        if(!f.session().equals(ack.session())||f.ticket()!=ack.ticket()||f.sequence()!=ack.sequence()||f.armed()!=ack.armed())return false;
+        if(!f.session().equals(ack.session())||f.ticket()!=ack.ticket()||f.sequence()!=ack.sequence()||f.armed()!=ack.armed()||!f.landing()&&ack.contact())return false;
         var expected=observation(f);var server=actual(sender);var client=new CarrierAckWindow.Pose(ack.armed(),ack.x(),ack.y(),ack.z());
-        if(!CarrierAckWindow.dualMatch(expected,server,client)){
-            if(runtime.diagnostic()||Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_PLAYER_ACK_WAIT session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" serverMatch="+CarrierAckWindow.serverMatches(expected,server)+" clientMatch="+CarrierAckWindow.clientMatches(expected,client)+" post="+runtime.posts()+" expected="+expected.pose()+" server="+server+" client="+client);
+        boolean contact=f.landing()&&landingContact(sender,f.y());
+        boolean matched=f.landing()?CarrierAckWindow.landingMatch(expected,server,client,contact,ack.contact()):CarrierAckWindow.dualMatch(expected,server,client);
+        if(!matched){
+            if(runtime.diagnostic()||Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_PLAYER_ACK_WAIT session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" serverMatch="+CarrierAckWindow.serverMatches(expected,server)+" clientMatch="+CarrierAckWindow.clientMatches(expected,client)+" post="+runtime.posts()+" expected="+expected.pose()+" server="+server+" client="+client+" landing="+f.landing()+" serverContact="+contact+" clientContact="+ack.contact());
             return false;
         }
-        s.acknowledged=true;if(runtime.diagnostic()||Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_PLAYER_ACK post="+runtime.posts()+" player="+sender.getUUID()+" session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" armed="+f.armed());return true;
+        s.acknowledged=true;
+        if(runtime.diagnostic()||Boolean.getBoolean("sbt.diagnostic.cadence")){
+            System.out.println("SBT_PLAYER_ACK post="+runtime.posts()+" player="+sender.getUUID()+" session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" armed="+f.armed()+" landing="+f.landing()+" contact="+ack.contact());
+            if(f.landing())System.out.println("SBT_PLAYER_LANDING_ACK post="+runtime.posts()+" player="+sender.getUUID()+" ticket="+f.ticket()+" session="+f.session()+" seq="+f.sequence()+" fx="+f.x()+" fy="+f.y()+" fz="+f.z()+" sx="+server.x()+" sy="+server.y()+" sz="+server.z()+" cx="+client.x()+" cy="+client.y()+" cz="+client.z());
+        }
+        return true;
     }
     /** Disposable same-column approach grant. Reaching it once must not cause a
      * player to walk backwards on the next Post just because the next cell is outside
@@ -114,15 +122,29 @@ public final class NativePlayerCarrier implements AutoCloseable {
         var before=s.body.getBoundingBox();s.body.setDeltaMovement(0,0,0);s.body.move(MoverType.SELF,new Vec3(dx,0,dz));s.body.setDeltaMovement(0,0,0);
         var after=s.body.getBoundingBox();if(!near(x(before),before.minY,z(before),x(after),after.minY,z(after),.001)){publish(s,false);return true;}return false;
     }
-    /** Establish actual vanilla contact on an already fully supported, stationary
-     * registered egress. Never set onGround or use the support check as an EXIT receipt. */
+    private boolean landingContact(ServerPlayer p,double y){return p.onGround()&&!p.isNoGravity()&&NativeCabinReadback.playerSupported(runtime,p,y);}
+    /** Only the separately requested, exact terminal contact frame can authorize
+     * an EXIT. Ordinary position/gravity ACKs (including unarmed ones) cannot. */
+    boolean landingReady(Ticket t,double feetY){
+        owner();var s=session(t);return s!=null&&s.pending!=null&&s.pending.landing()&&ready(t,false)&&landingContact(s.body,feetY);
+    }
+    /** Called only at a separately verified registered egress. Establish actual
+     * vanilla contact, then request the client's current physical contact on the
+     * same new observation frame. No onGround setter and no positive ACK from
+     * an inferred support surface. A pending contact frame cannot block its own
+     * recovery: settle first, even before a fresh contact ACK. */
     boolean settleLanding(Ticket t,double feetY){
-        owner();var s=session(t);if(s==null||!current(t)||!ready(t,false)||!NativeCabinReadback.playerSupported(runtime,s.body,feetY))return false;
-        if(s.body.onGround())return true;
-        s.body.setDeltaMovement(0,0,0);s.body.move(MoverType.SELF,new Vec3(0,-.01,0));s.body.setDeltaMovement(0,0,0);
-        if(!s.body.onGround()||!atFrame(s.body,s.pending)||!NativeCabinReadback.playerSupported(runtime,s.body,feetY))return false;
-        // A new exact stationary frame also allows the client to observe contact.
-        publish(s,false);return false;
+        owner();if(!current(t))return false;var s=session(t);
+        if(s==null||s.pending==null||!s.pending.landing()){
+            if(!synchronize(t,false,true))return false;s=session(t);
+        }
+        if(s==null||s.body.isNoGravity()||!NativeCabinReadback.playerSupported(runtime,s.body,feetY))return false;
+        boolean grounded=s.body.onGround();
+        if(!grounded){s.body.setDeltaMovement(0,0,0);s.body.move(MoverType.SELF,new Vec3(0,-.01,0));s.body.setDeltaMovement(0,0,0);}
+        if(!landingContact(s.body,feetY))return false;
+        if(!s.pending.landing()||!atFrame(s.body,s.pending)){publish(s,false,true);return false;}
+        if(!s.acknowledged){retry(s);return false;}
+        return landingReady(t,feetY);
     }
     /** Called after the real gateway has verified the entire translated deck/body.
      * The next step and arrival are blocked until this exact frame is ACKed. */

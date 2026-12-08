@@ -1,0 +1,26 @@
+PASS 1 exact restored prior native journal boundary, no native inference
+PASS 2 original unresolved ticket
+PASS 3 first ordinary frame requests observation
+PASS 4 actual adapter ordinary ACK
+PASS 5 ordinary ACK cannot authorize EXIT
+PASS 6 server requests actual synthetic collision contact before new terminal frame
+PASS 7 new terminal frame
+PASS 8 stale ordinary ACK rejected
+PASS 9 missing client support rejects terminal ACK
+PASS 10 matched position path actually samples synthetic collision contact
+PASS 11 client contact alone denied
+PASS 12 server ground flag without registered support denied
+PASS 13 pending terminal frame can settle without replacing its own ACK
+PASS 14 foreign session denied
+PASS 15 foreign sender denied
+PASS 16 both current physical observations authorize terminal receipt
+PASS 17 contact must remain current, same frame can settle again
+PASS 18 changed terminal pose invalidates old frame
+PASS 19 old contact ACK cannot complete new terminal frame
+PASS 20 client aligns to exact new terminal pose
+PASS 21 exact terminal frame codec roundtrip
+PASS 22 exact contact ACK codec roundtrip
+PASS 23 noncanonical flag denied
+PASS 24 actual release restores gravity
+PASS 25 new adapter session rejects prior receipt
+ADAPTER_CONTACT_CHECKS=25; SYNTHETIC_API_AND_COLLISION_DOUBLES; NATIVE_NOT_RUN

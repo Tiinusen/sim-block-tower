@@ -1,0 +1,506 @@
+--- a/src/main/java/com/simblocktower/foundation/LiftCallSelection.java
++++ b/src/main/java/com/simblocktower/foundation/LiftCallSelection.java
+@@ -16,12 +16,12 @@
+  * Source button, membership, commissioned scope and exact route revisions are checked
+  * both for presentation and in the eventual Fleet command. Presentation does not reserve a seat. Body evidence remains native. */
+ public final class LiftCallSelection {
+-    private final SimulationRoot root;private final CanonicalMobilityScope scope;
++    private final SimulationRoot root;private final CanonicalMobilityScope scope;private final int guidedLimit;
+     public record Choice(UUID station,int floor,int height,Leg route){}
+     public record Offer(UUID player,UUID service,UUID from,StationCallButton button,long membershipGeneration,List<Choice> choices){
+         public Offer{choices=List.copyOf(choices);}
+     }
+-    public LiftCallSelection(SimulationRoot root,CanonicalMobilityScope scope){this.root=Objects.requireNonNull(root);this.scope=Objects.requireNonNull(scope);}
++    public LiftCallSelection(SimulationRoot root,CanonicalMobilityScope scope){this.root=Objects.requireNonNull(root);this.scope=Objects.requireNonNull(scope);guidedLimit=PairedPlayerDock.reviewed(scope.service(),scope.layout(),scope.stations().access()).isPresent()?2:1;}
+     public boolean member(UUID player){return root.people.externalPlayerIdentity(player)&&root.towers.membership(player).filter(m->m.tower().equals(scope.service().tower())).isPresent();}
+     private boolean buttonCurrent(StationCallButton button,WorldCellsPort world){
+         var task=root.builds.claimAt(button.cell()).orElse(null);
+@@ -32,7 +32,7 @@
+         return scope.current(root,world)&&root.stationAccessCommissioning.currentPlan(scope.service().id(),world).filter(scope.stations()::equals).isPresent()&&member(player);
+     }
+     private boolean admissionReady(UUID player){
+-        return root.lifts.reconciled(scope.service().id())&&root.lifts.ticket(player).isEmpty()&&!root.lifts.hasPlayerDemand(scope.service().id());
++        return root.lifts.reconciled(scope.service().id())&&root.lifts.ticket(player).isEmpty()&&root.lifts.playerDemandCount(scope.service().id())<guidedLimit;
+     }
+     private Optional<Station> origin(CellKey at){return scope.service().stations().stream().filter(s->StationCallButton.at(scope.service(),scope.layout(),s.node()).cell().equals(at)).findFirst();}
+     private List<Choice> choices(UUID from){
+--- a/src/main/java/com/simblocktower/foundation/OpenDockRecovery.java
++++ b/src/main/java/com/simblocktower/foundation/OpenDockRecovery.java
+@@ -0,0 +1,71 @@
++package com.simblocktower.foundation;
++
++import com.simblocktower.foundation.core.Ids.CellKey;
++import com.simblocktower.foundation.lift.StationDoor;
++import com.simblocktower.foundation.lift.LiftTypes.*;
++import com.simblocktower.foundation.lift.ShaftSpaceIndex.Layout;
++import com.simblocktower.foundation.world.CellGroup;
++import com.simblocktower.foundation.world.WorldMutationGateway;
++import java.util.*;
++import java.util.function.Predicate;
++
++/** Read-only original opening evidence and passenger roles for a stationary open
++ * dock. A journal receipt does not re-arm a car or prove any current native body,
++ * door, support, or client observation. No new recovery journal owner. */
++public final class OpenDockRecovery {
++    private OpenDockRecovery(){}
++    private static final int MAX_OPEN_REVISIONS=256;
++    public enum Role { BOARDING, RETAINED, EXITING }
++    public static boolean supported(Phase phase){return phase==Phase.BOARD||phase==Phase.ALIGHT;}
++
++    /** No waiting/offered passenger is accepted as an already arrived rider.
++     * Only the destination's still-custodial rider may be outside the deep cabin. */
++    public static Optional<Role> role(Car car,Ticket ticket){
++        if(!supported(car.phase())||!car.id().equals(ticket.car())||!car.service().equals(ticket.service()))return Optional.empty();
++        if(ticket.state()==TicketState.OFFERED)return car.phase()==Phase.BOARD&&car.station().equals(ticket.from())?Optional.of(Role.BOARDING):Optional.empty();
++        if(ticket.state()!=TicketState.RIDING)return Optional.empty();
++        if(car.station().equals(ticket.to()))return car.phase()==Phase.ALIGHT?Optional.of(Role.EXITING):Optional.empty();
++        return Optional.of(Role.RETAINED);
++    }
++    /** Required new player frame arm state at a separately verified supported
++     * pose. Departing riders remain disarmed even when still deep in the cab.
++     * Retained riders may never recover from an exterior pose. */
++    public static Optional<Boolean> arm(Role role,boolean deep){
++        Objects.requireNonNull(role);
++        if(role==Role.RETAINED&&!deep)return Optional.empty();
++        return Optional.of(role!=Role.EXITING&&deep);
++    }
++    /** Check the original operation, exact geometry and current cell revisions.
++     * No fallback to a more distant receipt when a nearer candidate is invalid. */
++    public static Optional<CellGroup> reviewed(SimulationRoot root,Action action){
++        var car=root.lifts.car(action.car()).orElse(null);
++        if(car==null||!supported(car.phase())||root.lifts.reconciledCar(car.id())||!root.lifts.action(car.id()).filter(action::equals).isPresent())return Optional.empty();
++        var service=root.lifts.service(car.service()).orElseThrow();var layout=root.lifts.layout(car.service()).orElse(null);
++        if(layout==null)return Optional.empty();
++        var firstOffset=car.phase()==Phase.ALIGHT?1:2;
++        for(int offset=firstOffset;offset<=MAX_OPEN_REVISIONS&&offset<action.revision();offset++){
++            long revision=action.revision()-offset;
++            var opening=new Action(action.car(),revision,action.session(),action.observationEpoch(),Phase.OPENING);
++            var entry=root.world.group(StationDoor.id(opening)).orElse(null);if(entry==null)continue;
++            return matches(service,layout,car.station(),opening,entry,d->baseline(root,service,d))?Optional.of(entry.intent()):Optional.empty();
++        }
++        return Optional.empty();
++    }
++    /** Logical receipt matching, separate from actual native door/cabin/body
++     * readback. The supplied baseline predicate cannot create a receipt. */
++    static boolean matches(Service service,Layout layout,UUID station,Action opening,WorldMutationGateway.GroupEntry entry,Predicate<CellGroup.Delta> baseline){
++        var group=entry.intent();
++        if(opening.phase()!=Phase.OPENING||entry.phase()!=WorldMutationGateway.Phase.VERIFIED||!group.id().equals(StationDoor.id(opening))||!group.subject().equals(opening.car())||!group.tower().equals(service.tower())||group.revision()!=opening.revision()||!group.command().equals(StationDoor.COMMAND))return false;
++        var open=StationDoor.shape(service,layout,station,true);var closed=StationDoor.shape(service,layout,station,false);
++        var keys=new HashSet<>(open.leaves().keySet());keys.addAll(open.supports());
++        return keys.equals(group.keys())&&group.cells().stream().allMatch(d->doorDelta(d,open,closed)&&baseline.test(d));
++    }
++    private static boolean doorDelta(CellGroup.Delta d,StationDoor.Shape open,StationDoor.Shape closed){
++        if(open.leaves().containsKey(d.key()))return closed.leaves().get(d.key()).equals(d.before())&&open.leaves().get(d.key()).equals(d.after());
++        return open.supports().contains(d.key())&&!d.changes()&&StationDoor.support(d.after());
++    }
++    private static boolean baseline(SimulationRoot root,Service s,CellGroup.Delta d){
++        var cell=root.world.cellState(d.key()).orElse(null);
++        return cell!=null&&!cell.quarantined()&&cell.owner().equals(s.tower())&&cell.revision()==d.revision()+(d.changes()?1:0)&&cell.expected().equals(d.after())&&root.world.activeOperation(d.key()).isEmpty()&&!root.world.hasPhysicalFence(d.key());
++    }
++}
+--- a/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java
++++ b/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java
+@@ -411,12 +411,13 @@
+     public boolean playerCallAvailable(UUID service,UUID from,UUID to){
+         return playerCallReachable(service,from,to)&&reconciled(service);
+     }
+-    /** The currently supported ordinary guided slice has one real player per service;
+-     * NPCs and that player still share the same capacity and FIFO. */
+-    public boolean hasPlayerDemand(UUID service){
++    /** Existing waiting and custodial demand; admission limits are derived from
++     * the reviewed ordinary geometry, not a second passenger or seat owner. */
++    public long playerDemandCount(UUID service){
+         journal.requireHealthy();requireService(service);
+-        return tickets.values().stream().anyMatch(t->t.player()&&t.service().equals(service));
+-    }
++        return tickets.values().stream().filter(t->t.player()&&t.service().equals(service)).count();
++    }
++    public boolean hasPlayerDemand(UUID service){return playerDemandCount(service)>0;}
+     private boolean callsAllowed(Ticket t){return health.callReady(t.service(),t.from())&&health.dockReady(t.service(),t.to());}
+     private boolean eligible(Ticket t,AccessPolicy policy){
+         if(!managedTravelClear(t.service(),t.from(),t.to()))return false;
+--- a/src/main/java/com/simblocktower/foundation/lift/PairedPlayerDock.java
++++ b/src/main/java/com/simblocktower/foundation/lift/PairedPlayerDock.java
+@@ -0,0 +1,70 @@
++package com.simblocktower.foundation.lift;
++
++import com.simblocktower.foundation.core.Ids.CellKey;
++import java.util.*;
++import java.util.function.BiPredicate;
++import static com.simblocktower.foundation.lift.LiftTypes.*;
++import static com.simblocktower.foundation.lift.ShaftSpaceIndex.*;
++
++/** A bounded two-player STANDARD dock geometry, derived from the exact reviewed
++ * station profile. Distinct columns, no overlapping terminal slots, no new
++ * durable seat owner and no native body, block or movement proof. */
++public final class PairedPlayerDock {
++    public record Column(int index,CellKey seat,CellKey landing,Set<CellKey> path){
++        public Column{path=Set.copyOf(path);}
++        public boolean contains(Collection<CellKey> footprint){return !footprint.isEmpty()&&path.containsAll(footprint);}
++    }
++    private final UUID service;
++    private final Map<UUID,List<Column>> stops;
++    private PairedPlayerDock(UUID service,Map<UUID,List<Column>> stops){this.service=service;this.stops=Map.copyOf(stops);}
++    public static Optional<PairedPlayerDock> reviewed(Service s,Layout l,StationAccessProfile profile){
++        if(s.capacity()!=2||s.profile()!=Profile.STANDARD||!CabinGeometry.matches(s,l)||!profile.service().equals(s.id())||!profile.roomBound()||profile.stops().size()!=s.stations().size())return Optional.empty();
++        var stops=new HashMap<UUID,List<Column>>();
++        for(int i=0;i<s.stations().size();i++){
++            var station=s.stations().get(i);var access=profile.stops().get(i);
++            if(!station.node().equals(access.station())||access.queue().size()<2)return Optional.empty();
++            var columns=new ArrayList<Column>();
++            for(int across=1;across<=2;across++){
++                var c=column(l,station.height(),across);
++                if(!reviewedColumn(c,l,station.height(),access))return Optional.empty();
++                columns.add(c);
++            }
++            stops.put(station.node(),List.copyOf(columns));
++        }
++        return Optional.of(new PairedPlayerDock(s.id(),stops));
++    }
++    private static Column column(Layout l,int y,int across){
++        var path=new HashSet<CellKey>();for(int depth=9;depth<=16;depth++)path.add(l.localCell(across,y,depth));
++        return new Column(across,l.localCell(across,y,9),l.localCell(across,y,16),path);
++    }
++    private static boolean reviewedColumn(Column c,Layout l,int y,StationAccessProfile.Stop access){
++        for(int depth=13;depth<=15;depth++)if(!access.through().contains(l.localCell(c.index(),y,depth)))return false;
++        return access.egress().contains(c.landing())&&access.walk().contains(c.landing());
++    }
++    public List<Column> columns(UUID station){return stops.getOrDefault(station,List.of());}
++    public Optional<Column> at(UUID station,Collection<CellKey> footprint){return columns(station).stream().filter(c->c.contains(footprint)).findFirst();}
++    public Optional<Column> seat(UUID station,CellKey cell){return columns(station).stream().filter(c->c.seat().equals(cell)).findFirst();}
++    public Optional<Column> landing(UUID station,CellKey cell){return columns(station).stream().filter(c->c.landing().equals(cell)).findFirst();}
++    /** Two distinct original tickets, in FIFO order. An already observed entering or deep
++     * occupant retains its column. The other offer may only use the other
++     * rear seat, not another cell behind/in front of the occupant. */
++    public Optional<Map<UUID,Column>> assign(Car car,List<Ticket> custody,Map<UUID,Column> occupied,BiPredicate<Ticket,Column> available){
++        var columns=columns(car.station());
++        if(car.phase()!=Phase.BOARD||!service.equals(car.service())||columns.size()!=2||!pair(car,custody)||!observed(custody,columns,occupied))return Optional.empty();
++        var result=new HashMap<>(occupied);var free=new ArrayList<>(columns);free.removeAll(occupied.values());
++        for(var t:custody.stream().sorted(Comparator.comparingLong(Ticket::order)).toList()){
++            if(result.containsKey(t.person()))continue;
++            if(t.state()!=TicketState.OFFERED||!t.from().equals(car.station()))return Optional.empty();
++            var next=free.stream().filter(c->available.test(t,c)).findFirst().orElse(null);
++            if(next==null)return Optional.empty();result.put(t.person(),next);free.remove(next);
++        }
++        return Optional.of(Map.copyOf(result));
++    }
++    public static boolean pair(Car car,List<Ticket> custody){
++        if(custody.size()!=2||custody.getFirst().person().equals(custody.getLast().person())||custody.getFirst().order()==custody.getLast().order())return false;
++        return custody.stream().allMatch(t->t.player()&&car.id().equals(t.car())&&car.service().equals(t.service())&&(t.state()==TicketState.RIDING||t.state()==TicketState.OFFERED&&car.phase()==Phase.BOARD&&t.from().equals(car.station())));
++    }
++    private static boolean observed(List<Ticket> custody,List<Column> columns,Map<UUID,Column> occupied){
++        return occupied.keySet().stream().allMatch(id->custody.stream().anyMatch(t->t.person().equals(id)))&&columns.containsAll(occupied.values())&&new HashSet<>(occupied.values()).size()==occupied.size();
++    }
++}
+--- a/src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java
++++ b/src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java
+@@ -1,5 +1,6 @@
+ package com.simblocktower.neoforge;
+ 
++import com.simblocktower.foundation.OpenDockRecovery;
+ import com.simblocktower.foundation.core.Ids.CellKey;
+ import com.simblocktower.foundation.journal.Transition;
+ import com.simblocktower.foundation.lift.*;
+@@ -40,7 +41,7 @@
+         }
+     }
+     enum Kind { QUEUE, BOARD, EXIT, RETURN }
+-    record Target(UUID service,UUID station,UUID car,CellKey feet,Kind kind,boolean player){}
++    record Target(UUID service,UUID station,UUID car,CellKey feet,Kind kind,boolean player,PairedPlayerDock.Column column){}
+     private final ServerFoundationRuntime runtime;
+     private final NativeStationPresence presence;
+     private final NativeMovementController movement;
+@@ -49,6 +50,7 @@
+     private final Palette palette;
+     private final Map<UUID,StationAccess> stations;
+     private final boolean sharedSeats;
++    private final PairedPlayerDock pairedDock;
+     private final NativeCabinMotion motion;
+     private final NativeCabinReadback read;
+     private final NeoForgeCellPort.WatchLease lease;
+@@ -71,7 +73,9 @@
+                 watched.add(cell);
+             }
+         }
+-        stations=Map.copyOf(index);lease=runtime.port.retainAll(watched);
++        stations=Map.copyOf(index);
++        pairedDock=runtime.diagnostic()?null:runtime.root.lifts.stationAccess(id).flatMap(p->PairedPlayerDock.reviewed(service,layout,p)).orElse(null);
++        lease=runtime.port.retainAll(watched);
+         NativeCabinMotion candidate=null;
+         try{candidate=new NativeCabinMotion(runtime,presence,id,palette);movement.attachLift(id,this);}catch(RuntimeException ex){if(candidate!=null)candidate.close();lease.close();throw ex;}
+         motion=candidate;read=motion.observations();
+@@ -84,7 +88,7 @@
+     @Override public Optional<Transition<Result>> planDockLifecycle(Action a){return readable()?motion.planDockLifecycle(a):Optional.of(Transition.done(new Result(Outcome.WAITING,"ORDINARY_SCOPE_WAIT")));}
+     private static CellKey dy(CellKey c,int delta){return new CellKey(c.dimension(),c.x(),Math.addExact(c.y(),delta),c.z());}
+     private boolean fresh(CellKey cell,String value){
+-        if(runtime.root.world.cellState(cell).filter(c->!c.quarantined()&&c.owner().equals(service.tower())&&c.expected().equals(value)).isEmpty()||runtime.root.world.activeOperation(cell).isPresent())return false;
++        if(runtime.root.world.cellState(cell).filter(c->!c.quarantined()&&c.owner().equals(service.tower())&&c.expected().equals(value)).isEmpty()||runtime.root.world.activeOperation(cell).isPresent()||runtime.root.world.hasPhysicalFence(cell))return false;
+         var o=runtime.port.observe(cell);return o.availability()==Availability.ENTITY_TICKING&&value.equals(o.fingerprint())&&runtime.level().areEntitiesLoaded(ChunkPos.pack(cell.x()>>4,cell.z()>>4))&&runtime.level().isPositionEntityTicking(new BlockPos(cell.x(),cell.y(),cell.z()));
+     }
+     boolean ordinaryWalkReady(CellKey foot){return readable()&&stations.values().stream().anyMatch(s->s.walk().contains(foot))&&walkReady(foot);}
+@@ -115,7 +119,47 @@
+     private boolean lane(CellKey c,boolean player){return !sharedSeats||across(c)==(player?2:1);}
+     boolean sharedCapacity(){return sharedSeats;}
+     private boolean mixedOffer(List<Ticket> affected,List<Ticket> custody){
+-        return !sharedSeats||java.util.stream.Stream.concat(affected.stream(),custody.stream()).filter(Ticket::player).count()<=1;
++        long players=java.util.stream.Stream.concat(affected.stream(),custody.stream()).filter(Ticket::player).count();
++        return players<=1||runtime.diagnostic()&&!sharedSeats||pairedDock!=null&&players==2&&affected.size()+custody.size()==2;
++    }
++    private static List<Ticket> combined(List<Ticket> affected,List<Ticket> custody){
++        var all=new ArrayList<>(custody);all.addAll(affected);return List.copyOf(all);
++    }
++    private boolean playerPair(List<Ticket> custody){return !runtime.diagnostic()&&custody.size()==2&&custody.stream().allMatch(Ticket::player);}
++    private boolean paired(Car car,List<Ticket> custody){return pairedDock!=null&&PairedPlayerDock.pair(car,custody);}
++    /** Full actual foot footprint, not the center tile. No cross-column
++     * reseating of a retained passenger to make another offer fit. */
++    private Optional<PairedPlayerDock.Column> column(Car c,Entity v){
++        if(pairedDock==null||v==null)return Optional.empty();
++        var b=v.getBoundingBox();int y=service.station(c.station()).height();
++        if(Math.abs(b.minY-y)>.001||b.maxY>y+2||b.maxX-b.minX>1||b.maxZ-b.minZ>1)return Optional.empty();
++        var feet=new HashSet<CellKey>();
++        for(int x=(int)Math.floor(b.minX);x<=Math.floor(Math.nextDown(b.maxX));x++)for(int z=(int)Math.floor(b.minZ);z<=Math.floor(Math.nextDown(b.maxZ));z++)feet.add(new CellKey(layout.dimension(),x,y,z));
++        return pairedDock.at(c.station(),feet);
++    }
++    private Optional<Map<UUID,PairedPlayerDock.Column>> occupiedColumns(Car c,List<Ticket> custody,boolean all){
++        var occupied=new HashMap<UUID,PairedPlayerDock.Column>();var used=new HashSet<PairedPlayerDock.Column>();
++        for(var t:custody){
++            var v=actor(t);if(v==null)return Optional.empty();
++            boolean deep=deepActor(t,c,v,false);var col=column(c,v).orElse(null);
++            if(!all&&!deep){
++                if(t.state()==TicketState.RIDING)return Optional.empty();
++                // A partially entering body already occupies a real column.
++                // Never reassign it to cross the doorway after another offer.
++                if(col==null)continue;
++            }
++            if(col==null||!used.add(col))return Optional.empty();occupied.put(t.person(),col);
++        }
++        return Optional.of(Map.copyOf(occupied));
++    }
++    private Optional<Map<UUID,PairedPlayerDock.Column>> pairedSeats(Car c,List<Ticket> custody){
++        return occupiedColumns(c,custody,false).flatMap(occupied->pairedDock.assign(c,custody,occupied,(t,col)->free(col.seat(),actor(t))));
++    }
++    private boolean offerColumns(Car c,List<Ticket> affected,List<Ticket> custody){
++        var all=combined(affected,custody);return !playerPair(all)||paired(c,all)&&pairedSeats(c,all).isPresent();
++    }
++    private boolean currentColumns(Car c,List<Ticket> custody){
++        return !playerPair(custody)||paired(c,custody)&&occupiedColumns(c,custody,c.phase()==Phase.ALIGHT).isPresent();
+     }
+     private List<Ticket> queued(UUID station){
+         var list=new ArrayList<Ticket>();for(var direction:List.of(Direction.UP,Direction.DOWN))list.addAll(runtime.root.lifts.queueHead(service.id(),station,direction,128));
+@@ -149,11 +193,10 @@
+         return true;
+     }
+     private boolean openDock(Action a,Car c){return read.dock(a).status()==NativeCabinReadback.Status.MATCH&&read.doorObserved(a,c.station(),true);}
+-    /** Loaded stationary BOARD only. Reconstruct the original verified opening
+-     * from bounded historical revision lookup; never synthesize an open receipt.
+-     * Older/more complex histories outside the bound remain unarmed. */
+-    private static final int MAX_REJOIN_DOOR_REVISIONS=256, MAX_REJOIN_AREA=1024;
+-    private record RejoinBody(Ticket ticket,Person person,Entity entity,AABB bounds,long epoch,boolean deep){}
++    /** Loaded stationary open dock only. Reconstruct the original verified
++     * opening; never synthesize an open receipt or an EXIT. */
++    private static final int MAX_REJOIN_AREA=1024;
++    private record RejoinBody(Ticket ticket,Person person,Entity entity,AABB bounds,long epoch,boolean armed){}
+     // Observation only: this text never participates in a proof or grants authority.
+     private String rejoinDiagnostic="NOT_SAMPLED";
+     public String rejoinDiagnostic(){owner();return rejoinDiagnostic;}
+@@ -164,25 +207,11 @@
+         var actual=runtime.port.observe(k);
+         return " cell="+k+" expected="+expected+" ledger="+state+" active="+runtime.root.world.activeOperation(k)+" read="+actual;
+     }
+-    private boolean originalOpen(Action a,Car c){
+-        var opened=StationDoor.shape(service,layout,c.station(),true);
+-        var closed=StationDoor.shape(service,layout,c.station(),false);
+-        var keys=new HashSet<>(opened.leaves().keySet());keys.addAll(opened.supports());
+-        for(long revision=a.revision()-2;revision>0&&a.revision()-revision<=MAX_REJOIN_DOOR_REVISIONS;revision--){
+-            var id=StationDoor.id(new Action(c.id(),revision,a.session(),a.observationEpoch(),Phase.OPENING));
+-            var entry=runtime.root.world.group(id).orElse(null);if(entry==null)continue;
+-            var g=entry.intent();
+-            if(entry.phase()!=WorldMutationGateway.Phase.VERIFIED||!g.id().equals(id)||!g.tower().equals(service.tower())||!g.subject().equals(c.id())||g.revision()!=revision||!g.command().equals(StationDoor.COMMAND)||!g.keys().equals(keys))return rejoinDenied("OPEN_RECEIPT_IDENTITY revision="+revision+" phase="+entry.phase(),false);
+-            for(var d:g.cells()){
+-                if(opened.leaves().containsKey(d.key())){
+-                    if(!d.before().equals(closed.leaves().get(d.key()))||!d.after().equals(opened.leaves().get(d.key())))return rejoinDenied("OPEN_RECEIPT_LEAF "+d.key(),false);
+-                }else if(d.changes()||!StationDoor.support(d.after()))return rejoinDenied("OPEN_RECEIPT_SUPPORT "+d.key(),false);
+-                var cell=runtime.root.world.cellState(d.key()).orElse(null);
+-                if(cell==null||cell.revision()!=d.revision()+(d.changes()?1:0)||!fresh(d.key(),d.after()))return rejoinDenied("OPEN_RECEIPT_REVISION_OR_READBACK"+rejoinCell(d.key(),d.after())+" originalRevision="+d.revision(),false);
+-            }
+-            return true;
+-        }
+-        return rejoinDenied("OPEN_RECEIPT_NOT_FOUND currentRevision="+a.revision(),false);
++    private boolean originalOpen(Action a){
++        var receipt=OpenDockRecovery.reviewed(runtime.root,a).orElse(null);
++        if(receipt==null)return rejoinDenied("OPEN_RECEIPT_OR_CURRENT_BASELINE_WAIT currentRevision="+a.revision(),false);
++        for(var d:receipt.cells())if(!fresh(d.key(),d.after()))return rejoinDenied("OPEN_RECEIPT_READBACK"+rejoinCell(d.key(),d.after()),false);
++        return true;
+     }
+     private static AABB box(Box b){return new AABB(b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ());}
+     private static boolean sameBounds(AABB a,AABB b){return a.minX==b.minX&&a.minY==b.minY&&a.minZ==b.minZ&&a.maxX==b.maxX&&a.maxY==b.maxY&&a.maxZ==b.maxZ;}
+@@ -212,7 +241,7 @@
+      * old ACK alone establishes presence, support, or permission. */
+     private List<RejoinBody> rejoinSample(Action a,Car c,List<Ticket> custody){
+         if(!readable())return rejoinDenied("OBSERVATION_UNAVAILABLE",null);
+-        if(c.phase()!=Phase.BOARD||!c.service().equals(service.id())||runtime.root.lifts.reconciledCar(c.id())||
++        if(!OpenDockRecovery.supported(c.phase())||!c.service().equals(service.id())||runtime.root.lifts.reconciledCar(c.id())||
+                 !runtime.root.lifts.action(c.id()).filter(a::equals).isPresent()||!runtime.root.lifts.manifest(c.id()).equals(custody)||
+                 custody.size()>service.capacity()||!mixedOffer(List.of(),custody))return rejoinDenied("ACTION_OR_MANIFEST_NOT_CURRENT",null);
+         var shape=cabin(c);var station=stations.get(c.station());
+@@ -229,7 +258,7 @@
+             }
+             return rejoinDenied("OPEN_DOOR_READBACK_BLOCK_ENTITY_OR_CHANGED_SAMPLE",null);
+         }
+-        if(!originalOpen(a,c))return null;
++        if(!originalOpen(a))return null;
+         for(var e:shape.cells().entrySet())if(!fresh(e.getKey(),e.getValue()))return rejoinDenied("CABIN_REGISTERED_CELL"+rejoinCell(e.getKey(),e.getValue()),null);
+         var cab=box(shape.volume());int y=service.station(c.station()).height();
+         var door=StationDoor.shape(service,layout,c.station(),true);
+@@ -251,8 +280,8 @@
+                         !level.isPositionEntityTicking(new BlockPos((int)(cx*16+8),y,(int)(cz*16+8))))return rejoinDenied("STATION_SCOPE_NOT_ENTITY_TICKING chunk="+cx+","+cz,null);
+         var bodies=new ArrayList<RejoinBody>();var ids=new HashSet<UUID>();var markers=new HashSet<String>();
+         for(var t:custody){
+-            if(!runtime.root.lifts.ticket(t.person()).filter(t::equals).isPresent()||!c.id().equals(t.car())||!service.id().equals(t.service())||
+-                    t.state()!=TicketState.RIDING&&(t.state()!=TicketState.OFFERED||!c.station().equals(t.from())))return rejoinDenied("TICKET_IDENTITY_OR_STATE order="+t.order()+" person="+t.person(),null);
++            var role=OpenDockRecovery.role(c,t).orElse(null);
++            if(role==null||!runtime.root.lifts.ticket(t.person()).filter(t::equals).isPresent())return rejoinDenied("TICKET_IDENTITY_OR_STATE order="+t.order()+" person="+t.person(),null);
+             Person p=null;Entity v;long epoch=0;
+             if(t.player()){var pc=players();v=pc==null?null:pc.body(t.person());}
+             else{
+@@ -272,10 +301,11 @@
+             if(v==null||level.getEntity(v.getUUID())!=v||!ids.add(v.getUUID()))return rejoinDenied("ENTITY_MISSING_OR_DUPLICATED order="+t.order()+" person="+t.person(),null);
+             var bounds=v.getBoundingBox();
+             if(!rejoinFeet(t,c,v,bounds))return null;
+-            boolean deep=deepActor(t,c,v,false);
+-            if(t.state()==TicketState.RIDING&&!deep)return rejoinDenied("RIDER_NOT_DEEP order="+t.order()+" entity="+v.getUUID()+" aabb="+rejoinBounds(bounds),null);
+-            bodies.add(new RejoinBody(t,p,v,bounds,epoch,deep));
+-        }
++            var arm=OpenDockRecovery.arm(role,deepActor(t,c,v,false));
++            if(arm.isEmpty())return rejoinDenied("RETAINED_RIDER_NOT_DEEP order="+t.order()+" entity="+v.getUUID()+" aabb="+rejoinBounds(bounds),null);
++            bodies.add(new RejoinBody(t,p,v,bounds,epoch,arm.get()));
++        }
++        if(!currentColumns(c,custody))return rejoinDenied("PAIRED_PLAYER_COLUMNS_NOT_CURRENT",null);
+         var actual=level.getEntitiesOfClass(Entity.class,scope,e->true);
+         var observed=new HashSet<UUID>();
+         for(var v:actual){
+@@ -299,7 +329,7 @@
+         var sample=rejoinSample(a,c,custody);if(sample==null)return false;
+         for(var r:sample){
+             if(r.ticket().player()){
+-                if(!players().ready(r.ticket(),r.deep()))return rejoinDenied("WAIT_FRESH_PLAYER_ACK order="+r.ticket().order()+" session="+players().sessionId(r.ticket())+" deep="+r.deep(),false);
++                if(!players().ready(r.ticket(),r.armed()))return rejoinDenied("WAIT_FRESH_PLAYER_ACK order="+r.ticket().order()+" session="+players().sessionId(r.ticket())+" armed="+r.armed(),false);
+             }else if(!runtime.root.people.authorizes(r.person().id(),r.entity().getUUID(),r.person().body().generation()))
+                 return rejoinDenied("WAIT_FRESH_NPC_AUTHORITY order="+r.ticket().order(),false);
+         }
+@@ -311,9 +341,9 @@
+     @Override public Optional<Transition<Result>> planRejoin(Action a){
+         owner();if(!readable()||!runtime.stationEffectsCurrent())return rejoinDenied("OBSERVATION_UNAVAILABLE",Optional.of(Transition.done(new Result(Outcome.WAITING,"REJOIN_OBSERVATION_WAIT"))));
+         var c=runtime.root.lifts.car(a.car()).orElse(null);
+-        if(c==null||!c.service().equals(service.id())||c.phase()!=Phase.BOARD)return Optional.empty();
++        if(c==null||!c.service().equals(service.id())||!OpenDockRecovery.supported(c.phase()))return Optional.empty();
+         var sample=rejoinSample(a,c,runtime.root.lifts.manifest(c.id()));
+-        if(sample==null)return Optional.of(Transition.done(new Result(Outcome.WAITING,"BOARD_REJOIN_PHYSICAL_WAIT")));
++        if(sample==null)return Optional.of(Transition.done(new Result(Outcome.WAITING,c.phase()+"_REJOIN_PHYSICAL_WAIT")));
+         var confirmations=new ArrayList<Transition<Person>>();
+         for(var r:sample){
+             if(r.ticket().player()||runtime.root.people.authorizes(r.person().id(),r.entity().getUUID(),r.person().body().generation()))continue;
+@@ -335,7 +365,7 @@
+         }
+         if(confirmations.isEmpty())return Optional.empty();
+         rejoinDiagnostic="CONFIRM_ORIGINAL_NPC_BODIES count="+confirmations.size();
+-        return Optional.of(Transition.done(new Result(Outcome.PROGRESSED,"BOARD_ORIGINAL_BODIES_REOBSERVED")).after(()->{
++        return Optional.of(Transition.done(new Result(Outcome.PROGRESSED,c.phase()+"_ORIGINAL_BODIES_REOBSERVED")).after(()->{
+             for(var confirmation:confirmations)confirmation.afterInstall().run();
+         }));
+     }
+@@ -365,6 +395,12 @@
+         return stations.get(c.station()).egress().stream().anyMatch(k->at(t,k));
+     }
+     private Optional<CellKey> boardCell(Car c,Ticket ticket){
++        var manifest=runtime.root.lifts.manifest(c.id());
++        if(playerPair(manifest)){
++            if(!paired(c,manifest))return Optional.empty();
++            if(manifest.stream().anyMatch(t->t.state()==TicketState.OFFERED&&t.order()<ticket.order()))return Optional.empty();
++            return pairedSeats(c,manifest).map(m->m.get(ticket.person())).map(PairedPlayerDock.Column::seat);
++        }
+         if(sharedSeats){var v=actor(ticket);if(v==null)return Optional.empty();
+             return CabinGeometry.dockFeet(service,layout,c.station(),true).reversed().stream().filter(k->lane(k,ticket.player())&&(ticket.player()?free(k,v):freeNpc(k,v))).findFirst();}
+         var available=new ArrayList<>(CabinGeometry.dockFeet(service,layout,c.station(),true));
+@@ -391,7 +427,7 @@
+         if(!npcMotionClear(scope,v,sweep))return Optional.empty();
+         return Optional.of(k);
+     }
+-    private Target target(Ticket t,UUID station,UUID car,CellKey feet,Kind kind){return new Target(service.id(),station,car,feet,kind,t.player());}
++    private Target target(Ticket t,UUID station,UUID car,CellKey feet,Kind kind){return new Target(service.id(),station,car,feet,kind,t.player(),null);}
+     Optional<Target> target(Person p,Ticket ticket){
+         owner();if(!readable()||!ticket.service().equals(service.id())||!ticket.person().equals(p.id())||body(p.id())==null)return Optional.empty();
+         var trip=runtime.root.trips.trip(p.id()).orElse(null);if(trip==null||trip.serial()!=ticket.trip()||trip.index()!=ticket.leg())return Optional.empty();
+@@ -458,6 +494,7 @@
+     }
+     boolean pathCell(Target t,CellKey cell){
+         owner();if(!readable()||!service.id().equals(t.service()))return false;var station=stations.get(t.station());if(station==null)return false;
++        if(t.column()!=null&&(t.kind()==Kind.EXIT||t.kind()==Kind.BOARD&&!station.walk().contains(cell))&&!t.column().path().contains(cell))return false;
+         if(station.walk().contains(cell))return walkReady(cell);
+         if(t.kind()==Kind.QUEUE||t.car()==null)return false;
+         var car=runtime.root.lifts.car(t.car()).orElse(null);if(car==null||!car.station().equals(t.station())||car.phase()!=(t.kind()==Kind.EXIT?Phase.ALIGHT:Phase.BOARD)||!openDock(runtime.root.lifts.action(car.id()).orElseThrow(),car))return false;
+@@ -517,10 +554,10 @@
+         owner();var pc=players();if(pc==null||!readable()||!t.player()||!service.id().equals(t.service()))return;
+         var p=pc.body(t.person());if(p==null)return;
+         var c=t.car()==null?null:runtime.root.lifts.car(t.car()).orElse(null);
+-        if(c!=null&&c.phase()==Phase.BOARD&&!runtime.root.lifts.reconciledCar(c.id())){
++        if(c!=null&&OpenDockRecovery.supported(c.phase())&&!runtime.root.lifts.reconciledCar(c.id())){
+             var a=runtime.root.lifts.action(c.id()).orElseThrow();
+             var sample=rejoinSample(a,c,runtime.root.lifts.manifest(c.id()));
+-            if(sample!=null)sample.stream().filter(r->r.ticket().equals(t)&&r.entity()==p).findFirst().ifPresent(r->pc.synchronize(t,r.deep(),true));
++            if(sample!=null)sample.stream().filter(r->r.ticket().equals(t)&&r.entity()==p).findFirst().ifPresent(r->pc.synchronize(t,r.armed(),true));
+             return; // observation handshake only; no guide before Fleet REJOIN
+         }
+         if(c!=null&&c.phase()==Phase.MOVING){boolean rearm=pc.sessionId(t)==null&&motion.rearmSafe(runtime.root.lifts.action(c.id()).orElseThrow(),t,p);pc.synchronize(t,true,rearm);return;}
+@@ -545,10 +582,27 @@
+             if(runtime.root.lifts.boardingExpired(c)){
+                 var origin=runtime.root.routes.node(t.from()).orElseThrow().anchor();return walkReady(origin)&&free(origin,p)?target(t,t.from(),c.id(),origin,Kind.RETURN):null;
+             }
+-            return boardCell(c,t).map(k->target(t,c.station(),c.id(),k,Kind.BOARD)).orElse(null);
+-        }
+-        if(t.state()==TicketState.RIDING&&c.phase()==Phase.ALIGHT&&t.to().equals(c.station()))return exitCell(c,t).filter(k->walkReady(k)&&free(k,p)).map(k->target(t,c.station(),c.id(),k,Kind.EXIT)).orElse(null);
++            return boardCell(c,t).map(k->playerBoardTarget(c,t,k)).orElse(null);
++        }
++        if(t.state()==TicketState.RIDING&&c.phase()==Phase.ALIGHT&&t.to().equals(c.station()))return playerExitTarget(c,t,p);
+         return null;
++    }
++    private Target playerBoardTarget(Car c,Ticket t,CellKey k){
++        var col=paired(c,runtime.root.lifts.manifest(c.id()))?pairedDock.seat(c.station(),k).orElseThrow():null;
++        return new Target(service.id(),c.station(),c.id(),k,Kind.BOARD,t.player(),col);
++    }
++    /** A player-only two-column profile can leave directly forward, avoiding
++     * a crossing to another column. An old single-player exterior pose keeps
++     * the original ordinary landing allocation, not an invented column. */
++    private Target playerExitTarget(Car c,Ticket t,ServerPlayer p){
++        var manifest=runtime.root.lifts.manifest(c.id());
++        if(playerPair(manifest)&&!paired(c,manifest))return null;
++        if(pairedDock!=null&&manifest.stream().allMatch(Ticket::player)){
++            var col=column(c,p).orElse(null);
++            if(col!=null&&currentColumns(c,manifest))return walkReady(col.landing())&&free(col.landing(),p)?new Target(service.id(),c.station(),c.id(),col.landing(),Kind.EXIT,true,col):null;
++            if(playerPair(manifest))return null;
++        }
++        return exitCell(c,t).filter(k->walkReady(k)&&free(k,p)).map(k->target(t,c.station(),c.id(),k,Kind.EXIT)).orElse(null);
+     }
+     private CellKey feet(Entity p){var b=p.getBoundingBox();return new CellKey(layout.dimension(),(int)Math.floor((b.minX+b.maxX)/2),(int)Math.floor(b.minY+.05),(int)Math.floor((b.minZ+b.maxZ)/2));}
+     private void guide(Ticket t,ServerPlayer p,Target target,CellKey destination){
+@@ -590,16 +644,16 @@
+         boolean result=switch(check){
+             case QUEUE -> affected.size()==1&&queued(affected.getFirst().from()).size()<stations.get(affected.getFirst().from()).queue().size()&&atStationEntry(affected.getFirst());
+             case CANCEL -> affected.stream().allMatch(this::atOrigin);
+-            case REJOIN -> c.phase()==Phase.IDLE?closedDock(a,c):c.phase()==Phase.BOARD&&rejoinReady(a,c,custody);
++            case REJOIN -> c.phase()==Phase.IDLE?closedDock(a,c):OpenDockRecovery.supported(c.phase())&&rejoinReady(a,c,custody);
+             case DISPATCH -> c.phase()==Phase.IDLE&&closedDock(a,c)&&read.doorObserved(a,intent.target()==null?intent.station():intent.target(),false)
+                 &&affected.stream().allMatch(t->!t.player()||queueCell(t).filter(k->queueAt(t,k)).isPresent())
+                 &&(intent.phase()!=Phase.OPENING||runtime.root.lifts.queueHead(service.id(),c.station(),intent.direction(),1).stream().allMatch(t->queueCell(t).filter(k->queueAt(t,k)).isPresent()));
+             case ARRIVE -> motion.arrivalObserved(a);
+             case OPEN -> doorReceipt(a,c,true);
+             case CLOSE -> doorReceipt(a,c,false);
+-            case OFFER -> mixedOffer(affected,custody)&&openDock(a,c)&&knownCabin(c,custody)&&custody.stream().allMatch(t->t.state()==TicketState.RIDING&&deep(t,c,true))&&affected.stream().allMatch(t->queueCell(t).filter(k->queueAt(t,k)).isPresent());
+-            case BOARD -> openDock(a,c)&&knownCabin(c,custody)&&custody.stream().filter(t->t.state()==TicketState.RIDING).allMatch(t->deep(t,c,true))&&affected.stream().allMatch(t->deep(t,c,true));
+-            case EXIT -> openDock(a,c)&&knownCabin(c,custody)&&affected.stream().allMatch(t->exited(c,t))&&custody.stream().filter(t->!t.to().equals(c.station())).allMatch(t->deep(t,c,true));
++            case OFFER -> mixedOffer(affected,custody)&&offerColumns(c,affected,custody)&&openDock(a,c)&&knownCabin(c,custody)&&custody.stream().allMatch(t->t.state()==TicketState.RIDING&&deep(t,c,true))&&affected.stream().allMatch(t->queueCell(t).filter(k->queueAt(t,k)).isPresent());
++            case BOARD -> currentColumns(c,custody)&&openDock(a,c)&&knownCabin(c,custody)&&custody.stream().filter(t->t.state()==TicketState.RIDING).allMatch(t->deep(t,c,true))&&affected.stream().allMatch(t->deep(t,c,true));
++            case EXIT -> currentColumns(c,custody)&&openDock(a,c)&&knownCabin(c,custody)&&affected.stream().allMatch(t->exited(c,t))&&custody.stream().filter(t->!t.to().equals(c.station())).allMatch(t->deep(t,c,true));
+             case RETURN_TO_QUEUE -> openDock(a,c)&&knownCabin(c,custody)&&affected.stream().allMatch(this::safeQueue);
+             case PARK, RESTORE -> motion.lifecycleObserved(a);
+         };

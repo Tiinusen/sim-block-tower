@@ -1,5 +1,6 @@
 package com.simblocktower.neoforge;
 
+import com.simblocktower.foundation.OpenDockRecovery;
 import com.simblocktower.foundation.core.Ids.CellKey;
 import com.simblocktower.foundation.journal.Transition;
 import com.simblocktower.foundation.lift.*;
@@ -40,7 +41,7 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         }
     }
     enum Kind { QUEUE, BOARD, EXIT, RETURN }
-    record Target(UUID service,UUID station,UUID car,CellKey feet,Kind kind,boolean player){}
+    record Target(UUID service,UUID station,UUID car,CellKey feet,Kind kind,boolean player,PairedPlayerDock.Column column){}
     private final ServerFoundationRuntime runtime;
     private final NativeStationPresence presence;
     private final NativeMovementController movement;
@@ -49,6 +50,7 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
     private final Palette palette;
     private final Map<UUID,StationAccess> stations;
     private final boolean sharedSeats;
+    private final PairedPlayerDock pairedDock;
     private final NativeCabinMotion motion;
     private final NativeCabinReadback read;
     private final NeoForgeCellPort.WatchLease lease;
@@ -71,7 +73,9 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
                 watched.add(cell);
             }
         }
-        stations=Map.copyOf(index);lease=runtime.port.retainAll(watched);
+        stations=Map.copyOf(index);
+        pairedDock=runtime.diagnostic()?null:runtime.root.lifts.stationAccess(id).flatMap(p->PairedPlayerDock.reviewed(service,layout,p)).orElse(null);
+        lease=runtime.port.retainAll(watched);
         NativeCabinMotion candidate=null;
         try{candidate=new NativeCabinMotion(runtime,presence,id,palette);movement.attachLift(id,this);}catch(RuntimeException ex){if(candidate!=null)candidate.close();lease.close();throw ex;}
         motion=candidate;read=motion.observations();
@@ -84,7 +88,7 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
     @Override public Optional<Transition<Result>> planDockLifecycle(Action a){return readable()?motion.planDockLifecycle(a):Optional.of(Transition.done(new Result(Outcome.WAITING,"ORDINARY_SCOPE_WAIT")));}
     private static CellKey dy(CellKey c,int delta){return new CellKey(c.dimension(),c.x(),Math.addExact(c.y(),delta),c.z());}
     private boolean fresh(CellKey cell,String value){
-        if(runtime.root.world.cellState(cell).filter(c->!c.quarantined()&&c.owner().equals(service.tower())&&c.expected().equals(value)).isEmpty()||runtime.root.world.activeOperation(cell).isPresent())return false;
+        if(runtime.root.world.cellState(cell).filter(c->!c.quarantined()&&c.owner().equals(service.tower())&&c.expected().equals(value)).isEmpty()||runtime.root.world.activeOperation(cell).isPresent()||runtime.root.world.hasPhysicalFence(cell))return false;
         var o=runtime.port.observe(cell);return o.availability()==Availability.ENTITY_TICKING&&value.equals(o.fingerprint())&&runtime.level().areEntitiesLoaded(ChunkPos.pack(cell.x()>>4,cell.z()>>4))&&runtime.level().isPositionEntityTicking(new BlockPos(cell.x(),cell.y(),cell.z()));
     }
     boolean ordinaryWalkReady(CellKey foot){return readable()&&stations.values().stream().anyMatch(s->s.walk().contains(foot))&&walkReady(foot);}
@@ -115,7 +119,47 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
     private boolean lane(CellKey c,boolean player){return !sharedSeats||across(c)==(player?2:1);}
     boolean sharedCapacity(){return sharedSeats;}
     private boolean mixedOffer(List<Ticket> affected,List<Ticket> custody){
-        return !sharedSeats||java.util.stream.Stream.concat(affected.stream(),custody.stream()).filter(Ticket::player).count()<=1;
+        long players=java.util.stream.Stream.concat(affected.stream(),custody.stream()).filter(Ticket::player).count();
+        return players<=1||runtime.diagnostic()&&!sharedSeats||pairedDock!=null&&players==2&&affected.size()+custody.size()==2;
+    }
+    private static List<Ticket> combined(List<Ticket> affected,List<Ticket> custody){
+        var all=new ArrayList<>(custody);all.addAll(affected);return List.copyOf(all);
+    }
+    private boolean playerPair(List<Ticket> custody){return !runtime.diagnostic()&&custody.size()==2&&custody.stream().allMatch(Ticket::player);}
+    private boolean paired(Car car,List<Ticket> custody){return pairedDock!=null&&PairedPlayerDock.pair(car,custody);}
+    /** Full actual foot footprint, not the center tile. No cross-column
+     * reseating of a retained passenger to make another offer fit. */
+    private Optional<PairedPlayerDock.Column> column(Car c,Entity v){
+        if(pairedDock==null||v==null)return Optional.empty();
+        var b=v.getBoundingBox();int y=service.station(c.station()).height();
+        if(Math.abs(b.minY-y)>.001||b.maxY>y+2||b.maxX-b.minX>1||b.maxZ-b.minZ>1)return Optional.empty();
+        var feet=new HashSet<CellKey>();
+        for(int x=(int)Math.floor(b.minX);x<=Math.floor(Math.nextDown(b.maxX));x++)for(int z=(int)Math.floor(b.minZ);z<=Math.floor(Math.nextDown(b.maxZ));z++)feet.add(new CellKey(layout.dimension(),x,y,z));
+        return pairedDock.at(c.station(),feet);
+    }
+    private Optional<Map<UUID,PairedPlayerDock.Column>> occupiedColumns(Car c,List<Ticket> custody,boolean all){
+        var occupied=new HashMap<UUID,PairedPlayerDock.Column>();var used=new HashSet<PairedPlayerDock.Column>();
+        for(var t:custody){
+            var v=actor(t);if(v==null)return Optional.empty();
+            boolean deep=deepActor(t,c,v,false);var col=column(c,v).orElse(null);
+            if(!all&&!deep){
+                if(t.state()==TicketState.RIDING)return Optional.empty();
+                // A partially entering body already occupies a real column.
+                // Never reassign it to cross the doorway after another offer.
+                if(col==null)continue;
+            }
+            if(col==null||!used.add(col))return Optional.empty();occupied.put(t.person(),col);
+        }
+        return Optional.of(Map.copyOf(occupied));
+    }
+    private Optional<Map<UUID,PairedPlayerDock.Column>> pairedSeats(Car c,List<Ticket> custody){
+        return occupiedColumns(c,custody,false).flatMap(occupied->pairedDock.assign(c,custody,occupied,(t,col)->free(col.seat(),actor(t))));
+    }
+    private boolean offerColumns(Car c,List<Ticket> affected,List<Ticket> custody){
+        var all=combined(affected,custody);return !playerPair(all)||paired(c,all)&&pairedSeats(c,all).isPresent();
+    }
+    private boolean currentColumns(Car c,List<Ticket> custody){
+        return !playerPair(custody)||paired(c,custody)&&occupiedColumns(c,custody,c.phase()==Phase.ALIGHT).isPresent();
     }
     private List<Ticket> queued(UUID station){
         var list=new ArrayList<Ticket>();for(var direction:List.of(Direction.UP,Direction.DOWN))list.addAll(runtime.root.lifts.queueHead(service.id(),station,direction,128));
@@ -149,11 +193,10 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         return true;
     }
     private boolean openDock(Action a,Car c){return read.dock(a).status()==NativeCabinReadback.Status.MATCH&&read.doorObserved(a,c.station(),true);}
-    /** Loaded stationary BOARD only. Reconstruct the original verified opening
-     * from bounded historical revision lookup; never synthesize an open receipt.
-     * Older/more complex histories outside the bound remain unarmed. */
-    private static final int MAX_REJOIN_DOOR_REVISIONS=256, MAX_REJOIN_AREA=1024;
-    private record RejoinBody(Ticket ticket,Person person,Entity entity,AABB bounds,long epoch,boolean deep){}
+    /** Loaded stationary open dock only. Reconstruct the original verified
+     * opening; never synthesize an open receipt or an EXIT. */
+    private static final int MAX_REJOIN_AREA=1024;
+    private record RejoinBody(Ticket ticket,Person person,Entity entity,AABB bounds,long epoch,boolean armed){}
     // Observation only: this text never participates in a proof or grants authority.
     private String rejoinDiagnostic="NOT_SAMPLED";
     public String rejoinDiagnostic(){owner();return rejoinDiagnostic;}
@@ -164,25 +207,11 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         var actual=runtime.port.observe(k);
         return " cell="+k+" expected="+expected+" ledger="+state+" active="+runtime.root.world.activeOperation(k)+" read="+actual;
     }
-    private boolean originalOpen(Action a,Car c){
-        var opened=StationDoor.shape(service,layout,c.station(),true);
-        var closed=StationDoor.shape(service,layout,c.station(),false);
-        var keys=new HashSet<>(opened.leaves().keySet());keys.addAll(opened.supports());
-        for(long revision=a.revision()-2;revision>0&&a.revision()-revision<=MAX_REJOIN_DOOR_REVISIONS;revision--){
-            var id=StationDoor.id(new Action(c.id(),revision,a.session(),a.observationEpoch(),Phase.OPENING));
-            var entry=runtime.root.world.group(id).orElse(null);if(entry==null)continue;
-            var g=entry.intent();
-            if(entry.phase()!=WorldMutationGateway.Phase.VERIFIED||!g.id().equals(id)||!g.tower().equals(service.tower())||!g.subject().equals(c.id())||g.revision()!=revision||!g.command().equals(StationDoor.COMMAND)||!g.keys().equals(keys))return rejoinDenied("OPEN_RECEIPT_IDENTITY revision="+revision+" phase="+entry.phase(),false);
-            for(var d:g.cells()){
-                if(opened.leaves().containsKey(d.key())){
-                    if(!d.before().equals(closed.leaves().get(d.key()))||!d.after().equals(opened.leaves().get(d.key())))return rejoinDenied("OPEN_RECEIPT_LEAF "+d.key(),false);
-                }else if(d.changes()||!StationDoor.support(d.after()))return rejoinDenied("OPEN_RECEIPT_SUPPORT "+d.key(),false);
-                var cell=runtime.root.world.cellState(d.key()).orElse(null);
-                if(cell==null||cell.revision()!=d.revision()+(d.changes()?1:0)||!fresh(d.key(),d.after()))return rejoinDenied("OPEN_RECEIPT_REVISION_OR_READBACK"+rejoinCell(d.key(),d.after())+" originalRevision="+d.revision(),false);
-            }
-            return true;
-        }
-        return rejoinDenied("OPEN_RECEIPT_NOT_FOUND currentRevision="+a.revision(),false);
+    private boolean originalOpen(Action a){
+        var receipt=OpenDockRecovery.reviewed(runtime.root,a).orElse(null);
+        if(receipt==null)return rejoinDenied("OPEN_RECEIPT_OR_CURRENT_BASELINE_WAIT currentRevision="+a.revision(),false);
+        for(var d:receipt.cells())if(!fresh(d.key(),d.after()))return rejoinDenied("OPEN_RECEIPT_READBACK"+rejoinCell(d.key(),d.after()),false);
+        return true;
     }
     private static AABB box(Box b){return new AABB(b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ());}
     private static boolean sameBounds(AABB a,AABB b){return a.minX==b.minX&&a.minY==b.minY&&a.minZ==b.minZ&&a.maxX==b.maxX&&a.maxY==b.maxY&&a.maxZ==b.maxZ;}
@@ -212,7 +241,7 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
      * old ACK alone establishes presence, support, or permission. */
     private List<RejoinBody> rejoinSample(Action a,Car c,List<Ticket> custody){
         if(!readable())return rejoinDenied("OBSERVATION_UNAVAILABLE",null);
-        if(c.phase()!=Phase.BOARD||!c.service().equals(service.id())||runtime.root.lifts.reconciledCar(c.id())||
+        if(!OpenDockRecovery.supported(c.phase())||!c.service().equals(service.id())||runtime.root.lifts.reconciledCar(c.id())||
                 !runtime.root.lifts.action(c.id()).filter(a::equals).isPresent()||!runtime.root.lifts.manifest(c.id()).equals(custody)||
                 custody.size()>service.capacity()||!mixedOffer(List.of(),custody))return rejoinDenied("ACTION_OR_MANIFEST_NOT_CURRENT",null);
         var shape=cabin(c);var station=stations.get(c.station());
@@ -229,7 +258,7 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
             }
             return rejoinDenied("OPEN_DOOR_READBACK_BLOCK_ENTITY_OR_CHANGED_SAMPLE",null);
         }
-        if(!originalOpen(a,c))return null;
+        if(!originalOpen(a))return null;
         for(var e:shape.cells().entrySet())if(!fresh(e.getKey(),e.getValue()))return rejoinDenied("CABIN_REGISTERED_CELL"+rejoinCell(e.getKey(),e.getValue()),null);
         var cab=box(shape.volume());int y=service.station(c.station()).height();
         var door=StationDoor.shape(service,layout,c.station(),true);
@@ -251,8 +280,8 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
                         !level.isPositionEntityTicking(new BlockPos((int)(cx*16+8),y,(int)(cz*16+8))))return rejoinDenied("STATION_SCOPE_NOT_ENTITY_TICKING chunk="+cx+","+cz,null);
         var bodies=new ArrayList<RejoinBody>();var ids=new HashSet<UUID>();var markers=new HashSet<String>();
         for(var t:custody){
-            if(!runtime.root.lifts.ticket(t.person()).filter(t::equals).isPresent()||!c.id().equals(t.car())||!service.id().equals(t.service())||
-                    t.state()!=TicketState.RIDING&&(t.state()!=TicketState.OFFERED||!c.station().equals(t.from())))return rejoinDenied("TICKET_IDENTITY_OR_STATE order="+t.order()+" person="+t.person(),null);
+            var role=OpenDockRecovery.role(c,t).orElse(null);
+            if(role==null||!runtime.root.lifts.ticket(t.person()).filter(t::equals).isPresent())return rejoinDenied("TICKET_IDENTITY_OR_STATE order="+t.order()+" person="+t.person(),null);
             Person p=null;Entity v;long epoch=0;
             if(t.player()){var pc=players();v=pc==null?null:pc.body(t.person());}
             else{
@@ -272,10 +301,11 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
             if(v==null||level.getEntity(v.getUUID())!=v||!ids.add(v.getUUID()))return rejoinDenied("ENTITY_MISSING_OR_DUPLICATED order="+t.order()+" person="+t.person(),null);
             var bounds=v.getBoundingBox();
             if(!rejoinFeet(t,c,v,bounds))return null;
-            boolean deep=deepActor(t,c,v,false);
-            if(t.state()==TicketState.RIDING&&!deep)return rejoinDenied("RIDER_NOT_DEEP order="+t.order()+" entity="+v.getUUID()+" aabb="+rejoinBounds(bounds),null);
-            bodies.add(new RejoinBody(t,p,v,bounds,epoch,deep));
+            var arm=OpenDockRecovery.arm(role,deepActor(t,c,v,false));
+            if(arm.isEmpty())return rejoinDenied("RETAINED_RIDER_NOT_DEEP order="+t.order()+" entity="+v.getUUID()+" aabb="+rejoinBounds(bounds),null);
+            bodies.add(new RejoinBody(t,p,v,bounds,epoch,arm.get()));
         }
+        if(!currentColumns(c,custody))return rejoinDenied("PAIRED_PLAYER_COLUMNS_NOT_CURRENT",null);
         var actual=level.getEntitiesOfClass(Entity.class,scope,e->true);
         var observed=new HashSet<UUID>();
         for(var v:actual){
@@ -299,7 +329,7 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         var sample=rejoinSample(a,c,custody);if(sample==null)return false;
         for(var r:sample){
             if(r.ticket().player()){
-                if(!players().ready(r.ticket(),r.deep()))return rejoinDenied("WAIT_FRESH_PLAYER_ACK order="+r.ticket().order()+" session="+players().sessionId(r.ticket())+" deep="+r.deep(),false);
+                if(!players().ready(r.ticket(),r.armed()))return rejoinDenied("WAIT_FRESH_PLAYER_ACK order="+r.ticket().order()+" session="+players().sessionId(r.ticket())+" armed="+r.armed(),false);
             }else if(!runtime.root.people.authorizes(r.person().id(),r.entity().getUUID(),r.person().body().generation()))
                 return rejoinDenied("WAIT_FRESH_NPC_AUTHORITY order="+r.ticket().order(),false);
         }
@@ -311,9 +341,9 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
     @Override public Optional<Transition<Result>> planRejoin(Action a){
         owner();if(!readable()||!runtime.stationEffectsCurrent())return rejoinDenied("OBSERVATION_UNAVAILABLE",Optional.of(Transition.done(new Result(Outcome.WAITING,"REJOIN_OBSERVATION_WAIT"))));
         var c=runtime.root.lifts.car(a.car()).orElse(null);
-        if(c==null||!c.service().equals(service.id())||c.phase()!=Phase.BOARD)return Optional.empty();
+        if(c==null||!c.service().equals(service.id())||!OpenDockRecovery.supported(c.phase()))return Optional.empty();
         var sample=rejoinSample(a,c,runtime.root.lifts.manifest(c.id()));
-        if(sample==null)return Optional.of(Transition.done(new Result(Outcome.WAITING,"BOARD_REJOIN_PHYSICAL_WAIT")));
+        if(sample==null)return Optional.of(Transition.done(new Result(Outcome.WAITING,c.phase()+"_REJOIN_PHYSICAL_WAIT")));
         var confirmations=new ArrayList<Transition<Person>>();
         for(var r:sample){
             if(r.ticket().player()||runtime.root.people.authorizes(r.person().id(),r.entity().getUUID(),r.person().body().generation()))continue;
@@ -335,7 +365,7 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         }
         if(confirmations.isEmpty())return Optional.empty();
         rejoinDiagnostic="CONFIRM_ORIGINAL_NPC_BODIES count="+confirmations.size();
-        return Optional.of(Transition.done(new Result(Outcome.PROGRESSED,"BOARD_ORIGINAL_BODIES_REOBSERVED")).after(()->{
+        return Optional.of(Transition.done(new Result(Outcome.PROGRESSED,c.phase()+"_ORIGINAL_BODIES_REOBSERVED")).after(()->{
             for(var confirmation:confirmations)confirmation.afterInstall().run();
         }));
     }
@@ -361,10 +391,16 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         return runtime.level().getEntitiesOfClass(Entity.class,new AABB(c.x(),c.y(),c.z(),c.x()+1,c.y()+2,c.z()+1),e->e!=self&&(!transiting.contains(e.getUUID())||!presence.softOwnedPair(self,e))).isEmpty();
     }
     private boolean exited(Car c,Ticket t){
-        var v=actor(t);if(v==null||t.player()&&!v.onGround())return false;
+        var v=actor(t);if(v==null||t.player()&&!players().landingReady(t,service.station(c.station()).height()))return false;
         return stations.get(c.station()).egress().stream().anyMatch(k->at(t,k));
     }
     private Optional<CellKey> boardCell(Car c,Ticket ticket){
+        var manifest=runtime.root.lifts.manifest(c.id());
+        if(playerPair(manifest)){
+            if(!paired(c,manifest))return Optional.empty();
+            if(manifest.stream().anyMatch(t->t.state()==TicketState.OFFERED&&t.order()<ticket.order()))return Optional.empty();
+            return pairedSeats(c,manifest).map(m->m.get(ticket.person())).map(PairedPlayerDock.Column::seat);
+        }
         if(sharedSeats){var v=actor(ticket);if(v==null)return Optional.empty();
             return CabinGeometry.dockFeet(service,layout,c.station(),true).reversed().stream().filter(k->lane(k,ticket.player())&&(ticket.player()?free(k,v):freeNpc(k,v))).findFirst();}
         var available=new ArrayList<>(CabinGeometry.dockFeet(service,layout,c.station(),true));
@@ -391,7 +427,7 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         if(!npcMotionClear(scope,v,sweep))return Optional.empty();
         return Optional.of(k);
     }
-    private Target target(Ticket t,UUID station,UUID car,CellKey feet,Kind kind){return new Target(service.id(),station,car,feet,kind,t.player());}
+    private Target target(Ticket t,UUID station,UUID car,CellKey feet,Kind kind){return new Target(service.id(),station,car,feet,kind,t.player(),null);}
     Optional<Target> target(Person p,Ticket ticket){
         owner();if(!readable()||!ticket.service().equals(service.id())||!ticket.person().equals(p.id())||body(p.id())==null)return Optional.empty();
         var trip=runtime.root.trips.trip(p.id()).orElse(null);if(trip==null||trip.serial()!=ticket.trip()||trip.index()!=ticket.leg())return Optional.empty();
@@ -458,6 +494,7 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
     }
     boolean pathCell(Target t,CellKey cell){
         owner();if(!readable()||!service.id().equals(t.service()))return false;var station=stations.get(t.station());if(station==null)return false;
+        if(t.column()!=null&&(t.kind()==Kind.EXIT||t.kind()==Kind.BOARD&&!station.walk().contains(cell))&&!t.column().path().contains(cell))return false;
         if(station.walk().contains(cell))return walkReady(cell);
         if(t.kind()==Kind.QUEUE||t.car()==null)return false;
         var car=runtime.root.lifts.car(t.car()).orElse(null);if(car==null||!car.station().equals(t.station())||car.phase()!=(t.kind()==Kind.EXIT?Phase.ALIGHT:Phase.BOARD)||!openDock(runtime.root.lifts.action(car.id()).orElseThrow(),car))return false;
@@ -517,10 +554,10 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         owner();var pc=players();if(pc==null||!readable()||!t.player()||!service.id().equals(t.service()))return;
         var p=pc.body(t.person());if(p==null)return;
         var c=t.car()==null?null:runtime.root.lifts.car(t.car()).orElse(null);
-        if(c!=null&&c.phase()==Phase.BOARD&&!runtime.root.lifts.reconciledCar(c.id())){
+        if(c!=null&&OpenDockRecovery.supported(c.phase())&&!runtime.root.lifts.reconciledCar(c.id())){
             var a=runtime.root.lifts.action(c.id()).orElseThrow();
             var sample=rejoinSample(a,c,runtime.root.lifts.manifest(c.id()));
-            if(sample!=null)sample.stream().filter(r->r.ticket().equals(t)&&r.entity()==p).findFirst().ifPresent(r->pc.synchronize(t,r.deep(),true));
+            if(sample!=null)sample.stream().filter(r->r.ticket().equals(t)&&r.entity()==p).findFirst().ifPresent(r->pc.synchronize(t,r.armed(),true));
             return; // observation handshake only; no guide before Fleet REJOIN
         }
         if(c!=null&&c.phase()==Phase.MOVING){boolean rearm=pc.sessionId(t)==null&&motion.rearmSafe(runtime.root.lifts.action(c.id()).orElseThrow(),t,p);pc.synchronize(t,true,rearm);return;}
@@ -533,8 +570,8 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         }
         if(target==null){pc.synchronize(t,false,false);return;}
         var foot=feet(p);if(!pathCell(target,foot)||!NativeCabinReadback.playerSupported(runtime,p,foot.y()))return;
-        if(!pc.synchronize(t,false,true))return;
         if(target.kind()==Kind.EXIT&&playerAt(p,target.feet())){pc.settleLanding(t,target.feet().y());return;}
+        if(!pc.synchronize(t,false,true))return;
         var destination=pc.destination(t,target,approach(target,p),k->fits(p,k));
         guide(t,p,target,destination);
     }
@@ -545,10 +582,27 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
             if(runtime.root.lifts.boardingExpired(c)){
                 var origin=runtime.root.routes.node(t.from()).orElseThrow().anchor();return walkReady(origin)&&free(origin,p)?target(t,t.from(),c.id(),origin,Kind.RETURN):null;
             }
-            return boardCell(c,t).map(k->target(t,c.station(),c.id(),k,Kind.BOARD)).orElse(null);
+            return boardCell(c,t).map(k->playerBoardTarget(c,t,k)).orElse(null);
         }
-        if(t.state()==TicketState.RIDING&&c.phase()==Phase.ALIGHT&&t.to().equals(c.station()))return exitCell(c,t).filter(k->walkReady(k)&&free(k,p)).map(k->target(t,c.station(),c.id(),k,Kind.EXIT)).orElse(null);
+        if(t.state()==TicketState.RIDING&&c.phase()==Phase.ALIGHT&&t.to().equals(c.station()))return playerExitTarget(c,t,p);
         return null;
+    }
+    private Target playerBoardTarget(Car c,Ticket t,CellKey k){
+        var col=paired(c,runtime.root.lifts.manifest(c.id()))?pairedDock.seat(c.station(),k).orElseThrow():null;
+        return new Target(service.id(),c.station(),c.id(),k,Kind.BOARD,t.player(),col);
+    }
+    /** A player-only two-column profile can leave directly forward, avoiding
+     * a crossing to another column. An old single-player exterior pose keeps
+     * the original ordinary landing allocation, not an invented column. */
+    private Target playerExitTarget(Car c,Ticket t,ServerPlayer p){
+        var manifest=runtime.root.lifts.manifest(c.id());
+        if(playerPair(manifest)&&!paired(c,manifest))return null;
+        if(pairedDock!=null&&manifest.stream().allMatch(Ticket::player)){
+            var col=column(c,p).orElse(null);
+            if(col!=null&&currentColumns(c,manifest))return walkReady(col.landing())&&free(col.landing(),p)?new Target(service.id(),c.station(),c.id(),col.landing(),Kind.EXIT,true,col):null;
+            if(playerPair(manifest))return null;
+        }
+        return exitCell(c,t).filter(k->walkReady(k)&&free(k,p)).map(k->target(t,c.station(),c.id(),k,Kind.EXIT)).orElse(null);
     }
     private CellKey feet(Entity p){var b=p.getBoundingBox();return new CellKey(layout.dimension(),(int)Math.floor((b.minX+b.maxX)/2),(int)Math.floor(b.minY+.05),(int)Math.floor((b.minZ+b.maxZ)/2));}
     private void guide(Ticket t,ServerPlayer p,Target target,CellKey destination){
@@ -590,16 +644,16 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         boolean result=switch(check){
             case QUEUE -> affected.size()==1&&queued(affected.getFirst().from()).size()<stations.get(affected.getFirst().from()).queue().size()&&atStationEntry(affected.getFirst());
             case CANCEL -> affected.stream().allMatch(this::atOrigin);
-            case REJOIN -> c.phase()==Phase.IDLE?closedDock(a,c):c.phase()==Phase.BOARD&&rejoinReady(a,c,custody);
+            case REJOIN -> c.phase()==Phase.IDLE?closedDock(a,c):OpenDockRecovery.supported(c.phase())&&rejoinReady(a,c,custody);
             case DISPATCH -> c.phase()==Phase.IDLE&&closedDock(a,c)&&read.doorObserved(a,intent.target()==null?intent.station():intent.target(),false)
                 &&affected.stream().allMatch(t->!t.player()||queueCell(t).filter(k->queueAt(t,k)).isPresent())
                 &&(intent.phase()!=Phase.OPENING||runtime.root.lifts.queueHead(service.id(),c.station(),intent.direction(),1).stream().allMatch(t->queueCell(t).filter(k->queueAt(t,k)).isPresent()));
             case ARRIVE -> motion.arrivalObserved(a);
             case OPEN -> doorReceipt(a,c,true);
             case CLOSE -> doorReceipt(a,c,false);
-            case OFFER -> mixedOffer(affected,custody)&&openDock(a,c)&&knownCabin(c,custody)&&custody.stream().allMatch(t->t.state()==TicketState.RIDING&&deep(t,c,true))&&affected.stream().allMatch(t->queueCell(t).filter(k->queueAt(t,k)).isPresent());
-            case BOARD -> openDock(a,c)&&knownCabin(c,custody)&&custody.stream().filter(t->t.state()==TicketState.RIDING).allMatch(t->deep(t,c,true))&&affected.stream().allMatch(t->deep(t,c,true));
-            case EXIT -> openDock(a,c)&&knownCabin(c,custody)&&affected.stream().allMatch(t->exited(c,t))&&custody.stream().filter(t->!t.to().equals(c.station())).allMatch(t->deep(t,c,true));
+            case OFFER -> mixedOffer(affected,custody)&&offerColumns(c,affected,custody)&&openDock(a,c)&&knownCabin(c,custody)&&custody.stream().allMatch(t->t.state()==TicketState.RIDING&&deep(t,c,true))&&affected.stream().allMatch(t->queueCell(t).filter(k->queueAt(t,k)).isPresent());
+            case BOARD -> currentColumns(c,custody)&&openDock(a,c)&&knownCabin(c,custody)&&custody.stream().filter(t->t.state()==TicketState.RIDING).allMatch(t->deep(t,c,true))&&affected.stream().allMatch(t->deep(t,c,true));
+            case EXIT -> currentColumns(c,custody)&&openDock(a,c)&&knownCabin(c,custody)&&affected.stream().allMatch(t->exited(c,t))&&custody.stream().filter(t->!t.to().equals(c.station())).allMatch(t->deep(t,c,true));
             case RETURN_TO_QUEUE -> openDock(a,c)&&knownCabin(c,custody)&&affected.stream().allMatch(this::safeQueue);
             case PARK, RESTORE -> motion.lifecycleObserved(a);
         };

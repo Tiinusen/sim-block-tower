@@ -1,0 +1,31 @@
+PASS exact actual native seal matched on copied journal
+PASS actual unfinished exit custody restored unchanged
+PASS actual replay is not physical authority
+PASS actual original opening group 37 recovered with all six cells
+PASS receipt review neither writes nor arms
+PASS stale revision denied
+PASS stale session denied
+PASS stale observation epoch denied
+PASS actual destination RIDING role is EXITING
+PASS exiting rider remains disarmed inside or outside deep cabin
+PASS other destination rider retains custody
+PASS retained rider must be deep and armed
+PASS no offered role during ALIGHT
+PASS boarding offer at current origin
+PASS boarding role arms only deep
+PASS arrived rider not treated as BOARD custody
+PASS BOARD retains through rider
+PASS offer from different origin rejected
+PASS waiting ticket is not custody
+PASS wrong car rejected
+PASS wrong service rejected
+PASS no open-dock recovery in IDLE
+PASS no open-dock recovery in MOVING
+PASS no open-dock recovery in OPENING
+PASS no open-dock recovery in CLOSING
+Exception in thread "main" java.lang.IllegalArgumentException: parking demand identity
+	at com.simblocktower.foundation.lift.LiftTypes$Car.<init>(LiftTypes.java:29)
+	at com.simblocktower.foundation.lift.LiftTypes$Car.<init>(LiftTypes.java:30)
+	at com.simblocktower.foundation.OpenDockRecoveryCheck.phase(OpenDockRecoveryCheck.java:27)
+	at com.simblocktower.foundation.OpenDockRecoveryCheck.roles(OpenDockRecoveryCheck.java:45)
+	at com.simblocktower.foundation.OpenDockRecoveryCheck.main(OpenDockRecoveryCheck.java:85)

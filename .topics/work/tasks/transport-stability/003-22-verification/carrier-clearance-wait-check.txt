@@ -1,0 +1,34 @@
+PASS 1 outward old glass wall blocks full sweep, translated geometry clears it Z_POS
+PASS 2 wait on old outward geometry Z_POS
+PASS 3 allow existing real collision move after updated geometry Z_POS
+PASS 4 newly intersecting inward wall does not deadlock existing escape move Z_POS
+PASS 5 vertical path not changed Z_POS
+PASS 6 outward old glass wall blocks full sweep, translated geometry clears it Z_NEG
+PASS 7 wait on old outward geometry Z_NEG
+PASS 8 allow existing real collision move after updated geometry Z_NEG
+PASS 9 newly intersecting inward wall does not deadlock existing escape move Z_NEG
+PASS 10 vertical path not changed Z_NEG
+PASS 11 outward old glass wall blocks full sweep, translated geometry clears it X_POS
+PASS 12 wait on old outward geometry X_POS
+PASS 13 allow existing real collision move after updated geometry X_POS
+PASS 14 newly intersecting inward wall does not deadlock existing escape move X_POS
+PASS 15 vertical path not changed X_POS
+PASS 16 outward old glass wall blocks full sweep, translated geometry clears it X_NEG
+PASS 17 wait on old outward geometry X_NEG
+PASS 18 allow existing real collision move after updated geometry X_NEG
+PASS 19 newly intersecting inward wall does not deadlock existing escape move X_NEG
+PASS 20 vertical path not changed X_NEG
+PASS 21 existing bounded frame activation
+PASS 22 blocked sweep gives only mismatching current observation 0
+PASS 23 finite retry can reassess local collision 0
+PASS 24 blocked sweep gives only mismatching current observation 1
+PASS 25 finite retry can reassess local collision 1
+PASS 26 blocked sweep gives only mismatching current observation 2
+PASS 27 finite retry can reassess local collision 2
+PASS 28 clearance WAIT cannot substitute for fresh matching poses
+PASS 29 after local match repeated frame cannot pull player back
+PASS 30 arming/unarmed walking not changed
+PASS 31 disarming not changed
+PASS 32 out of bounds cannot gain movement through wait
+PASS 33 already at target no clearance wait
+CARRIER_CLEARANCE_WAIT_CHECKS=33

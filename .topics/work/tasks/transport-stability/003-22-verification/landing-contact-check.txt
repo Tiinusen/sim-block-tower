@@ -1,0 +1,30 @@
+PASS 1 ordinary unarmed receipt is not a terminal contact receipt
+PASS 2 matching position and server contact alone cannot complete landing
+PASS 3 matching client contact alone cannot complete landing
+PASS 4 no inferred physical contact
+PASS 5 both exact contacts on same frame
+PASS 6 either armed body denies landing
+PASS 7 armed terminal frame forbidden
+PASS 8 bounded .05 horizontal tolerance remains
+PASS 9 ordinary .22 client tolerance retained, terminal contact tightened to .05
+PASS 10 same feet plane independently required
+PASS 11 nonfinite contact denied
+PASS 12 ordinary current pose observation
+PASS 13 new terminal frame remains observable at same position without unnecessary horizontal movement
+PASS 14 bounded repeat current contact sample 0
+PASS 15 bounded repeat current contact sample 1
+PASS 16 bounded repeat current contact sample 2
+PASS 17 bounded repeat current contact sample 3
+PASS 18 bounded repeat current contact sample 4
+PASS 19 bounded repeat current contact sample 5
+PASS 20 bounded repeat current contact sample 6
+PASS 21 bounded repeat current contact sample 7
+PASS 22 terminal retry budget finite
+PASS 23 exact retransmission requests another actual observation
+PASS 24 same sequence cannot downgrade contact requirement
+PASS 25 older noncontact frame rejected
+PASS 26 foreign session or ticket cannot replace landing frame
+PASS 27 already observed terminal position cannot pull player back
+PASS 28 new bounded exact terminal pose may be observed through actual collision move
+PASS 29 release permits a distinct future session
+LANDING_CONTACT_CHECKS=29; NATIVE_NOT_RUN

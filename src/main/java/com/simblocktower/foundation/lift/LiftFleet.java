@@ -411,12 +411,13 @@ public final class LiftFleet {
     public boolean playerCallAvailable(UUID service,UUID from,UUID to){
         return playerCallReachable(service,from,to)&&reconciled(service);
     }
-    /** The currently supported ordinary guided slice has one real player per service;
-     * NPCs and that player still share the same capacity and FIFO. */
-    public boolean hasPlayerDemand(UUID service){
+    /** Existing waiting and custodial demand; admission limits are derived from
+     * the reviewed ordinary geometry, not a second passenger or seat owner. */
+    public long playerDemandCount(UUID service){
         journal.requireHealthy();requireService(service);
-        return tickets.values().stream().anyMatch(t->t.player()&&t.service().equals(service));
+        return tickets.values().stream().filter(t->t.player()&&t.service().equals(service)).count();
     }
+    public boolean hasPlayerDemand(UUID service){return playerDemandCount(service)>0;}
     private boolean callsAllowed(Ticket t){return health.callReady(t.service(),t.from())&&health.dockReady(t.service(),t.to());}
     private boolean eligible(Ticket t,AccessPolicy policy){
         if(!managedTravelClear(t.service(),t.from(),t.to()))return false;

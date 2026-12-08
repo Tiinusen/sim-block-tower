@@ -1,0 +1,59 @@
+PASS exact actual native seal matched on copied journal
+PASS actual unfinished exit custody restored unchanged
+PASS actual replay is not physical authority
+PASS actual original opening group 37 recovered with all six cells
+PASS receipt review neither writes nor arms
+PASS stale revision denied
+PASS stale session denied
+PASS stale observation epoch denied
+PASS actual destination RIDING role is EXITING
+PASS exiting rider remains disarmed inside or outside deep cabin
+PASS other destination rider retains custody
+PASS retained rider must be deep and armed
+PASS no offered role during ALIGHT
+PASS boarding offer at current origin
+PASS boarding role arms only deep
+PASS arrived rider not treated as BOARD custody
+PASS BOARD retains through rider
+PASS offer from different origin rejected
+PASS waiting ticket is not custody
+PASS wrong car rejected
+PASS wrong service rejected
+PASS no open-dock recovery in IDLE
+PASS no open-dock recovery in MOVING
+PASS no open-dock recovery in OPENING
+PASS no open-dock recovery in CLOSING
+PASS no open-dock recovery in PARKING
+PASS no open-dock recovery in DORMANT
+PASS no open-dock recovery in RESTORING
+PASS actual original receipt has exact closed/open geometry and support
+PASS changed current baseline denies receipt
+PASS nonverified phase rejected: PREPARED
+PASS nonverified phase rejected: ATTEMPTED
+PASS nonverified phase rejected: QUARANTINED
+PASS nonverified phase rejected: SUPERSEDED
+PASS wrong operation id rejected
+PASS wrong tower rejected
+PASS wrong car subject rejected
+PASS wrong opening revision rejected
+PASS wrong effect command rejected
+PASS wrong station rejected
+PASS closing action rejected
+PASS reversed leaf effect rejected
+PASS incorrect original leaf rejected
+PASS missing support material rejected
+PASS incomplete support scope rejected
+PASS extra/foreign cell scope rejected
+PASS even synthetic EXIT cannot advance unarmed car
+PASS receipt alone and denied physical sample leave car unarmed
+PASS offscreen proof cannot rejoin player custody
+PASS explicit synthetic fresh physical port arms without durable phase or ticket event
+PASS reconciled car no longer enters recovery review
+PASS rejoin does not complete EXIT; independently denied exit retains custody
+PASS ordinary EXIT command only after separately supplied synthetic proof
+PASS exact one exit transition removes original ticket and advances BOARD
+PASS old exit action cannot complete twice
+PASS synthetically completed exit replays once without rearming
+PASS BOARD keeps same original opening receipt after exit revision advance
+PASS actual original native-return journal unchanged byte for byte
+OPEN_DOCK_RECOVERY_CHECKS=58; NATIVE_REJOIN_NOT_RUN; SYNTHETIC_EXIT_NOT_NATIVE_EVIDENCE

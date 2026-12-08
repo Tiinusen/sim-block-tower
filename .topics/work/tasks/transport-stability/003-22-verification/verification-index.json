@@ -1,0 +1,93 @@
+{
+  "schema": "sbt-scoped-verification-v1",
+  "prior_workspace_archive_sha256": "a60096358808f4dda7dfeb3fe6726f8ce22adf919df59aff186cd84dd96b94e7",
+  "prior_member_count": 3026,
+  "production_map_sha256": "05669ba27cd81e273f6789a46f93f221bc9f9aa0b6b2c6ebdadc0c7fba28f2b6",
+  "prior_production_map_sha256": "3ac777d1efea22886c8197f6d1394db4ae385d6add5b899599811e4e2b845602",
+  "production_count": 150,
+  "prior_production_unchanged": 145,
+  "unchanged_historical_tests": 56,
+  "source_revision": "scripts/source-revisions/carrier-landing-contact.json",
+  "source_revision_sha256": "18759c23b973adf26f59d81ebad562016ee9ceb9896107dbeb75266bf8e33574",
+  "foundation_suites": 54,
+  "negative_architecture_control": true,
+  "activation_tests": 80,
+  "focused": {
+    "landing-contact-check": 29,
+    "adapter-contact-check": 25,
+    "open-dock-recovery-check": 58,
+    "paired-player-dock-check": 133,
+    "paired-lift-call-regression": 43,
+    "paired-occupied-call-regression": 34,
+    "initial-mobility-check": 36,
+    "late-shared-call-check": 18,
+    "carrier-ack-window-check": 30,
+    "carrier-clearance-wait-check": 33
+  },
+  "native": "NOT_RUN",
+  "adapter_boundary": "SYNTHETIC_API_AND_COLLISION_DOUBLES; NATIVE_NOT_RUN",
+  "prior_actual_journal_sha256": "d53d57bd153dfc3f1d411d604f13ae2d0a917dcfc491a4008fad08bfc4f96130",
+  "actual_upper_journal_sha256": "8317be12e18dc5aa43cad54d6d3b0d5d71c6f08bd8627c8fb0ffc2f546e22aeb",
+  "actual_upper_owner_replay": "PASS_UPPER; REJECT_AS_LOWER_RETURN",
+  "host_revisions": {
+    ".vscode/tasks.json": {
+      "before": "a8dd9171d36abcd41816c1415de460b68d244a004f38ebc702fb19910c41983c",
+      "after": "0ec6c4b3186816d908417422a1a3fb82b02b1ef5de50d426d0926925394ea355"
+    },
+    "README.md": {
+      "before": "af2b8bb7452967fddb21b2be4a21e6b5f92ac8917739ef4d8cfef91b8795c58b",
+      "after": "0e19e3176746461941fb9c08ab21b26db6128a6e4361bf20617102fea14ca46d"
+    },
+    "scripts/activation_checks.py": {
+      "before": "e2dcf7fde82d3edd9b6d6a89299f0fd9f198fb382cc0391cedb8eb915f829691",
+      "after": "45b76a7b8a7836d95ccc5d016f00c80de19b35cbcd36c57a5a4bc7236a032d6c"
+    },
+    "scripts/native_activation.py": {
+      "before": "0b350c56e57fd1a42a54ec61594bb46569761e7a921768a29be0b125d513b4a7",
+      "after": "2711f43053616b46f0d4ea6f0e79c9aaa84420e59fdda2e6a1b91ce14221a47b"
+    },
+    "scripts/native_scenarios/positive_mobility.py": {
+      "before": "e63122f6e56e63331f008fa6d8dd0b39e44a8e3931d65ea62beca1d93543f8f4",
+      "after": "de74f9894799cfd2308a2b6277dfa611de4ae412f884ef8e55fd2516ca924321"
+    },
+    "scripts/native-positive/fixture/PositiveMobilityAudit.java": {
+      "before": "7a09fae0d85149e5ae47a21fc26c20a3919c2262a17f5535416772a68c9dada3",
+      "after": "911ef340169bf7c80c2acba465c8d9f94a0c16f7a2f8f0cd7e0683a1848b0761"
+    },
+    "scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationClient.java": {
+      "before": "0b8f1b2403342a0913301e4f41d40bd6f548686f6f945cb7783bb160d92f8fbb",
+      "after": "e6696bcabd3a42855351112b44e73c74ed9da694ddc9fad5d5eb1be19ace33bb"
+    },
+    "scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationSignals.java": {
+      "before": "6b9683e83f019d91fa5619ca76ccef32a861af070aefde606683b37908bbfaff",
+      "after": "377278b5aee27166db8fcf818ecdfc53df9fb9fd57e4821b3756ccf06d63c866"
+    },
+    "scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationTest.java": {
+      "before": "0dbdd5f0ed27666047f2ab27c0e570b1ca6691e4f275cf43f549ecf0108a0fb0",
+      "after": "c164868d57ff46f589b3df425061b25a4dd006474fea6dfaebeaf80e015484d2"
+    }
+  },
+  "evidence_sha256": {
+    "LandingContactCheck.java": "bf66e9a22e5e3d2e3f1320ec056b3614fa782f36f3ec08a00228e5ccacce1e85",
+    "activation-checks.txt": "af987af358d88cc68b927c7d804d5eae02c171289eeced6273423b8c23047bb7",
+    "actual-upper-rejected-as-return.txt": "7952794227a1a86defe1865fbdebf9b5df109261347eb071d6735f0ac7e79e95",
+    "actual-upper-replay.txt": "e146142402e663d9ffd80f0f98ed4784108a98b4fe4fb67aaf65c6fcef4dd267",
+    "adapter-contact-check.py": "aa656f1281828d0afc01ba8fc7cd41d94002798ba5b8b4755fd844c5702d0695",
+    "adapter-contact-check.txt": "778cda83b1b960776e63eb0526d42164647ce74b813a13a9e7bf91a7e2ae0682",
+    "canonical-source-revision.diff": "acb0883e266faa256c5261722e8a2751e4bd8cabe9ca8f66931d54b45be1ecfc",
+    "carrier-ack-window-check.txt": "569343f4c65eade5645771e5b608d59162a0229da4bf548fd210fb22775a8096",
+    "carrier-clearance-wait-check.txt": "4c868da5c29091581f16442217acb9eda11a9c0c8566972e2db2fa17a8890eb1",
+    "focused-compile.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "foundation-receipt.json": "b0f13183d81e6ed07b27b647d4c4912219a32608d52759fcd1427e3fdd5ff10a",
+    "foundation.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b",
+    "host-observer.diff": "f51f56741f3d93b5928d850a95fa0e9e49529534e715a3b5fc4acbca716a9f6c",
+    "initial-mobility-check.txt": "c8e722f6ca7385e02088fbb6d6bf73b1a027ca2cedf335f35feefd26e7e409b2",
+    "java-version.txt": "bf61371a588e139353579c26bedbc9693004380fe8e053aa012cb6f7d2c43f20",
+    "landing-contact-check.txt": "1cff01936a45044329385d4ec49deac775bce1ed6211d6a96fa69893bb91fd26",
+    "late-shared-call-check.txt": "9dbcc2a48a8641c82e6e2d6c2cd3cb6347443167514b32a4a008b08df894a021",
+    "open-dock-recovery-check.txt": "46aa12b9cdfbb16d481163276c74fe08e3742605986ec026ad8b19c7e25e498d",
+    "paired-lift-call-regression.txt": "607fb6d06281e13b7c348399d67d4552588b6cdb19056cece6a8a27783a60ff7",
+    "paired-occupied-call-regression.txt": "492c520fec06e545f253225054963ba250475ab1ec03ec5c58ba9fadb1d36bb9",
+    "paired-player-dock-check.txt": "59e747bdf5644ee268781510987d4cbe02ac1f739c4dcc1490339baa57cacae6"
+  }
+}

@@ -1,0 +1,19 @@
+PASS NPC gets first real FIFO offer
+PASS actual late menu still lists exact served stops
+PASS actual selected call ACK contains exact destination and later FIFO order
+PASS compatible late demand prevents premature close
+PASS remaining seat offered to actual late player
+PASS unresolved player offer prevents close even after NPC boards
+PASS both actual logical riders share exact target without overbooking
+PASS normal dispatch moves only after both boarding receipts
+PASS mixed custody replay is not physical authorization
+PASS NPC gets first real FIFO offer
+PASS actual late menu still lists exact served stops
+PASS actual selected call ACK contains exact destination and later FIFO order
+PASS compatible late demand prevents premature close
+PASS remaining seat offered to actual late player
+PASS unresolved player offer prevents close even after NPC boards
+PASS both actual logical riders share exact target without overbooking
+PASS normal dispatch moves only after both boarding receipts
+PASS mixed custody replay is not physical authorization
+LATE_SHARED_CALL_CHECKS=18

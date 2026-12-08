@@ -21,7 +21,7 @@ import java.nio.file.*;
 import java.util.*;
 
 /** Test stimulus/observer only. Never opens a product runtime or drives Fleet directly.
- * Two player staging teleports BEFORE call interaction, none after it. */
+ * Only declared player staging BEFORE each call, none during a journey. */
 @Mod("sbtactivationtest")
 public final class ActivationTest {
     private ActivationSignals.Request request;
@@ -30,7 +30,7 @@ public final class ActivationTest {
     private BufferedWriter samples;
     private long started;
     private int posts,callStage,stable,callReadyPost,selectionPost,ackPost;
-    private boolean finished,commissionIssued;
+    private boolean finished,commissionIssued,restartObserved;
     public ActivationTest(IEventBus ignored){NeoForge.EVENT_BUS.register(this);}
     private static void require(boolean value,String reason){PositiveFixture.require(value,reason);}
     private String signal(String name)throws Exception{return ActivationSignals.read(name,request.token());}
@@ -60,7 +60,7 @@ public final class ActivationTest {
     private static boolean near(Entity v,double x,double y,double z){return Math.abs(v.getX()-x)<.07&&Math.abs(v.getY()-y)<.03&&Math.abs(v.getZ()-z)<.07;}
     private static boolean grounded(Entity v){return v!=null&&v.onGround()&&!v.isNoGravity()&&v.isAlive();}
     private static boolean corridor(Entity v){return grounded(v)&&Math.floor(v.getX())==43&&Math.floor(v.getZ())==15&&Math.abs(v.getY()-75)<=.05;}
-    private static boolean upperEgress(Entity v){return grounded(v)&&Math.abs(v.getY()-75)<.03&&v.getX()>=40&&v.getX()<47&&v.getZ()>=16&&v.getZ()<19;}
+    private static boolean egress(Entity v,int y){return grounded(v)&&Math.abs(v.getY()-y)<.03&&v.getX()>=40&&v.getX()<47&&v.getZ()>=16&&v.getZ()<19;}
     private void sample(String role,Entity v)throws Exception{
         if(v==null)return;samples.write(posts+"\t"+role+"\t"+v.getUUID()+"\t"+v.getX()+"\t"+v.getY()+"\t"+v.getZ()+"\t"+v.onGround()+"\t"+v.isNoGravity()+"\n");
     }
@@ -79,16 +79,36 @@ public final class ActivationTest {
         if(commissionIssued&&callStage==0&&n!=null&&grounded(n)&&Math.abs(n.getY()-65)<.03&&n.getX()>=41&&n.getX()<42.4&&n.getZ()>=14&&n.getZ()<16){
             p.teleportTo(43.5,65,13.5);callStage=1;publish("player-staged","TEST_ONLY_BEFORE_CALL");
         }
-        if(callStage==1&&near(p,43.5,65,13.5)&&grounded(p)){publish("call-ready","SOURCE_ANCHOR_GROUNDED");callStage=2;callReadyPost=posts;}
+        journey(p,n,65,75,"UPPER_EGRESS_GROUNDED");
+    }
+    private void journey(ServerPlayer p,Villager n,int sourceY,int destinationY,String clientArrival)throws Exception{
+        if(callStage==1&&near(p,43.5,sourceY,13.5)&&grounded(p)){publish("call-ready","SOURCE_ANCHOR_GROUNDED");callStage=2;callReadyPost=posts;}
         if(callStage==2&&selectionPost==0&&signal("menu-selection")==null)require(posts-callReadyPost<300,"automatic call did not reach menu selection; do not intervene");
         if(callStage==2&&signal("menu-selection")!=null){
             if(selectionPost==0)selectionPost=posts;
             if(signal("menu-ack")==null)require(posts-selectionPost<300,"no correlated durable call ACK; do not intervene");
             else {if(ackPost==0)ackPost=posts;require(posts-ackPost<1400,"acknowledged journey did not complete; do not intervene");}
         }
-        if(callStage==2&&ackPost>0&&upperEgress(p)&&corridor(n)&&"UPPER_EGRESS_GROUNDED".equals(signal("client-arrival"))){
+        if(callStage==2&&ackPost>0&&egress(p,destinationY)&&corridor(n)&&clientArrival.equals(signal("client-arrival"))){
             if(++stable>=120){publish("server-arrival",n.getUUID().toString());finish();}
         }else stable=0;
+    }
+    private void returnJourney(ServerPlayer p,Villager n)throws Exception{
+        if(!restartObserved){
+            // No block changes or player staging before actual persisted custody
+            // and grounded readback have been observed for 100 server Posts.
+            if(egress(p,75)&&corridor(n)&&signal("client-restart-arrival")!=null){
+                if(++stable>=100){publish("restart-arrival",n.getUUID()+";"+posts);restartObserved=true;stable=0;}
+            }else stable=0;
+            require(restartObserved||posts<600,"persisted arrival not observed after restart; do not intervene");return;
+        }
+        if(callStage==0){
+            require(egress(p,75)&&corridor(n),"persisted arrival changed before declared return stimulus");
+            // This staging is after measured readback, before the next actual call.
+            // It is not a native walking claim and cannot move an active rider.
+            p.teleportTo(43.5,75,13.5);callStage=1;publish("player-staged","TEST_ONLY_AFTER_REJOIN_BEFORE_CALL;"+posts);return;
+        }
+        journey(p,n,75,65,"LOWER_EGRESS_GROUNDED");
     }
     @SubscribeEvent public void tick(ServerTickEvent.Post event){
         if(finished||server==null||server!=event.getServer())return;
@@ -99,9 +119,7 @@ public final class ActivationTest {
             if(request.phase()==1){if(posts==200){require(!p.isNoGravity(),"unexpected seeded gravity");publish("seed-player",p.getUUID()+";"+ServerFoundationRuntime.ordinaryDayTime(server.overworld()));finish();}return;}
             require(posts<=6000&&p.getUUID().equals(fixture.player),"positive player identity or tick budget");var n=npc();sample("player",p);sample("npc",n);if(posts%20==0)samples.flush();
             if(request.phase()==2){positive(p,n);return;}
-            // No block changes or player staging on the restart. This is custody/grounded
-            // readback only, not a second claimed transit or reattachment proof.
-            if(upperEgress(p)&&corridor(n)&&"UPPER_EGRESS_GROUNDED".equals(signal("client-arrival"))){if(++stable>=100){publish("restart-arrival",n.getUUID().toString());finish();}}else stable=0;
+            returnJourney(p,n);
         }catch(Exception e){fail(e);}
     }
     private void finish()throws Exception{if(samples!=null)samples.flush();publish("terminal","READY_TO_STOP");finished=true;}

@@ -1,0 +1,98 @@
+--- a/scripts/native_scenarios/positive_mobility.py
++++ b/scripts/native_scenarios/positive_mobility.py
+@@ -372,7 +372,7 @@
+     except Exception as ex:result['journal_error']=str(ex)
+     try:
+         bodies={r['fields'][8] for r in appended if r['kind']=='person.update.v1' and r['fields'][0]==NPC and r['fields'][7]=='1' and r['fields'][9]=='ACTIVE'}
+-        api.require(len(bodies)==1,'No unique actual NPC active body');result['poses']=partial_poses(folder,player,next(iter(bodies)),api)
++        api.require(len(bodies)==1 and canonical_uuid(next(iter(bodies))),'No unique actual NPC active body');result['npc_body_journal']=next(iter(bodies));result['poses']=partial_poses(folder,player,result['npc_body_journal'],api)
+         if 'journal' in result:
+             try:result['cadence']=cadence(folder,result['journal'],api)
+             except Exception as ex:result['cadence_error']=str(ex)
+@@ -385,15 +385,16 @@
+     try:
+         stage=next(row for row in e.receipt['stages'] if row.get('name')=='client-2')
+         result=failed_phase_audit(e.evidence/'client-2',prior,previous,player,api,lambda text:api.verify_ordinary_loader(text,installed,api),stage['token'],PROFILE)
+-        if 'boundary' in result and 'poses' in result:
+-            path=e.evidence/'client-2/foundation-v1.journal';copy=e.run/'positive-failed-audit.journal';before=api.sha(path)
++        if 'boundary' in result:
++            path=e.evidence/'client-2/foundation-v1.journal';copy=e.run/'positive-failed-audit.journal';before=api.sha(path);created=False
+             try:
+-                api.require(not copy.exists(),'Diagnostic audit copy already exists');shutil.copy2(path,copy)
+-                body=result['poses']['final']['server_npc'][1]
++                api.require(not copy.exists(),'Diagnostic audit copy already exists');created=True;shutil.copy2(path,copy)
++                body=result.get('npc_body_journal','-')
+                 e.log_command('positive-failed-replay-audit',[api.exe(e.jdk,'java'),'-cp',str(e.run/'positive-seed-classes')+os.pathsep+str(installed),'com.simblocktower.testfixture.PositiveMobilityAudit',copy,player,body,result['boundary']['binding'],'--diagnostic'],e.run,120)
+                 result['owner_replay']='OBSERVED_RESTORED_CUSTODY_ONLY'
+             except Exception as ex:result['owner_replay_error']=str(ex)
+-            finally:copy.unlink(missing_ok=True)
++            finally:
++                if created:copy.unlink(missing_ok=True)
+             api.require(api.sha(path)==before,'Diagnostic replay changed captured journal')
+         e.receipt['positive_mobility']['failed_phase2_audit']=result;e.save()
+     except Exception as ex:
+--- a/scripts/native-positive/fixture/PositiveMobilityAudit.java
++++ b/scripts/native-positive/fixture/PositiveMobilityAudit.java
+@@ -19,7 +19,7 @@
+     private static void require(boolean ok,String why){if(!ok)throw new IllegalStateException(why);}
+     public static void main(String[] args)throws Exception{
+         require(args.length==4||args.length==5&&args[4].equals("--diagnostic"),"usage: audit disposable-copy player npc-body binding [--diagnostic]");
+-        var path=Path.of(args[0]);var player=UUID.fromString(args[1]);var body=UUID.fromString(args[2]);var f=args[3].split(";",-1);
++        var path=Path.of(args[0]);var player=UUID.fromString(args[1]);var body=args.length==5&&args[2].equals("-")?null:UUID.fromString(args[2]);var f=args[3].split(";",-1);
+         require(f.length>=4&&Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS),"existing isolated journal copy required");
+         var seal=new SaveIdentity.WorldBoundary(UUID.fromString(f[0]),UUID.fromString(f[1]),Long.parseLong(f[2]),f[3]);
+         try(var r=new SimulationRoot(new FileJournal(path),RandomGenerator.getDefault(),null,new SaveIdentity.WorldStartup(seal.save(),Optional.of(seal),false))){
+@@ -41,7 +41,7 @@
+     /** Read actual restored owner state, including deliberately unresolved custody.
+      * Never repair, cancel, reconcile or report native movement from replay. */
+     private static void diagnose(SimulationRoot r,UUID player,UUID body){
+-        var c=r.lifts.soleCar().orElse(null);var p=r.people.require(NPC);
++        var c=r.lifts.soleCar().orElse(null);var p=r.people.person(NPC).orElse(null);
+         var commission=new InitialMobilityCommissioning(r,PLAN);
+         long paid=PLAN.sections().stream().filter(commission::paidSection).count();
+         long rooms=PLAN.rooms().stream().filter(room->r.commissioning.view(room.section().id()).filter(v->v.phase()==RoomCommissioning.Phase.COMMISSIONED&&v.intent().equals(room.intent())).isPresent()).count();
+@@ -51,7 +51,12 @@
+         System.out.println("POSITIVE_DIAGNOSTIC_REPLAY paid="+paid+" rooms="+rooms+" services="+r.lifts.serviceCount()+" transfer="+r.builds.shaftTransferCells().size()+" quarantined="+quarantined+" fenced="+fenced+" active="+active+" reconciled="+r.lifts.reconciled(SERVICE));
+         System.out.println("POSITIVE_DIAGNOSTIC_CAR "+(c==null?"NONE":c));
+         System.out.println("POSITIVE_DIAGNOSTIC_PLAYER "+r.lifts.ticket(player).map(Object::toString).orElse("NONE"));
+-        System.out.println("POSITIVE_DIAGNOSTIC_NPC "+r.lifts.ticket(NPC).map(Object::toString).orElse("NONE")+" anchor="+p.anchor()+" body="+p.body().entity()+" body_match="+body.equals(p.body().entity())+" generation="+p.body().generation()+" state="+p.body().state()+" active_trip="+r.trips.trip(NPC).isPresent());
++        System.out.println("POSITIVE_DIAGNOSTIC_NPC "+r.lifts.ticket(NPC).map(Object::toString).orElse("NONE")+(p==null?" person=NONE":" anchor="+p.anchor()+" body="+p.body().entity()+" body_match="+(body==null?"UNAVAILABLE":body.equals(p.body().entity()))+" generation="+p.body().generation()+" state="+p.body().state())+" active_trip="+r.trips.trip(NPC).isPresent());
++        if(c!=null&&OpenDockRecovery.supported(c.phase())){
++            var receipt=r.lifts.action(c.id()).flatMap(a->OpenDockRecovery.reviewed(r,a));
++            var roles=r.lifts.manifest(c.id()).stream().map(t->t.person()+":"+OpenDockRecovery.role(c,t).map(Enum::name).orElse("UNQUALIFIED")).toList();
++            System.out.println("POSITIVE_DIAGNOSTIC_OPEN_DOCK phase="+c.phase()+" receipt="+receipt.map(g->"rev="+g.revision()+",cells="+g.cells().size()).orElse("UNQUALIFIED")+" roles="+roles+" physical=NOT_INFERRED");
++        }else System.out.println("POSITIVE_DIAGNOSTIC_OPEN_DOCK NOT_APPLICABLE");
+         System.out.println("POSITIVE_DIAGNOSTIC_REPLAY_COMPLETE native=NOT_INFERRED rejoin_authorized=false");
+     }
+ 
+--- a/scripts/activation_checks.py
++++ b/scripts/activation_checks.py
+@@ -1292,6 +1292,28 @@
+         # No envelope means no assertion of a successful journal or physical observation.
+         out=p.failed_phase_audit(self.p,{},self.p/'missing',player,a,lambda text:{});self.assertFalse(out['rejoin_authorized']);self.assertIn('envelope_error',out);self.assertNotIn('journal',out)
+ 
++    def test_positive_failed_owner_replay_independent_of_pose_evidence(self):
++        from native_scenarios import positive_mobility as p
++        from types import SimpleNamespace
++        from unittest.mock import patch,Mock
++        folder=self.p/'client-2';folder.mkdir();path=folder/'foundation-v1.journal';path.write_bytes(b'captured')
++        copy=self.p/'positive-failed-audit.journal';player,body=str(uuid.uuid4()),str(uuid.uuid4())
++        e=SimpleNamespace(evidence=self.p,run=self.p,jdk=self.p,receipt={'stages':[{'name':'client-2','token':'test'}],'positive_mobility':{}},save=Mock(),log_command=Mock())
++        for mode in ('known','unknown','existing','unqualified'):
++            with self.subTest(mode=mode):
++                e.log_command.reset_mock();result={'rejoin_authorized':False,'pose_error':'missing pose'}
++                if mode!='unqualified':result['boundary']={'binding':'exact-seal'}
++                if mode=='known':result['npc_body_journal']=body
++                if mode=='existing':copy.write_bytes(b'unrelated')
++                with patch.object(p,'failed_phase_audit',return_value=result),patch.object(a,'exe',return_value='java'):
++                    p.record_failed_phase(e,self.p/'candidate.jar',player,{},self.p/'previous',a)
++                report=e.receipt['positive_mobility']['failed_phase2_audit'];self.assertFalse(report['rejoin_authorized']);self.assertEqual(path.read_bytes(),b'captured')
++                if mode in ('known','unknown'):
++                    self.assertEqual(e.log_command.call_count,1);self.assertEqual(e.log_command.call_args.args[1][-4:],[player,body if mode=='known' else '-','exact-seal','--diagnostic']);self.assertEqual(report['owner_replay'],'OBSERVED_RESTORED_CUSTODY_ONLY');self.assertFalse(copy.exists())
++                else:
++                    e.log_command.assert_not_called();self.assertNotIn('owner_replay',report)
++                    if mode=='existing':self.assertEqual(copy.read_bytes(),b'unrelated');copy.unlink()
++
+     def test_positive_orchestration_never_rejoins_failed_motion_or_replay(self):
+         from native_scenarios import positive_mobility as p
+         from types import SimpleNamespace

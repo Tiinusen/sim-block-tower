@@ -1,0 +1,725 @@
+--- a/.vscode/tasks.json
++++ b/.vscode/tasks.json
+@@ -11,7 +11,7 @@
+         "--mode",
+         "manual",
+         "--expect-runner",
+-        "sbt-native-activation-client-v15"
++        "sbt-native-activation-client-v16"
+       ],
+       "windows": {
+         "command": "python"
+@@ -38,7 +38,7 @@
+         "--mode",
+         "test",
+         "--expect-runner",
+-        "sbt-native-activation-client-v15"
++        "sbt-native-activation-client-v16"
+       ],
+       "windows": {
+         "command": "python"
+@@ -65,7 +65,7 @@
+         "--mode",
+         "test",
+         "--expect-runner",
+-        "sbt-native-activation-client-v15",
++        "sbt-native-activation-client-v16",
+         "--scenario",
+         "mobility-playtest",
+         "--candidate",
+--- a/README.md
++++ b/README.md
+@@ -20,7 +20,7 @@
+ 
+ - **Ctrl+Shift+B** (Build main mod, `make build`) builds and inspects the exact ordinary production JAR, writes it into `dist/main/mod/`, and opens a product-only Minecraft client. Play freely; close normally. No observer, automatic world creation, forced exit/restart or routine evidence archive. The client uses persistent local `<checkout>.sbt-play/client` beside the checkout; existing options and saves are retained. The owner marker binds that directory to the exact checkout path. Moving the checkout does not automatically migrate its saves. Ordinary logs stay there; failed launches can export diagnostics, not worlds. There is no current qualified Playtest profile.
+ - **Ctrl+Shift+V** (Run selected test, `make test`) builds and inspects the same ordinary candidate, then executes exactly one scenario. The tracked selection in `scripts/selected-native-test.json` chooses the registered scenario; invalid/unknown IDs fail before cleanup. Forge owns the selection. Each scenario owns its own isolated sources and oracle, never added to production. Register new independent scenarios in `SCENARIO_REGISTRY` under `scripts/native_scenarios/`.
+-- **Current selection:** `positive-mobility` (runner v15). Run V once; do not create a world or interact with the client. The test automatically creates and seals a disposable Creative Superflat save, prepares explicitly synthetic paid construction with the actual Foundation owners in a copied journal, installs its exact blocks as test stimuli before ordinary runtime startup, then uses the actual administrator commissioning command, actual call-block interaction and actual destination menu. A successful test requires independent raw journal and physical observations of shared player/NPC capacity, 26 carrier microsteps including ten vertical steps, grounded exit and NPC onward walk; only then does the same save reopen for exact body and journal custody readback. A failure stops the sequence, captures evidence and never authorizes a later boot. Return the fresh `dist/test/SBT-ACTIVATION-LATEST.zip` even on failure, or the newly printed alternative path/export error. This is a technical Test, not a Playtest or proof of actual product construction/payment. The previously qualified empty-world gate remains explicitly selectable as `--scenario ordinary-mobility-gate`; B Play remains unchanged. Historical explicit diagnostic profiles below are not current production proof and may require their original exact candidate.
++- **Current selection:** `positive-mobility` (runner v16). Run V once; do not create a world or interact with the client. The test automatically creates and seals a disposable Creative Superflat save, prepares explicitly synthetic paid construction with the actual Foundation owners in a copied journal, installs its exact blocks as test stimuli before ordinary runtime startup, then uses the actual administrator commissioning command, actual call-block interaction and actual destination menu. A successful test requires independent raw journal and physical observations of shared player/NPC capacity, 26 upward carrier microsteps including ten vertical steps, actual server/client terminal contact and NPC onward walk; only then does the same save reopen for 100 grounded Posts of exact body and custody readback followed by a second actual call/menu and 18 downward steps to the lower floor with a distinct ticket/session and grounded exit. The declared test-only player staging before this second call occurs only after readback. No more than three launches. Partial results from either journey are audited separately. A failure stops the sequence, captures evidence and never authorizes a later boot. Return the fresh `dist/test/SBT-ACTIVATION-LATEST.zip` even on failure, or the newly printed alternative path/export error. This is a technical Test, not a Playtest or proof of actual product construction/payment. The previously qualified empty-world gate remains explicitly selectable as `--scenario ordinary-mobility-gate`; B Play remains unchanged. Historical explicit diagnostic profiles below are not current production proof and may require their original exact candidate.
+ - Optional **mobility-diagnostics** remains the explicit five-start plan: seed (no product runtime), capacity control, deliberate 120-Post hold, integrated transport, standalone scaffold. Terminal announces the full finite plan and progress; in-game messages identify the current boot. Closing before the required terminal stops the plan; no automatic retry. A properly collected gameplay FAIL may proceed to the next independent arm. Each arm uses byte-verified canonical production classes except the ordinary lane-only mod entry; never load the normal product and fixture runtime together. The original positive oracle remains unchanged. The negative underfill oracle independently checks ticket identities and the first durably verified physical step, without declaring the interrupted ride a pass. Two original managed-headless suites and the directory-publication probe run only in this broad profile.
+ - Optional focused **capacity-control** and **capacity-held** each run exactly one direct world and no unrelated Windows/headless checks. The boarding correction is not active production. Its exact four-file hash-bound recipe may only be explicitly selected for these two Test scopes via `--candidate boarding-opportunity --scenario capacity-held` (or `capacity-control`). The base source gate remains mandatory; both ordinary candidate JAR and diagnostic composition receive the same staged candidate bytes. A candidate held Test must pass the original full-ride and independent journal oracles and establish all 120 hold samples; collection-only success is insufficient. In the earlier bounded native handoff, Ctrl+V explicitly selected `capacity-held --candidate boarding-opportunity`; that historical selection is no longer active. `transport-integration` is an explicit historical scenario, not the current default. See [candidate evidence and recovery/verification frontier](.topics/work/tasks/transport-stability/001-2-2-1-full-candidate-verification.evidence.trace.md). The disposable fixture now disables Creative flight and syncs abilities before initial player placement; actual on-ground/collision and ticket oracles remain unchanged. The target compile and physical test are still unverified until the returned native evidence.
+ - Original **lifecycle-smoke** is the explicit two-start save/load profile, retaining the historical manually prepared seed scope through the shared observer. The selected diagnostics are not full two-player exchange, multi-worker takeover, or M1.2 acceptance.
+@@ -30,7 +30,7 @@
+ 
+ **Clean and visible execution:** Both default actions acquire the same host lock and remove all entries of `dist/` except explicitly owned unused legacy `dist/cache/`. Preserve previous Test evidence before another run. Cleanup refuses if a legacy manual save directory under `dist/main` contains files; move the old save out of disposable output before retrying. New Play saves remain outside `dist`. A second default action or `make clean` refuses to overlap. Cleanup retries transient filesystem failures five times with Windows extended paths. Persistent failure stops before new execution; never return stale output. Child console output is echoed live and recorded. Preparation/test stages have deadlines and heartbeats; after actual production-only window observation, manual play has no time limit. Closing normal Play retains the save and ordinary logs without exporting a ZIP. The runner announces its version and SHA-256, with matching expected version in VS Code.
+ 
+-**Standard Gradle environment:** The [build-method decision](.topics/specification/engineering/001-1-1-1-1-1-1-standard-gradle-home.decision.trace.md) restored the historical MDK mechanism after repeated incomplete-transform errors. Both default actions stage the stock Gradle 9.2.1 Wrapper and use the ordinary user Gradle home (`GRADLE_USER_HOME` if explicitly configured outside this repository, otherwise `~/.gradle`). The wrapper distribution is SHA-256 pinned; Gradle manages its standard shared dependencies, development artifacts, assets and toolchains. The runner does not delete or repair that home. Existing owned `dist/cache/` is preserved but unused; it is disposable when no action is running. Build output, Test evidence and disposable Test worlds remain under `dist/`; ordinary Play uses the explicitly owned adjacent local directory described above; `--no-build-cache` prevents reuse of cached project build results. Foojay 1.0.0 follows the recovered historical MDK settings; JDK 25 remains required for production/client, while Gradle may resolve or provision a helper JDK. No manual JDK install requested. The v9 product build took 13.346s, observer preparation 10.328s, both real client boots completed. v10 manual client passed on Windows; v11 broad native diagnostics collected the control and held capacity arms before operator interruption. v12 single-start and evidence export passed on Windows; the integrated probe stopped on a grounded-player precondition after two NPC journeys. The final v13 return-candidate compiled and passed the scoped native BOARD restart and complete settlement gate on Windows. v14 separated the active source revision chain from immutable migration identities. The current 136-member canonical production revision and v15 automation have not yet been compiled or executed in native Minecraft; local Foundation and runner evidence are separate.
++**Standard Gradle environment:** The [build-method decision](.topics/specification/engineering/001-1-1-1-1-1-1-standard-gradle-home.decision.trace.md) restored the historical MDK mechanism after repeated incomplete-transform errors. Both default actions stage the stock Gradle 9.2.1 Wrapper and use the ordinary user Gradle home (`GRADLE_USER_HOME` if explicitly configured outside this repository, otherwise `~/.gradle`). The wrapper distribution is SHA-256 pinned; Gradle manages its standard shared dependencies, development artifacts, assets and toolchains. The runner does not delete or repair that home. Existing owned `dist/cache/` is preserved but unused; it is disposable when no action is running. Build output, Test evidence and disposable Test worlds remain under `dist/`; ordinary Play uses the explicitly owned adjacent local directory described above; `--no-build-cache` prevents reuse of cached project build results. Foojay 1.0.0 follows the recovered historical MDK settings; JDK 25 remains required for production/client, while Gradle may resolve or provision a helper JDK. No manual JDK install requested. The v9 product build took 13.346s, observer preparation 10.328s, both real client boots completed. v10 manual client passed on Windows; v11 broad native diagnostics collected the control and held capacity arms before operator interruption. v12 single-start and evidence export passed on Windows; the integrated probe stopped on a grounded-player precondition after two NPC journeys. The final v13 return-candidate compiled and passed the scoped native BOARD restart and complete settlement gate on Windows. v14 separated the active source revision chain from immutable migration identities. The current 150-member canonical production revision and v16 bidirectional automation have not yet been compiled or executed in native Minecraft; local Foundation and runner evidence are separate.
+ 
+ A verified Test or failed-run ZIP remains under the action's activation directory until the next default action. Latest file is updated only after the new ZIP is verified; if export fails, use the per-run file or raw diagnostic directory explicitly printed. `dist` is visible in VS Code but remains ignored by Git and excluded from search.
+ 
+--- a/scripts/activation_checks.py
++++ b/scripts/activation_checks.py
+@@ -1204,7 +1204,7 @@
+         seq=rows[-1]['seq'];event('lift.layout.v1',[p.SERVICE],seq);event('lift.car.create.v1',[p.CAR,p.SERVICE,p.FROM],seq);event('build.shaft.transfer.v1',[str(uuid.uuid4()),p.SERVICE],seq)
+         seq+=1
+         for station in (p.FROM,middle,p.TO):event('lift.station.access.v2',[p.SERVICE,station],seq)
+-        def ticket(person,order,state):return [person,'1','0',p.SERVICE,p.FROM,p.TO,str(order),state,'' if state=='WAITING' else p.CAR]+(['PLAYER'] if person==player else [])
++        def ticket(person,order,state):return [person,str(order),'0',p.SERVICE,p.FROM,p.TO,str(order),state,'' if state=='WAITING' else p.CAR]+(['PLAYER'] if person==player else [])
+         for person,order in ((p.NPC,1),(player,2)):event('lift.ticket.queue.v1',ticket(person,order,'WAITING'));event('lift.ticket.state.v1',ticket(person,order,'OFFERED'));event('lift.ticket.state.v1',ticket(person,order,'RIDING'))
+         for y,z in [(65,z) for z in range(8,0,-1)]+[(y,0) for y in range(65,75)]+[(75,z) for z in range(8)]:
+             op=str(uuid.uuid4());event('cell.group.attempt.v1',[op,p.TOWER,p.CAR,'1',self.s1,'1',f'{y}:{z}:iron:iron:glass','ATTEMPTED','ATTEMPT_DURABLE','synthetic']);event('cell.group.phase.v1',[op,'VERIFIED','GROUP_PHYSICAL_READBACK_CONFIRMED'])
+@@ -1215,7 +1215,7 @@
+         import copy
+         player,body=str(uuid.uuid4()),str(uuid.uuid4());events=self.positive_events(player,body);result=p.positive_journal(events,player,body,a)
+         self.assertEqual(len(result['shared_carrier_steps']),26);self.assertEqual(result['shared_vertical_steps'],list(range(65,75)))
+-        for fault in ('missing_motion','no_player_board','wrong_route','quarantine','no_exit','no_walk','wrong_body','duplicate_service','wrong_offset'):
++        for fault in ('missing_motion','no_player_board','wrong_route','quarantine','no_exit','no_walk','wrong_body','duplicate_service','wrong_offset','wrong_ticket','wrong_exit_ticket','duplicate_board'):
+             with self.subTest(fault=fault):
+                 rows=copy.deepcopy(events)
+                 if fault=='missing_motion':rows.pop(next(i for i,r in enumerate(rows) if r['kind']=='cell.group.phase.v1'))
+@@ -1227,6 +1227,10 @@
+                 elif fault=='wrong_body':next(r for r in rows if r['kind']=='person.update.v1')['fields'][8]=str(uuid.uuid4())
+                 elif fault=='duplicate_service':rows.append(next(r for r in rows if r['kind']=='lift.service.v1'))
+                 elif fault=='wrong_offset':next(r for r in rows if r['kind']=='cell.group.attempt.v1')['fields'][6]='65:0:iron:iron:glass'
++                elif fault=='wrong_ticket':next(r for r in rows if r['kind']=='lift.ticket.state.v1' and r['fields'][0]==player)['fields'][1]='99'
++                elif fault=='wrong_exit_ticket':next(r for r in rows if r['kind']=='lift.player.exit.v1')['fields'][1]='99'
++                elif fault=='duplicate_board':
++                    i=next(i for i,r in enumerate(rows) if r['kind']=='lift.ticket.state.v1' and r['fields'][7]=='RIDING');rows.insert(i+1,copy.deepcopy(rows[i]))
+                 with self.assertRaises(RuntimeError):p.positive_journal(rows,player,body,a)
+         rows=copy.deepcopy(events);i=next(i for i,r in enumerate(rows) if r['kind']=='cell.group.attempt.v1');attempt=copy.deepcopy(rows[i]);rows[i+1:i+1]=[{'seq':attempt['seq'],'kind':'cell.group.phase.v1','fields':[attempt['fields'][0],'PREPARED','GROUP_LATE_WAIT_NO_WRITE']},attempt]
+         self.assertEqual(p.positive_journal(rows,player,body,a)['shared_vertical_steps'],list(range(65,75)))
+@@ -1283,9 +1287,6 @@
+     def test_positive_partial_audit_keeps_open_custody_and_not_authorized(self):
+         from native_scenarios import positive_mobility as p
+         player,body=str(uuid.uuid4()),str(uuid.uuid4());rows=self.positive_events(player,body)
+-        # Synthetic fixture uses trip=1 for player queue; align with actual owner grammar.
+-        for r in rows:
+-            if r['kind'].startswith('lift.ticket.') and r['fields'][0]==player:r['fields'][1]='2'
+         rows=[r for r in rows if r['kind']!='lift.player.exit.v1']
+         result=p.partial_journal(rows,player,a);self.assertEqual(result['strict_gate'],'NOT_AUTHORIZED');self.assertEqual(result['commissioning']['state'],'MATCHED');self.assertEqual(result['shared_motion_count'],26);self.assertEqual(result['open_ticket_receipts'][0]['state'],'RIDING');self.assertEqual(result['npc_onward'][0]['body'],body)
+         with self.assertRaises(RuntimeError):p.positive_journal(rows,player,body,a)
+@@ -1314,19 +1315,100 @@
+                     e.log_command.assert_not_called();self.assertNotIn('owner_replay',report)
+                     if mode=='existing':self.assertEqual(copy.read_bytes(),b'unrelated');copy.unlink()
+ 
++    def test_positive_return_call_ack_uses_distinct_route_and_order(self):
++        from native_scenarios import positive_mobility as p
++        player,nonce=str(uuid.uuid4()),str(uuid.uuid4());choose=f'SBT_LIFT_CALL_CHOOSE post=200 player={player} nonce={nonce} to={p.FROM}\n';ack=f'SBT_LIFT_CALL_ACK post=202 player={player} nonce={nonce} service={p.SERVICE} from={p.TO} to={p.FROM} order=3\n'
++        rows=p.call_records(choose+ack,player,a,3);self.assertEqual(rows['ACK'],p.parse_ack(p.ack_value(rows['ACK']),a,3))
++        for fault in (choose+ack.replace('order=3','order=2'),choose+ack.replace(p.TO,p.FROM),choose+ack.replace('post=202','post=199')):
++            with self.assertRaises(RuntimeError):p.call_records(fault,player,a,3)
++        with self.assertRaises(RuntimeError):p.call_records(choose+ack,player,a,2)
++        control=self.p/'return-control';control.mkdir();token=str(uuid.uuid4());log=self.p/'return-console';log.write_text(choose+ack);m=p.CallMonitor(log,control,token,player,a,3);m();self.assertIsNone(a.read_signal(control,'menu-ack',token));self.signal(control,'menu-selection',token,p.RETURN_SELECTION);m();self.assertEqual(a.read_signal(control,'menu-ack',token),p.ack_value(rows['ACK']))
++
++    def test_positive_landing_receipts_require_actual_same_contact_identity(self):
++        from native_scenarios import positive_mobility as p
++        player,session=str(uuid.uuid4()),str(uuid.uuid4())
++        def line(order,y,seq=71,post=300):return f'[Server thread/INFO] SBT_PLAYER_LANDING_ACK post={post} player={player} ticket={order} session={session} seq={seq} fx=41.5 fy={y} fz=16.5 sx=41.5 sy={y} sz=16.5 cx=41.52 cy={y} cz=16.5\n'
++        upper=line(2,75);lower=line(3,65);self.assertEqual(p.landing_receipts(upper,player,a,2)[0]['session'],session);self.assertEqual(p.landing_receipts(lower,player,a,3)[0]['ticket'],3)
++        self.assertEqual(len(p.landing_receipts(upper+line(2,75,72,303),player,a,2)),2)
++        for fault in ('',upper+upper,upper.replace('ticket=2','ticket=3'),upper.replace('cy=75','cy=75.02'),upper.replace('cx=41.52','cx=41.7'),upper.replace('sx=41.5','sx=NaN'),upper.replace('fz=16.5','fz=15.5'),upper.replace(player,str(uuid.uuid4())),upper+line(2,75,70,303),upper+line(2,75,72,303).replace(session,str(uuid.uuid4()))):
++            with self.assertRaises(RuntimeError):p.landing_receipts(fault,player,a,2)
++        with self.assertRaises(RuntimeError):p.landing_receipts(lower,player,a,2)
++
++    def return_events(self,player):
++        from native_scenarios import positive_mobility as p
++        rows=[]
++        def event(k,f):rows.append({'seq':len(rows)+8000,'kind':k,'fields':list(map(str,f))})
++        def ticket(state):return [player,3,0,p.SERVICE,p.TO,p.FROM,3,state,'' if state=='WAITING' else p.CAR,'PLAYER']
++        event('lift.ticket.queue.v1',ticket('WAITING'));event('lift.ticket.state.v1',ticket('OFFERED'));event('lift.ticket.state.v1',ticket('RIDING'))
++        for y,z in [(75,z) for z in range(8,4,-1)]+[(y,4) for y in range(75,65,-1)]+[(65,z) for z in range(4,8)]:
++            op=str(uuid.uuid4());event('cell.group.attempt.v1',[op,p.TOWER,p.CAR,'1',self.s1,'1',f'{y}:{z}:iron:iron:glass','ATTEMPTED','ATTEMPT_DURABLE','synthetic']);event('cell.group.phase.v1',[op,'VERIFIED','GROUP_PHYSICAL_READBACK_CONFIRMED'])
++        event('lift.player.exit.v1',[player,3,0,p.FROM]);return rows
++
++    def test_positive_return_journal_distinguishes_downward_motion_and_new_ticket(self):
++        from native_scenarios import positive_mobility as p
++        import copy
++        player,body=str(uuid.uuid4()),str(uuid.uuid4());events=self.return_events(player);result=p.return_journal(events,player,body,a);self.assertEqual(len(result['return_carrier_steps']),18);self.assertEqual(result['queue_order'],3)
++        for fault in ('missing_step','wrong_lane','wrong_ticket','missing_board','missing_exit','wrong_exit','repeated_service','npc_trip','extra_attempt','quarantine'):
++            with self.subTest(fault=fault):
++                rows=copy.deepcopy(events)
++                if fault=='missing_step':rows.pop(next(i for i,r in enumerate(rows) if r['kind']=='cell.group.phase.v1'))
++                elif fault=='wrong_lane':next(r for r in rows if r['kind']=='cell.group.attempt.v1')['fields'][6]='75:0:iron:iron:glass'
++                elif fault=='wrong_ticket':rows[1]['fields'][1]='2'
++                elif fault=='missing_board':rows.pop(2)
++                elif fault=='missing_exit':rows.pop()
++                elif fault=='wrong_exit':rows[-1]['fields'][3]=p.TO
++                elif fault=='repeated_service':rows.append({'seq':9999,'kind':'lift.service.v1','fields':[p.SERVICE]})
++                elif fault=='npc_trip':rows.append({'seq':9999,'kind':'trip.start.v1','fields':[p.NPC]})
++                elif fault=='extra_attempt':rows.append({'seq':9999,'kind':'cell.group.attempt.v1','fields':[str(uuid.uuid4()),p.TOWER,p.CAR,'1',self.s1,'1','65:7:iron:iron:glass','ATTEMPTED','ATTEMPT_DURABLE','synthetic']})
++                elif fault=='quarantine':next(r for r in rows if r['kind']=='cell.group.phase.v1')['fields'][1]='QUARANTINED'
++                with self.assertRaises(RuntimeError):p.return_journal(rows,player,body,a)
++
++    def test_positive_return_readback_must_precede_new_call_and_real_motion(self):
++        from native_scenarios import positive_mobility as p
++        folder=self.p/'client-3';control=folder/'control';control.mkdir(parents=True);player,body=str(uuid.uuid4()),str(uuid.uuid4());signal={'restart_post':100,'staging_post':101,'client_restart_tick':5}
++        def pose(t,role,id,x,y,z,ground,gravity):return '\t'.join(map(str,(t,role,id,x,y,z,ground,gravity)))+'\n'
++        def write(fault=None):
++            server=[];client=[]
++            for t in range(1,102):
++                if not(fault=='missing_readback' and t==55):server.append(pose(t,'player',player,41.5,75,16.5,'false' if fault=='air_readback' and t==55 else 'true','false'))
++                server.append(pose(t,'npc',body,43.5,75,15.5,'true','false'));client.append(pose(t,'player',player,41.5,75,16.5,'false' if fault=='client_readback' and t==5 else 'true','false'))
++            for t,y in enumerate(range(74,65,-1),102):
++                server.append(pose(t,'player',player,41.5,y,5.5 if fault!='wrong_lane' else 1.5,'false','true'));server.append(pose(t,'npc',body,43.5,75,15.5,'true','false'));client.append(pose(t,'player',player,41.5,y,5.5,'false','false' if fault=='no_client_arm' else 'true'))
++            for t in range(111,241):
++                server.append(pose(t,'player',player,41.5,65,16.5,'true','false'));server.append(pose(t,'npc',body,43.5,75 if fault!='npc_moved' else 65,15.5,'true','false'));client.append(pose(t,'player',player,41.5,65,16.5,'false' if fault=='client_air' else 'true','false'))
++            (control/'server-poses.tsv').write_text(''.join(server));(control/'client-poses.tsv').write_text(''.join(client))
++        write();self.assertEqual(p.return_physical(folder,player,body,signal,a)['downward_heights'],list(range(74,65,-1)))
++        for fault in ('missing_readback','air_readback','client_readback','wrong_lane','no_client_arm','npc_moved','client_air'):
++            write(fault)
++            with self.assertRaises(RuntimeError):p.return_physical(folder,player,body,signal,a)
++        write()
++        with self.assertRaises(RuntimeError):p.return_physical(folder,player,body,{**signal,'staging_post':99},a)
++
++    def test_positive_return_signals_bind_readback_before_staging(self):
++        from native_scenarios import positive_mobility as p
++        folder=self.p/'client-3';control=folder/'control';control.mkdir(parents=True);token,player,body,nonce=(str(uuid.uuid4()) for _ in range(4));(control/'request').write_text(token+'\n3\n'+p.WORLD+'\n')
++        fields={'test-profile':p.PROFILE,'client-ready':'READY','world-claimed':p.WORLD,'terminal':'READY_TO_STOP','client-arrival':'LOWER_EGRESS_GROUNDED','server-arrival':body,'restart-arrival':body+';100','client-restart-arrival':'5','player-staged':'TEST_ONLY_AFTER_REJOIN_BEFORE_CALL;101','call-ready':'SOURCE_ANCHOR_GROUNDED','call-request':'VANILLA_USE_ITEM_ON','menu-selection':p.RETURN_SELECTION,'menu-ack':f'202;{player};{nonce};{p.SERVICE};{p.TO};{p.FROM};3'}
++        for k,v in fields.items():self.signal(control,k,token,v)
++        self.assertEqual(p.signals(folder,3,token,a)['staging_post'],101)
++        for key,value in [('player-staged','TEST_ONLY_AFTER_REJOIN_BEFORE_CALL;99'),('restart-arrival',str(uuid.uuid4())+';100'),('menu-selection',p.MENU_SELECTION),('client-arrival','UPPER_EGRESS_GROUNDED'),('seed-installed','TEST_ONLY_EXACT_1159_CELLS')]:
++            self.signal(control,key,token,value)
++            with self.assertRaises(RuntimeError):p.signals(folder,3,token,a)
++            if key in fields:self.signal(control,key,token,fields[key])
++            else:(control/key).unlink()
++
+     def test_positive_orchestration_never_rejoins_failed_motion_or_replay(self):
+         from native_scenarios import positive_mobility as p
+         from types import SimpleNamespace
+         from unittest.mock import patch,Mock
+-        for fault in (None,'seed','boot','signals','motion','physical','ack','replay'):
++        for fault in (None,'seed','boot','signals','motion','physical','ack','landing','replay','return_motion','return_physical','return_landing','return_session','return_replay','return_early_landing'):
+             with self.subTest(fault=fault):
+                 root=self.p/(fault or 'complete');root.mkdir();client=root/'client';evidence=root/'evidence';evidence.mkdir();world=client/'saves'/p.WORLD;world.mkdir(parents=True);(world/'level.dat').write_bytes(b'world')
+                 jar=evidence/'candidate.jar';jar.write_bytes(b'jar');e=SimpleNamespace(client=client,evidence=evidence,receipt={'jar':{'sha256':a.sha(jar)},'stages':[]},save=Mock(),stage_selected_client=Mock(return_value=jar))
+-                player,body=str(uuid.uuid4()),str(uuid.uuid4());data=b'';ack={'player':player}
++                player,body=str(uuid.uuid4()),str(uuid.uuid4());data=b'';ack={'player':player,'post':20};up_session=str(uuid.uuid4());down_session=str(uuid.uuid4())
+                 def boot(index,expected_world,positive=False):
+                     nonlocal data
+                     self.assertTrue(positive);self.assertEqual(expected_world,None if index==1 else p.WORLD)
+-                    folder=evidence/f'client-{index}';folder.mkdir();(folder/'latest.log').write_text('synthetic');data+=bytes([index]);(folder/'foundation-v1.journal').write_bytes(data);e.receipt['stages'].append({'token':str(uuid.uuid4()),'call_monitor':{'ACK':ack}})
++                    folder=evidence/f'client-{index}';folder.mkdir();(folder/'latest.log').write_text('synthetic');(evidence/f'client-{index}-console.log').write_text('synthetic');data+=bytes([index]);(folder/'foundation-v1.journal').write_bytes(data);e.receipt['stages'].append({'token':str(uuid.uuid4()),'call_monitor':{'ACK':ack}})
+                     if index==2 and fault=='boot':raise RuntimeError('boot fault')
+                     return {'seal':index},p.WORLD
+                 e.boot_client=Mock(side_effect=boot)
+@@ -1339,10 +1421,13 @@
+                 def fake_signals(folder,index,*args):
+                     if index==2 and fault=='signals':raise RuntimeError('signals fault')
+                     return {'player':player,'day':1} if index==1 else {'body':body,'ack':ack}
+-                with patch.object(p,'signals',side_effect=fake_signals),patch.object(a,'verify_ordinary_loader',return_value={}),patch.object(a,'raw_boundaries',side_effect=lambda path,**kw:{'sha256':a.sha(path),'sequence':len(path.read_bytes()),'selected_events':[]}),patch.object(a,'verify_empty_world'),patch.object(p,'verify_boundary',side_effect=lambda folder,life,*args:life),patch.object(p,'install_seed',side_effect=seed),patch.object(p,'positive_journal',side_effect=lambda *args:verify('motion')),patch.object(p,'physical',side_effect=lambda *args:verify('physical')),patch.object(p,'replay_audit',side_effect=lambda *args:verify('replay')),patch.object(p,'correlate_ack',side_effect=lambda *args:verify('ack')),patch.object(p,'record_failed_phase') as diagnostic:
++                def landing(text,player,api,index):
++                    verify('landing' if index==2 else 'return_landing');return [{'session':up_session if index==2 or fault=='return_session' else down_session,'post':10 if index==3 and fault=='return_early_landing' else 30}]
++                with patch.object(p,'signals',side_effect=fake_signals),patch.object(a,'verify_ordinary_loader',return_value={}),patch.object(a,'raw_boundaries',side_effect=lambda path,**kw:{'sha256':a.sha(path),'sequence':len(path.read_bytes()),'selected_events':[]}),patch.object(a,'verify_empty_world'),patch.object(p,'verify_boundary',side_effect=lambda folder,life,*args:life),patch.object(p,'install_seed',side_effect=seed),patch.object(p,'positive_journal',side_effect=lambda *args:verify('motion')),patch.object(p,'physical',side_effect=lambda *args:verify('physical')),patch.object(p,'return_journal',side_effect=lambda *args:verify('return_motion')),patch.object(p,'return_physical',side_effect=lambda *args:verify('return_physical')),patch.object(p,'landing_receipts',side_effect=landing),patch.object(p,'replay_audit',side_effect=lambda *args:verify('replay' if args[3]==2 else 'return_replay')),patch.object(p,'correlate_ack',side_effect=lambda *args:verify('ack')),patch.object(p,'record_failed_phase') as diagnostic:
+                     if fault is None:self.assertEqual(p.run(e,a),p.PASS_STATE);self.assertEqual(e.boot_client.call_count,3)
+                     else:
+                         with self.assertRaises(RuntimeError):p.run(e,a)
+-                        self.assertEqual(e.boot_client.call_count,1 if fault=='seed' else 2);self.assertNotIn('native',e.receipt);self.assertEqual(diagnostic.call_count,0 if fault=='seed' else 1)
++                        self.assertEqual(e.boot_client.call_count,1 if fault=='seed' else 3 if fault.startswith('return_') else 2);self.assertNotIn('native',e.receipt);self.assertEqual(diagnostic.call_count,0 if fault=='seed' else 1)
++                        if fault.startswith('return_'):self.assertEqual(len(e.receipt['native_runs']),2)
+ 
+ if __name__=='__main__': unittest.main(verbosity=2)
+--- a/scripts/native-positive/fixture/PositiveMobilityAudit.java
++++ b/scripts/native-positive/fixture/PositiveMobilityAudit.java
+@@ -18,24 +18,24 @@
+     private static final InitialMobilityPlan PLAN=InitialMobilityPlan.parse(new TowerId(new UUID(2031,1)),SERVICE+" 40 0 Z_POS 65 70 75 2 1 400");
+     private static void require(boolean ok,String why){if(!ok)throw new IllegalStateException(why);}
+     public static void main(String[] args)throws Exception{
+-        require(args.length==4||args.length==5&&args[4].equals("--diagnostic"),"usage: audit disposable-copy player npc-body binding [--diagnostic]");
++        require(args.length==4||args.length==5&&Set.of("--diagnostic","--return-trip").contains(args[4]),"usage: audit disposable-copy player npc-body binding [--diagnostic|--return-trip]");
+         var path=Path.of(args[0]);var player=UUID.fromString(args[1]);var body=args.length==5&&args[2].equals("-")?null:UUID.fromString(args[2]);var f=args[3].split(";",-1);
+         require(f.length>=4&&Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS),"existing isolated journal copy required");
+         var seal=new SaveIdentity.WorldBoundary(UUID.fromString(f[0]),UUID.fromString(f[1]),Long.parseLong(f[2]),f[3]);
+         try(var r=new SimulationRoot(new FileJournal(path),RandomGenerator.getDefault(),null,new SaveIdentity.WorldStartup(seal.save(),Optional.of(seal),false))){
+             require(r.saveIdentity.matchedStartupBoundary().filter(seal::equals).isPresent(),"exact native seal replay");
+-            if(args.length==5){diagnose(r,player,body);return;}
+-            var s=PLAN.shaft();var upper=PLAN.rooms().getLast();var commissioning=new InitialMobilityCommissioning(r,PLAN);
++            if(args.length==5&&args[4].equals("--diagnostic")){diagnose(r,player,body);return;}
++            var s=PLAN.shaft();var upper=PLAN.rooms().getLast();var arrival=args.length==5?PLAN.rooms().getFirst():upper;var commissioning=new InitialMobilityCommissioning(r,PLAN);
+             require(commissioning.administrator(player)&&PLAN.sections().stream().allMatch(commissioning::paidSection)&&r.crewOrders.activeCount()==0&&r.worksites.activeCount()==0,"paid fixture ownership changed");
+             require(r.lifts.serviceCount()==1&&r.lifts.service(SERVICE).filter(s.service()::equals).isPresent()&&r.lifts.layout(SERVICE).filter(s.layout()::equals).isPresent(),"exact single Fleet service/layout");
+             var transferred=r.builds.shaftTransferCells();require(transferred.keySet().equals(InitialShaftGeometry.exclusive(s.service(),s.layout()))&&transferred.values().stream().allMatch(SERVICE::equals),"exact shaft transfer scope");
+-            var car=r.lifts.soleCar().orElseThrow();require(car.id().equals(s.car())&&car.station().equals(upper.station().id())&&car.target()==null&&car.phase()==Phase.IDLE,"car did not settle at destination");
++            var car=r.lifts.soleCar().orElseThrow();require(car.id().equals(s.car())&&car.station().equals(arrival.station().id())&&car.target()==null&&car.phase()==Phase.IDLE,"car did not settle at destination");
+             require(r.lifts.stationAccessProfiles().size()==1&&r.lifts.stationAccess(SERVICE).filter(p->p.roomBound()&&p.stops().size()==3).isPresent(),"three room-bound stops");
+             for(var room:PLAN.rooms())require(r.commissioning.view(room.section().id()).filter(v->v.intent().equals(room.intent())&&v.phase()==RoomCommissioning.Phase.COMMISSIONED).isPresent(),"exact transit room missing");
+             require(r.lifts.ticket(player).isEmpty()&&r.lifts.ticket(NPC).isEmpty()&&r.lifts.manifest(car.id()).isEmpty()&&r.trips.trip(NPC).isEmpty(),"unreleased ticket/trip custody");
+             var p=r.people.require(NPC);require(p.anchor().equals(upper.corridor().id())&&p.body().generation()==1&&p.body().state()==BodyState.ACTIVE&&body.equals(p.body().entity()),"exact NPC onward body/anchor");
+             for(var cell:PLAN.cells()){var state=r.world.cellState(cell).orElseThrow();require(state.owner().equals(s.service().tower())&&!state.quarantined()&&!r.world.hasPhysicalFence(cell)&&r.world.activeOperation(cell).isEmpty(),"unresolved physical effect "+cell);}
+-            System.out.println("POSITIVE_REPLAY_AUDIT_OK rooms=3 transfer="+transferred.size()+" car=IDLE npc=ACTIVE ticket=NONE native=NOT_INFERRED");
++            System.out.println("POSITIVE_REPLAY_AUDIT_OK rooms=3 transfer="+transferred.size()+" car=IDLE npc=ACTIVE ticket=NONE native=NOT_INFERRED destination="+arrival.station().id());
+         }
+     }
+     /** Read actual restored owner state, including deliberately unresolved custody.
+--- a/scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationClient.java
++++ b/scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationClient.java
+@@ -33,7 +33,7 @@
+ public final class ActivationClient {
+     private static ActivationSignals.Request request;
+     private static TitleScreen title;
+-    private static boolean initialized,exiting,seedRequested,selected,arrived;
++    private static boolean initialized,exiting,seedRequested,selected,arrived,restartObserved;
+     private static int delay=-1,ticks,attempts,lastCall=-100;
+     private static BufferedWriter samples;
+     @SubscribeEvent public static void screen(ScreenEvent.Init.Post e){title=e.getScreen() instanceof TitleScreen t?t:null;}
+@@ -57,29 +57,36 @@
+     }
+     private static void interact(Minecraft mc)throws Exception{
+         if(selected||!"SOURCE_ANCHOR_GROUNDED".equals(signal("call-ready")))return;
+-        var p=mc.player;var screen=mc.gui.screen();
++        var p=mc.player;var screen=mc.gui.screen();int y=request.phase()==2?65:75;
++        String targetLabel=request.phase()==2?"Floor 2  (Y 75)":"Floor 0  (Y 65)";
++        Set<String> expected=request.phase()==2?Set.of("Floor 1  (Y 70)","Floor 2  (Y 75)"):Set.of("Floor 0  (Y 65)","Floor 1  (Y 70)");
+         if(screen!=null&&screen.getClass().getName().equals("com.simblocktower.neoforge.LiftCallScreen")){
+             var labels=new TreeSet<String>();Button target=null;
+-            for(var widget:screen.children())if(widget instanceof Button b&&b.active&&b.visible&&b.getMessage().getString().startsWith("Floor ")){labels.add(b.getMessage().getString());if(b.getMessage().getString().equals("Floor 2  (Y 75)"))target=b;}
+-            PositiveFixture.require(labels.equals(Set.of("Floor 1  (Y 70)","Floor 2  (Y 75)"))&&target!=null,"unexpected ordinary destination menu "+labels);
++            for(var widget:screen.children())if(widget instanceof Button b&&b.active&&b.visible&&b.getMessage().getString().startsWith("Floor ")){labels.add(b.getMessage().getString());if(b.getMessage().getString().equals(targetLabel))target=b;}
++            PositiveFixture.require(labels.equals(expected)&&target!=null,"unexpected ordinary destination menu "+labels);
+             PositiveFixture.require(screen.mouseClicked(leftClick(target),false),"ordinary destination button not consumed");
+             PositiveFixture.require(mc.gui.screen()!=screen,"destination callback did not close the ordinary screen");
+-            selected=true;publish("menu-selection","Floor 1  (Y 70);Floor 2  (Y 75);SELECTED=2");return;
++            selected=true;publish("menu-selection",request.phase()==2?"Floor 1  (Y 70);Floor 2  (Y 75);SELECTED=2":"Floor 0  (Y 65);Floor 1  (Y 70);SELECTED=0");return;
+         }
+         // Stimulus may survive the slight displacement actually observed in the
+         // previous native run. Still click the exact physical button; the product
+         // independently checks the full reviewed standing footprint and authority.
+-        if(screen!=null||p.getX()<42.3||p.getX()>44.2||Math.abs(p.getY()-65)>.03||p.getZ()<13.1||p.getZ()>14.4||!p.onGround()||p.isNoGravity()||ticks-lastCall<20)return;
++        if(screen!=null||p.getX()<42.3||p.getX()>44.2||Math.abs(p.getY()-y)>.03||p.getZ()<13.1||p.getZ()>14.4||!p.onGround()||p.isNoGravity()||ticks-lastCall<20)return;
+         PositiveFixture.require(attempts<10&&mc.gameMode!=null,"call did not open ordinary menu");
+-        var pos=new BlockPos(43,66,12);mc.gameMode.useItemOn(p,InteractionHand.MAIN_HAND,new BlockHitResult(new Vec3(43.5,66.5,12.999),Direction.SOUTH,pos,false));
++        var pos=new BlockPos(43,y+1,12);mc.gameMode.useItemOn(p,InteractionHand.MAIN_HAND,new BlockHitResult(new Vec3(43.5,y+1.5,12.999),Direction.SOUTH,pos,false));
+         if(attempts++==0)publish("call-request","VANILLA_USE_ITEM_ON");lastCall=ticks;
+     }
++    private static boolean egress(net.minecraft.client.player.LocalPlayer p,int y){return p.onGround()&&!p.isNoGravity()&&Math.abs(p.getY()-y)<.03&&p.getX()>=40&&p.getX()<47&&p.getZ()>=16&&p.getZ()<19;}
+     private static void observe(Minecraft mc)throws Exception{
+         var p=mc.player;if(p==null)return;++ticks;PositiveFixture.require(ticks<=10000,"client pose budget");
+         if(samples==null)samples=Files.newBufferedWriter(ActivationSignals.CONTROL.resolve("client-poses.tsv"),StandardOpenOption.CREATE_NEW);
+         samples.write(ticks+"\tplayer\t"+p.getUUID()+"\t"+p.getX()+"\t"+p.getY()+"\t"+p.getZ()+"\t"+p.onGround()+"\t"+p.isNoGravity()+"\n");if(ticks%20==0)samples.flush();
+-        if(request.phase()==2)interact(mc);
+-        if(!arrived&&(request.phase()==3||selected&&signal("menu-ack")!=null)&&p.onGround()&&!p.isNoGravity()&&Math.abs(p.getY()-75)<.03&&p.getX()>=40&&p.getX()<47&&p.getZ()>=16&&p.getZ()<19){arrived=true;publish("client-arrival","UPPER_EGRESS_GROUNDED");}
++        if(request.phase()==3&&!restartObserved&&egress(p,75)){
++            restartObserved=true;publish("client-restart-arrival",Integer.toString(ticks));
++        }
++        interact(mc);
++        int targetY=request.phase()==2?75:65;
++        if(!arrived&&selected&&signal("menu-ack")!=null&&egress(p,targetY)){arrived=true;publish("client-arrival",request.phase()==2?"UPPER_EGRESS_GROUNDED":"LOWER_EGRESS_GROUNDED");}
+     }
+     private static void stop()throws Exception{exiting=true;if(samples!=null)samples.close();Minecraft.getInstance().stop();}
+     @SubscribeEvent public static void onTick(ClientTickEvent.Post e){
+--- a/scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationSignals.java
++++ b/scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationSignals.java
+@@ -9,7 +9,7 @@
+ /** Session-scoped filesystem protocol, used only inside the disposable client. */
+ final class ActivationSignals {
+     static final Path CONTROL = Path.of("sbt-activation-control");
+-    static final String GATE = "POSITIVE_MOBILITY_V2";
++    static final String GATE = "POSITIVE_MOBILITY_V3";
+     static final String GATE_WORLD = "sbt-positive-mobility";
+     static final String COMMAND_RESULT = "REGISTERED;CONSOLE_PLAYER_REQUIRED;UNAFFILIATED_PLAYER_REFUSED";
+     static final String INPUT_RESULT = "ACCESSOR_PRESENT;NO_CARRIER_GRAVITY";
+--- a/scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationTest.java
++++ b/scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationTest.java
+@@ -21,7 +21,7 @@
+ import java.util.*;
+ 
+ /** Test stimulus/observer only. Never opens a product runtime or drives Fleet directly.
+- * Two player staging teleports BEFORE call interaction, none after it. */
++ * Only declared player staging BEFORE each call, none during a journey. */
+ @Mod("sbtactivationtest")
+ public final class ActivationTest {
+     private ActivationSignals.Request request;
+@@ -30,7 +30,7 @@
+     private BufferedWriter samples;
+     private long started;
+     private int posts,callStage,stable,callReadyPost,selectionPost,ackPost;
+-    private boolean finished,commissionIssued;
++    private boolean finished,commissionIssued,restartObserved;
+     public ActivationTest(IEventBus ignored){NeoForge.EVENT_BUS.register(this);}
+     private static void require(boolean value,String reason){PositiveFixture.require(value,reason);}
+     private String signal(String name)throws Exception{return ActivationSignals.read(name,request.token());}
+@@ -60,7 +60,7 @@
+     private static boolean near(Entity v,double x,double y,double z){return Math.abs(v.getX()-x)<.07&&Math.abs(v.getY()-y)<.03&&Math.abs(v.getZ()-z)<.07;}
+     private static boolean grounded(Entity v){return v!=null&&v.onGround()&&!v.isNoGravity()&&v.isAlive();}
+     private static boolean corridor(Entity v){return grounded(v)&&Math.floor(v.getX())==43&&Math.floor(v.getZ())==15&&Math.abs(v.getY()-75)<=.05;}
+-    private static boolean upperEgress(Entity v){return grounded(v)&&Math.abs(v.getY()-75)<.03&&v.getX()>=40&&v.getX()<47&&v.getZ()>=16&&v.getZ()<19;}
++    private static boolean egress(Entity v,int y){return grounded(v)&&Math.abs(v.getY()-y)<.03&&v.getX()>=40&&v.getX()<47&&v.getZ()>=16&&v.getZ()<19;}
+     private void sample(String role,Entity v)throws Exception{
+         if(v==null)return;samples.write(posts+"\t"+role+"\t"+v.getUUID()+"\t"+v.getX()+"\t"+v.getY()+"\t"+v.getZ()+"\t"+v.onGround()+"\t"+v.isNoGravity()+"\n");
+     }
+@@ -79,16 +79,36 @@
+         if(commissionIssued&&callStage==0&&n!=null&&grounded(n)&&Math.abs(n.getY()-65)<.03&&n.getX()>=41&&n.getX()<42.4&&n.getZ()>=14&&n.getZ()<16){
+             p.teleportTo(43.5,65,13.5);callStage=1;publish("player-staged","TEST_ONLY_BEFORE_CALL");
+         }
+-        if(callStage==1&&near(p,43.5,65,13.5)&&grounded(p)){publish("call-ready","SOURCE_ANCHOR_GROUNDED");callStage=2;callReadyPost=posts;}
++        journey(p,n,65,75,"UPPER_EGRESS_GROUNDED");
++    }
++    private void journey(ServerPlayer p,Villager n,int sourceY,int destinationY,String clientArrival)throws Exception{
++        if(callStage==1&&near(p,43.5,sourceY,13.5)&&grounded(p)){publish("call-ready","SOURCE_ANCHOR_GROUNDED");callStage=2;callReadyPost=posts;}
+         if(callStage==2&&selectionPost==0&&signal("menu-selection")==null)require(posts-callReadyPost<300,"automatic call did not reach menu selection; do not intervene");
+         if(callStage==2&&signal("menu-selection")!=null){
+             if(selectionPost==0)selectionPost=posts;
+             if(signal("menu-ack")==null)require(posts-selectionPost<300,"no correlated durable call ACK; do not intervene");
+             else {if(ackPost==0)ackPost=posts;require(posts-ackPost<1400,"acknowledged journey did not complete; do not intervene");}
+         }
+-        if(callStage==2&&ackPost>0&&upperEgress(p)&&corridor(n)&&"UPPER_EGRESS_GROUNDED".equals(signal("client-arrival"))){
++        if(callStage==2&&ackPost>0&&egress(p,destinationY)&&corridor(n)&&clientArrival.equals(signal("client-arrival"))){
+             if(++stable>=120){publish("server-arrival",n.getUUID().toString());finish();}
+         }else stable=0;
++    }
++    private void returnJourney(ServerPlayer p,Villager n)throws Exception{
++        if(!restartObserved){
++            // No block changes or player staging before actual persisted custody
++            // and grounded readback have been observed for 100 server Posts.
++            if(egress(p,75)&&corridor(n)&&signal("client-restart-arrival")!=null){
++                if(++stable>=100){publish("restart-arrival",n.getUUID()+";"+posts);restartObserved=true;stable=0;}
++            }else stable=0;
++            require(restartObserved||posts<600,"persisted arrival not observed after restart; do not intervene");return;
++        }
++        if(callStage==0){
++            require(egress(p,75)&&corridor(n),"persisted arrival changed before declared return stimulus");
++            // This staging is after measured readback, before the next actual call.
++            // It is not a native walking claim and cannot move an active rider.
++            p.teleportTo(43.5,75,13.5);callStage=1;publish("player-staged","TEST_ONLY_AFTER_REJOIN_BEFORE_CALL;"+posts);return;
++        }
++        journey(p,n,75,65,"LOWER_EGRESS_GROUNDED");
+     }
+     @SubscribeEvent public void tick(ServerTickEvent.Post event){
+         if(finished||server==null||server!=event.getServer())return;
+@@ -99,9 +119,7 @@
+             if(request.phase()==1){if(posts==200){require(!p.isNoGravity(),"unexpected seeded gravity");publish("seed-player",p.getUUID()+";"+ServerFoundationRuntime.ordinaryDayTime(server.overworld()));finish();}return;}
+             require(posts<=6000&&p.getUUID().equals(fixture.player),"positive player identity or tick budget");var n=npc();sample("player",p);sample("npc",n);if(posts%20==0)samples.flush();
+             if(request.phase()==2){positive(p,n);return;}
+-            // No block changes or player staging on the restart. This is custody/grounded
+-            // readback only, not a second claimed transit or reattachment proof.
+-            if(upperEgress(p)&&corridor(n)&&"UPPER_EGRESS_GROUNDED".equals(signal("client-arrival"))){if(++stable>=100){publish("restart-arrival",n.getUUID().toString());finish();}}else stable=0;
++            returnJourney(p,n);
+         }catch(Exception e){fail(e);}
+     }
+     private void finish()throws Exception{if(samples!=null)samples.flush();publish("terminal","READY_TO_STOP");finished=true;}
+--- a/scripts/native_activation.py
++++ b/scripts/native_activation.py
+@@ -8,7 +8,7 @@
+ import active_source_identity as current_source
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+-RUNNER_FORMAT = 'sbt-native-activation-client-v15'
++RUNNER_FORMAT = 'sbt-native-activation-client-v16'
+ # Standard Gradle user home is reused, as in the verified historical MDK runs.
+ # Old project-owned cache is preserved but not used or repaired by this candidate.
+ CACHE_POLICY = 'standard-gradle-home'
+@@ -1035,7 +1035,7 @@
+             else: print('Historical manual seed: create ONE new Creative Superflat world. Any name. Then leave the game focused; it will close automatically.',flush=True)
+         else:
+             print('Automatic restart of the same verified save. No operator input needed.',flush=True)
+-        monitor=self.scenario.CallMonitor(path,control,token,self.receipt['positive_mobility']['synthetic_seed']['player'],sys.modules[__name__]) if positive and index==2 else None
++        monitor=self.scenario.CallMonitor(path,control,token,self.receipt['positive_mobility']['synthetic_seed']['player'],sys.modules[__name__],index) if positive and index>1 else None
+         try:
+             with path.open('wb') as out:
+                 proc=subprocess.Popen(host_command(command),cwd=self.client_project,env=self.env,
+--- a/scripts/native_scenarios/positive_mobility.py
++++ b/scripts/native_scenarios/positive_mobility.py
+@@ -8,8 +8,9 @@
+ SCENARIO_ID='positive-mobility'
+ PASS_STATE='NATIVE_POSITIVE_MOBILITY_PASS_FOUNDATION_NOT_RUN'
+ WORLD='sbt-positive-mobility'
+-PROFILE='POSITIVE_MOBILITY_V2'
++PROFILE='POSITIVE_MOBILITY_V3'
+ MENU_SELECTION='Floor 1  (Y 70);Floor 2  (Y 75);SELECTED=2'
++RETURN_SELECTION='Floor 0  (Y 65);Floor 1  (Y 70);SELECTED=0'
+ OBSERVER_ROOT='scripts/native-positive'
+ OPTIONS_FILE='TEST-CLIENT-OPTIONS.defaults.txt'
+ OBSERVER_FILES=('build.gradle','settings.gradle',OPTIONS_FILE,'fixture/PositiveMobilitySeed.java','fixture/PositiveMobilityAudit.java',
+@@ -63,9 +64,16 @@
+     return m
+ 
+ 
+-def call_records(text,player,api):
++def journey_spec(index):
++    if index==2:return {'from':FROM,'to':TO,'order':2,'y':75,'menu':MENU_SELECTION,'arrival':'UPPER_EGRESS_GROUNDED'}
++    if index==3:return {'from':TO,'to':FROM,'order':3,'y':65,'menu':RETURN_SELECTION,'arrival':'LOWER_EGRESS_GROUNDED'}
++    raise ValueError('No call journey for this phase')
++
++
++def call_records(text,player,api,index=2):
+     """Only complete lines from this single actual console. Duplicate/foreign or
+     wrong-target callbacks are failure evidence, never normalized into success."""
++    spec=journey_spec(index)
+     kinds={'CHOOSE':('post','player','nonce','to'),'ACK':('post','player','nonce','service','from','to','order')}
+     result={}
+     for line in text.splitlines(keepends=True):
+@@ -74,11 +82,11 @@
+         if not match:continue
+         kind,raw=match.groups();pairs=[part.split('=',1) for part in raw.split(' ')]
+         api.require(all(len(p)==2 for p in pairs) and tuple(p[0] for p in pairs)==kinds[kind] and kind not in result,'Malformed or duplicate call diagnostic '+kind)
+-        row=dict(pairs);api.require(row['player']==player and row['to']==TO and canonical_uuid(row['nonce']) and row['post'].isdigit() and 0<int(row['post'])<=6000,'Wrong actual call actor/destination/post')
++        row=dict(pairs);api.require(row['player']==player and row['to']==spec['to'] and canonical_uuid(row['nonce']) and row['post'].isdigit() and 0<int(row['post'])<=6000,'Wrong actual call actor/destination/post')
+         row['post']=int(row['post'])
+         if kind=='ACK':
+-            c=result.get('CHOOSE');api.require(c is not None and row['nonce']==c['nonce'] and row['post']>=c['post'] and row['service']==SERVICE and row['from']==FROM and row['order']=='2','Uncorrelated or wrong durable call ACK')
+-            row['order']=2
++            c=result.get('CHOOSE');api.require(c is not None and row['nonce']==c['nonce'] and row['post']>=c['post'] and row['service']==SERVICE and row['from']==spec['from'] and row['order']==str(spec['order']),'Uncorrelated or wrong durable call ACK')
++            row['order']=spec['order']
+         result[kind]=row
+     return result
+ 
+@@ -86,26 +94,27 @@
+ def ack_value(row):return ';'.join(str(row[k]) for k in ('post','player','nonce','service','from','to','order'))
+ 
+ 
+-def parse_ack(value,api):
+-    f=(value or '').split(';');api.require(len(f)==7 and f[0].isdigit() and 0<int(f[0])<=6000 and canonical_uuid(f[1]) and canonical_uuid(f[2]) and f[3:]==[SERVICE,FROM,TO,'2'],'Missing or malformed correlated call ACK')
+-    return dict(zip(('post','player','nonce','service','from','to','order'),[int(f[0]),*f[1:6],2]))
++def parse_ack(value,api,index=2):
++    spec=journey_spec(index)
++    f=(value or '').split(';');api.require(len(f)==7 and f[0].isdigit() and 0<int(f[0])<=6000 and canonical_uuid(f[1]) and canonical_uuid(f[2]) and f[3:]==[SERVICE,spec['from'],spec['to'],str(spec['order'])],'Missing or malformed correlated call ACK')
++    return dict(zip(('post','player','nonce','service','from','to','order'),[int(f[0]),*f[1:6],spec['order']]))
+ 
+ 
+ class CallMonitor:
+     """Host-side test observation only. No live journal read, payload or mutation.
+     The ACK comes from the actual successful command-lane ticket; after shutdown
+     it must independently match the captured durable queue event."""
+-    def __init__(self,path,control,token,player,api):
++    def __init__(self,path,control,token,player,api,index=2):
+         self.path,self.control,self.token,self.player,self.api=path,control,token,player,api
+-        self.started=None;self.report={}
++        self.started=None;self.report={};self.index=index;self.spec=journey_spec(index)
+     def __call__(self):
+         a=self.api;read=lambda n:a.read_signal(self.control,n,self.token)
+         a.require(a.safe_local_file(self.path,self.path.parent) and self.path.stat().st_size<=8_000_000,'Missing or overbudget live console')
+-        records=call_records(self.path.read_text(encoding='utf-8',errors='replace'),self.player,a);self.report=records
++        records=call_records(self.path.read_text(encoding='utf-8',errors='replace'),self.player,a,self.index);self.report=records
+         selected=read('menu-selection');published=read('menu-ack')
+         if selected is None:
+             a.require(published is None,'ACK marker before actual GUI selection');return
+-        a.require(selected==MENU_SELECTION,'Wrong ordinary menu selection marker')
++        a.require(selected==self.spec['menu'],'Wrong ordinary menu selection marker')
+         if self.started is None:self.started=time.monotonic()
+         ack=records.get('ACK')
+         if ack:
+@@ -131,15 +140,21 @@
+     api.require(read('seed-requested')==(WORLD if index==1 else None),'Wrong world creation phase')
+     if index==1:
+         api.require(read('input-contract')=='SDL_LEFT_1_CALLBACK_ONCE','Native Button input contract not proven');raw=read('seed-player');api.require(raw is not None,'Missing authenticated seed player');player,day=raw.split(';');api.require(canonical_uuid(player) and day.isdigit(),'Invalid seed player/clock');return {'player':player,'day':int(day)}
+-    api.require(read('client-arrival')=='UPPER_EGRESS_GROUNDED','Missing actual client arrival')
++    spec=journey_spec(index);api.require(read('client-arrival')==spec['arrival'],'Missing actual client arrival')
++    expected={'call-ready':'SOURCE_ANCHOR_GROUNDED','call-request':'VANILLA_USE_ITEM_ON','menu-selection':spec['menu']}
++    api.require(all(read(k)==v for k,v in expected.items()),'Missing actual call/menu signal')
++    body=read('server-arrival');api.require(body is not None and canonical_uuid(body),'Missing exact NPC body identity')
++    ack=parse_ack(read('menu-ack'),api,index);out={'body':body,'ack':ack}
+     if index==2:
+-        expected={'seed-installed':'TEST_ONLY_EXACT_1159_CELLS','admin-staged':'TEST_ONLY_BEFORE_COMMISSION','commission-issued':'ORDINARY_ADMIN_COMMAND_ACCEPTED','player-staged':'TEST_ONLY_BEFORE_CALL','call-ready':'SOURCE_ANCHOR_GROUNDED','call-request':'VANILLA_USE_ITEM_ON','menu-selection':MENU_SELECTION}
+-        api.require(all(read(k)==v for k,v in expected.items()),'Missing actual commissioning/call/menu signal')
+-        body=read('server-arrival');ack=parse_ack(read('menu-ack'),api)
++        expected={'seed-installed':'TEST_ONLY_EXACT_1159_CELLS','admin-staged':'TEST_ONLY_BEFORE_COMMISSION','commission-issued':'ORDINARY_ADMIN_COMMAND_ACCEPTED','player-staged':'TEST_ONLY_BEFORE_CALL'}
++        api.require(all(read(k)==v for k,v in expected.items()) and read('restart-arrival') is None and read('client-restart-arrival') is None,'Missing actual commissioning or wrong readback phase')
+     else:
+-        api.require(all(read(k) is None for k in ('seed-installed','admin-staged','commission-issued','player-staged','call-ready','call-request','menu-selection','menu-ack','input-contract')),'Restart repeated a fixture stimulus')
+-        body=read('restart-arrival')
+-    api.require(body is not None and canonical_uuid(body),'Missing exact NPC body identity');return {'body':body,**({'ack':ack} if index==2 else {})}
++        api.require(all(read(k) is None for k in ('seed-installed','admin-staged','commission-issued','input-contract')),'Restart repeated a construction stimulus')
++        restored=(read('restart-arrival') or '').split(';');staged=(read('player-staged') or '').split(';');client=read('client-restart-arrival')
++        api.require(len(restored)==2 and restored[0]==body and restored[1].isdigit() and 100<=int(restored[1])<=600,'Missing exact server restart readback')
++        api.require(len(staged)==2 and staged[0]=='TEST_ONLY_AFTER_REJOIN_BEFORE_CALL' and staged[1].isdigit() and int(staged[1])==int(restored[1])+1 and client is not None and client.isdigit() and 0<int(client)<=10000,'Return stimulus preceded readback or missing client readback')
++        out.update(restart_post=int(restored[1]),staging_post=int(staged[1]),client_restart_tick=int(client))
++    return out
+ 
+ 
+ def properties(path,api):
+@@ -221,6 +236,46 @@
+     return result
+ 
+ 
++def return_physical(folder,player,body,signal,api):
++    control=folder/'control';server=read_poses(control/'server-poses.tsv',('player','npc'),api);client=read_poses(control/'client-poses.tsv',('player',),api)['player']
++    api.require(server['player'][0][1]==client[0][1]==player and server['npc'][0][1]==body,'Return physical actor identity mismatch')
++    def egress(p,y):return p[5] and not p[6] and abs(p[3]-y)<.03 and 40<=p[2]<47 and 16<=p[4]<19
++    def corridor(p):return p[5] and not p[6] and math.floor(p[2])==43 and abs(p[3]-75)<=.05 and math.floor(p[4])==15
++    last=signal['restart_post'];staged=signal['staging_post'];tick=signal['client_restart_tick'];required=list(range(last-99,last+1))
++    p=[v for v in server['player'] if v[0] in required];n=[v for v in server['npc'] if v[0] in required]
++    api.require([v[0] for v in p]==[v[0] for v in n]==required and all(egress(v,75) for v in p) and all(corridor(v) for v in n),'Restart lacked 100 consecutive actual upper arrival samples')
++    api.require(staged==last+1 and any(v[0]==staged and egress(v,75) for v in server['player']) and any(v[0]==tick and egress(v,75) for v in client),'Return stimulus occurred before qualified readback')
++    after=[v for v in server['player'] if v[0]>staged];client_after=[v for v in client if v[0]>tick]
++    api.require(len(after)>=20 and all(egress(v,65) for v in after[-20:]) and len(server['npc'])>=20 and all(corridor(v) for v in server['npc'][-20:]) and any(egress(v,65) for v in client_after),'Missing actual final return egress or preserved NPC')
++    # Downward cabin lane has offset4 rather than offset0. Collect actual
++    # intermediate heights in temporal order with no fabricated client pose.
++    in_lane=lambda v:41<=v[2]<43 and 65.5<=v[3]<=74.5 and 5<=v[4]<7 and v[6]
++    heights=[]
++    for v in after:
++        if in_lane(v):
++            y=round(v[3]);
++            if not heights or heights[-1]!=y:heights.append(y)
++    api.require(heights==list(range(74,65,-1)) and any(in_lane(v) for v in client_after),'Missing actual downward carrier samples in lane4')
++    return {'restart_grounded_posts':100,'restart_post':last,'staging_post':staged,'client_restart_tick':tick,'body':body,'grounded_lower_exit':True,'npc_onward_preserved':True,'downward_heights':heights,'server_samples':len(server['player']),'client_samples':len(client)}
++
++
++def landing_receipts(text,player,api,index=2):
++    """Independent actual accepted terminal frame evidence. The log cannot
++    substitute for the exact journal EXIT or separately sampled physical pose."""
++    spec=journey_spec(index);rows=[];seen=set();keys=('post','player','ticket','session','seq','fx','fy','fz','sx','sy','sz','cx','cy','cz')
++    for line in text.splitlines():
++        match=re.search(r'SBT_PLAYER_LANDING_ACK (.*)$',line)
++        if not match:continue
++        fields=[v.split('=',1) for v in match.group(1).split(' ')];api.require(all(len(v)==2 for v in fields) and tuple(v[0] for v in fields)==keys,'Malformed terminal contact receipt')
++        row=dict(fields);api.require(row['player']==player and row['ticket']==str(spec['order']) and canonical_uuid(row['session']) and row['post'].isdigit() and 0<int(row['post'])<=10000 and row['seq'].isdigit() and int(row['seq'])>0,'Wrong terminal contact identity')
++        pose=tuple(float(row[k]) for k in keys[5:]);api.require(all(math.isfinite(v) for v in pose),'Nonfinite terminal contact')
++        frame,server,client=pose[:3],pose[3:6],pose[6:];api.require(all(abs(v[1]-spec['y'])<=.001 and 40<=v[0]<47 and 16<=v[2]<19 for v in (frame,server,client)) and math.dist(frame,server)<=.050001 and math.dist(frame,client)<=.050001,'Terminal contact outside exact destination or pose tolerance')
++        key=(row['session'],int(row['seq']));api.require(key not in seen and (not rows or row['session']==rows[-1]['session'] and int(row['seq'])>rows[-1]['seq'] and int(row['post'])>=rows[-1]['post']),'Duplicate, reordered or replaced terminal contact session')
++        seen.add(key);rows.append({'session':row['session'],'ticket':int(row['ticket']),'seq':int(row['seq']),'post':int(row['post']),'frame':frame,'server':server,'client':client})
++    api.require(rows,'No actual accepted terminal contact frame')
++    return rows
++
++
+ def commissioned(by,api):
+     services=by['lift.service.v1'];api.require(len(services)==1 and services[0]['fields'][:6]==[SERVICE,TOWER,'STANDARD','2','1','400'] and services[0]['fields'][6].split(';')[0]==FROM+',65' and services[0]['fields'][6].split(';')[-1]==TO+',75','Positive service identity/capacity')
+     api.require(len(by['lift.layout.v1'])==1 and by['lift.layout.v1'][0]['fields'][0]==SERVICE and len(by['lift.car.create.v1'])==1 and by['lift.car.create.v1'][0]['fields'][:3]==[CAR,SERVICE,FROM],'Positive layout/car identity')
+@@ -233,13 +288,16 @@
+     by=collections.defaultdict(list)
+     for row in events:by[row['kind']].append(row)
+     commission=commissioned(by,api);access=by['lift.station.access.v2']
+-    queue=by['lift.ticket.queue.v1'];api.require(len(queue)==2 and [r['fields'][0] for r in queue]==[NPC,player] and all(r['fields'][3:6]==[SERVICE,FROM,TO] and r['fields'][7:9]==['WAITING',''] for r in queue) and len(queue[0]['fields'])==9 and queue[1]['fields'][9:]==['PLAYER'] and int(queue[0]['fields'][6])<int(queue[1]['fields'][6]) and queue[0]['seq']>access[0]['seq'],'Mixed queue order or scope')
++    queue=by['lift.ticket.queue.v1'];ticket_fields={NPC:[NPC,'1','0',SERVICE,FROM,TO,'1'],player:[player,'2','0',SERVICE,FROM,TO,'2']}
++    def suffix(person):return ['PLAYER'] if person==player else []
++    api.require(len(queue)==2 and all(r['fields']==ticket_fields[person]+['WAITING','']+suffix(person) for r,person in zip(queue,(NPC,player))) and access[0]['seq']<queue[0]['seq']<queue[1]['seq'],'Mixed queue order or scope')
++    queued={r['fields'][0]:r['seq'] for r in queue}
+     api.require(not any(by[k] for k in ('lift.player.cancel.v1','lift.ticket.cancel.v1','lift.ticket.withdraw.v1','lift.leg.cancel.v1','trip.cancel.v1')),'Unexpected cancellation')
+     riding={};groups={};phases={};steps=[];motion=[];exits={};offered=set()
+     for row in events:
+         f=row['fields'];kind=row['kind']
+         if kind=='lift.ticket.state.v1':
+-            api.require(f[0] in (NPC,player) and f[3:6]==[SERVICE,FROM,TO] and f[8]==CAR and f[7] in ('OFFERED','RIDING'),'Unexpected ticket state identity');riding[f[0]]=f[7]
++            api.require(f[0] in ticket_fields and f==ticket_fields[f[0]]+[f[7],CAR]+suffix(f[0]) and row['seq']>queued[f[0]] and f[0] not in exits and (f[7]=='OFFERED' and f[0] not in offered or f[7]=='RIDING' and riding.get(f[0])=='OFFERED'),'Unexpected ticket state identity or transition');riding[f[0]]=f[7]
+             if f[7]=='OFFERED':offered.add(f[0])
+             else:api.require(f[0] in offered,'Riding without offered seat')
+         elif kind=='cell.group.attempt.v1':
+@@ -250,12 +308,29 @@
+                 api.require(riding=={NPC:'RIDING',player:'RIDING'},'Carrier step without both riders');y,offset=map(int,g[6].split(':')[:2]);motion.append((y,offset))
+                 if offset==0 and 65<=y<75:steps.append(y)
+         elif kind in ('lift.player.exit.v1','lift.ticket.exit.v1'):
+-            expected=player if kind=='lift.player.exit.v1' else NPC;api.require(f[0]==expected and f[3]==TO and riding.get(expected)=='RIDING' and expected not in exits,'Unexpected terminal rider receipt');exits[expected]=row['seq'];riding.pop(expected)
++            expected=player if kind=='lift.player.exit.v1' else NPC;api.require(f==ticket_fields[expected][:3]+[TO] and riding.get(expected)=='RIDING' and expected not in exits,'Unexpected terminal rider receipt');exits[expected]=row['seq'];riding.pop(expected)
+     expected_motion=[(65,z) for z in range(8,0,-1)]+[(y,0) for y in range(65,75)]+[(75,z) for z in range(8)]
+     api.require(offered=={NPC,player} and steps==list(range(65,75)) and motion==expected_motion and set(exits)=={NPC,player},'Missing shared-capacity transit or exact 26 verified carrier steps')
+     onward=[r for r in by['person.update.v1'] if r['fields'][0]==NPC and r['fields'][3]==CORRIDOR and r['fields'][7:10]==['1',body,'ACTIVE'] and r['seq']>exits[NPC]]
+     api.require(onward and any(r['fields'][:3]==[NPC,'1','1'] and r['seq']>=onward[0]['seq'] for r in by['trip.step.v1']),'Missing actual onward WALK completion')
+     return {'shared_carrier_steps':motion,'shared_vertical_steps':steps,'queue_orders':[int(r['fields'][6]) for r in queue],'terminal_sequences':exits,'onward_sequence':onward[0]['seq'],'commissioned_rooms':3,'capacity':2,'shaft_transfer_sections':commission['shaft_transfer_sections']}
++
++
++def return_journal(events,player,body,api):
++    by=collections.defaultdict(list)
++    for r in events:by[r['kind']].append(r)
++    api.require(not any(r['kind'].startswith(('lift.service.','lift.layout.','lift.car.create','lift.station.access','build.shaft.transfer','commission.phase','trip.start','trip.step','trip.cancel')) for r in events),'Return repeated commissioning or NPC trip')
++    api.require(not any(by[k] for k in ('lift.player.cancel.v1','lift.ticket.cancel.v1','lift.ticket.withdraw.v1','lift.leg.cancel.v1','lift.ticket.exit.v1')),'Unexpected return cancellation or NPC exit')
++    q=by['lift.ticket.queue.v1'];api.require(len(q)==1 and q[0]['fields']==[player,'3','0',SERVICE,TO,FROM,'3','WAITING','','PLAYER'],'Wrong or repeated return queue receipt')
++    states=by['lift.ticket.state.v1'];api.require(len(states)==2 and all(r['fields']==[player,'3','0',SERVICE,TO,FROM,'3',state,CAR,'PLAYER'] for r,state in zip(states,('OFFERED','RIDING'))),'Wrong return boarding state or ticket identity')
++    exits=by['lift.player.exit.v1'];api.require(len(exits)==1 and exits[0]['fields']==[player,'3','0',FROM] and q[0]['seq']<states[0]['seq']<states[1]['seq']<exits[0]['seq'],'Missing exact independent return EXIT')
++    # All actual return movement groups must be carried by this sole new ticket.
++    diag=partial_journal(events,player,api);expected=[(75,z) for z in range(8,4,-1)]+[(y,4) for y in range(75,65,-1)]+[(65,z) for z in range(4,8)]
++    motion=diag['verified_motion'];api.require([tuple(map(int,m['position'].split(':')[:2])) for m in motion]==expected and all(m['riders']==[player] and states[1]['seq']<m['sequence']<exits[0]['seq'] for m in motion),'Missing exact 18 downward carrier steps with sole original return rider')
++    api.require(not diag['open_ticket_receipts'] and all(phase=='VERIFIED' for phase in diag['group_phase_counts']),'Unresolved return group or custody')
++    for r in by['person.update.v1']:
++        f=r['fields'];api.require(f[0]==NPC and f[3]==CORRIDOR and f[7:10]==['1',body,'ACTIVE'],'Return changed original NPC body or anchor')
++    return {'return_carrier_steps':expected,'queue_order':3,'terminal_sequence':exits[0]['seq'],'npc_body_preserved':body,'physical_group_counts':diag['group_phase_counts']}
+ 
+ 
+ def partial_journal(events,player,api):
+@@ -353,12 +428,12 @@
+     return results
+ 
+ 
+-def failed_phase_audit(folder,prior,previous,player,api,loader_check,token=None,profile=None):
++def failed_phase_audit(folder,prior,previous,player,api,loader_check,token=None,profile=None,index=2,prior_body=None):
+     result={'disposition':'FAILED_PHASE_DIAGNOSTICS_ONLY','rejoin_authorized':False}
+     try:
+         if token is not None:
+             control=folder/'control';read=lambda name:api.read_signal(control,name,token)
+-            api.require((control/'request').read_text(encoding='utf-8').splitlines()==[token,'2',WORLD],'Failed-phase request mismatch')
++            api.require((control/'request').read_text(encoding='utf-8').splitlines()==[token,str(index),WORLD],'Failed-phase request mismatch')
+             api.require(read('test-profile')==profile and read('client-ready')=='READY' and read('world-claimed')==WORLD,'Failed-phase observer identity mismatch')
+             result['observer']={'token':token,'profile':profile,'terminal':read('terminal'),'failure':read('client-failure'),'stop_request':read('stop-request')}
+         api.require(not list(folder.glob('*.txt')),'Native crash report')
+@@ -372,6 +447,8 @@
+     except Exception as ex:result['journal_error']=str(ex)
+     try:
+         bodies={r['fields'][8] for r in appended if r['kind']=='person.update.v1' and r['fields'][0]==NPC and r['fields'][7]=='1' and r['fields'][9]=='ACTIVE'}
++        if index==3 and prior_body is not None:
++            api.require(not bodies or bodies=={prior_body},'Return changed NPC identity');bodies={prior_body}
+         api.require(len(bodies)==1 and canonical_uuid(next(iter(bodies))),'No unique actual NPC active body');result['npc_body_journal']=next(iter(bodies));result['poses']=partial_poses(folder,player,result['npc_body_journal'],api)
+         if 'journal' in result:
+             try:result['cadence']=cadence(folder,result['journal'],api)
+@@ -380,43 +457,43 @@
+     return result
+ 
+ 
+-def record_failed_phase(e,installed,player,prior,previous,api):
++def record_failed_phase(e,installed,player,prior,previous,api,index=2,prior_body=None):
+     # Never allow diagnostic collection to replace the primary failure or grant rejoin.
+     try:
+-        stage=next(row for row in e.receipt['stages'] if row.get('name')=='client-2')
+-        result=failed_phase_audit(e.evidence/'client-2',prior,previous,player,api,lambda text:api.verify_ordinary_loader(text,installed,api),stage['token'],PROFILE)
++        stage=next(row for row in e.receipt['stages'] if row.get('name')==f'client-{index}')
++        result=failed_phase_audit(e.evidence/f'client-{index}',prior,previous,player,api,lambda text:api.verify_ordinary_loader(text,installed,api),stage['token'],PROFILE,index,prior_body)
+         if 'boundary' in result:
+-            path=e.evidence/'client-2/foundation-v1.journal';copy=e.run/'positive-failed-audit.journal';before=api.sha(path);created=False
++            path=e.evidence/f'client-{index}/foundation-v1.journal';copy=e.run/('positive-failed-audit.journal' if index==2 else 'positive-failed-return-audit.journal');before=api.sha(path);created=False
+             try:
+                 api.require(not copy.exists(),'Diagnostic audit copy already exists');created=True;shutil.copy2(path,copy)
+                 body=result.get('npc_body_journal','-')
+-                e.log_command('positive-failed-replay-audit',[api.exe(e.jdk,'java'),'-cp',str(e.run/'positive-seed-classes')+os.pathsep+str(installed),'com.simblocktower.testfixture.PositiveMobilityAudit',copy,player,body,result['boundary']['binding'],'--diagnostic'],e.run,120)
++                e.log_command('positive-failed-replay-audit' if index==2 else 'positive-failed-return-replay-audit',[api.exe(e.jdk,'java'),'-cp',str(e.run/'positive-seed-classes')+os.pathsep+str(installed),'com.simblocktower.testfixture.PositiveMobilityAudit',copy,player,body,result['boundary']['binding'],'--diagnostic'],e.run,120)
+                 result['owner_replay']='OBSERVED_RESTORED_CUSTODY_ONLY'
+             except Exception as ex:result['owner_replay_error']=str(ex)
+             finally:
+                 if created:copy.unlink(missing_ok=True)
+             api.require(api.sha(path)==before,'Diagnostic replay changed captured journal')
+-        e.receipt['positive_mobility']['failed_phase2_audit']=result;e.save()
++        e.receipt['positive_mobility'][f'failed_phase{index}_audit']=result;e.save()
+     except Exception as ex:
+-        e.receipt['positive_mobility']['failed_phase2_audit']={'disposition':'UNQUALIFIED','reason':str(ex),'rejoin_authorized':False};e.save()
++        e.receipt['positive_mobility'][f'failed_phase{index}_audit']={'disposition':'UNQUALIFIED','reason':str(ex),'rejoin_authorized':False};e.save()
+ 
+ 
+ def replay_audit(e,installed,path,index,player,body,boundary,api):
+     # Never open the actual stopped native save with this host-only tool.
+     copy=e.run/('positive-audit-'+str(index)+'.journal');api.require(not copy.exists(),'Audit copy already exists');shutil.copy2(path,copy)
+     before=api.sha(path)
+-    try:e.log_command('positive-replay-audit-'+str(index),[api.exe(e.jdk,'java'),'-cp',str(e.run/'positive-seed-classes')+os.pathsep+str(installed),'com.simblocktower.testfixture.PositiveMobilityAudit',copy,player,body,boundary['binding']],e.run,120)
++    try:e.log_command('positive-replay-audit-'+str(index),[api.exe(e.jdk,'java'),'-cp',str(e.run/'positive-seed-classes')+os.pathsep+str(installed),'com.simblocktower.testfixture.PositiveMobilityAudit',copy,player,body,boundary['binding'],*(['--return-trip'] if index==3 else [])],e.run,120)
+     finally:copy.unlink(missing_ok=True)
+     api.require(api.sha(path)==before,'Replay audit changed captured journal')
+     return 'PASS_SCOPED_EXACT_OWNER_REPLAY'
+ 
+ 
+ def initial_receipt():
+-    return {'scope':'TEST_ONLY_SYNTHETIC_CONSTRUCTION; ordinary native commissioning, UI, mixed mobility, grounded exit and rejoin separately required','human_acceptance':'NOT_RUN_NOT_A_PLAYTEST','product_construction':'NOT_RUN_SYNTHETIC_FIXTURE_ONLY'}
++    return {'scope':'TEST_ONLY_SYNTHETIC_CONSTRUCTION; ordinary commissioning, UI, mixed upward mobility, terminal contact, same-save readback and independent downward return separately required','human_acceptance':'NOT_RUN_NOT_A_PLAYTEST','product_construction':'NOT_RUN_SYNTHETIC_FIXTURE_ONLY'}
+ 
+ def run(e,api):
+     e.receipt['positive_mobility']=initial_receipt();e.receipt['native_runs']=[];e.save()
+-    installed=e.stage_selected_client();prior=None;seed=None;player=None;body=None;previous=None
++    installed=e.stage_selected_client();prior=None;seed=None;player=None;body=None;previous=None;up_session=None
+     for index in (1,2,3):
+         api.require(api.sha(installed)==e.receipt['jar']['sha256'],'Product JAR changed')
+         if index>1:api.require(api.one_world(e.client)==WORLD,'Wrong sole isolated world')
+@@ -436,19 +513,21 @@
+                 seed=install_seed(e,installed,folder,bound,api);e.receipt['positive_mobility']['synthetic_seed']=seed;e.save();prior=seed;previous=e.evidence/'positive-fixture/seed.journal';continue
+             appended=[r for r in j['selected_events'] if r['seq']>prior['seal']]
+             if index==2:
+-                body=sig['body']
+-                row['journal_disposition']=positive_journal(appended,player,body,api);row['physical']=physical(folder,index,player,body,api)
+-                row['call_ack_sequence']=correlate_ack(sig['ack'],appended,player,api)
+-                try:row['cadence']=cadence(folder,partial_journal(appended,player,api),api)
+-                except Exception as ex:row['cadence_error']=str(ex)
+-                api.require(sig['ack']==e.receipt['stages'][-1].get('call_monitor',{}).get('ACK'),'Captured ACK differs from host observation')
++                body=sig['body'];row['journal_disposition']=positive_journal(appended,player,body,api);row['physical']=physical(folder,index,player,body,api)
+             else:
+                 api.require(sig['body']==body,'Restart changed exact body UUID')
+-                api.require(not any(r['kind'].startswith(('lift.ticket.','lift.player.','lift.service.','lift.layout.','lift.car.create','lift.station.access','build.shaft.transfer','commission.phase','cell.group.attempt')) for r in appended),'Restart repeated product commissioning, ticket or physical effect')
+-                row['physical']=physical(folder,index,player,body,api)
++                row['journal_disposition']=return_journal(appended,player,body,api);row['physical']=return_physical(folder,player,body,sig,api)
++            row['call_ack_sequence']=correlate_ack(sig['ack'],appended,player,api)
++            api.require(sig['ack']==e.receipt['stages'][-1].get('call_monitor',{}).get('ACK'),'Captured ACK differs from host observation')
++            row['landing_receipts']=landing_receipts((e.evidence/f'client-{index}-console.log').read_text(encoding='utf-8',errors='replace'),player,api,index)
++            api.require(all(v['post']>sig['ack']['post'] for v in row['landing_receipts']),'Terminal contact precedes actual call ACK')
++            if index==2:up_session=row['landing_receipts'][-1]['session']
++            else:api.require(row['landing_receipts'][-1]['session']!=up_session,'Return reused earlier carrier session')
++            try:row['cadence']=cadence(folder,partial_journal(appended,player,api),api)
++            except Exception as ex:row['cadence_error']=str(ex)
+             row['owner_replay']=replay_audit(e,installed,path,index,player,body,bound,api)
+             e.receipt['native_runs'].append(row);e.save();prior=bound;previous=path
+         except Exception:
+-            if index==2:record_failed_phase(e,installed,player,prior,previous,api)
++            if index>1:record_failed_phase(e,installed,player,prior,previous,api,index,body)
+             raise
+-    e.receipt['native']='PASS_SCOPED_POSITIVE_MOBILITY_WITH_SYNTHETIC_CONSTRUCTION';e.receipt['client']='PASS_SCOPED_ORDINARY_CALL_MENU_AND_GROUNDED_EXIT';e.save();return PASS_STATE
++    e.receipt['native']='PASS_SCOPED_BIDIRECTIONAL_POSITIVE_MOBILITY_WITH_SYNTHETIC_CONSTRUCTION';e.receipt['client']='PASS_SCOPED_TWO_ORDINARY_CALLS_AND_GROUNDED_EXITS';e.save();return PASS_STATE

@@ -1,0 +1,134 @@
+PASS distinct eight-cell full routes Z_POS y=65
+PASS both rear seats and terminal landings registered Z_POS y=65
+PASS full footprint must remain in one column Z_POS y=65
+PASS distinct eight-cell full routes Z_POS y=70
+PASS both rear seats and terminal landings registered Z_POS y=70
+PASS full footprint must remain in one column Z_POS y=70
+PASS distinct eight-cell full routes Z_POS y=75
+PASS both rear seats and terminal landings registered Z_POS y=75
+PASS full footprint must remain in one column Z_POS y=75
+PASS missing distinct landing denies paired mode Z_POS
+PASS missing through tile denies paired mode Z_POS
+PASS single queue tile denies paired mode Z_POS
+PASS original FIFO rear seats distinct even with reversed input Z_POS
+PASS observed retained seat in second column cannot be reassigned Z_POS
+PASS unobserved retained rider cannot be assigned a new seat Z_POS
+PASS partially entering offered body retains its observed column Z_POS
+PASS wrong-origin observed offer still rejected Z_POS
+PASS ALIGHT cannot assign or recover new offers Z_POS
+PASS same-column occupation denied Z_POS
+PASS foreign observed identity denied Z_POS
+PASS obstructed second column denies pair instead of sharing occupied lane Z_POS
+PASS duplicate original ticket denied Z_POS
+PASS wrong offer origin denied Z_POS
+PASS distinct eight-cell full routes Z_NEG y=65
+PASS both rear seats and terminal landings registered Z_NEG y=65
+PASS full footprint must remain in one column Z_NEG y=65
+PASS distinct eight-cell full routes Z_NEG y=70
+PASS both rear seats and terminal landings registered Z_NEG y=70
+PASS full footprint must remain in one column Z_NEG y=70
+PASS distinct eight-cell full routes Z_NEG y=75
+PASS both rear seats and terminal landings registered Z_NEG y=75
+PASS full footprint must remain in one column Z_NEG y=75
+PASS missing distinct landing denies paired mode Z_NEG
+PASS missing through tile denies paired mode Z_NEG
+PASS single queue tile denies paired mode Z_NEG
+PASS original FIFO rear seats distinct even with reversed input Z_NEG
+PASS observed retained seat in second column cannot be reassigned Z_NEG
+PASS unobserved retained rider cannot be assigned a new seat Z_NEG
+PASS partially entering offered body retains its observed column Z_NEG
+PASS wrong-origin observed offer still rejected Z_NEG
+PASS ALIGHT cannot assign or recover new offers Z_NEG
+PASS same-column occupation denied Z_NEG
+PASS foreign observed identity denied Z_NEG
+PASS obstructed second column denies pair instead of sharing occupied lane Z_NEG
+PASS duplicate original ticket denied Z_NEG
+PASS wrong offer origin denied Z_NEG
+PASS distinct eight-cell full routes X_POS y=65
+PASS both rear seats and terminal landings registered X_POS y=65
+PASS full footprint must remain in one column X_POS y=65
+PASS distinct eight-cell full routes X_POS y=70
+PASS both rear seats and terminal landings registered X_POS y=70
+PASS full footprint must remain in one column X_POS y=70
+PASS distinct eight-cell full routes X_POS y=75
+PASS both rear seats and terminal landings registered X_POS y=75
+PASS full footprint must remain in one column X_POS y=75
+PASS missing distinct landing denies paired mode X_POS
+PASS missing through tile denies paired mode X_POS
+PASS single queue tile denies paired mode X_POS
+PASS original FIFO rear seats distinct even with reversed input X_POS
+PASS observed retained seat in second column cannot be reassigned X_POS
+PASS unobserved retained rider cannot be assigned a new seat X_POS
+PASS partially entering offered body retains its observed column X_POS
+PASS wrong-origin observed offer still rejected X_POS
+PASS ALIGHT cannot assign or recover new offers X_POS
+PASS same-column occupation denied X_POS
+PASS foreign observed identity denied X_POS
+PASS obstructed second column denies pair instead of sharing occupied lane X_POS
+PASS duplicate original ticket denied X_POS
+PASS wrong offer origin denied X_POS
+PASS distinct eight-cell full routes X_NEG y=65
+PASS both rear seats and terminal landings registered X_NEG y=65
+PASS full footprint must remain in one column X_NEG y=65
+PASS distinct eight-cell full routes X_NEG y=70
+PASS both rear seats and terminal landings registered X_NEG y=70
+PASS full footprint must remain in one column X_NEG y=70
+PASS distinct eight-cell full routes X_NEG y=75
+PASS both rear seats and terminal landings registered X_NEG y=75
+PASS full footprint must remain in one column X_NEG y=75
+PASS missing distinct landing denies paired mode X_NEG
+PASS missing through tile denies paired mode X_NEG
+PASS single queue tile denies paired mode X_NEG
+PASS original FIFO rear seats distinct even with reversed input X_NEG
+PASS observed retained seat in second column cannot be reassigned X_NEG
+PASS unobserved retained rider cannot be assigned a new seat X_NEG
+PASS partially entering offered body retains its observed column X_NEG
+PASS wrong-origin observed offer still rejected X_NEG
+PASS ALIGHT cannot assign or recover new offers X_NEG
+PASS same-column occupation denied X_NEG
+PASS foreign observed identity denied X_NEG
+PASS obstructed second column denies pair instead of sharing occupied lane X_NEG
+PASS duplicate original ticket denied X_NEG
+PASS wrong offer origin denied X_NEG
+PASS unsupported capacity keeps original one-player policy 1
+PASS unsupported capacity keeps original one-player policy 3
+PASS unsupported capacity keeps original one-player policy 4
+PASS unsupported capacity keeps original one-player policy 21
+PASS legacy unbound geometry never enables pair
+PASS wrong service profile denied
+PASS stop identity/order mismatch denied
+PASS actual old exterior exit footprint is not falsely assigned a paired column
+PASS actual complete paid-owner profile qualifies exact paired geometry
+PASS second player still requires independent fresh admission proof
+PASS two distinct real identities and FIFO tickets, no created NPC or trip
+PASS third member can browse but cannot overrun bounded admission, duplicate denied
+PASS two FIFO offers occupy actual rated capacity, no duplicate ticket
+PASS first boarding cannot close around unresolved second offer
+PASS second independent board proof required
+PASS both exact tickets in same logical manifest under synthetic physical proof
+PASS actual logical dispatch selects ordered destination 8475266b-d1ac-38d4-ba20-478aa0090fc0
+PASS only separately proven first exit accepted
+PASS first exit cannot retire second original custody
+PASS freed demand slot accepts waiting caller without displacing retained rider
+PASS original second passenger still custodial at destination before close
+PASS independent remaining rider and queued demand replay unarmed
+PASS replay cannot infer second exit
+PASS separate post-rejoin synthetic proof terminates only second ticket
+PASS actual complete paid-owner profile qualifies exact paired geometry
+PASS second player still requires independent fresh admission proof
+PASS two distinct real identities and FIFO tickets, no created NPC or trip
+PASS third member can browse but cannot overrun bounded admission, duplicate denied
+PASS two FIFO offers occupy actual rated capacity, no duplicate ticket
+PASS first boarding cannot close around unresolved second offer
+PASS second independent board proof required
+PASS both exact tickets in same logical manifest under synthetic physical proof
+PASS actual logical dispatch selects ordered destination 435d557e-510f-351e-afba-11f132a59292
+PASS only separately proven first exit accepted
+PASS first exit cannot retire second original custody
+PASS freed demand slot accepts waiting caller without displacing retained rider
+PASS actual logical dispatch selects ordered destination 8475266b-d1ac-38d4-ba20-478aa0090fc0
+PASS original second passenger still custodial at destination before close
+PASS independent remaining rider and queued demand replay unarmed
+PASS replay cannot infer second exit
+PASS separate post-rejoin synthetic proof terminates only second ticket
+PAIRED_PLAYER_DOCK_CHECKS=133; NATIVE_TWO_CLIENTS_NOT_RUN

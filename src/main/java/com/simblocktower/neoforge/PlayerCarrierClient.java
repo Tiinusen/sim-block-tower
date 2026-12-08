@@ -73,9 +73,17 @@ public final class PlayerCarrierClient {
         if(p.level().noCollision(p,new AABB(b.minX,b.minY-.01,b.minZ,b.maxX,b.maxY-.01,b.maxZ)))return;
         p.move(MoverType.SELF,new Vec3(0,-.01,0));p.setDeltaMovement(0,0,0);
     }
+    private static boolean landingContact(LocalPlayer p,double y){
+        var b=p.getBoundingBox();return p.onGround()&&!p.isNoGravity()&&Math.abs(b.minY-y)<=.001&&p.level().noCollision(p,b)
+            &&!p.level().noCollision(p,new AABB(b.minX,b.minY-.01,b.minZ,b.maxX,b.maxY-.01,b.maxZ));
+    }
     private static void observe(LocalPlayer p,CarrierAckWindow.Frame f){
+        // A matched positional frame normally bypasses moveAndObserve. The
+        // terminal frame must still resolve real contact at that actual pose.
+        if(f.landing()&&CarrierAckWindow.clientMatches(f,actual(p)))settleLocal(p,f.pose().y());
         var seen=actual(p);observations.observed(seen);
-        ClientPacketDistributor.sendToServer(new PlayerCarrierNetwork.Observed(new NativePlayerCarrier.Ack(f.session(),f.ticket(),f.sequence(),seen.armed(),seen.x(),seen.y(),seen.z())));
+        boolean contact=f.landing()&&landingContact(p,f.pose().y());
+        ClientPacketDistributor.sendToServer(new PlayerCarrierNetwork.Observed(new NativePlayerCarrier.Ack(f.session(),f.ticket(),f.sequence(),seen.armed(),seen.x(),seen.y(),seen.z(),contact)));
     }
     static void release(UUID id,long order){if(session!=null&&session.equals(id)&&ticket==order)reset(false);}
     @SubscribeEvent public void input(MovementInputUpdateEvent event){

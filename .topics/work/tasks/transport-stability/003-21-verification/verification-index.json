@@ -1,0 +1,66 @@
+{
+  "schema": "sbt-scoped-verification-v1",
+  "prior_workspace_archive_sha256": "fbed149ea729dbef001256310979d691306a0cf1a7c776cff15feb490abbb236",
+  "prior_member_count": 2998,
+  "production_map_sha256": "3ac777d1efea22886c8197f6d1394db4ae385d6add5b899599811e4e2b845602",
+  "prior_production_map_sha256": "fa4578ed24826bd46a02c9a6546bf822ddd010c6f7900ae37e3e615ea2a1c6ac",
+  "production_count": 150,
+  "prior_production_unchanged": 145,
+  "unchanged_historical_tests": 56,
+  "source_revision": "scripts/source-revisions/open-dock-recovery.json",
+  "source_revision_sha256": "4e7dd06d9fc167e74b8045f86fbbf05061dd7f3e6a96362828778ce1e671ab74",
+  "foundation_suites": 54,
+  "negative_architecture_control": true,
+  "activation_tests": 75,
+  "focused": {
+    "open-dock-recovery-check": 58,
+    "paired-player-dock-check": 133,
+    "paired-lift-call-regression": 43,
+    "paired-occupied-call-regression": 34,
+    "initial-mobility-check": 36,
+    "late-shared-call-check": 18,
+    "carrier-ack-window-check": 30,
+    "carrier-clearance-wait-check": 33
+  },
+  "native": "NOT_RUN",
+  "actual_prior_journal_sha256": "d53d57bd153dfc3f1d411d604f13ae2d0a917dcfc491a4008fad08bfc4f96130",
+  "host_revisions": {
+    "scripts/native_scenarios/positive_mobility.py": {
+      "before": "d1ad32636e99a1aedfa17cdfa4021452f375b88682432ea6e61978215f3333ed",
+      "after": "e63122f6e56e63331f008fa6d8dd0b39e44a8e3931d65ea62beca1d93543f8f4"
+    },
+    "scripts/native-positive/fixture/PositiveMobilityAudit.java": {
+      "before": "b56280360c03d30dae94c5d10c0003c94b4ca855b10383f97d0fa1aeee8b49e6",
+      "after": "7a09fae0d85149e5ae47a21fc26c20a3919c2262a17f5535416772a68c9dada3"
+    },
+    "scripts/activation_checks.py": {
+      "before": "8d3b1f233be9f3e3ab0c139682a7301d0784d78d5433fc4e9deb1883670d7791",
+      "after": "e2dcf7fde82d3edd9b6d6a89299f0fd9f198fb382cc0391cedb8eb915f829691"
+    }
+  },
+  "evidence_sha256": {
+    "OpenDockRecoveryCheck.java": "f1037b4895c4b7388935be7046fda3382fcac76641ee82ca4f60553b4673bc6d",
+    "PairedLiftCallRegressionCheck.java": "786cca17eda1ee18898846cda1e7a239634fd386a29d0f04cbadafad98fdeee0",
+    "PairedOccupiedCallRegressionCheck.java": "387c30446f75d3157b58840835e1c8d3bcf6ae53f07a1410cffed5bbffb910c8",
+    "PairedPlayerDockCheck.java": "66c4bcc8dbbed0e442c55debe3dcf24759aa98c1f231bffd75703a5ce48b4202",
+    "activation-checks.txt": "a13ba1cf6052a183ad00ecdd1e95c3c67eb20a496835dde786d38b0e1e4e7c8d",
+    "actual-owner-diagnostic-no-poses.txt": "5d6a0a60ef57dc886f61eebb6c6325d9af30b6abaa34932bc08583c156b7dd7f",
+    "canonical-source-revision.diff": "939433d9e2d1c713f08c844ef5e189efe5a7270489f66c4e7475415a8bee088b",
+    "carrier-ack-window-check.txt": "569343f4c65eade5645771e5b608d59162a0229da4bf548fd210fb22775a8096",
+    "carrier-clearance-wait-check.txt": "4c868da5c29091581f16442217acb9eda11a9c0c8566972e2db2fa17a8890eb1",
+    "diagnostic-compile.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "diagnostic-host.diff": "837e3a5976cf734734b4dddeccb6333653a11532441b454605accb7d145cda6e",
+    "focused-compile.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "foundation-receipt.json": "9391b60987f340dba683e4df2430cc1464930be8be410093fd4543af2c4067af",
+    "foundation.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b",
+    "initial-focused-fixture-failure.txt": "15f25869b633d49084ed2b7632a6fb7bf4637bb224acb33fcdf7d4c2bb6090a7",
+    "initial-mobility-check.txt": "c8e722f6ca7385e02088fbb6d6bf73b1a027ca2cedf335f35feefd26e7e409b2",
+    "java-version.txt": "bf61371a588e139353579c26bedbc9693004380fe8e053aa012cb6f7d2c43f20",
+    "late-shared-call-check.txt": "9dbcc2a48a8641c82e6e2d6c2cd3cb6347443167514b32a4a008b08df894a021",
+    "open-dock-recovery-check.txt": "46aa12b9cdfbb16d481163276c74fe08e3742605986ec026ad8b19c7e25e498d",
+    "paired-lift-call-regression.txt": "607fb6d06281e13b7c348399d67d4552588b6cdb19056cece6a8a27783a60ff7",
+    "paired-occupied-call-regression.txt": "492c520fec06e545f253225054963ba250475ab1ec03ec5c58ba9fadb1d36bb9",
+    "paired-player-dock-check.txt": "59e747bdf5644ee268781510987d4cbe02ac1f739c4dcc1490339baa57cacae6",
+    "preliminary-foundation.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b"
+  }
+}

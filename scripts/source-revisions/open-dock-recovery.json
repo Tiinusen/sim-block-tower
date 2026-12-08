@@ -1,0 +1,22 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "fa4578ed24826bd46a02c9a6546bf822ddd010c6f7900ae37e3e615ea2a1c6ac",
+  "changes": {
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": {
+      "before_sha256": "e9fdd58ac7a99d43098ccb76559642c421ef0ad6fb96d5cd0cb513814605ded2",
+      "after_sha256": "bada1be8b45c71858b8a46ded683f4a2380611618ebf40c206a26af835302dbd"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+      "before_sha256": "b964838b4390ac65e7ccf3410c087e0282e60d2cd6efc48193bbf757d80c10d9",
+      "after_sha256": "bc7246408354e82d22c4a3df9443edb6fb0b56d411c57149236dd6af8a16c06b"
+    },
+    "src/main/java/com/simblocktower/foundation/LiftCallSelection.java": {
+      "before_sha256": "ee5dd283a1265cebb752962be31a1b53e75cc328d8074adf4e044911cceb9c77",
+      "after_sha256": "92597aa6d1891047b6c0b5d7b82aa8153822f875b22fa60c31017132041e9fd3"
+    }
+  },
+  "additions": {
+    "src/main/java/com/simblocktower/foundation/OpenDockRecovery.java": "c7a7b939f66142e1f74aef48ce57d12640ac8c657c2ffb0643cbde04a9716dff",
+    "src/main/java/com/simblocktower/foundation/lift/PairedPlayerDock.java": "fb974e27b7c8e653ba4b872b17e3c1d46528384c890dee11c897e0cb4036da3d"
+  }
+}

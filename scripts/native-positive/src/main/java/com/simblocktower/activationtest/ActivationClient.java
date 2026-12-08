@@ -33,7 +33,7 @@ import java.util.*;
 public final class ActivationClient {
     private static ActivationSignals.Request request;
     private static TitleScreen title;
-    private static boolean initialized,exiting,seedRequested,selected,arrived;
+    private static boolean initialized,exiting,seedRequested,selected,arrived,restartObserved;
     private static int delay=-1,ticks,attempts,lastCall=-100;
     private static BufferedWriter samples;
     @SubscribeEvent public static void screen(ScreenEvent.Init.Post e){title=e.getScreen() instanceof TitleScreen t?t:null;}
@@ -57,29 +57,36 @@ public final class ActivationClient {
     }
     private static void interact(Minecraft mc)throws Exception{
         if(selected||!"SOURCE_ANCHOR_GROUNDED".equals(signal("call-ready")))return;
-        var p=mc.player;var screen=mc.gui.screen();
+        var p=mc.player;var screen=mc.gui.screen();int y=request.phase()==2?65:75;
+        String targetLabel=request.phase()==2?"Floor 2  (Y 75)":"Floor 0  (Y 65)";
+        Set<String> expected=request.phase()==2?Set.of("Floor 1  (Y 70)","Floor 2  (Y 75)"):Set.of("Floor 0  (Y 65)","Floor 1  (Y 70)");
         if(screen!=null&&screen.getClass().getName().equals("com.simblocktower.neoforge.LiftCallScreen")){
             var labels=new TreeSet<String>();Button target=null;
-            for(var widget:screen.children())if(widget instanceof Button b&&b.active&&b.visible&&b.getMessage().getString().startsWith("Floor ")){labels.add(b.getMessage().getString());if(b.getMessage().getString().equals("Floor 2  (Y 75)"))target=b;}
-            PositiveFixture.require(labels.equals(Set.of("Floor 1  (Y 70)","Floor 2  (Y 75)"))&&target!=null,"unexpected ordinary destination menu "+labels);
+            for(var widget:screen.children())if(widget instanceof Button b&&b.active&&b.visible&&b.getMessage().getString().startsWith("Floor ")){labels.add(b.getMessage().getString());if(b.getMessage().getString().equals(targetLabel))target=b;}
+            PositiveFixture.require(labels.equals(expected)&&target!=null,"unexpected ordinary destination menu "+labels);
             PositiveFixture.require(screen.mouseClicked(leftClick(target),false),"ordinary destination button not consumed");
             PositiveFixture.require(mc.gui.screen()!=screen,"destination callback did not close the ordinary screen");
-            selected=true;publish("menu-selection","Floor 1  (Y 70);Floor 2  (Y 75);SELECTED=2");return;
+            selected=true;publish("menu-selection",request.phase()==2?"Floor 1  (Y 70);Floor 2  (Y 75);SELECTED=2":"Floor 0  (Y 65);Floor 1  (Y 70);SELECTED=0");return;
         }
         // Stimulus may survive the slight displacement actually observed in the
         // previous native run. Still click the exact physical button; the product
         // independently checks the full reviewed standing footprint and authority.
-        if(screen!=null||p.getX()<42.3||p.getX()>44.2||Math.abs(p.getY()-65)>.03||p.getZ()<13.1||p.getZ()>14.4||!p.onGround()||p.isNoGravity()||ticks-lastCall<20)return;
+        if(screen!=null||p.getX()<42.3||p.getX()>44.2||Math.abs(p.getY()-y)>.03||p.getZ()<13.1||p.getZ()>14.4||!p.onGround()||p.isNoGravity()||ticks-lastCall<20)return;
         PositiveFixture.require(attempts<10&&mc.gameMode!=null,"call did not open ordinary menu");
-        var pos=new BlockPos(43,66,12);mc.gameMode.useItemOn(p,InteractionHand.MAIN_HAND,new BlockHitResult(new Vec3(43.5,66.5,12.999),Direction.SOUTH,pos,false));
+        var pos=new BlockPos(43,y+1,12);mc.gameMode.useItemOn(p,InteractionHand.MAIN_HAND,new BlockHitResult(new Vec3(43.5,y+1.5,12.999),Direction.SOUTH,pos,false));
         if(attempts++==0)publish("call-request","VANILLA_USE_ITEM_ON");lastCall=ticks;
     }
+    private static boolean egress(net.minecraft.client.player.LocalPlayer p,int y){return p.onGround()&&!p.isNoGravity()&&Math.abs(p.getY()-y)<.03&&p.getX()>=40&&p.getX()<47&&p.getZ()>=16&&p.getZ()<19;}
     private static void observe(Minecraft mc)throws Exception{
         var p=mc.player;if(p==null)return;++ticks;PositiveFixture.require(ticks<=10000,"client pose budget");
         if(samples==null)samples=Files.newBufferedWriter(ActivationSignals.CONTROL.resolve("client-poses.tsv"),StandardOpenOption.CREATE_NEW);
         samples.write(ticks+"\tplayer\t"+p.getUUID()+"\t"+p.getX()+"\t"+p.getY()+"\t"+p.getZ()+"\t"+p.onGround()+"\t"+p.isNoGravity()+"\n");if(ticks%20==0)samples.flush();
-        if(request.phase()==2)interact(mc);
-        if(!arrived&&(request.phase()==3||selected&&signal("menu-ack")!=null)&&p.onGround()&&!p.isNoGravity()&&Math.abs(p.getY()-75)<.03&&p.getX()>=40&&p.getX()<47&&p.getZ()>=16&&p.getZ()<19){arrived=true;publish("client-arrival","UPPER_EGRESS_GROUNDED");}
+        if(request.phase()==3&&!restartObserved&&egress(p,75)){
+            restartObserved=true;publish("client-restart-arrival",Integer.toString(ticks));
+        }
+        interact(mc);
+        int targetY=request.phase()==2?75:65;
+        if(!arrived&&selected&&signal("menu-ack")!=null&&egress(p,targetY)){arrived=true;publish("client-arrival",request.phase()==2?"UPPER_EGRESS_GROUNDED":"LOWER_EGRESS_GROUNDED");}
     }
     private static void stop()throws Exception{exiting=true;if(samples!=null)samples.close();Minecraft.getInstance().stop();}
     @SubscribeEvent public static void onTick(ClientTickEvent.Post e){
