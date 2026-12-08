@@ -29,15 +29,19 @@ public record InitialMobilityPlan(Proposal shaft,List<Section> shaftSections,Lis
     /** Command grammar is intentionally exact, not a balance default. Heights are standing feet. */
     public static InitialMobilityPlan parse(TowerId tower,String text){
         if(text==null||text.length()>256)throw new IllegalArgumentException("commission arguments bound");
-        var a=text.strip().split(" +",-1);if(a.length!=10)throw new IllegalArgumentException("service-uuid x z axis y0 y1 y2 capacity ticks-per-block boarding-window");
-        return derive(tower,UUID.fromString(a[0]),Integer.parseInt(a[1]),Integer.parseInt(a[2]),Axis.valueOf(a[3]),List.of(Integer.parseInt(a[4]),Integer.parseInt(a[5]),Integer.parseInt(a[6])),Integer.parseInt(a[7]),Long.parseLong(a[8]),Long.parseLong(a[9]));
+        var a=text.strip().split(" +",-1);if(a.length!=10&&a.length!=11)throw new IllegalArgumentException("service-uuid x z axis y0 y1 y2 capacity ticks-per-block boarding-window [legacy]");
+        boolean controls=a.length==10;if(!controls&&!a[10].equals("legacy"))throw new IllegalArgumentException("unknown declaration version");
+        return derive(tower,UUID.fromString(a[0]),Integer.parseInt(a[1]),Integer.parseInt(a[2]),Axis.valueOf(a[3]),List.of(Integer.parseInt(a[4]),Integer.parseInt(a[5]),Integer.parseInt(a[6])),Integer.parseInt(a[7]),Long.parseLong(a[8]),Long.parseLong(a[9]),controls);
     }
     public static InitialMobilityPlan derive(TowerId tower,UUID service,int x,int z,Axis axis,List<Integer> heights,int capacity,long ticks,long window){
+        return derive(tower,service,x,z,axis,heights,capacity,ticks,window,true);
+    }
+    private static InitialMobilityPlan derive(TowerId tower,UUID service,int x,int z,Axis axis,List<Integer> heights,int capacity,long ticks,long window,boolean controls){
         validateBounds(heights,capacity,ticks,window);
         var layout=new Layout("minecraft:overworld",x,z,axis,4,5,VerticalReference.STANDING_FEET);
         var stations=new ArrayList<Station>();var rooms=new ArrayList<Room>();
         for(int i=0;i<3;i++){var r=room(tower,service,layout,heights.get(i),i);rooms.add(r);stations.add(new Station(r.station().id(),heights.get(i)));}
-        var s=new Service(service,tower,Profile.STANDARD,capacity,ticks,window,stations);var proposal=new Proposal(s,layout,id(service,"car"),stations.getFirst().node(),new CabinGeometry.Palette("iron","iron","glass"));
+        var s=new Service(service,tower,Profile.STANDARD,capacity,ticks,window,stations);var proposal=new Proposal(s,layout,id(service,"car"),stations.getFirst().node(),new CabinGeometry.Palette("iron","iron","glass"),controls);
         var shaft=InitialShaftConstructionPlan.derive(proposal);var edges=new ArrayList<Edge>();
         for(int i=0;i<3;i++)for(int j=0;j<3;j++)if(i!=j)edges.add(new Edge(id(service,"lift:"+i+":"+j),stations.get(i).node(),stations.get(j).node(),Mode.LIFT,Math.multiplyExact(Math.abs((long)heights.get(i)-heights.get(j)),ticks),1,true));
         var all=new HashSet<>(shaft.geometry().cells());for(var r:rooms)for(var section:List.of(r.floor(),r.section()))for(var spec:section.specs())if(!all.add(spec.cell()))throw new IllegalArgumentException("overlapping commissioning cells");

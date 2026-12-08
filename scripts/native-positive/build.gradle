@@ -1,0 +1,31 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+group = 'com.simblocktower.activationtest'
+version = '1'
+layout.buildDirectory.set(layout.projectDirectory.dir('dist/test/build'))
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+neoForge {
+    version = '26.3.0.103'
+    mods {
+        sbtactivationtest { sourceSet sourceSets.main }
+    }
+    runs {
+        client {
+            client()
+            systemProperty 'sbt.diagnostic.cadence', 'true'
+            gameDirectory = project.file('../client')
+            disableIdeRun()
+            def request = project.file('../client/sbt-activation-control/request')
+            if (request.isFile()) {
+                def lines = request.readLines('UTF-8')
+                if (lines.size() == 3 && (lines[1] == '2' || lines[1] == '3')) {
+                    programArguments.addAll('--quickPlaySingleplayer', lines[2])
+                }
+            }
+        }
+    }
+}
+dependencies { compileOnly files('../evidence/candidate.jar'); runtimeOnly files('../evidence/candidate.jar') }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

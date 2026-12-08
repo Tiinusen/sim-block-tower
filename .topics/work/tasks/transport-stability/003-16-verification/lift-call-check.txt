@@ -1,0 +1,43 @@
+PASS legacy declaration preserves prior footprint and service identity
+PASS one exact fixed call control per station Z_POS
+PASS call controls included in paid static construction Z_POS
+PASS one exact fixed call control per station Z_NEG
+PASS call controls included in paid static construction Z_NEG
+PASS one exact fixed call control per station X_POS
+PASS call controls included in paid static construction X_POS
+PASS one exact fixed call control per station X_NEG
+PASS call controls included in paid static construction X_NEG
+PASS legacy geometry is not silently rewritten
+PASS positive axis wall panel beside door and anchor
+PASS logical restored scope cannot expose menu before car rejoin
+PASS synthetic current car proof, not a restored positive grant
+PASS only other commissioned available floors offered in order
+PASS floor labels derived from actual tower geometry
+PASS outsider denied scoped member admission
+PASS body must be at actual anchor
+PASS lookalike unregistered button not recognized
+PASS forged same-floor destination rejected
+PASS forged unoffered destination rejected
+PASS walked-away actor refused at command planning
+PASS menu never substitutes for native Fleet queue proof
+PASS player admission cannot use offscreen proof
+PASS button unload after display refuses selection
+PASS destroyed/replaced button refuses selection
+PASS changed destination room fails closed
+PASS disabled route excluded from displayed choices
+PASS disabled route invalidates old offered selection
+PASS re-enabled route revision cannot resurrect old menu
+PASS synthetic current car proof, not a restored positive grant
+PASS unsafe destination omitted from menu
+PASS destination fault refuses offered selection
+PASS synthetic current car proof, not a restored positive grant
+PASS revoked member menu refused
+PASS rejoining member gets new generation, old selection remains stale
+PASS real Fleet player ticket, no synthetic NPC/trip
+PASS same FIFO with older NPC ahead
+PASS duplicate and concurrent second guided-player choice refused
+PASS same dispatch path for mixed queue
+PASS actual Fleet opening transition, not physical door proof
+PASS journal replay preserves original player demand, not menu or physical authority
+PASS checkpoint keeps shared FIFO and rejects invented reconciliation
+LIFT_CALL_SELECTION_CHECKS=42

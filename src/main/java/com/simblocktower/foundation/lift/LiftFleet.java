@@ -401,6 +401,18 @@ public final class LiftFleet {
         var transition=health.planChange(new LiftHealth.Key(service,station),expected,condition,reason,port);
         return transition.events().isEmpty()?transition:transition.after(()->invalidateShaftObservation(service));
     }
+    /** Read-only logical admission check for the ordinary physical call control.
+     * Not a reservation, physical proof or authorization to enqueue. */
+    public boolean playerCallAvailable(UUID service,UUID from,UUID to){
+        journal.requireHealthy();var s=requireService(service);s.station(from);s.station(to);
+        return !from.equals(to)&&health.shaftReady(service)&&health.callReady(service,from)&&health.dockReady(service,to)&&managedTravelClear(service,from,to)&&reconciled(service);
+    }
+    /** The currently supported ordinary guided slice has one real player per service;
+     * NPCs and that player still share the same capacity and FIFO. */
+    public boolean hasPlayerDemand(UUID service){
+        journal.requireHealthy();requireService(service);
+        return tickets.values().stream().anyMatch(t->t.player()&&t.service().equals(service));
+    }
     private boolean callsAllowed(Ticket t){return health.callReady(t.service(),t.from())&&health.dockReady(t.service(),t.to());}
     private boolean eligible(Ticket t,AccessPolicy policy){
         if(!managedTravelClear(t.service(),t.from(),t.to()))return false;

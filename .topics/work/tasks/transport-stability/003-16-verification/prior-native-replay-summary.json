@@ -1,0 +1,58 @@
+{
+  "boundary": "Independent checks of second operator return, predecessor production only; not native validation of new source",
+  "attachment": "SBT-ACTIVATION-LATEST(1).zip",
+  "archive_sha256": "6006bb7030966158f2792f07a1af8b672cf2473fbb15fa891836e871bc4719e3",
+  "receipt_sha256": "1a2742a085aec22b079a69ec2e209a071ad96642ff73171db7b909d28a1f426e",
+  "production_map_sha256": "4addc194b729d8f4c7feb90d942991342238d975234f674ac4c4bde54aa3e177",
+  "production_count": 136,
+  "state": "NATIVE_SMOKE_PASS_FOUNDATION_NOT_RUN",
+  "minecraft": "26.3",
+  "neoforge": "26.3.0.103",
+  "candidate_jar_sha256": "0c47d34bbd451e1ade9a159b848343a94cf76373939180bbe152450e44a4d0c0",
+  "same_candidate_as_first_return": true,
+  "stage_exits": {
+    "compile-native-architecture-gate": 0,
+    "gradle-version": 0,
+    "gradle-build": 0,
+    "compiled-dependencies": 0,
+    "native-foundation-dag": 0,
+    "observer-build": 0,
+    "client-1": 0,
+    "client-2": 0,
+    "ordinary-play-launcher-prepare-only": 0
+  },
+  "world_lifecycle": [
+    {
+      "save": "26c375df-81b4-418e-9817-52c0979fa2f9",
+      "start": 3,
+      "matched": 0,
+      "matched_session": "none",
+      "seal": 4,
+      "posts": 221,
+      "session": "58a7b6e3-9411-480d-b023-477f1f00d5ef",
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "save": "26c375df-81b4-418e-9817-52c0979fa2f9",
+      "start": 6,
+      "matched": 4,
+      "matched_session": "58a7b6e3-9411-480d-b023-477f1f00d5ef",
+      "seal": 7,
+      "posts": 220,
+      "session": "8620680c-1fd8-46bc-ab88-6d9cec0670b1",
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "journal_sha256": [
+    "e477d440ddc2b41c2069a0dab226499021f8cbbd94d72fc9e41f9a3eaf98ee64",
+    "e2ee0c71f71b0aaa88a2de9642c7fca21d0b575d64be1e0eb4d6068c6c179e45"
+  ],
+  "client_options": [
+    "onboardAccessibility:false",
+    "narrator:0",
+    "narratorHotkey:false",
+    "soundCategory_music:0.0",
+    "fullscreen:true",
+    "pauseOnLostFocus:false"
+  ]
+}

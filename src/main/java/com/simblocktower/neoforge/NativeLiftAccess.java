@@ -360,7 +360,10 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         if(!sharedSeats||!(self instanceof Villager))return free(c,self);
         return runtime.level().getEntitiesOfClass(Entity.class,new AABB(c.x(),c.y(),c.z(),c.x()+1,c.y()+2,c.z()+1),e->e!=self&&(!transiting.contains(e.getUUID())||!presence.softOwnedPair(self,e))).isEmpty();
     }
-    private boolean exited(Car c,Ticket t){return stations.get(c.station()).egress().stream().anyMatch(k->at(t,k));}
+    private boolean exited(Car c,Ticket t){
+        var v=actor(t);if(v==null||t.player()&&!v.onGround())return false;
+        return stations.get(c.station()).egress().stream().anyMatch(k->at(t,k));
+    }
     private Optional<CellKey> boardCell(Car c,Ticket ticket){
         if(sharedSeats){var v=actor(ticket);if(v==null)return Optional.empty();
             return CabinGeometry.dockFeet(service,layout,c.station(),true).reversed().stream().filter(k->lane(k,ticket.player())&&(ticket.player()?free(k,v):freeNpc(k,v))).findFirst();}
@@ -531,6 +534,7 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         if(target==null){pc.synchronize(t,false,false);return;}
         var foot=feet(p);if(!pathCell(target,foot)||!NativeCabinReadback.playerSupported(runtime,p,foot.y()))return;
         if(!pc.synchronize(t,false,true))return;
+        if(target.kind()==Kind.EXIT&&playerAt(p,target.feet())){pc.settleLanding(t,target.feet().y());return;}
         var destination=pc.destination(t,target,approach(target,p),k->fits(p,k));
         guide(t,p,target,destination);
     }
@@ -558,6 +562,11 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         var b=p.getBoundingBox();var swept=new AABB(Math.min(b.minX,b.minX+dx),b.minY,Math.min(b.minZ,b.minZ+dz),Math.max(b.maxX,b.maxX+dx),b.maxY,Math.max(b.maxZ,b.maxZ+dz));
         int y=feet(p).y();for(int x=(int)Math.floor(swept.minX);x<=Math.floor(Math.nextDown(swept.maxX));x++)for(int z=(int)Math.floor(swept.minZ);z<=Math.floor(Math.nextDown(swept.maxZ));z++)if(!pathCell(t,new CellKey(layout.dimension(),x,y,z)))return false;
         return runtime.level().noCollision(p,swept)&&runtime.level().getEntitiesOfClass(Entity.class,swept,e->e!=p).isEmpty();
+    }
+    /** Actual native source position for a call menu, not a client-provided anchor.
+     * Same body/support/clearance rule used by Fleet QUEUE. */
+    boolean callAnchor(ServerPlayer p,UUID station){
+        owner();return readable()&&stations.containsKey(station)&&players()!=null&&players().body(p.getUUID())==p&&!p.isNoGravity()&&p.onGround()&&playerAt(p,runtime.root.routes.node(station).orElseThrow().anchor());
     }
     private boolean atOrigin(Ticket t){return at(t,runtime.root.routes.node(t.from()).orElseThrow().anchor());}
     // A previous physical ALIGHT can leave a body in a registered separate egress cell,

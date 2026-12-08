@@ -39,6 +39,9 @@ public final class NeoForgeCellPort implements InitialDoorPlacement.Port {
     private static final int MAX_WATCHED=64,MAX_LEASES=256;
     // Per-save, explicit product palette. It is not a general static/room block type.
     private BlockState scaffold;
+    private Map<String,BlockState> callBlocks=Map.of();
+    void installCallBlocks(Map<String,BlockState> states){owner();if(!callBlocks.isEmpty()||states.size()!=4)throw new IllegalArgumentException("call block palette");callBlocks=Map.copyOf(states);}
+    boolean isCallBlock(BlockState state){owner();return callBlocks.containsValue(state);}
     private Predicate<MutationIntent> scaffoldPermission=i->false;
     private java.util.function.BiPredicate<MutationIntent,Entity> scaffoldBodyPermission=(i,e)->false;
     void installScaffold(BlockState state,Predicate<MutationIntent> authority,java.util.function.BiPredicate<MutationIntent,Entity> bodyAuthority){
@@ -46,9 +49,9 @@ public final class NeoForgeCellPort implements InitialDoorPlacement.Port {
         if(scaffold!=null||state.hasBlockEntity()||!fingerprint(state).startsWith("foreign:"))throw new IllegalArgumentException("distinct scaffold palette required");
         scaffold=state;scaffoldPermission=authority;scaffoldBodyPermission=Objects.requireNonNull(bodyAuthority);
     }
-    private BlockState ordinaryState(String value){return "scaffold".equals(value)?scaffold:STATIC.get(value);}
+    private BlockState ordinaryState(String value){return "scaffold".equals(value)?scaffold:callBlocks.getOrDefault(value,STATIC.get(value));}
     private boolean scaffoldEffect(MutationIntent i){return "scaffold".equals(i.before())||"scaffold".equals(i.after());}
-    private String observedFingerprint(BlockState state){return scaffold!=null&&scaffold.equals(state)?"scaffold":fingerprint(state);}
+    private String observedFingerprint(BlockState state){return scaffold!=null&&scaffold.equals(state)?"scaffold":callBlocks.entrySet().stream().filter(e->e.getValue().equals(state)).map(Map.Entry::getKey).findFirst().orElseGet(()->fingerprint(state));}
     /** One atomic observation of the existing watch's lifecycle. Untyped legacy signals
      * invalidate continuity authority; they still serve the ordinary no-load port. */
     public record Lifecycle(long serial,long loads,long unloads,long untyped){

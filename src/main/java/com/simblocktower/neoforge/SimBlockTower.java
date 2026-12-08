@@ -24,6 +24,7 @@ public final class SimBlockTower {
     private final NativePlayerCarrier.Wire carrierWire;
     public SimBlockTower(IEventBus bus) {
         NativeScaffoldBlock.register(bus);
+        NativeLiftCallBlocks.register(bus);LiftCallNetwork.register(bus,()->active);
         carrierWire=PlayerCarrierNetwork.register(bus,()->{var runtime=active;return runtime==null?null:runtime.playerCarrier();});
         NeoForge.EVENT_BUS.register(this);
         LOG.info("SBT_ACTIVATION mod_loaded");
@@ -42,6 +43,11 @@ public final class SimBlockTower {
                             player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Commissioning requested; checking exact paid construction and loaded world"));return 1;
                         }catch(IllegalArgumentException|ArithmeticException|IllegalStateException ex){player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Commissioning refused: "+ex.getMessage()));return 0;}
                     }))));
+    }
+
+    @SubscribeEvent public void useCall(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event){
+        var runtime=active;
+        if(runtime!=null&&event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player&&event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&runtime.useLiftCall(player,event.getPos()))event.setCanceled(true);
     }
 
     @SubscribeEvent public void start(ServerStartedEvent event) {

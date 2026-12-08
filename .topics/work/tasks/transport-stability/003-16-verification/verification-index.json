@@ -1,0 +1,157 @@
+{
+  "boundary": "Exact current Foundation JVM plus synthetic body/tender/world ports and pure carrier protocol; native adapter source membership only, NOT_RUN",
+  "predecessor_workspace_archive_sha256": "763fcf4de01d60158908795b040fb5c59b40932cdd880bb27e9b30d3716beb66",
+  "predecessor_production_map_sha256": "4addc194b729d8f4c7feb90d942991342238d975234f674ac4c4bde54aa3e177",
+  "production_map_sha256": "e19414c66a41e9b8649abc22372bf7f8a8a68a50e738bc7f6b082cd292ad2261",
+  "production_count": 148,
+  "unchanged_predecessor_production_count": 126,
+  "historical_test_count": 56,
+  "changed_or_added_production": {
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": "65b58f37828b1ba6d6ff76d42d65943ba9a70e988947a876552b0d9e942f6187",
+    "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java": "0ce7936608faa23c002cfadbeff428df54e18ff3e76a3bc5179d45f5c917965e",
+    "src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java": "11105b93079e4b496a253c29de1b657633bc98e598606d9a4a2e2527e80f28ee",
+    "src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java": "2b304846e830d62a6c8b97fb2b1b140189bd9ee51b77c6239bcaee558f2c88bf",
+    "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java": "7eeac153a40c60bb914072c7d6a7a34ede4f56c5ba356ece825033e185e25488",
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": "a83b179c6ba1a98301198b3e690fadbbcaf72c000662cad2503e44a0cc48569b",
+    "src/main/java/com/simblocktower/neoforge/SimBlockTower.java": "6da51f061534df18b706eb61f09de3478de527810999f31c189efb66c1d827a1",
+    "src/main/java/com/simblocktower/foundation/lift/InitialShaftGeometry.java": "2437db0befa51adc9da1248d782fee2228a5bed2e3daf81b2876fb65ee5c1510",
+    "src/main/java/com/simblocktower/neoforge/OrdinaryMobilityRuntime.java": "3b68bddbdda6897183507e58387fc94b42805987c869898c42b743e657aaaa9f",
+    "src/main/java/com/simblocktower/foundation/InitialMobilityPlan.java": "20b34e1baa3ec95f100ea16318946b0f075ca1208abfc13a6d3a932c3eaa27ae",
+    "src/main/java/com/simblocktower/foundation/LiftCallSelection.java": "358dd40a2e6ddb9b590dd913a435dcdba8b3b038fe6fe98e1d34d60c7790757b",
+    "src/main/java/com/simblocktower/foundation/lift/CarrierAckWindow.java": "24b54e56665004c5756598c2c48785d0ad8f07007b9c99f07110ff2777beb039",
+    "src/main/java/com/simblocktower/foundation/lift/StationCallButton.java": "a18ee7d4cf82bdbb9073132b0594ee3af9d0cc97ad554cf6ab6243d539142c1b",
+    "src/main/java/com/simblocktower/neoforge/LiftCallNetwork.java": "0db067dc3c66f1c2f933b64a8634dbb04cf78aae474179db74aa1d8e3c2fabf8",
+    "src/main/java/com/simblocktower/neoforge/LiftCallScreen.java": "994a74884ee521ccee5456bb46a149d557cdd042c61e0559d9161ecd9e9eadde",
+    "src/main/java/com/simblocktower/neoforge/NativeLiftCallBlocks.java": "6aaefbf471dc22763b960c97fd4f29922b5e1de7afd6772cfd9e662d75ee63ad",
+    "src/main/java/com/simblocktower/neoforge/NativeLiftCalls.java": "6c30e9a521318b60e319f5d1a4fbb17d506cd69001a0d301778baa4fa70fe437",
+    "src/main/resources/assets/simblocktower/blockstates/lift_call_east.json": "791800579517d8a2c4800a851bc0aca1db058cdcc19f384bd55b21b6b644fd6d",
+    "src/main/resources/assets/simblocktower/blockstates/lift_call_north.json": "b4c8645e08fc900df02a2d8ae9a1f6d28b2b2126820e1cdfed6d0a589efe0242",
+    "src/main/resources/assets/simblocktower/blockstates/lift_call_south.json": "5d8754c961a314f12a37c8bb28938b19e0c4612745cd5e1beed0274f2b2874ff",
+    "src/main/resources/assets/simblocktower/blockstates/lift_call_west.json": "cb23934c9757b405ad3fba2fa220077dc8c3311f3e685e4a4738a70eacb8d82d",
+    "src/main/resources/assets/simblocktower/models/block/lift_call.json": "c424a5661441f34b0771a60e10f0cef9f9f206ba483d25f6b08c56fcead19639"
+  },
+  "source_identity": {
+    "ledger": "scripts/active-source-revisions.json",
+    "ledger_sha256": "914292f9586b7bf416f70eaa9071a38c98b44e03e53f3bdbf597d6abb705d31c",
+    "revisions": [
+      {
+        "id": "loaded-board-recovery",
+        "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+        "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+        "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+      },
+      {
+        "id": "station-access-registration",
+        "recipe": "scripts/source-revisions/station-access-registration.json",
+        "sha256": "cd29836ff9537627e5ce4db3379d88ac668b562b2f696a6c365ffc0e4f02bd1a",
+        "evidence": ".topics/work/tasks/transport-stability/003-5-station-access-registration-and-replay.trace.md"
+      },
+      {
+        "id": "station-room-commissioning",
+        "recipe": "scripts/source-revisions/station-room-commissioning.json",
+        "sha256": "2d166b5139b9c19f37540fe0428872598d71760285174de2c596676c6af62efb",
+        "evidence": ".topics/work/tasks/transport-stability/003-6-station-room-commissioning.trace.md"
+      },
+      {
+        "id": "station-observation-lifecycle",
+        "recipe": "scripts/source-revisions/station-observation-lifecycle.json",
+        "sha256": "1c9e96ecd7bdb682a49d927493debc6e7d48f09fec40d9693cf135bd31af2d30",
+        "evidence": ".topics/work/tasks/transport-stability/003-7-station-observation-lifecycle.trace.md"
+      },
+      {
+        "id": "initial-shaft-readback",
+        "recipe": "scripts/source-revisions/initial-shaft-readback.json",
+        "sha256": "cec353e648f55d730c6beac954a10bc44e54a54ff13e221b9e2a8e637fce4269",
+        "evidence": ".topics/work/tasks/transport-stability/003-8-initial-shaft-readback.trace.md"
+      },
+      {
+        "id": "shaft-construction-handover",
+        "recipe": "scripts/source-revisions/shaft-construction-handover.json",
+        "sha256": "65fcf2e29e0bafe9695cbbfae5b6a854234e07f8afb5f4e9f65d2c1514739abd",
+        "evidence": ".topics/work/tasks/transport-stability/003-9-shaft-construction-handover.trace.md"
+      },
+      {
+        "id": "initial-door-construction",
+        "recipe": "scripts/source-revisions/initial-door-construction.json",
+        "sha256": "bd0a4812732874941618e2d16905005b64bc97bb1eb0828d0dd2e631d4e4d669",
+        "evidence": ".topics/work/tasks/transport-stability/003-10-initial-door-construction.trace.md"
+      },
+      {
+        "id": "ordinary-mobility-attachment",
+        "recipe": "scripts/source-revisions/ordinary-mobility-attachment.json",
+        "sha256": "5d12cef3766e35042cbd6244798075ffc6e8acce2cbb0cafac1b4f85b3e43eb1",
+        "evidence": ".topics/work/tasks/transport-stability/003-11-ordinary-mobility-attachment.trace.md"
+      },
+      {
+        "id": "paid-door-crew",
+        "recipe": "scripts/source-revisions/paid-door-crew.json",
+        "sha256": "f5b7b61bb706346c85f682f79182083a848ef5e526e3606cfdb2c260a91dc77c",
+        "evidence": ".topics/work/tasks/transport-stability/003-12-paid-door-crew.trace.md"
+      },
+      {
+        "id": "transit-commissioning",
+        "recipe": "scripts/source-revisions/transit-commissioning.json",
+        "sha256": "929a8460e79fc315c95e0936bf7602c8ddb597c25c782a6997feec543756cc67",
+        "evidence": ".topics/work/tasks/transport-stability/003-13-transit-commissioning.trace.md"
+      },
+      {
+        "id": "initial-mobility-commissioning",
+        "recipe": "scripts/source-revisions/initial-mobility-commissioning.json",
+        "sha256": "9faa24296cd76afa5a4364b2b87b6d62cd67d75c6f5dba878c4bb8d46487a001",
+        "evidence": ".topics/work/tasks/transport-stability/003-14-initial-mobility-commissioning.trace.md"
+      },
+      {
+        "id": "ordinary-call-and-carrier-observation",
+        "recipe": "scripts/source-revisions/ordinary-call-and-carrier-observation.json",
+        "sha256": "1146f29906a6f9a218fb9a235069ebfd5f0181d02a43ce73a98257e91a800226",
+        "evidence": ".topics/work/tasks/transport-stability/003-16-ordinary-call-and-carrier-observation.trace.md"
+      }
+    ]
+  },
+  "tests": {
+    "foundation_suites": 54,
+    "negative_architecture_control": true,
+    "new_focused": {
+      "lift_call": 42,
+      "carrier_ack_window": 30
+    },
+    "prior_focused": {
+      "station-access-v1": 27,
+      "station-room": 34,
+      "station-attachment": 23,
+      "initial-shaft": 30,
+      "shaft-handover": 46,
+      "initial-door": 55,
+      "ordinary-scope": 32,
+      "paid-door": 37,
+      "transit": 44,
+      "initial-mobility": 36
+    },
+    "activation_checks": 66,
+    "native": "NOT_RUN"
+  },
+  "files": {
+    "CarrierAckWindowCheck.java": "678d1810940bc471857ae8312d8f307037a323706c00c3262aa8522162a62c88",
+    "LiftCallSelectionCheck.java": "f86bc194371c19b80943b874faf8443b8649b58f6a440f28f6038d4189c3523e",
+    "activation-checks.txt": "00fb8e09e96b39ef6a485fcdbb4ace5a37164fe6dff6feff630e1ad95a32cf44",
+    "canonical-source-revision.diff": "b7b210a37166651818da5828066c3c9e6fa64e2b43eebee81ab42caeddf9eaea",
+    "carrier-ack-window-check.txt": "569343f4c65eade5645771e5b608d59162a0229da4bf548fd210fb22775a8096",
+    "foundation-receipt.json": "d2f7100b76beb0880d29b6d05fef219cd0d216b4d77f25de3026ebb172723adc",
+    "foundation.txt": "8f13ff3c946ca48bd540bd3993c675030d54815b3850d7e1a79441ef0f3e6e5b",
+    "initial-door-check.txt": "c1e1fcbb4365539c783404ed5e4786fdb5039ad15c5d0cfb7ddd9bfcf924f3db",
+    "initial-mobility-check.txt": "c8e722f6ca7385e02088fbb6d6bf73b1a027ca2cedf335f35feefd26e7e409b2",
+    "initial-mobility-preliminary.txt": "c8e722f6ca7385e02088fbb6d6bf73b1a027ca2cedf335f35feefd26e7e409b2",
+    "initial-shaft-check.txt": "9aff867039fec24052d960d7d87eaa8879f0bd3d482f72a053044a0f4ab93f6f",
+    "java-version.txt": "1e80fcb0a5daf6c7876878ee37c8df651e5cb00d5dbfb2187f11e9fb9c9344b7",
+    "lift-call-check.txt": "da4cea07e05eadd27adefadb42eb0e6500a36a35f25b63f2e2be2756d1158ebe",
+    "lift-call-preliminary.txt": "da4cea07e05eadd27adefadb42eb0e6500a36a35f25b63f2e2be2756d1158ebe",
+    "ordinary-scope-check.txt": "55f54c1926c7dca2296b11db3c8b07d18dce5e3b6729aaaf0d119e64d60a0d73",
+    "paid-door-check.txt": "949eb4a232f227c6120a0a00d8290c9571c83f7fef36522c196395283ae8dcaf",
+    "prior-native-replay-summary.json": "bfd28b7e3f1389796bd93a9a9a67c75d10951194fb6097e6cb0ff0c2fa8b5f81",
+    "shaft-handover-check.txt": "e2be4152a06c991deada17bf8f4ae8e2ff3530e32d0425983fb60b16bc906318",
+    "station-access-v1-check.txt": "9fd851606ba2ed76a7aeaee6de5d93eb17d0352d83732e98cac4dd07ab1308c6",
+    "station-attachment-check.txt": "fdb69f7038b0948aa33396d586af4804e2f11b290d9ed4968352c41325f92652",
+    "station-room-check.txt": "3a7b3830b0f480c417cea074f74a54b446734f1a3239eb35ae5690d7d7b70535",
+    "transit-check.txt": "ba6805296c948b9af0d69610faf92d5c60ee573cde75df30cb69e0aec77e6e9b"
+  }
+}

@@ -1,6 +1,7 @@
 package com.simblocktower.neoforge;
 
 import com.simblocktower.foundation.lift.LiftTypes.Ticket;
+import com.simblocktower.foundation.lift.CarrierAckWindow;
 import com.simblocktower.foundation.core.Ids.CellKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;
@@ -22,7 +23,7 @@ public final class NativePlayerCarrier implements AutoCloseable {
         void release(ServerPlayer player,UUID session,long ticket);
     }
     private static final int MAX_SESSIONS=64, RETRY_POSTS=12;
-    private static final double CLIENT_TOLERANCE=.22, SERVER_TOLERANCE=.05;
+    private static final double SERVER_TOLERANCE=.05;
     private final ServerFoundationRuntime runtime;
     private final Wire wire;
     private final Thread owner=Thread.currentThread();
@@ -42,6 +43,8 @@ public final class NativePlayerCarrier implements AutoCloseable {
         if(!finite(x,y,z)||!finite(xx,yy,zz))return false;
         double dx=x-xx,dy=y-yy,dz=z-zz;return dx*dx+dy*dy+dz*dz<=tolerance*tolerance;
     }
+    static CarrierAckWindow.Frame observation(Frame f){return new CarrierAckWindow.Frame(f.session(),f.ticket(),f.sequence(),new CarrierAckWindow.Pose(f.armed(),f.x(),f.y(),f.z()));}
+    private static CarrierAckWindow.Pose actual(ServerPlayer p){var b=p.getBoundingBox();return new CarrierAckWindow.Pose(p.isNoGravity(),x(b),b.minY,z(b));}
     private static boolean atFrame(ServerPlayer p,Frame f){var b=p.getBoundingBox();return near(x(b),b.minY,z(b),f.x(),f.y(),f.z(),SERVER_TOLERANCE);}
     private ServerPlayer rawBody(UUID id){
         if(!(runtime.level().getEntity(id) instanceof ServerPlayer p)||p.level()!=runtime.level()||!p.isAlive()||p.isRemoved())return null;
@@ -88,7 +91,12 @@ public final class NativePlayerCarrier implements AutoCloseable {
         owner();if(closed||sender==null||ack==null)return false;
         var s=sessions.get(sender.getUUID());if(s==null||s.body!=sender||body(sender.getUUID())!=sender||s.pending==null||s.acknowledged)return false;
         var f=s.pending;
-        if(!f.session().equals(ack.session())||f.ticket()!=ack.ticket()||f.sequence()!=ack.sequence()||f.armed()!=ack.armed()||!atFrame(sender,f)||!near(f.x(),f.y(),f.z(),ack.x(),ack.y(),ack.z(),CLIENT_TOLERANCE))return false;
+        if(!f.session().equals(ack.session())||f.ticket()!=ack.ticket()||f.sequence()!=ack.sequence()||f.armed()!=ack.armed())return false;
+        var expected=observation(f);var server=actual(sender);var client=new CarrierAckWindow.Pose(ack.armed(),ack.x(),ack.y(),ack.z());
+        if(!CarrierAckWindow.dualMatch(expected,server,client)){
+            if(runtime.diagnostic()||Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_PLAYER_ACK_WAIT session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" serverMatch="+CarrierAckWindow.serverMatches(expected,server)+" clientMatch="+CarrierAckWindow.clientMatches(expected,client)+" post="+runtime.posts());
+            return false;
+        }
         s.acknowledged=true;if(runtime.diagnostic())System.out.println("SBT_PLAYER_ACK player="+sender.getUUID()+" session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" armed="+f.armed());return true;
     }
     /** Disposable same-column approach grant. Reaching it once must not cause a
@@ -105,6 +113,16 @@ public final class NativePlayerCarrier implements AutoCloseable {
         owner();var s=session(t);if(s==null||!ready(t,false)||!current(t)||!finite(dx,0,dz)||Math.abs(dx)+Math.abs(dz)>.126||dx!=0&&dz!=0)return false;
         var before=s.body.getBoundingBox();s.body.setDeltaMovement(0,0,0);s.body.move(MoverType.SELF,new Vec3(dx,0,dz));s.body.setDeltaMovement(0,0,0);
         var after=s.body.getBoundingBox();if(!near(x(before),before.minY,z(before),x(after),after.minY,z(after),.001)){publish(s,false);return true;}return false;
+    }
+    /** Establish actual vanilla contact on an already fully supported, stationary
+     * registered egress. Never set onGround or use the support check as an EXIT receipt. */
+    boolean settleLanding(Ticket t,double feetY){
+        owner();var s=session(t);if(s==null||!current(t)||!ready(t,false)||!NativeCabinReadback.playerSupported(runtime,s.body,feetY))return false;
+        if(s.body.onGround())return true;
+        s.body.setDeltaMovement(0,0,0);s.body.move(MoverType.SELF,new Vec3(0,-.01,0));s.body.setDeltaMovement(0,0,0);
+        if(!s.body.onGround()||!atFrame(s.body,s.pending)||!NativeCabinReadback.playerSupported(runtime,s.body,feetY))return false;
+        // A new exact stationary frame also allows the client to observe contact.
+        publish(s,false);return false;
     }
     /** Called after the real gateway has verified the entire translated deck/body.
      * The next step and arrival are blocked until this exact frame is ACKed. */

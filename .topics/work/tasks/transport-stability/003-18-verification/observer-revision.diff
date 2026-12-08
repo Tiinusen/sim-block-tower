@@ -1,0 +1,11 @@
+--- a/scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationClient.java
++++ b/scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationClient.java
+@@ -46,7 +46,7 @@
+     }
+     private static void interact(Minecraft mc)throws Exception{
+         if(selected||!"SOURCE_ANCHOR_GROUNDED".equals(signal("call-ready")))return;
+-        var p=mc.player;var screen=mc.screen;
++        var p=mc.player;var screen=mc.gui.screen();
+         if(screen!=null&&screen.getClass().getName().equals("com.simblocktower.neoforge.LiftCallScreen")){
+             var labels=new TreeSet<String>();Button target=null;
+             for(var widget:screen.children())if(widget instanceof Button b&&b.active&&b.visible&&b.getMessage().getString().startsWith("Floor ")){labels.add(b.getMessage().getString());if(b.getMessage().getString().equals("Floor 2  (Y 75)"))target=b;}

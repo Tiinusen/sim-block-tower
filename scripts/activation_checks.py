@@ -713,7 +713,10 @@ raise SystemExit(9)
         self.assertEqual(e.receipt['ordinary_gate']['play_launcher_preparation'],'PASS_SCOPED_CONFIG_PREPARE_ONLY')
 
     def test_selected_mobility_batch_and_unchanged_lifecycle(self):
-        gate,identity=a.load_scenario()
+        selected,info=a.load_scenario()
+        self.assertEqual(info['id'],'positive-mobility')
+        self.assertEqual(len(a.observer_members(selected)),10)
+        gate,identity=a.load_scenario('ordinary-mobility-gate')
         self.assertEqual(identity['id'],'ordinary-mobility-gate')
         self.assertEqual(len(a.observer_members(gate)),7)
         module,identity=a.load_scenario('transport-integration')
@@ -1057,7 +1060,7 @@ raise SystemExit(9)
         manual=next(t for t in tasks if t['label']=='Build main mod')
         self.assertEqual(test['args'],['-B','scripts/native_activation.py','--mode','test','--expect-runner',a.RUNNER_FORMAT])
         self.assertNotIn('--candidate',manual['args'])
-        self.assertEqual(a.load_scenario()[1]['id'],'ordinary-mobility-gate')
+        self.assertEqual(a.load_scenario()[1]['id'],'positive-mobility')
 
     def test_recovery_candidate_source_and_scope(self):
         from unittest.mock import patch
@@ -1143,7 +1146,7 @@ raise SystemExit(9)
         self.assertTrue(manual['group']['isDefault'])
         bindings=json.loads((a.ROOT/'scripts/operator-keybindings.json').read_text())
         self.assertEqual({b['key']:b['command'] for b in bindings},{'ctrl+shift+b':'workbench.action.tasks.build','ctrl+shift+v':'workbench.action.tasks.test'})
-        self.assertEqual(a.load_scenario()[1]['id'],'ordinary-mobility-gate')
+        self.assertEqual(a.load_scenario()[1]['id'],'positive-mobility')
 
     def test_interactive_gate_blocks_third_boot_on_failed_capacity(self):
         from native_scenarios import mobility_diagnostics as m
@@ -1158,5 +1161,116 @@ raise SystemExit(9)
             with self.assertRaisesRegex(RuntimeError,'Candidate capacity oracle did not pass'):
                 m.collect_arms(e,a,self.p,'wrapper',m.plan_for('mobility-playtest'),None)
             self.assertEqual(boot.call_count,2)
+
+    def test_positive_three_boot_control_fail_closed(self):
+        from native_scenarios import positive_mobility as p
+        control=self.p/'control';tokens=[]
+        for index in (1,2,3):
+            token=a.prepare_control(control,index,None if index==1 else p.WORLD,positive=True);tokens.append(token)
+            self.assertEqual((control/'request').read_text().splitlines(),[token,str(index),'-' if index==1 else p.WORLD])
+            for k,v in [('client-ready','READY'),('world-claimed',p.WORLD),('terminal','READY_TO_STOP')]:self.signal(control,k,token,v)
+            if index==2:
+                with self.assertRaises(RuntimeError):a.prepare_control(control,3,p.WORLD)
+                self.signal(control,'stop-request',token,'TIMEOUT_OR_FAILURE')
+                with self.assertRaises(RuntimeError):a.prepare_control(control,3,p.WORLD,positive=True)
+                (control/'stop-request').unlink()
+        self.assertEqual(len(set(tokens)),3)
+        self.assertTrue((control.with_name('control-phase1')/'terminal').exists())
+        self.assertTrue((control.with_name('control-phase2')/'terminal').exists())
+        with self.assertRaises(RuntimeError):a.prepare_control(control,4,p.WORLD,positive=True)
+
+    def test_positive_exact_native_marker_schema(self):
+        import gzip
+        from native_scenarios import positive_mobility as p
+        path=self.p/'marker.dat';scope='1'*64+':1='+'2'*64;digest=hashlib.sha256((scope+'\n').encode()).hexdigest()
+        fields=[self.save,self.s1,'42',digest,scope]
+        def write(values,extra=b''):
+            value=';'.join(values).encode();path.write_bytes(gzip.compress(p.PREFIX+struct.pack('>H',len(value))+value+p.SUFFIX+struct.pack('>i',5023)+b'\x00'+extra))
+        write(fields);parsed,tail=p.marker_parts(path,a);self.assertEqual(parsed['seal'],42);self.assertEqual(parsed['scopes'],[scope]);self.assertEqual(tail,p.SUFFIX+struct.pack('>i',5023)+b'\x00')
+        for fault in ([*fields,scope],[*fields[:3],self.digest,scope],[*fields[:2],'0',*fields[3:]]):
+            write(fault)
+            with self.assertRaises(RuntimeError):p.marker_parts(path,a)
+        write(fields,b'junk')
+        with self.assertRaises(RuntimeError):p.marker_parts(path,a)
+
+    def positive_events(self,player,body):
+        # Synthetic rows for the host oracle only. Not a real native journal or a
+        # substitute for the independent exact Foundation replay.
+        from native_scenarios import positive_mobility as p
+        rows=[];middle=str(uuid.uuid4());roomids=[str(uuid.uuid4()) for _ in range(3)]
+        def event(k,f,seq=None):rows.append({'seq':seq if seq is not None else len(rows)+10,'kind':k,'fields':list(map(str,f))})
+        for room in roomids:event('commission.phase.v1',[room,'COMMISSIONED'])
+        event('lift.service.v1',[p.SERVICE,p.TOWER,'STANDARD',2,1,400,p.FROM+',65;'+middle+',70;'+p.TO+',75'])
+        seq=rows[-1]['seq'];event('lift.layout.v1',[p.SERVICE],seq);event('lift.car.create.v1',[p.CAR,p.SERVICE,p.FROM],seq);event('build.shaft.transfer.v1',[str(uuid.uuid4()),p.SERVICE],seq)
+        seq+=1
+        for station in (p.FROM,middle,p.TO):event('lift.station.access.v2',[p.SERVICE,station],seq)
+        def ticket(person,order,state):return [person,'1','0',p.SERVICE,p.FROM,p.TO,str(order),state,'' if state=='WAITING' else p.CAR]+(['PLAYER'] if person==player else [])
+        for person,order in ((p.NPC,1),(player,2)):event('lift.ticket.queue.v1',ticket(person,order,'WAITING'));event('lift.ticket.state.v1',ticket(person,order,'OFFERED'));event('lift.ticket.state.v1',ticket(person,order,'RIDING'))
+        for y,z in [(65,z) for z in range(8,0,-1)]+[(y,0) for y in range(65,75)]+[(75,z) for z in range(8)]:
+            op=str(uuid.uuid4());event('cell.group.attempt.v1',[op,p.TOWER,p.CAR,'1',self.s1,'1',f'{y}:{z}:iron:iron:glass','ATTEMPTED','ATTEMPT_DURABLE','synthetic']);event('cell.group.phase.v1',[op,'VERIFIED','GROUP_PHYSICAL_READBACK_CONFIRMED'])
+        event('lift.ticket.exit.v1',[p.NPC,1,0,p.TO]);event('lift.player.exit.v1',[player,2,0,p.TO]);event('person.update.v1',[p.NPC,'Fixture rider','VISITOR',p.CORRIDOR,'UNEMPLOYED','','','1',body,'ACTIVE','2','1','0']);event('trip.step.v1',[p.NPC,1,1,0]);return rows
+
+    def test_positive_journal_oracle_discriminates_shared_steps_and_exit(self):
+        from native_scenarios import positive_mobility as p
+        import copy
+        player,body=str(uuid.uuid4()),str(uuid.uuid4());events=self.positive_events(player,body);result=p.positive_journal(events,player,body,a)
+        self.assertEqual(len(result['shared_carrier_steps']),26);self.assertEqual(result['shared_vertical_steps'],list(range(65,75)))
+        for fault in ('missing_motion','no_player_board','wrong_route','quarantine','no_exit','no_walk','wrong_body','duplicate_service','wrong_offset'):
+            with self.subTest(fault=fault):
+                rows=copy.deepcopy(events)
+                if fault=='missing_motion':rows.pop(next(i for i,r in enumerate(rows) if r['kind']=='cell.group.phase.v1'))
+                elif fault=='no_player_board':rows=[r for r in rows if not (r['kind']=='lift.ticket.state.v1' and r['fields'][0]==player and r['fields'][7]=='RIDING')]
+                elif fault=='wrong_route':next(r for r in rows if r['kind']=='lift.ticket.queue.v1')['fields'][5]=p.FROM
+                elif fault=='quarantine':next(r for r in rows if r['kind']=='cell.group.phase.v1')['fields'][1]='QUARANTINED'
+                elif fault=='no_exit':rows=[r for r in rows if r['kind']!='lift.player.exit.v1']
+                elif fault=='no_walk':rows=[r for r in rows if r['kind']!='trip.step.v1']
+                elif fault=='wrong_body':next(r for r in rows if r['kind']=='person.update.v1')['fields'][8]=str(uuid.uuid4())
+                elif fault=='duplicate_service':rows.append(next(r for r in rows if r['kind']=='lift.service.v1'))
+                elif fault=='wrong_offset':next(r for r in rows if r['kind']=='cell.group.attempt.v1')['fields'][6]='65:0:iron:iron:glass'
+                with self.assertRaises(RuntimeError):p.positive_journal(rows,player,body,a)
+        rows=copy.deepcopy(events);i=next(i for i,r in enumerate(rows) if r['kind']=='cell.group.attempt.v1');attempt=copy.deepcopy(rows[i]);rows[i+1:i+1]=[{'seq':attempt['seq'],'kind':'cell.group.phase.v1','fields':[attempt['fields'][0],'PREPARED','GROUP_LATE_WAIT_NO_WRITE']},attempt]
+        self.assertEqual(p.positive_journal(rows,player,body,a)['shared_vertical_steps'],list(range(65,75)))
+
+    def test_positive_pose_oracle_requires_simultaneous_real_motion_and_ground(self):
+        from native_scenarios import positive_mobility as p
+        folder=self.p/'client-2';control=folder/'control';control.mkdir(parents=True);player,body=str(uuid.uuid4()),str(uuid.uuid4())
+        def pose(t,role,id,x,y,z,ground,gravity):return '\t'.join(map(str,(t,role,id,x,y,z,ground,gravity)))+'\n'
+        def write(fault=None):
+            server=[];client=[]
+            for t,y in enumerate(range(66,75),1):
+                server.append(pose(t,'player',player,41.5,y,1.5,'false','true'));server.append(pose(t,'npc',body,42.5,y if fault!='separate' else 65,2.5,'true','false'));client.append(pose(t,'player',player,41.5,y,1.5,'false','false' if fault=='no_arm' else 'true'))
+            for t in range(10,130):
+                server.append(pose(t,'player',player,43.5,75,16.5,'false' if fault=='server_air' else 'true','false'));server.append(pose(t,'npc',body if fault!='identity' else player,43.5,75,15.5,'true','false'));client.append(pose(t,'player',player,43.5,75,16.5,'true','true' if fault=='client_gravity' else 'false'))
+            (control/'server-poses.tsv').write_text(''.join(server));(control/'client-poses.tsv').write_text(''.join(client))
+        write();self.assertEqual(p.physical(folder,2,player,body,a)['shared_cabin_observations'],9)
+        for fault in ('separate','no_arm','server_air','client_gravity','identity'):
+            write(fault)
+            with self.assertRaises(RuntimeError):p.physical(folder,2,player,body,a)
+
+    def test_positive_orchestration_never_rejoins_failed_motion_or_replay(self):
+        from native_scenarios import positive_mobility as p
+        from types import SimpleNamespace
+        from unittest.mock import patch,Mock
+        for fault in (None,'seed','motion','physical','replay'):
+            with self.subTest(fault=fault):
+                root=self.p/(fault or 'complete');root.mkdir();client=root/'client';evidence=root/'evidence';evidence.mkdir();world=client/'saves'/p.WORLD;world.mkdir(parents=True);(world/'level.dat').write_bytes(b'world')
+                jar=evidence/'candidate.jar';jar.write_bytes(b'jar');e=SimpleNamespace(client=client,evidence=evidence,receipt={'jar':{'sha256':a.sha(jar)},'stages':[]},save=Mock(),stage_selected_client=Mock(return_value=jar))
+                player,body=str(uuid.uuid4()),str(uuid.uuid4());data=b''
+                def boot(index,expected_world,positive=False):
+                    nonlocal data
+                    self.assertTrue(positive);self.assertEqual(expected_world,None if index==1 else p.WORLD)
+                    folder=evidence/f'client-{index}';folder.mkdir();(folder/'latest.log').write_text('synthetic');data+=bytes([index]);(folder/'foundation-v1.journal').write_bytes(data);e.receipt['stages'].append({'token':str(uuid.uuid4())});return {'seal':index},p.WORLD
+                e.boot_client=Mock(side_effect=boot)
+                def seed(*args):
+                    if fault=='seed':raise RuntimeError('seed fault')
+                    folder=evidence/'positive-fixture';folder.mkdir();(folder/'seed.journal').write_bytes(data);return {'seal':1}
+                def verify(sig):
+                    if fault==sig:raise RuntimeError(sig+' fault')
+                    return {'verified':sig}
+                with patch.object(p,'signals',side_effect=lambda folder,index,*args:{'player':player,'day':1} if index==1 else {'body':body}),patch.object(a,'verify_ordinary_loader',return_value={}),patch.object(a,'raw_boundaries',side_effect=lambda path,**kw:{'sha256':a.sha(path),'sequence':len(path.read_bytes()),'selected_events':[]}),patch.object(a,'verify_empty_world'),patch.object(p,'verify_boundary',side_effect=lambda folder,life,*args:life),patch.object(p,'install_seed',side_effect=seed),patch.object(p,'positive_journal',side_effect=lambda *args:verify('motion')),patch.object(p,'physical',side_effect=lambda *args:verify('physical')),patch.object(p,'replay_audit',side_effect=lambda *args:verify('replay')):
+                    if fault is None:self.assertEqual(p.run(e,a),p.PASS_STATE);self.assertEqual(e.boot_client.call_count,3)
+                    else:
+                        with self.assertRaises(RuntimeError):p.run(e,a)
+                        self.assertEqual(e.boot_client.call_count,1 if fault=='seed' else 2);self.assertNotIn('native',e.receipt)
 
 if __name__=='__main__': unittest.main(verbosity=2)

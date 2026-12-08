@@ -1,0 +1,9 @@
+positive-seed-compile 0 
+positive-seed-owners 0 POSITIVE_FIXTURE_READY cells=1159 sections=19 doors=6 native=NOT_RUN
+
+HOST_INSTALL_PASS synthetic player/control, actual native input, local Foundation classes only
+positive-replay-audit-2 1 Exception in thread "main" java.lang.IllegalStateException: exact single Fleet service/layout
+	at com.simblocktower.testfixture.PositiveMobilityAudit.require(PositiveMobilityAudit.java:19)
+	at com.simblocktower.testfixture.PositiveMobilityAudit.main(PositiveMobilityAudit.java:29)
+
+HOST_REPLAY_NEGATIVE_PASS seed not commissioned

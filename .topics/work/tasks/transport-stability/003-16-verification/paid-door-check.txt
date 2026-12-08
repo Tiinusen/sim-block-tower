@@ -1,0 +1,38 @@
+PASS legacy direct payment proof cannot admit paid pair
+PASS unknown debit cannot admit paid pair
+PASS durable payment and exact order admitted
+PASS two actual paid crew memberships
+PASS no lease without workplace
+PASS dispatch selects support before door leaves
+PASS real route reserved to support workplace
+PASS logical arrival without body cannot build
+PASS ordinary paid support built through crew commands
+PASS zero-duration paid pair admission denied
+PASS dispatch selects lower as one grouped task
+PASS whole column reserved by one durable workplace
+PASS no competing or same-worker independent upper lease
+PASS unloaded companion prevents timed start
+PASS unconfirmed body prevents timed start
+PASS timed pair work starts only after body/site proof
+PASS no elapsed-time-only credit
+PASS configured paid duration earned
+PASS raw build executor cannot bypass paid CrewWork
+PASS attempt uses durable workplace epoch, transient lease released
+PASS body observation loss after ACK prevents effect
+PASS reconfirmed body cannot inherit old observation epoch
+PASS site loss after ACK prevents effect
+PASS companion unload after ACK prevents effect
+PASS fresh microstep lease under same paid mandate completes one paired effect
+PASS no premature confirmation or half writes
+PASS journal restore reconstructs whole column reservation
+PASS checkpoint retains paid scope and earned time
+PASS restart does not invent body proof
+PASS restart requires fresh paired after-readback
+PASS verified pair receipt confirms both tasks after restart without duplicate effect
+PASS completed pair keeps workplace until clearance
+PASS unsafe clearance keeps entire reservation
+PASS whole reservation released after clearance
+PASS replay preserves paid completion and release
+PASS captured actual paid attempt frame
+PASS replay rejects wrong paid workplace epoch
+PAID_DOOR_CREW_CHECKS=37

@@ -20,13 +20,15 @@ final class OrdinaryMobilityRuntime implements AutoCloseable {
     private final NativePlayerCarrier.Wire wire;
     private CanonicalMobilityScope selected;
     private CanonicalMobilityScope.Effects effects;
-    private NativeLiftAccess lift;
+    private NativeLiftAccess lift;private NativeLiftCalls calls;
     private boolean installed,revoked,closed;
     private long checkedSequence=-1;
     OrdinaryMobilityRuntime(ServerFoundationRuntime runtime,NativePlayerCarrier.Wire wire){this.runtime=runtime;this.wire=Objects.requireNonNull(wire);}
     /** Only after the real port Post, never in the journal replay or on a client packet. */
     void advance(){
-        if(closed||revoked||installed||!runtime.root.healthy()||!runtime.lane.idle())return;
+        if(closed||revoked||!runtime.root.healthy())return;
+        if(installed){calls.advance();return;}
+        if(!runtime.lane.idle())return;
         if(selected==null){
             if(checkedSequence==runtime.root.sequence())return;
             checkedSequence=runtime.root.sequence();
@@ -46,7 +48,7 @@ final class OrdinaryMobilityRuntime implements AutoCloseable {
         runtime.installPlayerCarrier(wire);
         var stops=p.access().stops().stream().map(t->new NativeLiftAccess.StationAccess(t.station(),t.queue(),t.egress(),t.through(),t.walk())).toList();
         lift=runtime.openLiftAccess(selected.service().id(),p.access().palette(),stops);
-        effects=new CanonicalMobilityScope.Effects(runtime.root,selected);
+        effects=new CanonicalMobilityScope.Effects(runtime.root,selected);calls=new NativeLiftCalls(runtime,lift,selected);
         // Missing proof ports remain negative. No free build/payment path, no new
         // population, no virtual mobility and no inferred revenue.
         var driver=runtime.root.driver(new SimulationDriver.Ports(presence::qualified,(o,period,t)->CashTypes.RevenueProof.UNKNOWN,movement,(person,trip)->false,null,0,null,0,movement),Set.of(Mode.WALK,Mode.LIFT),64,null,0,null,null,lift.ports(accessPolicy()));
@@ -76,7 +78,7 @@ final class OrdinaryMobilityRuntime implements AutoCloseable {
         }
         return true;
     }
-    void halt(){if(!revoked){revoked=true;if(selected!=null)runtime.root.lifts.invalidateShaftObservation(selected.service().id());}}
+    void halt(){if(!revoked){revoked=true;if(calls!=null)calls.close();if(selected!=null)runtime.root.lifts.invalidateShaftObservation(selected.service().id());}}
     boolean stationsCurrent(){return current()&&runtime.root.stationAccessCommissioning.currentPlan(selected.service().id(),runtime.port).filter(selected.stations()::equals).isPresent();}
     boolean walkCell(UUID person,long trip,int leg,CellKey cell){
         if(!current())return false;
@@ -90,5 +92,7 @@ final class OrdinaryMobilityRuntime implements AutoCloseable {
         if(!stationsCurrent())return Transition.done(new WorldMutationGateway.Result(WorldMutationGateway.Code.PENDING,"ORDINARY_PROFILE_WAIT"));
         return effects.execute(g,recovery,runtime.port,()->recovery?runtime.root.world.planReopenRestoredGroup(g,port):runtime.root.world.planGroupAdvance(g,port));
     }
-    @Override public void close(){if(closed)return;closed=true;if(lift!=null){lift.close();lift=null;}}
+    void openCall(net.minecraft.server.level.ServerPlayer player,CellKey at){if(calls!=null&&!revoked)calls.open(player,at);else player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Lift is not in service."));}
+    void chooseCall(net.minecraft.server.level.ServerPlayer player,UUID nonce,UUID station){if(calls!=null&&!revoked)calls.choose(player,nonce,station);}
+    @Override public void close(){if(closed)return;closed=true;if(calls!=null)calls.close();if(lift!=null){lift.close();lift=null;}}
 }

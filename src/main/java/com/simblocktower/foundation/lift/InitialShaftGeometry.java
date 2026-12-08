@@ -10,7 +10,9 @@ import static com.simblocktower.foundation.lift.ShaftSpaceIndex.*;
  * Does not build, claim, reserve, observe or prove a shaft. */
 public final class InitialShaftGeometry {
     private InitialShaftGeometry(){}
-    public record Proposal(Service service,Layout layout,UUID car,UUID station,CabinGeometry.Palette palette){
+    public record Proposal(Service service,Layout layout,UUID car,UUID station,CabinGeometry.Palette palette,boolean callControls){
+        /** Retain old exact declarations and replay geometry. */
+        public Proposal(Service service,Layout layout,UUID car,UUID station,CabinGeometry.Palette palette){this(service,layout,car,station,palette,false);}
         public Proposal{Objects.requireNonNull(service);Objects.requireNonNull(layout);Objects.requireNonNull(car);Objects.requireNonNull(station);Objects.requireNonNull(palette);}
     }
     public record Plan(Proposal proposal,Map<CellKey,String> exact,Set<CellKey> exclusive,Set<CellKey> supports,Box volume){
@@ -59,6 +61,10 @@ public final class InitialShaftGeometry {
             var door=StationDoor.shape(s,l,station.node(),false);
             exact.putAll(door.leaves());exclusive.addAll(door.leaves().keySet());supports.addAll(door.supports());exclusive.addAll(door.supports());
             door.supports().forEach(exact::remove);
+            if(p.callControls()){
+                var button=StationCallButton.at(s,l,station.node());
+                if(!"stone".equals(exact.replace(button.cell(),button.target())))throw new IllegalArgumentException("call control not in fixed frontage");
+            }
         }
         return new Plan(p,exact,exclusive,supports,v);
     }

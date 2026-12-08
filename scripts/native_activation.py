@@ -552,12 +552,34 @@ def verify_boundary(life, journal, prior=None):
 
 
 
+def verify_ordinary_loader(text,installed,api):
+    # Existing real-loader log grammar; no guessing from staged files or observer presence.
+    lists=re.findall(r'Mod List:\s*Name Version \(Mod Id\)\s*\n((?:[ \t]+[^\r\n]+\r?\n)+)',text)
+    api.require(len(lists)==1,'Expected one actual loader mod list')
+    mods=re.findall(r'\(([a-z][a-z0-9_]+)\)\s*$',lists[0],re.M)
+    api.require(len(mods)==len(set(mods)) and set(mods)=={'minecraft','neoforge','simblocktower','sbtactivationtest'},'Unexpected ordinary-gate mods: '+str(mods))
+    paths=re.findall(r'^\s*- simblocktower \(jar\(([^\r\n]+)\)\)\s*$',text,re.M)
+    norm=lambda p:os.path.normcase(str(p).replace('\\','/'))
+    api.require(len(paths)==1 and norm(paths[0])==norm(installed),'Ordinary gate did not load inspected product JAR')
+    return {'mods':sorted(mods),'loaded_jar':paths[0],'sha256':api.sha(installed)}
+
+
+def verify_empty_world(journal,index,api):
+    """The only allowed durable work is binding, scheduler boot and native seals.
+    Count every event; a denied command must not create product state."""
+    expected=['save.bind.v1','save.world.open.v1','job.boot.v1','save.world.seal.v1']
+    if index==2: expected+=['save.world.open.v1','job.boot.v1','save.world.seal.v1']
+    events=journal['selected_events']
+    api.require([e['kind'] for e in events]==expected and [e['seq'] for e in events]==list(range(1,len(expected)+1)) and journal['sequence']==len(expected),'Unexpected product or multi-event journal in empty world')
+    api.require([e['fields'] for e in events if e['kind']=='job.boot.v1']==[[str(i)] for i in range(1,index+1)],'Unexpected scheduler boot identity')
+
 # Only the selected profile is imported/executed. A new scenario must register a
 # fixed module and own its specific source tree and oracle. No arbitrary path or
 # all-scenarios fallback is accepted.
 SCENARIO_SELECTION = 'scripts/selected-native-test.json'
 SCENARIO_REGISTRY = {'lifecycle-smoke': 'native_scenarios.lifecycle_smoke',
                      'ordinary-mobility-gate': 'native_scenarios.lifecycle_smoke',
+                     'positive-mobility': 'native_scenarios.positive_mobility',
                      'mobility-diagnostics': 'native_scenarios.mobility_diagnostics',
                      'transport-integration': 'native_scenarios.mobility_diagnostics',
                      'scaffold-only': 'native_scenarios.mobility_diagnostics',
@@ -674,8 +696,8 @@ def read_signal(control,name,token):
     return lines[1]
 
 
-def prepare_control(control,index,expected_world=None):
-    require(index in (1,2),'Unknown test phase')
+def prepare_control(control,index,expected_world=None,*,positive=False):
+    require(index in ((1,2,3) if positive else (1,2)),'Unknown test phase')
     require(not redirect(control),'Redirected control directory')
     if index==1:
         require(expected_world is None and not control.exists(),'Unexpected existing client session')
@@ -683,18 +705,18 @@ def prepare_control(control,index,expected_world=None):
         require(valid_world_name(expected_world),'Invalid restart target')
         require(safe_local_file(control/'request',control),'Prior session request missing')
         lines=(control/'request').read_text(encoding='utf-8').splitlines()
-        require(len(lines)==3 and lines[1:]==['1','-'] and str(uuid.UUID(lines[0]))==lines[0],'Prior request invalid')
+        require(len(lines)==3 and lines[1:]==[str(index-1),'-' if index==2 else expected_world] and str(uuid.UUID(lines[0]))==lines[0],'Prior request invalid')
         token=lines[0]
         require(read_signal(control,'client-ready',token)=='READY'
                 and read_signal(control,'world-claimed',token)==expected_world
                 and read_signal(control,'terminal',token)=='READY_TO_STOP'
                 and read_signal(control,'stop-request',token) is None,'Prior session markers do not authorize restart')
-        archive=control.with_name(control.name+'-phase1')
+        archive=control.with_name(control.name+'-phase'+str(index-1))
         require(not archive.exists() and not redirect(archive),'Prior marker archive already exists')
         control.rename(archive)
     control.mkdir()
     token=str(uuid.uuid4())
-    (control/'request').write_text(f'{token}\n{index}\n{expected_world if index==2 else "-"}\n',encoding='utf-8')
+    (control/'request').write_text(f'{token}\n{index}\n{expected_world if index>1 else "-"}\n',encoding='utf-8')
     return token
 
 
@@ -991,9 +1013,12 @@ class Execution:
                             directory(dest.parent); shutil.copy2(marker,dest)
         return folder
 
-    def boot_client(self,index,expected_world=None,*,ordinary_gate=False):
+    def boot_client(self,index,expected_world=None,*,ordinary_gate=False,positive=False):
         control=self.client/'sbt-activation-control'
-        token=prepare_control(control,index,expected_world)
+        require(not positive or (not ordinary_gate and self.scenario_identity['id']=='positive-mobility'),'Wrong positive boot scope')
+        token=prepare_control(control,index,expected_world,positive=True) if positive else prepare_control(control,index,expected_world)
+        if positive:
+            with (control/'test-profile').open('x',encoding='utf-8') as f: f.write(token+'\nPOSITIVE_MOBILITY_V1\n')
         if ordinary_gate:
             with (control/'test-profile').open('x',encoding='utf-8') as f: f.write(token+'\nORDINARY_MOBILITY_GATE_V1\n')
         path=self.evidence/f'client-{index}-console.log'
@@ -1005,7 +1030,7 @@ class Execution:
         self.receipt['stages'].append(row); self.save()
         print('Stage:',row['name'],flush=True)
         if index==1:
-            if ordinary_gate: print('Automatic fresh Creative Superflat seed. No operator input required.',flush=True)
+            if ordinary_gate or positive: print('Automatic fresh Creative Superflat seed. No operator input required.',flush=True)
             else: print('Historical manual seed: create ONE new Creative Superflat world. Any name. Then leave the game focused; it will close automatically.',flush=True)
         else:
             print('Automatic restart of the same verified save. No operator input needed.',flush=True)
@@ -1014,7 +1039,7 @@ class Execution:
                 proc=subprocess.Popen(host_command(command),cwd=self.client_project,env=self.env,
                                       stdout=out,stderr=subprocess.STDOUT, **process_group())
                 try:
-                    row.update(watch_client(proc,control,token,expected_world,log=LiveLog(path)))
+                    row.update(watch_client(proc,control,token,expected_world,log=LiveLog(path),**({"run_wait":420} if positive else {})))
                     row['exit']=proc.returncode
                     row['state']='EXITED'
                 except BaseException:
@@ -1051,7 +1076,7 @@ class Execution:
         require(sha(installed)==self.receipt['jar']['sha256'],'Candidate jar mismatch')
         options=self.client_project/self.scenario.OPTIONS_FILE
         defaults=client_options(options.read_text(encoding='utf-8'))
-        if self.scenario_identity['id']=='ordinary-mobility-gate': defaults=ordinary_gate_options(defaults)
+        if self.scenario_identity['id'] in ('ordinary-mobility-gate','positive-mobility'): defaults=ordinary_gate_options(defaults)
         (self.client/'options.txt').write_text(defaults,encoding='utf-8')
         shutil.copy2(self.client/'options.txt',self.evidence/'client-options.txt')
         # No client preparation reuses a prior game directory or normal .minecraft options.
@@ -1286,6 +1311,8 @@ def execute_fresh(mode,preflight_only=False,scenario_id=None,candidate_id=None):
             e.scenario,e.scenario_identity=selected
             if e.scenario_identity['id']=='ordinary-mobility-gate':
                 e.receipt['ordinary_gate']=e.scenario.initial_gate_receipt()
+            elif e.scenario_identity['id']=='positive-mobility':
+                e.receipt['positive_mobility']=e.scenario.initial_receipt()
             print('Selected native scenario:',e.scenario_identity['id'],flush=True)
         print(f'Run {e.run_id}: {mode}; disposable output {e.run}',flush=True)
         try:

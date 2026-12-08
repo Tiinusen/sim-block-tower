@@ -1,0 +1,48 @@
+{
+  "scope": "host fixture and runner controls; native current production NOT_RUN; no human acceptance",
+  "predecessor_workspace_sha256": "f58807e20270baffad81fc0d4021d9fa6a7dee49a097e14ee3230ead4861cb7f",
+  "predecessor_count": 2809,
+  "production_members": 148,
+  "production_map_sha256": "e19414c66a41e9b8649abc22372bf7f8a8a68a50e738bc7f6b082cd292ad2261",
+  "historical_tests_unchanged": 56,
+  "modified": {
+    "README.md": "af2b8bb7452967fddb21b2be4a21e6b5f92ac8917739ef4d8cfef91b8795c58b",
+    "scripts/activation_checks.py": "a284c075d401fa3d45bad3e34eb5735178b5e7937546125e2d0c4c97cc137f6c",
+    "scripts/native_activation.py": "0288e8009addd6dacff8e9d59238e02411597c9fee88524baf0b6f3be883051f",
+    "scripts/native_scenarios/lifecycle_smoke.py": "0902eb8f7f5beabc60672c3f81da3a0dc99116807ef7b320e50d4fa1b17243fa",
+    "scripts/selected-native-test.json": "6fcfda7d65e11d08b501d5cab9bfeb96263b6e536eb43bd3fed4376c8a7c3114"
+  },
+  "added_test_inputs": {
+    "scripts/native-positive/TEST-CLIENT-OPTIONS.defaults.txt": "281e655b1f264a511fad1c1afa620a46c52b5cde9e7bdf5a8194938013a38f44",
+    "scripts/native-positive/build.gradle": "dd4c523125e334cdd7ee17a0ab3c5e6f5f90f8c11a5a021c24c16ea0df95740f",
+    "scripts/native-positive/fixture/PositiveMobilityAudit.java": "c2badaa0135404cca7643b3af7a9d05e3695de6c6051bc97e87fd7105f6f0070",
+    "scripts/native-positive/fixture/PositiveMobilitySeed.java": "37fd746d325fc0690a20584cd03df99a948b1cb53d723a31680adeca744bf360",
+    "scripts/native-positive/settings.gradle": "db28aea8b201ce654c5fb2dfe12d7314d4470efbb25127dc75e7da496894d5eb",
+    "scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationClient.java": "0adb2a5f3c45b924e90e3c54da1aa3dfa3e8b0432fcf668532b6054103823a71",
+    "scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationSignals.java": "89262b06b4936daec7aa5e476d3756a76d38c4b8a01509bfb0a380090eb3f792",
+    "scripts/native-positive/src/main/java/com/simblocktower/activationtest/ActivationTest.java": "dea78ec0c036c64610bbec6c8f40d4e5bde2027be81675739350b470d8d365a7",
+    "scripts/native-positive/src/main/java/com/simblocktower/activationtest/PositiveFixture.java": "ec3aff2f8f6aeb61763e0ac9c0cb15cd9c28ef02845cedebfa38a861eddc2685",
+    "scripts/native-positive/src/main/resources/META-INF/neoforge.mods.toml": "aa99bc311207fefdcd66accf419a0cc545aef0c2e389fe69c69cd662cd748c08",
+    "scripts/native_scenarios/positive_mobility.py": "20db876a935cb2aaa8683814f33f52c4667ac66464ac408671a278a901e9c715"
+  },
+  "results": {
+    "activation_controls_passed": 71,
+    "fixture_owner_flow": "PASS_SYNTHETIC_PHYSICAL_INPUT",
+    "local_host_install": "PASS_ACTUAL_PRIOR_EMPTY_INPUT_SYNTHETIC_CONTROL_LOCAL_FOUNDATION_ONLY",
+    "local_replay_audit_negative": "PASS_REJECT_UNCOMMISSIONED_SEED",
+    "local_replay_audit_positive": "NOT_RUN",
+    "native_current": "NOT_RUN",
+    "inherited_exact_source_foundation_suites_passed": 54,
+    "inherited_exact_source_focused_controls_passed": 436
+  },
+  "material_hashes": {
+    ".topics/work/tasks/transport-stability/003-17-verification/activation-checks.txt": "73cd9d0ac58622e9f1e6881e0977b25f5ffb132245cad2f1c4443ebe794386a8",
+    ".topics/work/tasks/transport-stability/003-17-verification/fixture-cells.tsv": "7e0930bc88182377d6cc3d83d3fffe5a5e9ea6e5d0246be20ce0628df863067c",
+    ".topics/work/tasks/transport-stability/003-17-verification/fixture-owners.txt": "4d6d65410f978e906c1f42f29378a06ff36ab119c34cf161f5a7298ae2988b6c",
+    ".topics/work/tasks/transport-stability/003-17-verification/initial-fixture-clock-failure.txt": "8cceeb93a68c94d45546dc30d4e9988706d37a5861342290e861cf231ab23155",
+    ".topics/work/tasks/transport-stability/003-17-verification/java-version.txt": "bf61371a588e139353579c26bedbc9693004380fe8e053aa012cb6f7d2c43f20",
+    ".topics/work/tasks/transport-stability/003-17-verification/local-host-install-control.py": "2716041ce7081c77fe80b9fcab285a464d94c6ffac15992221ee87a195dc682f",
+    ".topics/work/tasks/transport-stability/003-17-verification/local-host-install-control.txt": "e514c780a89d64b61ee8fa6cafcb42f6ea35ec82ccb63c85017efd99763b1a6c",
+    ".topics/work/tasks/transport-stability/003-17-verification/local-host-install-receipt.json": "b2360878a889d16f6dd23ec528da9870b4f29c38b6d901c7c71fecb2ef5d74dc"
+  }
+}

@@ -1,0 +1,56 @@
+PASS ordinary section not privileged
+PASS open or mismatched halves rejected
+PASS unverified support blocks pair
+PASS half cancellation rejected before effect
+PASS raw pair confirmation without group receipt rejected
+PASS upper cannot act independently
+PASS competing upper assignment blocks pair
+PASS single-cell port rejected even if permissive
+PASS unproven door never adopted
+PASS unloaded upper blocks initial claim
+PASS physical exposure gate blocks baseline
+PASS body or permission preflight wait causes no effect
+PASS raw single-cell stage cannot bypass pair
+PASS durable attempt precedes all physical effects
+PASS raw group invocation cannot use armed build authority
+PASS unload after attempt prevents effect
+PASS new assignment cannot inherit prior attempt
+PASS one group writes both leaves with readback
+PASS group receipt does not yet verify build tasks
+PASS post-effect cancellation cannot erase pending confirmation
+PASS raw half confirmation rejected even with group receipt
+PASS duplicate half phase rejected before append
+PASS fresh physical gate required after receipt
+PASS support reload needed after receipt
+PASS both build tasks verified in one later frame
+PASS no individual leaf writes or duplicate effect
+PASS restart never invents task confirmation (complete=false,partial=false)
+PASS orphan or partial group is quarantined
+PASS whole group fenced CellKey[dimension=world, x=41, y=64, z=12]
+PASS whole group fenced CellKey[dimension=world, x=41, y=65, z=12]
+PASS whole group fenced CellKey[dimension=world, x=41, y=66, z=12]
+PASS matching physical state cannot bypass quarantine
+PASS restart never invents task confirmation (complete=false,partial=true)
+PASS orphan or partial group is quarantined
+PASS whole group fenced CellKey[dimension=world, x=41, y=64, z=12]
+PASS whole group fenced CellKey[dimension=world, x=41, y=65, z=12]
+PASS whole group fenced CellKey[dimension=world, x=41, y=66, z=12]
+PASS matching physical state cannot bypass quarantine
+PASS restart never invents task confirmation (complete=true,partial=false)
+PASS verified group needs fresh native-like gate on restart
+PASS completed receipt confirms only after fresh readback, no repeated effect
+PASS persisted pair confirmation frame has two phases
+PASS replay rejects incomplete pair confirmation frame
+PASS deterministic reviewed plan identity
+PASS all 780 cells partitioned without duplicates
+PASS exact exclusive partition
+PASS six paired door sections across three stops
+PASS all six paired placements, zero half-block writes
+PASS all generated construction tasks physically verified in synthetic world
+PASS generated and built scope qualifies commissioning
+PASS actual one-frame Fleet registration from generated scope
+PASS exact 378 cells transferred
+PASS registration grants no movement authority
+PASS real journal replay preserves transfer
+PASS real checkpoint replay preserves transfer
+INITIAL_DOOR_CONSTRUCTION_CHECKS=55

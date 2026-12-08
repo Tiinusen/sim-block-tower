@@ -1,0 +1,24 @@
+PASS stale proposal acquires no watches
+PASS busy lane cannot acquire preparation
+PASS logical proposal acquires scope without observing or granting access
+PASS same Post cannot be used as fresh observation
+PASS unloaded observation waits without journal command
+PASS loaded scope submits one existing lane command, no grant before ACK
+PASS close before planning rejects queued registration and releases once
+PASS unload between submission and planning rejects and releases
+PASS persisting journal is not physical access
+PASS durable ACK alone is not attachment proof
+PASS ACK observation requires another Post
+PASS fresh exact plan after later Post
+PASS unload revokes current plan without cached permission
+PASS fresh loaded readback can recover while scope retained
+PASS registration never reconciles cabin or writes world
+PASS successful preparation scope closed exactly once
+PASS restored profile gets logical scope but no startup proof
+PASS restored but unavailable world stays unavailable
+PASS restart fresh readback without rewriting profile
+PASS changed room generation fails closed and releases scope
+PASS invalidation retains durable service without cabin authority
+PASS failed scope not double released by stop
+PASS stale registered profile cannot regain lease
+STATION_ATTACHMENT_CHECKS=23

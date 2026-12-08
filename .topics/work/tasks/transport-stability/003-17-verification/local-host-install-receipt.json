@@ -1,0 +1,29 @@
+{
+  "boundary": "HOST_ONLY_SYNTHETIC_CONTROL_AND_LOCAL_FOUNDATION_CLASSES; original native input unmodified; no Minecraft",
+  "source_input_hashes": {
+    "foundation-v1.journal": "e477d440ddc2b41c2069a0dab226499021f8cbbd94d72fc9e41f9a3eaf98ee64",
+    "level.dat": "a460e2d460ef8c60584bc360548962c3da524d42a636448e0ef3fb9ff3d027d2",
+    "control/seed-requested": "f2980506bc5881e2cc871d860f9a344264f7ee58eab6552beeb5132b73f270dc",
+    "control/world-claimed": "f2980506bc5881e2cc871d860f9a344264f7ee58eab6552beeb5132b73f270dc",
+    "control/request": "902c4926bb19ca3356bfba88c5aa25177f987ade3f8651540824ace146c9e1a8",
+    "control/terminal": "5aa997154e611fbe57bc127c07f5871106f4d2bf035e147a9681672bf3662bf7",
+    "control/client-ready": "c9c28eebda3b7dd92ec90b06a49d10ab7c161e8094f625b32dcaeb925e7362fa",
+    "control/seed-player": "194c9f6ff941ecad84e42f09f21535787fc40d194b41b63ad6f1134a424ef6b0",
+    "control/test-profile": "90370a787484435516589e7e788fb054559ea4988bca327458f46a34cd3102ce",
+    "native-marker/dimensions/minecraft/overworld/data/simblocktower/world_identity.dat": "3f4c65147b3558232f15dd64cc7c9594f1b5647614e742e0c2b7e7263c6f8fa0"
+  },
+  "fixture": {
+    "save": "26c375df-81b4-418e-9817-52c0979fa2f9",
+    "session": "2469edf9-4e78-41d3-a510-e9a35a7edb32",
+    "seal": 6553,
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binding": "26c375df-81b4-418e-9817-52c0979fa2f9;2469edf9-4e78-41d3-a510-e9a35a7edb32;6553;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "journal_sha256": "36b14e616d2195bcc8f18ce148029fe92cb7137fc8955690d7a85bb1434678f1",
+    "cells_sha256": "7e0930bc88182377d6cc3d83d3fffe5a5e9ea6e5d0246be20ce0628df863067c",
+    "properties_sha256": "9d074aca020ecafba74db734f70561fe14bb0e47e534174c5dfa17ea7a97be10",
+    "scope": "TEST_ONLY_SYNTHETIC_CONSTRUCTION",
+    "player": "00000000-0000-0000-0000-00000000abcd"
+  },
+  "installed_marker_sha256": "ad24c97a36d7590a1aa62bcd18d27400f7f275ab110b0d69012b1050e542fa72",
+  "local_class_jar_sha256": "d01a521c3fa333f951439edcaf58b7604cc6c92ee58163564d7b7f886c63f2db"
+}

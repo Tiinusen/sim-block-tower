@@ -1,0 +1,808 @@
+--- a/src/main/java/com/simblocktower/foundation/InitialMobilityPlan.java
++++ b/src/main/java/com/simblocktower/foundation/InitialMobilityPlan.java
+@@ -29,15 +29,19 @@
+     /** Command grammar is intentionally exact, not a balance default. Heights are standing feet. */
+     public static InitialMobilityPlan parse(TowerId tower,String text){
+         if(text==null||text.length()>256)throw new IllegalArgumentException("commission arguments bound");
+-        var a=text.strip().split(" +",-1);if(a.length!=10)throw new IllegalArgumentException("service-uuid x z axis y0 y1 y2 capacity ticks-per-block boarding-window");
+-        return derive(tower,UUID.fromString(a[0]),Integer.parseInt(a[1]),Integer.parseInt(a[2]),Axis.valueOf(a[3]),List.of(Integer.parseInt(a[4]),Integer.parseInt(a[5]),Integer.parseInt(a[6])),Integer.parseInt(a[7]),Long.parseLong(a[8]),Long.parseLong(a[9]));
++        var a=text.strip().split(" +",-1);if(a.length!=10&&a.length!=11)throw new IllegalArgumentException("service-uuid x z axis y0 y1 y2 capacity ticks-per-block boarding-window [legacy]");
++        boolean controls=a.length==10;if(!controls&&!a[10].equals("legacy"))throw new IllegalArgumentException("unknown declaration version");
++        return derive(tower,UUID.fromString(a[0]),Integer.parseInt(a[1]),Integer.parseInt(a[2]),Axis.valueOf(a[3]),List.of(Integer.parseInt(a[4]),Integer.parseInt(a[5]),Integer.parseInt(a[6])),Integer.parseInt(a[7]),Long.parseLong(a[8]),Long.parseLong(a[9]),controls);
+     }
+     public static InitialMobilityPlan derive(TowerId tower,UUID service,int x,int z,Axis axis,List<Integer> heights,int capacity,long ticks,long window){
++        return derive(tower,service,x,z,axis,heights,capacity,ticks,window,true);
++    }
++    private static InitialMobilityPlan derive(TowerId tower,UUID service,int x,int z,Axis axis,List<Integer> heights,int capacity,long ticks,long window,boolean controls){
+         validateBounds(heights,capacity,ticks,window);
+         var layout=new Layout("minecraft:overworld",x,z,axis,4,5,VerticalReference.STANDING_FEET);
+         var stations=new ArrayList<Station>();var rooms=new ArrayList<Room>();
+         for(int i=0;i<3;i++){var r=room(tower,service,layout,heights.get(i),i);rooms.add(r);stations.add(new Station(r.station().id(),heights.get(i)));}
+-        var s=new Service(service,tower,Profile.STANDARD,capacity,ticks,window,stations);var proposal=new Proposal(s,layout,id(service,"car"),stations.getFirst().node(),new CabinGeometry.Palette("iron","iron","glass"));
++        var s=new Service(service,tower,Profile.STANDARD,capacity,ticks,window,stations);var proposal=new Proposal(s,layout,id(service,"car"),stations.getFirst().node(),new CabinGeometry.Palette("iron","iron","glass"),controls);
+         var shaft=InitialShaftConstructionPlan.derive(proposal);var edges=new ArrayList<Edge>();
+         for(int i=0;i<3;i++)for(int j=0;j<3;j++)if(i!=j)edges.add(new Edge(id(service,"lift:"+i+":"+j),stations.get(i).node(),stations.get(j).node(),Mode.LIFT,Math.multiplyExact(Math.abs((long)heights.get(i)-heights.get(j)),ticks),1,true));
+         var all=new HashSet<>(shaft.geometry().cells());for(var r:rooms)for(var section:List.of(r.floor(),r.section()))for(var spec:section.specs())if(!all.add(spec.cell()))throw new IllegalArgumentException("overlapping commissioning cells");
+--- /dev/null
++++ b/src/main/java/com/simblocktower/foundation/LiftCallSelection.java
+@@ -0,0 +1,66 @@
++package com.simblocktower.foundation;
++
++import com.simblocktower.foundation.core.Ids.CellKey;
++import com.simblocktower.foundation.journal.Transition;
++import com.simblocktower.foundation.lift.*;
++import com.simblocktower.foundation.lift.LiftTypes.*;
++import com.simblocktower.foundation.navigation.RouteNetwork.*;
++import com.simblocktower.foundation.navigation.RoutePlanner;
++import com.simblocktower.foundation.person.PersonRegistry.Person;
++import com.simblocktower.foundation.world.WorldCellsPort;
++import com.simblocktower.foundation.world.WorldCellsPort.Availability;
++import java.util.*;
++import java.util.function.Predicate;
++
++/** Ordinary server-owned call selection, no new queue or durable menu state.
++ * Source button, membership, commissioned scope and exact route revisions are checked
++ * both for presentation and in the eventual Fleet command. Body evidence remains native. */
++public final class LiftCallSelection {
++    private final SimulationRoot root;private final CanonicalMobilityScope scope;
++    public record Choice(UUID station,int floor,int height,Leg route){}
++    public record Offer(UUID player,UUID service,UUID from,StationCallButton button,long membershipGeneration,List<Choice> choices){
++        public Offer{choices=List.copyOf(choices);}
++    }
++    public LiftCallSelection(SimulationRoot root,CanonicalMobilityScope scope){this.root=Objects.requireNonNull(root);this.scope=Objects.requireNonNull(scope);}
++    public boolean member(UUID player){return root.people.externalPlayerIdentity(player)&&root.towers.membership(player).filter(m->m.tower().equals(scope.service().tower())).isPresent();}
++    private boolean buttonCurrent(StationCallButton button,WorldCellsPort world){
++        var task=root.builds.claimAt(button.cell()).orElse(null);
++        if(task==null||!task.tower().equals(scope.service().tower())||!button.target().equals(task.spec().target())||!root.builds.verifiedTaskOwnershipCurrent(task)||root.repairs.damage(button.cell()).isPresent())return false;
++        var sample=world.observe(button.cell());return sample.availability()==Availability.ENTITY_TICKING&&button.target().equals(sample.fingerprint())&&world.roomExposureAllowed(List.of(button.cell()));
++    }
++    private boolean eligible(UUID player,WorldCellsPort world){
++        return scope.current(root,world)&&root.stationAccessCommissioning.currentPlan(scope.service().id(),world).filter(scope.stations()::equals).isPresent()&&member(player)&&root.lifts.ticket(player).isEmpty()&&!root.lifts.hasPlayerDemand(scope.service().id());
++    }
++    private Optional<Station> origin(CellKey at){return scope.service().stations().stream().filter(s->StationCallButton.at(scope.service(),scope.layout(),s.node()).cell().equals(at)).findFirst();}
++    private List<Choice> choices(UUID from){
++        var s=scope.service();var result=new ArrayList<Choice>();var core=root.towers.core(s.tower().value()).orElseThrow();
++        List<Edge> edges;try{edges=root.routes.outgoing(from,128);}catch(RoutePlanner.BudgetExceeded ex){return List.of();}var origin=core.placement().origin();int floorStep=core.placement().template().floorStep();
++        for(var station:s.stations()){
++            if(!root.lifts.playerCallAvailable(s.id(),from,station.node()))continue;
++            var matching=edges.stream().filter(e->e.enabled()&&e.mode()==Mode.LIFT&&e.to().equals(station.node())).toList();
++            if(matching.size()!=1)continue;var edge=matching.getFirst();
++            int floor=Math.toIntExact(Math.floorDiv((long)station.height()-origin.y(),floorStep));
++            result.add(new Choice(station.node(),floor,station.height(),new Leg(edge.id(),edge.revision())));
++        }
++        return List.copyOf(result);
++    }
++    /** Body predicate belongs to the native station owner, not to the client or this view. */
++    public Optional<Offer> offer(UUID player,CellKey at,WorldCellsPort world,Predicate<UUID> bodyAt){
++        var from=origin(at).orElse(null);if(from==null||!eligible(player,world))return Optional.empty();
++        var button=StationCallButton.at(scope.service(),scope.layout(),from.node());
++        if(!buttonCurrent(button,world)||!bodyAt.test(from.node()))return Optional.empty();
++        var options=choices(from.node());if(options.isEmpty())return Optional.empty();
++        return Optional.of(new Offer(player,scope.service().id(),from.node(),button,root.towers.membership(player).orElseThrow().generation(),options));
++    }
++    /** Recheck a specific offered destination; stale route, membership or body fails closed.
++     * No client-supplied physical state and no duplicate ticket creation. */
++    public Transition<Ticket> planChoose(Offer offered,UUID destination,WorldCellsPort world,Predicate<UUID> bodyAt,LiftFleet.EvidencePort proof){
++        var chosen=offered.choices().stream().filter(c->c.station().equals(destination)).findFirst().orElseThrow(()->new IllegalArgumentException("destination not offered"));
++        var fresh=offer(offered.player(),offered.button().cell(),world,bodyAt).orElseThrow(()->new IllegalArgumentException("call unavailable"));
++        if(!fresh.service().equals(offered.service())||!fresh.from().equals(offered.from())||fresh.membershipGeneration()!=offered.membershipGeneration()||!fresh.choices().contains(chosen))throw new IllegalArgumentException("call selection changed");
++        return root.lifts.planPlayerQueue(offered.player(),fresh.service(),fresh.from(),destination,new LiftFleet.AccessPolicy(){
++            public boolean allowed(Person person,Service service){return false;}
++            public boolean allowedPlayer(UUID player,Service service){return player.equals(fresh.player())&&service.equals(scope.service())&&member(player);}
++        },proof);
++    }
++}
+--- /dev/null
++++ b/src/main/java/com/simblocktower/foundation/lift/CarrierAckWindow.java
+@@ -0,0 +1,53 @@
++package com.simblocktower.foundation.lift;
++
++import java.util.Objects;
++import java.util.UUID;
++
++/** Finite disposable carrier observation protocol, not position authority.
++ * The server must see both current actual poses in the SAME frame's ACK; a
++ * previously matching client observation is never cached as positive authority. */
++public final class CarrierAckWindow {
++    private CarrierAckWindow(){}
++    public static final int CLIENT_RETRIES=8;
++    private static final double CLIENT_TOLERANCE=.22,SERVER_TOLERANCE=.05,MAX_DELTA=1.25;
++    public record Pose(boolean armed,double x,double y,double z){}
++    public record Frame(UUID session,long ticket,long sequence,Pose pose){
++        public Frame{Objects.requireNonNull(session);Objects.requireNonNull(pose);if(ticket<1||sequence<1||!finite(pose))throw new IllegalArgumentException("carrier observation frame");}
++    }
++    public enum Retry { NONE, OBSERVE, MOVE }
++    private static boolean finite(Pose p){return Double.isFinite(p.x())&&Double.isFinite(p.y())&&Double.isFinite(p.z());}
++    private static boolean near(Pose a,Pose b,double tolerance){
++        if(!finite(a)||!finite(b))return false;
++        double dx=a.x()-b.x(),dy=a.y()-b.y(),dz=a.z()-b.z();return dx*dx+dy*dy+dz*dz<=tolerance*tolerance;
++    }
++    public static boolean clientMatches(Frame frame,Pose sample){return frame.pose().armed()==sample.armed()&&near(frame.pose(),sample,CLIENT_TOLERANCE);}
++    public static boolean serverMatches(Frame frame,Pose sample){return frame.pose().armed()==sample.armed()&&near(frame.pose(),sample,SERVER_TOLERANCE);}
++    public static boolean dualMatch(Frame frame,Pose server,Pose client){return serverMatches(frame,server)&&clientMatches(frame,client);}
++    public static boolean boundedMove(Frame frame,Pose sample){return near(frame.pose(),sample,MAX_DELTA);}
++    /** Only the client uses this retry window. Exact same frame can repeat a
++     * current observation even after the client has matched; never move back to
++     * an older frame after that local match, or after a newer frame supersedes it. */
++    public static final class Client {
++        private Frame frame;private int remaining;private boolean matched;
++        public Frame current(){return frame;}
++        public void clear(){frame=null;remaining=0;matched=false;}
++        public boolean install(Frame next){
++            Objects.requireNonNull(next);
++            if(frame!=null&&(!frame.session().equals(next.session())||frame.ticket()!=next.ticket()||next.sequence()<frame.sequence()||next.sequence()==frame.sequence()&&!next.equals(frame)))return false;
++            if(next.equals(frame)){remaining=CLIENT_RETRIES;return true;}
++            frame=next;remaining=CLIENT_RETRIES;matched=false;return true;
++        }
++        public Retry initial(Pose actual){
++            if(frame==null)return Retry.NONE;
++            if(clientMatches(frame,actual)){matched=true;return Retry.OBSERVE;}
++            return !matched&&boundedMove(frame,actual)?Retry.MOVE:Retry.NONE;
++        }
++        public void observed(Pose actual){if(frame!=null&&clientMatches(frame,actual))matched=true;}
++        public Retry next(Pose actual){
++            if(frame==null||remaining<=0)return Retry.NONE;remaining--;
++            if(clientMatches(frame,actual)){matched=true;return Retry.OBSERVE;}
++            if(!matched&&frame.pose().armed()&&boundedMove(frame,actual))return Retry.MOVE;
++            return Retry.NONE;
++        }
++    }
++}
+--- a/src/main/java/com/simblocktower/foundation/lift/InitialShaftGeometry.java
++++ b/src/main/java/com/simblocktower/foundation/lift/InitialShaftGeometry.java
+@@ -10,7 +10,9 @@
+  * Does not build, claim, reserve, observe or prove a shaft. */
+ public final class InitialShaftGeometry {
+     private InitialShaftGeometry(){}
+-    public record Proposal(Service service,Layout layout,UUID car,UUID station,CabinGeometry.Palette palette){
++    public record Proposal(Service service,Layout layout,UUID car,UUID station,CabinGeometry.Palette palette,boolean callControls){
++        /** Retain old exact declarations and replay geometry. */
++        public Proposal(Service service,Layout layout,UUID car,UUID station,CabinGeometry.Palette palette){this(service,layout,car,station,palette,false);}
+         public Proposal{Objects.requireNonNull(service);Objects.requireNonNull(layout);Objects.requireNonNull(car);Objects.requireNonNull(station);Objects.requireNonNull(palette);}
+     }
+     public record Plan(Proposal proposal,Map<CellKey,String> exact,Set<CellKey> exclusive,Set<CellKey> supports,Box volume){
+@@ -59,6 +61,10 @@
+             var door=StationDoor.shape(s,l,station.node(),false);
+             exact.putAll(door.leaves());exclusive.addAll(door.leaves().keySet());supports.addAll(door.supports());exclusive.addAll(door.supports());
+             door.supports().forEach(exact::remove);
++            if(p.callControls()){
++                var button=StationCallButton.at(s,l,station.node());
++                if(!"stone".equals(exact.replace(button.cell(),button.target())))throw new IllegalArgumentException("call control not in fixed frontage");
++            }
+         }
+         return new Plan(p,exact,exclusive,supports,v);
+     }
+--- a/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java
++++ b/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java
+@@ -401,6 +401,18 @@
+         var transition=health.planChange(new LiftHealth.Key(service,station),expected,condition,reason,port);
+         return transition.events().isEmpty()?transition:transition.after(()->invalidateShaftObservation(service));
+     }
++    /** Read-only logical admission check for the ordinary physical call control.
++     * Not a reservation, physical proof or authorization to enqueue. */
++    public boolean playerCallAvailable(UUID service,UUID from,UUID to){
++        journal.requireHealthy();var s=requireService(service);s.station(from);s.station(to);
++        return !from.equals(to)&&health.shaftReady(service)&&health.callReady(service,from)&&health.dockReady(service,to)&&managedTravelClear(service,from,to)&&reconciled(service);
++    }
++    /** The currently supported ordinary guided slice has one real player per service;
++     * NPCs and that player still share the same capacity and FIFO. */
++    public boolean hasPlayerDemand(UUID service){
++        journal.requireHealthy();requireService(service);
++        return tickets.values().stream().anyMatch(t->t.player()&&t.service().equals(service));
++    }
+     private boolean callsAllowed(Ticket t){return health.callReady(t.service(),t.from())&&health.dockReady(t.service(),t.to());}
+     private boolean eligible(Ticket t,AccessPolicy policy){
+         if(!managedTravelClear(t.service(),t.from(),t.to()))return false;
+--- /dev/null
++++ b/src/main/java/com/simblocktower/foundation/lift/StationCallButton.java
+@@ -0,0 +1,17 @@
++package com.simblocktower.foundation.lift;
++
++import com.simblocktower.foundation.core.Ids.CellKey;
++import java.util.UUID;
++import static com.simblocktower.foundation.lift.LiftTypes.*;
++import static com.simblocktower.foundation.lift.ShaftSpaceIndex.*;
++
++/** A single wall-integrated call control beside the two STANDARD door columns.
++ * Fixed construction, never part of the cabin or moving-cell transfer. */
++public record StationCallButton(CellKey cell,String target){
++    public static StationCallButton at(Service s,Layout l,UUID station){
++        if(s.profile()!=Profile.STANDARD||!CabinGeometry.matches(s,l))throw new IllegalArgumentException("standard call geometry required");
++        return new StationCallButton(l.doorCell(l.width()-1,Math.addExact(s.station(station).height(),1)),"lift-call-"+switch(l.axis()){
++            case Z_POS->"south";case Z_NEG->"north";case X_POS->"east";case X_NEG->"west";
++        });
++    }
++}
+--- /dev/null
++++ b/src/main/java/com/simblocktower/neoforge/LiftCallNetwork.java
+@@ -0,0 +1,40 @@
++package com.simblocktower.neoforge;
++
++import net.minecraft.network.RegistryFriendlyByteBuf;
++import net.minecraft.network.codec.StreamCodec;
++import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
++import net.minecraft.resources.Identifier;
++import net.minecraft.server.level.ServerPlayer;
++import net.neoforged.bus.api.IEventBus;
++import net.neoforged.neoforge.network.PacketDistributor;
++import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
++import java.util.*;
++import java.util.function.Supplier;
++
++/** Separate bounded presentation/choice protocol. No client-supplied origin, position,
++ * authorization, route revision, or ticket identity. */
++final class LiftCallNetwork {
++    private LiftCallNetwork(){}
++    record Floor(UUID station,int floor,int height){}
++    private static void uuid(RegistryFriendlyByteBuf b,UUID id){b.writeLong(id.getMostSignificantBits());b.writeLong(id.getLeastSignificantBits());}
++    private static UUID uuid(RegistryFriendlyByteBuf b){return new UUID(b.readLong(),b.readLong());}
++    record Menu(UUID nonce,List<Floor> floors) implements CustomPacketPayload {
++        Menu{Objects.requireNonNull(nonce);floors=List.copyOf(floors);if(floors.isEmpty()||floors.size()>128||floors.stream().map(Floor::station).distinct().count()!=floors.size())throw new IllegalArgumentException("lift menu size/identity");}
++        static final Type<Menu> TYPE=new Type<>(Identifier.fromNamespaceAndPath("simblocktower","lift_call_menu"));
++        static final StreamCodec<RegistryFriendlyByteBuf,Menu> CODEC=StreamCodec.of((b,p)->{
++            uuid(b,p.nonce());b.writeInt(p.floors().size());for(var f:p.floors()){uuid(b,f.station());b.writeInt(f.floor());b.writeInt(f.height());}
++        },b->{var nonce=uuid(b);int count=b.readInt();if(count<1||count>128)throw new IllegalArgumentException("lift menu size");var floors=new ArrayList<Floor>(count);for(int i=0;i<count;i++)floors.add(new Floor(uuid(b),b.readInt(),b.readInt()));return new Menu(nonce,floors);});
++        @Override public Type<? extends CustomPacketPayload> type(){return TYPE;}
++    }
++    record Choose(UUID nonce,UUID station) implements CustomPacketPayload {
++        static final Type<Choose> TYPE=new Type<>(Identifier.fromNamespaceAndPath("simblocktower","lift_call_choose"));
++        static final StreamCodec<RegistryFriendlyByteBuf,Choose> CODEC=StreamCodec.of((b,p)->{uuid(b,p.nonce());uuid(b,p.station());},b->new Choose(uuid(b),uuid(b)));
++        @Override public Type<? extends CustomPacketPayload> type(){return TYPE;}
++    }
++    static void register(IEventBus bus,Supplier<ServerFoundationRuntime> active){
++        bus.addListener((RegisterPayloadHandlersEvent event)->event.registrar("1")
++            .playToClient(Menu.TYPE,Menu.CODEC,(p,context)->LiftCallScreen.open(p))
++            .playToServer(Choose.TYPE,Choose.CODEC,(p,context)->{var runtime=active.get();if(runtime!=null&&context.player() instanceof ServerPlayer player)runtime.chooseLift(player,p.nonce(),p.station());}));
++    }
++    static void open(ServerPlayer player,UUID nonce,List<Floor> floors){PacketDistributor.sendToPlayer(player,new Menu(nonce,floors));}
++}
+--- /dev/null
++++ b/src/main/java/com/simblocktower/neoforge/LiftCallScreen.java
+@@ -0,0 +1,38 @@
++package com.simblocktower.neoforge;
++
++import net.minecraft.client.Minecraft;
++import net.minecraft.client.gui.components.Button;
++import net.minecraft.client.gui.screens.Screen;
++import net.minecraft.network.chat.Component;
++import net.neoforged.neoforge.client.network.ClientPacketDistributor;
++import java.util.*;
++
++/** Client view only. It displays the server's finite commissioned choices; selection
++ * returns the server nonce and station UUID. No pause, movement or world effect. */
++final class LiftCallScreen extends Screen {
++    private static final int PAGE=6;
++    private final LiftCallNetwork.Menu menu;
++    private final List<Button> rows=new ArrayList<>();
++    private int page,shown;
++    private Button previous,next,header;
++    private LiftCallScreen(LiftCallNetwork.Menu menu){super(Component.literal("Lift destinations"));this.menu=menu;}
++    static void open(LiftCallNetwork.Menu menu){var mc=Minecraft.getInstance();if(mc.player!=null)mc.setScreen(new LiftCallScreen(menu));}
++    @Override public boolean isPauseScreen(){return false;}
++    @Override protected void init(){
++        rows.clear();int left=width/2-100,top=Math.max(2,height/2-100);
++        shown=Math.max(1,Math.min(PAGE,(height-66)/22));page=Math.min(page,pages()-1);
++        header=addRenderableWidget(Button.builder(Component.empty(),b->{}).bounds(left,top,200,20).build());header.active=false;
++        for(int i=0;i<shown;i++){final int row=i;rows.add(addRenderableWidget(Button.builder(Component.empty(),b->choose(row)).bounds(left,top+22*(i+1),200,20).build()));}
++        int bottom=top+22*(shown+1);
++        previous=addRenderableWidget(Button.builder(Component.literal("Previous"),b->{if(page>0){page--;refresh();}}).bounds(left,bottom,64,20).build());
++        addRenderableWidget(Button.builder(Component.literal("Close"),b->onClose()).bounds(left+68,bottom,64,20).build());
++        next=addRenderableWidget(Button.builder(Component.literal("Next"),b->{if(page+1<pages()){page++;refresh();}}).bounds(left+136,bottom,64,20).build());refresh();
++    }
++    private int pages(){return (menu.floors().size()+shown-1)/shown;}
++    private void refresh(){
++        header.setMessage(Component.literal("Choose floor   "+(page+1)+" / "+pages()));
++        previous.active=page>0;next.active=page+1<pages();
++        for(int i=0;i<rows.size();i++){var b=rows.get(i);int index=page*shown+i;b.active=index<menu.floors().size();b.visible=b.active;if(b.active){var f=menu.floors().get(index);b.setMessage(Component.literal("Floor "+f.floor()+"  (Y "+f.height()+")"));}}
++    }
++    private void choose(int row){int index=page*shown+row;if(index>=menu.floors().size())return;ClientPacketDistributor.sendToServer(new LiftCallNetwork.Choose(menu.nonce(),menu.floors().get(index).station()));onClose();}
++}
+--- a/src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java
++++ b/src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java
+@@ -360,7 +360,10 @@
+         if(!sharedSeats||!(self instanceof Villager))return free(c,self);
+         return runtime.level().getEntitiesOfClass(Entity.class,new AABB(c.x(),c.y(),c.z(),c.x()+1,c.y()+2,c.z()+1),e->e!=self&&(!transiting.contains(e.getUUID())||!presence.softOwnedPair(self,e))).isEmpty();
+     }
+-    private boolean exited(Car c,Ticket t){return stations.get(c.station()).egress().stream().anyMatch(k->at(t,k));}
++    private boolean exited(Car c,Ticket t){
++        var v=actor(t);if(v==null||t.player()&&!v.onGround())return false;
++        return stations.get(c.station()).egress().stream().anyMatch(k->at(t,k));
++    }
+     private Optional<CellKey> boardCell(Car c,Ticket ticket){
+         if(sharedSeats){var v=actor(ticket);if(v==null)return Optional.empty();
+             return CabinGeometry.dockFeet(service,layout,c.station(),true).reversed().stream().filter(k->lane(k,ticket.player())&&(ticket.player()?free(k,v):freeNpc(k,v))).findFirst();}
+@@ -531,6 +534,7 @@
+         if(target==null){pc.synchronize(t,false,false);return;}
+         var foot=feet(p);if(!pathCell(target,foot)||!NativeCabinReadback.playerSupported(runtime,p,foot.y()))return;
+         if(!pc.synchronize(t,false,true))return;
++        if(target.kind()==Kind.EXIT&&playerAt(p,target.feet())){pc.settleLanding(t,target.feet().y());return;}
+         var destination=pc.destination(t,target,approach(target,p),k->fits(p,k));
+         guide(t,p,target,destination);
+     }
+@@ -558,6 +562,11 @@
+         var b=p.getBoundingBox();var swept=new AABB(Math.min(b.minX,b.minX+dx),b.minY,Math.min(b.minZ,b.minZ+dz),Math.max(b.maxX,b.maxX+dx),b.maxY,Math.max(b.maxZ,b.maxZ+dz));
+         int y=feet(p).y();for(int x=(int)Math.floor(swept.minX);x<=Math.floor(Math.nextDown(swept.maxX));x++)for(int z=(int)Math.floor(swept.minZ);z<=Math.floor(Math.nextDown(swept.maxZ));z++)if(!pathCell(t,new CellKey(layout.dimension(),x,y,z)))return false;
+         return runtime.level().noCollision(p,swept)&&runtime.level().getEntitiesOfClass(Entity.class,swept,e->e!=p).isEmpty();
++    }
++    /** Actual native source position for a call menu, not a client-provided anchor.
++     * Same body/support/clearance rule used by Fleet QUEUE. */
++    boolean callAnchor(ServerPlayer p,UUID station){
++        owner();return readable()&&stations.containsKey(station)&&players()!=null&&players().body(p.getUUID())==p&&!p.isNoGravity()&&p.onGround()&&playerAt(p,runtime.root.routes.node(station).orElseThrow().anchor());
+     }
+     private boolean atOrigin(Ticket t){return at(t,runtime.root.routes.node(t.from()).orElseThrow().anchor());}
+     // A previous physical ALIGHT can leave a body in a registered separate egress cell,
+--- /dev/null
++++ b/src/main/java/com/simblocktower/neoforge/NativeLiftCallBlocks.java
+@@ -0,0 +1,24 @@
++package com.simblocktower.neoforge;
++
++import net.minecraft.world.level.block.Block;
++import net.minecraft.world.level.block.state.BlockBehaviour;
++import net.minecraft.world.level.block.state.BlockState;
++import net.neoforged.neoforge.registries.DeferredRegister;
++import net.neoforged.neoforge.registries.DeferredBlock;
++import net.neoforged.bus.api.IEventBus;
++import java.util.*;
++
++/** Fixed full-wall call panel, with one yellow button on the corridor-facing face.
++ * No item, redstone behavior, block entity or authority from block identity alone. */
++final class NativeLiftCallBlocks {
++    private NativeLiftCallBlocks(){}
++    private static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks("simblocktower");
++    private static final Map<String,DeferredBlock<Block>> CALLS=registerBlocks();
++    private static Map<String,DeferredBlock<Block>> registerBlocks(){
++        var result=new LinkedHashMap<String,DeferredBlock<Block>>();
++        for(var face:List.of("north","south","west","east"))result.put("lift-call-"+face,BLOCKS.registerSimpleBlock("lift_call_"+face,()->BlockBehaviour.Properties.of().strength(1.5f)));
++        return Map.copyOf(result);
++    }
++    static void register(IEventBus bus){BLOCKS.register(bus);}
++    static Map<String,BlockState> states(){var map=new LinkedHashMap<String,BlockState>();CALLS.forEach((k,v)->map.put(k,v.get().defaultBlockState()));return Map.copyOf(map);}
++}
+--- /dev/null
++++ b/src/main/java/com/simblocktower/neoforge/NativeLiftCalls.java
+@@ -0,0 +1,55 @@
++package com.simblocktower.neoforge;
++
++import com.simblocktower.foundation.CanonicalMobilityScope;
++import com.simblocktower.foundation.LiftCallSelection;
++import com.simblocktower.foundation.core.Ids.CellKey;
++import com.simblocktower.foundation.journal.AsyncCommandLane;
++import com.simblocktower.foundation.lift.LiftTypes.Ticket;
++import net.minecraft.network.chat.Component;
++import net.minecraft.server.level.ServerPlayer;
++import java.util.*;
++
++/** Disposable per-save bounded UI session, never a second ticket owner. The exact
++ * source, actor object, nonce, offered options and fresh body evidence must survive
++ * until the queued command actually plans. */
++final class NativeLiftCalls implements AutoCloseable {
++    private static final int LIMIT=64;
++    private static final long TTL=600;
++    private record Menu(ServerPlayer body,UUID nonce,long opened,LiftCallSelection.Offer offer){}
++    private record Pending(ServerPlayer body,AsyncCommandLane.Ticket<Ticket> ticket){}
++    private final ServerFoundationRuntime runtime;private final NativeLiftAccess lift;private final LiftCallSelection selection;
++    private final Map<UUID,Menu> menus=new HashMap<>();private final Map<UUID,Pending> pending=new HashMap<>();private boolean closed;
++    NativeLiftCalls(ServerFoundationRuntime runtime,NativeLiftAccess lift,CanonicalMobilityScope scope){this.runtime=runtime;this.lift=lift;selection=new LiftCallSelection(runtime.root,scope);}
++    private void message(ServerPlayer p,String text){p.sendSystemMessage(Component.literal(text));}
++    private boolean currentBody(ServerPlayer p){return !closed&&runtime.playerCarrier()!=null&&runtime.playerCarrier().body(p.getUUID())==p;}
++    private boolean at(ServerPlayer p,UUID station){return currentBody(p)&&lift.callAnchor(p,station);}
++    private boolean valid(Menu m){return currentBody(m.body())&&runtime.posts()-m.opened()<=TTL;}
++    void open(ServerPlayer p,CellKey button){
++        if(closed)return;var id=p.getUUID();menus.remove(id);
++        if(!runtime.mobilityCurrent()||pending.containsKey(id)||menus.size()>=LIMIT||!currentBody(p)){message(p,"Lift unavailable. Try again when ready.");return;}
++        var offer=selection.offer(id,button,runtime.port,s->at(p,s)).orElse(null);
++        if(offer==null||!runtime.port.noBlockEntities(List.of(button))){message(p,"No available lift destinations. Stand at the call button and try again.");return;}
++        var menu=new Menu(p,UUID.randomUUID(),runtime.posts(),offer);menus.put(id,menu);
++        LiftCallNetwork.open(p,menu.nonce(),offer.choices().stream().map(c->new LiftCallNetwork.Floor(c.station(),c.floor(),c.height())).toList());
++    }
++    void choose(ServerPlayer p,UUID nonce,UUID destination){
++        if(closed)return;var id=p.getUUID();var menu=menus.get(id);
++        if(menu==null||menu.body()!=p||!menu.nonce().equals(nonce)||!valid(menu)||pending.containsKey(id)||pending.size()>=LIMIT){message(p,"Lift selection expired. Use the call button again.");return;}
++        menus.remove(id);
++        var ticket=runtime.lane.submit(()->{
++            if(!valid(menu)||!runtime.mobilityCurrent()||!runtime.port.noBlockEntities(List.of(menu.offer().button().cell())))throw new IllegalArgumentException("current call observation required");
++            return selection.planChoose(menu.offer(),destination,runtime.port,s->at(p,s),lift);
++        }).orElse(null);
++        if(ticket==null){message(p,"Lift busy. Use the call button again.");return;}
++        pending.put(id,new Pending(p,ticket));
++    }
++    void advance(){
++        if(closed)return;menus.values().removeIf(m->!valid(m));
++        for(var p:List.copyOf(pending.values()))switch(p.ticket().state()){
++            case QUEUED,PERSISTING->{}
++            case SUCCEEDED->{if(currentBody(p.body()))message(p.body(),"Lift call accepted. Follow the queue.");pending.remove(p.body().getUUID());}
++            case REJECTED,UNKNOWN->{if(currentBody(p.body()))message(p.body(),"Lift call unavailable. Use the call button again.");pending.remove(p.body().getUUID());}
++        }
++    }
++    @Override public void close(){closed=true;menus.clear();pending.clear();}
++}
+--- a/src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java
++++ b/src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java
+@@ -1,6 +1,7 @@
+ package com.simblocktower.neoforge;
+ 
+ import com.simblocktower.foundation.lift.LiftTypes.Ticket;
++import com.simblocktower.foundation.lift.CarrierAckWindow;
+ import com.simblocktower.foundation.core.Ids.CellKey;
+ import net.minecraft.server.level.ServerPlayer;
+ import net.minecraft.world.phys.AABB;
+@@ -22,7 +23,7 @@
+         void release(ServerPlayer player,UUID session,long ticket);
+     }
+     private static final int MAX_SESSIONS=64, RETRY_POSTS=12;
+-    private static final double CLIENT_TOLERANCE=.22, SERVER_TOLERANCE=.05;
++    private static final double SERVER_TOLERANCE=.05;
+     private final ServerFoundationRuntime runtime;
+     private final Wire wire;
+     private final Thread owner=Thread.currentThread();
+@@ -42,6 +43,8 @@
+         if(!finite(x,y,z)||!finite(xx,yy,zz))return false;
+         double dx=x-xx,dy=y-yy,dz=z-zz;return dx*dx+dy*dy+dz*dz<=tolerance*tolerance;
+     }
++    static CarrierAckWindow.Frame observation(Frame f){return new CarrierAckWindow.Frame(f.session(),f.ticket(),f.sequence(),new CarrierAckWindow.Pose(f.armed(),f.x(),f.y(),f.z()));}
++    private static CarrierAckWindow.Pose actual(ServerPlayer p){var b=p.getBoundingBox();return new CarrierAckWindow.Pose(p.isNoGravity(),x(b),b.minY,z(b));}
+     private static boolean atFrame(ServerPlayer p,Frame f){var b=p.getBoundingBox();return near(x(b),b.minY,z(b),f.x(),f.y(),f.z(),SERVER_TOLERANCE);}
+     private ServerPlayer rawBody(UUID id){
+         if(!(runtime.level().getEntity(id) instanceof ServerPlayer p)||p.level()!=runtime.level()||!p.isAlive()||p.isRemoved())return null;
+@@ -88,7 +91,12 @@
+         owner();if(closed||sender==null||ack==null)return false;
+         var s=sessions.get(sender.getUUID());if(s==null||s.body!=sender||body(sender.getUUID())!=sender||s.pending==null||s.acknowledged)return false;
+         var f=s.pending;
+-        if(!f.session().equals(ack.session())||f.ticket()!=ack.ticket()||f.sequence()!=ack.sequence()||f.armed()!=ack.armed()||!atFrame(sender,f)||!near(f.x(),f.y(),f.z(),ack.x(),ack.y(),ack.z(),CLIENT_TOLERANCE))return false;
++        if(!f.session().equals(ack.session())||f.ticket()!=ack.ticket()||f.sequence()!=ack.sequence()||f.armed()!=ack.armed())return false;
++        var expected=observation(f);var server=actual(sender);var client=new CarrierAckWindow.Pose(ack.armed(),ack.x(),ack.y(),ack.z());
++        if(!CarrierAckWindow.dualMatch(expected,server,client)){
++            if(runtime.diagnostic()||Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_PLAYER_ACK_WAIT session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" serverMatch="+CarrierAckWindow.serverMatches(expected,server)+" clientMatch="+CarrierAckWindow.clientMatches(expected,client)+" post="+runtime.posts());
++            return false;
++        }
+         s.acknowledged=true;if(runtime.diagnostic())System.out.println("SBT_PLAYER_ACK player="+sender.getUUID()+" session="+f.session()+" ticket="+f.ticket()+" seq="+f.sequence()+" armed="+f.armed());return true;
+     }
+     /** Disposable same-column approach grant. Reaching it once must not cause a
+@@ -105,6 +113,16 @@
+         owner();var s=session(t);if(s==null||!ready(t,false)||!current(t)||!finite(dx,0,dz)||Math.abs(dx)+Math.abs(dz)>.126||dx!=0&&dz!=0)return false;
+         var before=s.body.getBoundingBox();s.body.setDeltaMovement(0,0,0);s.body.move(MoverType.SELF,new Vec3(dx,0,dz));s.body.setDeltaMovement(0,0,0);
+         var after=s.body.getBoundingBox();if(!near(x(before),before.minY,z(before),x(after),after.minY,z(after),.001)){publish(s,false);return true;}return false;
++    }
++    /** Establish actual vanilla contact on an already fully supported, stationary
++     * registered egress. Never set onGround or use the support check as an EXIT receipt. */
++    boolean settleLanding(Ticket t,double feetY){
++        owner();var s=session(t);if(s==null||!current(t)||!ready(t,false)||!NativeCabinReadback.playerSupported(runtime,s.body,feetY))return false;
++        if(s.body.onGround())return true;
++        s.body.setDeltaMovement(0,0,0);s.body.move(MoverType.SELF,new Vec3(0,-.01,0));s.body.setDeltaMovement(0,0,0);
++        if(!s.body.onGround()||!atFrame(s.body,s.pending)||!NativeCabinReadback.playerSupported(runtime,s.body,feetY))return false;
++        // A new exact stationary frame also allows the client to observe contact.
++        publish(s,false);return false;
+     }
+     /** Called after the real gateway has verified the entire translated deck/body.
+      * The next step and arrival are blocked until this exact frame is ACKed. */
+--- a/src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java
++++ b/src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java
+@@ -39,6 +39,9 @@
+     private static final int MAX_WATCHED=64,MAX_LEASES=256;
+     // Per-save, explicit product palette. It is not a general static/room block type.
+     private BlockState scaffold;
++    private Map<String,BlockState> callBlocks=Map.of();
++    void installCallBlocks(Map<String,BlockState> states){owner();if(!callBlocks.isEmpty()||states.size()!=4)throw new IllegalArgumentException("call block palette");callBlocks=Map.copyOf(states);}
++    boolean isCallBlock(BlockState state){owner();return callBlocks.containsValue(state);}
+     private Predicate<MutationIntent> scaffoldPermission=i->false;
+     private java.util.function.BiPredicate<MutationIntent,Entity> scaffoldBodyPermission=(i,e)->false;
+     void installScaffold(BlockState state,Predicate<MutationIntent> authority,java.util.function.BiPredicate<MutationIntent,Entity> bodyAuthority){
+@@ -46,9 +49,9 @@
+         if(scaffold!=null||state.hasBlockEntity()||!fingerprint(state).startsWith("foreign:"))throw new IllegalArgumentException("distinct scaffold palette required");
+         scaffold=state;scaffoldPermission=authority;scaffoldBodyPermission=Objects.requireNonNull(bodyAuthority);
+     }
+-    private BlockState ordinaryState(String value){return "scaffold".equals(value)?scaffold:STATIC.get(value);}
++    private BlockState ordinaryState(String value){return "scaffold".equals(value)?scaffold:callBlocks.getOrDefault(value,STATIC.get(value));}
+     private boolean scaffoldEffect(MutationIntent i){return "scaffold".equals(i.before())||"scaffold".equals(i.after());}
+-    private String observedFingerprint(BlockState state){return scaffold!=null&&scaffold.equals(state)?"scaffold":fingerprint(state);}
++    private String observedFingerprint(BlockState state){return scaffold!=null&&scaffold.equals(state)?"scaffold":callBlocks.entrySet().stream().filter(e->e.getValue().equals(state)).map(Map.Entry::getKey).findFirst().orElseGet(()->fingerprint(state));}
+     /** One atomic observation of the existing watch's lifecycle. Untyped legacy signals
+      * invalidate continuity authority; they still serve the ordinary no-load port. */
+     public record Lifecycle(long serial,long loads,long unloads,long untyped){
+--- a/src/main/java/com/simblocktower/neoforge/OrdinaryMobilityRuntime.java
++++ b/src/main/java/com/simblocktower/neoforge/OrdinaryMobilityRuntime.java
+@@ -20,13 +20,15 @@
+     private final NativePlayerCarrier.Wire wire;
+     private CanonicalMobilityScope selected;
+     private CanonicalMobilityScope.Effects effects;
+-    private NativeLiftAccess lift;
++    private NativeLiftAccess lift;private NativeLiftCalls calls;
+     private boolean installed,revoked,closed;
+     private long checkedSequence=-1;
+     OrdinaryMobilityRuntime(ServerFoundationRuntime runtime,NativePlayerCarrier.Wire wire){this.runtime=runtime;this.wire=Objects.requireNonNull(wire);}
+     /** Only after the real port Post, never in the journal replay or on a client packet. */
+     void advance(){
+-        if(closed||revoked||installed||!runtime.root.healthy()||!runtime.lane.idle())return;
++        if(closed||revoked||!runtime.root.healthy())return;
++        if(installed){calls.advance();return;}
++        if(!runtime.lane.idle())return;
+         if(selected==null){
+             if(checkedSequence==runtime.root.sequence())return;
+             checkedSequence=runtime.root.sequence();
+@@ -46,7 +48,7 @@
+         runtime.installPlayerCarrier(wire);
+         var stops=p.access().stops().stream().map(t->new NativeLiftAccess.StationAccess(t.station(),t.queue(),t.egress(),t.through(),t.walk())).toList();
+         lift=runtime.openLiftAccess(selected.service().id(),p.access().palette(),stops);
+-        effects=new CanonicalMobilityScope.Effects(runtime.root,selected);
++        effects=new CanonicalMobilityScope.Effects(runtime.root,selected);calls=new NativeLiftCalls(runtime,lift,selected);
+         // Missing proof ports remain negative. No free build/payment path, no new
+         // population, no virtual mobility and no inferred revenue.
+         var driver=runtime.root.driver(new SimulationDriver.Ports(presence::qualified,(o,period,t)->CashTypes.RevenueProof.UNKNOWN,movement,(person,trip)->false,null,0,null,0,movement),Set.of(Mode.WALK,Mode.LIFT),64,null,0,null,null,lift.ports(accessPolicy()));
+@@ -76,7 +78,7 @@
+         }
+         return true;
+     }
+-    void halt(){if(!revoked){revoked=true;if(selected!=null)runtime.root.lifts.invalidateShaftObservation(selected.service().id());}}
++    void halt(){if(!revoked){revoked=true;if(calls!=null)calls.close();if(selected!=null)runtime.root.lifts.invalidateShaftObservation(selected.service().id());}}
+     boolean stationsCurrent(){return current()&&runtime.root.stationAccessCommissioning.currentPlan(selected.service().id(),runtime.port).filter(selected.stations()::equals).isPresent();}
+     boolean walkCell(UUID person,long trip,int leg,CellKey cell){
+         if(!current())return false;
+@@ -90,5 +92,7 @@
+         if(!stationsCurrent())return Transition.done(new WorldMutationGateway.Result(WorldMutationGateway.Code.PENDING,"ORDINARY_PROFILE_WAIT"));
+         return effects.execute(g,recovery,runtime.port,()->recovery?runtime.root.world.planReopenRestoredGroup(g,port):runtime.root.world.planGroupAdvance(g,port));
+     }
+-    @Override public void close(){if(closed)return;closed=true;if(lift!=null){lift.close();lift=null;}}
++    void openCall(net.minecraft.server.level.ServerPlayer player,CellKey at){if(calls!=null&&!revoked)calls.open(player,at);else player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Lift is not in service."));}
++    void chooseCall(net.minecraft.server.level.ServerPlayer player,UUID nonce,UUID station){if(calls!=null&&!revoked)calls.choose(player,nonce,station);}
++    @Override public void close(){if(closed)return;closed=true;if(calls!=null)calls.close();if(lift!=null){lift.close();lift=null;}}
+ }
+--- a/src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java
++++ b/src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java
+@@ -7,6 +7,8 @@
+ import net.minecraft.world.phys.Vec3;
+ import net.minecraft.world.phys.Vec2;
+ import com.simblocktower.neoforge.mixin.CarrierInputAccessor;
++import com.simblocktower.foundation.lift.CarrierAckWindow;
++import net.minecraft.world.phys.AABB;
+ import net.neoforged.bus.api.SubscribeEvent;
+ import net.neoforged.neoforge.client.event.ClientTickEvent;
+ import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
+@@ -21,28 +23,48 @@
+     private static boolean installed;
+     private static LocalPlayer body,connectionPlayer;
+     private static UUID session;
+-    private static long ticket,sequence,retiredTicket;
++    private static long ticket,retiredTicket;
+     private static boolean originalGravity;
++    private static final CarrierAckWindow.Client observations=new CarrierAckWindow.Client();
+     private static final Set<UUID> retired=new LinkedHashSet<>();
+     private PlayerCarrierClient(){}
+     /** Physical client startup only, before any packet. No auto activation on server. */
+     public static void install(){if(!installed){NeoForge.EVENT_BUS.register(new PlayerCarrierClient());installed=true;}}
+     private static void reset(boolean connectionChanged){
+         if(body!=null&&session!=null){body.setNoGravity(originalGravity);body.setDeltaMovement(0,0,0);retired.add(session);while(retired.size()>64)retired.remove(retired.iterator().next());retiredTicket=Math.max(retiredTicket,ticket);}
+-        session=null;ticket=0;sequence=0;body=null;if(connectionChanged){retired.clear();retiredTicket=0;}
++        session=null;ticket=0;body=null;observations.clear();if(connectionChanged){retired.clear();retiredTicket=0;}
+     }
++    private static CarrierAckWindow.Pose actual(LocalPlayer p){var b=p.getBoundingBox();return new CarrierAckWindow.Pose(p.isNoGravity(),(b.minX+b.maxX)/2,b.minY,(b.minZ+b.maxZ)/2);}
+     static void follow(NativePlayerCarrier.Frame f){
+         if(!installed)return;var p=Minecraft.getInstance().player;if(p==null||!(p.input instanceof CarrierInputAccessor))return;
+         if(connectionPlayer!=p){reset(true);connectionPlayer=p;}
+         if(retired.contains(f.session())||f.ticket()<=retiredTicket)return;
+-        if(session!=null&&(!session.equals(f.session())||ticket!=f.ticket()||f.sequence()<sequence))return;
+-        var b=p.getBoundingBox();double dx=f.x()-(b.minX+b.maxX)/2,dy=f.y()-b.minY,dz=f.z()-(b.minZ+b.maxZ)/2;
+-        double length=dx*dx+dy*dy+dz*dz;if(!Double.isFinite(length)||length>1.25*1.25)return;
+-        if(session==null){if(f.sequence()!=1||p.isNoGravity())return;session=f.session();ticket=f.ticket();body=p;originalGravity=p.isNoGravity();}
+-        sequence=f.sequence();p.setNoGravity(f.armed()||originalGravity);p.setDeltaMovement(0,0,0);
+-        if(length>1e-8)p.move(MoverType.SELF,new Vec3(dx,dy,dz));
+-        p.setDeltaMovement(0,0,0);var seen=p.getBoundingBox();
+-        ClientPacketDistributor.sendToServer(new PlayerCarrierNetwork.Observed(new NativePlayerCarrier.Ack(session,ticket,sequence,p.isNoGravity(),(seen.minX+seen.maxX)/2,seen.minY,(seen.minZ+seen.maxZ)/2)));
++        if(session!=null&&(!session.equals(f.session())||ticket!=f.ticket()))return;
++        var frame=NativePlayerCarrier.observation(f);
++        if(session==null){if(f.sequence()!=1||p.isNoGravity()||!CarrierAckWindow.boundedMove(frame,actual(p)))return;session=f.session();ticket=f.ticket();body=p;originalGravity=p.isNoGravity();}
++        if(!observations.install(frame))return;
++        switch(observations.initial(actual(p))){
++            case NONE->{}
++            case MOVE->moveAndObserve(p,frame);
++            case OBSERVE->observe(p,frame);
++        }
++    }
++    private static void moveAndObserve(LocalPlayer p,CarrierAckWindow.Frame f){
++        var pose=actual(p);if(!CarrierAckWindow.boundedMove(f,pose))return;var target=f.pose();
++        double dx=target.x()-pose.x(),dy=target.y()-pose.y(),dz=target.z()-pose.z();
++        p.setNoGravity(target.armed()||originalGravity);p.setDeltaMovement(0,0,0);
++        if(dx*dx+dy*dy+dz*dz>1e-8)p.move(MoverType.SELF,new Vec3(dx,dy,dz));
++        p.setDeltaMovement(0,0,0);if(!target.armed())settleLocal(p,target.y());observe(p,f);
++    }
++    /** Local collision contact only. No teleport or client ground flag setter. */
++    private static void settleLocal(LocalPlayer p,double y){
++        var b=p.getBoundingBox();if(p.onGround()||Math.abs(b.minY-y)>.001||!p.level().noCollision(p,b))return;
++        if(p.level().noCollision(p,new AABB(b.minX,b.minY-.01,b.minZ,b.maxX,b.maxY-.01,b.maxZ)))return;
++        p.move(MoverType.SELF,new Vec3(0,-.01,0));p.setDeltaMovement(0,0,0);
++    }
++    private static void observe(LocalPlayer p,CarrierAckWindow.Frame f){
++        var seen=actual(p);observations.observed(seen);
++        ClientPacketDistributor.sendToServer(new PlayerCarrierNetwork.Observed(new NativePlayerCarrier.Ack(f.session(),f.ticket(),f.sequence(),seen.armed(),seen.x(),seen.y(),seen.z())));
+     }
+     static void release(UUID id,long order){if(session!=null&&session.equals(id)&&ticket==order)reset(false);}
+     @SubscribeEvent public void input(MovementInputUpdateEvent event){
+@@ -51,5 +73,13 @@
+             ((CarrierInputAccessor)event.getInput()).sbt$setMoveVector(Vec2.ZERO);
+         }
+     }
+-    @SubscribeEvent public void tick(ClientTickEvent.Post event){var p=Minecraft.getInstance().player;if(connectionPlayer!=p){reset(true);connectionPlayer=p;}}
++    @SubscribeEvent public void tick(ClientTickEvent.Post event){
++        var p=Minecraft.getInstance().player;if(connectionPlayer!=p){reset(true);connectionPlayer=p;return;}
++        var f=observations.current();if(p==null||p!=body||session==null||f==null)return;
++        switch(observations.next(actual(p))){
++            case NONE->{}
++            case MOVE->moveAndObserve(p,f);
++            case OBSERVE->observe(p,f);
++        }
++    }
+ }
+--- a/src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java
++++ b/src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java
+@@ -39,8 +39,8 @@
+         return new ServerFoundationRuntime(server,permission,instrumentation,true);
+     }
+     public static ServerFoundationRuntime openOrdinary(MinecraftServer server,NativePlayerCarrier.Wire wire)throws IOException{
+-        Objects.requireNonNull(wire);var runtime=openBound(server,intent->false,store->store);
+-        runtime.ordinary=new OrdinaryMobilityRuntime(runtime,wire);return runtime;
++        Objects.requireNonNull(wire);var states=NativeLiftCallBlocks.states();var runtime=openBound(server,intent->false,store->store);
++        runtime.port.installCallBlocks(states);runtime.ordinary=new OrdinaryMobilityRuntime(runtime,wire);return runtime;
+     }
+     private ServerFoundationRuntime(MinecraftServer server,Predicate<MutationIntent> permission,UnaryOperator<JournalStore> instrumentation,boolean bound)throws IOException{
+         this.server=Objects.requireNonNull(server);saveRoot=server.getWorldPath(LevelResource.ROOT).toRealPath();
+@@ -64,6 +64,15 @@
+         if(initialCommissioning!=null){initialCommissioning.advance();if(initialCommissioning.finished()){initialCommissioning.close();initialCommissioning=null;}return;}
+         if(ordinary!=null)ordinary.advance();
+     }
++    boolean useLiftCall(net.minecraft.server.level.ServerPlayer player,net.minecraft.core.BlockPos pos){
++        checkOwner();if(ordinary==null||player.level()!=level()||!player.isAlive())return false;
++        var key=new com.simblocktower.foundation.core.Ids.CellKey("minecraft:overworld",pos.getX(),pos.getY(),pos.getZ());
++        // Interaction is only a request. Native no-load readback and current owner
++        // are checked again by the selection policy, not inferred from the event.
++        var chunk=level().getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);if(chunk==null||!port.isCallBlock(chunk.getBlockState(pos)))return false;
++        ordinary.openCall(player,key);return true;
++    }
++    void chooseLift(net.minecraft.server.level.ServerPlayer player,java.util.UUID nonce,java.util.UUID station){checkOwner();if(ordinary!=null)ordinary.chooseCall(player,nonce,station);}
+     boolean mobilityCurrent(){checkOwner();return ordinary==null||ordinary.current();}
+     boolean stationEffectsCurrent(){checkOwner();return ordinary==null||ordinary.stationsCurrent();}
+     boolean walkCell(java.util.UUID person,long trip,int leg,com.simblocktower.foundation.core.Ids.CellKey cell){checkOwner();return ordinary==null||ordinary.walkCell(person,trip,leg,cell);}
+--- a/src/main/java/com/simblocktower/neoforge/SimBlockTower.java
++++ b/src/main/java/com/simblocktower/neoforge/SimBlockTower.java
+@@ -24,6 +24,7 @@
+     private final NativePlayerCarrier.Wire carrierWire;
+     public SimBlockTower(IEventBus bus) {
+         NativeScaffoldBlock.register(bus);
++        NativeLiftCallBlocks.register(bus);LiftCallNetwork.register(bus,()->active);
+         carrierWire=PlayerCarrierNetwork.register(bus,()->{var runtime=active;return runtime==null?null:runtime.playerCarrier();});
+         NeoForge.EVENT_BUS.register(this);
+         LOG.info("SBT_ACTIVATION mod_loaded");
+@@ -42,6 +43,11 @@
+                             player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Commissioning requested; checking exact paid construction and loaded world"));return 1;
+                         }catch(IllegalArgumentException|ArithmeticException|IllegalStateException ex){player.sendSystemMessage(net.minecraft.network.chat.Component.literal("Commissioning refused: "+ex.getMessage()));return 0;}
+                     }))));
++    }
++
++    @SubscribeEvent public void useCall(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event){
++        var runtime=active;
++        if(runtime!=null&&event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player&&event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&runtime.useLiftCall(player,event.getPos()))event.setCanceled(true);
+     }
+ 
+     @SubscribeEvent public void start(ServerStartedEvent event) {
+--- /dev/null
++++ b/src/main/resources/assets/simblocktower/blockstates/lift_call_east.json
+@@ -0,0 +1,8 @@
++{
++  "variants": {
++    "": {
++      "model": "simblocktower:block/lift_call",
++      "y": 270
++    }
++  }
++}
+--- /dev/null
++++ b/src/main/resources/assets/simblocktower/blockstates/lift_call_north.json
+@@ -0,0 +1,8 @@
++{
++  "variants": {
++    "": {
++      "model": "simblocktower:block/lift_call",
++      "y": 180
++    }
++  }
++}
+--- /dev/null
++++ b/src/main/resources/assets/simblocktower/blockstates/lift_call_south.json
+@@ -0,0 +1,8 @@
++{
++  "variants": {
++    "": {
++      "model": "simblocktower:block/lift_call",
++      "y": 0
++    }
++  }
++}
+--- /dev/null
++++ b/src/main/resources/assets/simblocktower/blockstates/lift_call_west.json
+@@ -0,0 +1,8 @@
++{
++  "variants": {
++    "": {
++      "model": "simblocktower:block/lift_call",
++      "y": 90
++    }
++  }
++}
+--- /dev/null
++++ b/src/main/resources/assets/simblocktower/models/block/lift_call.json
+@@ -0,0 +1,77 @@
++{
++  "parent": "minecraft:block/block",
++  "textures": {
++    "wall": "minecraft:block/stone_bricks",
++    "button": "minecraft:block/yellow_concrete",
++    "particle": "minecraft:block/stone_bricks"
++  },
++  "elements": [
++    {
++      "from": [
++        0,
++        0,
++        0
++      ],
++      "to": [
++        16,
++        16,
++        16
++      ],
++      "faces": {
++        "north": {
++          "texture": "#wall",
++          "cullface": "north"
++        },
++        "south": {
++          "texture": "#wall",
++          "cullface": "south"
++        },
++        "west": {
++          "texture": "#wall",
++          "cullface": "west"
++        },
++        "east": {
++          "texture": "#wall",
++          "cullface": "east"
++        },
++        "up": {
++          "texture": "#wall",
++          "cullface": "up"
++        },
++        "down": {
++          "texture": "#wall",
++          "cullface": "down"
++        }
++      }
++    },
++    {
++      "from": [
++        5,
++        5,
++        16
++      ],
++      "to": [
++        11,
++        11,
++        17
++      ],
++      "faces": {
++        "south": {
++          "texture": "#button"
++        },
++        "west": {
++          "texture": "#button"
++        },
++        "east": {
++          "texture": "#button"
++        },
++        "up": {
++          "texture": "#button"
++        },
++        "down": {
++          "texture": "#button"
++        }
++      }
++    }
++  ]
++}

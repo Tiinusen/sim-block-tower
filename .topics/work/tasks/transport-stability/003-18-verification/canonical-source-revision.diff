@@ -1,0 +1,11 @@
+--- a/src/main/java/com/simblocktower/neoforge/LiftCallScreen.java
++++ b/src/main/java/com/simblocktower/neoforge/LiftCallScreen.java
+@@ -16,7 +16,7 @@
+     private int page,shown;
+     private Button previous,next,header;
+     private LiftCallScreen(LiftCallNetwork.Menu menu){super(Component.literal("Lift destinations"));this.menu=menu;}
+-    static void open(LiftCallNetwork.Menu menu){var mc=Minecraft.getInstance();if(mc.player!=null)mc.setScreen(new LiftCallScreen(menu));}
++    static void open(LiftCallNetwork.Menu menu){var mc=Minecraft.getInstance();if(mc.player!=null)mc.gui.setScreen(new LiftCallScreen(menu));}
+     @Override public boolean isPauseScreen(){return false;}
+     @Override protected void init(){
+         rows.clear();int left=width/2-100,top=Math.max(2,height/2-100);

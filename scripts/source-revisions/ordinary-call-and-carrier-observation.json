@@ -1,0 +1,60 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "4addc194b729d8f4c7feb90d942991342238d975234f674ac4c4bde54aa3e177",
+  "changes": {
+    "src/main/java/com/simblocktower/foundation/InitialMobilityPlan.java": {
+      "before_sha256": "1a0f8c413abc3597663db21b3c1c7bd848f3b331d366cff3311a4edd5ff9d6d9",
+      "after_sha256": "20b34e1baa3ec95f100ea16318946b0f075ca1208abfc13a6d3a932c3eaa27ae"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/InitialShaftGeometry.java": {
+      "before_sha256": "0fc92b6750e022419cc10823079b8373700eefeb604cc81d6921e20e7b0df919",
+      "after_sha256": "2437db0befa51adc9da1248d782fee2228a5bed2e3daf81b2876fb65ee5c1510"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+      "before_sha256": "8de5980bdd29637cff8821b04ba134b9b39821a9ec3c9a1c7fca90f9f7308a26",
+      "after_sha256": "a83b179c6ba1a98301198b3e690fadbbcaf72c000662cad2503e44a0cc48569b"
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": {
+      "before_sha256": "a969037b8cca5a48fc9d2d7e14651732bf16f305ac74fbb91f5fa3b1fb039d6e",
+      "after_sha256": "65b58f37828b1ba6d6ff76d42d65943ba9a70e988947a876552b0d9e942f6187"
+    },
+    "src/main/java/com/simblocktower/neoforge/NativePlayerCarrier.java": {
+      "before_sha256": "9d7b5fab4fda46ed02d07f384278b25942eb05416b90c74ed2c1723e527c4f2b",
+      "after_sha256": "0ce7936608faa23c002cfadbeff428df54e18ff3e76a3bc5179d45f5c917965e"
+    },
+    "src/main/java/com/simblocktower/neoforge/NeoForgeCellPort.java": {
+      "before_sha256": "6e9d755b67824d0c3f35ce970d845258911e42cb4362f9e39e8cc4d278f2faa7",
+      "after_sha256": "11105b93079e4b496a253c29de1b657633bc98e598606d9a4a2e2527e80f28ee"
+    },
+    "src/main/java/com/simblocktower/neoforge/OrdinaryMobilityRuntime.java": {
+      "before_sha256": "fae3b38d9767d715cf0a65de14a4d0b5144df78dfff4587c0a1d5e5ff4dc99bc",
+      "after_sha256": "3b68bddbdda6897183507e58387fc94b42805987c869898c42b743e657aaaa9f"
+    },
+    "src/main/java/com/simblocktower/neoforge/PlayerCarrierClient.java": {
+      "before_sha256": "c55e9daf276385f6ed9dc51c6ddebd1f6601227405816dba62ee2b683956d5ce",
+      "after_sha256": "2b304846e830d62a6c8b97fb2b1b140189bd9ee51b77c6239bcaee558f2c88bf"
+    },
+    "src/main/java/com/simblocktower/neoforge/ServerFoundationRuntime.java": {
+      "before_sha256": "8b9b52a574b00ecef30c63d59a09a3980be14ee02e89ba5bafd6ae841ee74a34",
+      "after_sha256": "7eeac153a40c60bb914072c7d6a7a34ede4f56c5ba356ece825033e185e25488"
+    },
+    "src/main/java/com/simblocktower/neoforge/SimBlockTower.java": {
+      "before_sha256": "f18f08f00a35d61a002b0943cd49e6a30f2d1a48c3f8f1c94236ab4c8a7a603f",
+      "after_sha256": "6da51f061534df18b706eb61f09de3478de527810999f31c189efb66c1d827a1"
+    }
+  },
+  "additions": {
+    "src/main/java/com/simblocktower/foundation/LiftCallSelection.java": "358dd40a2e6ddb9b590dd913a435dcdba8b3b038fe6fe98e1d34d60c7790757b",
+    "src/main/java/com/simblocktower/foundation/lift/CarrierAckWindow.java": "24b54e56665004c5756598c2c48785d0ad8f07007b9c99f07110ff2777beb039",
+    "src/main/java/com/simblocktower/foundation/lift/StationCallButton.java": "a18ee7d4cf82bdbb9073132b0594ee3af9d0cc97ad554cf6ab6243d539142c1b",
+    "src/main/java/com/simblocktower/neoforge/LiftCallNetwork.java": "0db067dc3c66f1c2f933b64a8634dbb04cf78aae474179db74aa1d8e3c2fabf8",
+    "src/main/java/com/simblocktower/neoforge/LiftCallScreen.java": "994a74884ee521ccee5456bb46a149d557cdd042c61e0559d9161ecd9e9eadde",
+    "src/main/java/com/simblocktower/neoforge/NativeLiftCallBlocks.java": "6aaefbf471dc22763b960c97fd4f29922b5e1de7afd6772cfd9e662d75ee63ad",
+    "src/main/java/com/simblocktower/neoforge/NativeLiftCalls.java": "6c30e9a521318b60e319f5d1a4fbb17d506cd69001a0d301778baa4fa70fe437",
+    "src/main/resources/assets/simblocktower/blockstates/lift_call_east.json": "791800579517d8a2c4800a851bc0aca1db058cdcc19f384bd55b21b6b644fd6d",
+    "src/main/resources/assets/simblocktower/blockstates/lift_call_north.json": "b4c8645e08fc900df02a2d8ae9a1f6d28b2b2126820e1cdfed6d0a589efe0242",
+    "src/main/resources/assets/simblocktower/blockstates/lift_call_south.json": "5d8754c961a314f12a37c8bb28938b19e0c4612745cd5e1beed0274f2b2874ff",
+    "src/main/resources/assets/simblocktower/blockstates/lift_call_west.json": "cb23934c9757b405ad3fba2fa220077dc8c3311f3e685e4a4738a70eacb8d82d",
+    "src/main/resources/assets/simblocktower/models/block/lift_call.json": "c424a5661441f34b0771a60e10f0cef9f9f206ba483d25f6b08c56fcead19639"
+  }
+}

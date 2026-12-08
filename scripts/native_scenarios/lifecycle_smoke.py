@@ -22,16 +22,7 @@ def initial_gate_receipt():
 
 
 def verify_gate_loader(text,installed,api):
-    # Existing real-loader log grammar; no guessing from staged files or observer presence.
-    lists=re.findall(r'Mod List:\s*Name Version \(Mod Id\)\s*\n((?:[ \t]+[^\r\n]+\r?\n)+)',text)
-    api.require(len(lists)==1,'Expected one actual loader mod list')
-    mods=re.findall(r'\(([a-z][a-z0-9_]+)\)\s*$',lists[0],re.M)
-    api.require(len(mods)==len(set(mods)) and set(mods)=={'minecraft','neoforge','simblocktower','sbtactivationtest'},'Unexpected ordinary-gate mods: '+str(mods))
-    paths=re.findall(r'^\s*- simblocktower \(jar\(([^\r\n]+)\)\)\s*$',text,re.M)
-    norm=lambda p:os.path.normcase(str(p).replace('\\','/'))
-    api.require(len(paths)==1 and norm(paths[0])==norm(installed),'Ordinary gate did not load inspected product JAR')
-    return {'mods':sorted(mods),'loaded_jar':paths[0],'sha256':api.sha(installed)}
-
+    return api.verify_ordinary_loader(text,installed,api)
 
 def verify_gate_signals(folder,index,world,api):
     control=folder/'control'; path=control/'request'
@@ -50,13 +41,7 @@ def verify_gate_signals(folder,index,world,api):
 
 
 def verify_empty_world(journal,index,api):
-    """The only allowed durable work is binding, scheduler boot and native seals.
-    Count every event; a denied command must not create product state."""
-    expected=['save.bind.v1','save.world.open.v1','job.boot.v1','save.world.seal.v1']
-    if index==2: expected+=['save.world.open.v1','job.boot.v1','save.world.seal.v1']
-    events=journal['selected_events']
-    api.require([e['kind'] for e in events]==expected and [e['seq'] for e in events]==list(range(1,len(expected)+1)) and journal['sequence']==len(expected),'Unexpected product or multi-event journal in empty world')
-    api.require([e['fields'] for e in events if e['kind']=='job.boot.v1']==[[str(i)] for i in range(1,index+1)],'Unexpected scheduler boot identity')
+    return api.verify_empty_world(journal,index,api)
 
 PASS_STATE = 'NATIVE_SMOKE_PASS_FOUNDATION_NOT_RUN'
 OBSERVER_ROOT = 'scripts/native-client'

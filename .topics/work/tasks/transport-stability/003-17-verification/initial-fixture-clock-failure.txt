@@ -1,0 +1,5 @@
+Exception in thread "main" java.lang.IllegalStateException: fixture work time
+	at com.simblocktower.testfixture.PositiveMobilitySeed.require(PositiveMobilitySeed.java:42)
+	at com.simblocktower.testfixture.PositiveMobilitySeed$H.advance(PositiveMobilitySeed.java:58)
+	at com.simblocktower.testfixture.PositiveMobilitySeed.build(PositiveMobilitySeed.java:99)
+	at com.simblocktower.testfixture.PositiveMobilitySeed.main(PositiveMobilitySeed.java:149)

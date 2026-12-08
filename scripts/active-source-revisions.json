@@ -70,6 +70,18 @@
       "recipe": "scripts/source-revisions/initial-mobility-commissioning.json",
       "sha256": "9faa24296cd76afa5a4364b2b87b6d62cd67d75c6f5dba878c4bb8d46487a001",
       "evidence": ".topics/work/tasks/transport-stability/003-14-initial-mobility-commissioning.trace.md"
+    },
+    {
+      "id": "ordinary-call-and-carrier-observation",
+      "recipe": "scripts/source-revisions/ordinary-call-and-carrier-observation.json",
+      "sha256": "1146f29906a6f9a218fb9a235069ebfd5f0181d02a43ce73a98257e91a800226",
+      "evidence": ".topics/work/tasks/transport-stability/003-16-ordinary-call-and-carrier-observation.trace.md"
+    },
+    {
+      "id": "lift-call-gui-compatibility",
+      "recipe": "scripts/source-revisions/lift-call-gui-compatibility.json",
+      "sha256": "066da2339aec5e34633db44ab97e9ebeb290414493f3626dcfd4657b6dc71dfb",
+      "evidence": ".topics/work/tasks/transport-stability/003-18-lift-call-gui-compatibility.trace.md"
     }
   ]
 }

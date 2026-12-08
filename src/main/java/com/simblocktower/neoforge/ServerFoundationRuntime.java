@@ -39,8 +39,8 @@ public final class ServerFoundationRuntime {
         return new ServerFoundationRuntime(server,permission,instrumentation,true);
     }
     public static ServerFoundationRuntime openOrdinary(MinecraftServer server,NativePlayerCarrier.Wire wire)throws IOException{
-        Objects.requireNonNull(wire);var runtime=openBound(server,intent->false,store->store);
-        runtime.ordinary=new OrdinaryMobilityRuntime(runtime,wire);return runtime;
+        Objects.requireNonNull(wire);var states=NativeLiftCallBlocks.states();var runtime=openBound(server,intent->false,store->store);
+        runtime.port.installCallBlocks(states);runtime.ordinary=new OrdinaryMobilityRuntime(runtime,wire);return runtime;
     }
     private ServerFoundationRuntime(MinecraftServer server,Predicate<MutationIntent> permission,UnaryOperator<JournalStore> instrumentation,boolean bound)throws IOException{
         this.server=Objects.requireNonNull(server);saveRoot=server.getWorldPath(LevelResource.ROOT).toRealPath();
@@ -64,6 +64,15 @@ public final class ServerFoundationRuntime {
         if(initialCommissioning!=null){initialCommissioning.advance();if(initialCommissioning.finished()){initialCommissioning.close();initialCommissioning=null;}return;}
         if(ordinary!=null)ordinary.advance();
     }
+    boolean useLiftCall(net.minecraft.server.level.ServerPlayer player,net.minecraft.core.BlockPos pos){
+        checkOwner();if(ordinary==null||player.level()!=level()||!player.isAlive())return false;
+        var key=new com.simblocktower.foundation.core.Ids.CellKey("minecraft:overworld",pos.getX(),pos.getY(),pos.getZ());
+        // Interaction is only a request. Native no-load readback and current owner
+        // are checked again by the selection policy, not inferred from the event.
+        var chunk=level().getChunkSource().getChunkNow(pos.getX()>>4,pos.getZ()>>4);if(chunk==null||!port.isCallBlock(chunk.getBlockState(pos)))return false;
+        ordinary.openCall(player,key);return true;
+    }
+    void chooseLift(net.minecraft.server.level.ServerPlayer player,java.util.UUID nonce,java.util.UUID station){checkOwner();if(ordinary!=null)ordinary.chooseCall(player,nonce,station);}
     boolean mobilityCurrent(){checkOwner();return ordinary==null||ordinary.current();}
     boolean stationEffectsCurrent(){checkOwner();return ordinary==null||ordinary.stationsCurrent();}
     boolean walkCell(java.util.UUID person,long trip,int leg,com.simblocktower.foundation.core.Ids.CellKey cell){checkOwner();return ordinary==null||ordinary.walkCell(person,trip,leg,cell);}

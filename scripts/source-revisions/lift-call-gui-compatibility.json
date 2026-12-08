@@ -1,0 +1,11 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "e19414c66a41e9b8649abc22372bf7f8a8a68a50e738bc7f6b082cd292ad2261",
+  "changes": {
+    "src/main/java/com/simblocktower/neoforge/LiftCallScreen.java": {
+      "before_sha256": "994a74884ee521ccee5456bb46a149d557cdd042c61e0559d9161ecd9e9eadde",
+      "after_sha256": "cb308b4b6cc620e4167818bae391ecc0aebf1443df6cc9c4add80ebd6379a5fa"
+    }
+  },
+  "additions": {}
+}

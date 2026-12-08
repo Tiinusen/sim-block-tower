@@ -1,0 +1,103 @@
+{
+  "production_count": 148,
+  "production_map_sha256": "914138d01b3d7016ec019d2e23cc5f8505da5b0e9ff501e9ff46e809c1358f14",
+  "source_identity": {
+    "ledger": "scripts/active-source-revisions.json",
+    "ledger_sha256": "670f38d327411f453512632962a0077df564e5bf63adfe59241417fdeb4284b7",
+    "revisions": [
+      {
+        "id": "loaded-board-recovery",
+        "recipe": "experiments/capacity-and-shared-support/diagnostics/loaded-board-recovery/return-candidate.json",
+        "sha256": "adc744f29d38c340d0d6be9053de261e49cdfafe697f8b1b2a5c08d0adf9b004",
+        "evidence": ".topics/work/tasks/transport-stability/001-2-2-1-1-1-1-1-1-1-1-1-1-1-1-sigma-native-board-recovery-pass.evidence.trace.md"
+      },
+      {
+        "id": "station-access-registration",
+        "recipe": "scripts/source-revisions/station-access-registration.json",
+        "sha256": "cd29836ff9537627e5ce4db3379d88ac668b562b2f696a6c365ffc0e4f02bd1a",
+        "evidence": ".topics/work/tasks/transport-stability/003-5-station-access-registration-and-replay.trace.md"
+      },
+      {
+        "id": "station-room-commissioning",
+        "recipe": "scripts/source-revisions/station-room-commissioning.json",
+        "sha256": "2d166b5139b9c19f37540fe0428872598d71760285174de2c596676c6af62efb",
+        "evidence": ".topics/work/tasks/transport-stability/003-6-station-room-commissioning.trace.md"
+      },
+      {
+        "id": "station-observation-lifecycle",
+        "recipe": "scripts/source-revisions/station-observation-lifecycle.json",
+        "sha256": "1c9e96ecd7bdb682a49d927493debc6e7d48f09fec40d9693cf135bd31af2d30",
+        "evidence": ".topics/work/tasks/transport-stability/003-7-station-observation-lifecycle.trace.md"
+      },
+      {
+        "id": "initial-shaft-readback",
+        "recipe": "scripts/source-revisions/initial-shaft-readback.json",
+        "sha256": "cec353e648f55d730c6beac954a10bc44e54a54ff13e221b9e2a8e637fce4269",
+        "evidence": ".topics/work/tasks/transport-stability/003-8-initial-shaft-readback.trace.md"
+      },
+      {
+        "id": "shaft-construction-handover",
+        "recipe": "scripts/source-revisions/shaft-construction-handover.json",
+        "sha256": "65fcf2e29e0bafe9695cbbfae5b6a854234e07f8afb5f4e9f65d2c1514739abd",
+        "evidence": ".topics/work/tasks/transport-stability/003-9-shaft-construction-handover.trace.md"
+      },
+      {
+        "id": "initial-door-construction",
+        "recipe": "scripts/source-revisions/initial-door-construction.json",
+        "sha256": "bd0a4812732874941618e2d16905005b64bc97bb1eb0828d0dd2e631d4e4d669",
+        "evidence": ".topics/work/tasks/transport-stability/003-10-initial-door-construction.trace.md"
+      },
+      {
+        "id": "ordinary-mobility-attachment",
+        "recipe": "scripts/source-revisions/ordinary-mobility-attachment.json",
+        "sha256": "5d12cef3766e35042cbd6244798075ffc6e8acce2cbb0cafac1b4f85b3e43eb1",
+        "evidence": ".topics/work/tasks/transport-stability/003-11-ordinary-mobility-attachment.trace.md"
+      },
+      {
+        "id": "paid-door-crew",
+        "recipe": "scripts/source-revisions/paid-door-crew.json",
+        "sha256": "f5b7b61bb706346c85f682f79182083a848ef5e526e3606cfdb2c260a91dc77c",
+        "evidence": ".topics/work/tasks/transport-stability/003-12-paid-door-crew.trace.md"
+      },
+      {
+        "id": "transit-commissioning",
+        "recipe": "scripts/source-revisions/transit-commissioning.json",
+        "sha256": "929a8460e79fc315c95e0936bf7602c8ddb597c25c782a6997feec543756cc67",
+        "evidence": ".topics/work/tasks/transport-stability/003-13-transit-commissioning.trace.md"
+      },
+      {
+        "id": "initial-mobility-commissioning",
+        "recipe": "scripts/source-revisions/initial-mobility-commissioning.json",
+        "sha256": "9faa24296cd76afa5a4364b2b87b6d62cd67d75c6f5dba878c4bb8d46487a001",
+        "evidence": ".topics/work/tasks/transport-stability/003-14-initial-mobility-commissioning.trace.md"
+      },
+      {
+        "id": "ordinary-call-and-carrier-observation",
+        "recipe": "scripts/source-revisions/ordinary-call-and-carrier-observation.json",
+        "sha256": "1146f29906a6f9a218fb9a235069ebfd5f0181d02a43ce73a98257e91a800226",
+        "evidence": ".topics/work/tasks/transport-stability/003-16-ordinary-call-and-carrier-observation.trace.md"
+      },
+      {
+        "id": "lift-call-gui-compatibility",
+        "recipe": "scripts/source-revisions/lift-call-gui-compatibility.json",
+        "sha256": "066da2339aec5e34633db44ab97e9ebeb290414493f3626dcfd4657b6dc71dfb",
+        "evidence": ".topics/work/tasks/transport-stability/003-18-lift-call-gui-compatibility.trace.md"
+      }
+    ]
+  },
+  "native": "NOT_RUN_CORRECTED_SOURCE",
+  "prior_native": "COMPILE_FAILED",
+  "foundation": "INHERITED_UNCHANGED_FOUNDATION_SOURCE_NOT_RERUN",
+  "activation_checks_passed": 71,
+  "sha256": {
+    ".topics/work/tasks/transport-stability/003-18-verification/activation-checks.txt": "351af456dd7024d3941484e1081a4f1dffefd2677e600636c422752c877c2a9e",
+    ".topics/work/tasks/transport-stability/003-18-verification/canonical-source-revision.diff": "fd79272b5132828b6869ddbaf2f9de6d540572351f87d5335fdb425161c7e8bb",
+    ".topics/work/tasks/transport-stability/003-18-verification/compile-native-architecture-gate.log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".topics/work/tasks/transport-stability/003-18-verification/gradle-build.log.txt": "a0534fec17ab09c2a1c08271a327061d117b6778bacf8a44da0794f86d20290c",
+    ".topics/work/tasks/transport-stability/003-18-verification/gradle-version.log.txt": "61078745a7710af65af824c685d4f3d2f2cb9f5a333b1eb2eb49ced0031ffc58",
+    ".topics/work/tasks/transport-stability/003-18-verification/java-version.txt": "bf61371a588e139353579c26bedbc9693004380fe8e053aa012cb6f7d2c43f20",
+    ".topics/work/tasks/transport-stability/003-18-verification/observer-revision.diff": "3a20a8181c6d5527a947a42badf15680bd97eb642401a2442c82f3f1a24bd86a",
+    ".topics/work/tasks/transport-stability/003-18-verification/receipt.json": "708d261f8618c9a4f241fd0662c1488b91d66aab386f059149a678d6b24d71c9",
+    ".topics/work/tasks/transport-stability/003-18-verification/returned-export-index.json": "9b9c6462332558f935ce28850a58e8df332c318dfd30cb1bd49ae12cdb22611c"
+  }
+}

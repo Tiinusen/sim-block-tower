@@ -1,0 +1,55 @@
+{
+  "export_sha256": "816e0f1c0dbfa8df1d5ecc0d43d6ef458aea40ae1ebe9f8cf7b121513e8c17fd",
+  "size": 16719,
+  "input_match": {
+    "production": 148,
+    "build_inputs": 18,
+    "observer_inputs": 10
+  },
+  "stages": [
+    {
+      "name": "compile-native-architecture-gate",
+      "exit": 0,
+      "state": "EXITED"
+    },
+    {
+      "name": "gradle-version",
+      "exit": 0,
+      "state": "EXITED"
+    },
+    {
+      "name": "gradle-build",
+      "exit": 1,
+      "state": "FAILED"
+    }
+  ],
+  "native": "NOT_RUN",
+  "files": {
+    "compile-native-architecture-gate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gradle-build.log": "a0534fec17ab09c2a1c08271a327061d117b6778bacf8a44da0794f86d20290c",
+    "gradle-version.log": "61078745a7710af65af824c685d4f3d2f2cb9f5a333b1eb2eb49ced0031ffc58",
+    "receipt.json": "708d261f8618c9a4f241fd0662c1488b91d66aab386f059149a678d6b24d71c9"
+  },
+  "stored_members": {
+    "compile-native-architecture-gate.log": {
+      "stored_path": "compile-native-architecture-gate.log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "gradle-build.log": {
+      "stored_path": "gradle-build.log.txt",
+      "sha256": "a0534fec17ab09c2a1c08271a327061d117b6778bacf8a44da0794f86d20290c",
+      "size": 26132
+    },
+    "gradle-version.log": {
+      "stored_path": "gradle-version.log.txt",
+      "sha256": "61078745a7710af65af824c685d4f3d2f2cb9f5a333b1eb2eb49ced0031ffc58",
+      "size": 571
+    },
+    "receipt.json": {
+      "stored_path": "receipt.json",
+      "sha256": "708d261f8618c9a4f241fd0662c1488b91d66aab386f059149a678d6b24d71c9",
+      "size": 33936
+    }
+  }
+}
