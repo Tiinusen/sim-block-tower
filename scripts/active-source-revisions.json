@@ -82,6 +82,12 @@
       "recipe": "scripts/source-revisions/lift-call-gui-compatibility.json",
       "sha256": "066da2339aec5e34633db44ab97e9ebeb290414493f3626dcfd4657b6dc71dfb",
       "evidence": ".topics/work/tasks/transport-stability/003-18-lift-call-gui-compatibility.trace.md"
+    },
+    {
+      "id": "occupied-lift-call",
+      "recipe": "scripts/source-revisions/occupied-lift-call.json",
+      "sha256": "c2e628c3c139755fb4a815b9a1983919f690bd2a50bf17e4e6f90df5bc628a9f",
+      "evidence": ".topics/work/tasks/transport-stability/003-19-occupied-lift-call.trace.md"
     }
   ]
 }

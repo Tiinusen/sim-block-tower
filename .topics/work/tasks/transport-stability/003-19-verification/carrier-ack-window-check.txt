@@ -1,0 +1,31 @@
+PASS 1 no active frame
+PASS 2 first frame
+PASS 3 initial gravity correction
+PASS 4 bounded collision retry before match
+PASS 5 large move denied
+PASS 6 repeat actual observation after match
+PASS 7 historical server disagreement cannot authorize
+PASS 8 later simultaneous current pose match
+PASS 9 client tolerance retained
+PASS 10 server gravity required
+PASS 11 client gravity required
+PASS 12 nonfinite server sample denied
+PASS 13 nonfinite movement denied
+PASS 14 after local match never move backwards
+PASS 15 same frame retransmit cannot rearm movement
+PASS 16 exact retransmit can refresh actual ACK
+PASS 17 conflicting same sequence rejected
+PASS 18 different ticket rejected
+PASS 19 different session rejected
+PASS 20 newer frame supersedes even outside movement bound
+PASS 21 late older frame rejected
+PASS 22 retry newer bounded pose
+PASS 23 finite retry budget
+PASS 24 unarmed first receipt allows gravity transition
+PASS 25 unarmed retries never move
+PASS 26 unarmed actual observation
+PASS 27 duplicate landing cannot pull body back
+PASS 28 release clears retries
+PASS 29 invalid ticket rejected
+PASS 30 invalid frame pose rejected
+PASS CarrierAckWindowCheck 30

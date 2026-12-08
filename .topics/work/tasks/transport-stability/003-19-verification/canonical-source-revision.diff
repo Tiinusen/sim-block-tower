@@ -1,0 +1,226 @@
+--- a/src/main/java/com/simblocktower/foundation/LiftCallSelection.java
++++ b/src/main/java/com/simblocktower/foundation/LiftCallSelection.java
+@@ -14,7 +14,7 @@
+ 
+ /** Ordinary server-owned call selection, no new queue or durable menu state.
+  * Source button, membership, commissioned scope and exact route revisions are checked
+- * both for presentation and in the eventual Fleet command. Body evidence remains native. */
++ * both for presentation and in the eventual Fleet command. Presentation does not reserve a seat. Body evidence remains native. */
+ public final class LiftCallSelection {
+     private final SimulationRoot root;private final CanonicalMobilityScope scope;
+     public record Choice(UUID station,int floor,int height,Leg route){}
+@@ -28,15 +28,18 @@
+         if(task==null||!task.tower().equals(scope.service().tower())||!button.target().equals(task.spec().target())||!root.builds.verifiedTaskOwnershipCurrent(task)||root.repairs.damage(button.cell()).isPresent())return false;
+         var sample=world.observe(button.cell());return sample.availability()==Availability.ENTITY_TICKING&&button.target().equals(sample.fingerprint())&&world.roomExposureAllowed(List.of(button.cell()));
+     }
+-    private boolean eligible(UUID player,WorldCellsPort world){
+-        return scope.current(root,world)&&root.stationAccessCommissioning.currentPlan(scope.service().id(),world).filter(scope.stations()::equals).isPresent()&&member(player)&&root.lifts.ticket(player).isEmpty()&&!root.lifts.hasPlayerDemand(scope.service().id());
++    private boolean displayReady(UUID player,WorldCellsPort world){
++        return scope.current(root,world)&&root.stationAccessCommissioning.currentPlan(scope.service().id(),world).filter(scope.stations()::equals).isPresent()&&member(player);
++    }
++    private boolean admissionReady(UUID player){
++        return root.lifts.reconciled(scope.service().id())&&root.lifts.ticket(player).isEmpty()&&!root.lifts.hasPlayerDemand(scope.service().id());
+     }
+     private Optional<Station> origin(CellKey at){return scope.service().stations().stream().filter(s->StationCallButton.at(scope.service(),scope.layout(),s.node()).cell().equals(at)).findFirst();}
+     private List<Choice> choices(UUID from){
+         var s=scope.service();var result=new ArrayList<Choice>();var core=root.towers.core(s.tower().value()).orElseThrow();
+         List<Edge> edges;try{edges=root.routes.outgoing(from,128);}catch(RoutePlanner.BudgetExceeded ex){return List.of();}var origin=core.placement().origin();int floorStep=core.placement().template().floorStep();
+         for(var station:s.stations()){
+-            if(!root.lifts.playerCallAvailable(s.id(),from,station.node()))continue;
++            if(!root.lifts.playerCallReachable(s.id(),from,station.node()))continue;
+             var matching=edges.stream().filter(e->e.enabled()&&e.mode()==Mode.LIFT&&e.to().equals(station.node())).toList();
+             if(matching.size()!=1)continue;var edge=matching.getFirst();
+             int floor=Math.toIntExact(Math.floorDiv((long)station.height()-origin.y(),floorStep));
+@@ -44,13 +47,19 @@
+         }
+         return List.copyOf(result);
+     }
+-    /** Body predicate belongs to the native station owner, not to the client or this view. */
+-    public Optional<Offer> offer(UUID player,CellKey at,WorldCellsPort world,Predicate<UUID> bodyAt){
+-        var from=origin(at).orElse(null);if(from==null||!eligible(player,world))return Optional.empty();
++    /** Browse only this button's reachable service stops, even while the car is occupied
++     * or not yet reconciled. The current station, body and route remain verified. */
++    public Optional<Offer> browse(UUID player,CellKey at,WorldCellsPort world,Predicate<UUID> bodyAt){
++        var from=origin(at).orElse(null);if(from==null||!displayReady(player,world))return Optional.empty();
+         var button=StationCallButton.at(scope.service(),scope.layout(),from.node());
+         if(!buttonCurrent(button,world)||!bodyAt.test(from.node()))return Optional.empty();
+         var options=choices(from.node());if(options.isEmpty())return Optional.empty();
+         return Optional.of(new Offer(player,scope.service().id(),from.node(),button,root.towers.membership(player).orElseThrow().generation(),options));
++    }
++    /** Admission view, distinct from browsing. Existing guided-player custody and
++     * fresh car reconciliation remain necessary before creating another ticket. */
++    public Optional<Offer> offer(UUID player,CellKey at,WorldCellsPort world,Predicate<UUID> bodyAt){
++        return admissionReady(player)?browse(player,at,world,bodyAt):Optional.empty();
+     }
+     /** Recheck a specific offered destination; stale route, membership or body fails closed.
+      * No client-supplied physical state and no duplicate ticket creation. */
+--- a/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java
++++ b/src/main/java/com/simblocktower/foundation/lift/LiftFleet.java
+@@ -401,11 +401,15 @@
+         var transition=health.planChange(new LiftHealth.Key(service,station),expected,condition,reason,port);
+         return transition.events().isEmpty()?transition:transition.after(()->invalidateShaftObservation(service));
+     }
+-    /** Read-only logical admission check for the ordinary physical call control.
+-     * Not a reservation, physical proof or authorization to enqueue. */
++    /** A destination of this service, independent of car occupancy, current movement
++     * phase or session reconciliation. Excludes disabled/unsafe travel. Not a grant. */
++    public boolean playerCallReachable(UUID service,UUID from,UUID to){
++        journal.requireHealthy();var s=requireService(service);s.station(from);s.station(to);
++        return !from.equals(to)&&health.shaftReady(service)&&health.callReady(service,from)&&health.dockReady(service,to)&&managedTravelClear(service,from,to);
++    }
++    /** Admission additionally requires live reconciliation, never an empty car. */
+     public boolean playerCallAvailable(UUID service,UUID from,UUID to){
+-        journal.requireHealthy();var s=requireService(service);s.station(from);s.station(to);
+-        return !from.equals(to)&&health.shaftReady(service)&&health.callReady(service,from)&&health.dockReady(service,to)&&managedTravelClear(service,from,to)&&reconciled(service);
++        return playerCallReachable(service,from,to)&&reconciled(service);
+     }
+     /** The currently supported ordinary guided slice has one real player per service;
+      * NPCs and that player still share the same capacity and FIFO. */
+--- a/src/main/java/com/simblocktower/foundation/lift/StationCallButton.java
++++ b/src/main/java/com/simblocktower/foundation/lift/StationCallButton.java
+@@ -1,13 +1,34 @@
+ package com.simblocktower.foundation.lift;
+ 
+ import com.simblocktower.foundation.core.Ids.CellKey;
+-import java.util.UUID;
++import java.util.*;
++import java.util.stream.DoubleStream;
+ import static com.simblocktower.foundation.lift.LiftTypes.*;
+ import static com.simblocktower.foundation.lift.ShaftSpaceIndex.*;
+ 
+ /** A single wall-integrated call control beside the two STANDARD door columns.
+  * Fixed construction, never part of the cabin or moving-cell transfer. */
+ public record StationCallButton(CellKey cell,String target){
++    /** Only geometry for a nearby standing player. The native owner must freshly
++     * verify every returned cell, support, actual body and collision; no queue grant. */
++    public record Standing(double minX,double minY,double minZ,double maxX,double maxY,double maxZ){
++        private boolean valid(int y){
++            return DoubleStream.of(minX,minY,minZ,maxX,maxY,maxZ).allMatch(Double::isFinite)
++                &&maxX>minX&&maxX-minX<=1&&maxZ>minZ&&maxZ-minZ<=1&&maxY>minY
++                &&Math.abs(minY-y)<=.001&&maxY<=y+2.0;
++        }
++    }
++    public Set<CellKey> standingScope(Standing b,Set<CellKey> walk){
++        int y=Math.subtractExact(cell.y(),1);
++        if(!b.valid(y)||Math.hypot((b.minX()+b.maxX())/2-cell.x()-.5,(b.minZ()+b.maxZ())/2-cell.z()-.5)>3.0)return Set.of();
++        var feet=new HashSet<CellKey>();
++        for(long x=(long)Math.floor(b.minX());x<=Math.floor(Math.nextDown(b.maxX()));x++)
++            for(long z=(long)Math.floor(b.minZ());z<=Math.floor(Math.nextDown(b.maxZ()));z++){
++                if(x<Integer.MIN_VALUE||x>Integer.MAX_VALUE||z<Integer.MIN_VALUE||z>Integer.MAX_VALUE)return Set.of();
++                feet.add(new CellKey(cell.dimension(),(int)x,y,(int)z));
++            }
++        return walk.containsAll(feet)?Set.copyOf(feet):Set.of();
++    }
+     public static StationCallButton at(Service s,Layout l,UUID station){
+         if(s.profile()!=Profile.STANDARD||!CabinGeometry.matches(s,l))throw new IllegalArgumentException("standard call geometry required");
+         return new StationCallButton(l.doorCell(l.width()-1,Math.addExact(s.station(station).height(),1)),"lift-call-"+switch(l.axis()){
+--- a/src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java
++++ b/src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java
+@@ -563,15 +563,24 @@
+         int y=feet(p).y();for(int x=(int)Math.floor(swept.minX);x<=Math.floor(Math.nextDown(swept.maxX));x++)for(int z=(int)Math.floor(swept.minZ);z<=Math.floor(Math.nextDown(swept.maxZ));z++)if(!pathCell(t,new CellKey(layout.dimension(),x,y,z)))return false;
+         return runtime.level().noCollision(p,swept)&&runtime.level().getEntitiesOfClass(Entity.class,swept,e->e!=p).isEmpty();
+     }
+-    /** Actual native source position for a call menu, not a client-provided anchor.
+-     * Same body/support/clearance rule used by Fleet QUEUE. */
+-    boolean callAnchor(ServerPlayer p,UUID station){
+-        owner();return readable()&&stations.containsKey(station)&&players()!=null&&players().body(p.getUUID())==p&&!p.isNoGravity()&&p.onGround()&&playerAt(p,runtime.root.routes.node(station).orElseThrow().anchor());
++    /** A real nearby standing body in the reviewed station walk, not one exact
++     * anchor tile. Browsing does not reserve a place or require an empty tile. */
++    boolean callAnchor(ServerPlayer p,UUID station){return callPosition(p,station,false);}
++    private boolean callPosition(ServerPlayer p,UUID station,boolean admission){
++        owner();if(!readable()||!stations.containsKey(station)||players()==null||players().body(p.getUUID())!=p||p.isNoGravity()||!p.onGround())return false;
++        var b=p.getBoundingBox();var button=StationCallButton.at(service,layout,station);
++        var feet=button.standingScope(new StationCallButton.Standing(b.minX,b.minY,b.minZ,b.maxX,b.maxY,b.maxZ),stations.get(station).walk());
++        return !feet.isEmpty()&&feet.stream().allMatch(this::walkReady)&&NativeCabinReadback.playerSupported(runtime,p,service.station(station).height())
++            &&(!admission||runtime.level().getEntitiesOfClass(Entity.class,b,e->e!=p).isEmpty());
+     }
+     private boolean atOrigin(Ticket t){return at(t,runtime.root.routes.node(t.from()).orElseThrow().anchor());}
+     // A previous physical ALIGHT can leave a body in a registered separate egress cell,
+     // not the single station anchor. Both are legitimate entry points for the next lift leg.
+-    private boolean atStationEntry(Ticket t){var s=stations.get(t.from());if(t.player()){var p=actor(t);return p!=null&&playerAt(p,runtime.root.routes.node(t.from()).orElseThrow().anchor());}return queueAt(t,runtime.root.routes.node(t.from()).orElseThrow().anchor())||s.egress().stream().anyMatch(k->at(t,k));}
++    private boolean atStationEntry(Ticket t){var s=stations.get(t.from());if(t.player())return playerStationEntry(t);return queueAt(t,runtime.root.routes.node(t.from()).orElseThrow().anchor())||s.egress().stream().anyMatch(k->at(t,k));}
++    private boolean playerStationEntry(Ticket t){
++        if(!(actor(t) instanceof ServerPlayer p))return false;
++        return runtime.diagnostic()?playerAt(p,runtime.root.routes.node(t.from()).orElseThrow().anchor()):callPosition(p,t.from(),true);
++    }
+     private boolean safeQueue(Ticket t){var s=stations.get(t.from());return queueAt(t,runtime.root.routes.node(t.from()).orElseThrow().anchor())||s.queue().stream().anyMatch(k->queueAt(t,k));}
+     private boolean doorReceipt(Action a,Car c,boolean open){return runtime.root.world.group(StationDoor.id(a)).filter(g->g.phase()==WorldMutationGateway.Phase.VERIFIED).isPresent()&&read.stationary(a).status()==NativeCabinReadback.Status.MATCH&&read.doorObserved(a,c.station(),open);}
+     @Override public Proof prove(Check check,Action a,Service s,Car intent,List<Ticket> affected,List<Ticket> custody){
+--- a/src/main/java/com/simblocktower/neoforge/NativeLiftCalls.java
++++ b/src/main/java/com/simblocktower/neoforge/NativeLiftCalls.java
+@@ -4,6 +4,7 @@
+ import com.simblocktower.foundation.LiftCallSelection;
+ import com.simblocktower.foundation.core.Ids.CellKey;
+ import com.simblocktower.foundation.journal.AsyncCommandLane;
++import com.simblocktower.foundation.journal.Transition;
+ import com.simblocktower.foundation.lift.LiftTypes.Ticket;
+ import net.minecraft.network.chat.Component;
+ import net.minecraft.server.level.ServerPlayer;
+@@ -17,20 +18,45 @@
+     private static final long TTL=600;
+     private record Menu(ServerPlayer body,UUID nonce,long opened,LiftCallSelection.Offer offer){}
+     private record Pending(ServerPlayer body,AsyncCommandLane.Ticket<Ticket> ticket){}
++    private record Opening(ServerPlayer body,long requested,AsyncCommandLane.Ticket<Optional<LiftCallSelection.Offer>> ticket){}
+     private final ServerFoundationRuntime runtime;private final NativeLiftAccess lift;private final LiftCallSelection selection;
+-    private final Map<UUID,Menu> menus=new HashMap<>();private final Map<UUID,Pending> pending=new HashMap<>();private boolean closed;
++    private final Map<UUID,Menu> menus=new HashMap<>();private final Map<UUID,Pending> pending=new HashMap<>();
++    private final Map<UUID,Opening> opening=new HashMap<>();private boolean closed;
+     NativeLiftCalls(ServerFoundationRuntime runtime,NativeLiftAccess lift,CanonicalMobilityScope scope){this.runtime=runtime;this.lift=lift;selection=new LiftCallSelection(runtime.root,scope);}
+     private void message(ServerPlayer p,String text){p.sendSystemMessage(Component.literal(text));}
+     private boolean currentBody(ServerPlayer p){return !closed&&runtime.playerCarrier()!=null&&runtime.playerCarrier().body(p.getUUID())==p;}
+     private boolean at(ServerPlayer p,UUID station){return currentBody(p)&&lift.callAnchor(p,station);}
+     private boolean valid(Menu m){return currentBody(m.body())&&runtime.posts()-m.opened()<=TTL;}
+     void open(ServerPlayer p,CellKey button){
+-        if(closed)return;var id=p.getUUID();menus.remove(id);
+-        if(!runtime.mobilityCurrent()||pending.containsKey(id)||menus.size()>=LIMIT||!currentBody(p)){message(p,"Lift unavailable. Try again when ready.");return;}
+-        var offer=selection.offer(id,button,runtime.port,s->at(p,s)).orElse(null);
+-        if(offer==null||!runtime.port.noBlockEntities(List.of(button))){message(p,"No available lift destinations. Stand at the call button and try again.");return;}
+-        var menu=new Menu(p,UUID.randomUUID(),runtime.posts(),offer);menus.put(id,menu);
++        if(closed)return;var id=p.getUUID();
++        // Interaction callbacks may occur between append and ACK. Never read an
++        // uncommitted root or discard a click merely because the lane is busy.
++        if(opening.containsKey(id))return;
++        if(pending.containsKey(id)){message(p,"Lift request is being checked.");return;}
++        menus.remove(id);
++        if(menus.size()+opening.size()>=LIMIT||!currentBody(p)||!runtime.root.healthy()){message(p,"Lift is not in service.");return;}
++        long requested=runtime.posts();
++        var ticket=runtime.lane.submit(()->planOpen(p,button,requested)).orElse(null);
++        if(ticket==null){message(p,"Lift request queue is busy. Try again.");return;}
++        opening.put(id,new Opening(p,requested,ticket));
++    }
++    private Transition<Optional<LiftCallSelection.Offer>> planOpen(ServerPlayer p,CellKey button,long requested){
++        if(!currentBody(p)||runtime.posts()-requested>TTL||!runtime.mobilityCurrent()||!runtime.port.noBlockEntities(List.of(button)))return Transition.done(Optional.empty());
++        return Transition.done(selection.browse(p.getUUID(),button,runtime.port,s->at(p,s)));
++    }
++    private void deliver(Opening request,Optional<LiftCallSelection.Offer> result){
++        var p=request.body();if(!currentBody(p)||runtime.posts()-request.requested()>TTL)return;
++        var offer=result.orElse(null);
++        if(offer==null){message(p,"No reachable lift destinations. Stand at the call button and try again.");return;}
++        var menu=new Menu(p,UUID.randomUUID(),runtime.posts(),offer);menus.put(p.getUUID(),menu);
+         LiftCallNetwork.open(p,menu.nonce(),offer.choices().stream().map(c->new LiftCallNetwork.Floor(c.station(),c.floor(),c.height())).toList());
++    }
++    private void advanceOpening(){
++        for(var request:List.copyOf(opening.values()))switch(request.ticket().state()){
++            case QUEUED,PERSISTING->{}
++            case SUCCEEDED->{opening.remove(request.body().getUUID());deliver(request,request.ticket().value());}
++            case REJECTED,UNKNOWN->{opening.remove(request.body().getUUID());if(currentBody(request.body()))message(request.body(),"Lift request could not be checked. Try again.");}
++        }
+     }
+     void choose(ServerPlayer p,UUID nonce,UUID destination){
+         if(closed)return;var id=p.getUUID();var menu=menus.get(id);
+@@ -44,12 +70,12 @@
+         pending.put(id,new Pending(p,ticket));
+     }
+     void advance(){
+-        if(closed)return;menus.values().removeIf(m->!valid(m));
++        if(closed)return;menus.values().removeIf(m->!valid(m));advanceOpening();
+         for(var p:List.copyOf(pending.values()))switch(p.ticket().state()){
+             case QUEUED,PERSISTING->{}
+             case SUCCEEDED->{if(currentBody(p.body()))message(p.body(),"Lift call accepted. Follow the queue.");pending.remove(p.body().getUUID());}
+-            case REJECTED,UNKNOWN->{if(currentBody(p.body()))message(p.body(),"Lift call unavailable. Use the call button again.");pending.remove(p.body().getUUID());}
++            case REJECTED,UNKNOWN->{if(Boolean.getBoolean("sbt.diagnostic.cadence"))System.out.println("SBT_LIFT_CALL_REJECT post="+runtime.posts()+" state="+p.ticket().state()+" reason="+p.ticket().reason());if(currentBody(p.body()))message(p.body(),"Lift call unavailable. Use the call button again.");pending.remove(p.body().getUUID());}
+         }
+     }
+-    @Override public void close(){closed=true;menus.clear();pending.clear();}
++    @Override public void close(){closed=true;menus.clear();opening.clear();pending.clear();}
+ }

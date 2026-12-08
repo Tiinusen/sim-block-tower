@@ -1,0 +1,16 @@
+SOURCE BASELINE: 109 files, 13642 physical source lines, 3227 method/constructor bodies; branch-point heuristic (not coverage or certified cyclomatic complexity)
+REVIEW CellWorkDriver.java:52 planStep decisions=16 span=20
+REVIEW HotelBook.java:226 validateVipRestored decisions=16 span=7
+REVIEW JournalEngine.java:82 open decisions=16 span=35
+REVIEW LiftFleet.java:703 validateRestored decisions=16 span=1
+REVIEW ServiceVisits.java:79 planStep decisions=16 span=15
+REVIEW CalendarTimeline.java:82 planComplete decisions=15 span=11
+REVIEW CondoBook.java:200 derive decisions=15 span=10
+REVIEW HotelBook.java:246 validateExternalAdmission decisions=15 span=8
+REVIEW LiftFleet.java:664 legalCarStep decisions=15 span=13
+REVIEW LogicalBuildBook.java:136 baselineMatches decisions=15 span=6
+CLASS_HOTSPOT LiftFleet.java totalDecisionPoints=561
+CLASS_HOTSPOT HotelBook.java totalDecisionPoints=392
+CLASS_HOTSPOT SimulationDriver.java totalDecisionPoints=359
+CLASS_HOTSPOT ServiceVisits.java totalDecisionPoints=287
+CLASS_HOTSPOT OfficeBook.java totalDecisionPoints=280

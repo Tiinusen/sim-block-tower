@@ -1,0 +1,709 @@
+{
+  "return_sha256": "1f5140afa9be48919c38746afbd0ded04c25c6751c9a181ad303c6d1ff0b2670",
+  "predecessor_archive_sha256": "4935c4fdd9cb8916f557261bd3fb13c51d773d34a69be8f65df8378279280726",
+  "run": "20261208T001642Z-c6518165",
+  "input_counts": {
+    "inputs": 148,
+    "build_inputs": 18,
+    "observer_inputs": 10
+  },
+  "jar_sha256": "0b4a1e1f46f579d73af4599252e0568fdd2cc25ce5c8fa1e51295eb34d49837c",
+  "stages": [
+    {
+      "name": "compile-native-architecture-gate",
+      "exit": 0
+    },
+    {
+      "name": "gradle-version",
+      "exit": 0
+    },
+    {
+      "name": "gradle-build",
+      "exit": 0
+    },
+    {
+      "name": "compiled-dependencies",
+      "exit": 0
+    },
+    {
+      "name": "native-foundation-dag",
+      "exit": 0
+    },
+    {
+      "name": "observer-build",
+      "exit": 0
+    },
+    {
+      "name": "client-1",
+      "exit": 0
+    },
+    {
+      "name": "positive-seed-compile",
+      "exit": 0
+    },
+    {
+      "name": "positive-seed-owners",
+      "exit": 0
+    },
+    {
+      "name": "client-2",
+      "exit": 0
+    }
+  ],
+  "overall": "BLOCKED_OR_FAILED",
+  "error": "RuntimeError: Mixed queue order or scope",
+  "boots": [
+    {
+      "lifecycle": {
+        "save": "d0554570-e83c-4728-ac36-1d74c235f4f0",
+        "start": 3,
+        "matched": 0,
+        "matched_session": "none",
+        "seal": 4,
+        "posts": 221
+      },
+      "boundary": {
+        "save": "d0554570-e83c-4728-ac36-1d74c235f4f0",
+        "session": "ac54e11a-3ca3-44c4-b6e2-e875db861210",
+        "seal": 4,
+        "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scopes": [],
+        "binding": "d0554570-e83c-4728-ac36-1d74c235f4f0;ac54e11a-3ca3-44c4-b6e2-e875db861210;4;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "journal_sha256": "3e7e5d5a5c6ef74d61ceeddd58027770c6dafc9a109968a242e319ea56f8f0fb",
+      "signals": {
+        "player": "380df991-f603-344c-a090-369bad2a924a",
+        "day": 200
+      },
+      "loader_path": "C:/Users/micro/Documents/Repos/Tiinusen/sim-block-tower/dist/test/activation/c6518165/evidence/candidate.jar"
+    },
+    {
+      "lifecycle": {
+        "save": "d0554570-e83c-4728-ac36-1d74c235f4f0",
+        "start": 6555,
+        "matched": 6553,
+        "matched_session": "03e8783f-a3e7-44eb-b0c7-b05aac9fc377",
+        "seal": 7617,
+        "posts": 2187
+      },
+      "boundary": {
+        "save": "d0554570-e83c-4728-ac36-1d74c235f4f0",
+        "session": "13ab18b8-f4bc-4a7d-b40a-80441e0951ef",
+        "seal": 7617,
+        "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "scopes": [],
+        "binding": "d0554570-e83c-4728-ac36-1d74c235f4f0;13ab18b8-f4bc-4a7d-b40a-80441e0951ef;7617;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "journal_sha256": "8317be12e18dc5aa43cad54d6d3b0d5d71c6f08bd8627c8fb0ffc2f546e22aeb",
+      "signals": {
+        "body": "f51afd50-0b5a-42c5-bc72-5fb6940e67af"
+      },
+      "loader_path": "C:/Users/micro/Documents/Repos/Tiinusen/sim-block-tower/dist/test/activation/c6518165/evidence/candidate.jar"
+    }
+  ],
+  "seed": {
+    "save": "d0554570-e83c-4728-ac36-1d74c235f4f0",
+    "session": "03e8783f-a3e7-44eb-b0c7-b05aac9fc377",
+    "seal": 6553,
+    "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "binding": "d0554570-e83c-4728-ac36-1d74c235f4f0;03e8783f-a3e7-44eb-b0c7-b05aac9fc377;6553;e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "journal_sha256": "27e74a4a8e45e497db7484669c8aa8f0aaf53396cc512db35e93bdf4f01f5dfe",
+    "cells_sha256": "7e0930bc88182377d6cc3d83d3fffe5a5e9ea6e5d0246be20ce0628df863067c",
+    "properties_sha256": "94f55d238dff0cf6ab5d2adfecb2070ef6021ad0575d92965df2d1d7e5ade92f",
+    "scope": "TEST_ONLY_SYNTHETIC_CONSTRUCTION",
+    "player": "380df991-f603-344c-a090-369bad2a924a"
+  },
+  "events": {
+    "commission.phase.v1": [
+      {
+        "seq": 6560,
+        "kind": "commission.phase.v1",
+        "fields": [
+          "4454227d-3489-3ddb-a0ef-6726adb35925",
+          "COMMISSIONED"
+        ]
+      },
+      {
+        "seq": 6566,
+        "kind": "commission.phase.v1",
+        "fields": [
+          "2b7c95d0-2b6c-30f1-aef1-9dcb69bec2fa",
+          "COMMISSIONED"
+        ]
+      },
+      {
+        "seq": 6569,
+        "kind": "commission.phase.v1",
+        "fields": [
+          "ea6988a2-8fe7-30b5-8c5b-e79f87bcc1f3",
+          "COMMISSIONED"
+        ]
+      }
+    ],
+    "lift.service.v1": [
+      {
+        "seq": 6570,
+        "kind": "lift.service.v1",
+        "fields": [
+          "00000000-0000-07ef-0000-000000000004",
+          "00000000-0000-07ef-0000-000000000001",
+          "STANDARD",
+          "2",
+          "1",
+          "400",
+          "2a135c9c-5dbf-304c-b28c-1c186e3b3e1a,65;435d557e-510f-351e-afba-11f132a59292,70;8475266b-d1ac-38d4-ba20-478aa0090fc0,75"
+        ]
+      }
+    ],
+    "build.shaft.transfer.v1": [
+      {
+        "seq": 6570,
+        "kind": "build.shaft.transfer.v1",
+        "fields": [
+          "92563b86-460f-31a6-b142-608529e637a7",
+          "00000000-0000-07ef-0000-000000000004"
+        ]
+      },
+      {
+        "seq": 6570,
+        "kind": "build.shaft.transfer.v1",
+        "fields": [
+          "e14d792c-26ac-3509-8d76-a74730b629d4",
+          "00000000-0000-07ef-0000-000000000004"
+        ]
+      },
+      {
+        "seq": 6570,
+        "kind": "build.shaft.transfer.v1",
+        "fields": [
+          "e25800e8-e49f-3bb4-8440-d91f7083bae2",
+          "00000000-0000-07ef-0000-000000000004"
+        ]
+      },
+      {
+        "seq": 6570,
+        "kind": "build.shaft.transfer.v1",
+        "fields": [
+          "f0b9ea4b-9071-3064-8efb-ab9694668168",
+          "00000000-0000-07ef-0000-000000000004"
+        ]
+      },
+      {
+        "seq": 6570,
+        "kind": "build.shaft.transfer.v1",
+        "fields": [
+          "086049b3-4cda-3bed-b1e8-eab40cb28cc1",
+          "00000000-0000-07ef-0000-000000000004"
+        ]
+      },
+      {
+        "seq": 6570,
+        "kind": "build.shaft.transfer.v1",
+        "fields": [
+          "353556d8-d51e-3977-b944-881b1027d54b",
+          "00000000-0000-07ef-0000-000000000004"
+        ]
+      },
+      {
+        "seq": 6570,
+        "kind": "build.shaft.transfer.v1",
+        "fields": [
+          "44ca30f9-2773-31c5-b4dd-787eba804658",
+          "00000000-0000-07ef-0000-000000000004"
+        ]
+      },
+      {
+        "seq": 6570,
+        "kind": "build.shaft.transfer.v1",
+        "fields": [
+          "44cede24-72ef-342a-8093-4f331ac21a02",
+          "00000000-0000-07ef-0000-000000000004"
+        ]
+      },
+      {
+        "seq": 6570,
+        "kind": "build.shaft.transfer.v1",
+        "fields": [
+          "5c5f5daa-6f16-3675-9776-0fe36826ac25",
+          "00000000-0000-07ef-0000-000000000004"
+        ]
+      }
+    ],
+    "lift.station.access.v2": [
+      {
+        "seq": 6576,
+        "kind": "lift.station.access.v2",
+        "fields": [
+          "00000000-0000-07ef-0000-000000000004",
+          "2a135c9c-5dbf-304c-b28c-1c186e3b3e1a",
+          "iron",
+          "iron",
+          "glass",
+          "44,65,13;45,65,13;46,65,13",
+          "40,65,16;40,65,17;40,65,18;41,65,16;41,65,17;41,65,18;42,65,16;42,65,17;42,65,18;43,65,16;43,65,17;43,65,18;44,65,16;44,65,17;44,65,18;45,65,16;45,65,17;45,65,18;46,65,16;46,65,17;46,65,18",
+          "41,65,13;41,65,14;41,65,15;42,65,13;42,65,14;42,65,15",
+          "40,65,13;40,65,14;40,65,15;40,65,16;40,65,17;40,65,18;41,65,13;41,65,14;41,65,15;41,65,16;41,65,17;41,65,18;42,65,13;42,65,14;42,65,15;42,65,16;42,65,17;42,65,18;43,65,13;43,65,14;43,65,15;43,65,16;43,65,17;43,65,18;44,65,13;44,65,14;44,65,15;44,65,16;44,65,17;44,65,18;45,65,13;45,65,14;45,65,15;45,65,16;45,65,17;45,65,18;46,65,13;46,65,14;46,65,15;46,65,16;46,65,17;46,65,18",
+          "eb7aa2ec-bbb8-3eec-b602-2c8d5d2d4ffa",
+          "1",
+          "cd562fde-099c-32ab-a9df-29107e453c93",
+          "1",
+          "4454227d-3489-3ddb-a0ef-6726adb35925",
+          "d2326210-8027-37ba-a55e-b0f0a69ddf79",
+          "fbf7540dd3bbadc9e00c9657f9438f83bf0502148f63bc2d71162d34d38b862f",
+          "1"
+        ]
+      },
+      {
+        "seq": 6576,
+        "kind": "lift.station.access.v2",
+        "fields": [
+          "00000000-0000-07ef-0000-000000000004",
+          "435d557e-510f-351e-afba-11f132a59292",
+          "iron",
+          "iron",
+          "glass",
+          "44,70,13;45,70,13;46,70,13",
+          "40,70,16;40,70,17;40,70,18;41,70,16;41,70,17;41,70,18;42,70,16;42,70,17;42,70,18;43,70,16;43,70,17;43,70,18;44,70,16;44,70,17;44,70,18;45,70,16;45,70,17;45,70,18;46,70,16;46,70,17;46,70,18",
+          "41,70,13;41,70,14;41,70,15;42,70,13;42,70,14;42,70,15",
+          "40,70,13;40,70,14;40,70,15;40,70,16;40,70,17;40,70,18;41,70,13;41,70,14;41,70,15;41,70,16;41,70,17;41,70,18;42,70,13;42,70,14;42,70,15;42,70,16;42,70,17;42,70,18;43,70,13;43,70,14;43,70,15;43,70,16;43,70,17;43,70,18;44,70,13;44,70,14;44,70,15;44,70,16;44,70,17;44,70,18;45,70,13;45,70,14;45,70,15;45,70,16;45,70,17;45,70,18;46,70,13;46,70,14;46,70,15;46,70,16;46,70,17;46,70,18",
+          "19d7ae08-36fa-3207-b4ec-c5fd653d7656",
+          "1",
+          "1f2d1c1c-e6c6-3e79-882f-ec0c59154739",
+          "1",
+          "2b7c95d0-2b6c-30f1-aef1-9dcb69bec2fa",
+          "b6832e8c-c41c-3993-ad87-cf90f4972895",
+          "0e0d13ab7a0640e77c1e7dfc8f51d0643665dc5e31ab92c3cc3a5acf29ea1f32",
+          "1"
+        ]
+      },
+      {
+        "seq": 6576,
+        "kind": "lift.station.access.v2",
+        "fields": [
+          "00000000-0000-07ef-0000-000000000004",
+          "8475266b-d1ac-38d4-ba20-478aa0090fc0",
+          "iron",
+          "iron",
+          "glass",
+          "44,75,13;45,75,13;46,75,13",
+          "40,75,16;40,75,17;40,75,18;41,75,16;41,75,17;41,75,18;42,75,16;42,75,17;42,75,18;43,75,16;43,75,17;43,75,18;44,75,16;44,75,17;44,75,18;45,75,16;45,75,17;45,75,18;46,75,16;46,75,17;46,75,18",
+          "41,75,13;41,75,14;41,75,15;42,75,13;42,75,14;42,75,15",
+          "40,75,13;40,75,14;40,75,15;40,75,16;40,75,17;40,75,18;41,75,13;41,75,14;41,75,15;41,75,16;41,75,17;41,75,18;42,75,13;42,75,14;42,75,15;42,75,16;42,75,17;42,75,18;43,75,13;43,75,14;43,75,15;43,75,16;43,75,17;43,75,18;44,75,13;44,75,14;44,75,15;44,75,16;44,75,17;44,75,18;45,75,13;45,75,14;45,75,15;45,75,16;45,75,17;45,75,18;46,75,13;46,75,14;46,75,15;46,75,16;46,75,17;46,75,18",
+          "23dcc957-ac57-3226-a63c-ae31f9ffd1c9",
+          "1",
+          "385b1e46-2d46-325a-8f79-364b42c7e43b",
+          "1",
+          "ea6988a2-8fe7-30b5-8c5b-e79f87bcc1f3",
+          "4def1a3c-02d9-3e99-8276-bddff5062427",
+          "5776743a580e3efb40de6eaefe46c3f1df6c99f68fa7d1ca970b29e280fb4b9b",
+          "1"
+        ]
+      }
+    ],
+    "lift.ticket.queue.v1": [
+      {
+        "seq": 6582,
+        "kind": "lift.ticket.queue.v1",
+        "fields": [
+          "00000000-0000-07ef-0000-000000001388",
+          "1",
+          "0",
+          "00000000-0000-07ef-0000-000000000004",
+          "2a135c9c-5dbf-304c-b28c-1c186e3b3e1a",
+          "8475266b-d1ac-38d4-ba20-478aa0090fc0",
+          "1",
+          "WAITING",
+          ""
+        ]
+      },
+      {
+        "seq": 7049,
+        "kind": "lift.ticket.queue.v1",
+        "fields": [
+          "380df991-f603-344c-a090-369bad2a924a",
+          "2",
+          "0",
+          "00000000-0000-07ef-0000-000000000004",
+          "2a135c9c-5dbf-304c-b28c-1c186e3b3e1a",
+          "435d557e-510f-351e-afba-11f132a59292",
+          "2",
+          "WAITING",
+          "",
+          "PLAYER"
+        ]
+      },
+      {
+        "seq": 7402,
+        "kind": "lift.ticket.queue.v1",
+        "fields": [
+          "380df991-f603-344c-a090-369bad2a924a",
+          "3",
+          "0",
+          "00000000-0000-07ef-0000-000000000004",
+          "435d557e-510f-351e-afba-11f132a59292",
+          "8475266b-d1ac-38d4-ba20-478aa0090fc0",
+          "3",
+          "WAITING",
+          "",
+          "PLAYER"
+        ]
+      }
+    ],
+    "lift.ticket.state.v1": [
+      {
+        "seq": 6592,
+        "kind": "lift.ticket.state.v1",
+        "fields": [
+          "00000000-0000-07ef-0000-000000001388",
+          "1",
+          "0",
+          "00000000-0000-07ef-0000-000000000004",
+          "2a135c9c-5dbf-304c-b28c-1c186e3b3e1a",
+          "8475266b-d1ac-38d4-ba20-478aa0090fc0",
+          "1",
+          "OFFERED",
+          "cf644441-5ab5-34c6-9f13-9acec76247a0"
+        ]
+      },
+      {
+        "seq": 6637,
+        "kind": "lift.ticket.state.v1",
+        "fields": [
+          "00000000-0000-07ef-0000-000000001388",
+          "1",
+          "0",
+          "00000000-0000-07ef-0000-000000000004",
+          "2a135c9c-5dbf-304c-b28c-1c186e3b3e1a",
+          "8475266b-d1ac-38d4-ba20-478aa0090fc0",
+          "1",
+          "RIDING",
+          "cf644441-5ab5-34c6-9f13-9acec76247a0"
+        ]
+      },
+      {
+        "seq": 7106,
+        "kind": "lift.ticket.state.v1",
+        "fields": [
+          "380df991-f603-344c-a090-369bad2a924a",
+          "2",
+          "0",
+          "00000000-0000-07ef-0000-000000000004",
+          "2a135c9c-5dbf-304c-b28c-1c186e3b3e1a",
+          "435d557e-510f-351e-afba-11f132a59292",
+          "2",
+          "OFFERED",
+          "cf644441-5ab5-34c6-9f13-9acec76247a0",
+          "PLAYER"
+        ]
+      },
+      {
+        "seq": 7138,
+        "kind": "lift.ticket.state.v1",
+        "fields": [
+          "380df991-f603-344c-a090-369bad2a924a",
+          "2",
+          "0",
+          "00000000-0000-07ef-0000-000000000004",
+          "2a135c9c-5dbf-304c-b28c-1c186e3b3e1a",
+          "435d557e-510f-351e-afba-11f132a59292",
+          "2",
+          "RIDING",
+          "cf644441-5ab5-34c6-9f13-9acec76247a0",
+          "PLAYER"
+        ]
+      },
+      {
+        "seq": 7413,
+        "kind": "lift.ticket.state.v1",
+        "fields": [
+          "380df991-f603-344c-a090-369bad2a924a",
+          "3",
+          "0",
+          "00000000-0000-07ef-0000-000000000004",
+          "435d557e-510f-351e-afba-11f132a59292",
+          "8475266b-d1ac-38d4-ba20-478aa0090fc0",
+          "3",
+          "OFFERED",
+          "cf644441-5ab5-34c6-9f13-9acec76247a0",
+          "PLAYER"
+        ]
+      },
+      {
+        "seq": 7446,
+        "kind": "lift.ticket.state.v1",
+        "fields": [
+          "380df991-f603-344c-a090-369bad2a924a",
+          "3",
+          "0",
+          "00000000-0000-07ef-0000-000000000004",
+          "435d557e-510f-351e-afba-11f132a59292",
+          "8475266b-d1ac-38d4-ba20-478aa0090fc0",
+          "3",
+          "RIDING",
+          "cf644441-5ab5-34c6-9f13-9acec76247a0",
+          "PLAYER"
+        ]
+      }
+    ],
+    "lift.ticket.exit.v1": [
+      {
+        "seq": 6740,
+        "kind": "lift.ticket.exit.v1",
+        "fields": [
+          "00000000-0000-07ef-0000-000000001388",
+          "1",
+          "0",
+          "8475266b-d1ac-38d4-ba20-478aa0090fc0"
+        ]
+      }
+    ],
+    "lift.player.exit.v1": [
+      {
+        "seq": 7233,
+        "kind": "lift.player.exit.v1",
+        "fields": [
+          "380df991-f603-344c-a090-369bad2a924a",
+          "2",
+          "0",
+          "435d557e-510f-351e-afba-11f132a59292"
+        ]
+      },
+      {
+        "seq": 7541,
+        "kind": "lift.player.exit.v1",
+        "fields": [
+          "380df991-f603-344c-a090-369bad2a924a",
+          "3",
+          "0",
+          "8475266b-d1ac-38d4-ba20-478aa0090fc0"
+        ]
+      }
+    ],
+    "trip.step.v1": [
+      {
+        "seq": 6740,
+        "kind": "trip.step.v1",
+        "fields": [
+          "00000000-0000-07ef-0000-000000001388",
+          "1",
+          "0",
+          "466"
+        ]
+      },
+      {
+        "seq": 6759,
+        "kind": "trip.step.v1",
+        "fields": [
+          "00000000-0000-07ef-0000-000000001388",
+          "1",
+          "1",
+          "0"
+        ]
+      }
+    ],
+    "person.update.v1": [
+      {
+        "seq": 6578,
+        "kind": "person.update.v1",
+        "fields": [
+          "00000000-0000-07ef-0000-000000001388",
+          "Fixture rider",
+          "VISITOR",
+          "2a135c9c-5dbf-304c-b28c-1c186e3b3e1a",
+          "UNEMPLOYED",
+          "",
+          "",
+          "1",
+          "f51afd50-0b5a-42c5-bc72-5fb6940e67af",
+          "RESERVED",
+          "2",
+          "1",
+          "0"
+        ]
+      },
+      {
+        "seq": 6581,
+        "kind": "person.update.v1",
+        "fields": [
+          "00000000-0000-07ef-0000-000000001388",
+          "Fixture rider",
+          "VISITOR",
+          "2a135c9c-5dbf-304c-b28c-1c186e3b3e1a",
+          "UNEMPLOYED",
+          "",
+          "",
+          "1",
+          "f51afd50-0b5a-42c5-bc72-5fb6940e67af",
+          "ACTIVE",
+          "3",
+          "1",
+          "0"
+        ]
+      },
+      {
+        "seq": 6740,
+        "kind": "person.update.v1",
+        "fields": [
+          "00000000-0000-07ef-0000-000000001388",
+          "Fixture rider",
+          "VISITOR",
+          "8475266b-d1ac-38d4-ba20-478aa0090fc0",
+          "UNEMPLOYED",
+          "",
+          "",
+          "1",
+          "f51afd50-0b5a-42c5-bc72-5fb6940e67af",
+          "ACTIVE",
+          "4",
+          "1",
+          "0"
+        ]
+      },
+      {
+        "seq": 6759,
+        "kind": "person.update.v1",
+        "fields": [
+          "00000000-0000-07ef-0000-000000001388",
+          "Fixture rider",
+          "VISITOR",
+          "e049403c-e57d-3e9a-9840-96b75052a4da",
+          "UNEMPLOYED",
+          "",
+          "",
+          "1",
+          "f51afd50-0b5a-42c5-bc72-5fb6940e67af",
+          "ACTIVE",
+          "5",
+          "1",
+          "0"
+        ]
+      }
+    ]
+  },
+  "verified_physical_groups": 98,
+  "strict_journal": {
+    "state": "REJECTED",
+    "reason": "Mixed queue order or scope"
+  },
+  "strict_physical": {
+    "state": "REJECTED",
+    "reason": "No actual mixed-cabin vertical motion or client armed observation"
+  },
+  "poses": {
+    "server_player_samples": 2167,
+    "server_npc_samples": 2053,
+    "client_player_samples": 2165,
+    "server_player_final": [
+      2167,
+      "380df991-f603-344c-a090-369bad2a924a",
+      40.5,
+      75.0,
+      16.30000001192093,
+      true,
+      false
+    ],
+    "server_npc_final": [
+      2167,
+      "f51afd50-0b5a-42c5-bc72-5fb6940e67af",
+      43.38351380942621,
+      75.0,
+      15.522721212005244,
+      true,
+      false
+    ],
+    "client_player_final": [
+      2165,
+      "380df991-f603-344c-a090-369bad2a924a",
+      40.5,
+      75.0,
+      16.30000001192093,
+      true,
+      false
+    ],
+    "server_grounded_egress_y70": {
+      "count": 28,
+      "first": [
+        1410,
+        "380df991-f603-344c-a090-369bad2a924a",
+        40.5,
+        70.0,
+        16.060838768894314,
+        true,
+        false
+      ],
+      "last": [
+        1439,
+        "380df991-f603-344c-a090-369bad2a924a",
+        40.618258527454174,
+        70.0,
+        16.091144663658227,
+        true,
+        false
+      ]
+    },
+    "client_grounded_egress_y70": {
+      "count": 26,
+      "first": [
+        1410,
+        "380df991-f603-344c-a090-369bad2a924a",
+        40.5,
+        70.0,
+        16.060838768894314,
+        true,
+        false
+      ],
+      "last": [
+        1437,
+        "380df991-f603-344c-a090-369bad2a924a",
+        40.618258527454174,
+        70.0,
+        16.091144663658227,
+        true,
+        false
+      ]
+    },
+    "server_grounded_egress_y75": {
+      "count": 131,
+      "first": [
+        2035,
+        "380df991-f603-344c-a090-369bad2a924a",
+        40.5,
+        75.0,
+        16.05000001192093,
+        true,
+        false
+      ],
+      "last": [
+        2167,
+        "380df991-f603-344c-a090-369bad2a924a",
+        40.5,
+        75.0,
+        16.30000001192093,
+        true,
+        false
+      ]
+    },
+    "client_grounded_egress_y75": {
+      "count": 129,
+      "first": [
+        2035,
+        "380df991-f603-344c-a090-369bad2a924a",
+        40.5,
+        75.0,
+        16.05000001192093,
+        true,
+        false
+      ],
+      "last": [
+        2165,
+        "380df991-f603-344c-a090-369bad2a924a",
+        40.5,
+        75.0,
+        16.30000001192093,
+        true,
+        false
+      ]
+    }
+  },
+  "third_boot": "NOT_RUN"
+}

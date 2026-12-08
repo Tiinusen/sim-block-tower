@@ -1,0 +1,27 @@
+{
+  "format": "sbt-canonical-source-revision-v1",
+  "predecessor_production_sha256": "914138d01b3d7016ec019d2e23cc5f8505da5b0e9ff501e9ff46e809c1358f14",
+  "changes": {
+    "src/main/java/com/simblocktower/foundation/LiftCallSelection.java": {
+      "before_sha256": "358dd40a2e6ddb9b590dd913a435dcdba8b3b038fe6fe98e1d34d60c7790757b",
+      "after_sha256": "ee5dd283a1265cebb752962be31a1b53e75cc328d8074adf4e044911cceb9c77"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/LiftFleet.java": {
+      "before_sha256": "a83b179c6ba1a98301198b3e690fadbbcaf72c000662cad2503e44a0cc48569b",
+      "after_sha256": "b964838b4390ac65e7ccf3410c087e0282e60d2cd6efc48193bbf757d80c10d9"
+    },
+    "src/main/java/com/simblocktower/foundation/lift/StationCallButton.java": {
+      "before_sha256": "a18ee7d4cf82bdbb9073132b0594ee3af9d0cc97ad554cf6ab6243d539142c1b",
+      "after_sha256": "3d9a5d33cfad063ae90e6a5254d6c71c46dd6bd48a0c77bc22f375185c8cb1c4"
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeLiftAccess.java": {
+      "before_sha256": "65b58f37828b1ba6d6ff76d42d65943ba9a70e988947a876552b0d9e942f6187",
+      "after_sha256": "e9fdd58ac7a99d43098ccb76559642c421ef0ad6fb96d5cd0cb513814605ded2"
+    },
+    "src/main/java/com/simblocktower/neoforge/NativeLiftCalls.java": {
+      "before_sha256": "6c30e9a521318b60e319f5d1a4fbb17d506cd69001a0d301778baa4fa70fe437",
+      "after_sha256": "8a7a01be056d8e575e3bd59a3e26405e432193edf8897763516866e0891bb0a7"
+    }
+  },
+  "additions": {}
+}

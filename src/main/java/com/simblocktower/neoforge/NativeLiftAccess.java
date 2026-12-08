@@ -563,15 +563,24 @@ public final class NativeLiftAccess implements LiftFleet.EvidencePort, LiftStepp
         int y=feet(p).y();for(int x=(int)Math.floor(swept.minX);x<=Math.floor(Math.nextDown(swept.maxX));x++)for(int z=(int)Math.floor(swept.minZ);z<=Math.floor(Math.nextDown(swept.maxZ));z++)if(!pathCell(t,new CellKey(layout.dimension(),x,y,z)))return false;
         return runtime.level().noCollision(p,swept)&&runtime.level().getEntitiesOfClass(Entity.class,swept,e->e!=p).isEmpty();
     }
-    /** Actual native source position for a call menu, not a client-provided anchor.
-     * Same body/support/clearance rule used by Fleet QUEUE. */
-    boolean callAnchor(ServerPlayer p,UUID station){
-        owner();return readable()&&stations.containsKey(station)&&players()!=null&&players().body(p.getUUID())==p&&!p.isNoGravity()&&p.onGround()&&playerAt(p,runtime.root.routes.node(station).orElseThrow().anchor());
+    /** A real nearby standing body in the reviewed station walk, not one exact
+     * anchor tile. Browsing does not reserve a place or require an empty tile. */
+    boolean callAnchor(ServerPlayer p,UUID station){return callPosition(p,station,false);}
+    private boolean callPosition(ServerPlayer p,UUID station,boolean admission){
+        owner();if(!readable()||!stations.containsKey(station)||players()==null||players().body(p.getUUID())!=p||p.isNoGravity()||!p.onGround())return false;
+        var b=p.getBoundingBox();var button=StationCallButton.at(service,layout,station);
+        var feet=button.standingScope(new StationCallButton.Standing(b.minX,b.minY,b.minZ,b.maxX,b.maxY,b.maxZ),stations.get(station).walk());
+        return !feet.isEmpty()&&feet.stream().allMatch(this::walkReady)&&NativeCabinReadback.playerSupported(runtime,p,service.station(station).height())
+            &&(!admission||runtime.level().getEntitiesOfClass(Entity.class,b,e->e!=p).isEmpty());
     }
     private boolean atOrigin(Ticket t){return at(t,runtime.root.routes.node(t.from()).orElseThrow().anchor());}
     // A previous physical ALIGHT can leave a body in a registered separate egress cell,
     // not the single station anchor. Both are legitimate entry points for the next lift leg.
-    private boolean atStationEntry(Ticket t){var s=stations.get(t.from());if(t.player()){var p=actor(t);return p!=null&&playerAt(p,runtime.root.routes.node(t.from()).orElseThrow().anchor());}return queueAt(t,runtime.root.routes.node(t.from()).orElseThrow().anchor())||s.egress().stream().anyMatch(k->at(t,k));}
+    private boolean atStationEntry(Ticket t){var s=stations.get(t.from());if(t.player())return playerStationEntry(t);return queueAt(t,runtime.root.routes.node(t.from()).orElseThrow().anchor())||s.egress().stream().anyMatch(k->at(t,k));}
+    private boolean playerStationEntry(Ticket t){
+        if(!(actor(t) instanceof ServerPlayer p))return false;
+        return runtime.diagnostic()?playerAt(p,runtime.root.routes.node(t.from()).orElseThrow().anchor()):callPosition(p,t.from(),true);
+    }
     private boolean safeQueue(Ticket t){var s=stations.get(t.from());return queueAt(t,runtime.root.routes.node(t.from()).orElseThrow().anchor())||s.queue().stream().anyMatch(k->queueAt(t,k));}
     private boolean doorReceipt(Action a,Car c,boolean open){return runtime.root.world.group(StationDoor.id(a)).filter(g->g.phase()==WorldMutationGateway.Phase.VERIFIED).isPresent()&&read.stationary(a).status()==NativeCabinReadback.Status.MATCH&&read.doorObserved(a,c.station(),open);}
     @Override public Proof prove(Check check,Action a,Service s,Car intent,List<Ticket> affected,List<Ticket> custody){

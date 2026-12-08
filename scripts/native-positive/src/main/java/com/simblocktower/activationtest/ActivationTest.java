@@ -2,6 +2,7 @@ package com.simblocktower.activationtest;
 
 import com.simblocktower.neoforge.ServerFoundationRuntime;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -28,7 +29,7 @@ public final class ActivationTest {
     private PositiveFixture fixture;
     private BufferedWriter samples;
     private long started;
-    private int posts,callStage,stable;
+    private int posts,callStage,stable,callReadyPost,selectionPost;
     private boolean finished,commissionIssued;
     public ActivationTest(IEventBus ignored){NeoForge.EVENT_BUS.register(this);}
     private static void require(boolean value,String reason){PositiveFixture.require(value,reason);}
@@ -70,13 +71,20 @@ public final class ActivationTest {
         commissionIssued=true;publish("commission-issued","ORDINARY_ADMIN_COMMAND_ACCEPTED");
     }
     private void positive(ServerPlayer p,Villager n)throws Exception{
-        if(posts==1){require(!p.getAbilities().flying&&!p.isNoGravity(),"player must use ordinary gravity");p.teleportTo(50.5,65,1.5);publish("admin-staged","TEST_ONLY_BEFORE_COMMISSION");}
+        if(posts==1){require(!p.getAbilities().flying&&!p.isNoGravity(),"player must use ordinary gravity");p.sendSystemMessage(Component.literal("Automated SBT test – no keyboard or mouse input needed."));p.teleportTo(50.5,65,1.5);publish("admin-staged","TEST_ONLY_BEFORE_COMMISSION");}
         if(posts>=60&&!commissionIssued&&near(p,50.5,65,1.5)&&grounded(p))commission(p);
-        // Observe actual initial body and allow it to leave the call-anchor. No direct ticket or body action.
-        if(commissionIssued&&callStage==0&&n!=null&&grounded(n)&&Math.abs(n.getY()-65)<.03&&n.getX()>=44.45&&n.getX()<47&&n.getZ()>=13&&n.getZ()<14){
+        // Returned native poses showed the NPC crossing back through the call-anchor
+        // after leaving its queue slot. Stage only AFTER the actual NPC has cleared
+        // that crossing and entered the separate door approach. No body/ticket action.
+        if(commissionIssued&&callStage==0&&n!=null&&grounded(n)&&Math.abs(n.getY()-65)<.03&&n.getX()>=41&&n.getX()<42.4&&n.getZ()>=14&&n.getZ()<16){
             p.teleportTo(43.5,65,13.5);callStage=1;publish("player-staged","TEST_ONLY_BEFORE_CALL");
         }
-        if(callStage==1&&near(p,43.5,65,13.5)&&grounded(p)){publish("call-ready","SOURCE_ANCHOR_GROUNDED");callStage=2;}
+        if(callStage==1&&near(p,43.5,65,13.5)&&grounded(p)){publish("call-ready","SOURCE_ANCHOR_GROUNDED");callStage=2;callReadyPost=posts;}
+        if(callStage==2&&selectionPost==0&&signal("menu-selection")==null)require(posts-callReadyPost<300,"automatic call did not reach menu selection; do not intervene");
+        if(callStage==2&&signal("menu-selection")!=null){
+            if(selectionPost==0)selectionPost=posts;
+            require(posts-selectionPost<1400,"automatic selected journey did not complete; do not intervene");
+        }
         if(callStage==2&&signal("menu-selection")!=null&&upperEgress(p)&&corridor(n)&&"UPPER_EGRESS_GROUNDED".equals(signal("client-arrival"))){
             if(++stable>=120){publish("server-arrival",n.getUUID().toString());finish();}
         }else stable=0;

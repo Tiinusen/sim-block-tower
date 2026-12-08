@@ -1,0 +1,34 @@
+PASS actual centered footprint in reviewed walk Z_POS
+PASS actual centered footprint in reviewed walk Z_NEG
+PASS actual centered footprint in reviewed walk X_POS
+PASS actual centered footprint in reviewed walk X_NEG
+PASS observed displaced pose spans two reviewed floor tiles, not one exact anchor
+PASS both tiles must be in approved walk
+PASS different floor rejected
+PASS unsupported feet plane rejected
+PASS far end of same room not in nearby call area
+PASS invalid bounds rejected
+PASS oversized body rejected
+PASS outside registered walk footprint rejected
+PASS display reachable floors before live car reconcile without claiming admission
+PASS admission still requires fresh reconciliation
+PASS tower owns additional registered floor beyond this service
+PASS even a registered extra floor with LIFT topology is not offered without a stop of THIS service
+PASS actual journal append in flight
+PASS direct uncommitted root read remains forbidden
+PASS presentation can wait on existing FIFO without accessing pending projection
+PASS after ACK actual read-only request returns only reachable service stops
+PASS menu creates no journal event or ticket
+PASS both existing FIFO NPCs offered all capacity
+PASS fully occupied moving car (synthetic physical proof)
+PASS full moving car still lists exact served destination floors
+PASS outside actual call area still denied
+PASS new player enters shared waiting queue despite no free cabin seat
+PASS no overbooking or displacement of current riders
+PASS existing demand does not hide destinations
+PASS second member can view service stops; current one-guided-player limit retained
+PASS browsing never bypasses duplicate or second-player custody gate
+PASS disabled route excluded even while car is occupied
+PASS destroyed button not silently accepted
+PASS replay preserves shared capacity and waiting demand, never physical authorization
+OCCUPIED_LIFT_CALL_CHECKS=33

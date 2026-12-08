@@ -54,7 +54,10 @@ public final class ActivationClient {
             PositiveFixture.require(screen.mouseClicked(new MouseButtonEvent(target.getX()+target.getWidth()/2.0,target.getY()+target.getHeight()/2.0,new MouseButtonInfo(0,0)),false),"ordinary destination button not consumed");
             selected=true;publish("menu-selection","Floor 1  (Y 70);Floor 2  (Y 75);SELECTED=2");return;
         }
-        if(screen!=null||Math.abs(p.getX()-43.5)>.07||Math.abs(p.getY()-65)>.03||Math.abs(p.getZ()-13.5)>.07||!p.onGround()||p.isNoGravity()||ticks-lastCall<20)return;
+        // Stimulus may survive the slight displacement actually observed in the
+        // previous native run. Still click the exact physical button; the product
+        // independently checks the full reviewed standing footprint and authority.
+        if(screen!=null||p.getX()<42.3||p.getX()>44.2||Math.abs(p.getY()-65)>.03||p.getZ()<13.1||p.getZ()>14.4||!p.onGround()||p.isNoGravity()||ticks-lastCall<20)return;
         PositiveFixture.require(attempts<10&&mc.gameMode!=null,"call did not open ordinary menu");
         var pos=new BlockPos(43,66,12);mc.gameMode.useItemOn(p,InteractionHand.MAIN_HAND,new BlockHitResult(new Vec3(43.5,66.5,12.999),Direction.SOUTH,pos,false));
         if(attempts++==0)publish("call-request","VANILLA_USE_ITEM_ON");lastCall=ticks;

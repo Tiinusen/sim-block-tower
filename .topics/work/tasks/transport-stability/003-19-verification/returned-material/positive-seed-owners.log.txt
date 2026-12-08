@@ -1,0 +1,1 @@
+POSITIVE_FIXTURE_READY cells=1159 sections=19 doors=6 native=NOT_RUN

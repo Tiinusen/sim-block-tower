@@ -1,0 +1,144 @@
+test_bad_selection_leaves_previous_output (__main__.Checks.test_bad_selection_leaves_previous_output) ... ok
+test_candidate_bad_recipe_or_baseline_rejected (__main__.Checks.test_candidate_bad_recipe_or_baseline_rejected) ... ok
+test_candidate_members (__main__.Checks.test_candidate_members) ... ok
+test_candidate_must_pass_original_oracle_and_actual_intervention (__main__.Checks.test_candidate_must_pass_original_oracle_and_actual_intervention) ... ok
+test_candidate_requires_explicit_scope_before_cleanup (__main__.Checks.test_candidate_requires_explicit_scope_before_cleanup) ... ok
+test_canonical_identity_addition_replacement_and_consumers (__main__.Checks.test_canonical_identity_addition_replacement_and_consumers) ... ok
+test_canonical_identity_rejects_bad_deltas (__main__.Checks.test_canonical_identity_rejects_bad_deltas) ... ok
+test_classpath_roots_and_diagnostics (__main__.Checks.test_classpath_roots_and_diagnostics) ... ok
+test_cleanup_deep_legacy_tree (__main__.Checks.test_cleanup_deep_legacy_tree) ... Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+ok
+test_cleanup_refuses_configured_user_home_before_removal (__main__.Checks.test_cleanup_refuses_configured_user_home_before_removal) ... ok
+test_cleanup_refuses_redirect_and_file (__main__.Checks.test_cleanup_refuses_redirect_and_file) ... ok
+test_cleanup_refuses_unowned_cache (__main__.Checks.test_cleanup_refuses_unowned_cache) ... ok
+test_cleanup_retries_then_fails_closed (__main__.Checks.test_cleanup_retries_then_fails_closed) ... Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Cleanup retry 1/4: test
+Fresh output: previous builds/tests/evidence removed.
+Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Cleanup retry 1/4: test
+Cleanup retry 2/4: test
+Cleanup retry 3/4: test
+Cleanup retry 4/4: test
+ok
+test_client_exit_zero_before_terminal_rejected (__main__.Checks.test_client_exit_zero_before_terminal_rejected) ... Client ready. Waiting for the isolated world.
+ok
+test_client_options_and_compressed_marker (__main__.Checks.test_client_options_and_compressed_marker) ... ok
+test_client_protocol_two_sessions (__main__.Checks.test_client_protocol_two_sessions) ... Client ready. Waiting for the isolated world.
+World claimed. Waiting for automatic observer completion.
+Observer complete; waiting for normal game shutdown and journal seal.
+ok
+test_client_timeout_requests_graceful_stop (__main__.Checks.test_client_timeout_requests_graceful_stop) ... Test incomplete; requested ordinary client shutdown.
+ok
+test_corrupt_or_truncated_journal (__main__.Checks.test_corrupt_or_truncated_journal) ... ok
+test_current_source_dual_stage_and_drift_guards (__main__.Checks.test_current_source_dual_stage_and_drift_guards) ... ok
+test_dependency_gate (__main__.Checks.test_dependency_gate) ... ok
+test_diagnostic_dev_output_and_loader_scope (__main__.Checks.test_diagnostic_dev_output_and_loader_scope) ... ok
+test_diagnostic_requires_exact_product_classes (__main__.Checks.test_diagnostic_requires_exact_product_classes) ... ok
+test_diagnostic_seed_and_independent_control (__main__.Checks.test_diagnostic_seed_and_independent_control) ... ok
+test_duplicate_or_failed_lifecycle (__main__.Checks.test_duplicate_or_failed_lifecycle) ... ok
+test_empty_gate_rejects_unexpected_durable_product_state (__main__.Checks.test_empty_gate_rejects_unexpected_durable_product_state) ... ok
+test_explicit_candidate_exact_source_plan_and_dual_stage (__main__.Checks.test_explicit_candidate_exact_source_plan_and_dual_stage) ... ok
+test_failed_stage_and_evidence (__main__.Checks.test_failed_stage_and_evidence) ... Stage: negative-exit (limit 10s)
+Stage finished: negative-exit, exit 7, 0.8s
+Stage: negative-timeout (limit 0.2s)
+
+RETURN THIS FILE (also on failure):
+/tmp/forge-next/ws/dist/test/activation/7712ffe9/SBT-ACTIVATION-RESULT-20261208T003755Z-7712ffe9.zip
+ok
+test_focused_diagnostic_fresh_world_no_restart (__main__.Checks.test_focused_diagnostic_fresh_world_no_restart) ... ok
+test_fresh_output_and_exclusive_lock (__main__.Checks.test_fresh_output_and_exclusive_lock) ... Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+ok
+test_fresh_preflight_failure_replaces_stale_latest (__main__.Checks.test_fresh_preflight_failure_replaces_stale_latest) ... Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+Selected native scenario: fixture
+Run 20261208T003756Z-378d0c3b: test; disposable output /tmp/forge-next/ws/dist/test/activation-checks-x7l075vd/dist/test/activation/378d0c3b
+RuntimeError: synthetic preflight blocked
+
+RETURN THIS FILE (also on failure):
+/tmp/forge-next/ws/dist/test/activation-checks-x7l075vd/dist/test/SBT-ACTIVATION-LATEST.zip
+ok
+test_full_foundation_gate_is_strict (__main__.Checks.test_full_foundation_gate_is_strict) ... ok
+test_gate_options_and_failure_marker (__main__.Checks.test_gate_options_and_failure_marker) ... Test incomplete; requested ordinary client shutdown.
+ok
+test_gate_prepares_identical_product_only_launcher_without_play (__main__.Checks.test_gate_prepares_identical_product_only_launcher_without_play) ... ok
+test_good_restart_and_stale_marker (__main__.Checks.test_good_restart_and_stale_marker) ... ok
+test_grounded_capacity_evidence_must_be_real_later_ready (__main__.Checks.test_grounded_capacity_evidence_must_be_real_later_ready) ... ok
+test_historical_candidate_cannot_follow_unrelated_source_change (__main__.Checks.test_historical_candidate_cannot_follow_unrelated_source_change) ... ok
+test_incomplete_boot_stops_remaining_plan (__main__.Checks.test_incomplete_boot_stops_remaining_plan) ... ok
+test_interactive_explicit_recipe_and_unchanged_default (__main__.Checks.test_interactive_explicit_recipe_and_unchanged_default) ... ok
+test_interactive_gate_blocks_third_boot_on_failed_capacity (__main__.Checks.test_interactive_gate_blocks_third_boot_on_failed_capacity) ... ok
+test_interrupted_export_does_not_publish_partial_zip (__main__.Checks.test_interrupted_export_does_not_publish_partial_zip) ... 
+RETURN THIS FILE (also on failure):
+/tmp/forge-next/ws/dist/test/activation-checks-0hfloudi/dist/test/SBT-ACTIVATION-LATEST.zip
+ok
+test_keybinding_restores_ordinary_selected_current_source (__main__.Checks.test_keybinding_restores_ordinary_selected_current_source) ... ok
+test_latest_result_atomic_and_replaced (__main__.Checks.test_latest_result_atomic_and_replaced) ... 
+RETURN THIS FILE (also on failure):
+/tmp/forge-next/ws/dist/test/activation-checks-rvh2skig/dist/test/SBT-ACTIVATION-LATEST.zip
+
+RETURN THIS FILE (also on failure):
+/tmp/forge-next/ws/dist/test/activation-checks-rvh2skig/dist/test/SBT-ACTIVATION-LATEST.zip
+ok
+test_legacy_play_guard_before_any_cleanup (__main__.Checks.test_legacy_play_guard_before_any_cleanup) ... Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+ok
+test_live_output_and_silent_heartbeat (__main__.Checks.test_live_output_and_silent_heartbeat) ... ok
+test_long_classpath_artifact (__main__.Checks.test_long_classpath_artifact) ... ok
+test_manual_export_and_no_test_selection (__main__.Checks.test_manual_export_and_no_test_selection) ... 
+RETURN THIS FILE (also on failure):
+/tmp/forge-next/ws/dist/test/activation-checks-dkqjmnqc/dist/main/SBT-MANUAL-LATEST.zip
+Run test: manual; disposable output /tmp/forge-next/ws/dist/test/activation-checks-dkqjmnqc
+Ordinary Play closed normally; save retained, no evidence archive.
+Run test: manual; disposable output /tmp/forge-next/ws/dist/test/activation-checks-dkqjmnqc
+RuntimeError: synthetic manual launch failure
+ok
+test_manual_failed_exit_collects_new_crash_not_old_and_keeps_world (__main__.Checks.test_manual_failed_exit_collects_new_crash_not_old_and_keeps_world) ... Manual production client: play freely and close Minecraft normally when done. No automatic exit or restart. Save storage: /tmp/forge-next/ws/dist/test/activation-checks-ypn55x0z/play
+ok
+test_manual_observation_rejects_extra_mod_wrong_jar_and_early_window (__main__.Checks.test_manual_observation_rejects_extra_mod_wrong_jar_and_early_window) ... ok
+test_manual_profile_has_no_test_mod (__main__.Checks.test_manual_profile_has_no_test_mod) ... ok
+test_manual_stages_only_exact_product_and_launcher (__main__.Checks.test_manual_stages_only_exact_product_and_launcher) ... Manual production client: play freely and close Minecraft normally when done. No automatic exit or restart. Save storage: /tmp/forge-next/ws/dist/test/activation-checks-7mzhbfmd/play
+ok
+test_manual_unbounded_after_window_and_early_exit (__main__.Checks.test_manual_unbounded_after_window_and_early_exit) ... Product-only Minecraft window observed; manual play has no time limit.
+ok
+test_observer_source_boundary (__main__.Checks.test_observer_source_boundary) ... ok
+test_only_selected_module_loaded_and_dispatched (__main__.Checks.test_only_selected_module_loaded_and_dispatched) ... ok
+test_ordinary_gate_complete_and_discriminating_first_boot (__main__.Checks.test_ordinary_gate_complete_and_discriminating_first_boot) ... ok
+test_persistent_play_is_checkout_bound_and_survives_test_cleanup (__main__.Checks.test_persistent_play_is_checkout_bound_and_survives_test_cleanup) ... Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+ok
+test_positive_exact_native_marker_schema (__main__.Checks.test_positive_exact_native_marker_schema) ... ok
+test_positive_journal_oracle_discriminates_shared_steps_and_exit (__main__.Checks.test_positive_journal_oracle_discriminates_shared_steps_and_exit) ... ok
+test_positive_orchestration_never_rejoins_failed_motion_or_replay (__main__.Checks.test_positive_orchestration_never_rejoins_failed_motion_or_replay) ... ok
+test_positive_pose_oracle_requires_simultaneous_real_motion_and_ground (__main__.Checks.test_positive_pose_oracle_requires_simultaneous_real_motion_and_ground) ... ok
+test_positive_three_boot_control_fail_closed (__main__.Checks.test_positive_three_boot_control_fail_closed) ... ok
+test_recovery_candidate_source_and_scope (__main__.Checks.test_recovery_candidate_source_and_scope) ... ok
+test_restart_requires_qualified_prior_markers (__main__.Checks.test_restart_requires_qualified_prior_markers) ... ok
+test_selected_mobility_batch_and_unchanged_lifecycle (__main__.Checks.test_selected_mobility_batch_and_unchanged_lifecycle) ... ok
+test_selected_profile_identity_and_exact_scope (__main__.Checks.test_selected_profile_identity_and_exact_scope) ... ok
+test_selected_scope_does_not_run_foundation (__main__.Checks.test_selected_scope_does_not_run_foundation) ... Scoped development action: full Foundation regression and historical replay NOT RUN; explicit strict verification unchanged.
+Foundation disposition: NOT_RUN_SCOPED_NATIVE_ONLY
+ok
+test_sole_disposable_world (__main__.Checks.test_sole_disposable_world) ... ok
+test_stale_task_refuses_execution (__main__.Checks.test_stale_task_refuses_execution) ... SBT runner: sbt-native-activation-client-v15 | SHA-256 0288e8009addd6dacff8e9d59238e02411597c9fee88524baf0b6f3be883051f
+Runner identity mismatch: task expects wrong; no output removed.
+ok
+test_standard_cache_never_repaired_by_runner (__main__.Checks.test_standard_cache_never_repaired_by_runner) ... Stage: gradle-build (limit 10s)
+The contents of the immutable workspace '/tmp/forge-next/ws/dist/test/activation-checks-3foxtz43/gradle-home/caches/9.2.1/transforms/0f4e31ccbd961e2ad76ed498d2b6bf0c/workspace' have been modified.
+Stage finished: gradle-build, exit 1, 0.8s
+ok
+test_standard_home_and_output_boundary (__main__.Checks.test_standard_home_and_output_boundary) ... Cleaning disposable output in dist; preserving only owned legacy dist/cache (unused).
+Fresh output: previous builds/tests/evidence removed.
+ok
+test_wrapper_staging_exact_and_checksum (__main__.Checks.test_wrapper_staging_exact_and_checksum) ... ok
+test_wrong_restart_and_failed_observer (__main__.Checks.test_wrong_restart_and_failed_observer) ... Test incomplete; requested ordinary client shutdown.
+Test incomplete; requested ordinary client shutdown.
+ok
+
+----------------------------------------------------------------------
+Ran 71 tests in 12.562s
+
+OK
